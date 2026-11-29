@@ -1,139 +1,116 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCFA606A31C
-	for <buildroot@archiver.kernel.org>; Sun, 29 Nov 2026 04:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770C8606A325
+	for <buildroot@archiver.kernel.org>; Sun, 29 Nov 2026 10:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YxB8DNBM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGhY65/n
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XdT8p6iD;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=r6U71sOI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8F261405B2;
-	Sun, 29 Nov 2026 04:28:11 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 51wqiY91m_Ig; Sun, 29 Nov 2026 04:28:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 41F51405B4
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795926490;
-	b=MZlTy6H06HixotPKsWPmvN741rbZp3lXzpl7P1ZCKQ0Ao3+Ask2dG373F/OnmJ3W3SgI
-	 RthsOr/0VnUV7g+M7L4PCYgWgI2duIi4Vyeeauu8jhFnSTLHj9sSnDWsaCLiISS1xylLF
-	 BZXBZhVfZbuQFO2kn6jIZJnMQP2HhzUUNy9WCxAkx2DEovM1OB6/0yWWpizNUrNUYYgW8
-	 TMUAzUXBf7vzj+xSyTX1jdFdb1wDcYlRjXTOf4hNXNmahJpi0IawJbQzhBO2OgWgRsuEi
-	 cpx/hQEXTiC9d4sptDg6A3IHRoeAi2Scj68lbVTnBWCHtxQ1xDqpSwcAxOzWknzkwbw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795926490;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Message-ID:MIME-Version:To:From:Date:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=8Zlx3lY2c8lbRmw/EtV5GhchM+OGGc9rhoUg5zIjkPY=;
-	b=mM3kT7QnMuJD7TXTBzqugCsf3T7gSV7//XDskQAp1ZYcUow9M3sn4PsMIgWCYw1seNs6
-	 Asbpktu3CoLBxWWEthiSGN4wB7VQYXAUh2VR56vDngvYWdwTnCtUNG/+B9VB6MHYPGZ0k
-	 q8uijJX7qh7uB3/eJSjgPJWGhNCO84LWELZ1REp1T5pncyMN8SzWrxfpQfHnT+zYLlA0W
-	 NvupfEzsY082JRvcDrHUosGYpr/QeG3SgqdkxcqeMzwEc73EUCxSw24EZiajTcsWvZrU3
-	 REiW5hx8rwfD+HaF/feh4d9TfTH2GQ5EyuRuy1sDyJZ0pvXDHXWH8DniQ8He6Ze5ayg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1795926490;
-	bh=8Zlx3lY2c8lbRmw/EtV5GhchM+OGGc9rhoUg5zIjkPY=;
-	h=To:From:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=YxB8DNBMRY/RK4r6+kuffWPrAWG/3VbvKenS1jUuVNcbnatwOwz3+PIyuVZp3UG0P
-	 WTpT/HfUhyGLl/OShQz8U5k1GctDkM07OUtsSAliIGKamyfitDK/G0hmI10U8D0Bha
-	 KmPkYhj9qjHtlIjDqxNan4EXHU9K/SU+KIziJ6gdQStqHAZuc9BPxSEa4bccy3+6Eg
-	 uCpw8J2dklLUbGKpqcwn50Oc7eggXDxQ5i9pz0UGDyMC5s+0grvBU9EiCvQsuPU7Pz
-	 agbpsYeFf1Lly1TXo3rtNNd/cw4x25RSpoHtJRGWyLxPYapEqERzKCQwNhBwNmswYR
-	 UNHVM2Q4R+G1A==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 41F51405B4;
-	Sun, 29 Nov 2026 04:28:10 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id CBA0AA11
- for <buildroot@buildroot.org>; Sun, 29 Nov 2026 04:28:08 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id B197B60616
- for <buildroot@buildroot.org>; Sun, 29 Nov 2026 04:28:08 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4C3CD60658;
+	Sun, 29 Nov 2026 10:11:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RuURpPUpB3nE for <buildroot@buildroot.org>;
- Sun, 29 Nov 2026 04:28:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3D1C660612
+ id lOXj1DNox2FS; Sun, 29 Nov 2026 10:11:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8CBC960604
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795947090;
+	b=Qt7i0gZp6z6p7nX6VmiMtYLnFi64jZSPGkwArblN1vJwgWKWqUr4FQIDQzhYhTkrBoqX
+	 URd8qRA7ff+Uk9QmVeLoX6cN9jnx9+Pm0DdW9DvNQLNvmho1Oh0CbOF5J8uYjWy4doETr
+	 f47QnYiwfFt/865Bi+gegPnTBA0maa8H/2AOHRH9ud0+lVSthfpSM9m56KV/AYej4R5dv
+	 8/p6bWpnq0/6ITrMtiR+p4l5ZoKbeM54V/7Mtk+PB9Fr7HC4o7APTtYi+tKk1cc/LzSdS
+	 FrADxw06KI4QoyMJ3mK5xuVCq18BhPDqOr2B1Wzja3Z2RKnxphJXKDAEnQIJ1DuF/sw==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795947090;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:Received:From:To:
+	 Cc:In-Reply-To:References:Date:Message-ID:User-Agent:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=nRtUT2sWYxkwePG0jySBrwTZOM5RRFA9MHlbmaDqNEc=;
+	b=MLwbl36rMT2BSj3s3ceqj8qLwqZvJkfMP+RbsiZ+N6/csFNlBU3nX7XVjEDpQ2tMzzaQ
+	 NGFL/sxqP5pOKKCLBNwyB4Ff/W+05uvMqfHS95ovQNkqMR8MD8/Odsjki6Y/w6nnya/+4
+	 8zJ5ppKKeVg7X1mDCTn6qeGlee0UkbJgWM4ghDEl4y1pMu8Cj82r0XJPRsX/jvdvAKOj5
+	 pABMP9fVQDwMXVHMNuJK9dbyP6LpFJlvEbj0L+G1Q3yx+2CgntZ2Cm2lw8cKir4VYvC5P
+	 wZWR/MVgBEoizkPK6kO4qo/FL98rjGXP6DZqK/fDGFa5oJfDI1blleuBzYKFsu6lFxA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=none header.from=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=r6U71sOI;
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1795947090;
+	bh=nRtUT2sWYxkwePG0jySBrwTZOM5RRFA9MHlbmaDqNEc=;
+	h=From:To:Cc:In-Reply-To:References:Date:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=XdT8p6iDb+L9CQVAkF077r20kapk3SJT4vryxNZmYDx792Xe4K4y2L/cBiVXVVf6T
+	 LNdR0lyYyY3EomfnmfaI1tD31Ex/94LP0rOSnb/uFsQSlF4MN7qeqmkTsZXGXqFHWY
+	 E/NWidf299GDl9sBa6pr+87bSOMeSGLoQAg0cEe7M2QIdoToVMaybfwLTJ/2r0NLXZ
+	 R5iYhuNAC1GytzdLYOj1wqkiZY9HRkbpB9aT5XvRemv73fuO9fIFIoJbajYlGygckr
+	 tj6CWa+sInH2464AdvncNlNXqD6ZOVJg79qvCDtw/J9PrRmNnyEunJVqWkwglYtgVc
+	 bbu7w32kOkrpg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8CBC960604;
+	Sun, 29 Nov 2026 10:11:30 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 671363C0
+ for <buildroot@buildroot.org>; Sun, 29 Nov 2026 10:11:29 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id 58D9060604
+ for <buildroot@buildroot.org>; Sun, 29 Nov 2026 10:11:29 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZTHR4CBZvFRY for <buildroot@buildroot.org>;
+ Sun, 29 Nov 2026 10:11:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1402C605FD
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::432"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
- envelope-from=buildroot.notifications@gmail.com; receiver=<UNKNOWN> 
+ arc=none smtp.remote-ip=34.202.193.197
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=34.202.193.197;
+ helo=sendmail.purelymail.com; envelope-from=peter@korsgaard.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=IGhY65/n
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3D1C660612
- for <buildroot@buildroot.org>; Sun, 29 Nov 2026 04:28:06 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-48e47347279so5667908f8f.1
- for <buildroot@buildroot.org>; Sat, 28 Nov 2026 20:28:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795926485; x=1796531285; darn=buildroot.org;
- h=date:from:to:subject:content-transfer-encoding:mime-version
- :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ivCQIZLEZmMruayDxgtymyVH4hyktB+WQ11G65EuIn0=;
- b=IGhY65/nDZzti1hdFvtNtLigOprCzl19uLW7iQ0zEVCrDB+AeST5cxRkVXYuhONyzA
- SV4m4SjTfFjC2RwoYIUgYHlBKHrr97ZyE7RAbiKI5Zvg0NaQ+ACPrX2e/K+Aav7SFMzD
- O9zUQQ9FA9e3I2+LJGpLNi4LLDuUDPz5y8uhfFFC9KD6T8F46Vwr67ZhN2n10COwfVME
- U4YLGZeE8Jw4rIbvaBSgMSGquSymPEweX7R7sXfutUqee6r08t/EAE95lxdjxqvfuTuJ
- 1EFfqsi+fglF7kyzf2Sb98QHnPCZdiVIT8+aUS5KVJ6sjYjVnexpBM3g3LbFKpJW60DS
- +Jrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795926485; x=1796531285;
- h=date:from:to:subject:content-transfer-encoding:mime-version
- :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ivCQIZLEZmMruayDxgtymyVH4hyktB+WQ11G65EuIn0=;
- b=vp3mdDhYPjSKNR8pYQUAjUKpVaKBNXdcLQojx/B39zgSrbjISl1DqDGKmiOU2whm01
- mgZ26SIE3Ly43zaoA4alKuh4oB6tK2B4xI4eVLJUOkJH36Ls4WygHP83g0KX8sVTBpku
- sSZoA+/rD0sVHnvfvBhrmhkyeLVMYNs+L6o4CwmJDXSD1ns6e5k88ezkCzTym2x78S5x
- deqEB4akqECB1XHuGaqp58F5I8A3JbdybzmWaz13ITV7ImgI+9gB5qkG9PhNMZRJgw2x
- jFFKtPQHZjlJBbiZXiWKHghJih+2ilPRHc8wzShiu5gBrqqWX73rbAAjQ6Pv887GbeA0
- zNFA==
-X-Gm-Message-State: APuU4Z+u7DdHU+ElInjqlvF+hBorZ6NnceesTm06a0iGWfTSy0WBL73X
- 5NHIGtY/fPJnCACDVGJFVzUm6TeJWFjDMrPnPuBC2fvjEQ2DNOGrfdMmOepbj8pS
-X-Gm-Gg: AZFdTZde0juv6UmGh0tOVspLlrbvWCZFJFOEnVmeEkCVMnyYPVtPR7JEEG1EXcMULmE
- IQPyd7iQmppvxo1ryfmvZhhBcm7w4wYsIzLNqS7K0cqL4YU2rQ9f1WUGxgFi+jgYcGWlUXEj/Ah
- AMO+uB2Dfs8cyOpY/5mZGrx/uF579ArfwzHvJJMY2LPM3w+Vl/rooVYw1hfJdHQbmKfuIuFKIVu
- YWn7kYIivcCBfQMiUYa+LyPLxc/04YKyTPAeD3gBtd8q87dcnjRleaoiyR1/WlmhVNQd6dQObou
- 0NG21a3+Gyz8KcD7PD5NZDj/bwwbQCtRCQBRm/DXtrGZK5YdTN47j0YCZKIkY9e6xHxS9ehYipU
- K6Vy/Dykggd3y2oXRUdF3t5FqGEGWuVcGDGtUCIO2JLkjb0wKNeVhCacV/rfZGefZaVs/9kZ1Bj
- L7948hvD50Cvg78MptBQTmLtd1J4j48x8AgCHFOQn8jgUOkN4K06luu651neJ23V4wMRD2znP6i
- Dp0+RRvHWhtVQgQPiFqS0pa1XiDnrINffxGA/dYlQD56Hgshg2YiBO+c2bYjUqWnXWunjP5cbtd
- UT6JZs5seXKiFSvCPsnuWJjC3VagqaEb
-X-Received: by 2002:a05:6000:4b1e:b0:493:2eb8:e7fb with SMTP id
- ffacd0b85a97d-4abb6930039mr51113376f8f.41.1795926484641; 
- Sat, 28 Nov 2026 20:28:04 -0800 (PST)
-Received: from [138.201.205.61] ([2a01:4f8:173:1526::2])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4b8e564e39asm22565834f8f.57.2026.11.28.20.28.03
- for <buildroot@buildroot.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 20:28:04 -0800 (PST)
-Message-ID: <6b0ba9d4.5aca4ead.21b531.105a@mx.google.com>
+ dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=purelymail.com header.i=@purelymail.com
+ header.a=rsa-sha256 header.s=purelymail3 header.b=r6U71sOI
+Received: from sendmail.purelymail.com (sendmail.purelymail.com
+ [34.202.193.197])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 1402C605FD
+ for <buildroot@buildroot.org>; Sun, 29 Nov 2026 10:11:25 +0000 (UTC)
+DKIM-Signature: a=rsa-sha256;
+ b=r6U71sOIwQlpSh33xEkYCaQxhkkNTrKIwLEuHAa2zL7OGRshEhD/xlgTcWEZfaDjaxhwaDbgl3W9U+WcMZM+uWvM3n6gPhTy8uUOaAIRG2pbz2s9gxtv55Ro4/PLtoR+zk9+XiGOzw+tbfZCxPCedPVpFd+ELo8u8akX4MiBk2kVo8iho8maKFyGdAADvh75Bjo8AmQDNmyt9C5A3WraSIANR7/H44iQeyuj3EOKOIRa/jZNpoghJDzVpFDCsolEdJ4sEC3+xfVgam15K0rBKzqU7szCaW1cqfpEAyJ7ZkxfgHJ5Hb6roiTL8MRbCLfsTl5UM1OzEbrUrwTDn5cSQw==;
+ s=purelymail3; d=purelymail.com; v=1;
+ bh=wdcxyt9C+bym3b734XeMFDOq/bri9jYFbqQrhl2jTPA=;
+ h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID; 
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: buildroot@buildroot.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1195042560; 
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Sun, 29 Nov 2026 10:11:23 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+ (envelope-from <peter@korsgaard.com>) id 1xXbsP-000000002hk-35tm;
+ Sun, 29 Nov 2026 11:11:21 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
+Cc: Marcus Hoffmann <buildroot@bubu1.eu>,  Thomas Perale
+ <thomas.perale@mind.be>
+In-Reply-To: <20261129032838.3265767-1-buildroot@bubu1.eu> (Marcus Hoffmann
+ via buildroot's message of "Sun, 29 Nov 2026 04:28:37 +0100")
+References: <20261129032838.3265767-1-buildroot@bubu1.eu>
+Date: Sun, 29 Nov 2026 11:11:21 +0100
+Message-ID: <87bj78c5h2.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-To: buildroot@buildroot.org
-From: Buildroot Notifications <buildroot.notifications@gmail.com>
-Date: Sun, 29 Nov 2026 04:28:03 -0000
-Subject: [Buildroot] [autobuild.buildroot.org] Daily results for 2026-11-28
+Subject: Re: [Buildroot] [PATCH] package/libopenssl: downgrade to 3.5.9 LTS
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,152 +123,32 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+>>>>> "Marcus" == Marcus Hoffmann via buildroot <buildroot@buildroot.org> writes:
 
-Autobuild statistics for 2026-11-28
-===================================
+ > 3.6 is a non-LTS release which reached its end of life on 2026-11-01.
+ > 3.6.5 (2026-09-29) is therefore the last release of that series: the
+ > openssl-3.6 branch has received no commits since 2026-10-29, it has been
+ > dropped from OpenSSL's CI, and the fixes published on 2026-12-01 for the
 
-      branch |  OK | NOK | TIM | TOT |
-  2025.02.x  |  1  |  3  |  0  |  4  |
-  2026.08.x  |  0  |  1  |  0  |  1  |
-    master   | 22  | 39  |  1  | 62  |
-     next    |  0  |  1  |  0  |  1  |
+"Published" sounds like it has already been done, so I reworded this to
+"scheduled for".
 
-Classification of failures by reason for master
------------------------------------------------
+While the upcoming security fixes are all tagged with low severity, I
+agree that it does not make any sense to use the EOL'ed 3.6 series,
+especially with 2027.02 becoming our new LTS release, so committed.
 
-                    attr-2.6.0 | 3 
-    host-mender-artifact-4.4.2 | 3 
-raw2rgbpnm-f28b903ca63b4c22... | 3 
-                  chawan-0.5.1 | 2 
-             host-libbpf-1.6.2 | 2 
-            host-mfgtools-0.02 | 2 
-                    ne10-1.2.1 | 2 
-             open62541-v1.5.10 | 2 
-uclibc-ng-test-132c6134d691... | 2 
-                       unknown | 2 
-                   bird-2.15.1 | 1 
-             dahdi-linux-3.3.0 | 1 
-              e2fsprogs-1.47.4 | 1 
-              fstrcmp-0.7.D001 | 1 
-             fswebcam-20200725 | 1 
-                 glibmm-2.76.0 | 1 
-             glibmm2_66-2.66.8 | 1 
- ibm-sw-tpm2-rev183-2026-08-26 | 1 
-            libnetconf2-3.7.10 | 1 
-                    libopenssl | 1 
-               linux-pam-1.7.2 | 1 
-                    lua-ev-1.5 | 1 
-            optee-client-4.9.0 | 1 
-             parsec-tool-0.7.0 | 1 
-                   perl-5.42.3 | 1 
-                   s6-2.13.1.0 | 1 
-                    sbctl-0.18 | 1 
-
-
-Detail of failures for master
------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-    i686     |           attr-2.6.0           | NOK | https://autobuild.buildroot.org/results/414c1a09916816ae5a8e7ff828ac9bc7c46ad052 |     
-powerpc64le  |           attr-2.6.0           | NOK | https://autobuild.buildroot.org/results/b19a8fafd516e46eca51fd5d2f6228c403007b9f |     
-  aarch64    |           attr-2.6.0           | NOK | https://autobuild.buildroot.org/results/a408eae8cf914ab6727d5ef31a75151ceffe74da |     
-   x86_64    |          bird-2.15.1           | NOK | https://autobuild.buildroot.org/results/e2ddec41eb84b28a8e744997acc367a07f784782 |     
-  mips64el   |          chawan-0.5.1          | NOK | https://autobuild.buildroot.org/results/22d760272000370546352455bc81c38ceff62786 |     
- aarch64_be  |          chawan-0.5.1          | NOK | https://autobuild.buildroot.org/results/e2a17aa88fea678873887c20676b1918c90a0804 |     
-  mips64el   |       dahdi-linux-3.3.0        | NOK | https://autobuild.buildroot.org/results/995c3bdf5cc3d9478b2fb82560e437b4cc9a69e9 | ORPH
-  aarch64    |        e2fsprogs-1.47.4        | NOK | https://autobuild.buildroot.org/results/60412e4fb809c1656ee9f580a484f996997e6998 | ORPH
-    arm      |        fstrcmp-0.7.D001        | NOK | https://autobuild.buildroot.org/results/f39a5b5d1eb3b68e159835af99c11d72c0b14635 |     
-  mips64el   |       fswebcam-20200725        | NOK | https://autobuild.buildroot.org/results/4845db359b90fa021dbc7b7e899e821574e97d30 |     
-    i686     |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/354f9f6d19b66dbd66b8b5cafd34089945cc9dbc |     
-  aarch64    |       glibmm2_66-2.66.8        | NOK | https://autobuild.buildroot.org/results/55a96eeb7b15ca2ba8d7d8cf3e3205e15639f7bd |     
-    arm      |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/c4a19f5de32fcfbb8d3d406d8b0ed41e0acff9e7 |     
- aarch64_be  |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/c375920bde40b20ee9d97a6a06436cc5fc6c6286 |     
-  mips64el   |   host-mender-artifact-4.4.2   | NOK | https://autobuild.buildroot.org/results/eef98eb9d28512b63416b7773adb4a6bd1692185 |     
-  mips64el   |   host-mender-artifact-4.4.2   | NOK | https://autobuild.buildroot.org/results/730ed2dc8fdb15b6884b9caf6017ebfb31def962 |     
-  mips64el   |   host-mender-artifact-4.4.2   | NOK | https://autobuild.buildroot.org/results/604880bce2cb0fad876f69c0d6632572479b6d01 |     
-    arm      |       host-mfgtools-0.02       | NOK | https://autobuild.buildroot.org/results/a9481b06b92692c31455edd2f2174c3e7594ef52 |     
-    arm      |       host-mfgtools-0.02       | NOK | https://autobuild.buildroot.org/results/e1a05312d67d1b63a622f15cccbbdb2a2c8d89fa |     
-powerpc64le  | ibm-sw-tpm2-rev183-2026-08-26  | NOK | https://autobuild.buildroot.org/results/54a88e3f95a9ef81728e1a58f27a01e72be457a8 |     
-    i686     |       libnetconf2-3.7.10       | NOK | https://autobuild.buildroot.org/results/50745198cb8d454a875d0662340627ef435d1bd1 |     
-  mips64el   |           libopenssl           | TIM | https://autobuild.buildroot.org/results/ef89d50b27672ce7eb5aba60640fe4b89b26f234 |     
-   x86_64    |        linux-pam-1.7.2         | NOK | https://autobuild.buildroot.org/results/228753cef429ea0176494dbbd93867cf993c5d82 | ORPH
-  aarch64    |           lua-ev-1.5           | NOK | https://autobuild.buildroot.org/results/6132b9db9edf17896c7db2b2082670b5bf517fa8 |     
-  aarch64    |           ne10-1.2.1           | NOK | https://autobuild.buildroot.org/results/789eb7e7d4386f3a10d453dc15cb54276610901b |     
-  aarch64    |           ne10-1.2.1           | NOK | https://autobuild.buildroot.org/results/bf47cc5f8b512aceb7cac8ce4ebf585f9748d10b |     
-  mips64el   |       open62541-v1.5.10        | NOK | https://autobuild.buildroot.org/results/553f479382c72c1df640577024f4e8e80145996e | ORPH
-   x86_64    |       open62541-v1.5.10        | NOK | https://autobuild.buildroot.org/results/84122b1ccfdb64111a0026f891a9ed1afea4f48e | ORPH
-   x86_64    |       optee-client-4.9.0       | NOK | https://autobuild.buildroot.org/results/a70f8a388f31a3cb00df75500b74994d69906ff1 |     
-powerpc64le  |       parsec-tool-0.7.0        | NOK | https://autobuild.buildroot.org/results/2e13d8cbbffb74218aacfd334cc161d26115265d |     
-powerpc64le  |          perl-5.42.3           | NOK | https://autobuild.buildroot.org/results/b9a2a5937eb9cab66de9c0979ef9b747785213a2 |     
-    i686     | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/733eaefdca4f9f3553c8e23c9fede9fc1d033921 |     
-    arm      | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/08a7c568fd08a7d0fb00e404ecd6cd9d6c843b84 |     
-  mips64el   | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/24e2aab2b831e6bf4906dea96833431991557f02 |     
-    arm      |          s6-2.13.1.0           | NOK | https://autobuild.buildroot.org/results/f909fb75ffd1786e663af24f0068f8d4d55f0aa7 |     
-  mips64el   |           sbctl-0.18           | NOK | https://autobuild.buildroot.org/results/0a2ce9f3a8e26bfdab73672564c635ab5ad4506c | ORPH
-powerpc64le  | uclibc-ng-test-132c6134d691... | NOK | https://autobuild.buildroot.org/results/19d737b88cb6392aa13d3b39ad0faacf46fb63aa |     
-  mips64el   | uclibc-ng-test-132c6134d691... | NOK | https://autobuild.buildroot.org/results/8c001d080dfdec3fd91c0f0779e4e5bbc653bdcb |     
-powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/121d96d2535dd40552e9814ef5012801ddaffcfd |     
-  mips64el   |            unknown             | NOK | https://autobuild.buildroot.org/results/a772ef3b6b1195d98ede737e58070489bbfcd0ca |     
-
-
-Classification of failures by reason for next
----------------------------------------------
-
-                 xenomai-3.2.5 | 1 
-
-
-Detail of failures for next
----------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-   x86_64    |         xenomai-3.2.5          | NOK | https://autobuild.buildroot.org/results/99b2f7c4ca2136b7c6960e9839a8958d52d6c5d5 |     
-
-
-Classification of failures by reason for 2026.08.x
---------------------------------------------------
-
-            igd2-for-linux-2.2 | 1 
-
-
-Detail of failures for 2026.08.x
---------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-   armeb     |       igd2-for-linux-2.2       | NOK | https://autobuild.buildroot.org/results/6bd626d15f82da5d128e861cefd1f99655e998f3 |     
-
-
-Classification of failures by reason for 2025.02.x
---------------------------------------------------
-
-                freerdp-2.11.8 | 1 
-              host-rust-1.82.0 | 1 
-                lesstif-0.95.2 | 1 
-
-
-Detail of failures for 2025.02.x
---------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-  sparc64    |         freerdp-2.11.8         | NOK | https://autobuild.buildroot.org/results/05dce5091dc58627fd1229b8fde5a849902eca41 | ORPH
-   x86_64    |        host-rust-1.82.0        | NOK | https://autobuild.buildroot.org/results/53806ab3b6f7c42e3a478728496a0fd028c8cb2e |     
-powerpc64le  |         lesstif-0.95.2         | NOK | https://autobuild.buildroot.org/results/9c20275525518fe17a16af81bbfac1efd91f918b |     
-
-
+Once 2027.02 is out then we may want to have a look at moving to openssl
+4.x.
 
 -- 
-https://autobuild.buildroot.org
+Bye, Peter Korsgaard
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
