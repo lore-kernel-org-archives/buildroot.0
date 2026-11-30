@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367FB606A31C
-	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 09:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D9A606A31C
+	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 09:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IAtaUkX/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=BEabK+C7
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=llrTaO5/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=iKyGJc2n
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0CFBB405F0;
-	Mon, 30 Nov 2026 09:58:41 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 84018606D3;
+	Mon, 30 Nov 2026 09:58:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hhfLuFmoGhm4; Mon, 30 Nov 2026 09:58:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1C791405ED
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032720;
-	b=YjYPLtNDtC2BFKm1HpvoyaqvcOUubgvMr71DB5DN5qaRuZnms/3xYUPQneiEvbVuPO0l
-	 H1YM9DI5n35ETWARh4+0RB0afW/NLkolzBPavmfCFbBwYgSiaVJ1QsO77dPZF+sKHLDAn
-	 5PK0k3j0Nl9kPG6+jOMpNO9QLJ5S3JsGEc58iQt8t+DEevyg2i+wOVzhhw6vSN0VZ+lds
-	 Z8aGGvrnu++bPtoBD/apZd5ZmbHiKJmzIyAGLHszPcKAQ01zUP4euMfFItIiW0FTOhEuZ
-	 XVNuuHbyvhbCA9X5Y7yyXXEf37BFq+SXspeGRw+DeHAx4uYiSdHTF2qfFjeFtI35ydg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0SpY4TWmLcYZ; Mon, 30 Nov 2026 09:58:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8983A606C7
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032721;
+	b=K+KV9JrmUgFfzpXFLmt+GKf7Sf4vnmnNCP1RKyr2UgJDJyScMgilR5vOyMvoiaxBd94a
+	 M39HX0SN21MRynI/ylGBX83vDQYFJorkZpKFErl/GJx2rCSbKOSo5VpfcH2Rwg1T3rlRX
+	 iNgnv9gBD1j/D10Ff0b0Qu7GvBkIbZ9hIl7Y6WBTk6ZOaFKVpKFbWy3HIlDDEUtUbLtT4
+	 6rGZN+FIRGvsLLPnSkbVeLyBVx3v22YIE7pbym+J33KGK2WnvgUDjoITuFc/cpYhBQJ1o
+	 MrVR+SOO+YsEFk1rQ2ziRccJ4UpMDDXhN7TB5FIaMHqazuhZ3m66bfFWXWdrUgQZnyQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796032720;
+	c=relaxed/relaxed; t=1796032721;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=bKtNXC0luG0uyiV64CAI8NtwOkczHe8+WYd8GWSmUAE=;
-	b=UuJ/iT/qTDf1J4CtZLDinYwbJZPyzG2xkNuJoUBynaoAGCU6xOoiryO/kX8m5NCwx3tV
-	 MzKwQ6FNAnpVGZYZCE+BbOQbaO8ADNj83toPpMZNKU0bIUgImrzchnn5/Mi2qoCLN8IuQ
-	 y/OZrxHOp5DHcA34d11PClZKiu5UZwFIVr/JBvfVBB9hqa+ouI9VPJ0bXQiSD6ad7rx55
-	 XIX/IB+Z1FJJ6snWfO0wW8qBcF+ki+5zFvXVv3HqQuJ11y2k9P39nxU/PuGBS0Z2ZZMGM
-	 2QMR/hja3Fu1zIgCscGQgzwNyuagoIjuu1zJy1ruC5gwdtY6ySiRiIhsHC44pwO0Onw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=dOVEC4kFZStK5Kac+hNbnrXxkVMx75t6warnOUXEPiQ=;
+	b=m13sEFSInB3JFNSwhNuIWxlpOFrf5iXV8aoB3plKKlH0K8QOQCBtLAaQrHlWX9bXvrLX
+	 e1X9f6jML+qt6c/69SU+noPx/nIIIAtbtQMAKTAFNE2vqSC8c1sOZeTfvgPB7IuYvr62a
+	 2I0FIxn4cNRQKudB6eB3miGUNO8q5ZqD668dy/Hb0dgZmyKxNQeuogyZsEdqNcApM/xgV
+	 GcSRIddLqdHaLz62klG2CqTnZeGNr1ru61mj8EQNJwfDM9P32PxEvepiwDCPRDKlcF0ab
+	 WhZeyYKbB4PF5yrAQ0vPhGVzFMxr7dYOWin+NRy4KanG1Utl1cq2WUTo11yFgwIZgbA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796032720;
-	bh=bKtNXC0luG0uyiV64CAI8NtwOkczHe8+WYd8GWSmUAE=;
+	s=default; t=1796032721;
+	bh=dOVEC4kFZStK5Kac+hNbnrXxkVMx75t6warnOUXEPiQ=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=IAtaUkX/ckCa/Hk8VemssT4dYyic11WKYa4J6RIT1Rdp1gbgHCOfJ3BNKkKIDzly5
-	 9oxydPkBpbeonYxPtj8FGZ0q1b4zbMimqK8Srvf6DpcoQVidJ4vIe0YCoTgTxtIhFq
-	 /WMnuARC6nKnofL3QiHoxmgi7Ks56b6eGS1UmGmlbDe1sQy1SHI2rpdyMKFPuW9CbP
-	 ZX7f/YdMe4LNKPoJl+oE/DMbT8P4htLZeulYduM6FaOZQoF1rzXwomc3wxRHFEsL8t
-	 +6+VZRycDQ1eG3L4C/l8wbmJSDQkMYYmbrUsyQMZHsejOBeOXZz5k7gmg6mHRmebTy
-	 T43+SHDOzGPoQ==
+	b=llrTaO5/LwanR+pNqjscLHO8Zm3pfuklZYCoQfxhITsxSYJC2IccM/UdBMBXTqdV2
+	 HVTv37R0d2FkqV0EFbp74ex7cEhTbg8ex8TEzzvCiurRzwjxlySYI/7tp6yCyJi67b
+	 JLhytoq2NaFjSSFdmKsnQFp0esz33xqOLlsyMvmE+aDo37lafNBmcS7Sokd43TWYcc
+	 E3i3og5VsM0gDp7h6aNY4VIFZhvhuQmf7fhzT2uu3nRLQWFknc7sQ7AkE1K5yMGHUT
+	 njs2G5J9cZBMrLLdxYPCbtt6K1lXmXSNCa3z/WlYy9twdk1ldRe1q7tKl61aIRcuNa
+	 s4RvIVnX5q/Ww==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1C791405ED;
-	Mon, 30 Nov 2026 09:58:40 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id E00AE285B
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8983A606C7;
+	Mon, 30 Nov 2026 09:58:41 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id E0F75319F
  for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:58:29 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C6708605DE
+ by smtp1.osuosl.org (Postfix) with ESMTP id CCC4580BC0
  for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:58:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aYL7Q3pB5g3a for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cxEoPgqQ19Ar for <buildroot@buildroot.org>;
  Mon, 30 Nov 2026 09:58:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DD00B60660
-Authentication-Results: smtp3.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ABF44809BB
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=BEabK+C7
+ header.a=rsa-sha256 header.s=a1 header.b=iKyGJc2n
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp3.osuosl.org (Postfix) with ESMTPS id DD00B60660
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:58:28 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id ABF44809BB
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:58:27 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id Xy9Rx1eJG7fl5Xy9Sxu4e2; Mon, 30 Nov 2026 10:58:26 +0100
+ id Xy9Rx1eJG7fl5Xy9Rxu4dB; Mon, 30 Nov 2026 10:58:25 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796032706; bh=x9HLDr0XRYgcpgHREI4+O66GNIMeIOcKuZuCHCtge44=;
+ t=1796032705; bh=uTYXPFpAQQINuZPEBWIUKtWHKONT3ouWIAosjI4kiqc=;
  h=From:To:Subject:Date:MIME-Version;
- b=BEabK+C7SMbbv0MAVS/YM8S5jZLrsE5ksV6nPbBKJBltvgNxJGAlbZ45H//plQG23
- Q5t2pZrz/EmNtp9ca6sMserQ03PNJ4FtCOCbjfUdC8gyt+m6JswvY+C8R0eRhjih1X
- bBOpkKV7u3etv9nYez/3O9qUnSW66QtpR3rB3b3TSMQSN9ub8XwjOhGGRe31of0cCd
- QLXqh0Wn5cRjw31qMe1i5xdiJUglkDTWErkFMNX7S5L9mylQ6BXCtRK5EngSjUSEcl
- GD35nnqzhYovwDYTeg1kAz1IdcU0BXAcPbo0IgZv+L0aWb/YjXZwOLFmjhR9c+bGYe
- NWDqOZNdFEk/A==
+ b=iKyGJc2n9Pqo8bjZ51POgY3s+MJ/mZ5+H2mg7c9KhOmwnnmroymuewXyu/S9WIge3
+ tLZimlC0PQW2ZaENYgVUTIlEAwE/WCTPGqtXm5IEvaZdHjp9eS47g8cma6IeizqDhU
+ B/K06HpSihA5r80ywPP7ggxNLeA82W9qPKom1LY1uzyeC2MTOphNxc95HA3YkxX1nA
+ NowHDhO1xMKoqwQPZM2Uioq/zYm6HhKGkVRMDoJgNMXBj8yTNPeuG8qpBZaozl0wt5
+ EFKstvoFPUtBc/1FBKSVvTHjKTZz+1Cw9v5WrG/TTZCCZ9u6plu/N3tc2pKRjwQtGy
+ QWi8KwfFMxqrg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Mon, 30 Nov 2026 10:57:55 +0100
-Message-ID: <20261130095825.2623265-13-giulio.benetti@benettiengineering.com>
+Date: Mon, 30 Nov 2026 10:57:45 +0100
+Message-ID: <20261130095825.2623265-3-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
 References: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfATARTf4+w8dEgtZLedXQ4TyaIswhKPrc0YtcsHGp3zqy8QgoANG2o2iusCrh+M8/jQFbg9oH/lrR0pVnZGYoI+ZO+3YIuS624eMgtkMOQgCqAOQSNCK
- RwRjz0Yj/Y8V7v0tG4ldFfyWOqmcUewV7EHCsZd4MAai1njPiAqUoFLgxKq84Rvh7aq0CTOhg3sX1M88/3nfSmJqAYCBjevqoBPgVq9OHmUVy2Q+7pxYFIoh
- YYZOlpGvxGLxFf2+zaMiAjqzUFI3i+k5HAbNaOLASCg06cHUqUMRWdi7+KUeyT67
-Subject: [Buildroot] [PATCH 16/46] board/khadas/vim3: fix genimage.cfg
- coding style
+X-CMAE-Envelope: MS4xfJT+tDORbL8tWz1fib5i9/3e1+f1zpZmfGwsVzIvqQztPBDUyuqoczZQX890zAmNN/x7Zrx7xhjFgrNSRIS8wCIkqRiKMghuK9N3GnUEwuL1SDvlzwPt
+ jO/uAQVyclNGLET6b/F+1aEh4q3mL1r4f7HSb391vq73SzdEOSyuAXL1gjw/mFQbrwU0q+n5suzXtuftsivrhy7qxRBOK8li7GDXkAJP0TZnTlv7rL4jM0Kr
+ y5VkjPPs4xTrlMJioagdlJMlBgUiCyHcRjxQaIzUpHJTfJXNGgo6OaT1hpEhNmjH
+Subject: [Buildroot] [PATCH 06/46] board/aspeed/ast2500-evb: fix
+ genimage.cfg coding style
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,13 +122,14 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Fix the check-package warnings:
 
+ - add the missing empty lines after nodes
  - use one space before and after '='
 
 The generated image is not modified.
@@ -138,35 +139,42 @@ Drop the corresponding entry from .checkpackageignore.
 Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- .checkpackageignore            | 1 -
- board/khadas/vim3/genimage.cfg | 2 +-
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ .checkpackageignore                   | 1 -
+ board/aspeed/ast2500-evb/genimage.cfg | 3 ++-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/.checkpackageignore b/.checkpackageignore
-index 56b7b57b1d..167ff8dd55 100644
+index 0e305f3aae..460a95a34d 100644
 --- a/.checkpackageignore
 +++ b/.checkpackageignore
-@@ -22,7 +22,6 @@ board/freescale/common/mxs/post-image.sh Shellcheck
- board/friendlyarm/nanopi-r2s/post-build.sh Shellcheck
- board/hardkernel/odroidc2/post-image.sh Shellcheck
- board/hardkernel/odroidc2/rootfs_overlay/etc/init.d/S09modload Shellcheck lib_sysv.Variables
--board/khadas/vim3/genimage.cfg lib_genimage.OptionAssignment
- board/kontron/bl-imx8mm/genimage.cfg lib_genimage.GptPartitionTypeUuid
- board/kontron/bl-imx8mm/post-build.sh Shellcheck
- board/kontron/smarc-sal28/genimage.cfg lib_genimage.GptPartitionTypeUuid
-diff --git a/board/khadas/vim3/genimage.cfg b/board/khadas/vim3/genimage.cfg
-index 1ceb5e4e8b..9815544bcb 100644
---- a/board/khadas/vim3/genimage.cfg
-+++ b/board/khadas/vim3/genimage.cfg
-@@ -19,7 +19,7 @@ image sdcard.img {
- 	partition boot {
- 		partition-type = 0xC
- 		bootable = "true"
--		image="boot.vfat"
-+		image = "boot.vfat"
- 		size = 64M
- 		offset = 2M
+@@ -1,7 +1,6 @@
+ board/amarula/vyasa/post-build.sh Shellcheck
+ board/arcturus/aarch64-ucls1012a/post-build.sh Shellcheck
+ board/arcturus/aarch64-ucls1012a/post-image.sh Shellcheck
+-board/aspeed/ast2500-evb/genimage.cfg lib_genimage.EmptyLineAfterNode lib_genimage.OptionAssignment
+ board/aspeed/ast2600-evb/genimage.cfg lib_genimage.EmptyLineAfterNode
+ board/aspeed/common/post-image.sh Shellcheck
+ board/asus/tinker/post-build.sh Shellcheck
+diff --git a/board/aspeed/ast2500-evb/genimage.cfg b/board/aspeed/ast2500-evb/genimage.cfg
+index 952a7b7820..908c2afdd7 100644
+--- a/board/aspeed/ast2500-evb/genimage.cfg
++++ b/board/aspeed/ast2500-evb/genimage.cfg
+@@ -14,6 +14,7 @@ flash nor-32M-256 {
+ image flash.img {
+ 	flash {
  	}
++
+ 	flashtype = "nor-32M-256"
+ 
+ 	partition uboot {
+@@ -35,6 +36,6 @@ image flash.img {
+ 
+ 	partition spare {
+ 		offset = 7512K
+-		size =  25256K
++		size = 25256K
+ 	}
+ }
 -- 
 2.47.3
 
