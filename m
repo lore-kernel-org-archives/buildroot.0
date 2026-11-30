@@ -1,124 +1,146 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F13606A31C
-	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 12:04:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C51606A31C
+	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 12:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RoKPdJxT
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=eMNt5zxT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=fc5HB8zB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9056940684;
-	Mon, 30 Nov 2026 12:04:08 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BB3D660741;
+	Mon, 30 Nov 2026 12:04:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FWgIp91-UvVJ; Mon, 30 Nov 2026 12:04:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F116D40665
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796040246;
-	b=WAIxyyQksXvq4Lh9A6myea12w7Cg6z6nBz4TVb2CEoL3GpLoTC25kUyrAmqzOXwZyh52
-	 4mKd7w6vN2p5w95fUVKXnTeKoo4ZtbhTNMzl7gANumqcnsKHKpN+V5wsCQ/ZV7FlO28nb
-	 YHyO7KhUi4YMzm36MeQLB5iUVj+KEJDLmSr4BjgSLETENRmv4zyTwsBjzy5hfxytzQi8/
-	 KfeRzcDcZM1muvZaMe5wm+we8KU+dsA/vw4NrC/vdc7U9tntkrD22Wql6r5R7VGMFyojg
-	 LDRYFVrS1VB/LbG5STzEDF5Uotpp9cC6UjqZgovuFupC4slDb3C9W7f+L6/c8DbOMGw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8gEFiTVxvQZ9; Mon, 30 Nov 2026 12:04:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B1C056071E
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796040248;
+	b=jmfzLN1fypR25rOkc/U1POXJhUSJZ9TCXbJDC/427BLvyjwty6wmNV/hOfhUP/5dY8ax
+	 TulvNCtbX33e/8FEpIHPagh8vCTt5yJ9wYaNrGqIiz3CnfjhmN6H2FTibNbiX22fGW+8I
+	 69QuuzdSBsfYAVGAdNbuahk62wgtlZGb2vSanumA/N7LMPL9If3FeUPdRqLEBmYKSPwL5
+	 uVsJwl5SD0IUvHMh7BoB8ucNXmyfKzXkgYrFEudTxl8RGjV5cZF6EZdSAkd6HEkpC0cqp
+	 VfdyQcb+pdWTGVglO7sN1NMudyM1CynS5NoKh82nniGHyH7Y8kOoSsv5HjDR37YlPsA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796040246;
+	c=relaxed/relaxed; t=1796040248;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:To:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=EeviqPMtQHLBa15p/fL4FbR8i0DfA5o9XP4X8pyKtbw=;
-	b=GGWGQ3zmJ7RIIbjlaEEOz1awvv2MxrYPtb2W3jtgBfxcqOb53tJ//9oncQ7P1U7dkT7+
-	 QvRR8nbhtgqgbp0TCsiu0RtypFTOnq0pQqVPBwYOFhVZ9ClvXplUZqMDL3+94DswoKjXR
-	 ele983ZeU/EAOnYNvFsyDeQnBsXNgOEX/IGbdGaR+UFziOIApIWvrfo8oJ0a6vnUkPTv5
-	 +L0ORZgHatfh6vnA1MtQOyZW+bNFvcfNkPgcboNz3hOYOZgh4een6UmFG9UETmtKzDyzj
-	 MIMeM/IfqtAUyZqfYfz4DUpWuA/9GA/GtljF0Xk7X9xpLZ/bUUGrJaL+n+TOmlgeFSw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=5NGEATqD78xcq9yWmY12SBBdgKgnUbSpnH6EmQCZNjo=;
+	b=XFcCLnqVM3J2w7aGBTsUrGVeHpWZS4RL9AFR7oct7CksqQVWTVKgU3Pq34/MaxYSy8lZ
+	 Xt4H8cu4vcw5q4L1xrxtGLtsw+a+KsGvJVN952VkJ4G/AHR20sP/kUeTObxhF6+ozFunI
+	 Vurwj/PK6JL7tI16xftiAPBLk7ig7o5GBBM1LFBllJOU/KOk5fwXMxOyIr1El/GZ/3tKw
+	 RF0iCqrT6j5eVfs10wos7UKatGou3bbQDg5fyPEkh57XF4UvU6PeFom4ubEcgDvM94EZA
+	 vh8nO3cOZ2VOlXlx6OEeExcRubP9GqbLkBcFk/sLf3gbNWptUCPgzA9iHCSNSxLEyoA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796040246;
-	bh=EeviqPMtQHLBa15p/fL4FbR8i0DfA5o9XP4X8pyKtbw=;
-	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
-	 From;
-	b=RoKPdJxTKBvinJP9cB1wUxAQb46ySj9DgICprwqAzbhiZFW54UiSMoC4MT+Ss+czo
-	 yVYoB6TvRSp7nGS1+y71K3/G6Df8TdzBzcp3ouCA+0XK/hWduPb7CwoPSogDuiYnb6
-	 qNdGbQCZpyk+iUF19A9Ws+suHwaLOsxuY7OFeWgOAmN83wSmzosl4C0Kk8oN50mZek
-	 SgThJgsgT829M8iXVYXgpvoOFbMKL9mTOXYQ8Zu8QQs5biZTENiiL3wkWamGzaIvO0
-	 hP0nWSehhb2cSZ1fWchDXMrumReV+0Eyj7H3mQs51JXabu9JJKvr52qvFcc8AKObNS
-	 fo6SUUrjbw4Bw==
+	s=default; t=1796040248;
+	bh=5NGEATqD78xcq9yWmY12SBBdgKgnUbSpnH6EmQCZNjo=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Cc:From;
+	b=eMNt5zxTpwqMQ8uvKTUy+4QVGiOc+7mpAmc0J6jyidjKc0SlVD+5SCLy3xUXv7tDR
+	 ulnkjpmSlD8wer8jLeEwW4tt318UUh3gcGCp92JUEMPU9+kLfbK4WG5LpH+YrCY/Fi
+	 xv0HDmnYvM2QcRp/RSghIpNr7v5dR2h0JFeWuJwRmlI9TFbcvXzuZfYu2qqxTgc32d
+	 usR71/1xumrPRqZQVFkLIgmsnNgRoCB8Jo7ee/UV4G+elRSzRPavzOVQXCTwXjesNL
+	 JU5QcF+3Kx7vN/GrQQvtfEqUw66sxXiU1b02XwAk0mygv4Qf95PdcDgdw8BOcq+d4S
+	 0wiRYpNGZqDTg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F116D40665;
-	Mon, 30 Nov 2026 12:04:05 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id D70A6D1
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 12:04:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B1C056071E;
+	Mon, 30 Nov 2026 12:04:08 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9B4B0D1
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 12:04:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id C8B7C4060E
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 12:04:03 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8CC1780AA1
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 12:04:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mRJQcpnUSUBb for <buildroot@buildroot.org>;
- Mon, 30 Nov 2026 12:04:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CEFF840665
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Hs9dij7W-RNR for <buildroot@buildroot.org>;
+ Mon, 30 Nov 2026 12:04:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B9E79809B0
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::62d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::62b; helo=mail-ej1-x62b.google.com;
+ client-ip=2a00:1450:4864:20::62d; helo=mail-ej1-x62d.google.com;
  envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Received: from mail-ej1-x62b.google.com (mail-ej1-x62b.google.com
- [IPv6:2a00:1450:4864:20::62b])
- by smtp4.osuosl.org (Postfix) with ESMTPS id CEFF840665
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 12:04:00 +0000 (UTC)
-Received: by mail-ej1-x62b.google.com with SMTP id
- a640c23a62f3a-c521de65d01so11429666b.1
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 04:04:00 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=googlemail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=fc5HB8zB
+Received: from mail-ej1-x62d.google.com (mail-ej1-x62d.google.com
+ [IPv6:2a00:1450:4864:20::62d])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id B9E79809B0
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 12:04:02 +0000 (UTC)
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c51373ae637so690244666b.3
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 04:04:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20260707; t=1796040241; x=1796645041; darn=buildroot.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=YwmCR5qGpd9eSc5oPytQ8GmAFJXtxRS3EOjjJx9sbmQ=;
+ b=fc5HB8zB6la7BgFi4FU3z9WdYT9zLZsGkKvMNFdFRGzn49dFyH7qkknXv/Tfy19x8C
+ q7sbHGdRUQXuTkkgCp+wF3FbXAY8NKirmW2O0m69k6JbOqZ/2w/C+6F3ztg81E8a2ywA
+ +DAwjPpjyp1PzHL70GSvuQedBrRprf2G/nrDR4nIuZDLjDP7mPC5pmW+9uS/BSsIRWcO
+ gB6lB9GN18JLfnab2aTI74Tl1amEuB7EsbVrW77fjTMTTXnJgbxHS3jER8jxSo7lxlBV
+ pMaEpXD3iO3feU78OFsXmzLzxrAzryJbUHxcYKlQPWO9KDpAGMy705G0tYyNvaW8MDZM
+ htmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796040238; x=1796645038;
+ d=1e100.net; s=20260707; t=1796040241; x=1796645041;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=P4LgrMU4ODXOcQfCkGKZH6BKuYWaFfFcjdZuCcMUAS4=;
- b=1Em8nAtOO0NH18HxUtyqirrbcmRkJp8xePu6hVb5ZU/r2I8XEB7bzVFHD7PFUAGvoY
- QvCOfzjaORri8sA5mFt/9g4QZwfyNkM6qvveNRu5FecMKS9CKOsyzuemoRLUdt53qOcv
- 1zhL6GbzWhkHHhyGE6hvMq+FEeg4P14r/y4/inC2hG9+9UOqvqzBGZo1MhV3glangnMT
- zN8awRxoprPfz3jqWOnyZ9pmZQ6cwSvzCtB7wU3OaVvGGnYoyEmz10G7mOWJZVx9lcDf
- 06yPkwYhjYC08T+7FtAk675mlD/0Sky93y0/Z3+fjVfvpd/5z8zfExTqwMuZE50iv0/Y
- XJTA==
-X-Gm-Message-State: APuU4Z8yYy91utGTNgW/Pj7Rb1gHnCAiLQryDHO9LTXFFzgr/8xTanqW
- iH6BW1sWtawBY1H4SUvtJg2/SdcIVsobSrcfO6A5gFKAbho1RUNV1GT634VUMg==
-X-Gm-Gg: AZFdTZed+9cHjfAj3c/F7Imj9VjNIDoX1fIeIP8bkn6sffyR0mrudnmwV8HlQAyVPJ0
- teH/LJ7kFYE5YxJ0bdXazENBFF7r3I4U92JkdBNdUfYZ37e932dhSSxWwK/hqVWkP+s844nImAf
- NXwEk6DJ3fxUibwXyKyJzjLa6KlyaLbAzazE8H0NGSbk2IZLKionxvCb5l78F8UawG0gfr5Gv28
- BGaYz+3R4/Nt+DAZGBkxidObitc/gPTF+fSnPBrPry8rq1t8gEDIrjIRFoudfyD/ANGpWGzxP7f
- aDuLuKslPfLRg1d9mXa+DaSjywR44nc3eIrtTqFHVpmhWDlhO+r3NnbJbPD+Ebww30+X2ArX7O6
- OPyxU7IROrhJf+uGpwsC2ugKj4h8T9HdP1Seo9K0KGveiDMBeLZ85PHeFRCQbbmyijtCC1+ohWs
- S4mG8vMZNYGax/xX5vO98NzecwrUVBspBL5etSDJqRD3gUidxiuXUDkg5ECTDkjHxY04NcQFR4n
- MAkhSXJJUkI8PkaxpfVnGeHdMyIhhJ160Rd909dCmi6r/iNMgpppD7HpCuCrT4A87ZSG8uDvvBF
- 0GJ0I9+uEuIXdW+l4d5bu18LuiBQlUtJKUaAoSLvyFsexcIXBXTEov2VHlES4WSs0ug34cuWVHg
- vX95Y3WdPgLHFFRtameTEE6mwIw2KBA==
-X-Received: by 2002:a17:906:390c:b0:c51:214f:760 with SMTP id
- a640c23a62f3a-c513a9aa575mr1848009366b.33.1796040237911; 
- Mon, 30 Nov 2026 04:03:57 -0800 (PST)
+ bh=YwmCR5qGpd9eSc5oPytQ8GmAFJXtxRS3EOjjJx9sbmQ=;
+ b=PDVpYZpbrWlF709zHUr41ttPturigtcsf+TY/TvwqpqMB66CsZb2Hovq76UwX4Nd/u
+ keIOdKxjY9StJR4TKr6uVSgJz+H7x3A25E5RKR8bH+O9cW6CAayj4rJLyilqKysB+tDX
+ 7KWlvFnRfbmRPudQ3hsfpG+V7bzOTzUk5BwnR8q7iffJWyJUx1JKrNBNhcam6I4ZkCdI
+ 8XMDk5C9Zzg1mw2zWwTyhOUuay5Dy9ttL8/YOg41NQ+LUkYMPeot32PPWrI/rjjNwFqs
+ uSLnD6aWdUTCTQSxIFQDxDqXIl4Z+BW5VlXa2AbHhBpWkIhY3R+cJ+CbAUkgTa4WKODD
+ dXLg==
+X-Gm-Message-State: APuU4Z/X15yao/8lJv0JhZe4KymG6Ocf8ANlHP4mCD0tDF/hKYYqQpZH
+ L8CCdsF6zOr0aYRKS/HsETrKPdiUVDe9xX1zgqeQHwnlIvqp5DNv8lqEj8Xpww==
+X-Gm-Gg: AZFdTZcc/GhEdO2R1JNfRU4D3x9o/kxuB7OmUP9cJUVtgLoJtMo36eEnywjxofROzaM
+ WJjm3XZ83bQDONSLNtzn7o1ZL1xH1u3y4WGJYsgqzMUyNHY160bpRWRsIBx2UO0gzbxyHw4sVG6
+ e+i/l+U1Zu1U7XJP2IUS/xz2QbOHsCtLvvjRRZAoFU5U9Zszzuq8BPOTrw9dgbGStYYZGARnkeE
+ rANpomdAYFnvLAP9mSeuQ6ca3lrmbV/t6rS7eRhcADB7RIrgmPpXrEXRvGQMX2rolMNMme1PKE3
+ yqQUL2j4bapDjooW71QBfwnPaMNWfz2SgvoYYVFQioxEI7mdRoWE6cHNJhZ2x3mFpwU3Tt1Lj/k
+ sNCcHwuKLv53UFrLDdG4weby00GwZ8+Ow5qpurRaqj51jkShO90y01j0u/4EOIOwh6yUOL/MflA
+ J/f4bwFg5rZwH2jCnC03JiNU0+SFgnLCofQT4NZBSXHJ78/6z7IhOQtKpHUmRPA5iYmM4xyrejq
+ zCgyIkaCUMBrDpJF15NeD9CiRjxRiGBeVOupbn8gmkCfdRWnoXutduLMYlCuRh1drgqjDlLNzhc
+ Iqga9PjNPpF7MbOrW9bpCssfgOYynGVPNtTpEtmRM+QEv9ruYdJTxrsQs1qyD9oTpUeyvf+YVJS
+ XMRkW4jHI
+X-Received: by 2002:a17:906:1b15:b0:c40:6ed9:b962 with SMTP id
+ a640c23a62f3a-c513a9ab46cmr2044508066b.26.1796040240410; 
+ Mon, 30 Nov 2026 04:04:00 -0800 (PST)
 Received: from development2.visionsystems.local (mail.visionsystems.de.
  [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c513aea8063sm1140139566b.45.2026.11.30.04.03.57
+ a640c23a62f3a-c513aea8063sm1140139566b.45.2026.11.30.04.03.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 04:03:57 -0800 (PST)
+ Mon, 30 Nov 2026 04:03:59 -0800 (PST)
+From: Yegor Yefremov <yegorslists@googlemail.com>
 To: buildroot@buildroot.org
-Date: Mon, 30 Nov 2026 13:03:52 +0100
-Message-Id: <20261130120355.2640326-2-yegorslists@googlemail.com>
+Date: Mon, 30 Nov 2026 13:03:55 +0100
+Message-Id: <20261130120355.2640326-5-yegorslists@googlemail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130120355.2640326-1-yegorslists@googlemail.com>
 References: <20261130120355.2640326-1-yegorslists@googlemail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 1/4] package/mtd: fix mkfs.ubifs/fsck.ubifs
- build with uClibc-ng
+Subject: [Buildroot] [PATCH v2 4/4] package/mtd: fix ubihealthd build with
+ glibc < 2.25
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,900 +150,109 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
-Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
 Cc: Brandon Maier <brandon.maier@collins.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtd-utils 2.3.x defines __unused as a macro in
-ubifs-utils/common/compiler_attributes.h before including the system
-headers. uClibc-ng uses __unused as a member name of its FILE structure,
-so the UBIFS utils fail to build:
+ubihealthd uses getrandom() from <sys/random.h>, which glibc only has
+since version 2.25, so the build fails with older toolchains:
 
-  In file included from .../usr/include/stdio.h:71,
-                   from ubifs-utils/common/defs.h:10,
-                   from ubifs-utils/common/kmem.c:9:
-  .../usr/include/bits/uClibc_stdio.h:149:23: error: expected identifier or '(' before ';' token
+  ubi-utils/ubihealthd.c:15:24: fatal error: sys/random.h: No such file or directory
 
-Add a patch, sent upstream, that renames the macro to __always_unused.
+Add a patch, sent upstream, that calls the getrandom syscall directly in
+this case. The option already depends on kernel headers >= 3.17 for this
+syscall.
 
-This issue has been present since commit 1124bc4b836a ("package/mtd:
-bump to version 2.3.1"), as 2.2.1 did not define __unused. It therefore
-affects 2026.05 and later, and the 2026.05.x and 2026.08.x branches.
+This issue has been present since commit 77a0167155c3 ("package/mtd:
+add BR2_PACKAGE_MTD_UBIHEALTHD option"), which only depends on the
+kernel headers version. Until mtd-utils 2.1.x, configure skipped
+ubihealthd without <sys/random.h>, so the target installation failed;
+since the bump to 2.2.0 in commit 6c8a7a7bc92f ("package/mtd: bump to
+version 2.2.0"), the build fails. It therefore affects 2021.08 and
+later, and all maintained branches.
 
-Fixes:
-https://autobuild.buildroot.org/results/5ced434e735e0028537796ce14a009181144ad16
-
-Fixes: 1124bc4b836a0f16ce46088f0dd7e595a4d1b2ab ("package/mtd: bump to version 2.3.1")
+Fixes: 77a0167155c34379079662197874a5f38d49ade8 ("package/mtd: add BR2_PACKAGE_MTD_UBIHEALTHD option")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
 Changes v1 -> v2:
-- Sent as part of this series.
-- Added the autobuilder failure to the commit message.
+- New in this series.
 
- ...s-rename-__unused-to-__always_unused.patch | 847 ++++++++++++++++++
- 1 file changed, 847 insertions(+)
- create mode 100644 package/mtd/0002-ubifs-utils-rename-__unused-to-__always_unused.patch
+ ...d-fall-back-to-the-getrandom-syscall.patch | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 package/mtd/0005-ubihealthd-fall-back-to-the-getrandom-syscall.patch
 
-diff --git a/package/mtd/0002-ubifs-utils-rename-__unused-to-__always_unused.patch b/package/mtd/0002-ubifs-utils-rename-__unused-to-__always_unused.patch
+diff --git a/package/mtd/0005-ubihealthd-fall-back-to-the-getrandom-syscall.patch b/package/mtd/0005-ubihealthd-fall-back-to-the-getrandom-syscall.patch
 new file mode 100644
-index 0000000000..0a12eaac65
+index 0000000000..7e34f31574
 --- /dev/null
-+++ b/package/mtd/0002-ubifs-utils-rename-__unused-to-__always_unused.patch
-@@ -0,0 +1,847 @@
-+From 499faf58c96a5f3376ebe56968f755442a4e7b1c Mon Sep 17 00:00:00 2001
++++ b/package/mtd/0005-ubihealthd-fall-back-to-the-getrandom-syscall.patch
+@@ -0,0 +1,60 @@
++From 0aed19636e5924a8d4f15ab7e90fdf6e1c1cf608 Mon Sep 17 00:00:00 2001
 +From: Yegor Yefremov <yegorslists@googlemail.com>
-+Date: Fri, 27 Nov 2026 22:46:33 +0100
-+Subject: [PATCH] ubifs-utils: rename __unused to __always_unused
++Date: Mon, 30 Nov 2026 12:40:44 +0100
++Subject: [PATCH] ubihealthd: fall back to the getrandom syscall
 +
-+__unused is not a reserved name for the application: C libraries and
-+kernel headers use it as a struct member name, e.g. uClibc-ng's FILE
-+structure in <bits/uClibc_stdio.h>, or struct __sysctl_args in
-+<linux/sysctl.h>. As compiler_attributes.h defines __unused as a macro
-+before the system headers are included, the build of mkfs.ubifs and
-+fsck.ubifs fails with uClibc-ng:
++C libraries without a getrandom() wrapper, e.g. glibc < 2.25, don't
++have <sys/random.h>, so the build of ubihealthd fails:
 +
-+  In file included from .../usr/include/stdio.h:71,
-+                   from ubifs-utils/common/defs.h:10,
-+                   from ubifs-utils/common/kmem.c:9:
-+  .../usr/include/bits/uClibc_stdio.h:149:23: error: expected identifier or '(' before ';' token
-+    149 |         void *__unused;                         /* Placeholder for codeset binding. */
++  ubi-utils/ubihealthd.c:15:24: fatal error: sys/random.h: No such file or directory
 +
-+Use the kernel's __always_unused name instead, as ubi-utils already did
-+for the same reason in commit e87f5a127d86 ("ubi-utils: do not interfer
-+with system namespace").
++Commit 1312aedbe0a3 ("ubihealthd: Build only if sys/random.h is
++present") made ubihealthd optional in that case, but since the
++rework of the configure switches, configure only warns about the
++missing header and builds ubihealthd anyway.
 +
-+Fixes: 50f9259befe1 ("ubifs-utils: Add compiler attributes implementations")
-+Upstream: https://lists.infradead.org/pipermail/linux-mtd/2026-November/117810.html
++As the kernel has provided the getrandom syscall since 3.17, call it
++directly if <sys/random.h> is missing, instead of dropping ubihealthd.
++
++Fixes: edc83b61745e ("Unify handling of configure switches")
++Upstream: https://lists.infradead.org/pipermail/linux-mtd/2026-November/117833.html
 +Assisted-by: Claude:claude-opus-5-5
 +Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 +---
-+ ubifs-utils/common/compiler_attributes.h |  2 +-
-+ ubifs-utils/common/kmem.c                |  2 +-
-+ ubifs-utils/common/sign.c                |  2 +-
-+ ubifs-utils/fsck.ubifs/check_files.c     |  2 +-
-+ ubifs-utils/fsck.ubifs/fsck.ubifs.c      |  2 +-
-+ ubifs-utils/fsck.ubifs/rebuild_fs.c      |  2 +-
-+ ubifs-utils/libubifs/auth.c              | 10 +--
-+ ubifs-utils/libubifs/budget.c            |  2 +-
-+ ubifs-utils/libubifs/commit.c            |  2 +-
-+ ubifs-utils/libubifs/debug.c             |  4 +-
-+ ubifs-utils/libubifs/debug.h             | 78 +++++++++++-----------
-+ ubifs-utils/libubifs/io.c                |  2 +-
-+ ubifs-utils/libubifs/key.h               | 42 ++++++------
-+ ubifs-utils/libubifs/log.c               |  2 +-
-+ ubifs-utils/libubifs/lprops.c            |  4 +-
-+ ubifs-utils/libubifs/lpt_commit.c        |  4 +-
-+ ubifs-utils/libubifs/master.c            |  8 +--
-+ ubifs-utils/libubifs/misc.h              |  2 +-
-+ ubifs-utils/libubifs/orphan.c            |  2 +-
-+ ubifs-utils/libubifs/recovery.c          |  2 +-
-+ ubifs-utils/libubifs/replay.c            |  4 +-
-+ ubifs-utils/libubifs/sb.c                |  2 +-
-+ ubifs-utils/libubifs/ubifs.h             | 84 ++++++++++++------------
-+ 23 files changed, 133 insertions(+), 133 deletions(-)
++ ubi-utils/ubihealthd.c | 12 ++++++++++++
++ 1 file changed, 12 insertions(+)
 +
-+diff --git a/ubifs-utils/common/compiler_attributes.h b/ubifs-utils/common/compiler_attributes.h
-+index bb65d3a..ebce21d 100644
-+--- a/ubifs-utils/common/compiler_attributes.h
-++++ b/ubifs-utils/common/compiler_attributes.h
-+@@ -8,7 +8,7 @@
-+ #endif
-+ 
-+ #define __packed	__attribute__((__packed__))
-+-#define __unused	__attribute__((__unused__))
-++#define __always_unused	__attribute__((__unused__))
-+ #define __const		__attribute__((__const__))
-+ #define __must_check    __attribute__((__warn_unused_result__))
-+ #ifndef __force
-+diff --git a/ubifs-utils/common/kmem.c b/ubifs-utils/common/kmem.c
-+index e926a13..dd8fde3 100644
-+--- a/ubifs-utils/common/kmem.c
-++++ b/ubifs-utils/common/kmem.c
-+@@ -35,7 +35,7 @@ void *kmalloc(size_t size, gfp_t flags)
-+ 	return kmem_alloc(size);
++diff --git a/ubi-utils/ubihealthd.c b/ubi-utils/ubihealthd.c
++index 27799f7..f8dd894 100644
++--- a/ubi-utils/ubihealthd.c
+++++ b/ubi-utils/ubihealthd.c
++@@ -12,7 +12,11 @@
++ #include <string.h>
++ #include <sys/ioctl.h>
++ #include <syslog.h>
+++#ifdef HAVE_SYS_RANDOM_H
++ #include <sys/random.h>
+++#else
+++#include <sys/syscall.h>
+++#endif
++ #include <sys/signalfd.h>
++ #include <sys/stat.h>
++ #include <sys/timerfd.h>
++@@ -206,6 +210,14 @@ static int get_peb_count(void)
++ 	return dev_info.total_lebs;
 + }
 + 
-+-void *krealloc(void *ptr, size_t new_size, __unused gfp_t flags)
-++void *krealloc(void *ptr, size_t new_size, __always_unused gfp_t flags)
+++#ifndef HAVE_SYS_RANDOM_H
+++/* C libraries without getrandom(), e.g. glibc < 2.25 */
+++static ssize_t getrandom(void *buf, size_t buflen, unsigned int flags)
+++{
+++	return syscall(__NR_getrandom, buf, buflen, flags);
+++}
+++#endif
+++
++ static void init_prng(void)
 + {
-+ 	ptr = realloc(ptr, new_size);
-+ 	if (ptr == NULL)
-+diff --git a/ubifs-utils/common/sign.c b/ubifs-utils/common/sign.c
-+index 5f94c0a..a70a541 100644
-+--- a/ubifs-utils/common/sign.c
-++++ b/ubifs-utils/common/sign.c
-+@@ -115,7 +115,7 @@ static void drain_openssl_errors(void)
-+ 
-+ static const char *key_pass;
-+ 
-+-static int pem_pw_cb(char *buf, int len, __unused int w, __unused void *v)
-++static int pem_pw_cb(char *buf, int len, __always_unused int w, __always_unused void *v)
-+ {
-+ 	int pwlen;
-+ 
-+diff --git a/ubifs-utils/fsck.ubifs/check_files.c b/ubifs-utils/fsck.ubifs/check_files.c
-+index 615f6bc..21dcf5a 100644
-+--- a/ubifs-utils/fsck.ubifs/check_files.c
-++++ b/ubifs-utils/fsck.ubifs/check_files.c
-+@@ -208,7 +208,7 @@ out:
-+ }
-+ 
-+ static int check_znode(struct ubifs_info *c, struct ubifs_znode *znode,
-+-		       __unused void *priv)
-++		       __always_unused void *priv)
-+ {
-+ 	int err;
-+ 	const struct ubifs_zbranch *zbr;
-+diff --git a/ubifs-utils/fsck.ubifs/fsck.ubifs.c b/ubifs-utils/fsck.ubifs/fsck.ubifs.c
-+index 6ca0b57..e8299cc 100644
-+--- a/ubifs-utils/fsck.ubifs/fsck.ubifs.c
-++++ b/ubifs-utils/fsck.ubifs/fsck.ubifs.c
-+@@ -163,7 +163,7 @@ static void exit_callback(void)
-+ 		log_out(c, "FSCK success!");
-+ }
-+ 
-+-static void fsck_assert_failed(__unused const struct ubifs_info *c)
-++static void fsck_assert_failed(__always_unused const struct ubifs_info *c)
-+ {
-+ 	exit_code |= FSCK_ERROR;
-+ 	exit(exit_code);
-+diff --git a/ubifs-utils/fsck.ubifs/rebuild_fs.c b/ubifs-utils/fsck.ubifs/rebuild_fs.c
-+index b399b3e..b3ff893 100644
-+--- a/ubifs-utils/fsck.ubifs/rebuild_fs.c
-++++ b/ubifs-utils/fsck.ubifs/rebuild_fs.c
-+@@ -1223,7 +1223,7 @@ out_idx_list:
-+ }
-+ 
-+ static int calculate_lp(struct ubifs_info *c, int index, int *free, int *dirty,
-+-			__unused int *is_idx)
-++			__always_unused int *is_idx)
-+ {
-+ 	if (!test_bit(index, FSCK(c)->used_lebs) ||
-+ 	    c->gc_lnum == index + c->main_first) {
-+diff --git a/ubifs-utils/libubifs/auth.c b/ubifs-utils/libubifs/auth.c
-+index fab1dba..9e322f4 100644
-+--- a/ubifs-utils/libubifs/auth.c
-++++ b/ubifs-utils/libubifs/auth.c
-+@@ -15,7 +15,7 @@
-+ #include "defs.h"
-+ 
-+ int ubifs_shash_init(const struct ubifs_info *c,
-+-		     __unused struct shash_desc *desc)
-++		     __always_unused struct shash_desc *desc)
-+ {
-+ 	if (ubifs_authenticated(c))
-+ 		return hash_digest_init();
-+@@ -24,7 +24,7 @@ int ubifs_shash_init(const struct ubifs_info *c,
-+ }
-+ 
-+ int ubifs_shash_update(const struct ubifs_info *c,
-+-		       __unused struct shash_desc *desc,
-++		       __always_unused struct shash_desc *desc,
-+ 		       const void *buf, unsigned int len)
-+ {
-+ 	int err = 0;
-+@@ -39,7 +39,7 @@ int ubifs_shash_update(const struct ubifs_info *c,
-+ }
-+ 
-+ int ubifs_shash_final(const struct ubifs_info *c,
-+-		      __unused struct shash_desc *desc, u8 *out)
-++		      __always_unused struct shash_desc *desc, u8 *out)
-+ {
-+ 	return ubifs_authenticated(c) ? hash_digest_final(out) : 0;
-+ }
-+@@ -63,7 +63,7 @@ struct shash_desc *ubifs_hash_get_desc(const struct ubifs_info *c)
-+  *
-+  * Returns 0 for success or a negative error code otherwise.
-+  */
-+-int __ubifs_node_calc_hash(__unused const struct ubifs_info *c,
-++int __ubifs_node_calc_hash(__always_unused const struct ubifs_info *c,
-+ 			   const void *node, u8 *hash)
-+ {
-+ 	const struct ubifs_ch *ch = node;
-+@@ -169,7 +169,7 @@ int ubifs_init_authentication(struct ubifs_info *c)
-+ 	return 0;
-+ }
-+ 
-+-void __ubifs_exit_authentication(__unused struct ubifs_info *c)
-++void __ubifs_exit_authentication(__always_unused struct ubifs_info *c)
-+ {
-+ 	exit_authentication();
-+ }
-+diff --git a/ubifs-utils/libubifs/budget.c b/ubifs-utils/libubifs/budget.c
-+index 5550c9a..7e7d851 100644
-+--- a/ubifs-utils/libubifs/budget.c
-++++ b/ubifs-utils/libubifs/budget.c
-+@@ -198,7 +198,7 @@ long long ubifs_calc_available(const struct ubifs_info *c, int min_idx_lebs)
-+  * This function checks whether current user is allowed to use reserved pool.
-+  * Returns %1  current user is allowed to use reserved pool and %0 otherwise.
-+  */
-+-static int can_use_rp(__unused struct ubifs_info *c)
-++static int can_use_rp(__always_unused struct ubifs_info *c)
-+ {
-+ 	/* Fsck can always use reserved pool. */
-+ 	return c->program_type == FSCK_PROGRAM_TYPE;
-+diff --git a/ubifs-utils/libubifs/commit.c b/ubifs-utils/libubifs/commit.c
-+index f3b6113..1a3c2cc 100644
-+--- a/ubifs-utils/libubifs/commit.c
-++++ b/ubifs-utils/libubifs/commit.c
-+@@ -271,7 +271,7 @@ void ubifs_commit_required(struct ubifs_info *c)
-+  * This function is called if the journal is full enough to make a commit
-+  * worthwhile, so background thread is kicked to start it.
-+  */
-+-void ubifs_request_bg_commit(__unused struct ubifs_info *c)
-++void ubifs_request_bg_commit(__always_unused struct ubifs_info *c)
-+ {
-+ }
-+ 
-+diff --git a/ubifs-utils/libubifs/debug.c b/ubifs-utils/libubifs/debug.c
-+index 836cbc7..bffa891 100644
-+--- a/ubifs-utils/libubifs/debug.c
-++++ b/ubifs-utils/libubifs/debug.c
-+@@ -824,7 +824,7 @@ void ubifs_dump_znode(const struct ubifs_info *c,
-+ 	spin_unlock(&dbg_lock);
-+ }
-+ 
-+-void ubifs_dump_heap(__unused struct ubifs_info *c, struct ubifs_lpt_heap *heap,
-++void ubifs_dump_heap(__always_unused struct ubifs_info *c, struct ubifs_lpt_heap *heap,
-+ 		     int cat)
-+ {
-+ 	int i;
-+@@ -841,7 +841,7 @@ void ubifs_dump_heap(__unused struct ubifs_info *c, struct ubifs_lpt_heap *heap,
-+ 	pr_err("(pid %d) finish dumping heap\n", getpid());
-+ }
-+ 
-+-void ubifs_dump_pnode(__unused struct ubifs_info *c, struct ubifs_pnode *pnode,
-++void ubifs_dump_pnode(__always_unused struct ubifs_info *c, struct ubifs_pnode *pnode,
-+ 		      struct ubifs_nnode *parent, int iip)
-+ {
-+ 	int i;
-+diff --git a/ubifs-utils/libubifs/debug.h b/ubifs-utils/libubifs/debug.h
-+index c4aa59d..b2b66c3 100644
-+--- a/ubifs-utils/libubifs/debug.h
-++++ b/ubifs-utils/libubifs/debug.h
-+@@ -80,7 +80,7 @@ void ubifs_assert_failed(struct ubifs_info *c, const char *expr,
-+ /* Additional fsck messages */
-+ #define dbg_fsck(fmt, ...) ubifs_dbg_msg("fsck", fmt, ##__VA_ARGS__)
-+ 
-+-static inline int dbg_is_chk_index(__unused const struct ubifs_info *c)
-++static inline int dbg_is_chk_index(__always_unused const struct ubifs_info *c)
-+ { return 0; }
-+ 
-+ /* Dump functions */
-+@@ -116,53 +116,53 @@ int dbg_walk_index(struct ubifs_info *c, dbg_leaf_callback leaf_cb,
-+ int add_size(struct ubifs_info *c, struct ubifs_znode *znode, void *priv);
-+ 
-+ /* Checking functions */
-+-static inline void dbg_save_space_info(__unused struct ubifs_info *c) {}
-+-static inline int dbg_check_space_info(__unused struct ubifs_info *c)
-++static inline void dbg_save_space_info(__always_unused struct ubifs_info *c) {}
-++static inline int dbg_check_space_info(__always_unused struct ubifs_info *c)
-+ { return 0; }
-+-static inline int dbg_check_lprops(__unused struct ubifs_info *c) { return 0; }
-+-static inline int dbg_old_index_check_init(__unused struct ubifs_info *c,
-+-					   __unused struct ubifs_zbranch *zroot)
-++static inline int dbg_check_lprops(__always_unused struct ubifs_info *c) { return 0; }
-++static inline int dbg_old_index_check_init(__always_unused struct ubifs_info *c,
-++					   __always_unused struct ubifs_zbranch *zroot)
-+ { return 0; }
-+-static inline int dbg_check_old_index(__unused struct ubifs_info *c,
-+-				      __unused struct ubifs_zbranch *zroot)
-++static inline int dbg_check_old_index(__always_unused struct ubifs_info *c,
-++				      __always_unused struct ubifs_zbranch *zroot)
-+ { return 0; }
-+-static inline int dbg_check_cats(__unused struct ubifs_info *c) { return 0; }
-+-static inline int dbg_check_ltab(__unused struct ubifs_info *c) { return 0; }
-+-static inline int dbg_chk_lpt_free_spc(__unused struct ubifs_info *c)
-++static inline int dbg_check_cats(__always_unused struct ubifs_info *c) { return 0; }
-++static inline int dbg_check_ltab(__always_unused struct ubifs_info *c) { return 0; }
-++static inline int dbg_chk_lpt_free_spc(__always_unused struct ubifs_info *c)
-+ { return 0; }
-+-static inline int dbg_chk_lpt_sz(__unused struct ubifs_info *c,
-+-				 __unused int action, __unused int len)
-++static inline int dbg_chk_lpt_sz(__always_unused struct ubifs_info *c,
-++				 __always_unused int action, __always_unused int len)
-+ { return 0; }
-+-static inline int dbg_check_tnc(__unused struct ubifs_info *c,
-+-				__unused int extra) { return 0; }
-+-static inline int dbg_check_idx_size(__unused struct ubifs_info *c,
-+-				     __unused long long idx_size) { return 0; }
-+-static inline int dbg_check_filesystem(__unused struct ubifs_info *c)
-++static inline int dbg_check_tnc(__always_unused struct ubifs_info *c,
-++				__always_unused int extra) { return 0; }
-++static inline int dbg_check_idx_size(__always_unused struct ubifs_info *c,
-++				     __always_unused long long idx_size) { return 0; }
-++static inline int dbg_check_filesystem(__always_unused struct ubifs_info *c)
-+ { return 0; }
-+-static inline void dbg_check_heap(__unused struct ubifs_info *c,
-+-				  __unused struct ubifs_lpt_heap *heap,
-+-				  __unused int cat,
-+-				  __unused int add_pos) {}
-+-static inline int dbg_check_lpt_nodes(__unused struct ubifs_info *c,
-+-				      __unused struct ubifs_cnode *cnode,
-+-				      __unused int row,
-+-				      __unused int col) { return 0; }
-+-static inline int dbg_check_data_nodes_order(__unused struct ubifs_info *c,
-+-					     __unused struct list_head *head)
-++static inline void dbg_check_heap(__always_unused struct ubifs_info *c,
-++				  __always_unused struct ubifs_lpt_heap *heap,
-++				  __always_unused int cat,
-++				  __always_unused int add_pos) {}
-++static inline int dbg_check_lpt_nodes(__always_unused struct ubifs_info *c,
-++				      __always_unused struct ubifs_cnode *cnode,
-++				      __always_unused int row,
-++				      __always_unused int col) { return 0; }
-++static inline int dbg_check_data_nodes_order(__always_unused struct ubifs_info *c,
-++					     __always_unused struct list_head *head)
-+ { return 0; }
-+-static inline int dbg_check_nondata_nodes_order(__unused struct ubifs_info *c,
-+-						__unused struct list_head *head)
-++static inline int dbg_check_nondata_nodes_order(__always_unused struct ubifs_info *c,
-++						__always_unused struct list_head *head)
-+ { return 0; }
-+-static inline int dbg_leb_write(__unused struct ubifs_info *c,
-+-				__unused int lnum, __unused const void *buf,
-+-				__unused int offs, __unused int len)
-++static inline int dbg_leb_write(__always_unused struct ubifs_info *c,
-++				__always_unused int lnum, __always_unused const void *buf,
-++				__always_unused int offs, __always_unused int len)
-+ { return 0; }
-+-static inline int dbg_leb_change(__unused struct ubifs_info *c,
-+-				 __unused int lnum, __unused const void *buf,
-+-				 __unused int len) { return 0; }
-+-static inline int dbg_leb_unmap(__unused struct ubifs_info *c,
-+-				__unused int lnum) { return 0; }
-+-static inline int dbg_leb_map(__unused struct ubifs_info *c, __unused int lnum)
-++static inline int dbg_leb_change(__always_unused struct ubifs_info *c,
-++				 __always_unused int lnum, __always_unused const void *buf,
-++				 __always_unused int len) { return 0; }
-++static inline int dbg_leb_unmap(__always_unused struct ubifs_info *c,
-++				__always_unused int lnum) { return 0; }
-++static inline int dbg_leb_map(__always_unused struct ubifs_info *c, __always_unused int lnum)
-+ { return 0; }
-+ 
-+ extern void print_hex_dump(const char *prefix_str,
-+diff --git a/ubifs-utils/libubifs/io.c b/ubifs-utils/libubifs/io.c
-+index b6fb331..84293bc 100644
-+--- a/ubifs-utils/libubifs/io.c
-++++ b/ubifs-utils/libubifs/io.c
-+@@ -423,7 +423,7 @@ void ubifs_init_node(struct ubifs_info *c, void *node, int len, int pad)
-+ 	}
-+ }
-+ 
-+-void ubifs_crc_node(__unused struct ubifs_info *c, void *node, int len)
-++void ubifs_crc_node(__always_unused struct ubifs_info *c, void *node, int len)
-+ {
-+ 	struct ubifs_ch *ch = node;
-+ 	uint32_t crc;
-+diff --git a/ubifs-utils/libubifs/key.h b/ubifs-utils/libubifs/key.h
-+index 0a35c6b..ec77ff8 100644
-+--- a/ubifs-utils/libubifs/key.h
-++++ b/ubifs-utils/libubifs/key.h
-+@@ -87,7 +87,7 @@ static inline uint32_t key_test_hash(const char *str, int len)
-+  * @key: key to initialize
-+  * @inum: inode number
-+  */
-+-static inline void ino_key_init(__unused const struct ubifs_info *c,
-++static inline void ino_key_init(__always_unused const struct ubifs_info *c,
-+ 				union ubifs_key *key, ino_t inum)
-+ {
-+ 	key->u32[0] = inum;
-+@@ -100,7 +100,7 @@ static inline void ino_key_init(__unused const struct ubifs_info *c,
-+  * @k: key to initialize
-+  * @inum: inode number
-+  */
-+-static inline void ino_key_init_flash(__unused const struct ubifs_info *c,
-++static inline void ino_key_init_flash(__always_unused const struct ubifs_info *c,
-+ 				      void *k, ino_t inum)
-+ {
-+ 	union ubifs_key *key = k;
-+@@ -116,7 +116,7 @@ static inline void ino_key_init_flash(__unused const struct ubifs_info *c,
-+  * @key: key to initialize
-+  * @inum: inode number
-+  */
-+-static inline void lowest_ino_key(__unused const struct ubifs_info *c,
-++static inline void lowest_ino_key(__always_unused const struct ubifs_info *c,
-+ 				  union ubifs_key *key, ino_t inum)
-+ {
-+ 	key->u32[0] = inum;
-+@@ -129,7 +129,7 @@ static inline void lowest_ino_key(__unused const struct ubifs_info *c,
-+  * @key: key to initialize
-+  * @inum: inode number
-+  */
-+-static inline void highest_ino_key(__unused const struct ubifs_info *c,
-++static inline void highest_ino_key(__always_unused const struct ubifs_info *c,
-+ 				   union ubifs_key *key, ino_t inum)
-+ {
-+ 	key->u32[0] = inum;
-+@@ -195,7 +195,7 @@ static inline void xent_key_init(const struct ubifs_info *c,
-+  * @key: where to store the lowest key
-+  * @inum: host inode number
-+  */
-+-static inline void lowest_xent_key(__unused const struct ubifs_info *c,
-++static inline void lowest_xent_key(__always_unused const struct ubifs_info *c,
-+ 				   union ubifs_key *key, ino_t inum)
-+ {
-+ 	key->u32[0] = inum;
-+@@ -239,7 +239,7 @@ static inline void highest_data_key(const struct ubifs_info *c,
-+  * Note, UBIFS does not have truncation keys on the media and this function is
-+  * only used for purposes of replay.
-+  */
-+-static inline void trun_key_init(__unused const struct ubifs_info *c,
-++static inline void trun_key_init(__always_unused const struct ubifs_info *c,
-+ 				 union ubifs_key *key, ino_t inum)
-+ {
-+ 	key->u32[0] = inum;
-+@@ -253,7 +253,7 @@ static inline void trun_key_init(__unused const struct ubifs_info *c,
-+  *
-+  * This is a helper function which marks a @key object as invalid.
-+  */
-+-static inline void invalid_key_init(__unused const struct ubifs_info *c,
-++static inline void invalid_key_init(__always_unused const struct ubifs_info *c,
-+ 				    union ubifs_key *key)
-+ {
-+ 	key->u32[0] = 0xDEADBEAF;
-+@@ -265,7 +265,7 @@ static inline void invalid_key_init(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @key: key to get type of
-+  */
-+-static inline int key_type(__unused const struct ubifs_info *c,
-++static inline int key_type(__always_unused const struct ubifs_info *c,
-+ 			   const union ubifs_key *key)
-+ {
-+ 	return key->u32[1] >> UBIFS_S_KEY_BLOCK_BITS;
-+@@ -276,7 +276,7 @@ static inline int key_type(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @k: key to get type of
-+  */
-+-static inline int key_type_flash(__unused const struct ubifs_info *c,
-++static inline int key_type_flash(__always_unused const struct ubifs_info *c,
-+ 				 const void *k)
-+ {
-+ 	const union ubifs_key *key = k;
-+@@ -289,7 +289,7 @@ static inline int key_type_flash(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @k: key to fetch inode number from
-+  */
-+-static inline ino_t key_inum(__unused const struct ubifs_info *c, const void *k)
-++static inline ino_t key_inum(__always_unused const struct ubifs_info *c, const void *k)
-+ {
-+ 	const union ubifs_key *key = k;
-+ 
-+@@ -301,7 +301,7 @@ static inline ino_t key_inum(__unused const struct ubifs_info *c, const void *k)
-+  * @c: UBIFS file-system description object
-+  * @k: key to fetch inode number from
-+  */
-+-static inline ino_t key_inum_flash(__unused const struct ubifs_info *c,
-++static inline ino_t key_inum_flash(__always_unused const struct ubifs_info *c,
-+ 				   const void *k)
-+ {
-+ 	const union ubifs_key *key = k;
-+@@ -314,7 +314,7 @@ static inline ino_t key_inum_flash(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @key: the key to get hash from
-+  */
-+-static inline uint32_t key_hash(__unused const struct ubifs_info *c,
-++static inline uint32_t key_hash(__always_unused const struct ubifs_info *c,
-+ 				const union ubifs_key *key)
-+ {
-+ 	return key->u32[1] & UBIFS_S_KEY_HASH_MASK;
-+@@ -325,7 +325,7 @@ static inline uint32_t key_hash(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @k: the key to get hash from
-+  */
-+-static inline uint32_t key_hash_flash(__unused const struct ubifs_info *c,
-++static inline uint32_t key_hash_flash(__always_unused const struct ubifs_info *c,
-+ 				      const void *k)
-+ {
-+ 	const union ubifs_key *key = k;
-+@@ -338,7 +338,7 @@ static inline uint32_t key_hash_flash(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @key: the key to get the block number from
-+  */
-+-static inline unsigned int key_block(__unused const struct ubifs_info *c,
-++static inline unsigned int key_block(__always_unused const struct ubifs_info *c,
-+ 				     const union ubifs_key *key)
-+ {
-+ 	return key->u32[1] & UBIFS_S_KEY_BLOCK_MASK;
-+@@ -349,7 +349,7 @@ static inline unsigned int key_block(__unused const struct ubifs_info *c,
-+  * @c: UBIFS file-system description object
-+  * @k: the key to get the block number from
-+  */
-+-static inline unsigned int key_block_flash(__unused const struct ubifs_info *c,
-++static inline unsigned int key_block_flash(__always_unused const struct ubifs_info *c,
-+ 					   const void *k)
-+ {
-+ 	const union ubifs_key *key = k;
-+@@ -363,7 +363,7 @@ static inline unsigned int key_block_flash(__unused const struct ubifs_info *c,
-+  * @from: the key to transform
-+  * @to: the key to store the result
-+  */
-+-static inline void key_read(__unused const struct ubifs_info *c,
-++static inline void key_read(__always_unused const struct ubifs_info *c,
-+ 			    const void *from, union ubifs_key *to)
-+ {
-+ 	const union ubifs_key *f = from;
-+@@ -378,7 +378,7 @@ static inline void key_read(__unused const struct ubifs_info *c,
-+  * @from: the key to transform
-+  * @to: the key to store the result
-+  */
-+-static inline void key_write(__unused const struct ubifs_info *c,
-++static inline void key_write(__always_unused const struct ubifs_info *c,
-+ 			     const union ubifs_key *from, void *to)
-+ {
-+ 	union ubifs_key *t = to;
-+@@ -394,7 +394,7 @@ static inline void key_write(__unused const struct ubifs_info *c,
-+  * @from: the key to transform
-+  * @to: the key to store the result
-+  */
-+-static inline void key_write_idx(__unused const struct ubifs_info *c,
-++static inline void key_write_idx(__always_unused const struct ubifs_info *c,
-+ 				 const union ubifs_key *from, void *to)
-+ {
-+ 	union ubifs_key *t = to;
-+@@ -409,7 +409,7 @@ static inline void key_write_idx(__unused const struct ubifs_info *c,
-+  * @from: the key to copy from
-+  * @to: the key to copy to
-+  */
-+-static inline void key_copy(__unused const struct ubifs_info *c,
-++static inline void key_copy(__always_unused const struct ubifs_info *c,
-+ 			    const union ubifs_key *from, union ubifs_key *to)
-+ {
-+ 	to->u64[0] = from->u64[0];
-+@@ -424,7 +424,7 @@ static inline void key_copy(__unused const struct ubifs_info *c,
-+  * This function compares 2 keys and returns %-1 if @key1 is less than
-+  * @key2, %0 if the keys are equivalent and %1 if @key1 is greater than @key2.
-+  */
-+-static inline int keys_cmp(__unused const struct ubifs_info *c,
-++static inline int keys_cmp(__always_unused const struct ubifs_info *c,
-+ 			   const union ubifs_key *key1,
-+ 			   const union ubifs_key *key2)
-+ {
-+@@ -449,7 +449,7 @@ static inline int keys_cmp(__unused const struct ubifs_info *c,
-+  * This function compares 2 keys and returns %1 if @key1 is equal to @key2 and
-+  * %0 if not.
-+  */
-+-static inline int keys_eq(__unused const struct ubifs_info *c,
-++static inline int keys_eq(__always_unused const struct ubifs_info *c,
-+ 			  const union ubifs_key *key1,
-+ 			  const union ubifs_key *key2)
-+ {
-+diff --git a/ubifs-utils/libubifs/log.c b/ubifs-utils/libubifs/log.c
-+index c3dfd98..db3086c 100644
-+--- a/ubifs-utils/libubifs/log.c
-++++ b/ubifs-utils/libubifs/log.c
-+@@ -744,7 +744,7 @@ out_free:
-+  * ('c->bud_bytes' is correct). Returns zero in case of success and %-EINVAL in
-+  * case of failure.
-+  */
-+-static int dbg_check_bud_bytes(__unused struct ubifs_info *c)
-++static int dbg_check_bud_bytes(__always_unused struct ubifs_info *c)
-+ {
-+ 	return 0;
-+ }
-+diff --git a/ubifs-utils/libubifs/lprops.c b/ubifs-utils/libubifs/lprops.c
-+index a7a2305..739ae0b 100644
-+--- a/ubifs-utils/libubifs/lprops.c
-++++ b/ubifs-utils/libubifs/lprops.c
-+@@ -53,7 +53,7 @@ static int get_heap_comp_val(struct ubifs_lprops *lprops, int cat)
-+  * is either the amount of free space or the amount of dirty space, depending
-+  * on the category.
-+  */
-+-static void move_up_lpt_heap(__unused struct ubifs_info *c,
-++static void move_up_lpt_heap(__always_unused struct ubifs_info *c,
-+ 			     struct ubifs_lpt_heap *heap,
-+ 			     struct ubifs_lprops *lprops, int cat)
-+ {
-+@@ -91,7 +91,7 @@ static void move_up_lpt_heap(__unused struct ubifs_info *c,
-+  * greater.  In the case of LPT's category heaps, the value is either the amount
-+  * of free space or the amount of dirty space, depending on the category.
-+  */
-+-static void adjust_lpt_heap(__unused struct ubifs_info *c,
-++static void adjust_lpt_heap(__always_unused struct ubifs_info *c,
-+ 			    struct ubifs_lpt_heap *heap,
-+ 			    struct ubifs_lprops *lprops, int hpos, int cat)
-+ {
-+diff --git a/ubifs-utils/libubifs/lpt_commit.c b/ubifs-utils/libubifs/lpt_commit.c
-+index 79f7b14..ff23774 100644
-+--- a/ubifs-utils/libubifs/lpt_commit.c
-++++ b/ubifs-utils/libubifs/lpt_commit.c
-+@@ -1027,7 +1027,7 @@ static int get_lpt_node_len(const struct ubifs_info *c, int node_type)
-+  * @buf: buffer
-+  * @len: length of buffer
-+  */
-+-static int get_pad_len(const struct ubifs_info *c, __unused uint8_t *buf,
-++static int get_pad_len(const struct ubifs_info *c, __always_unused uint8_t *buf,
-+ 		       int len)
-+ {
-+ 	int offs, pad_len;
-+@@ -1806,7 +1806,7 @@ void ubifs_dump_lpt_lebs(const struct ubifs_info *c)
-+  * Returns zero if lsave has not been populated (this debugging feature is
-+  * disabled) an non-zero if lsave has been populated.
-+  */
-+-static int dbg_populate_lsave(__unused struct ubifs_info *c)
-++static int dbg_populate_lsave(__always_unused struct ubifs_info *c)
-+ {
-+ 	return 0;
-+ }
-+diff --git a/ubifs-utils/libubifs/master.c b/ubifs-utils/libubifs/master.c
-+index 54d2a78..14bd046 100644
-+--- a/ubifs-utils/libubifs/master.c
-++++ b/ubifs-utils/libubifs/master.c
-+@@ -25,7 +25,7 @@
-+  * This function compares two UBIFS master nodes. Returns 0 if they are equal
-+  * and nonzero if not.
-+  */
-+-int ubifs_compare_master_node(__unused struct ubifs_info *c, void *m1, void *m2)
-++int ubifs_compare_master_node(__always_unused struct ubifs_info *c, void *m1, void *m2)
-+ {
-+ 	int ret;
-+ 	int behind;
-+@@ -65,9 +65,9 @@ int ubifs_compare_master_node(__unused struct ubifs_info *c, void *m1, void *m2)
-+  *
-+  * Returns 0 if the hashes are equal, a negative error code otherwise.
-+  */
-+-static int mst_node_check_hash(__unused const struct ubifs_info *c,
-+-			       __unused const struct ubifs_mst_node *mst,
-+-			       __unused const u8 *expected)
-++static int mst_node_check_hash(__always_unused const struct ubifs_info *c,
-++			       __always_unused const struct ubifs_mst_node *mst,
-++			       __always_unused const u8 *expected)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+diff --git a/ubifs-utils/libubifs/misc.h b/ubifs-utils/libubifs/misc.h
-+index 1b4404f..5149e10 100644
-+--- a/ubifs-utils/libubifs/misc.h
-++++ b/ubifs-utils/libubifs/misc.h
-+@@ -155,7 +155,7 @@ struct ubifs_branch *ubifs_idx_branch(const struct ubifs_info *c,
-+  * @c: the UBIFS file-system description object
-+  * @idx: index node
-+  */
-+-static inline void *ubifs_idx_key(__unused const struct ubifs_info *c,
-++static inline void *ubifs_idx_key(__always_unused const struct ubifs_info *c,
-+ 				  const struct ubifs_idx_node *idx)
-+ {
-+ 	return (void *)((struct ubifs_branch *)idx->branches)->key;
-+diff --git a/ubifs-utils/libubifs/orphan.c b/ubifs-utils/libubifs/orphan.c
-+index baa4db7..5b3be28 100644
-+--- a/ubifs-utils/libubifs/orphan.c
-++++ b/ubifs-utils/libubifs/orphan.c
-+@@ -638,7 +638,7 @@ int ubifs_mount_orphans(struct ubifs_info *c, int unclean, int read_only)
-+ 	return err;
-+ }
-+ 
-+-static int dbg_check_orphans(__unused struct ubifs_info *c)
-++static int dbg_check_orphans(__always_unused struct ubifs_info *c)
-+ {
-+ 	return 0;
-+ }
-+diff --git a/ubifs-utils/libubifs/recovery.c b/ubifs-utils/libubifs/recovery.c
-+index 905e164..ceb4dc7 100644
-+--- a/ubifs-utils/libubifs/recovery.c
-++++ b/ubifs-utils/libubifs/recovery.c
-+@@ -1312,7 +1312,7 @@ out:
-+  * @c: UBIFS file-system description object
-+  * @e: inode size information for recovery
-+  */
-+-static int inode_fix_size(struct ubifs_info *c, __unused struct size_entry *e)
-++static int inode_fix_size(struct ubifs_info *c, __always_unused struct size_entry *e)
-+ {
-+ 	/* Don't remove entry, keep it in the size tree. */
-+ 	/* Remove this assertion after supporting authentication. */
-+diff --git a/ubifs-utils/libubifs/replay.c b/ubifs-utils/libubifs/replay.c
-+index 9d61133..1ec03d3 100644
-+--- a/ubifs-utils/libubifs/replay.c
-++++ b/ubifs-utils/libubifs/replay.c
-+@@ -593,8 +593,8 @@ static int is_last_bud(struct ubifs_info *c, struct ubifs_bud *bud)
-+  * that could be authenticated or a negative error code.
-+  */
-+ static int authenticate_sleb(struct ubifs_info *c, struct ubifs_scan_leb *sleb,
-+-			     __unused struct shash_desc *log_hash,
-+-			     __unused int is_last)
-++			     __always_unused struct shash_desc *log_hash,
-++			     __always_unused int is_last)
-+ {
-+ 	if (!ubifs_authenticated(c))
-+ 		return sleb->nodes_cnt;
-+diff --git a/ubifs-utils/libubifs/sb.c b/ubifs-utils/libubifs/sb.c
-+index 2147280..6cc42dc 100644
-+--- a/ubifs-utils/libubifs/sb.c
-++++ b/ubifs-utils/libubifs/sb.c
-+@@ -197,7 +197,7 @@ static struct ubifs_sb_node *ubifs_read_sb_node(struct ubifs_info *c)
-+ 	return sup;
-+ }
-+ 
-+-static int authenticate_sb_node(__unused struct ubifs_info *c,
-++static int authenticate_sb_node(__always_unused struct ubifs_info *c,
-+ 				const struct ubifs_sb_node *sup)
-+ {
-+ 	unsigned int sup_flags = le32_to_cpu(sup->flags);
-+diff --git a/ubifs-utils/libubifs/ubifs.h b/ubifs-utils/libubifs/ubifs.h
-+index 1c7bc7b..47ae1ff 100644
-+--- a/ubifs-utils/libubifs/ubifs.h
-++++ b/ubifs-utils/libubifs/ubifs.h
-+@@ -1361,40 +1361,40 @@ void ubifs_bad_hash(const struct ubifs_info *c, const void *node,
-+ 		    const u8 *hash, int lnum, int offs);
-+ void __ubifs_exit_authentication(struct ubifs_info *c);
-+ #else
-+-static inline int ubifs_init_authentication(__unused struct ubifs_info *c)
-++static inline int ubifs_init_authentication(__always_unused struct ubifs_info *c)
-+ { return 0; }
-+-static inline int ubifs_shash_init(__unused const struct ubifs_info *c,
-+-				   __unused struct shash_desc *desc)
-++static inline int ubifs_shash_init(__always_unused const struct ubifs_info *c,
-++				   __always_unused struct shash_desc *desc)
-+ { return 0; }
-+-static inline int ubifs_shash_update(__unused const struct ubifs_info *c,
-+-				     __unused struct shash_desc *desc,
-+-				     __unused const void *buf,
-+-				     __unused unsigned int len) { return 0; }
-+-static inline int ubifs_shash_final(__unused const struct ubifs_info *c,
-+-				    __unused struct shash_desc *desc,
-+-				    __unused u8 *out) { return 0; }
-++static inline int ubifs_shash_update(__always_unused const struct ubifs_info *c,
-++				     __always_unused struct shash_desc *desc,
-++				     __always_unused const void *buf,
-++				     __always_unused unsigned int len) { return 0; }
-++static inline int ubifs_shash_final(__always_unused const struct ubifs_info *c,
-++				    __always_unused struct shash_desc *desc,
-++				    __always_unused u8 *out) { return 0; }
-+ static inline struct shash_desc *
-+-ubifs_hash_get_desc(__unused const struct ubifs_info *c) { return NULL; }
-+-static inline int __ubifs_node_calc_hash(__unused const struct ubifs_info *c,
-+-					 __unused const void *buf,
-+-					 __unused u8 *hash) { return 0; }
-++ubifs_hash_get_desc(__always_unused const struct ubifs_info *c) { return NULL; }
-++static inline int __ubifs_node_calc_hash(__always_unused const struct ubifs_info *c,
-++					 __always_unused const void *buf,
-++					 __always_unused u8 *hash) { return 0; }
-+ static inline int
-+-ubifs_master_node_calc_hash(__unused const struct ubifs_info *c,
-+-			    __unused const void *node, __unused uint8_t *hash)
-++ubifs_master_node_calc_hash(__always_unused const struct ubifs_info *c,
-++			    __always_unused const void *node, __always_unused uint8_t *hash)
-+ { return 0; }
-+-static inline int ubifs_sign_superblock_node(__unused struct ubifs_info *c,
-+-					     __unused void *node)
-++static inline int ubifs_sign_superblock_node(__always_unused struct ubifs_info *c,
-++					     __always_unused void *node)
-+ { return 0; }
-+-static inline void ubifs_bad_hash(__unused const struct ubifs_info *c,
-+-				  __unused const void *node,
-+-				  __unused const u8 *hash, __unused int lnum,
-+-				  __unused int offs) {}
-+-static inline void __ubifs_exit_authentication(__unused struct ubifs_info *c) {}
-++static inline void ubifs_bad_hash(__always_unused const struct ubifs_info *c,
-++				  __always_unused const void *node,
-++				  __always_unused const u8 *hash, __always_unused int lnum,
-++				  __always_unused int offs) {}
-++static inline void __ubifs_exit_authentication(__always_unused struct ubifs_info *c) {}
-+ #endif
-+ 
-+-static inline int ubifs_prepare_auth_node(__unused struct ubifs_info *c,
-+-					  __unused void *node,
-+-					  __unused struct shash_desc *inhash)
-++static inline int ubifs_prepare_auth_node(__always_unused struct ubifs_info *c,
-++					  __always_unused void *node,
-++					  __always_unused struct shash_desc *inhash)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+@@ -1410,8 +1410,8 @@ ubifs_node_calc_hash(const struct ubifs_info *c, const void *buf, u8 *hash)
-+ }
-+ 
-+ static inline int
-+-ubifs_node_check_hash(__unused const struct ubifs_info *c,
-+-		      __unused const void *buf, __unused const u8 *expected)
-++ubifs_node_check_hash(__always_unused const struct ubifs_info *c,
-++		      __always_unused const void *buf, __always_unused const u8 *expected)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+@@ -1427,8 +1427,8 @@ ubifs_node_check_hash(__unused const struct ubifs_info *c,
-+  * negative error code otherwise.
-+  */
-+ static inline int
-+-ubifs_check_hash(__unused const struct ubifs_info *c,
-+-		 __unused const u8 *expected, __unused const u8 *got)
-++ubifs_check_hash(__always_unused const struct ubifs_info *c,
-++		 __always_unused const u8 *expected, __always_unused const u8 *got)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+@@ -1444,8 +1444,8 @@ ubifs_check_hash(__unused const struct ubifs_info *c,
-+  * negative error code otherwise.
-+  */
-+ static inline int
-+-ubifs_check_hmac(__unused const struct ubifs_info *c,
-+-		 __unused const u8 *expected, __unused const u8 *got)
-++ubifs_check_hmac(__always_unused const struct ubifs_info *c,
-++		 __always_unused const u8 *expected, __always_unused const u8 *got)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+@@ -1481,17 +1481,17 @@ ubifs_copy_hash(const struct ubifs_info *c, const u8 *from, u8 *to)
-+ }
-+ 
-+ static inline int
-+-ubifs_node_insert_hmac(__unused const struct ubifs_info *c, __unused void *buf,
-+-		       __unused int len, __unused int ofs_hmac)
-++ubifs_node_insert_hmac(__always_unused const struct ubifs_info *c, __always_unused void *buf,
-++		       __always_unused int len, __always_unused int ofs_hmac)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+ }
-+ 
-+ static inline int
-+-ubifs_node_verify_hmac(__unused const struct ubifs_info *c,
-+-		       __unused const void *buf, __unused int len,
-+-		       __unused int ofs_hmac)
-++ubifs_node_verify_hmac(__always_unused const struct ubifs_info *c,
-++		       __always_unused const void *buf, __always_unused int len,
-++		       __always_unused int ofs_hmac)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+@@ -1506,23 +1506,23 @@ ubifs_node_verify_hmac(__unused const struct ubifs_info *c,
-+  * authentication is enabled.
-+  */
-+ static inline int
-+-ubifs_auth_node_sz(__unused const struct ubifs_info *c)
-++ubifs_auth_node_sz(__always_unused const struct ubifs_info *c)
-+ {
-+ 	// To be implemented
-+ 	return 0;
-+ }
-+ 
-+ static inline bool
-+-ubifs_hmac_zero(__unused struct ubifs_info *c, __unused const u8 *hmac)
-++ubifs_hmac_zero(__always_unused struct ubifs_info *c, __always_unused const u8 *hmac)
-+ {
-+ 	// To be implemented
-+ 	return true;
-+ }
-+ 
-+ static inline int
-+-ubifs_shash_copy_state(__unused const struct ubifs_info *c,
-+-		       __unused struct shash_desc *src,
-+-		       __unused struct shash_desc *target)
-++ubifs_shash_copy_state(__always_unused const struct ubifs_info *c,
-++		       __always_unused struct shash_desc *src,
-++		       __always_unused struct shash_desc *target)
-+ {
-+ 	// To be implemented
-+ 	return 0;
++ 	int ret, seed;
 +-- 
 +2.34.1
 +
