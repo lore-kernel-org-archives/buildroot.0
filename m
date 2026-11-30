@@ -1,115 +1,121 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F4F606A31C
-	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 09:59:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B1D606A31C
+	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 09:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=acC6JPNA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ggGlDCrM
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=f2W6774T
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5C094607D7;
-	Mon, 30 Nov 2026 09:59:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5E7564066A;
+	Mon, 30 Nov 2026 09:59:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vpQ1wojY9QTx; Mon, 30 Nov 2026 09:59:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 296EC607C1
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032787;
-	b=j+e24cE9NbZoRYLhWTSmwflGPmEI7t9DGnwEuX39X8KWyO7E2OrHc/6Kb00mrCkrJEoF
-	 djdmjKiXgYslOXSxQCgLKKXTBAArxHugxrxb5nWKo6sboCW545ElhXirp022SzSEDsLAj
-	 KYsy5wbc7bqBrHlEpZCXVszBqvgcMJ8wPMN7Rd04NQ15O/cdSd8qd6X4zCN5gJGFT3jKu
-	 ruPS2XjSkSgoEinbMB2J8I8oel3I5PZGcL+WBN4+ajl0jt0MvvYnc+OZsm8Zjg5HifCYt
-	 pSASSDX/ppteeHrLbOr74RMmB617hu2oyY74Bb8PKhFYhLwo8IT37RBShESCv4dVNng==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6gvi2G4sLqIw; Mon, 30 Nov 2026 09:59:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5EECC4066E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032789;
+	b=L+zJViyS8KYZZVn59kcVO68+et7Si1jMwx0G2wp3ZHqlCwIP1sTZ2rwaBvevJm04oe9U
+	 A3WFOXOU9zkO3gbhaFFZXKsOe1A7bEXqoKGSnnXNo2uzfVWMg3K1KMJeGeu+0pmqVcxgH
+	 aY4oDhWz6lTJF+F3z4/fC2myilMtJMD7z1UiDLbfrqpObBIYeKc9VA8l3k8KbaZ8+542E
+	 p8UTRsf3CvO0dqL/e6p3K69LtXXsxlmaTZyZTHEW0SzXvSpc8BFiDlXKC4eD/SMb0cfyg
+	 erk9GJFoIElbSdda8U8YoFvHf3D7y2Fc5ZKyXPTJJ2tM9VML74OLswfFn+cX4LPH0fA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796032787;
+	c=relaxed/relaxed; t=1796032789;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Cyn5CdYdV8NeIBva2HLM5ueZGESv3sqq2ZcQNWuAaRM=;
-	b=TQB0OADaYyPXkx1J+9ZvKilXt0LQF8XJPppCfSnjuxwEkKMw2bpLzBU5OQ6VI9FGVSm9
-	 U81zS02+jDbECOtqGF3RU8VMWu/nF/tQzMi+5rVjMGTZG8WjfzxSGaZGRPhkJv3qwmtJa
-	 FGSuk4lqAzAJHE+wLirxmwlXK9xFoI5j3QufokPof38TMrLaME9spJecTNCBDHL0UTeb2
-	 9PqTJO3upQSv9CXrdymrProqP2GNMSrEtd7D777iq5+pykwPNsqhiekZR2tinYdsfCrvU
-	 EQrS1AvZFHFp5Vblm2vNe9q9BR3Haxq9jo/6a7ioduPTu8rWDKQrGrsB4ycLoBIeN0A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ggGlDCrM;
+	bh=hydxraWHH5HnX4+8a0yHUi8DxE30Tej93ETVkJzwSlY=;
+	b=km324RAOJeLWIB1Tg/5O8uSGSDgUUjKK9L4UTvc2nbJhb0JTJUjJV6QQKcwTRmKB20ge
+	 TJcv4dD7+jVWO9tBXKJLekWdQ8ueUidds9A0ElqLIXfhPXQOe1RuUAC9d/h1ea+IcunFQ
+	 oHdDRZ5D6//libag5egObrti+Nsz/vRwcM5o6MHmi8DFzE2qLpMtx+EgnjDHngk7pFPIY
+	 eVPL8geejXNw2zmtwKzJbWom5HF9RON4srk0jG/k0hHI1Bk3UKFqbVgzzCi5Eif2b6vab
+	 +/nsFy6lCTC60FvIjYoKdkrSFiuSkeJpnWI3teHwUhbnka2GL2E1jycauRLyZOJvoxQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796032787;
-	bh=Cyn5CdYdV8NeIBva2HLM5ueZGESv3sqq2ZcQNWuAaRM=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=acC6JPNAmw3yarju34TG1ucjEdj5KaGoBlTwR1ChAz4FLhbAl/m8dl3/2ZxnhtvSm
-	 FFZJMNfgqMnCQJZRUjWtFQbZduYelx6a5UJC9XGNcIuaf9ozuFbqbCz2LVAgV5Vbtr
-	 9oMJCCP7nMNmKeEWU8vfhtmjg776OtkqeqFp6wwGqTGegU/Q+VPnGbdtdU2zPf8qr1
-	 UpiZN1e/i1OwYLWrlabdf1KdqqYlsEBXZrFDXQQ/eIFteDMEslzR/NqFvBAOjfnBZM
-	 PW/MUXwKG1ANaeV3JTtbsm0TwEy2+aAkRKETkJZy7Dk2AJqF6Ih+RouYu7YiWh7mj/
-	 UhyolAW3jLVfA==
+	s=default; t=1796032789;
+	bh=hydxraWHH5HnX4+8a0yHUi8DxE30Tej93ETVkJzwSlY=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
+	b=f2W6774TO3XeMFrF/z+PsOaPvswGxix+Jw4zJ7U+RYaGpGOLZ+CPyVh8eJGPkVdI8
+	 e8HHWbjr2QnMyCUIiYWSxCp6gddlqnwXXdTbHIvFZ4g+zoKj8A6ORDlVSI/lUe8kF2
+	 TiUsxyVafowb/FapToiYJz4OlhArX0V7e4db8Xe/oQoNUiQY20BHkLkUSiS2wbuAEf
+	 Vb8ViNuYMmx6VZOdcxVlagnDY4AfrWQO3kXWD6FIVk6GRaRgGD3Ty5YEW+R+OtEDAj
+	 7Mxb/8W4nW62j3WSSVnCNFXFVCN5A2xu9UjZdBy+KsrCGAbikrNPOb0zFiiEUb8wks
+	 xN6nGrw9LoncQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 296EC607C1;
-	Mon, 30 Nov 2026 09:59:47 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0835849D
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5EECC4066E;
+	Mon, 30 Nov 2026 09:59:49 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3DA42373
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E2D2560763
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 2F9F340072
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KND6XOSaUNcM for <buildroot@buildroot.org>;
- Mon, 30 Nov 2026 09:59:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A262E6075A
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.101
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
- helo=smtpcmd02101.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=ggGlDCrM
-Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A262E6075A
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:15 +0000 (UTC)
-Received: from localhost.localdomain ([95.249.253.35])
- by Aruba SMTP with ESMTPSA
- id XyACx1ewe7fl5XyADxu54G; Mon, 30 Nov 2026 10:59:13 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796032753; bh=vl7N3xViOERYtfTU7A67o7YEAbbCeCI6K6JMqF4CSL4=;
- h=From:To:Subject:Date:MIME-Version;
- b=ggGlDCrMOcJFzGQGUaNeITtId0vSCYf4g4hEMD5HLUe4fTmiL9ghzm1Pome+k5XG7
- z0NOw2nZCGmdrUW7QspozrH3C9t0dA9UKOXC4/QnQIltZiu7RS+HHmj2HpxV9oCil9
- hH/IUMQFR2KtaLnx8BKUIo4A+Av+VpkpFC3kL9wdOrY48qdT7c+8wxP9sJR3d5hou0
- M9K30MLp6BbVQrc7OhT77bqJOdUZl+clCYTn5TxjLURwE7noJjAlDhc5sZlhwd3oFA
- m6zDzZsjiZ3zY3zvMN1FfxR+7g2YmWyJQHRcR25WuD2TlxxbDL2OzQ7kVgfB/LLVyg
- FSnwqlQqiBrfQ==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Worj0CmyDZur for <buildroot@buildroot.org>;
+ Mon, 30 Nov 2026 09:59:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F343D40064
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::536; helo=mail-ed1-x536.google.com;
+ envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
+Received: from mail-ed1-x536.google.com (mail-ed1-x536.google.com
+ [IPv6:2a00:1450:4864:20::536])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F343D40064
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:23 +0000 (UTC)
+Received: by mail-ed1-x536.google.com with SMTP id
+ 4fb4d7f45d1cf-6b8a2518f7cso11990629a12.2
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 01:59:23 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796032762; x=1796637562;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=6nznlNVnWm3Iq0c6Tr5sq6GDs1LdD2uINBzyc7WGWIg=;
+ b=eilx2Xph3peiuQeMdV0MBU7MddNpWMbJ7eUAPXr80R9/ibQd1w5B8B4SeHRy8iezCY
+ NnyIrQ9FDBkMryBRxchj+AFnmJIHQ/lpFF10E7XD6Azlo+UG64W+CSrnLhcegpCHqS0P
+ dwtdFyR60VlHibRXC3YL19+P70OK4bEIenKqKqLqSIsDqsMXEmNYHFkucFNxHVY3fr2/
+ ki07A6UvCaqG+abnm+w/cZAhqSX+FcmJUAVPjylz8dpwzU+If2MH3utgOxTkTUUqmsTR
+ +P3Ro3sxbMLtttb5BBCM8/7oYWLPAWP45CFttAIIgcPAuCVQThCvxkksCumW296uV+qR
+ ytFg==
+X-Gm-Message-State: APuU4Z/q66Fycku4fhzzjsRMCJ8KBGNK0R1vYhMW18u4RrQmDMREVxHV
+ zdMl5+I6ubrFa9i2ToFlkVhN+XXNpOvjebmN0k0erHqtn6z3A2FHHQv2A0gCeQ==
+X-Gm-Gg: AZFdTZdmSQZ30hzKzCbw2Y5uQWQshZC11T5cMXPj5fJpU0r15tvvbrrLGlHX7uq6Pu6
+ gErWiOFfj819tMsQAvsgSOUOdHp8Sx7eKtG1BCvK5krTsHjzpvuU/xtU51d4Zda/V53tSVknI61
+ Xj+kqKHOcM1DPeIo3MS1Cy0B8t1MVc/arSmYgdnX0I7Wy+9XefjDPXg8aGLDb08z6fAQL4e4o1z
+ qcH2nwo8eKT9LT45TiA/EYQC3/C9U/HXITDZEETiRn9aSj9KRnOGcevrQ+MP1lFL9zIP02h13wh
+ ZXG1OaNgAYEvvJZX9JgXDaMqGGnob8OushsSGT4SVHMOgH5klogkxcz/K23z+YcLKMgVLH1ge3j
+ kAeJAu+O+5H2mPhnDMT3GcWBVIuAasyK9vDGNj0oCIU/e5Fw/wUMKfRHfD0sISXboGCfcirJ0C3
+ FR0zqdV+TxC2JIOictHKIxKNHpQzHHLzbEzgN/zbSiyECcgvgxXCWv+iJ1f3JwKWnzfBkr88sqg
+ b4T4OHvpJGhQlkyAcPf6N8X3p2k4QpAosdhvWuKqo7DoEub3ZDHHg22CaxrsMdcyf10mF9Eefdg
+ WFW49mLhypwufNnuraFn40gS5cliFg/nIQBA4rN1bWjBXodWPAJwo4ZCQPHAPfUUalLdjpz2S06
+ iCM/mS2aT
+X-Received: by 2002:a05:6402:1d4d:b0:6ba:d1e3:17a9 with SMTP id
+ 4fb4d7f45d1cf-6bad1e31cf4mr17245610a12.22.1796032761478; 
+ Mon, 30 Nov 2026 01:59:21 -0800 (PST)
+Received: from development2.visionsystems.local (mail.visionsystems.de.
+ [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6bb1b93a8efsm7176045a12.7.2026.11.30.01.59.20
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 01:59:20 -0800 (PST)
 To: buildroot@buildroot.org
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Mon, 30 Nov 2026 10:58:54 +0100
-Message-ID: <20261130095900.2656857-21-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
-References: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
+Date: Mon, 30 Nov 2026 10:59:20 +0100
+Message-Id: <20261130095920.2077210-1-yegorslists@googlemail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfBvyX71oYDaVzhFhmV+B3fsec56uIiBlPcgEi+cTE0yxq6hm93VrGBYESdxjgU1S+c5VaN3s46R2N9iIVCzUxDrWyN4PHOP0IgMqZeFnqkhdwlG4UwNm
- bWJR8dodoRkXOGZCw10Kd/Zyl0j8QxGZdA8hz9tgcYA/oRmneRBkmCXaLQfChqgaZq0i+nXOJD+zIYSUVPk8U60iwENT6k3+WexadvVMqC0SCeoqmCzPQMKb
- Q60A0qxaDkL+sIr7k6MgWPNxxXpaJ22MKcl4Wg8X4lZlU4t3rVkWxNd1kkG38KKP
-Subject: [Buildroot] [PATCH 40/46] board/seeed/stm32mp157c-odyssey: set
- partition-type-uuid in genimage.cfg
+Subject: [Buildroot] [PATCH] package/mtd: fix mkfs.ubifs/fsck.ubifs build on
+ noMMU
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,75 +125,121 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
+Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
+Cc: Brandon Maier <brandon.maier@collins.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix the check-package warnings:
+mtd-utils 2.3.x links the UBIFS utils with -rdynamic, which configure
+sets unconditionally. Toolchains producing FLAT binaries for noMMU
+targets don't support it, so the build fails:
 
- - set partition-type-uuid for every GPT partition
+  arm-linux-gcc.br_real: error: unrecognized command-line option '-rdynamic'
 
-The partition-type-uuid that was missing is set to L, which is what
-genimage uses by default.
+Add a patch, sent upstream, that only uses -rdynamic if the linker
+accepts it. As it modifies configure.ac, autoreconf the package.
 
-The generated image is not modified.
+This issue has been present since commit 1124bc4b836a ("package/mtd:
+bump to version 2.3.1"), as 2.2.1 did not use -rdynamic. It therefore
+affects 2026.05 and later, and the 2026.05.x and 2026.08.x branches.
 
-Drop the corresponding entry from .checkpackageignore.
-
-Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Fixes: 1124bc4b836a0f16ce46088f0dd7e595a4d1b2ab ("package/mtd: bump to version 2.3.1")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
- .checkpackageignore                          | 1 -
- board/seeed/stm32mp157c-odyssey/genimage.cfg | 4 ++++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+This applies on top of "package/mtd: fix mkfs.ubifs/fsck.ubifs build
+with uClibc-ng" [1], which is needed to get that far on uClibc-ng.
 
-diff --git a/.checkpackageignore b/.checkpackageignore
-index 206e30c55d..3efa161c9f 100644
---- a/.checkpackageignore
-+++ b/.checkpackageignore
-@@ -41,7 +41,6 @@ board/orangepi/orangepi-zero/patches/linux/0004-ARM-dts-orange-pi-zero-enable-ua
- board/qemu/aarch64-sbsa/assemble-flash-images Shellcheck
- board/raspberrypi/post-build.sh Shellcheck
- board/raspberrypi/post-image.sh Shellcheck
--board/seeed/stm32mp157c-odyssey/genimage.cfg lib_genimage.GptPartitionTypeUuid
- board/seeed/stm32mp157c-odyssey/patches/linux/0001-ARM-dts-stm32-fix-stm32mp157c-odyssey-card-detect.patch lib_patch.Upstream
- board/sheevaplug/patches/uboot/0001-Remove-redundant-YYLOC-global-declaration.patch lib_patch.Upstream
- board/sifive/common/genimage_sdcard.cfg lib_genimage.PartitionTypeUuidShortcut
-diff --git a/board/seeed/stm32mp157c-odyssey/genimage.cfg b/board/seeed/stm32mp157c-odyssey/genimage.cfg
-index 4c18a2eb04..b80f37d4dc 100644
---- a/board/seeed/stm32mp157c-odyssey/genimage.cfg
-+++ b/board/seeed/stm32mp157c-odyssey/genimage.cfg
-@@ -5,18 +5,22 @@ image sdcard.img {
+[1] https://patchwork.buildroot.org/project/buildroot/patch/20261130093020.1798951-1-yegorslists@googlemail.com/
+
+ ...-link-with-rdynamic-if-the-linker-su.patch | 54 +++++++++++++++++++
+ package/mtd/mtd.mk                            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 package/mtd/0003-ubifs-utils-only-link-with-rdynamic-if-the-linker-su.patch
+
+diff --git a/package/mtd/0003-ubifs-utils-only-link-with-rdynamic-if-the-linker-su.patch b/package/mtd/0003-ubifs-utils-only-link-with-rdynamic-if-the-linker-su.patch
+new file mode 100644
+index 0000000000..cabc83c397
+--- /dev/null
++++ b/package/mtd/0003-ubifs-utils-only-link-with-rdynamic-if-the-linker-su.patch
+@@ -0,0 +1,54 @@
++From b574b706fe04b877b9b943127c7b1dbba89955c2 Mon Sep 17 00:00:00 2001
++From: Yegor Yefremov <yegorslists@googlemail.com>
++Date: Mon, 30 Nov 2026 10:45:41 +0100
++Subject: [PATCH] ubifs-utils: only link with -rdynamic if the linker
++ supports it
++
++configure unconditionally sets DUMP_STACK_LD to -rdynamic when building
++the UBIFS utils. Not all toolchains support it, e.g. the ones for noMMU
++targets producing FLAT binaries, so the build of mkfs.ubifs and
++fsck.ubifs fails there:
++
++  arm-linux-gcc: error: unrecognized command-line option '-rdynamic'
++
++It also overrides a DUMP_STACK_LD value passed by the user, although it
++is declared as a precious variable.
++
++Keep a DUMP_STACK_LD value set by the user, and otherwise only use
++-rdynamic if a test program links with it. Without it, dump_stack()
++still prints the addresses, just without symbol names.
++
++Fixes: 24f4d8abd9fc ("ubifs-utils: Add implementations for linux kernel printing functions")
++Upstream: https://lists.infradead.org/pipermail/linux-mtd/2026-November/117812.html
++Assisted-by: Claude:claude-opus-5-5
++Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
++---
++ configure.ac | 12 +++++++++++-
++ 1 file changed, 11 insertions(+), 1 deletion(-)
++
++diff --git a/configure.ac b/configure.ac
++index 09f2191..ca70b8c 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -140,7 +140,17 @@ AC_ARG_VAR([DUMP_STACK_LD], [linker flags for rdynamic])
++ AS_IF([test "x$with_ubifs" = "xyes"], [
++ 	need_uuid="yes"
++ 	need_getrandom="yes"
++-	DUMP_STACK_LD="-rdynamic"
+++	AS_IF([test "x${DUMP_STACK_LD+set}" != "xset"], [
+++		AC_MSG_CHECKING([whether the linker accepts -rdynamic])
+++		save_LDFLAGS="$LDFLAGS"
+++		LDFLAGS="$LDFLAGS -rdynamic"
+++		AC_LINK_IFELSE([AC_LANG_PROGRAM([], [])],
+++			[DUMP_STACK_LD="-rdynamic"
+++			 AC_MSG_RESULT([yes])],
+++			[DUMP_STACK_LD=""
+++			 AC_MSG_RESULT([no])])
+++		LDFLAGS="$save_LDFLAGS"
+++	])
++ ])
++ 
++ AS_IF([test "x$with_zlib" != "xno"], [
++-- 
++2.34.1
++
+diff --git a/package/mtd/mtd.mk b/package/mtd/mtd.mk
+index 2a625fccce..0f43327163 100644
+--- a/package/mtd/mtd.mk
++++ b/package/mtd/mtd.mk
+@@ -12,6 +12,8 @@ MTD_LICENSE_FILES = COPYING
+ MTD_CPE_ID_VENDOR = mtd-utils_project
+ MTD_CPE_ID_PRODUCT = mtd-utils
+ MTD_INSTALL_STAGING = YES
++# 0003-ubifs-utils-only-link-with-rdynamic-if-the-linker-su.patch
++MTD_AUTORECONF = YES
+ MTD_DEPENDENCIES = host-pkgconf
  
- 	partition fsbl1 {
- 		image = "tf-a-stm32mp157c-odyssey.stm32"
-+		partition-type-uuid = L
- 	}
- 
- 	partition fsbl2 {
- 		image = "tf-a-stm32mp157c-odyssey.stm32"
-+		partition-type-uuid = L
- 	}
- 
- 	partition ssbl {
- 		image = "u-boot.stm32"
-+		partition-type-uuid = L
- 	}
- 
- 	partition rootfs {
- 		image = "rootfs.ext4"
-+		partition-type-uuid = L
- 		bootable = "yes"
- 	}
- }
+ MTD_LDFLAGS = $(TARGET_LDFLAGS)
 -- 
-2.47.3
+2.34.1
 
 _______________________________________________
 buildroot mailing list
