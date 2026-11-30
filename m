@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F350B606A325
-	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 09:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1901606A31C
+	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 09:59:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Npg2Va/o;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=MgUBnx8a
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Cz+7Fs87;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=AakHcBq+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D376A405E9;
-	Mon, 30 Nov 2026 09:59:29 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7835060763;
+	Mon, 30 Nov 2026 09:59:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FdUVTYuXVp-a; Mon, 30 Nov 2026 09:59:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 03EDF404EF
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032769;
-	b=DxKUOdfgVoIaa6AX4kZK/jLEATLMF+pNk0uFox5aa6ihH2ItZaz729jbRYBkwusL22Rj
-	 Pha+yT0UeBNKNWHzezLidCPS/Ca7Jq7kpLOmruupWSxLtKyTzLVarHa6rcZxSbILb4qpU
-	 cQyezHs+qL9wj3mHrqywEvY7PaImfgfhfqZHwWy8irZbJzaqFqmlspofZ/bemG2HhGtIx
-	 8aHkDm0P2dQEoKCNa1eBCfMD98SjgCpx3LViX+o1ZrUApXY6/OmO+6q6sshkYqbWEdaQt
-	 cVzyp8WitCklMZiIbkEYgJZY4biLHXOgcFzJ0d2GGQgKUne2kOzmiKQGTfvsr6UkQRA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fVuP2WsFbm9H; Mon, 30 Nov 2026 09:59:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 54FEB606A2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032770;
+	b=OUWEqs4QDjU6OxII70jRniuc7zxoTM9qCfB8B7APZxmzkMkJw0UtwdW9Q13H0tRK6eUb
+	 V4pwgofg+2aiKKc7nlP/nzQaQe9CU517X+gk80fgsggMWx2RcQIfRXyii7Q8r7s9eQrmY
+	 U82z2dSJ5WOcLIrEcVWUzeL2Lat0CBA5z5UH4e1UHhtTUndGL7TrzoKldqctJNSO8QA8+
+	 5bUsBlrlqmdY9are58dduXf3z/Lfrk0UUkcZprWIXEz1wsmc/OPox43MDUeIlTFfMtxBa
+	 Hkgpylv852+qMvBcaX3iLR6kc2DQu59qRHu0/bxdnm4nyycSK0ONOOqRGluKQTSVm2w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796032769;
+	c=relaxed/relaxed; t=1796032770;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,84 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=oKFsMo2nJHO8f/lWynsLTTZYD86dBcfbroePIq76pKg=;
-	b=ESpScSBvWu/kUusaWjPxl8xjegHanlJlCToCR9GzA5sKRnl+Sj+WPIMTG5Q6uWOWBrvm
-	 /FT6tWCokEN5yWNgD7bZrS2QKYMDsXOHszyTTXmC5ymJuEuCIqOPVLfaefLX/xMH3+sXY
-	 erEtHIzUPbDgZyPv4uYNMUEnTuznEWMVcm0Wl2WJlPE1qqB+GR67e/vgtC/u9rU3Mz32e
-	 gx/GGrCn1339FbSyMCVPx0dajZGCiyu2an3TsBu8d7I+TKB68Tr+M/JQJvViy5gJQr4+M
-	 jloZ7uL7gDfneO1x6BoHrihoYU6sNwlThVNPaKQozzQjaTnJMjziR2WQuh87hnJV+1Q==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=MgUBnx8a;
+	bh=Tk8CLMyZud804aRaC7JEJJu4bZ1Vgn3pYDVxeF5lmiw=;
+	b=CSA2Z8obxbp39YnBdbemr7+1R+UyIuvVM62vOuT+gfUAiayEtlxoGNBLk7OxGKrgJOeO
+	 d5HRF+PqZoXhCjAXRWk/vo2EGdX3QBShmQBx6Wz9bdO1FsxxVOAHTQEkXkbimwxNJcnjJ
+	 S3Rv+p2QYlArqFa1IXLuTl/tR52yAn6DLecbhczxup12jp3LYcKA7hXjckkqpLxvpxxu9
+	 iT/KW7j9/3TxMdSV4KkMQbNpYBq2O9gA6vxwp0t6iH+Not8c8dbR9dVk11BgOVWcEkysv
+	 GdHRohEYTJafGDQrsPM9CTd0bc+XHqQ3arfD7MVBD0GJctW9YCMmkq6ptNRNgN7zcHw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796032769;
-	bh=oKFsMo2nJHO8f/lWynsLTTZYD86dBcfbroePIq76pKg=;
+	s=default; t=1796032770;
+	bh=Tk8CLMyZud804aRaC7JEJJu4bZ1Vgn3pYDVxeF5lmiw=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Npg2Va/o9JE56uRUvqyFCX2fiuvZoPXEu2oGWRCh9tBbEbs1KWjSVy/UUXn9/Ltsl
-	 9GEMX5qFm1udC7cu1PutYhXzGeIKEnIAqHESsDwkw+wWQ/h2Yo2tKOv5jJYjEMbPpU
-	 DTOIxtWY/iI2pUpp680fhNSWPOkWOEfwQMWWwf9JWgvnMpwT3Y9ee43WJ/PEQthJe5
-	 N/kaUHaECqkdbXfnGffBdlAM3rH2N4OgSBuMYwklMngzdZZFIWdYNIXNKiRLZAQmoS
-	 5JuwwzeeoD6nrANTlLiu0bsSeP6EC87wmGa2UGWoqkbkWXaEW09kw+iBqmkVoqQCkQ
-	 cZ2Tj08kV1Hyw==
+	b=Cz+7Fs872cHnMZ/c7I9gQvydIoqsJnwmETGiAg4cHp0ypzjqKK83ABG0oTLmMee6v
+	 P/FVqgL3ZBj0eyyH9+RNE4srsnl9s8JQMKAEAsOf9DrkBhSztFtyYsyHEd+bKzsN9N
+	 TwefDLi8uFwdwMVdYxacTKq3PHituROKiA7jNHNIPKMewC6qPErb9QYGiI3xh//Kut
+	 t7hIJIxe9jg0gH4MwIFj9iy2hZ210Gfcrm04tjOSOLjkFmp4B9clG5DeXlUaAlkKSz
+	 5jxi7cdI+spDXqnl8tG8AwROMdwEBrX9gcijQx3jTVeARHFkpuICjTLPBgGGVkt/Vx
+	 2Cxen2nhURvow==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 03EDF404EF;
-	Mon, 30 Nov 2026 09:59:29 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 131EE49D
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 54FEB606A2;
+	Mon, 30 Nov 2026 09:59:30 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 90E70373
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 04F6D40627
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:05 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 81E6780BC4
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G5WLFPP4Z1CV for <buildroot@buildroot.org>;
- Mon, 30 Nov 2026 09:59:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F369F405F4
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9hpuONwbMABD for <buildroot@buildroot.org>;
+ Mon, 30 Nov 2026 09:59:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 83204809BB
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=MgUBnx8a
+ header.a=rsa-sha256 header.s=a1 header.b=AakHcBq+
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp4.osuosl.org (Postfix) with ESMTPS id F369F405F4
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:03 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 83204809BB
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 09:59:13 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id XyA0x1emC7fl5XyA1xu4xb; Mon, 30 Nov 2026 10:59:01 +0100
+ id XyACx1ewe7fl5XyADxu545; Mon, 30 Nov 2026 10:59:13 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796032741; bh=Miav7ObGWsS6P6ip1ycavR/djE1ILA05s3m0GM+IJo0=;
+ t=1796032753; bh=hHA+r5foc8SsWiMZQKHvrHTLQ/o1WcZKs8ii0tcp/mA=;
  h=From:To:Subject:Date:MIME-Version;
- b=MgUBnx8aEuccw7YOy8MXE5EglkKyhb/Jl2LORotn4lZZ70ck0jABI2IfuLsxHaFTE
- dF00I4g5x3IO31IVauk5WduH7/WBiB8vazzzEhadxyKnqP5AC2nul7FxzdnQIpm9Wq
- SN8nbX+w2iQmVw9yQo9DDXSgTk2lIdSm09OPFSssJCbxAHXVQxSzXxlihpixkBX1SE
- jwi5SgX9x2BSN/uM5gx8D+z4G4Do1JxgTENvHSOcqvwAZ8t/YUfbkpVcizHnKXX6CA
- UoBC6ps5fu7c5LqbP551+fsOvTV56iRGf/ACb6k/YEG8WJW8YCuHkpFf2+W21uhGyd
- LC9t3ffYdKZVA==
+ b=AakHcBq+njtxeCG6ByOOFPSXFwnlmletQ6H0O5rwL0hHPpZt5r2fy9tA5jLuSGSAs
+ vK2BUz+pvPa1ApYdEXBXrLKQYbceIj4YDLXhYvPHRp21j02AqjOUlQL/8DlxmbzEkv
+ ImchNSr1mAGY4zZQkJ1A0g3mfVBtcg5gPBQ+mz2fTWKdo/XWs9olmwTafsi8ZgHQL7
+ kK/Ju/+FscIZefxvlBuMJRlEP1yEo7PjU7T8Y0Dd3T1ponWyZlNJISWYMMgEkeJFin
+ 4dbUhC5sf2QMhrDWGgISXCY00QY9QBLvyT5fZWUpMOWsvlvRhPtG+tf+awLnywrlNt
+ C1FRZ/EfcBkHw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Mon, 30 Nov 2026 10:58:41 +0100
-Message-ID: <20261130095900.2656857-8-giulio.benetti@benettiengineering.com>
+Date: Mon, 30 Nov 2026 10:58:52 +0100
+Message-ID: <20261130095900.2656857-19-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
 References: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfFhWiZqgsZM5gJVS5/u5HhHKD9iDdyLoq0YTDnXVLwpxsl1v57Ozc8vKuvPnVSHermdcIJfulPj78debUq2WRFuuVwixfM7gram0orCgBhjj4ViqJBNP
- XvdM7ecqLyLs6aE3I3sQL+NxPHb9gGqniC6Rby8GyHahJ7cHz8mpWObF5ZQJZG45fNYD74hQIcmhauI23MTcuxybWeetANx/kQsNAqJgZlb6cTz0ShVIaLYH
- LUf/ZNcVP8ZDOrskecAg+T5fKJYyUjpPbXxCA12NfBahNmTJDxh+p/7ABnkSNO2V
-Subject: [Buildroot] [PATCH 27/46] board/olimex/stmp1_olinuxino: set
- partition-type-uuid in genimage.cfg
+X-CMAE-Envelope: MS4xfBvyX71oYDaVzhFhmV+B3fsec56uIiBlPcgEi+cTE0yxq6hm93VrGBYESdxjgU1S+c5VaN3s46R2N9iIVCzUxDrWyN4PHOP0IgMqZeFnqkhdwlG4UwNm
+ bWJR8dodoRkXOGZCw10Kd/Zyl0j8QxGZdA8hz9tgcYA/oRmneRBkmCXaLQfChqgaZq0i+nXOJD+zIYSUVPk8U60iwENT6k3+WexadvVMqC0SCeoqmCzPQMKb
+ Q60A0qxaDkL+sIr7k6MgWPNxxXpaJ22MKcl4Wg8X4lZlU4t3rVkWxNd1kkG38KKP
+Subject: [Buildroot] [PATCH 38/46] board/qemu/riscv64-virt-efi: fix
+ genimage.cfg coding style
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,17 +122,14 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Fix the check-package warnings:
 
- - set partition-type-uuid for every GPT partition
-
-The partition-type-uuid that was missing is set to L, which is what
-genimage uses by default.
+ - use the genimage shortcuts for partition-type-uuid
 
 The generated image is not modified.
 
@@ -143,50 +138,33 @@ Drop the corresponding entry from .checkpackageignore.
 Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- .checkpackageignore                       | 1 -
- board/olimex/stmp1_olinuxino/genimage.cfg | 4 ++++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ .checkpackageignore                      | 1 -
+ board/qemu/riscv64-virt-efi/genimage.cfg | 2 +-
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/.checkpackageignore b/.checkpackageignore
-index 6369e61e72..be07b1188d 100644
+index cdc2468d80..ec2dcf7cb2 100644
 --- a/.checkpackageignore
 +++ b/.checkpackageignore
-@@ -32,7 +32,6 @@ board/octavo/osd32mp1-brk/patches/uboot/0001-Add-OSD32MP1-BRK-device-tree-suppor
- board/octavo/osd32mp1-brk/patches/uboot/0002-Add-OSD32MP1-BRK-build-config.patch lib_patch.NumberedSubject lib_patch.Upstream
- board/octavo/osd32mp1-red/patches/uboot/0001-Add-OSD32MP1-RED-Device-Tree-support.patch lib_patch.NumberedSubject lib_patch.Upstream
- board/octavo/osd32mp1-red/patches/uboot/0002-configs-stm32mp15_trusted_defconfig-disable-environm.patch lib_patch.NumberedSubject lib_patch.Upstream
--board/olimex/stmp1_olinuxino/genimage.cfg lib_genimage.GptPartitionTypeUuid
- board/olpc/post-build.sh Shellcheck
- board/orangepi/common/genimage.cfg lib_genimage.GptPartitionTypeUuid
- board/orangepi/common/post-build.sh Shellcheck
-diff --git a/board/olimex/stmp1_olinuxino/genimage.cfg b/board/olimex/stmp1_olinuxino/genimage.cfg
-index 02800db8d4..be525530ec 100644
---- a/board/olimex/stmp1_olinuxino/genimage.cfg
-+++ b/board/olimex/stmp1_olinuxino/genimage.cfg
-@@ -5,21 +5,25 @@ image sdcard.img {
- 
- 	partition fsbl1 {
- 		image = "u-boot-spl.stm32"
-+		partition-type-uuid = L
- 		size = 256K
- 	}
- 
- 	partition fsbl2 {
- 		image = "u-boot-spl.stm32"
-+		partition-type-uuid = L
- 		size = 256K
- 	}
- 
- 	partition ssbl {
- 		image = "u-boot.img"
-+		partition-type-uuid = L
- 		size = 2M
- 	}
- 
- 	partition rootfs {
- 		image = "rootfs.ext4"
-+		partition-type-uuid = L
- 		bootable = "yes"
+@@ -39,7 +39,6 @@ board/orangepi/orangepi-zero/patches/linux/0002-ARM-dts-orange-pi-zero-enable-sp
+ board/orangepi/orangepi-zero/patches/linux/0003-ARM-dts-orange-pi-zero-enable-spidev.patch lib_patch.Upstream
+ board/orangepi/orangepi-zero/patches/linux/0004-ARM-dts-orange-pi-zero-enable-uart.patch lib_patch.Upstream
+ board/qemu/aarch64-sbsa/assemble-flash-images Shellcheck
+-board/qemu/riscv64-virt-efi/genimage.cfg lib_genimage.PartitionTypeUuidShortcut
+ board/radxa/rock5b/genimage.cfg lib_genimage.PartitionTypeUuidShortcut
+ board/raspberrypi/post-build.sh Shellcheck
+ board/raspberrypi/post-image.sh Shellcheck
+diff --git a/board/qemu/riscv64-virt-efi/genimage.cfg b/board/qemu/riscv64-virt-efi/genimage.cfg
+index 46950591e0..a7d5420d78 100644
+--- a/board/qemu/riscv64-virt-efi/genimage.cfg
++++ b/board/qemu/riscv64-virt-efi/genimage.cfg
+@@ -28,7 +28,7 @@ image disk.img {
+ 		# For partition-type-uuid value, see:
+ 		# https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
+ 		# SD_GPT_ROOT_RISCV64
+-		partition-type-uuid = 72ec70a6-cf74-40e6-bd49-4bda08e8f224
++		partition-type-uuid = root-riscv64
+ 		image = "rootfs.ext2"
  	}
  }
 -- 
