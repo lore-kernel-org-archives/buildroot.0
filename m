@@ -2,102 +2,137 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82ED9606A320
-	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 10:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B4B606A31C
+	for <buildroot@archiver.kernel.org>; Mon, 30 Nov 2026 10:07:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gsuX6+DN
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Ky1lx4dI;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aFkssxYr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5F63F606D3;
-	Mon, 30 Nov 2026 10:02:11 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 76DA6606E5;
+	Mon, 30 Nov 2026 10:07:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G7kmBdFjVCjk; Mon, 30 Nov 2026 10:02:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 37BF6606A2
+ id G3yRR0i1KiGo; Mon, 30 Nov 2026 10:07:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A7391606B8
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796032930;
-	b=j+Axa8Oxegz5Lv3eQgUtn5dj0LD3uPvaZSXFj5NRQAhbXC8lOafzrpr+LQ9Vmuo/7van
-	 knBiH1+OseoVEaS8iDz1f40z5TCKgZyrRmEIlChddigaYjzY0VdoOhMmBWKUSrme/MwF8
-	 emQfincHNtj+5MzMvsKR/wKFYUryu2KJ13m+oFL/OSjXAcY/fx14+2xlf7wipSHWH85Rn
-	 IKl/d3ACspFCjstsfcE4TKt8z5stxeBqP0YaAIJBwp8GYw+EMmOkZvoljGTy+iTftuRiG
-	 /ibStm/hsMwP/U9vExXEPFH9REAKaBhAtdQVRMFA8Io0qZ6q8GCMeLr4GQNcuBbcH5Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796033253;
+	b=UDftlT8FQbWw4OSntpPMGvqvEJ2g1vOb8FgDVyJFJXCNKAU94lg/Z9wqo7e8ItlTkaKT
+	 4Mdmr9qQc1t2LV2o7NjkkBjCRg3RqjmtURMRmR8+Mhx4hGrqpuIrrYQfQvQLWr86tRpeA
+	 RaOIzb0/RtRQFTeuti5P9QxM9FBju1/Y90nkS2cv6kZNpx1SDTeKercwR3/hRMvmHsKar
+	 XOjMit5Viufpp8MHOWACYo8TG4b+bJjs+Kc0bruvrc4ZH4thYXMqgBXeUvq7lcmsZN29W
+	 LyxOCnGWXnzFHyYOIhlB5NNqw8wuveKdtTv7GcQF3ykWRLtS1WIxoSyAfT+1gSoUmEQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796032930;
+	c=relaxed/relaxed; t=1796033253;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:To:CC:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-C2ProcessedOrg:X-CrossPremisesHeadersFilteredBySendConnector:
-	 X-OrganizationHeadersPreserved:X-Df-Sender:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=HTQetB1vuP8BjRhaG5BaneHOaPXTL+iTstpzwSMWk6k=;
-	b=h2RjM5tUjXg6hqDwBoKJmAODcRVnorWmjTFSm4rbv6PjzIA2ywSUz8ASQi4Dz9CeRWBz
-	 PjTILpLZEniF4gc2jCRZnLtlr2cjRp7CM9jY4uqVjKxmsCx/QygKWZYcq6qvLTNUgwcd0
-	 Ygk5/C7bqf+y2KaKTPrS0Lbn1S+noBu07C+4AF4kz0K6HmxNQ6JKxDgY9XheZttgt3wzu
-	 2aFZ23huZCWJTZPTm0/FctAPwkcW/ymzCNOG238DUc7/Gta5c95XXSg+2jLnus0zaw6Os
-	 KfoK3XqNhF7TIeoDlzw/jfQH05uGx5fMqU0fpdanf+sbVqbBqt/cMPpHOxvFeZyu5XQ==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:To:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=n1ctyfPsp8nYGJ3uYc2sytDhm1KOq72ItoYNCiFKXq8=;
+	b=N+2oLYNCApWfzRXuKgeYhqdE0GNqGcfd5G/uSvNuqZro8+fRG7oWXDMcOvKzXspcKcvE
+	 kRpLvne7doVuMRu9H4pJMT9HtKbKqG6aYXePwk+IFRpCezhVfouRub2Ixgh87UukPWm/N
+	 BUCe95Qgy7XjmLcbGWZi2MPHrWznh9w1b7FhFjnx8rfSY3len9to21eUgSZTsY2j2HaQ0
+	 KHBJc281+1n/yNe2JCPBRzRHYHT2vK79AIWDsnoFWvTMoJRICewtbGHrMM3dURGHQl+Y5
+	 lP46lpQF4GlX0xmTgvplLfhlEUVsRpMweTZ5wHgehgvZwAdJW4S7EsbqFOvJnjbykyg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796032930;
-	bh=HTQetB1vuP8BjRhaG5BaneHOaPXTL+iTstpzwSMWk6k=;
-	h=To:CC:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=gsuX6+DNy8MKqtqn9MqHHzl9Mef4GluKxYYXi5QGNYF4h+dFRBk6uizD1PY6Hq2DM
-	 yLOqTg7KafLo5X4jv4xp/RqNx1EhUq6EYWI3sRYn/B0vcP6oPROgkN/H8HIifLQTSW
-	 vV9JTxNSdEsLDEDvBvbQyp7I+Bxb9akU8rXyTmqkd/1tglJ4sBtZslvEK3qvyvAV/t
-	 +loNMs6KWIUPoy4RiZbZXsBk+yUcMngMohgiFt4E1+SjXOBxpF59D65M1uHxABeL+S
-	 Ozi1c8WG9xAOqYvEpq9aitnS+iQs3wHRrgZoogVtMWCB5drJOue5wksVSKp6vimltV
-	 IOaN0CdtwnTLQ==
+	s=default; t=1796033253;
+	bh=n1ctyfPsp8nYGJ3uYc2sytDhm1KOq72ItoYNCiFKXq8=;
+	h=References:In-Reply-To:From:Date:To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Cc:From;
+	b=Ky1lx4dI4B0cajRTXTfNVaHe2F5AIdzq/kCYpMEHZObifuDuPeelGpX8GDYCwdMqo
+	 l/8W5EwRnToWZoy+LwMvkQAxkfh6w4QSm6ENVbj39HdKeybxB8HijsfUxjPV8EewYb
+	 2B9jo5CB3OeWf+V7s2YKGCZJTI3O5vPHToDLYghr193m3q+cTbTKsOgBR4euT3tZKI
+	 9FL3XK/PRUU8RdixH6FPAKkq1WNhnPphM24JFpU46G9/o9C3gunBvxhXAsQ/UZOW45
+	 JVR1NVIGX21dR+FzYfEa92AzbSxH+on7jRyZ+CCybyMFCrAWBQS+aC2qVp1wLSvoxt
+	 QNG+X1w8Hizzw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 37BF6606A2;
-	Mon, 30 Nov 2026 10:02:10 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id AC600373
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 10:02:08 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A7391606B8;
+	Mon, 30 Nov 2026 10:07:33 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3C9C5712
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 10:07:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 926C080BC4
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 10:02:08 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 237C540072
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 10:07:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Dz3foZv-tjsU for <buildroot@buildroot.org>;
- Mon, 30 Nov 2026 10:02:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9375C80B9D
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=80.67.31.103;
- helo=smtprelay06.ispgateway.de; envelope-from=mf@go-sys.de;
- receiver=<UNKNOWN> 
-Received: from smtprelay06.ispgateway.de (smtprelay06.ispgateway.de
- [80.67.31.103])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9375C80B9D
- for <buildroot@buildroot.org>; Mon, 30 Nov 2026 10:02:06 +0000 (UTC)
-Received: from [80.128.11.17] (helo=mail.go-sys.de)
- by smtprelay06.ispgateway.de with esmtpsa (TLS1.2) tls
- TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.99.1)
- (envelope-from <mf@go-sys.de>) id 1xXyCx-000000006hG-3i9i
- for buildroot@buildroot.org; Mon, 30 Nov 2026 11:02:03 +0100
-Received: from mail.go-sys.de (192.168.1.9) by mail.go-sys.de (192.168.1.9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Mon, 30 Nov
- 2026 11:02:03 +0100
-Received: from go-sys.de (192.168.1.131) by mail.go-sys.de (192.168.1.9) with
- Microsoft SMTP Server id 15.1.2507.61 via Frontend Transport;
- Mon, 30 Nov 2026 11:02:03 +0100
-To: <buildroot@buildroot.org>
-CC: Michael Fischer <mf@go-sys.de>
-Date: Mon, 30 Nov 2026 11:01:59 +0100
-Message-ID: <20261130100159.29006-1-mf@go-sys.de>
-X-Mailer: git-send-email 2.53.0
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id s7p-K670FwwD for <buildroot@buildroot.org>;
+ Mon, 30 Nov 2026 10:07:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2DD9840064
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::1232"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::1232; helo=mail-dl1-x1232.google.com;
+ envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=amarulasolutions.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=aFkssxYr
+Received: from mail-dl1-x1232.google.com (mail-dl1-x1232.google.com
+ [IPv6:2607:f8b0:4864:20::1232])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 2DD9840064
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 10:07:30 +0000 (UTC)
+Received: by mail-dl1-x1232.google.com with SMTP id
+ a92af1059eb24-15ea896ddc8so16808762c88.0
+ for <buildroot@buildroot.org>; Mon, 30 Nov 2026 02:07:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1796033250; x=1796638050;
+ darn=buildroot.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=/f7dGFAuAQJzIDaOw8Hq7gw+TB/W5zKsQjWMeH/OT6I=;
+ b=aFkssxYrrekkpypP/cSNJRlDGwaRsCYynb4sgF0dB2gyfHG497HA6eULym1afINOAH
+ H3+J1nT1donzS7Gaj384kXf72yrD6dlpcXP2jf73BFjMdLwESrn2IvbpnyU8arREuRk5
+ 6mqU2tKikgbjt5u4h8Yt525ZzoD6yVfqsbpQU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796033250; x=1796638050;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=/f7dGFAuAQJzIDaOw8Hq7gw+TB/W5zKsQjWMeH/OT6I=;
+ b=jbNIpnX+8PqicLC5t9Pa01naPUSGay5/ifEe1kSrWJD1p6slZKKEbDNLmdPihc0aKd
+ uyxVV8f8326rv4SHGGWhOaXBRSfmNZfsTFJTaIVG9j/b4zULBASH8p7W/QH+WHvJR+ej
+ MxysI/kvPtX7Lghh0sjNyBqD2yb3Vq9wtGnM8N9B8VAj6REcMsgyCga3Mfg0o6yEFPU2
+ Rf3oEfzEUuNDdkCOql0wYLAdqUapP4tlGa8Eee9nztOLP0CqqxcdQAl4FawEqh33ul2G
+ 1cLdyY7ttOMxPXoEFsv6YqaBsDzXGHOiJQElLCdZSLZwvr+iOJZzU9XkiuqGkecNLqri
+ eRqQ==
+X-Gm-Message-State: APuU4Z8w+Egphp8VNWnxd68RKDiC89P7b62FD/rZtw6+HZbXXKLRAHpa
+ IxEBOG0IKmyuS6QDuG38nKEFP6q+K2nkdgUFVxVeC7UrFgTfU4DoG/vLs8nWVUHz857aoqtToJP
+ RvmSc2m+YoEMRtB0CQWIqIeR1E7qichR3PTTrrQtm9A==
+X-Gm-Gg: AZFdTZd/QqnO0mTn1F7sJv6mlXzrtqxrnhAiOQ3+0XOa8gVlzAVXgAuc5WdNclJ8F7E
+ v7F9qAHiincJGhZDOfqOAQuQc6kq3F4GQp+lTa8fDhAPCCa4qChs/Osdm93ULdFfeuz1rJzY5j0
+ aCdHt6iQKTa/ET82+Ycj/UTUHIs+NjZ2jIHlZ/28GQXIKkl6i2sgcgpBDuwB5cFubP2uCFz1jvX
+ JBQy+VdxP0EZ2gDXFxKhKZqWrRT9wcyoFKhCHwXYCgANYvpSA6kucYOYi5nJvbzM/L+0fEHh1Ii
+ 4q6iLL33him6iqTcZ1b/X9cN8yL1RXSdaMfiPm9rIh7j5f2DpHNXkGrzmAoNpXPAyU3CSWHLQ2W
+ QQWDcYq/nlm0GmHDgxT1vE+j4DQn1x6eZLQKd7Wt/gv+XNbQF+sg7aZghmqbnOWmWZAM=
+X-Received: by 2002:a05:7300:6da7:b0:36c:3b8a:8090 with SMTP id
+ 5a478bee46e88-3856c9a302amr20206767eec.2.1796033249518; Mon, 30 Nov 2026
+ 02:07:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-C2ProcessedOrg: 5fa85167-cd6f-46be-bafe-19070fe3dac3
-X-CrossPremisesHeadersFilteredBySendConnector: mail.go-sys.de
-X-OrganizationHeadersPreserved: mail.go-sys.de
-X-Df-Sender: c21hcnRob3N0QGdvLXN5cy5kZQ==
-Subject: [Buildroot] [PATCH] package/json-c: fix memory leak
+References: <20261130095702.2521737-1-giulio.benetti@benettiengineering.com>
+ <20261130095702.2521737-4-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261130095702.2521737-4-giulio.benetti@benettiengineering.com>
+From: Michael Nazzareno Trimarchi <michael@amarulasolutions.com>
+Date: Mon, 30 Nov 2026 11:07:18 +0100
+X-Gm-Features: Aa3M54r9szpKsCIM6L9OP2r7B3VhuPse8im7pK0zO9MPkof6Kf2IHFelmVubvUI
+Message-ID: <CAOf5uwnD10dAzgntuR5CvavZNiA3Txz-aqOGwL3EaT-+sHAgaA@mail.gmail.com>
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Subject: Re: [Buildroot] [PATCH 03/46] board/amarula/vyasa: fix genimage.cfg
+ coding style
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,85 +142,74 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Michael Fischer via buildroot <buildroot@buildroot.org>
-Reply-To: Michael Fischer <mf@go-sys.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: =?UTF-8?Q?Vincent_Stehl=C3=A9?= <vincent.stehle@arm.com>,
+ Bryan Brattlof <bb@ti.com>,
+ Ricardo Martincoski <ricardo.martincoski@datacom.com.br>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Marcin Niestroj <m.niestroj@grinn-global.com>,
+ Francois Dugast <francois.dugast.foss@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, buildroot@buildroot.org,
+ Heiko Thiery <heiko.thiery@gmail.com>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Sergey Matyukevich <geomatsi@gmail.com>,
+ =?UTF-8?Q?Vincent_Stehl=C3=A9?= <vincent.stehle@laposte.net>,
+ Ludovic Desroches <ludovic.desroches@microchip.com>,
+ Francois Perrad <francois.perrad.86@gmail.com>,
+ Jagan Teki <jagan@amarulasolutions.com>,
+ Thomas Bonnefille <thomas.bonnefille@bootlin.com>,
+ Jamie Gibbons <jamie.gibbons@microchip.com>,
+ Kilian Zinnecker <kilian.zinnecker@mail.de>, Joel Stanley <joel@jms.id.au>,
+ David Lechner <david@lechnology.com>,
+ Alistair Francis <alistair@alistair23.me>, Eugen Hristev <ehristev@kernel.org>,
+ Julien Olivain <ju.o@free.fr>, Damien Le Moal <dlemoal@kernel.org>,
+ =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>,
+ Kory Maincent <kory.maincent@bootlin.com>,
+ Leo Yu-Chi Liang <ycliang@andestech.com>, Simon Doppler <dopsi@dopsi.ch>,
+ Michael Walle <michael@walle.cc>, Dick Olsson <hi@senzilla.io>,
+ Romain Naour <romain.naour@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-json-c 0.19 rewrote json_object_put() iteratively (issue #923). The final
-release of every non-empty object/array happens inside an assert():
-
-    assert(_json_object_put_maybe_free(jso, 1) == 0);
-
-Buildroot builds json-c as CMAKE_BUILD_TYPE=Release, i.e. with -DNDEBUG, so
-the expression is never evaluated and every non-empty container leaks
-(measured on a BlueBox: ~0.5 kB per JSON object, the web interface alone
-filled the heap until the memory watchdog restarted the device).
-
-Evaluate the call unconditionally and only assert on its result.
-
-add patch: 0001-json_object_put-do-not-free-inside-assert.patch
-
-Signed-off-by: Michael Fischer <mf@go-sys.de>
----
- ...object_put-do-not-free-inside-assert.patch | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 package/json-c/0001-json_object_put-do-not-free-inside-assert.patch
-
-diff --git a/package/json-c/0001-json_object_put-do-not-free-inside-assert.patch b/package/json-c/0001-json_object_put-do-not-free-inside-assert.patch
-new file mode 100644
-index 0000000000..807d4cf589
---- /dev/null
-+++ b/package/json-c/0001-json_object_put-do-not-free-inside-assert.patch
-@@ -0,0 +1,37 @@
-+From: Michael Fischer <mf@go-sys.de>
-+Date: Wed, 11 Nov 2026 15:00:00 +0100
-+Subject: [PATCH] json_object_put: do not free containers inside assert()
-+
-+json-c 0.19 rewrote json_object_put() iteratively (issue #923). The final
-+release of every non-empty object/array happens inside an assert():
-+
-+    assert(_json_object_put_maybe_free(jso, 1) == 0);
-+
-+Buildroot builds json-c as CMAKE_BUILD_TYPE=Release, i.e. with -DNDEBUG, so
-+the expression is never evaluated and every non-empty container leaks
-+(measured on a BlueBox: ~0.5 kB per JSON object, the web interface alone
-+filled the heap until the memory watchdog restarted the device).
-+
-+Evaluate the call unconditionally and only assert on its result.
-+
-+Signed-off-by: Michael Fischer <mf@go-sys.de>
-+---
-+ json_object.c | 6 +++++-
-+ 1 file changed, 5 insertions(+), 1 deletion(-)
-+
-+diff --git a/json_object.c b/json_object.c
-+--- a/json_object.c
-++++ b/json_object.c
-+@@ -439,7 +439,11 @@ int json_object_put(struct json_object *jso)
-+ 			// so we need to actually free it now
-+ 			assert(jso->_ref_count == 0);
-+ 			jso->_ref_count++;   // We're the exclusive owner of jso, non-atomic add is ok.
-+-			assert(_json_object_put_maybe_free(jso, 1) == 0);
-++			{
-++				int freed = _json_object_put_maybe_free(jso, 1);
-++				assert(freed == 0);
-++				(void)freed;
-++			}
-+ 			jso = parent;
-+ 			// iteration will be reset at the top of the loop
-+ 		}
--- 
-2.53.0
-
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+SGkgR2l1bGlvCgpPbiBNb24sIE5vdiAzMCwgMjAyNiBhdCAxMDo1N+KAr0FNIEdpdWxpbyBCZW5l
+dHRpCjxnaXVsaW8uYmVuZXR0aUBiZW5ldHRpZW5naW5lZXJpbmcuY29tPiB3cm90ZToKPgo+IEZp
+eCB0aGUgY2hlY2stcGFja2FnZSB3YXJuaW5nczoKPgo+ICAtIHVzZSBLQiBhbmQgTUIgaW4gY29t
+bWVudHMKPgo+IFRoZSBnZW5lcmF0ZWQgaW1hZ2UgaXMgbm90IG1vZGlmaWVkLgo+Cj4gRHJvcCB0
+aGUgY29ycmVzcG9uZGluZyBlbnRyeSBmcm9tIC5jaGVja3BhY2thZ2VpZ25vcmUuCj4KPiBBc3Np
+c3RlZC1ieTogQ2xhdWRlIE9wdXMgNS41IDxub3JlcGx5QGFudGhyb3BpYy5jb20+Cj4gU2lnbmVk
+LW9mZi1ieTogR2l1bGlvIEJlbmV0dGkgPGdpdWxpby5iZW5ldHRpQGJlbmV0dGllbmdpbmVlcmlu
+Zy5jb20+Cj4gLS0tCj4gIC5jaGVja3BhY2thZ2VpZ25vcmUgICAgICAgICAgICAgIHwgMSAtCj4g
+IGJvYXJkL2FtYXJ1bGEvdnlhc2EvZ2VuaW1hZ2UuY2ZnIHwgMiArLQo+ICAyIGZpbGVzIGNoYW5n
+ZWQsIDEgaW5zZXJ0aW9uKCspLCAyIGRlbGV0aW9ucygtKQo+Cj4gZGlmZiAtLWdpdCBhLy5jaGVj
+a3BhY2thZ2VpZ25vcmUgYi8uY2hlY2twYWNrYWdlaWdub3JlCj4gaW5kZXggNDUyNjY4Nzk3Yi4u
+NjJmYTZmNWUzNyAxMDA2NDQKPiAtLS0gYS8uY2hlY2twYWNrYWdlaWdub3JlCj4gKysrIGIvLmNo
+ZWNrcGFja2FnZWlnbm9yZQo+IEBAIC0xLDQgKzEsMyBAQAo+IC1ib2FyZC9hbWFydWxhL3Z5YXNh
+L2dlbmltYWdlLmNmZyBsaWJfZ2VuaW1hZ2UuQ29tbWVudFVuaXRzCj4gIGJvYXJkL2FtYXJ1bGEv
+dnlhc2EvcG9zdC1idWlsZC5zaCBTaGVsbGNoZWNrCj4gIGJvYXJkL2FuZGVzL2FlMzUwL2dlbmlt
+YWdlX3NkY2FyZC5jZmcgbGliX2dlbmltYWdlLkVtcHR5TGluZUFmdGVyTm9kZQo+ICBib2FyZC9h
+cmN0dXJ1cy9hYXJjaDY0LXVjbHMxMDEyYS9wb3N0LWJ1aWxkLnNoIFNoZWxsY2hlY2sKPiBkaWZm
+IC0tZ2l0IGEvYm9hcmQvYW1hcnVsYS92eWFzYS9nZW5pbWFnZS5jZmcgYi9ib2FyZC9hbWFydWxh
+L3Z5YXNhL2dlbmltYWdlLmNmZwo+IGluZGV4IGU3MDc2Njc5ZGEuLjk2MjM3YmUxMWUgMTAwNjQ0
+Cj4gLS0tIGEvYm9hcmQvYW1hcnVsYS92eWFzYS9nZW5pbWFnZS5jZmcKPiArKysgYi9ib2FyZC9h
+bWFydWxhL3Z5YXNhL2dlbmltYWdlLmNmZwo+IEBAIC0xMiw3ICsxMiw3IEBAIGltYWdlIHNkY2Fy
+ZC5pbWcgewo+ICAgICAgICAgICAgICAgICBpbi1wYXJ0aXRpb24tdGFibGUgPSAibm8iCj4gICAg
+ICAgICAgICAgICAgIGltYWdlID0gInUtYm9vdC1kdGIuaW1nIgo+ICAgICAgICAgICAgICAgICBv
+ZmZzZXQgPSA4TQo+IC0gICAgICAgICAgICAgICBzaXplID0gMzBNICMgZmFsY29uIG1vZGU6IGFy
+Z3MgQCAxNk0gYXJncywgdUltYWdlIEAgMTdNCj4gKyAgICAgICAgICAgICAgIHNpemUgPSAzME0g
+IyBmYWxjb24gbW9kZTogYXJncyBAIDE2TUIgYXJncywgdUltYWdlIEAgMTdNQgoKUmV2aWV3ZWQt
+Qnk6IE1pY2hhZWwgVHJpbWFyY2hpIDxtaWNoYWVsQGFtYXJ1bGFzb2x1dGlvbnMuY29tPgoKTWlj
+aGFlbAo+ICAgICAgICAgfQo+Cj4gICAgICAgICBwYXJ0aXRpb24gcm9vdGZzIHsKPiAtLQo+IDIu
+NDcuMwo+CgoKLS0gCk1pY2hhZWwgTmF6emFyZW5vIFRyaW1hcmNoaQpDby1Gb3VuZGVyICYgQ2hp
+ZWYgRXhlY3V0aXZlIE9mZmljZXIKTS4gKzM5IDM0NyA5MTMgMjE3MAptaWNoYWVsQGFtYXJ1bGFz
+b2x1dGlvbnMuY29tCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KCkFtYXJ1bGEg
+U29sdXRpb25zIEJWCkpvb3AgR2Vlc2lua3dlZyAxMjUsIDExMTQgQUIsIEFtc3RlcmRhbSwgTkwK
+VC4gKzMxICgwKTg1IDExMSA5MTcyCmluZm9AYW1hcnVsYXNvbHV0aW9ucy5jb20Kd3d3LmFtYXJ1
+bGFzb2x1dGlvbnMuY29tCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fCmJ1aWxkcm9vdCBtYWlsaW5nIGxpc3QKYnVpbGRyb290QGJ1aWxkcm9vdC5vcmcKaHR0
+cHM6Ly9saXN0cy5idWlsZHJvb3Qub3JnL21haWxtYW4vbGlzdGluZm8vYnVpbGRyb290Cg==
