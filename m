@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0D4606A334
-	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 14:51:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CD3606A329
+	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 14:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=fzEUx6by;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zsj3CILv
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RelDJ99l;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZLNFFVHv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0643380D21;
-	Tue,  1 Dec 2026 14:51:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C67B06090C;
+	Tue,  1 Dec 2026 14:51:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kw6p1qNkoNSd; Tue,  1 Dec 2026 14:51:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 34D6A810E4
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796136673;
-	b=Rm3oPkHrh08GSfRp8bleKh85oKDQWxMNPyY6ByYuYmW8RQaFbUUaiAT/FSj+HFK3qI1K
-	 kcctqdy1uQBt15pq9vLfTxm4JqP091H/SCClUwq28IMcpE8/NG+er8m2Y1ry41RIS2QOP
-	 aXuMPcBbt+fT/VE5GaTH81n3q0LwMqUVPqoLt0++F3HgsWU3/JH3F2zYZnN0lnBl1qASL
-	 FbV0bjgsw0HvgV92Ug1OY36nilNklWB/occWd9KpgYIZReiWTVMhqFrq8ok1ApVKoABrF
-	 Y5l7lHl0qyOh36zNDk69m+bZAauclyqSbivYQqxLj1LXt6W/BrPCbQoLZtWghzYZObw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8TnVyRYpPJ2F; Tue,  1 Dec 2026 14:51:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E3EE3608FC
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796136675;
+	b=f1HdnRBUmwyoVmtbUVw6AbnIRT74del5QlbMf4BDa6tPNoXXXtfTTULtpohIeQm4FDAW
+	 1TrF2VUTgmgKAgwZWb2C0Uog6QiISqFJo/Bsl5I44uzAE4jjiTGnTlltg8+STI4XuFMwJ
+	 tY//GudteD9l9a169dRwx7QwG7ngK+rJ9D7VAqEpneVN6vxcanSmStjKZZErnK18rF/c6
+	 Y76Sad7ykTFzJY5EnTyQ/YFjwkIo4XbwwojY1OShN6wL4CSzGrIPOIiucB7Ej5gyNvHt3
+	 mFK6nGuZ/2LI95ueq6jkKOrvQKia+1I/IMI+6YeTkCxdd9d3Gm5cUwroTCkgR1sIE/g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796136673;
+	c=relaxed/relaxed; t=1796136675;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,116 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=8sso0XTgGuJ/hug1T55gMOZPe095QddHHkpLoalL4NY=;
-	b=S/hTIx8Uynpn2QkLpdU2u47+hmWey+VD85g/g/uUD2ixL88yMLshBmlt59rbUkpFPfFd
-	 PYJBHj/VqERhyzljL/hW2uLaHjVDaSVt5nTRaCxZKx0imQ5SqpVUEyHD70aohn2xvvjGs
-	 UHiUWLIsSJudMe8LJL04vF2sLqqKJcJnSRkKRQ2LdXjAaW7k1w+DVUnlo+JWg8zyyjc+p
-	 EfwjQegH2WMdkWI9ylOCLLon3Vj1J4JfxJKJrh5jMmRc5YOtBeuoat69rzzcTPb3pxk5h
-	 sPNSj5q3OtYRRlH4whnCYYXvZs51airn2VxRXs2JFjxBf3LfLs1/akr5gwlwDhLkU/A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=Z4poTQXMXdtrXptPAQTARNisFGwzBad4H1tRObPFvHc=;
+	b=QSWO7mzAlde1OWxeVgJK2CyJMxJIDdLOv0v0gnp6AojGBMw1zBe9mpBrFj4aLXP+vk/B
+	 /sLp2OzpZB81EK6PrPR3BfDAjVti8BUUhoNxYkRRCQCosTnS4puzvFrOtBBCn2b6SzPoe
+	 Eekz8uLWoCQC7+v5rO4Dzx0nZC9Z9UUsZqgJ/9IGKrivPCXoFGdQR0uIR8iBcSFxafPa9
+	 rw6iDeb1PdiTSw0AXDzXAjL049tz1tpGJgUCjGtj3a7okhtKYLPKgs1od3xsqtM4IOJsB
+	 kMwMPraWEuaW55j63DXtWG2IBWOA/J2Bh8BAKIUbnFuHgzMOtQ6zIOo/JrMGOCkDjIQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796136673;
-	bh=8sso0XTgGuJ/hug1T55gMOZPe095QddHHkpLoalL4NY=;
+	s=default; t=1796136675;
+	bh=Z4poTQXMXdtrXptPAQTARNisFGwzBad4H1tRObPFvHc=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=fzEUx6byKuqAwyiNb/s+FQ9fv3CqORCCEth/ilBOLS1F97vbYo9NRbMSrHyY5GHDX
-	 W2WDVapa7ZaDiTrg7q9BTZOlZe358DDR1stsGffqZvEOYGGRI+FQkPRImHeoMQYWGA
-	 QMYkzL9ybY8VutpSIOCfd75mg2pd8hY1mnh7YtB+QUSaBf5NIjACUaWUwFz8A2/lWi
-	 FDrpxbUXJrbu07aEM6+yJBtHs6OZ4PJkPjCf+Wiwyf8TkVtzF+wrxpcCfW2ced3z2w
-	 vPj2NoWboVfG5H7oq5ms9U3czF22CfvAYnaWYcvLYjf2AZKC6TLs/YYFvxuOUwqByd
-	 pffiJpIW2ICUQ==
+	b=RelDJ99l/q/6SR7f/o+8vHfCJd4Lt1eHYcmWCb/Zi8SM0UIMxk2G0ostcKDo6adWq
+	 MQr8t9I7uI69ME9bLsL0M7gaK6CtwJgapWjLrvUK2Hle67kukMFNxPq5BwJX7XhPsi
+	 HNFP9OwO5xEbq8S/dVaWy6Izz2MdFXEmu/2VpovVCVg/M1TuTc1EnJAQbqIN5AwcG5
+	 rvkvdrRnnm3jk0umGWru5SsI5K1V56++AwnDyqmG8g19T7KDY9XKXJmYh7aIJ+yc88
+	 Rgj5Pv1WnXub3nc8kFNZDgmMIONU+IF8CqT0ALBt1h+epyp8YWeliucJNKsF1XTmyz
+	 weag4AqMiP6Kw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 34D6A810E4;
-	Tue,  1 Dec 2026 14:51:13 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 0F48A325
+	by smtp3.osuosl.org (Postfix) with ESMTP id E3EE3608FC;
+	Tue,  1 Dec 2026 14:51:14 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id DD89049E
  for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:51:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E96BF40611
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:51:10 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id DAEF940111
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:51:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jJ2LCuNlCLGX for <buildroot@buildroot.org>;
- Tue,  1 Dec 2026 14:51:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 03ECC405BF
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::134"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uzWmQTKjVGmM for <buildroot@buildroot.org>;
+ Tue,  1 Dec 2026 14:51:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CC32240079
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::22d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::134; helo=mail-lf1-x134.google.com;
+ client-ip=2a00:1450:4864:20::22d; helo=mail-lj1-x22d.google.com;
  envelope-from=roykollensvendsen@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=Zsj3CILv
-Received: from mail-lf1-x134.google.com (mail-lf1-x134.google.com
- [IPv6:2a00:1450:4864:20::134])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 03ECC405BF
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:51:08 +0000 (UTC)
-Received: by mail-lf1-x134.google.com with SMTP id
- 2adb3069b0e04-5c14f3dab0cso6939154e87.1
- for <buildroot@buildroot.org>; Tue, 01 Dec 2026 06:51:08 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=ZLNFFVHv
+Received: from mail-lj1-x22d.google.com (mail-lj1-x22d.google.com
+ [IPv6:2a00:1450:4864:20::22d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id CC32240079
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:51:10 +0000 (UTC)
+Received: by mail-lj1-x22d.google.com with SMTP id
+ 38308e7fff4ca-3ae85add512so101781791fa.0
+ for <buildroot@buildroot.org>; Tue, 01 Dec 2026 06:51:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796136666; x=1796741466; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1796136668; x=1796741468; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bQBK9Z6PXWq3+WGjJnsJwwVhAe85mROafgSjeYngfu8=;
- b=Zsj3CILvtU16U2qA/n7Xvdh6k6axIHRVn1woyiFNnb0186gUmJFOAbhIu/ACVNwlOX
- G7Il3XY8rAgmhkQrePJ1LSWtlWMfvBA/TxmSnCqYO3JVxRKzEE40DXHM/ptYFyhIEuNZ
- asI2GtBTfndtXg0fdqLSnwYLRzZYvDHrDfMKZTYsg7bVAzuW3cBFDcYuJIwxK7+Fsgd5
- pax6+2x/8oA1+RXjIdreks3lkYp6oPJbgrcZ7txM8WoveVkMEiIv1qMFhgcvrvECDGdr
- AjIkD5LfHdaQHgSxtawYgEoiMWd1xOmA7YwTnCdxdJgH1dtbaeG8cSWz4piUro2B0zu0
- rIyQ==
+ bh=HTG6QHeCfuxmPXbVhYL/Bh56c0p3XXyo/buYwEQ1xps=;
+ b=ZLNFFVHv3iPD1m0ZW/I8RAVoDzjx1zSfElMnej8iTMdarZ2lZTHAIXCZ3/iobBMdwr
+ kQfltCyZM8T11a0xW9a9mUXwyIafsB24lJ3cLqMj4ICKZL2IP4gKM9hDJ5Cjm7Xnae+e
+ HN/ab8oRIzf4sKX4Kf7KeXQ+rb5IaZgH7Amy/O5eHcpLQK1jvR5saRDe/gXtING7KgTo
+ 0a3yibBYjDK8hNv4YPtSFqXoKcptJ7zGQC2gQWizOevZxmWVhg9uVvQdcy042Ufx+HzZ
+ Bb8CGPXek+nA1eaMX6HwghsKy6IqkJ6TVavP4YBF7O/gAhuf41XG3sq0EMG2S7jgzy/m
+ tYGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796136666; x=1796741466;
+ d=1e100.net; s=20260707; t=1796136668; x=1796741468;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=bQBK9Z6PXWq3+WGjJnsJwwVhAe85mROafgSjeYngfu8=;
- b=eJoqkyPIC5nc7M3LJQ0uRr3+CH8hHOX3/sx/yIrDrrJyr60PhnM3+9ecTezk2sVBLu
- /csfo7iADfVdJFhj7gW77I53l8s3oze7sKLxlJaq+EweJ5nSvjJZaoCQKQppTj7vzWXZ
- i143OxpzxWAkznsBIqxy++B0vnFuj6fDptpZtvhTL5lbaOJw5VZOz6pCeeLtzXSy6pPL
- bcLiF7/BasJHNDkQJbLQrQ5taBjskre22VJB8m/A8624m3MuFKBgDZ5UTE1yDKU3+Lw0
- o3zY/y5xPw5sbxSunxakLzfFO9n9Zp155c5+jqfp6VlHYFDjwSBggi4/VA0tU6mu9WLJ
- rAdQ==
-X-Gm-Message-State: APuU4Z+Ybto4D+UZtWp1lJX0/dzKIH/8Tr9BzefPoSxKzz0lqnTm7/MC
- HY+9oJ87/YsZPUrGEp9MpcyRyrzx56FtwfnXwffkIh40OzrIeqC2V7YPwUb+Aw==
-X-Gm-Gg: AZFdTZdsVpDH9dbP3t0KZh9oTy+tOfkvuXGS8XSUP7HrlGraVioxuqRAYZ67cKFWWek
- Xdd0r0SCB6zPRA7Z3lCniMfWpeyUKf/k4ElsQ5/blaczQsFePbbvCvEsn16ywhAXbH94P202xoU
- 4nt5eRIVIduixgzmwqQguFyP8oaL6qawKLK8GwRmQdZEGYp/osq/qlB3vExXZIQ0N5eNbNK8xRB
- 3oAxmVwCqyKK5T56t4tvG6H+ruqE7rj1OUfDhvHyeCOHmojVd51MYpEdQeMsIO/b/iiw5ILijQq
- txMJsWwgdVKmpNLXiuOTWx/tiKwSUaNdlVIUAJeBxBa54vJ9u9cdBT5FZTXDQxJ+u2YLiPHWWee
- W8FVthxKtNo8UIGsGbcc4KD9h0wlPmBrrWkk3gwbYHDHvD8segjD7YAfLIDwXbVLOoiVvLHTVZP
- qIL4yOPOA4RtrkhduViKBIUGZC7/Vkr263jEPJ1m7xORhniDQEYUayfE4VAGBAc4NfklmwcWf2p
- Lz6FGpK7DObMS/wtsn/QpJc/NCYFwlEm+C40+Tx8xUK9nWMh9iu7l7PlezwKvls10uizWtk6lGA
- 8cdpAC1sqAnElsq2e3eXN9A67XoQwwCtpJXpbXBB6B0ec7XQ9ttJ11nSN5NMRCsb2+Tn6mHrpd4
- lNSXkAbnkbRBnXprx91CNXJ11Z3n51n4Q7ORIzS1lNUKSaeWK/uLRj9BTHs+nbtlg1SQHMj6Rhe
- kammjhVw8J1f5iV3nY9Vw7dpokMCvMI3n1hWZePR+Y9zzDSzQ=
-X-Received: by 2002:ac2:4bcb:0:b0:5c1:4e39:cc93 with SMTP id
- 2adb3069b0e04-5c1bc717120mr11953268e87.6.1796136666361; 
- Tue, 01 Dec 2026 06:51:06 -0800 (PST)
+ bh=HTG6QHeCfuxmPXbVhYL/Bh56c0p3XXyo/buYwEQ1xps=;
+ b=WHvFKtPwP4CLm4WyxsABgbfdFFGr1cExBp40aN+E4WIvksda8K4T+RzkvGFqAl2pIG
+ sMIB3H96KnNsMTNNdml2ObjoGLJfKpWeAsk0BaS2QvUJI0rtwOHOQ5WVKXDTzjdw0U2i
+ bBm0WV8I2e3BzasJkrOKVHbN5Zj0V7eeZcuZ0Y1yjrolSfWA3dSyK+F2d9rzsxBIhMU6
+ qctbKooOngljObTasbKmte5luIX7FYZoIgk0F3LUiNFXSscznv3ne09Z9sgeKFeH1E39
+ qN+rzHlWVn/NCUywCxG0rkhQZC5WRu6YaoSElGuuXcGcPni37fGd209AmBunmH4Z8Uhs
+ yXqg==
+X-Gm-Message-State: APuU4Z8RPUtSCcZ2R3ZrptpGxyz27nRMTCyGT4yhk5vSG4rF3H9uZ+BI
+ WX7zzg3f6nGLeGTAb1lkEX7GDkfDYo/MApPHpnAxcqZRIcaX87NGcf4fUNckXQ==
+X-Gm-Gg: AZFdTZeEqm7TLNInQsBdmUb/eVAR8btldRfGX2pnSerZy4nOE16PxUkzISqzr22Gvo/
+ GSSaUE7rOpi01S0fieSAEa7jf14GZGXsZ5PsVISlM4DTMmIEMENakRN1ugdZM2rwJXqna8IKdcP
+ Pm9Z+FVjti30fYIWiT96geKQqtS5XhyFHgckdVB621eCBx4/BWuSzhwMPx0ym3xjE7Ku3ScJ/lF
+ gIbkCrkl7P/iBSuyOMrb1uWVgDcOg7o3JsKOAWm60MOwuoBsncV7QkegQw3Td+zEAcI7xi4uIIJ
+ 1Hu+9q6+9doM2cGvnZXXzG20CqfkQ7+8j+nHH+ue3A+0Mjf3rWcH5xgMBZNQK1aiMtFngx0YpDc
+ pLOQGeg7tha/Cpen0on2H3zgd527pVbnU/3ECmcGH+LBjYt0PYnaj9aTp6A4DwW8TKlWqoNQLsx
+ d9tDRdsaL8+VS9EutGxZ/ejFULqFuOdhQ8XPI+DjHwrcTkuvdeSW4S/1VJmVfaXdx7VcMa9IZpd
+ dcVI07zbjg7QruzR6Aw02vVcTWXtGf8rn7gffw3vQjw6xToiQw4Pssf4X9Ee/cvQ/xuyoXdmz7l
+ 7S4mrMV1WV08RCwvRAJY76rsb2sG0qLgv+6OnAep9skESnEWeLlvCrv+fUwzIlatTEFYM7IaflU
+ qAYcGuZ25Jma/Nuq/Cxjtfopvq3iOCPQin/7+dyvDrL64lCj3R1qCSaXQYslxv65X/sSSfAlWnq
+ MLMevEQICde93XiFfwi3C1YgH54rnxk0r010Q8GV4SENOFZCiTZiPczhSK7eSYiAXZVCnG
+X-Received: by 2002:a05:6512:3a82:b0:5c3:17a6:7bb1 with SMTP id
+ 2adb3069b0e04-5c3411b8618mr4294513e87.6.1796136668170; 
+ Tue, 01 Dec 2026 06:51:08 -0800 (PST)
 Received: from precision7530-arch-roy.taild6993c.ts.net
  (12.79-161-109.customer.lyse.net. [79.161.109.12])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c1bcff86c4sm8908148e87.22.2026.12.01.06.51.05
+ 2adb3069b0e04-5c1bcff86c4sm8908148e87.22.2026.12.01.06.51.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 06:51:05 -0800 (PST)
+ Tue, 01 Dec 2026 06:51:07 -0800 (PST)
 From: Roy Kollen Svendsen <roykollensvendsen@gmail.com>
 To: buildroot@buildroot.org
-Date: Tue,  1 Dec 2026 15:50:48 +0100
-Message-ID: <20261201145058.610486-3-roykollensvendsen@gmail.com>
+Date: Tue,  1 Dec 2026 15:50:49 +0100
+Message-ID: <20261201145058.610486-4-roykollensvendsen@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201145058.610486-1-roykollensvendsen@gmail.com>
 References: <20261201145058.610486-1-roykollensvendsen@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v5 2/6] package/qt6/qt6multimedia: select
- qt6base-concurrent
+Subject: [Buildroot] [PATCH v5 3/6] package/qt6/qt6quick3d: fix host build
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -161,25 +160,31 @@ Cc: Zoltan Gyarmati <mr.zoltan.gyarmati@gmail.com>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-qt6multimedia links Qt::Concurrent unconditionally since at least 6.11.1,
-but BR2_PACKAGE_QT6BASE_CONCURRENT was only selected by the FFMPEG
-sub-option. A configuration with qt6multimedia enabled and qt6base built
-without the concurrent module fails at configure time with:
+The host variant of qt6quick3d builds the balsam tool that the target
+build needs, but the host build was broken:
+- it had no declared dependencies, so host-qt6base was not built first
+  and the configure fell back to the system Qt installation (if any),
+  failing with a version mismatch;
+- the shared CONF_OPTS (with -DQT_HOST_PATH=$(HOST_DIR)) leaked into the
+  host build, which makes Qt skip building its tools (Qt6::balsam is
+  then never produced);
+- host-qt6declarative was not a dependency, so Qt::Quick was not
+  available when the host build configured, and the whole module was
+  skipped ("Skipping the build as the condition TARGET Qt::Quick is
+  not met").
+Declare the host dependencies and give the host variant its own
+CONF_OPTS without QT_HOST_PATH, like the other qt6 packages do.
+The host build has been broken since the package was added (36925cb53d).
 
-  get_target_property() called with non-existent target "Qt6::Concurrent"
-
-Move the select to the top-level qt6multimedia option.
-
-Fixes: 553c55e9bd3cfa05cb84fa4cdfc5d25d51c3486b ("package/qt6/qt6multimedia: new package")
+Fixes: 36925cb53d9e13d63089c84cc027b08c79a1f8e9 ("package/qt6/qt6quick3d: new package")
 
 Signed-off-by: Roy Kollen Svendsen <roykollensvendsen@gmail.com>
 
@@ -187,34 +192,29 @@ Signed-off-by: Roy Kollen Svendsen <roykollensvendsen@gmail.com>
 Changes v2 -> v3:
   - add a Fixes: tag pointing to the introducing commit (suggested by Thomas Petazzoni)
 ---
- package/qt6/qt6multimedia/Config.in | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ package/qt6/qt6quick3d/qt6quick3d.mk | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/package/qt6/qt6multimedia/Config.in b/package/qt6/qt6multimedia/Config.in
-index 8cdd95f3e8..721152580f 100644
---- a/package/qt6/qt6multimedia/Config.in
-+++ b/package/qt6/qt6multimedia/Config.in
-@@ -2,6 +2,8 @@ config BR2_PACKAGE_QT6MULTIMEDIA
- 	bool "qt6multimedia"
- 	select BR2_PACKAGE_QT6BASE_GUI
- 	select BR2_PACKAGE_QT6BASE_NETWORK
-+	# qt6-multimedia links Qt::Concurrent unconditionally
-+	select BR2_PACKAGE_QT6BASE_CONCURRENT
- 	select BR2_PACKAGE_QT6SHADERTOOLS
- 	help
- 	  This package provides Qt6 Multimedia:
-@@ -41,10 +43,9 @@ config BR2_PACKAGE_QT6MULTIMEDIA_FFMPEG
- 	# V4L2_PIX_FMT_BGRA32
- 	depends on BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_2
- 	# qt6-multimedia ffmpeg plugin needs
--	# qt6base-concurrent, PulseAudio and ffmpeg-swcale.
-+	# PulseAudio and ffmpeg-swcale.
- 	select BR2_PACKAGE_FFMPEG
- 	select BR2_PACKAGE_FFMPEG_SWSCALE
--	select BR2_PACKAGE_QT6BASE_CONCURRENT
- 	select BR2_PACKAGE_QT6MULTIMEDIA_PULSEAUDIO
- 	# libxext/libxrandr are needed for ffmpeg plugin to build with
- 	# X11 support:
+diff --git a/package/qt6/qt6quick3d/qt6quick3d.mk b/package/qt6/qt6quick3d/qt6quick3d.mk
+index cd31388529..550f413348 100644
+--- a/package/qt6/qt6quick3d/qt6quick3d.mk
++++ b/package/qt6/qt6quick3d/qt6quick3d.mk
+@@ -56,5 +56,15 @@ else
+ QT6QUICK3D_CONF_OPTS += -DFEATURE_system_zlib=OFF
+ endif
+ 
++HOST_QT6QUICK3D_DEPENDENCIES = \
++	host-qt6base \
++	host-qt6shadertools \
++	host-qt6declarative
++
++HOST_QT6QUICK3D_CONF_OPTS = \
++	-DBUILD_WITH_PCH=OFF \
++	-DQT_BUILD_EXAMPLES=OFF \
++	-DQT_BUILD_TESTS=OFF
++
+ $(eval $(cmake-package))
+ $(eval $(host-cmake-package))
 -- 
 2.55.0
 
