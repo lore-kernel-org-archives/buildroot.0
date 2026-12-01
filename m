@@ -2,98 +2,149 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33472606A330
-	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 14:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0505606A322
+	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 14:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Z1DQX1G4
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=M3biaMKn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QImnQ3Me
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0C79B81053;
-	Tue,  1 Dec 2026 14:34:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B0F5A810AE;
+	Tue,  1 Dec 2026 14:35:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NA1GigSxkAb2; Tue,  1 Dec 2026 14:34:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0475C81094
+ id ABvK2YQX-SMm; Tue,  1 Dec 2026 14:35:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 667A9810B5
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135684;
-	b=bbI9b1BEg3Oh91f6vge1e6i2M4ds2W+jO4fsFTII6fiWaHHQ7B8VXNSVCg5n5kz63zhI
-	 LMiH9zfEVv2lxTF1nSB3OQRjizUQ/u/pjpTf4yRc0jkx4U6WkreU698E6FHczjt8GfSHn
-	 +H414Mz6cshS/bVSz2Pezc5qXYCgtdtlpH/YFbccUMRNLv394zqRIBs2m4/9ID0GGEYd/
-	 w/hrbhPadCCljq5W5Wy0Kb1syAQP4IVP/865R/XEvzpRqhPMDDaqxsS0Fju4ewRExcQLW
-	 SaVH2cyXcWLgOTYjtKol6nnrsHuRPCANlBfv3xv4SGtI07pmAVZq1LJdW81NgMyrn4A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135754;
+	b=JqCL9ufvJiaPH6wEIWB7sCOyrKnFmTIY2/vbyi+EbNZhBptZWfrDx2vU7Dp14UlbIqX9
+	 OAnXttJOlHcMLXu45KWht/NNpprmrG+hPZF1dHlTj5SkebbRgNNYrpkUbM/8aLX433r2n
+	 QL8Vov3MRSd+aJcOfgZhY8bciik5EXLAHTlkEzV9PNpM8M4BhGXxF0CvfRT14Sz9LMg72
+	 avWTG33ZLbIIE0uVp5VdTKwy/+qbi6WIFUPeTk/zfoTHVAnWxwHL/vFUEVbnEq1LKJGRK
+	 kl8OhG3qbCnZ7/Q7Zd+HqJd6mrSydeHQ6WA6CCA25UjLFpcTglAAAZx47PW2/Rlxj2A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796135684;
+	c=relaxed/relaxed; t=1796135754;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
-	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
-	 Errors-To:Sender;
-	bh=cp1Yh6YZ9+jFz5JIFPj828HiPs8q0eHXQV7I1RiTGv4=;
-	b=KgCXyp45k6u6jD5OwSugLezLQtaa98uim/2k3WfHiXv4DY1GdkUsP3ySfu6fbG++UmG2
-	 YepM8i/Tsfk5UZWXvWmBrlEJzh7o8u+Gj0fy8ZlIWY8MTSSAqnPijxEEzrZ0k0XbUtR+W
-	 1zopp2GunnyJlm+SKJ+Qg/aSE5WJjLC/9hGYEp11y0XUbe52sK70XoN661J9YkRY+gr4F
-	 Tba0lLq6hwizaTNlNcRtAjBP3e9q9X3JX/NNlpP7TPnUZH/TZijiADR5JvjpokXCSBYPm
-	 M4F70H94ApsYmrjFIkJMIRGq6BSTy7ubY/Xnai4k/VShpSE/aOHKnc3SxNWUDDWlu7A==
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=dB45/ooNh5uj6hsDiO3jpOXwTPq1KuknIcB37XI9s+s=;
+	b=d+cn9Ds9IsD+RTjnq0kzl571cWcKNDSs7eIXmZ6trRzObvfHVOL0kToOpX/+pYOk5yXw
+	 EXrfbAoGeT54VpG8mrfrLpQSKRrhgsxntqZ6dI5JQggmYrQ0ChNGwFom1Wkvvx2elVB9G
+	 5V8oGGhuJlZYc6WqGv6rYp+Bn7IqIl8vUdLHc5r/CcGZc+DpkTclE3LNzqQHSmmeQvgaq
+	 /JaAhrKTn3GrEfPU8loomyR3fONcMT5Y+uaLXnc0fd3fToszwnScmtT8euSuEgp/JPVRR
+	 Kwf3Zhi/LWO5LonAGLHsQ42Y/nplfIjNkltNb0V/bVrJGP2HUts2UBuaoDXDo3q2E5Q==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796135684;
-	bh=cp1Yh6YZ9+jFz5JIFPj828HiPs8q0eHXQV7I1RiTGv4=;
-	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
+	s=default; t=1796135754;
+	bh=dB45/ooNh5uj6hsDiO3jpOXwTPq1KuknIcB37XI9s+s=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=Z1DQX1G4AfzzOktJDV13x00Z0Gxkxij219pRbOc55k0JUEeUZXfFAe+xMLBrq0KiD
-	 cVhKAJQI93gvVcTsIvz18zXFEENMfibt/DgdIjimgTMcM8+FN44Tij/yifDD9P41nV
-	 vrviIwcNHnSvw06/lWIFp5wFtNX7U4hufgIoMh4Dxc5S6Em6FbITAXnUPtQdkYq/UA
-	 Zk5uSCfaVG9kFwTScdAp1N7pFB+1Oowioumqlvb5kcq9LgeRgCXtgdZymV3mRbj9cv
-	 L0tssYvqUU95N7VxctXQziD9gaQNgwMkb4fzpEE6xrr1B6U0uCaGdHR8iUhKImzZxz
-	 YhGMkbJt3NgAw==
+	 From;
+	b=M3biaMKnupjsYkH6U28S9FfP8GzI8dpH0vVhXPOBwbQPqDS4VT9Z3KIJ45da32CJn
+	 3ZuvRP9jPzDIBFR4yjElJh49U75kRtDsSGN9oepJloWVoA5q11ZqoQKCxJHFsWTE/5
+	 YKblZmsbyfNdlTenPF/LX0WFRVnWvS3uS06NZIzQIC0DTOBnwuy7+AD4E+T+VEb6s7
+	 45AHUFA51B7tOxTZd1o2OdOAbrTIgX/4evzdaS/IV3JNvt2C0lMBqVlKMEzeYq84RG
+	 Ve4N8xfSJ5ccVHGoTVxDEZF/uRHsPufifvdKKJrpRfuuCrLFgcb9CQ76EUqA4+/8om
+	 lSXARdaVN1DGA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0475C81094;
-	Tue,  1 Dec 2026 14:34:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 667A9810B5;
+	Tue,  1 Dec 2026 14:35:54 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 9DDF4373
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:34:42 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id EFF83373
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:35:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8329F40211
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:34:42 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id E18A640211
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:35:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0eeWLL8Cy7TV for <buildroot@buildroot.org>;
- Tue,  1 Dec 2026 14:34:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A896140079
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
- helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
-Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A896140079
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:34:39 +0000 (UTC)
-Received: from [192.168.178.20] (unknown [212.37.174.96])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id DB6052C84AD9;
- Tue, 01 Dec 2026 15:34:37 +0100 (CET)
-Message-ID: <04abca29-8649-41e9-8768-c833f666e3fe@bubu1.eu>
-Date: Tue, 1 Dec 2026 15:34:37 +0100
+ id 8xkVG1PLwwuD for <buildroot@buildroot.org>;
+ Tue,  1 Dec 2026 14:35:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A158A40079
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42d"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::42d; helo=mail-wr1-x42d.google.com;
+ envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=QImnQ3Me
+Received: from mail-wr1-x42d.google.com (mail-wr1-x42d.google.com
+ [IPv6:2a00:1450:4864:20::42d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A158A40079
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:35:51 +0000 (UTC)
+Received: by mail-wr1-x42d.google.com with SMTP id
+ ffacd0b85a97d-4a7b8abe209so9152330f8f.0
+ for <buildroot@buildroot.org>; Tue, 01 Dec 2026 06:35:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796135750; x=1796740550; darn=buildroot.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=UX4tIXMr0q+KjUDevvPoL+HQmIsKF1ODgMRRgjfWIMw=;
+ b=QImnQ3Me9CxvW14QmFFz4AoZmG+mV966QUA8eWnVabRFc4CQxUPTh/IyOqC/WNB7b2
+ kJehJacO9vY3dCjIid/J6qUS0B4M9O/t7AJxITwlyLJEIKJ+Fgq98wIG3VEt3o5QXYXy
+ CLZ/LkFNbpiC/vMcX0Pj8LgcdbAJptgsgV1kJ7vbUUgvJDNTI5rTtbDkCMpSLPFf8QXt
+ xdwB5acBNQgt6jh4bNJdZfMztrldpt4ptIWb73zBO0bmnOPGG2Bvezc0HD6NJKDoBZIy
+ du7omKXwoawnvPLHOOUbRPYRWc2S+lgCiZHtiP/D6a7nfsGDShpq6vwkZUqM3kB514xF
+ d4gQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796135750; x=1796740550;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=UX4tIXMr0q+KjUDevvPoL+HQmIsKF1ODgMRRgjfWIMw=;
+ b=EsLOi25h9QXfVMZ7i6/ppCpl9wjcxdwdrobHh8p2bRWThBb6FO52UzKL1G0uipd71C
+ zHGAL6lgh2Qm7c0+eYvxtr3eGOxk67WiUgFJkeUEW/WBMXruBSCRA4VW4bgchpVXksWH
+ DtfSPGYxkFFA4Gi2zKuaL4AiLSOS2UZvfya/v+siKc8FapLAu0bpRoaiojxS+4CQrYn8
+ i4H3nYOxoeSbM17u6gx/Or9vHPvWWJ3jlN0/I1q7XkFVepUuGtqd9kGeOutDWDXNMLGC
+ YUCF/eM24oqlsO6aQtHs6+QnpKKYqZwi/qYaguMby+pdRwu+49kPCRwI1o4+aMMl05be
+ zhXg==
+X-Gm-Message-State: APuU4Z+OYDVoOJtN36gl5tplKM0ZQ5x04Q4vsFqR4F15e5TzwQRbX/QQ
+ QNvLzy1mTgSANL3/xjk8XeZdQUIQQXqYndkDruABRPNGrViwHcd//cwZbrj93w==
+X-Gm-Gg: AZFdTZdEXohRmTtyBxiSUeOAmVihIvGfngLQ8gTWKPjiqcAGTL4FUX8xZQ+z7tURQll
+ XS1qjNXYSTMYtIacdxKj2ra5iBFFUGAoIt0DvE6tWD01CAj7y8cOKllAINb0PtFCzxA7cV6cuxK
+ JPzir0beRZOeSNTVkeSCKguSisH8do26qbRTacOYdWEnV3ffG/8omnTW1YYXsGixpgM40AnBDsS
+ tG/i2QKVy5IBQPfG5y779rLQFbBRXtaNWl1Rbysj8WlNQBK4xnrgbzHt15p/H4yuEJRVCmkSuXD
+ Zng5dZGbQPnXqCI5koKo0UnEi4Gp2ABKbYO9cuTwVgyvnvwq89H5dcwPGoa4ypthpFgSmXKgB3J
+ rO8B4q9e8SPG6yUR2ttFuDe+luOFareQzL9xPx6t/QExzl404q7dZ2Ssv6je1wlDWXmsmWRNqxQ
+ 83Olh1LEFWMqYcDTD7ixYbz4pXfWEfLe8RutQTvLTCL76gYjYoZ+y9VT3WBlJ8AwKqM2PplWS8b
+ EhlGr/T4xkvgyDw0usUF7031zxAYSZmfFdQVeyn1f1NhPCAzKIg58/PV1vpIm7lNXsKAhzKzwDb
+ ltSIJTSVnJ6Hp8Ki+KYWEjgQsYQabDMrLFGWPzmYER6UL7ykkj4e
+X-Received: by 2002:a05:6000:4617:b0:4a9:760f:1824 with SMTP id
+ ffacd0b85a97d-4abb19c153bmr70972058f8f.21.1796135749977; 
+ Tue, 01 Dec 2026 06:35:49 -0800 (PST)
+Received: from angelo-Precision-7550 ([2.58.136.216])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ad6403fdbbsm60080735f8f.15.2026.12.01.06.35.47
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 01 Dec 2026 06:35:49 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: buildroot@buildroot.org
+Cc: Roy Kollen Svendsen <roykollensvendsen@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Zoltan Gyarmati <mr.zoltan.gyarmati@gmail.com>,
+ Christian Hitz <christian@klarinett.li>, Bernd Kuhls <bernd@kuhls.net>,
+ Baxiche Su <baxiche@gmail.com>
+Date: Tue,  1 Dec 2026 15:35:45 +0100
+Message-ID: <20261201143545.4006000-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201141345.546588-7-roykollensvendsen@gmail.com>
+References: <20261201141345.546588-1-roykollensvendsen@gmail.com>
+ <20261201141345.546588-7-roykollensvendsen@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Fiona Klute <fiona.klute@gmx.de>, buildroot@buildroot.org
-Cc: Norbert Lange <nolange79@gmail.com>, Sen Hastings <sen@hastings.org>
-References: <20261105100736.3688772-1-fiona.klute@gmx.de>
- <b79081ed-ac72-4611-b661-a4724e6a9854@bubu1.eu>
- <68bbf010-7530-4558-bbe1-31ea4be94b96@gmx.de>
- <d8d2016a-108a-4b12-99e0-865938bdffda@bubu1.eu>
- <94642972-2262-4d71-8bb3-12c5f0019189@gmx.de>
-Content-Language: en-US
-In-Reply-To: <94642972-2262-4d71-8bb3-12c5f0019189@gmx.de>
-Subject: Re: [Buildroot] [PATCH 1/1] package/systemd: support building for
- musl target
+Subject: Re: [Buildroot] [PATCH v3 6/7] package/qt6: bump version to 6.12.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -103,105 +154,106 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
-Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/1/26 10:57, Fiona Klute wrote:
-> Am 01.12.26 um 02:03 schrieb Marcus Hoffmann:
-[...]
->>>
->>> I'm going to add one comment about NSS support. It might be a bit 
->>> unusual, but having four variations of it in the menu would be 
->>> annoying and might still leave people searching for things that don't 
->>> have separate options (nss-systemd, nss-resolve, nss-mymachines). 
->>> Also the remark you cited about homed etc. adds "and so on", so it's 
->>> probably good to point out the principle.
->>
->> I'd be fine with one comment for all the nss-plugins here, but we only 
->> expose one of them anyway in kconfig, so unless that changes... that 
->> comment can be specific for the one plugin we have an option for.
-> 
-> That makes no sense to me. If there's a config option there needs to be 
-> a comment, no matter how redundant, but if there isn't people can go 
-> search the makefiles (as I often do)? 
+Hi Roy,
 
-But this is just what is done throughout buildroot?
+On 01/12/26 15:13, Roy Kollen Svendsen wrote:
+> For details see [1] and [2].
+> [1] https://code.qt.io/cgit/qt/qtreleasenotes.git/about/qt/6.12.0/release-note.md
+> [2] https://code.qt.io/cgit/qt/qtreleasenotes.git/about/qt/6.12.1/release-note.md
 
-> Maybe I'm weird, but generally 
-> whether I might want to use something does not depend on whether there's 
-> a config option.
+This is a security bump, and master is frozen, so it only goes in as
+one. Please title it "package/qt6: security bump version to 6.12.1" and
+list the CVEs. These are the ones fixed after 6.11.3. The 6.12.1 notes
+also list some that 6.11.3 already fixed, I left those out.
 
-Yes, if someone is missing a config option they need, the option 
-can/should be added. I don't see how that changes anything for this 
-discussion.
+Fixes the following security issues:
 
-> 
->> For homed, nsresourced and userdbd, I think it would be preferable to 
->> just follow the pattern of one comment per disabled option.
->>
->> As for documenting the principle, maybe we should add a paragraph 
->> about systemd+musl to our docs?
->>
->> It could pretty much be a copy or paraphrasing of the systemd NEWS 
->> entry + the other entry that mentions the musl minimum version (which 
->> we have no good way of enforcing, so anyone using prebuilt musl stable 
->> toolchain will hit a build error(I think at least?). We can at least 
->> add that condition to the docs.
-> 
-> Maybe a news entry, but even that doesn't make sense to me. We document 
-> Buildroot and peculiarities related to our packaging, but we don't 
-> replicate upstream docs (and shouldn't, would be a lot of work and bound 
-> to fall behind upstream anyway). We don't describe how to write unit 
-> files either.
+- CVE-2026-9499: Out-of-bounds read in QTextCodec::codecForName()
+  (qt5compat)
+- CVE-2026-15037: XML injection in QDom serialization (qtbase)
+- CVE-2026-78253: Uncontrolled recursion in
+  QXmlStreamReader::readElementText() (qtbase)
+- CVE-2026-79616: Out-of-bounds read in Context2D.path and PathSvg.path
+  parsing (qtdeclarative)
+- CVE-2026-79680: Authentication bypass in the password authentication
+  of Qt VNC Server (qtvncserver)
+- CVE-2026-95611: issue in qtsvg
+- CVE-2026-105943: issue in qtbase
+- CVE-2026-114369: Resource exhaustion in the WebSocket handshake
+  handling of QWebSocket and QWebSocketServer (qtwebsockets)
+- CVE-2026-116337: Uncontrolled resource consumption in HTTP response
+  handling (qtbase)
+- CVE-2026-118968: Denial of service in WAV audio decoding
+  (qtmultimedia)
+- CVE-2026-120973: issue in qtconnectivity
+- CVE-2026-121815: issue in qtdeclarative
+- CVE-2026-123706: Out-of-bounds write in the VectorImage component of
+  Qt Quick (qtdeclarative)
+- CVE-2026-124670: issue in qtbase
+- CVE-2026-126606: issue in qtsvg
+- CVE-2026-131915: issue in qtbase
 
-I think a section about musl + systemd support and the expectations that 
-people should have around that fit well into our already existing 
-systemd integration section. (Yes, we don't do that for every package, 
-but I consider systemd actually special here due to it's scope in the 
-system)
+> qt6multimedia:
+> The vendored dr_libs copies are now Unlicense-licensed; add the license
+> file and update the license summary.
 
-I sent a patch adding that, feel free to review it. I do not really 
-expect this situation to change anytime soon, and if it does, I'm happy 
-to revisit this section.
+master has this already, from 934b4c7e7d ("package/qt6/qt6multimedia:
+add missing licenses"). The patch only changes the tarball hash here.
 
-> 
-> The Bootlin stable musl toolchains ones won't let you select systemd, 
-> because their kernel headers are too old (see the test in v2).
+> qt6languageserver:
+> The LSP meta-model was updated to 3.17 and is now MIT-licensed; add the
+> license file and update the license summary.
 
-Alright, that probably removes most peoples chances to hit this. I think 
-it mainly leaves custom built external toolchains of people. I still 
-think it would be nice to document that requirement somewhere, but I 
-can't think of a good place for that either right now. (And I agree that 
-it's too prone to getting outdated in the manual.)
+LICENSES/MIT.txt has no hash in qt6languageserver.hash. legal-info
+prints "ERROR: No hash found for LICENSES/MIT.txt" and copies it
+unchecked. Please add:
 
-> Others 
-> may be different. I've seen a bunch of cases now where the option to set 
-> a minimum version for one of the C libraries could've been useful, but 
-> that's a different can of worms.
+sha256  8f23b8c34a7f35c447ca415d4505e298b251c923c511d9c04795c8a6a4521628  LICENSES/MIT.txt
 
-Agreed.
+> qt6wayland:
+> Qt removed the Qt-GPL-exception-1.0 license file; the tests are now
+> GPL-3.0-only.
 
-> 
->> I can do the kconfig change when applying, if you agree, and we can do 
->> the docs addition later. Or you can send a v3, I'm fine with both.
-> If you mean adding separate comments for homed/nsresourced/userdbd and 
-> removing the "services" part from the existing one, please go ahead.
-> 
-> Best regards,
-> Fiona
+Right, 166 files in tests/ are GPL-3.0-only.
 
-Best,
-Marcus
+> qt6mqtt, qt6opcua, qt6websockets:
+> The Qt-GPL-exception-1.0 license file is no longer present in these
+> repositories; drop the stale hash entries.
 
+Already done in master by 9adb79b19f ("package/qt6: drop hashes of
+removed license files"). The patch doesn't touch them.
+
+The qt6quick3d hash of src/3rdparty/meshoptimizer/LICENSE.md changes
+too (copyright year). That one is missing from the message.
+
+> qt6coap:
+> Update the git archive hash to 6.12.1.
+> Build-tested with test-pkg on the bootlin glibc toolchains:
+> qt6base (aarch64, armv7, x86-64), qt6declarative (armv7),
+> qt6multimedia (aarch64), qt6wayland (x86-64, with mesa3d),
+> qt6languageserver (aarch64), qt6svg (x86-64). Runtime-tested in
+> QEMU: Qt6 core and Qt6 GUI on the offscreen platform.
+>
+> Also select BR2_HOST_CMAKE_AT_LEAST_3_25, as Qt 6.12 requires CMake >= 3.25
+> (this requirement comes from Angelo Compagnucci's series).
+>
+> Signed-off-by: Roy Kollen Svendsen <roykollensvendsen@gmail.com>
+
+This replaces my 6.12.0 bump.
+
+Changes Requested: https://patchwork.buildroot.org/project/buildroot/patch/20261201141345.546588-7-roykollensvendsen@gmail.com/
+Superseded: https://patchwork.buildroot.org/project/buildroot/patch/20261122202154.3606582-5-angelo.compagnucci@gmail.com/
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
