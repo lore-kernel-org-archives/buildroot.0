@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85B1606A325
-	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29798606A31A
+	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 10:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KM8cjfDA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r2hxWWoJ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ivZ0KC+X;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zUFjGoQY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7C85480E7D;
-	Tue,  1 Dec 2026 10:56:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 03A8440649;
+	Tue,  1 Dec 2026 10:57:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 19TluYYYKKLh; Tue,  1 Dec 2026 10:56:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 650E880D49
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796122572;
-	b=OUKYKv5b2vOFXyX+mixUzxfN6LXdpyDNu0M/gqqr3qyUbnSomGz9+QWi9V3qzmBykKO8
-	 YkByO31NdGVSTLEAWBU1i3U7Kda95QmcMEqXX4d8pclJNrQfYK/NRSNCFiYqKJBhOshJG
-	 bYXmZ+0TQ+N/Y42e8lhyn9QKuhna9tf8+ZpnJVul9hYsdgOB/iT6+ILcvI7r3N+RMkCYV
-	 vnK2eX+jAMcjhv6qJLZq0ThuvBE9osrNuaiq88bZRyfAxI9N3E23z6+ysYNHu3kbd7rCy
-	 9S96KaKc6HlJeJ2sYfIwrhlqTQS+R/jwS2iWwD9dSTRQJVMoyIXMpZ6Z6yZ166pJ4kA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1jxsPsTEksrk; Tue,  1 Dec 2026 10:57:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EB83B4063E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796122644;
+	b=lASBcMEknQ4W5Eea0CQuyHV6sWilMKq/AkcwiFtxw1T49GMpWTBBeEgiHwi5aSxTQPZT
+	 8NSkgAShekvwuPcXMiFQP+z56KC/QSsHO09lNcFjTCnWCwH7GPa4RthtuEmllV6Le63D8
+	 mnFAOSWMQYIL+t1CZFzgXd47oO11GQ5Z5AFGa8UIQE1YFlhPRXaCL/SRhG9S7n34bt0h8
+	 VaMb5PxYWdh53WyGnW5qS0oPQb9JYldwGiqUGYmyQubJuY9jVGHn+J1OPyJ5DmUnvZEKq
+	 IbOUnycOFqS86N3hyaalmNSc4PUrPMkPZNc+eRZ0iTq5J1FpKgxy8SSukewrkibCrwQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796122572;
+	c=relaxed/relaxed; t=1796122644;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Q16qmxwSFu14DXiy/fxves8utgOK1zS2LpBE8MQ9cH8=;
-	b=oqRy8N604fGiD+9U9nDYfbya3tQOlV2+j1XPCF63iiJlXDLC3HLu45PL3guE1V4SuM3Y
-	 Nv+mp67EJSboNp931qJ2MmRDrcdXuvbid8EZjJ9hr6vDdxCdlwf/P/GZjJntwlQZAb9PD
-	 e3N2asLFLrXjoM40UZ6lJgCmmkijggFaWoTjI4+JTrf4eBOIu+s3fKrVGwYogSRv+ERSm
-	 jo4y7Ga9KRDXrN5rU954lEqOBYwzmiD+4u9sEnc/csHa7P8/RcpvxFNRa51aHCVW+biVz
-	 Z7TjXC+cHz47XiwTGRqxUI0ZgFMr1tZu8sLsTBNIbboH3LkLoxbYIpbqpaiNfJ7bAkQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=heiFd+UFbdPRm4SXZqOeWQIn8RruzDSVMSpou6te7EQ=;
+	b=PrW06vpKWyq4OLwWAReo1t4QPXlw4c6fop2Iph+1zbTtP+eTY4PqEhwmckIVsAjUix/2
+	 j8445zFy1J6h05sbyULiPNixrOCYT5zb8jkhaFSFUc5sFnXVmauDT45lcVcZzh0GaXta5
+	 BuO/AjJEzhHfWJMwa1p4n1AnyJNzMZceCQio3woXEZvwC84q4o3whw1zac8dAZCnVW9F4
+	 JCIeL19dX5zpgIep6ieQE8CeNH8dhsf0eB4hlJdifv1Ik7vXpoO1i27UjK/GLvxfR9sEE
+	 /MFo4tXDDfNxbHxqYEDghnROSwJ6gKIhaLaCedupeQjafV79Pba8y65puUv16G+vWUA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796122572;
-	bh=Q16qmxwSFu14DXiy/fxves8utgOK1zS2LpBE8MQ9cH8=;
+	s=default; t=1796122644;
+	bh=heiFd+UFbdPRm4SXZqOeWQIn8RruzDSVMSpou6te7EQ=;
 	h=Date:From:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KM8cjfDAqY0X5Y+1b1wB4+BZ+zzn9mBo7N7fMXXvB9op7F2zGhxcOodzq3rOxHfVP
-	 e1/+M3BX/na40nyQim4hv0NpqSHYJAvlueLKsApZhvCj4ICD7Lyn/w4LWlWXwrNqiD
-	 P2WFevP+obJmIdafyVH4bYFKhHq3vqOcF/4VhPZ/tulVQKCN1Di4j3umOakKnNBnCY
-	 24n/NTkO9CIvwed+n0etiXZyWibFG6l8n7pRABQX8LqpuMOaUlbCcEqe+5e1x8GZpU
-	 d39SaIhxrTa6uyZJfSMLnFkOOKUnS+en5jwLSt9NwHUUqvj6dfqj5WbZ8xwHQfzAOr
-	 o3uBFnpVZnmXg==
+	b=ivZ0KC+XmG5qq+B7rdnAr6HHwbpPqJwMqobH5f5miasj6eBDVwiTxb49Bs8Ne4KFx
+	 0fv+2YZOBhWIsfYfvEaGSo9G+JcewnoI62VF07Xm3Dn7iS4w5xhnqxtK5kCQaIpgUQ
+	 5sIUWOfyaXC/OHULhWr8txNVdI421UvCK7OX4r1wpkPnS3ZHejJ8raevPPX9LBQ1VZ
+	 LC5ythPZXlko4cq2Ar07fv8YGxM3KNsmEx7PQpAQvp83ayJ8wvoVG1uCgriq/XOdDz
+	 AcOz7xPy1ixJP6x+hD0kAlLGV3Cc35/NfKdEYb/YQfZtbipD4Fn/Hkp1xNl/C84E2I
+	 5Ikc2/Djr525g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 650E880D49;
-	Tue,  1 Dec 2026 10:56:12 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 25101373
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 10:56:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EB83B4063E;
+	Tue,  1 Dec 2026 10:57:23 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 38D1AD1
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 10:57:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 0AEA640211
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 10:56:11 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 1D6BE60634
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 10:57:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GIH44VcCdwa6 for <buildroot@buildroot.org>;
- Tue,  1 Dec 2026 10:56:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C69C540024
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::432"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id e65CwDJkUYLu for <buildroot@buildroot.org>;
+ Tue,  1 Dec 2026 10:57:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3FDFE605DB
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::332"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
+ client-ip=2a00:1450:4864:20::332; helo=mail-wm1-x332.google.com;
  envelope-from=leo.denieul.yoshino@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=r2hxWWoJ
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C69C540024
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 10:56:09 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4a68190a2a7so9820387f8f.1
- for <buildroot@buildroot.org>; Tue, 01 Dec 2026 02:56:09 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=zUFjGoQY
+Received: from mail-wm1-x332.google.com (mail-wm1-x332.google.com
+ [IPv6:2a00:1450:4864:20::332])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3FDFE605DB
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 10:57:20 +0000 (UTC)
+Received: by mail-wm1-x332.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a14so108872365e9.1
+ for <buildroot@buildroot.org>; Tue, 01 Dec 2026 02:57:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796122568; x=1796727368; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1796122639; x=1796727439; darn=buildroot.org;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=F39HCNBAFbAj1kYBha1TyJcge5s84BIjLPskzypvXMg=;
- b=r2hxWWoJi58+9RSriubbxi/qexi4nR3ULfnaKnRfyIo4Upew0Tpuu1viDI6ETQAB72
- Gjek11kM9IWHjgyaSL3wuXWUo15yDbrmf5A0YEdfg4mjx2ulo2qT8q3lF2Un3EwYI8IR
- 2FhdxCMmb1AoQYLEpTd6RWocMXJaDVIXudUNoIYB+TgVkHhH4nk1wVdQGwHJAy6YXmuZ
- LN0scbIZvOtWVF3gXgmNf7opQDk63CC5CKdwBaM23+zzw28nzN0D8b1KJHsiCQsL0XBK
- vqvj9lxCIuw5TnWBuBkffSaeRAxFnhQS9wnOJLw2vZBQd9bMhBhMplLqFJFeMRQhjiTv
- Jjlg==
+ bh=gKCwXyfuSRlHf6wfm+6iOxnSRe2jqS6D8hJMVimd1qg=;
+ b=zUFjGoQYd4k9PQ6P0Uk1S5tTGisPEfwSlyryRaK/ihhQIyg062Xw0q4wCnWlgcBEGL
+ 5jCgbhG00jeZj8dTqucjKPIFRa0xl7Ge6VCcjmhoiw/aN5xegeVFK6kJv/MfjxKAagt6
+ 9SP5UbtNzuKHcNoDJInCbCJuq3nzsmcjLcQ880tJd7Vk34hJEDN9DIBRdl2ro1dtldlq
+ rYOIiLg2v9udZ6gs12m3PGPzdVrBnBV2ki/Vgk7d+m15ix81HCU6eJA0ABTfPpeSahHG
+ sidxptorgqzTRjwH93AMjwEGVTXushjWVZWsI5SIp8dnEQy0ppyH93fnHrXKf0NOWHee
+ e8xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796122568; x=1796727368;
+ d=1e100.net; s=20260707; t=1796122639; x=1796727439;
  h=in-reply-to:content-disposition:content-type:mime-version
  :references:message-id:subject:cc:to:from:date:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=F39HCNBAFbAj1kYBha1TyJcge5s84BIjLPskzypvXMg=;
- b=IChyaCdCUvu53vPHCcujvSQqlb7vHTp2IIRBfBjrNDnXOZ5VQXg+6KbYsLMDzTzO1p
- OyHqLPhPIYz9w6aagDEMS0Rlz/CJgbmSrd+pBT5OejuVDw+9MIOUnQTVxBmix3rRoXwo
- 1Lcp77ezHNOTf+C9rif3HRgby5WHxbGUp9x8kMkqDbtimWhfIsuoTX2Uky4QSAV0mI0F
- 703+2N6OQZx5OGoc/ymbqy64FSGJ69BrPpRlf2AMXnJ/6/AgMAkC6Z7ZMnLj4DT3WGCo
- 2tpwofRFYkf/ANEJHfiiounFndB1PMGBhes2hEYaQFAQl5Ky+KjMuGNH8RBQ8NLc6YgR
- jW4Q==
-X-Gm-Message-State: APuU4Z95F4cPiYGPRsdNSdJRybM1WfvRwpe/hRF/KYiE4R+eCq/4SCyQ
- O1ugBptsgMnDQEawpya9YFxvJCHhQRjlgzi3zcsq6vdq7NwnstHmP/Z79jXoBTh5
-X-Gm-Gg: AZFdTZfsEsiFWA8i/UB5iE4xkYq4s0rGs7DMQgCVXqJsVXWJ/c5p/7tcx/gACdXsnsh
- jXPNiVOC5NH23JcTO/I+u9kKG7MKb/LrR5HcMFSL+q1eXWAOKXbYdf9MCOycIGlJVbbKmgtcqv4
- 6lLcpsmRdgrOHrInlMMtYWnnIwlKgrhzgxC0KXm+5xFoagX+HM8YmIn9+yqEv01bk0oKsjSlW9+
- m29LPX+lWhKjXV/D37A4gRjoAfV2Pp+t5EV1oYsTxEtqbJ5ADymIUZhq9LSGH1k22jZ4bjL+RQU
- //4oZZ3AaE8M9br6dKk7uJm6+A0N2vVRZLrrtK9jMs7t39Tr/qIMzAPhae/cH+McxW43IFr2KTi
- UqsnpVdpPP6if6RrlRnxsb0ZtLlDJSYBaVE4P//sT6yVx+zDszP5hnin6ZBwv0EpsGTiJ96Ldlx
- SHb5Iiuls6WyJZDytiTy0Qet+wcfQV7Da7GD8Ov2jYmttKABsGfKhWU6wRX91lEqZIif+5k3p42
- YAQ+fdvAGCuVc3aELMjQU3IaHCbBeEt8OZKz7nYXXqFC605ATlTMJYS055MmVKPuVH1HngrOJMd
- QUpXGZ0lC0IPOl2RtAxavTnTVraFn1AkvAxBfVmjrUSW7anEESqimuT29h003PjW/wukwrHhuwm
- VcvFEquyVkI6jFZeuCrInAzAAdh0nO7KFAWEBT4AiRA==
-X-Received: by 2002:a05:6000:470e:b0:4aa:323a:d7b7 with SMTP id
- ffacd0b85a97d-4abb16e310bmr69176300f8f.23.1796122567369; 
- Tue, 01 Dec 2026 02:56:07 -0800 (PST)
+ bh=gKCwXyfuSRlHf6wfm+6iOxnSRe2jqS6D8hJMVimd1qg=;
+ b=MwqgzpUTmJwz926RjsHP7CIg5THhQQrui8MJhJFhjGNmri1F4zNfM1eNrxzCgDwrFL
+ eaH3sM/e2NNb7K+p7C/UOI9ix+d3Wx0PtUfFkM5b/+SH4N8PHpYtsfXnZ1pjKAmTaIGW
+ yDFNmQ2RmTWFAQ/VCGDvubcsSarR8KmzU+nfml6Qu6C+s4/cHsj668XNwttKnXwwFdrf
+ QETaM0WLv2cc2k0QrgbQeS4VZH62E+puELC4YqF9TlrOmU8wMRzgKVG+rjfn6avrYMEz
+ AkeaF6YKzwaaaDsDfUG91wswil4eD7VTNQtxq3bY6RBaqveJ1N1/662SM0B0pgePxivP
+ FQ/Q==
+X-Gm-Message-State: APuU4Z9J5znwXxdA/o8El43pUKaSv8NcFSiUk6Yrx9hQ//K6UDXGt0bi
+ a2Qms5LtrxlEKm/boXHJZMMf0si+darsPF7u1L/KugU0p4Eh+ckjV/mdPbIFrVpt
+X-Gm-Gg: AZFdTZdsN3p7266MigcvhvFxMW36YdrSOcNkXvbvVS+f8h4Jq5QaXEE5ByvDKRuuPU8
+ +UDvoJYOKEKzaBIApOCByQG6ahuFuSRgJMf4HqZrvryujZUxOeqc9RjrJUG5jzFogQQdEceRGkX
+ 0CmI/xSGE5N649bkLlZjzLEyWPhuoQrKD5k1cXNpT9eDc8vuCF37Skh7mPFtB0Ki4JLJOKXmAvT
+ Zg473cOZL0DNqRHHlFge0q9dZQgzyVC/UV5uZOvPjs1TCeTfOG0F18bR9YUcqYJzbrrtZ9eAsnr
+ cmMMVEWbZ3BpH2EoxVNOOZQoyeFxzXpe8c7id4UvQpsSadEnmwwIsgAXL/Jhdg2LD33IHSY3KyU
+ Wo2WMglmPPUnVI5WXF/GXJTtO/jibsrLCQxUZg/D9SVMkVjbRpW5PF5ADxQSRDGIymucyfL/LgC
+ nKq4SGIw5J87tRqDfZCygm+1GDr3XyPns5wUVxYFwUfRBdsbpEjTEQ5Fi1CiXDhAkHXPXA25xZM
+ hmrD57oocJVlvSWxO2mhjAwp2ClR+jVk0PrlOXOBRw7Ir2vywz+BS4ak7+L7d3XKn7HLwkp8WpC
+ I8eB0sG/yFI8Jte4FsliWFxYCm4fW3TH/nRWW49qGAcb5tMvy5DKsy9EOQaGa8tNkc7PK3MkeCO
+ d7SPVbdOVThMLhuqh9BvPYWirwAvSLA2I7AkeMdJYTQ==
+X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id
+ 5b1f17b1804b1-4bb88938d38mr748613395e9.30.1796122638752; 
+ Tue, 01 Dec 2026 02:57:18 -0800 (PST)
 Received: from leo-ThinkPad-P16s-Gen-4-AMD (free-mobile.vlq16.iliad.fr.
  [213.36.7.11]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a68048esm73718390f8f.29.2026.12.01.02.56.06
+ 5b1f17b1804b1-4bbcf2c9e64sm15093775e9.3.2026.12.01.02.57.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 02:56:07 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:56:05 +0100
+ Tue, 01 Dec 2026 02:57:18 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:57:17 +0100
 From: Leo Denieul <leo.denieul.yoshino@gmail.com>
 To: buildroot@buildroot.org
 Cc: Dick Olsson <hi@senzilla.io>, Sergey Matyukevich <geomatsi@gmail.com>,
  Vincent Jardin <vjardin@free.fr>
-Message-ID: <89d17f8f84212ec996691581ffbca46e583621dd.1796121869.git.leo.denieul.yoshino@gmail.com>
+Message-ID: <ad609a94783ebad6e9fd42bf51f77633bf172b57.1796121869.git.leo.denieul.yoshino@gmail.com>
 References: <cover.1796121869.git.leo.denieul.yoshino@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
 In-Reply-To: <cover.1796121869.git.leo.denieul.yoshino@gmail.com>
-Subject: [Buildroot] [PATCH v2 1/2] boot/arm-trusted-firmware: add NXP
- Layerscape secure boot support
+Subject: [Buildroot] [PATCH v2 2/2] board/freescale/lx2160a-rdb: add secure
+ boot support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -156,238 +156,108 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UPPERCASE_50_75 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add options to build signed boot images for NXP Layerscape SoCs with
-the NXP Code Signing Tool (host-qoriq-cst), as done by NXP flexbuild:
-the PBI and BL2 get a CSF header signed with the SRK key, checked by
-the BootROM against the SRKH fuses, and BL31, BL33 and the DDR PHY
-firmware get X.509 certificates checked by BL2.
-
-With TF-A versions that build the mbed TLS sources with their own
-CFLAGS (e.g. NXP lf-6.12.34-2.1.0, used by
-freescale_lx2160ardb_defconfig), mbed TLS 3.6 fails to build:
-
-  mbedtls/include/psa/crypto.h:122:29: error: redundant redeclaration
-  of 'psa_key_attributes_init' [-Werror=redundant-decls]
-
-as psa/crypto.h redeclares functions already defined static inline in
-psa/crypto_struct.h. Add -Wno-error=redundant-decls when X.509 is
-enabled. Recent TF-A versions build mbed TLS through CMake and are not
-affected.
+When NXP secure boot is enabled, use the signed BL2 and DDR FIP
+(bl2_sd_sec.pbl, ddr_fip_sec.bin) in the SD card image, add the hash
+of the mbed TLS archive needed for X.509 and document the secure boot
+build in the readme.
 
 Signed-off-by: Leo Denieul <leo.denieul.yoshino@gmail.com>
 ---
-
 Changes v1 -> v2:
-  - add BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE and
-    _DDR_FIP_IMAGE, installed automatically instead of relying on
-    BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES (suggested by Vincent Jardin)
-  - do not install bl2_<boot mode>.pbl in secure boot: TF-A removes it
-    once bl2_<boot mode>_sec.pbl is built
+  - post-build.sh reads the signed image names from the new
+    BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE and
+    BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_DDR_FIP_IMAGE
+    options instead of assuming them (suggested by Vincent Jardin)
+  - readme: the signed images no longer need to be listed in
+    BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES
 
- boot/arm-trusted-firmware/Config.in           | 89 +++++++++++++++++++
- .../arm-trusted-firmware.mk                   | 78 +++++++++++++++-
- 2 files changed, 166 insertions(+), 1 deletion(-)
+ .../arm-trusted-firmware.hash                 |  2 ++
+ board/freescale/lx2160a-rdb/post-build.sh     |  9 +++++
+ board/freescale/lx2160a-rdb/readme.txt        | 36 +++++++++++++++++++
+ 3 files changed, 47 insertions(+)
 
-diff --git a/boot/arm-trusted-firmware/Config.in b/boot/arm-trusted-firmware/Config.in
-index 70fdec5c2a..59a2bb7fd0 100644
---- a/boot/arm-trusted-firmware/Config.in
-+++ b/boot/arm-trusted-firmware/Config.in
-@@ -300,4 +300,93 @@ config BR2_TARGET_ARM_TRUSTED_FIRMWARE_SSP_LEVEL
- 	default "strong"  if BR2_SSP_STRONG
- 	default "all"     if BR2_SSP_ALL
+diff --git a/board/freescale/lx2160a-rdb/patches/arm-trusted-firmware/arm-trusted-firmware.hash b/board/freescale/lx2160a-rdb/patches/arm-trusted-firmware/arm-trusted-firmware.hash
+index 367a03c1ce..24c30057e3 100644
+--- a/board/freescale/lx2160a-rdb/patches/arm-trusted-firmware/arm-trusted-firmware.hash
++++ b/board/freescale/lx2160a-rdb/patches/arm-trusted-firmware/arm-trusted-firmware.hash
+@@ -1,2 +1,4 @@
+ # Locally computed
+ sha256  b807d8bf190b7c46b4260729b4bbe2f7df83cd1086edcb181d66595ae6598d23  arm-trusted-firmware-v2.15.0-git4.tar.gz
++# From https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.7:
++sha256  a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6  mbedtls-3.6.7.tar.bz2
+diff --git a/board/freescale/lx2160a-rdb/post-build.sh b/board/freescale/lx2160a-rdb/post-build.sh
+index 4042bf9c7e..656cf7f38c 100755
+--- a/board/freescale/lx2160a-rdb/post-build.sh
++++ b/board/freescale/lx2160a-rdb/post-build.sh
+@@ -9,3 +9,12 @@ ln -sf dpc-usxgmii.dtb "$TARGET_DIR/boot/dpc.dtb"
+ ln -sf dpl-eth.19.dtb "$TARGET_DIR/boot/dpl.dtb"
+ sed "s/%PARTUUID%/$PARTUUID/g" "$BOARD_DIR/extlinux.conf" > "$TARGET_DIR/boot/extlinux/extlinux.conf"
+ sed "s/%PARTUUID%/$PARTUUID/g" "$BOARD_DIR/genimage.cfg" > "$BINARIES_DIR/genimage.cfg"
++
++if grep -q "^BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT=y" "$BR2_CONFIG"; then
++    bl2_image=$(sed -n 's/^BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE="\(.*\)"$/\1/p' "$BR2_CONFIG")
++    ddr_image=$(sed -n 's/^BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_DDR_FIP_IMAGE="\(.*\)"$/\1/p' "$BR2_CONFIG")
++    sed -i -e "s/\"bl2_sd.pbl\"/\"${bl2_image}\"/" "$BINARIES_DIR/genimage.cfg"
++    if [ -n "$ddr_image" ]; then
++        sed -i -e "s/\"fip_ddr.bin\"/\"${ddr_image}\"/" "$BINARIES_DIR/genimage.cfg"
++    fi
++fi
+diff --git a/board/freescale/lx2160a-rdb/readme.txt b/board/freescale/lx2160a-rdb/readme.txt
+index f0c03a5958..6cedec3c3a 100644
+--- a/board/freescale/lx2160a-rdb/readme.txt
++++ b/board/freescale/lx2160a-rdb/readme.txt
+@@ -39,6 +39,42 @@ board/freescale/lx2160ardb/readme.txt.
+ For details about the medium image layout, see the definition in
+ board/freescale/lx2160a-rdb/genimage.cfg.
  
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT
-+	bool "NXP Layerscape secure boot"
-+	depends on BR2_TARGET_ARM_TRUSTED_FIRMWARE_RCW
-+	select BR2_PACKAGE_HOST_QORIQ_CST
-+	help
-+	  Sign the boot images with the NXP Code Signing Tool
-+	  (TRUSTED_BOARD_BOOT=1).
++Secure boot
++===========
 +
-+if BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT
++With BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT=y, TF-A signs the
++boot images with the NXP Code Signing Tool (host-qoriq-cst):
++  - the PBI and BL2 get a CSF header signed with the SRK key; the
++    BootROM checks it against the SRKH fuses;
++  - BL31, BL33 and the DDR PHY firmware get X.509 certificates; BL2
++    checks them against the ROT key hash embedded in BL2.
 +
-+choice
-+	prompt "Signature format"
-+	help
-+	  Format used to sign the BL31, BL33 and DDR images. BL2 and
-+	  the PBI are always signed by CST with the SRK keys, whatever
-+	  the format.
++The signed BL2 and DDR FIP are installed automatically, under the names
++set by BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE (default
++bl2_sd_sec.pbl) and BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_DDR_FIP_IMAGE
++(default ddr_fip_sec.bin). There is no need to add them to
++BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES.
 +
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_X509
-+	bool "X.509"
-+	help
-+	  Sign BL31, BL33 and DDR images with X.509 certificates
-+	  (TF-A NXP_TBBR_USE_X509=1, GENERATE_COT=1, mbed TLS).
++Set the keys to use:
++  - BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_KEYS_DIR: directory
++    containing srk.pri and srk.pub;
++  - BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_X509_KEYS_DIR:
++    directory containing rot.pem, trusted_world.pem,
++    non_trusted_world.pem, bl31.pem, bl33.pem and ddr.pem.
 +
-+endchoice
++If these directories are empty, development keys are generated in the
++TF-A build directory. For the CSF headers, custom CST input files can
++be used instead of the SRK keys directory.
 +
-+choice
-+	prompt "CST input files"
++The post-build script then puts the signed images in sdcard.img.
 +
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_FROM_KEYS
-+	bool "Generate from SRK keys"
-+	help
-+	  Use the TF-A default input files with the SRK keys below.
++When changing any of these options, rebuild TF-A from scratch:
 +
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_CUSTOM
-+	bool "Custom input files (advanced)"
-+	help
-+	  Use your own input files instead of the TF-A defaults.
++  make arm-trusted-firmware-dirclean && make
 +
-+endchoice
++While the ITS fuse is not blown, a BootROM authentication failure is not
++fatal: the board still boots, with the SNVS in Non-Secure state.
 +
-+if BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_FROM_KEYS
-+
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_KEYS_DIR
-+	string "SRK keys directory"
-+	help
-+	  Absolute path to the directory containing the SRK key pair,
-+	  srk.pub and srk.pri, as generated by the gen_keys tool of
-+	  qoriq-cst. If empty, TF-A generates a new development SRK
-+	  key pair in its build directory and images are signed with
-+	  them.
-+endif
-+
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE
-+	string "Signed BL2 image"
-+	default "bl2_sd_sec.pbl"
-+	help
-+	  Name of the signed BL2 PBL image built by TF-A,
-+	  bl2_<boot mode>_sec.pbl.
-+
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_DDR_FIP_IMAGE
-+	string "Signed DDR FIP image"
-+	default "ddr_fip_sec.bin"
-+	depends on BR2_PACKAGE_QORIQ_DDR_PHY_BINARY
-+	help
-+	  Name of the signed DDR PHY firmware FIP built by TF-A.
-+
-+if BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_CUSTOM
-+
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_DIR
-+	string "Custom CST input files directory"
-+	help
-+	  Directory with input files named as in TF-A, e.g.
-+	  input_pbi_ch3_2, input_bl2_ch3_2 and input_blx_ch3.
-+
-+endif
-+
-+if BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_X509
-+
-+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_X509_KEYS_DIR
-+	string "X.509 keys directory"
-+	help
-+	  Directory with rot.pem, trusted_world.pem,
-+	  non_trusted_world.pem, bl31.pem, bl33.pem and ddr.pem.
-+	  If empty, TF-A generates automatically new keys at each build.
-+
-+endif
-+
-+endif
-+
- endif
-diff --git a/boot/arm-trusted-firmware/arm-trusted-firmware.mk b/boot/arm-trusted-firmware/arm-trusted-firmware.mk
-index 2aaa7e3d19..5b0ca83997 100644
---- a/boot/arm-trusted-firmware/arm-trusted-firmware.mk
-+++ b/boot/arm-trusted-firmware/arm-trusted-firmware.mk
-@@ -219,7 +219,9 @@ define ARM_TRUSTED_FIRMWARE_BUILD_CMDS
- endef
+ Known limitations
+ =================
  
- define ARM_TRUSTED_FIRMWARE_INSTALL_IMAGES_CMDS
--	$(foreach f,$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES)), \
-+	$(foreach f,$(filter-out $(ARM_TRUSTED_FIRMWARE_NXP_UNSIGNED_IMAGES), \
-+			$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES))) \
-+		$(ARM_TRUSTED_FIRMWARE_NXP_SECURE_IMAGES), \
- 		cp -dpf $(ARM_TRUSTED_FIRMWARE_IMG_DIR)/$(f) $(BINARIES_DIR)/
- 	)
- 	$(ARM_TRUSTED_FIRMWARE_BL31_UBOOT_INSTALL)
-@@ -243,4 +245,78 @@ endif
- 
- endif
- 
-+ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT),y)
-+ARM_TRUSTED_FIRMWARE_NXP_KEYS_DIR = $(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_KEYS_DIR))
-+ARM_TRUSTED_FIRMWARE_DEPENDENCIES += host-qoriq-cst
-+ARM_TRUSTED_FIRMWARE_MAKE_OPTS += TRUSTED_BOARD_BOOT=1 CST_DIR=$(HOST_DIR)/bin/cst
-+ARM_TRUSTED_FIRMWARE_NXP_SECURE_IMAGES = \
-+	$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE))
-+ARM_TRUSTED_FIRMWARE_NXP_UNSIGNED_IMAGES = \
-+	$(patsubst %_sec.pbl,%.pbl,$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE)))
-+
-+ifeq ($(BR2_PACKAGE_QORIQ_DDR_PHY_BINARY),y)
-+ARM_TRUSTED_FIRMWARE_NXP_SECURE_IMAGES += $(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_DDR_FIP_IMAGE))
-+ARM_TRUSTED_FIRMWARE_DEPENDENCIES += qoriq-ddr-phy-binary
-+ARM_TRUSTED_FIRMWARE_MAKE_OPTS += DDR_PHY_BIN_PATH=$(QORIQ_DDR_PHY_BINARY_DIR)/lx2160a
-+define ARM_TRUSTED_FIRMWARE_BUILD_FIP_DDR
-+	$(ARM_TRUSTED_FIRMWARE_MAKE_ENV) $(MAKE) -C $(@D) \
-+	$(ARM_TRUSTED_FIRMWARE_MAKE_OPTS) fip_ddr
-+endef
-+ARM_TRUSTED_FIRMWARE_POST_BUILD_HOOKS += ARM_TRUSTED_FIRMWARE_BUILD_FIP_DDR
-+endif
-+
-+ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_FROM_KEYS),y)
-+ifneq ($(ARM_TRUSTED_FIRMWARE_NXP_KEYS_DIR),)
-+ARM_TRUSTED_FIRMWARE_MAKE_OPTS += \
-+	SRK_PRI_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_KEYS_DIR)/srk.pri \
-+	SRK_PUB_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_KEYS_DIR)/srk.pub
-+endif
-+endif
-+
-+ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_X509),y)
-+ARM_TRUSTED_FIRMWARE_EXTRA_DOWNLOADS += $(MBEDTLS_SITE)/$(MBEDTLS_SOURCE)
-+define ARM_TRUSTED_FIRMWARE_EXTRACT_MBEDTLS
-+	mkdir -p $(@D)/mbedtls
-+	$(call suitable-extractor,$(MBEDTLS_SOURCE)) \
-+	$(ARM_TRUSTED_FIRMWARE_DL_DIR)/$(MBEDTLS_SOURCE) | \
-+	$(TAR) --strip-components=1 -C $(@D)/mbedtls $(TAR_OPTIONS) -
-+endef
-+ARM_TRUSTED_FIRMWARE_POST_EXTRACT_HOOKS += ARM_TRUSTED_FIRMWARE_EXTRACT_MBEDTLS
-+ARM_TRUSTED_FIRMWARE_MAKE_OPTS += GENERATE_COT=1 NXP_TBBR_USE_X509=1 MBEDTLS_DIR=$(@D)/mbedtls
-+
-+ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR = $(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_X509_KEYS_DIR))
-+ifneq ($(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR),)
-+ARM_TRUSTED_FIRMWARE_MAKE_OPTS += \
-+	ROT_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR)/rot.pem \
-+	TRUSTED_WORLD_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR)/trusted_world.pem \
-+	NON_TRUSTED_WORLD_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR)/non_trusted_world.pem \
-+	BL31_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR)/bl31.pem \
-+	BL33_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR)/bl33.pem \
-+	DDR_KEY=$(ARM_TRUSTED_FIRMWARE_NXP_X509_KEYS_DIR)/ddr.pem
-+endif
-+
-+endif
-+
-+ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_CUSTOM),y)
-+ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR = $(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_DIR))
-+ifeq ($(BR_BUILDING),y)
-+ifeq ($(ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR),)
-+$(error No CST input files directory set, check BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_CST_INPUT_DIR)
-+endif
-+endif
-+ARM_TRUSTED_FIRMWARE_MAKE_OPTS += BL2_INPUT_FILE=$(ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR)/input_bl2_ch3_2 \
-+	PBI_INPUT_FILE=$(ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR)/input_pbi_ch3_2 \
-+	BL31_INPUT_FILE=$(ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR)/input_blx_ch3 \
-+	BL33_INPUT_FILE=$(ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR)/input_blx_ch3 \
-+	DDR_INPUT_FILE=$(ARM_TRUSTED_FIRMWARE_NXP_CST_INPUT_DIR)/input_blx_ch3
-+endif
-+
-+ifeq ($(BR_BUILDING),y)
-+ifeq ($(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE)),)
-+$(error No signed BL2 image specified. Please check BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_SECURE_BOOT_BL2_IMAGE)
-+endif
-+endif
-+
-+endif
-+
- $(eval $(generic-package))
 -- 
 2.53.0
 
