@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FFE9606A32C
-	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 14:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22878606A32A
+	for <buildroot@archiver.kernel.org>; Tue,  1 Dec 2026 14:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qmOIm68f;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihPajD2c
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=CRHfa5sR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNFGrKu0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0F9D9608F6;
-	Tue,  1 Dec 2026 14:29:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 02F45810E8;
+	Tue,  1 Dec 2026 14:29:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bqFJPsyWTTFB; Tue,  1 Dec 2026 14:29:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B08D60903
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135383;
-	b=BEeJMBVeQHxwLGdqfOcLhI7exUTJIvD08wk3RqQbtj4MkINaUftHWrcUwmDYS2Fcm0Dt
-	 p/eMykJ8NJtuH53+xZRdRDtDVq+zpiiXqTpFbnaZGk+jXon8AnsFf18W6Syy+023ShfLR
-	 sTkf2IWh/zguzJEzcCfD9de6yDvcO1t3wakfjXF5Q0B+A4RD2VA49mPfj3+zQFHbhyyT7
-	 1V29GLbU89aakA7XbQ1TL/80LN/309wxsfyjoF8mqUc6OU1lXVvz34Yu1dbKrldu4DQd3
-	 7YDoCcsGo2p/+N9UoXtGP16VW7i/f1wI1EVQHpK74eWBR35ptHGnRWObXiMtity2qeQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HrVLt96qnpIN; Tue,  1 Dec 2026 14:29:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8F16081100
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135384;
+	b=DkvuTRSpkrxij9FCFQkVBS9yx3kfXCQiPmktBSKrXOKFCOTDnwVMVKWnz/ouiIvXgMnf
+	 T0jJhhuovOrpK5ILC9I2axJEHJnW9vYZtpo3E3m1btBpG979JMG72uHaSvzhJGD958QEW
+	 QcddAB0WGdXLLMPNabzBBjGu5uh2CRIOPBrn/WxX66dw06bh1qi0aoKIvUyYaGpDYLR9A
+	 U+ibW9DPWoxtaVuh1IdJqqfTvcDivw+bLgAb7IoNOiTnxaLSuHga9rTLw9YQqmSWyWS6A
+	 mIzFMsc0jZP5YZ9pTcG6/lShRfunreRIG2DqZN3m2P8bK318Beils1usL6stIY/UA1g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796135383;
+	c=relaxed/relaxed; t=1796135384;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,115 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=fHZwxY82AAGrPq3xFLJ4ZDr+maIyutGIPHtuRQlQnpE=;
-	b=mTweob+ivHXP6FwldKADoima34EmA3AdDd+ruzOvpPHWvwci3u8NgXZMB4XdrDOqViwg
-	 zi3rYW3mZKrHeLN9DCw/mEmVxxhG4G9KYVXQM8S/4vRpjNjV4T+G8Z77igoGZPpJhvMeq
-	 3OWKV2zaTdf4qM/BYyNoFIPB1hymTD0YgyFZi6l8B9CFEKanQ/X9wPFMDZLRJ+MRnajxh
-	 uaSBDk9/QV/HzGn50Gb5DdStW9M+wnfvscS3rCuM/bRhlUmeDJOSwD+7dpSRgqCpV/ZA+
-	 6PqMpE6OehyA9YioKPAQnknGbnZQu34TddbJ4iwgUv0Hcp4QEY3ptmyHTwIV7j7n8LA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=EcomjKq6fVx9PgXR/eHSVWvXTTBxXeUeWzSnmlZ1yLQ=;
+	b=pLBmS+vIUHg7/c0/NUvpIaKIdm/of/nfGStHK8zuY4wz7OKP/2R2p4Qs9OrXXyI2xPAU
+	 kI0WGY/fMbT7BdXPruADawH6iWHNO5LPFwwpeNAtoubvIqNtdeTSxLy8b4c8PKzgEsBh7
+	 64pUgG7JZ4mRWxf6UCkNCjDCybn7WVzCgTv+VsWND7kpx1SSYBlwxmrbgME158z5TsVvh
+	 7g3lxJJ0rQ4vb+y6vlgQDKlo/KjanRVeS0mUuL2K6yBg/wpQ/RDd0mFIKErBxArHexwhR
+	 bgb7e6HYdbSIQoKNJ5zDCgGbJ+Mhke3qRriFK1gAFw7mR8o3iPMtqGUyxa7PY5M6HwA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796135383;
-	bh=fHZwxY82AAGrPq3xFLJ4ZDr+maIyutGIPHtuRQlQnpE=;
+	s=default; t=1796135384;
+	bh=EcomjKq6fVx9PgXR/eHSVWvXTTBxXeUeWzSnmlZ1yLQ=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=qmOIm68fvV7TCpV2FIjcLcOeNLGMluVbFqf+UHOG1iCnN6XB/pFj7ZGkqtCIek+CE
-	 s6r6J68JiRsyYtP1M0kfWRnIiwVRNl5vkd39iqNQjL51/mDiO/QfY/gQm91O6+L7aN
-	 9irjP8zQpJXi/+Xg36FbcAonudKuX3LpwfsF+CPvOEHvatEQ/y53OjM5ppLCH+1WkO
-	 Uak4yCeCVQcq2qc1QV3olsKCA6HTfVnyG3Np84cwHQjjecClUMaOqScm9aSi3oCNeC
-	 OU3jnbecqn4z6rHen5/IkeMEk3rFyOvXoRWAJ3HcHzqkHqKs9zJyUDu62aSGRXcaus
-	 EO7wQywugYLsA==
+	b=CRHfa5sRVKMZhq3D9ygs5k2y939sAd/INxq3b+i1hVh9EPopbiwDoHiuRhJbOn/OM
+	 8k7fK22lXM5nwyPV7U+zgll2NF5VrOV9tPhq7rwOJ0wKzPeYqSn+OrZ/57qh3T3PwA
+	 XGLZE4YXG95CR8YzVHT1ulcY4titxDdL9UVv6+hzpk5zaWvJjVVl/ygtlhGTsdVGPA
+	 Ag16gtS1/rP5eUKsLsCJMMohsyiPqn72Nm7/D4ICKHbHEJ60zJTOBussD/R+tgS/3y
+	 hhQ09r7Gw2ftnq1ThMyuSL0YxGJR3tNEQolEiOukDz0QNL3HwRiI2+kU7R9E8LUYjT
+	 t3sTwOsYXMwoA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2B08D60903;
-	Tue,  1 Dec 2026 14:29:43 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8F16081100;
+	Tue,  1 Dec 2026 14:29:44 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id D0809373
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:29:41 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id C503449E
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:29:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B681740538
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:29:41 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id AAC24404EC
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:29:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dW3nO5GyCgcb for <buildroot@buildroot.org>;
- Tue,  1 Dec 2026 14:29:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 52655404EC
+ id mfCivJYYuexr for <buildroot@buildroot.org>;
+ Tue,  1 Dec 2026 14:29:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0E2FB40510
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::22e"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::129"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::22e; helo=mail-lj1-x22e.google.com;
+ client-ip=2a00:1450:4864:20::129; helo=mail-lf1-x129.google.com;
  envelope-from=roykollensvendsen@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=ihPajD2c
-Received: from mail-lj1-x22e.google.com (mail-lj1-x22e.google.com
- [IPv6:2a00:1450:4864:20::22e])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 52655404EC
- for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:29:38 +0000 (UTC)
-Received: by mail-lj1-x22e.google.com with SMTP id
- 38308e7fff4ca-3ae6a0ffb55so116339741fa.2
- for <buildroot@buildroot.org>; Tue, 01 Dec 2026 06:29:38 -0800 (PST)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=YNFGrKu0
+Received: from mail-lf1-x129.google.com (mail-lf1-x129.google.com
+ [IPv6:2a00:1450:4864:20::129])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 0E2FB40510
+ for <buildroot@buildroot.org>; Tue,  1 Dec 2026 14:29:40 +0000 (UTC)
+Received: by mail-lf1-x129.google.com with SMTP id
+ 2adb3069b0e04-5c31cdbeec9so5316152e87.2
+ for <buildroot@buildroot.org>; Tue, 01 Dec 2026 06:29:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796135376; x=1796740176; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1796135378; x=1796740178; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=flC2+CLvIuiREA7+Eplh8wiSStVXrQA2hngcsxVNS3w=;
- b=ihPajD2cJU/cRXWs0wyFCl8Eoqe6EL1WhMy7+q2ig1O8MgVhNJBHJKJDOqRwJ6Hcgm
- 1Nql56Oyi11rxi+6Tqq8KGeo4immoNdwjm0w3Di4tA7mcxBjdqu3TKSDUbeEPsbpDTAR
- CSr8xrdH6WRP8wW4KKQ+h08EnF58FPesjiAay1V45xKHD58+lR/xrkgfp9ZGV6S8UJk3
- jg9UINKPtepQ4AIMzae1ZRo8HrEvGLgxtvWWhjeGjLfnbjuQHknd8KXnhXF0Tj6oYN3v
- 7+go7a2ven08LINH3uETwVWutDkf/iKn12TNnQ59CW9xM6IsII+ew6IxLQUdwZ8kyAjX
- rZgg==
+ bh=rQiNIOr64G74OZkSXLzt0fke4iAeijBfi/hD+iY14S0=;
+ b=YNFGrKu0Cnv2R6akYJAIvWMc8WOMPo0TJ/lUpVVl2/UElyLxVzPeaz2jLTbXIO2wkL
+ pRUCIBd5y9fFF7fVPfSRYa3wSN9Y0nHk/naL//g0M5SWxEVHyBP/+jGldfFHR38KlZXi
+ TknCuw3HnWyRP3Q/KcijfK+wAxbMvAtMDMZg06SwglviRBKGQvgaSXcRkv1crVoFaGT2
+ crLkTKx9eDeqy3ne+30YUgpHFMx8/+osVyGSyUjqgv2NgjzWuP7l/OGYyk70HA5JJD6W
+ 9G/83F5bEOkHm9IvdQe+lWGEKxXSeLLsNCY8EPep0y19KNixbIyuUMgpDCKKAY94o84r
+ hbmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796135376; x=1796740176;
+ d=1e100.net; s=20260707; t=1796135378; x=1796740178;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=flC2+CLvIuiREA7+Eplh8wiSStVXrQA2hngcsxVNS3w=;
- b=2YdfsCCIKhO61dPxcXmK2ydJ8JuqcOBsHYhjPcab38ClAM7k3epK8gLTh6eZ6b95Eq
- 1s6kWKoXwzZg2HJo5u83D6kAAsbUcXubqh9FI4nRx1pt2n2qOkb1lJuRQ1ss1edXA/Hp
- EV/w458/Rhy3ZJibUMJN4MAEd41wZ2wKOzUuyUJ0jpgWzTXliOWZci+vA/3B2WNggpO/
- 0TOzwv4Xjh0xh7j0xxiuzvjYefhYPO8q/OgOR+eukgqVdEqqrG1tFdJ+hvJ0G1QMy7kD
- vSi32eVetWBrILEBCeBlztw1t2XEZqqmoV0yjJ36T0PWeQPNkH/v/JJlNMVVdG8aSmUi
- GOVQ==
-X-Gm-Message-State: APuU4Z+vILKnBZsHv5uZYqdF1JB4Ix7dfnV0o+yM+qyvFdMwQj3R1e9q
- itUdBE0l4zHi1g4tueXSOHPjlK3klJe2AVok0ICJNxQwhYl7J0dGYJg4WVnIyg==
-X-Gm-Gg: AZFdTZd1eORkH+BLlxrSL59nwDjAH/0ZuufC3wU9WhiGHkjM1nMQyyS0tM3Pq9uKs/8
- WL4kQ3VfQW7MU61VLyLv5rBVkCc771FCniCt5okUI6zDaQflEAwcqfVKW2FSG+6MgsUpQBhTgxD
- tZ/pSDGX4Noh5Qk31WQ0OGLr2nJtL4nxO9CVU/pFgAB90IMxnMyUbYSZ0NaAWXvUMb0bOG07Nxj
- W3U8A3OVrC0OjoPRHfeqBRd9K0SPRY8Sw7NmoXraZTSat9SjjdZVEjo6hHIBLFv1BEbFTymKxDY
- VsvYEuZIDsy5ycCtEOQlBq4I7KRmdfUejVNNNCoCRsQUNBC/Sv9yYz1YVpK2mVNEaTg07PdI9l6
- /BBlj7bGaQsox8e1a/q/tdw4BLDTpXX0cBHhxbaZYNuMMGrc07JLYMMWVbfRNjgl/SBScHR1J4h
- GaUwbIUjqdEcCGUs9Cpl31hj4rGgrHXtJ6IH3mbZpiPrYtOY50XD5VS5TnnhsECkM2yKQLgogOe
- dO1uBfDhdC5+sjqmvpgck8oxZUXSbrna6I0J8QjDxU0wyMgmmtk97f9G3DIXJ3AJNIbJJ6j+0zv
- 0u93bjXOROxekYY7Qv5LrJNfOnDNFb7wWYCBTRbSoSBg/QkAi9UJCOSU8n9gP+I+l/jt/SI32mp
- 5g4TIqZcgUr6PqnWDhKKege0pk+pxj00agk4qMMR+V2isF2cz8OlPhcp2MtG12fj5AfTm1YZKu1
- Ho6gZkHjaVAaZpEEN0M5uCoNKb8IaYb8gydFDbzrruU+i9HFk=
-X-Received: by 2002:a05:6512:1093:b0:5c1:4974:c15e with SMTP id
- 2adb3069b0e04-5c1bc821028mr10514509e87.52.1796135376125; 
- Tue, 01 Dec 2026 06:29:36 -0800 (PST)
+ bh=rQiNIOr64G74OZkSXLzt0fke4iAeijBfi/hD+iY14S0=;
+ b=RNEVUXlt9xow6Frgrg3B3B934VAOopuhZXYbNreAHM2hYZaz/yaOadp8oq6GK/RWGK
+ VfCwajkyTn+s3XJgYQnUp3ByBE1HYt/xrJ2BQKKd9ZL6XzoQt4STihwaH7awZ5RG/zn+
+ goCvBJrdJYq8n5aiZi84QyXChRioPke/wOmJfYNqSygzca2QQyl54IUdoUCJ3at5Vxtp
+ vmggdTh62cZtHTlTDMe46qBp0y5jvTKwcywla/5WL0+8viUDi3cJeyXBMxxd1rZnmr6Z
+ BCdxYR+nLyR5WTWn+dioVz0MD0hBfgfQzGjJ7AdrwkwK5iF2aMKFpj7Ava/nFzAXtjuZ
+ 4Ptw==
+X-Gm-Message-State: APuU4Z8jG5Cr7B9nLFGMNR9qDMWZ1udqe/dJOgmQK42Ay+RXOJ6B3wHC
+ bqkZH+xMB6yWAKOxPp4TPrU4Q014ELj1l6652AeENldpT0b1ig4IsRjmB0DjLg==
+X-Gm-Gg: AZFdTZfwpcefm+638m0w7U0pHpGAXcG5Kpp+5JE8I+uPdvljTW03goThPN8keU2cbyG
+ 3l5/ksJMS6U6MtzBwTh94bS9yWTX6Hps+ecHS+he8Io7gPRuqbclcgV/IZpTygUfxq5pcM6XqyE
+ Ilc3w4NQf1z4v+HUfk79s1u+ZweUwBExx5fRTh+VlhmoQj88Xarx4E/gnVy+R4WofFAKRTF10tq
+ tpbUnWtlhb+zKBtJjoERucTmK2WwpK6Yuv2aNSsB5NwyVB/BGcXIbex2kE55e+tSTYOUPM8pAHF
+ cmMD6fUAuIi8GtF6t/KK5sw3+WNFOkKHRaU8JTR8UMgddvQyoC6FGVTjtivxWrXgSCX+fpLpmGU
+ bMylTDMhgJlKxaM9gOLT/Bvv40DFdHIrmMIm0/PPvuDl01ajjvH96NTncaD9JXEm/U+z5nZjKg0
+ tY7BIc1xWYPs+N82U0mLaF1tcvcjlS7I/qYyEXvOCGLNaZT9+toGBTwIS76pewrN2deTaLJVy37
+ aO1Jvw/gDX0n1jaZ2IKjKEm0pbv2kL3PTymX14NusWcjwvtFDquXwTYmRNS6U566eNDL8MAw4On
+ cyyUcBAMaZwGBAuFEwqqgo9Bjl9m1Jz1OmbzkxxBMPZVFbIkITNC2sWHmOzapg5OyAlVmbAzivQ
+ 05Hn55NaF+VSUIdJoERsU3dMOo8I+IEztPDdP1LjS0qp4WY16uLKUobTglfk0Awq1geCXk/4v5U
+ 83TBCQQFnzNHfb/htvdrHhuHZ/fdvAO839L5LdgOjuc12rkQw=
+X-Received: by 2002:a05:6512:31c3:b0:5bf:dc95:3817 with SMTP id
+ 2adb3069b0e04-5c1bc7bcbe9mr10364941e87.15.1796135378054; 
+ Tue, 01 Dec 2026 06:29:38 -0800 (PST)
 Received: from precision7530-arch-roy.taild6993c.ts.net
  (12.79-161-109.customer.lyse.net. [79.161.109.12])
  by smtp.gmail.com with ESMTPSA id
- 2adb3069b0e04-5c1bd07b242sm8858630e87.79.2026.12.01.06.29.33
+ 2adb3069b0e04-5c1bd07b242sm8858630e87.79.2026.12.01.06.29.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 06:29:34 -0800 (PST)
+ Tue, 01 Dec 2026 06:29:37 -0800 (PST)
 From: Roy Kollen Svendsen <roykollensvendsen@gmail.com>
 To: buildroot@buildroot.org
-Date: Tue,  1 Dec 2026 15:29:07 +0100
-Message-ID: <20261201142915.577012-7-roykollensvendsen@gmail.com>
+Date: Tue,  1 Dec 2026 15:29:08 +0100
+Message-ID: <20261201142915.577012-8-roykollensvendsen@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201142915.577012-1-roykollensvendsen@gmail.com>
 References: <20261201142915.577012-1-roykollensvendsen@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v4 6/7] package/qt6: bump version to 6.12.1
+Subject: [Buildroot] [PATCH v4 7/7] support/testing: add Qt6 runtime tests
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -168,415 +168,296 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For details see [1] and [2].
-[1] https://code.qt.io/cgit/qt/qtreleasenotes.git/about/qt/6.12.0/release-note.md
-[2] https://code.qt.io/cgit/qt/qtreleasenotes.git/about/qt/6.12.1/release-note.md
-qt6multimedia:
-The vendored dr_libs copies are now Unlicense-licensed; add the license
-file and update the license summary.
-qt6languageserver:
-The LSP meta-model was updated to 3.17 and is now MIT-licensed; add the
-license file and update the license summary.
-qt6wayland:
-Qt removed the Qt-GPL-exception-1.0 license file; the tests are now
-GPL-3.0-only.
-qt6mqtt, qt6opcua, qt6websockets:
-The Qt-GPL-exception-1.0 license file is no longer present in these
-repositories; drop the stale hash entries.
-qt6coap:
-Update the git archive hash to 6.12.1.
-Build-tested with test-pkg on the bootlin glibc toolchains:
-qt6base (aarch64, armv7, x86-64), qt6declarative (armv7),
-qt6multimedia (aarch64), qt6wayland (x86-64, with mesa3d),
-qt6languageserver (aarch64), qt6svg (x86-64). Runtime-tested in
-QEMU: Qt6 core and Qt6 GUI on the offscreen platform.
+Qt6 ships no target binaries, so the test program is provided through
+a br2-external tree. Two classes cover two scenarios, each with its
+own build:
 
-Also select BR2_HOST_CMAKE_AT_LEAST_3_25, as Qt 6.12 requires CMake >= 3.25
-(this requirement comes from Angelo Compagnucci's series).
+- TestQt6Base: a QCoreApplication, verifying that QtCore loads and
+  runs on the target.
+- TestQt6Gui: a QGuiApplication on the offscreen platform, verifying
+  that QtGui and the QPA plugin machinery initialize and can create a
+  window.
+
+The offscreen platform is headless: no display, GPU or EGL is needed,
+while still exercising QtGui and platform plugin loading. An armv7
+configuration with a bootlin glibc toolchain is used because Qt 6
+requires at least ARMv7.
 
 Signed-off-by: Roy Kollen Svendsen <roykollensvendsen@gmail.com>
-
 ---
-Changes v2 -> v3:
-  - fold the BR2_HOST_CMAKE_AT_LEAST_3_25 select into this bump (suggested by Thomas Petazzoni)
-  - drop the explanatory comment on the select line (suggested by Thomas Petazzoni)
----
- package/qt6/Config.in                                  | 1 +
- package/qt6/qt6.mk                                     | 4 ++--
- package/qt6/qt6base/qt6base.hash                       | 4 ++--
- package/qt6/qt6charts/qt6charts.hash                   | 4 ++--
- package/qt6/qt6coap/qt6coap.hash                       | 2 +-
- package/qt6/qt6core5compat/qt6core5compat.hash         | 4 ++--
- package/qt6/qt6declarative/qt6declarative.hash         | 4 ++--
- package/qt6/qt6graphs/qt6graphs.hash                   | 4 ++--
- package/qt6/qt6grpc/qt6grpc.hash                       | 4 ++--
- package/qt6/qt6languageserver/qt6languageserver.hash   | 4 ++--
- package/qt6/qt6languageserver/qt6languageserver.mk     | 4 +++-
- package/qt6/qt6mqtt/qt6mqtt.hash                       | 2 +-
- package/qt6/qt6multimedia/qt6multimedia.hash           | 4 ++--
- package/qt6/qt6opcua/qt6opcua.hash                     | 2 +-
- package/qt6/qt6positioning/qt6positioning.hash         | 4 ++--
- package/qt6/qt6quick3d/qt6quick3d.hash                 | 6 +++---
- package/qt6/qt6quicktimeline/qt6quicktimeline.hash     | 4 ++--
- package/qt6/qt6scxml/qt6scxml.hash                     | 4 ++--
- package/qt6/qt6serialbus/qt6serialbus.hash             | 4 ++--
- package/qt6/qt6serialport/qt6serialport.hash           | 4 ++--
- package/qt6/qt6shadertools/qt6shadertools.hash         | 4 ++--
- package/qt6/qt6svg/qt6svg.hash                         | 4 ++--
- package/qt6/qt6tools/qt6tools.hash                     | 4 ++--
- package/qt6/qt6virtualkeyboard/qt6virtualkeyboard.hash | 4 ++--
- package/qt6/qt6wayland/qt6wayland.hash                 | 5 ++---
- package/qt6/qt6wayland/qt6wayland.mk                   | 2 +-
- package/qt6/qt6websockets/qt6websockets.hash           | 4 ++--
- 27 files changed, 51 insertions(+), 49 deletions(-)
+ .../tests/package/br2-external/qt6/Config.in  |   1 +
+ .../package/br2-external/qt6/external.desc    |   1 +
+ .../package/br2-external/qt6/external.mk      |   1 +
+ .../qt6/package/qt6-testapp/CMakeLists.txt    |  17 +++
+ .../qt6/package/qt6-testapp/Config.in         |  16 +++
+ .../qt6/package/qt6-testapp/main-gui.cpp      |  21 ++++
+ .../qt6/package/qt6-testapp/main.cpp          |  11 ++
+ .../qt6/package/qt6-testapp/qt6-testapp.mk    |  20 ++++
+ support/testing/tests/package/test_qt6base.py | 111 ++++++++++++++++++
+ 9 files changed, 199 insertions(+)
+ create mode 100644 support/testing/tests/package/br2-external/qt6/Config.in
+ create mode 100644 support/testing/tests/package/br2-external/qt6/external.desc
+ create mode 100644 support/testing/tests/package/br2-external/qt6/external.mk
+ create mode 100644 support/testing/tests/package/br2-external/qt6/package/qt6-testapp/CMakeLists.txt
+ create mode 100644 support/testing/tests/package/br2-external/qt6/package/qt6-testapp/Config.in
+ create mode 100644 support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main-gui.cpp
+ create mode 100644 support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main.cpp
+ create mode 100644 support/testing/tests/package/br2-external/qt6/package/qt6-testapp/qt6-testapp.mk
+ create mode 100644 support/testing/tests/package/test_qt6base.py
 
-diff --git a/package/qt6/Config.in b/package/qt6/Config.in
-index f3a540e9f8..3117443af0 100644
---- a/package/qt6/Config.in
-+++ b/package/qt6/Config.in
-@@ -35,6 +35,7 @@ menuconfig BR2_PACKAGE_QT6
- 	depends on BR2_USE_WCHAR
- 	depends on !BR2_PACKAGE_QT5
- 	select BR2_PACKAGE_QT6BASE
-+	select BR2_HOST_CMAKE_AT_LEAST_3_25
- 	help
- 	  This option enables the Qt6 framework. Sub-options allow to
- 	  select which modules should be built.
-diff --git a/package/qt6/qt6.mk b/package/qt6/qt6.mk
-index 94ef6df360..00e5b0ac61 100644
---- a/package/qt6/qt6.mk
-+++ b/package/qt6/qt6.mk
-@@ -4,8 +4,8 @@
- #
- ################################################################################
- 
--QT6_VERSION_MAJOR = 6.11
--QT6_VERSION = $(QT6_VERSION_MAJOR).3
-+QT6_VERSION_MAJOR = 6.12
-+QT6_VERSION = $(QT6_VERSION_MAJOR).1
- QT6_SOURCE_TARBALL_PREFIX = everywhere-src
- QT6_SITE = https://download.qt.io/archive/qt/$(QT6_VERSION_MAJOR)/$(QT6_VERSION)/submodules
- 
-diff --git a/package/qt6/qt6base/qt6base.hash b/package/qt6/qt6base/qt6base.hash
-index 5600cb9937..e535dc9f4b 100644
---- a/package/qt6/qt6base/qt6base.hash
-+++ b/package/qt6/qt6base/qt6base.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtbase-everywhere-src-6.11.3.tar.xz.sha256
--sha256  46de0710b594945a5d446ae44354daa386141c6903c53781b2ca547bc62f8f8f  qtbase-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53  qtbase-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb  LICENSES/Apache-2.0.txt
-diff --git a/package/qt6/qt6charts/qt6charts.hash b/package/qt6/qt6charts/qt6charts.hash
-index 016e6d297a..a7f50a1833 100644
---- a/package/qt6/qt6charts/qt6charts.hash
-+++ b/package/qt6/qt6charts/qt6charts.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtcharts-everywhere-src-6.11.3.tar.xz.sha256
--sha256  1d51d18e6f36e8b0dbbcd1a59f3ce9452ca5bf9b2d2fc8465be18cd0d06d6700  qtcharts-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtcharts-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  ba7ef1ec8fcd1b70d0a0d39d31924009b146ebc38db92b657a39387e33c2cd07  qtcharts-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
-diff --git a/package/qt6/qt6coap/qt6coap.hash b/package/qt6/qt6coap/qt6coap.hash
-index edbd2bc7b7..193ac97754 100644
---- a/package/qt6/qt6coap/qt6coap.hash
-+++ b/package/qt6/qt6coap/qt6coap.hash
-@@ -1,5 +1,5 @@
- # Locally computed
--sha256  909e9820b08c77ae5a1d68f1325914f931ea3e25e9c6855493925b1ecd8d4fd5  qt6coap-6.11.3-git4.tar.gz
-+sha256  a32a5b976d993e789bbc13cff21c06e876e796d8861d4e6731a7bcdc85e19393  qt6coap-6.12.1-git4.tar.gz
- 
- # Hashes for license files
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6core5compat/qt6core5compat.hash b/package/qt6/qt6core5compat/qt6core5compat.hash
-index db6adc896c..53701dad14 100644
---- a/package/qt6/qt6core5compat/qt6core5compat.hash
-+++ b/package/qt6/qt6core5compat/qt6core5compat.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qt5compat-everywhere-src-6.11.3.tar.xz.sha256
--sha256  2e998067417de46355b6750c3709aaa6032fb27e4b16edb5f73fba79fe436516  qt5compat-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qt5compat-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  32f47f68de1299d48faf02858be66fd708ee1273b1579e4fad474e7e728318b5  qt5compat-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6declarative/qt6declarative.hash b/package/qt6/qt6declarative/qt6declarative.hash
-index 32aa367fa1..3869905c23 100644
---- a/package/qt6/qt6declarative/qt6declarative.hash
-+++ b/package/qt6/qt6declarative/qt6declarative.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtdeclarative-everywhere-src-6.11.3.tar.xz.sha256
--sha256  6d6db328a02ae3bb0b1e6944aeef8dfe44cd6b55ab59b1708bbf0400f5759cb5  qtdeclarative-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc  qtdeclarative-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6graphs/qt6graphs.hash b/package/qt6/qt6graphs/qt6graphs.hash
-index 3a18a1e7a3..4b980bb420 100644
---- a/package/qt6/qt6graphs/qt6graphs.hash
-+++ b/package/qt6/qt6graphs/qt6graphs.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtgraphs-everywhere-src-6.11.3.tar.xz.sha256
--sha256  4e74b45c64930022a3c0127a6ea5d406ae973e1af130a9fe22158ab1d784bb6a  qtgraphs-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtgraphs-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  41bf52c13ab64e69037604187ba8d20463b9d1db292d8e2ad89e1be04a14298d  qtgraphs-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
-diff --git a/package/qt6/qt6grpc/qt6grpc.hash b/package/qt6/qt6grpc/qt6grpc.hash
-index 2ecda8548f..808508669f 100644
---- a/package/qt6/qt6grpc/qt6grpc.hash
-+++ b/package/qt6/qt6grpc/qt6grpc.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtgrpc-everywhere-src-6.11.3.tar.xz.sha256
--sha256  17984706311571d329cead7aff9cc9d744c10fb3004af24a82591baf758485f6  qtgrpc-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtgrpc-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  b68068b0b60924dde6199950ff0f813feb93f7df62a1f2c854e63dbb6b509f67  qtgrpc-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb  LICENSE.Apache-2.0.txt
-diff --git a/package/qt6/qt6languageserver/qt6languageserver.hash b/package/qt6/qt6languageserver/qt6languageserver.hash
-index f4b0727a54..fb893b25cb 100644
---- a/package/qt6/qt6languageserver/qt6languageserver.hash
-+++ b/package/qt6/qt6languageserver/qt6languageserver.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtlanguageserver-everywhere-src-6.11.3.tar.xz.sha256
--sha256  64f4310b5403157eb7652bbd57bdd09b0ed080c9cd9e98b5bf84883ecaa8d60f  qtlanguageserver-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtlanguageserver-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  4e9315a05fb9ef7c8e33d1077b11ea40a364947a8a77768bb4dab58a189ea7e7  qtlanguageserver-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6languageserver/qt6languageserver.mk b/package/qt6/qt6languageserver/qt6languageserver.mk
-index 7ef5b9d92d..e4fe68a4f8 100644
---- a/package/qt6/qt6languageserver/qt6languageserver.mk
-+++ b/package/qt6/qt6languageserver/qt6languageserver.mk
-@@ -14,13 +14,15 @@ QT6LANGUAGESERVER_CMAKE_BACKEND = ninja
- 
- QT6LANGUAGESERVER_LICENSE = \
- 	GPL-2.0 or LGPL-3.0 or GPL-3.0, \
-+	MIT (3rdparty LSP meta-model), \
- 	GPL-3.0 (tests)
- 
- QT6LANGUAGESERVER_LICENSE_FILES = \
- 	LICENSES/GPL-2.0-only.txt \
- 	LICENSES/GPL-3.0-only.txt \
- 	LICENSES/LGPL-3.0-only.txt \
--	LICENSES/GFDL-1.3-no-invariants-only.txt
-+	LICENSES/GFDL-1.3-no-invariants-only.txt \
-+	LICENSES/MIT.txt
- 
- QT6LANGUAGESERVER_CONF_OPTS = \
- 	-DQT_HOST_PATH=$(HOST_DIR) \
-diff --git a/package/qt6/qt6mqtt/qt6mqtt.hash b/package/qt6/qt6mqtt/qt6mqtt.hash
-index cb345f43ee..1d47a3e6d4 100644
---- a/package/qt6/qt6mqtt/qt6mqtt.hash
-+++ b/package/qt6/qt6mqtt/qt6mqtt.hash
-@@ -1,5 +1,5 @@
- # Locally computed
--sha256  f4b9f412c6e85363fc0009c8a9333b35390bb47f1c4da44e6914fd7143bd7cc5  qt6mqtt-6.11.3-git4.tar.gz
-+sha256  bca6a0a844edfb8a82ee55e198dfa1afd8b7583db5c191f1a8948619ea330ab2  qt6mqtt-6.12.1-git4.tar.gz
- 
- # Hashes for license files
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6multimedia/qt6multimedia.hash b/package/qt6/qt6multimedia/qt6multimedia.hash
-index 19aeef8a92..2b70766038 100644
---- a/package/qt6/qt6multimedia/qt6multimedia.hash
-+++ b/package/qt6/qt6multimedia/qt6multimedia.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtmultimedia-everywhere-src-6.11.3.tar.xz.sha256
--sha256  3d172de9bdd137686c3871762a4adff988a1ec0faec15df0c4560cfc417288e6  qtmultimedia-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  5a125bc2bede8c6512296e0f3204a9922741fd144fcae7d4a66b3c007bb125e3  qtmultimedia-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6opcua/qt6opcua.hash b/package/qt6/qt6opcua/qt6opcua.hash
-index ed0602e407..e7ad924a5d 100644
---- a/package/qt6/qt6opcua/qt6opcua.hash
-+++ b/package/qt6/qt6opcua/qt6opcua.hash
-@@ -1,5 +1,5 @@
- # Locally computed
--sha256  4d6dd7d8352597143e69bd7ec9e0cf092508a652fe3421357c0d890f1289d924  qt6opcua-6.11.3-git4.tar.gz
-+sha256  16bf207d7a83247e2ca6b68d5ee6adc734ec268425436518f3c9203cf5abad54  qt6opcua-6.12.1-git4.tar.gz
- 
- # Hashes for license files
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6positioning/qt6positioning.hash b/package/qt6/qt6positioning/qt6positioning.hash
-index 7d9352b998..ef6319ca1a 100644
---- a/package/qt6/qt6positioning/qt6positioning.hash
-+++ b/package/qt6/qt6positioning/qt6positioning.hash
-@@ -1,5 +1,5 @@
--# From https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtpositioning-everywhere-src-6.11.3.tar.xz.sha256
--sha256  a38695bc412b7261476e8e96178460ec9319e61c34ecc6a14eb2e76e5c73eca1  qtpositioning-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  8d8a27660c52c45ad71ab552968c1b073912cd09a4eb864ef67b7d6133e74fef  qtpositioning-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  LICENSES/GPL-2.0-only.txt
-diff --git a/package/qt6/qt6quick3d/qt6quick3d.hash b/package/qt6/qt6quick3d/qt6quick3d.hash
-index beb7b11345..a72675e83f 100644
---- a/package/qt6/qt6quick3d/qt6quick3d.hash
-+++ b/package/qt6/qt6quick3d/qt6quick3d.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtquick3d-everywhere-src-6.11.3.tar.xz.sha256
--sha256  c05d2491ead3ee22d2c8e9b7c9cc8e5874e7c05c1fc3329bc6a0ece70eaccc96  qtquick3d-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquick3d-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  32ba7a637f05ae2e198b215a814a3945b6b9ddd3b5fafff2406436994ccc0843  qtquick3d-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-@@ -7,6 +7,6 @@ sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENS
- sha256  d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc  LICENSES/MIT.txt
- sha256  c3ed04bcbea49f521e4ab32c638fa86b13ebc7b8e1a8972807265079fcd1e6b9  src/3rdparty/assimp/LICENSE
- sha256  cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  src/3rdparty/embree/LICENSE.txt
--sha256  e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634  src/3rdparty/meshoptimizer/LICENSE.md
-+sha256  f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26  src/3rdparty/meshoptimizer/LICENSE.md
- sha256  b90388aaadc2b6f77a5c01278697a2a0539eab471a3befc6a081728becdc3390  src/3rdparty/tinyexr/LICENSE
- sha256  2c16d5b1c2808277fe975b4f70f0fd9afc9b3bcf04e6c676665a82cb2d5579e3  src/3rdparty/xatlas/LICENSE
-diff --git a/package/qt6/qt6quicktimeline/qt6quicktimeline.hash b/package/qt6/qt6quicktimeline/qt6quicktimeline.hash
-index 60717a3e52..791877a2ec 100644
---- a/package/qt6/qt6quicktimeline/qt6quicktimeline.hash
-+++ b/package/qt6/qt6quicktimeline/qt6quicktimeline.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtquicktimeline-everywhere-src-6.11.3.tar.xz.sha256
--sha256  e0e52453a4d13f6378fc4dff4cac8ef874fea35ddb9a72c1604e124ee941c692  qtquicktimeline-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtquicktimeline-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  2dea872fa020f7f0b12a340127c88108cff00439e54f6bfe61853507e8f01617  qtquicktimeline-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files
- sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
-diff --git a/package/qt6/qt6scxml/qt6scxml.hash b/package/qt6/qt6scxml/qt6scxml.hash
-index 62b1da2cbc..ce969ac4a1 100644
---- a/package/qt6/qt6scxml/qt6scxml.hash
-+++ b/package/qt6/qt6scxml/qt6scxml.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtscxml-everywhere-src-6.11.3.tar.xz.sha256
--sha256  d89d7782d24d9609695c99ffbe8775c74348dc7e742af2b153e357d0ded2081f  qtscxml-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtscxml-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  d86c009901920732e7e579b2bf50e6d6b9e9b64c6f70b75e494eb68b98fd95d5  qtscxml-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6serialbus/qt6serialbus.hash b/package/qt6/qt6serialbus/qt6serialbus.hash
-index 843ba8b548..2174aee2e6 100644
---- a/package/qt6/qt6serialbus/qt6serialbus.hash
-+++ b/package/qt6/qt6serialbus/qt6serialbus.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtserialbus-everywhere-src-6.11.3.tar.xz.sha256
--sha256  934aa90721b17a7f2d7c59a9afcee2526030bfcf3a8caf95278d2690b284569e  qtserialbus-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtserialbus-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  a8932fe92971e6db8d4694067b485d59f507554f56468d4e000ba285b4b0d010  qtserialbus-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6serialport/qt6serialport.hash b/package/qt6/qt6serialport/qt6serialport.hash
-index 4f573a924a..29535e424f 100644
---- a/package/qt6/qt6serialport/qt6serialport.hash
-+++ b/package/qt6/qt6serialport/qt6serialport.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtserialport-everywhere-src-6.11.3.tar.xz.sha256
--sha256  b09bfb0eace070ce1b980f7f2c9ba9fb885c2cc29a4cd0416061496426601722  qtserialport-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtserialport-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  ee05511d4993438b6b2babd8df8f8fae8c5e7aab563090dd81f1f0be9bbb3374  qtserialport-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6shadertools/qt6shadertools.hash b/package/qt6/qt6shadertools/qt6shadertools.hash
-index c88f40bbdb..3aaa438977 100644
---- a/package/qt6/qt6shadertools/qt6shadertools.hash
-+++ b/package/qt6/qt6shadertools/qt6shadertools.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtshadertools-everywhere-src-6.11.3.tar.xz.sha256
--sha256  d86079425ec71eecbb05f4d20623b0a403a7d21a5cfa7efb9734ea3d538d801b  qtshadertools-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtshadertools-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877  qtshadertools-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6svg/qt6svg.hash b/package/qt6/qt6svg/qt6svg.hash
-index a520d8d79f..e9af3bcaf2 100644
---- a/package/qt6/qt6svg/qt6svg.hash
-+++ b/package/qt6/qt6svg/qt6svg.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtsvg-everywhere-src-6.11.3.tar.xz.sha256
--sha256  9bdf6fa4b5a2d91c3eaa2edd12263fdff0ae19d0ac25d3c99946cd4189a07123  qtsvg-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1  qtsvg-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6tools/qt6tools.hash b/package/qt6/qt6tools/qt6tools.hash
-index 3a9a1e4fbe..8c0a9a8786 100644
---- a/package/qt6/qt6tools/qt6tools.hash
-+++ b/package/qt6/qt6tools/qt6tools.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qttools-everywhere-src-6.11.3.tar.xz.sha256
--sha256  524ca79ee653fa36d4644ce66a5c0825930ee2550ff1d0987e703a66fd6c61ec  qttools-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qttools-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640  qttools-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6virtualkeyboard/qt6virtualkeyboard.hash b/package/qt6/qt6virtualkeyboard/qt6virtualkeyboard.hash
-index def4ff4b76..b7f0b01c45 100644
---- a/package/qt6/qt6virtualkeyboard/qt6virtualkeyboard.hash
-+++ b/package/qt6/qt6virtualkeyboard/qt6virtualkeyboard.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtvirtualkeyboard-everywhere-src-6.11.3.tar.xz.sha256
--sha256  7c0ea4c6e05cc4d8225c862781efc78284d5f61809eedc405f37ea31acbb7478  qtvirtualkeyboard-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtvirtualkeyboard-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  cafb30cf36bc67c486911da05f04ddc8f2e2965540999078aeff7ed809d1803c  qtvirtualkeyboard-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-diff --git a/package/qt6/qt6wayland/qt6wayland.hash b/package/qt6/qt6wayland/qt6wayland.hash
-index 37ee1b7375..5d987a88b8 100644
---- a/package/qt6/qt6wayland/qt6wayland.hash
-+++ b/package/qt6/qt6wayland/qt6wayland.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtwayland-everywhere-src-6.11.3.tar.xz.sha256
--sha256  7f6185eb6e7d75202c42dfaf18dc54ae96f2d9a7a265358d061a6f85366f6c97  qtwayland-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwayland-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  226cafcfd3b8c009f178d157d0772f902f6ee693ee39d219aba50eef0473c143  qtwayland-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
-@@ -8,4 +8,3 @@ sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  LICENS
- sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
- sha256  da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  LICENSES/LGPL-3.0-only.txt
- sha256  9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700  LICENSES/LicenseRef-Qt-Commercial.txt
--sha256  40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2  LICENSES/Qt-GPL-exception-1.0.txt
-diff --git a/package/qt6/qt6wayland/qt6wayland.mk b/package/qt6/qt6wayland/qt6wayland.mk
-index 29fc25edb0..3ec5266138 100644
---- a/package/qt6/qt6wayland/qt6wayland.mk
-+++ b/package/qt6/qt6wayland/qt6wayland.mk
-@@ -17,7 +17,7 @@ QT6WAYLAND_LICENSE = \
- 	BSD-3-Clause (examples, tests), \
- 	GPL-3.0 (compositor), \
- 	LGPL-3.0 or GPL-2.0 or GPL-3.0, \
--	GPL-3.0 WITH Qt-GPL-exception-1.0 (tests), \
-+	GPL-3.0 (tests), \
- 	GFDL-1.3 no invariants (docs)
- 
- QT6WAYLAND_LICENSE_FILES = \
-diff --git a/package/qt6/qt6websockets/qt6websockets.hash b/package/qt6/qt6websockets/qt6websockets.hash
-index 3387892890..d7b61102c1 100644
---- a/package/qt6/qt6websockets/qt6websockets.hash
-+++ b/package/qt6/qt6websockets/qt6websockets.hash
-@@ -1,5 +1,5 @@
--# Hash from: https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtwebsockets-everywhere-src-6.11.3.tar.xz.sha256
--sha256  19b39acc37ec67a344fe0f080201c2c64d04d2a3d0c7dfa84955033f1016983b  qtwebsockets-everywhere-src-6.11.3.tar.xz
-+# Hash from: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebsockets-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e  qtwebsockets-everywhere-src-6.12.1.tar.xz
- 
- # Hashes for license files:
- sha256  9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce  LICENSES/BSD-3-Clause.txt
+diff --git a/support/testing/tests/package/br2-external/qt6/Config.in b/support/testing/tests/package/br2-external/qt6/Config.in
+new file mode 100644
+index 0000000000..1bd77160e5
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/Config.in
+@@ -0,0 +1 @@
++source "$BR2_EXTERNAL_QT6_PATH/package/qt6-testapp/Config.in"
+diff --git a/support/testing/tests/package/br2-external/qt6/external.desc b/support/testing/tests/package/br2-external/qt6/external.desc
+new file mode 100644
+index 0000000000..41fa26165e
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/external.desc
+@@ -0,0 +1 @@
++name: QT6
+diff --git a/support/testing/tests/package/br2-external/qt6/external.mk b/support/testing/tests/package/br2-external/qt6/external.mk
+new file mode 100644
+index 0000000000..be308fcb90
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/external.mk
+@@ -0,0 +1 @@
++include $(sort $(wildcard $(BR2_EXTERNAL_QT6_PATH)/package/*/*.mk))
+diff --git a/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/CMakeLists.txt b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/CMakeLists.txt
+new file mode 100644
+index 0000000000..00d7d9b71b
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/CMakeLists.txt
+@@ -0,0 +1,17 @@
++cmake_minimum_required(VERSION 3.16)
++project(qt6-testapp LANGUAGES CXX)
++
++option(BUILD_QT6_TESTAPP_GUI "Build the QGuiApplication test app" OFF)
++
++find_package(Qt6 REQUIRED COMPONENTS Core)
++
++qt_add_executable(qt6-testapp main.cpp)
++target_link_libraries(qt6-testapp PRIVATE Qt6::Core)
++install(TARGETS qt6-testapp RUNTIME DESTINATION bin)
++
++if(BUILD_QT6_TESTAPP_GUI)
++    find_package(Qt6 REQUIRED COMPONENTS Gui)
++    qt_add_executable(qt6-testapp-gui main-gui.cpp)
++    target_link_libraries(qt6-testapp-gui PRIVATE Qt6::Core Qt6::Gui)
++    install(TARGETS qt6-testapp-gui RUNTIME DESTINATION bin)
++endif()
+diff --git a/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/Config.in b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/Config.in
+new file mode 100644
+index 0000000000..cd24f9845a
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/Config.in
+@@ -0,0 +1,16 @@
++config BR2_PACKAGE_QT6_TESTAPP
++	bool "qt6-testapp"
++	depends on BR2_PACKAGE_QT6
++	depends on BR2_PACKAGE_QT6BASE
++	help
++	  Small test program used by the Qt6 runtime tests. It instantiates
++	  a QCoreApplication and prints the Qt version at runtime.
++
++config BR2_PACKAGE_QT6_TESTAPP_GUI
++	bool "qt6-testapp-gui"
++	depends on BR2_PACKAGE_QT6
++	depends on BR2_PACKAGE_QT6BASE_GUI
++	help
++	  Small test program used by the Qt6 GUI runtime test. It
++	  instantiates a QGuiApplication on the offscreen platform, creates
++	  a window, and prints the Qt version and platform name at runtime.
+diff --git a/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main-gui.cpp b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main-gui.cpp
+new file mode 100644
+index 0000000000..0f6893f322
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main-gui.cpp
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include <QGuiApplication>
++#include <QString>
++#include <QWindow>
++#include <cstdio>
++
++int main(int argc, char **argv)
++{
++    QGuiApplication app(argc, argv);
++
++    // Create and realize a window on the offscreen platform. This exercises
++    // the QtGui module and the platform plugin loading at runtime.
++    QWindow window;
++    window.resize(320, 240);
++    window.create();
++
++    printf("qt6-testapp-gui: Qt %s, platform %s\n",
++           qVersion(),
++           app.platformName().toUtf8().constData());
++    return 0;
++}
+diff --git a/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main.cpp b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main.cpp
+new file mode 100644
+index 0000000000..557c645ce5
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/main.cpp
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include <QCoreApplication>
++#include <QString>
++#include <cstdio>
++
++int main(int argc, char **argv)
++{
++    QCoreApplication app(argc, argv);
++    printf("qt6-testapp: Qt %s\n", qVersion());
++    return 0;
++}
+diff --git a/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/qt6-testapp.mk b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/qt6-testapp.mk
+new file mode 100644
+index 0000000000..dd48f391b9
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/qt6/package/qt6-testapp/qt6-testapp.mk
+@@ -0,0 +1,20 @@
++################################################################################
++#
++# qt6-testapp
++#
++################################################################################
++
++QT6_TESTAPP_VERSION = 1.0
++QT6_TESTAPP_SITE = $(BR2_EXTERNAL_QT6_PATH)/package/qt6-testapp
++QT6_TESTAPP_SITE_METHOD = local
++QT6_TESTAPP_LICENSE = BSD-3-Clause
++QT6_TESTAPP_DEPENDENCIES = qt6base
++
++QT6_TESTAPP_CONF_OPTS = \
++	-DQT_HOST_PATH=$(HOST_DIR)
++
++ifeq ($(BR2_PACKAGE_QT6_TESTAPP_GUI),y)
++QT6_TESTAPP_CONF_OPTS += -DBUILD_QT6_TESTAPP_GUI=ON
++endif
++
++$(eval $(cmake-package))
+diff --git a/support/testing/tests/package/test_qt6base.py b/support/testing/tests/package/test_qt6base.py
+new file mode 100644
+index 0000000000..dfe9601ca5
+--- /dev/null
++++ b/support/testing/tests/package/test_qt6base.py
+@@ -0,0 +1,111 @@
++import os
++
++import infra.basetest
++
++# Qt6 runtime tests.
++#
++# These tests build a minimal Qt6 rootfs and boot it in QEMU to verify
++# that the Qt libraries actually run on the target, not just that they
++# compile.
++#
++# Qt6 ships no target binaries, so the test program is provided through
++# a br2-external tree (tests/package/br2-external/qt6).
++#
++# Two classes cover two scenarios, each with its own build:
++#   - TestQt6Base: a QCoreApplication, verifying that QtCore loads and
++#     runs on the target.
++#   - TestQt6Gui: a QGuiApplication on the offscreen platform,
++#     verifying that QtGui and the QPA plugin machinery initialize and
++#     can create a window.
++#
++# The offscreen platform is used because it is headless: no display,
++# GPU or EGL is needed, while it still exercises QtGui and the platform
++# plugin loading. Actual rendering is deliberately not covered; it
++# would require a full graphics stack (mesa3d, DRM CRC), which is out
++# of scope for these tests.
++#
++# An armv7 configuration with a bootlin glibc toolchain is used because
++# Qt 6 requires at least ARMv7, while the generic
++# BASIC_TOOLCHAIN_CONFIG is ARMv5. BR2_PER_PACKAGE_DIRECTORIES is used
++# to isolate each package's build directory.
++
++
++# gitlab-runner: medium
++class TestQt6Base(infra.basetest.BRTest):
++    br2_external = [infra.filepath("tests/package/br2-external/qt6")]
++
++    config = \
++        """
++        BR2_arm=y
++        BR2_cortex_a9=y
++        BR2_ARM_ENABLE_VFP=y
++        BR2_TOOLCHAIN_EXTERNAL=y
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN=y
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
++        BR2_PER_PACKAGE_DIRECTORIES=y
++        BR2_PACKAGE_QT6=y
++        BR2_PACKAGE_QT6BASE=y
++        BR2_PACKAGE_QT6_TESTAPP=y
++        BR2_TARGET_ROOTFS_CPIO=y
++        # BR2_TARGET_ROOTFS_TAR is not set
++        """
++
++    def test_run(self):
++        cpio_file = os.path.join(self.builddir, "images", "rootfs.cpio")
++        self.emulator.boot(arch="armv7",
++                           kernel="builtin",
++                           options=["-initrd", cpio_file])
++        self.emulator.login()
++
++        # The test program instantiates a QCoreApplication at runtime, so
++        # this verifies that the QtCore library actually runs on the target
++        # (library loading, QtCore initialization), not just that it
++        # compiles.
++        out, ret = self.emulator.run("/usr/bin/qt6-testapp")
++        self.assertEqual(ret, 0,
++                         "\nFailed to run qt6-testapp\noutput was:\n{}".format(
++                             "\n".join(out)))
++        self.assertRegex("\n".join(out), r"qt6-testapp: Qt 6\.\d+\.\d+")
++
++
++# gitlab-runner: medium
++class TestQt6Gui(infra.basetest.BRTest):
++    br2_external = [infra.filepath("tests/package/br2-external/qt6")]
++
++    config = \
++        """
++        BR2_arm=y
++        BR2_cortex_a9=y
++        BR2_ARM_ENABLE_VFP=y
++        BR2_TOOLCHAIN_EXTERNAL=y
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN=y
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
++        BR2_PER_PACKAGE_DIRECTORIES=y
++        BR2_PACKAGE_QT6=y
++        BR2_PACKAGE_QT6BASE=y
++        BR2_PACKAGE_QT6BASE_GUI=y
++        BR2_PACKAGE_QT6_TESTAPP=y
++        BR2_PACKAGE_QT6_TESTAPP_GUI=y
++        BR2_TARGET_ROOTFS_CPIO=y
++        # BR2_TARGET_ROOTFS_TAR is not set
++        """
++
++    def test_run(self):
++        cpio_file = os.path.join(self.builddir, "images", "rootfs.cpio")
++        self.emulator.boot(arch="armv7",
++                           kernel="builtin",
++                           options=["-initrd", cpio_file])
++        self.emulator.login()
++
++        # The test program instantiates a QGuiApplication and creates a
++        # window on the offscreen platform at runtime, so this verifies
++        # that QtGui and the offscreen platform plugin actually run on the
++        # target, not just that they compile.
++        out, ret = self.emulator.run(
++            "QT_QPA_PLATFORM=offscreen /usr/bin/qt6-testapp-gui")
++        self.assertEqual(ret, 0,
++                         "\nFailed to run qt6-testapp-gui\noutput was:\n{}".format(
++                             "\n".join(out)))
++        self.assertRegex(
++            "\n".join(out),
++            r"qt6-testapp-gui: Qt 6\.\d+\.\d+, platform offscreen")
 -- 
 2.55.0
 
