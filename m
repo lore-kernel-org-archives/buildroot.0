@@ -1,124 +1,148 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19617606A33B
-	for <buildroot@archiver.kernel.org>; Thu,  3 Dec 2026 08:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D5A606A32C
+	for <buildroot@archiver.kernel.org>; Thu,  3 Dec 2026 10:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WFmJ8CAt;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=oss.othermo.de header.i=@oss.othermo.de header.a=rsa-sha256 header.s=MBO0001 header.b=yJoC2hnB
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=THdRHZQJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EBFB940A44;
-	Thu,  3 Dec 2026 08:02:30 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3UwModAy7r03; Thu,  3 Dec 2026 08:02:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 25FF1409F7
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796284949;
-	b=okEwqZtRJKkIk+XK17X4XYoWIezjbjm/HzuWMFJu+SK4vW1BpHqxwCPsLydVlYke6Ny4
-	 aLjaq7dyrY/kzlW82hEEIBUSktagipnmpv1AS8ewE8RNwpNpvGXj1GQ2poep/uNBL1c1p
-	 1P4drl7QJNFWZM8+FVGXDlImvOhL0fwCwqFKqRspBwi+bRUjBUeE1ToM5zaM5x0XRh70Y
-	 mQ58QFf0CMpyKFpvlqD/ke5Iug8b9po6ZDbu4pEQijqDwB/FNRqwb5BfKlKH4A9VnCSM9
-	 4qkNx/uTPQmQF4V3pCg9kawhME6qFlL2HYTxgh9hT2yvoZOIRVkP+UQy6rHqkgnisgg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796284949;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-Rspamd-Queue-Id:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=4V/sf7xodrM0FA1q/ppfpZoYNUGFEgZCaJr/kbwTMyU=;
-	b=cYO9zVLRU69I/wmBp0uq5pm9h05XKdorOjHaFiejiNDdavtQagJ9V6AkG9hXHcAUUYLB
-	 ltacFHjL+n7p4cWSBt22JQ2Vt7B0KTrP/SQurG4khaZ34EDX8lAcN8v2z65B60zl8L+GD
-	 pI+bnBGlubaAtrHdN5RzMh4i1EjF0dpjDQJ9R6Hh2f78kHeTT6m4Rcrx7GHpqCfZ+LExY
-	 jNgRhrwzdTRUw5Qf3pP0Et5QCWdb7it+2GQaRPQRH/vD49izJ0nxo1jSVTLW/CEYD0Sm1
-	 +55tkra7gmi6X69Wk6PzmPgBSYISw9z3NPY6eGj/MaleaAH1VyndfZYht92w9AmGy7g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796284949;
-	bh=4V/sf7xodrM0FA1q/ppfpZoYNUGFEgZCaJr/kbwTMyU=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=WFmJ8CAtCXMcJ2b/b4QU96EsB7ZlNBRX6jkXLIZnjkysijCZMtX3GFI3fa0AlrLFi
-	 fkYxdVzW41koIX/YwpHCMisENq612m9oJ9fz8RGfzk9Pigie+rY98VIkRHHlQx6Eef
-	 VSQ7LkhXcE5jUt3L8rHhIXx5zDW4Kb+MtpfpdGBMLPZSkiudHAqJ3rI9kUbH8gMr/2
-	 rrr5kHwVqVu0kOlGNoUU6s+dY02egIoLpyHb9N5BbPsxHMYPTmQc89c6Xw75xjfZaA
-	 9jRBt11Xxdmv5WZKUQ+3jt0KxEwk29ioUsKUa+xrhLfegPrEtj+gSbpxlxxILY2dsi
-	 DX7qtcdWcKWKA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 25FF1409F7;
-	Thu,  3 Dec 2026 08:02:29 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 36A7433E
- for <buildroot@buildroot.org>; Thu,  3 Dec 2026 08:02:27 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 17FAE8626A
- for <buildroot@buildroot.org>; Thu,  3 Dec 2026 08:02:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ADF5A8536B;
+	Thu,  3 Dec 2026 10:33:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id d9ULL-I2Enme for <buildroot@buildroot.org>;
- Thu,  3 Dec 2026 08:02:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AF57186256
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=195.10.208.47
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.10.208.47;
- helo=mout-b-107.mailbox.org; envelope-from=manuel.diener@oss.othermo.de;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=oss.othermo.de
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=oss.othermo.de header.i=@oss.othermo.de
- header.a=rsa-sha256 header.s=MBO0001 header.b=yJoC2hnB
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
- by smtp1.osuosl.org (Postfix) with ESMTPS id AF57186256
- for <buildroot@buildroot.org>; Thu,  3 Dec 2026 08:02:25 +0000 (UTC)
-Received: from smtp2.mailbox.org (smtp2.mailbox.org
- [IPv6:2001:67c:2050:b231:465::2])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jg6Y26HvNz3wk7;
- Thu, 03 Dec 2026 09:02:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oss.othermo.de;
- s=MBO0001; t=1796284934;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=MItw5Kou/GvyM2lwJ5TnSgHXdYVUpGTjSpg3AfjHUk0=;
- b=yJoC2hnB2HgUZGuGOEZT2ecglxdHv7Oqm00EgkgZvc7oe9S1QhZb6tIjpdyBkE+S+v99xS
- PQcRM7hdWE1eGpd28HKWqJsPSbhh36qsi8RbZZSdlLzRpJmeflRbOOgTGxWTt0QCtHDdpL
- Xedm/QXKeW+HkuvA8Z29DYjTf34HInFLdUT8yq9NMtwuytNL1Cle88HDGTrRwoomHrhhe0
- LOol4vH/3Ad/hfC6qt4PftxWkVlYePMP8KRgSV3/YkX+wwkdPXIbZKoZDPyW1+9+IUglM/
- 3ucpze5ed8QsDuyfoZJf/AE4sPb3QM7Jx7sgQhia/ynHxcXC3fNFeXnZAa/iEw==
-Authentication-Results: outgoing_mbo_mout; dkim=none;
- spf=pass (outgoing_mbo_mout: domain of manuel.diener@oss.othermo.de designates
- 2001:67c:2050:b231:465::2 as permitted sender)
- smtp.mailfrom=manuel.diener@oss.othermo.de
-From: Manuel Diener <manuel.diener@oss.othermo.de>
-To: buildroot@buildroot.org
-Cc: Manuel Diener <manuel.diener@oss.othermo.de>,
- =?UTF-8?q?Ga=C3=ABl=20PORTAY?= <gael.portay+rtone@gmail.com>,
- Julien Grossholtz <julien.grossholtz@openest.io>,
- Martin Bark <martin@barkynet.com>
-Date: Thu,  3 Dec 2026 09:01:45 +0100
-Message-ID: <20261203080145.3337246-2-manuel.diener@oss.othermo.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203080145.3337246-1-manuel.diener@oss.othermo.de>
-References: <20261203080145.3337246-1-manuel.diener@oss.othermo.de>
+ id pfFR-cIsOmEh; Thu,  3 Dec 2026 10:33:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AE1AD85168
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796294012;
+	b=Uu1sBFSRZinUOn+B+Iz6PAhgYLMGratAgu6VToQif0uFZmbGhf/STbV6fGh13eoJdhgx
+	 2BTsv6K6VhnfTgui9e63NMi3UIZMBA4zkPYIJNUKO4nZpgxxheF8gknNi24qskp3pbfrq
+	 apPCZrukSlr+w557RsaYeVULzrlFlV62vbjo+u8Wy7y32rnGZmRUS5aWO7alqHuqnYl1D
+	 trkBI2FwwY9bj1RaX+wtFyBhBFhWj9mqWEOvU7HlPYRVKpQ9YrIend8ZCrc/QPRGBP1Qg
+	 6iKqOdWdPTLJHTsQeZeZIKxeBjq/219O2o1fP/YhThR69+47eo2N/4ofiguE6Wzae9Q==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796294012;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 To:References:Content-Language:Autocrypt:In-Reply-To:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 Content-Transfer-Encoding:Content-Type:Errors-To:Sender;
+	bh=p2ETzIDhJvaulNMGXE9xdhNf8EbHXNMjRS9DuP1SP70=;
+	b=Ln/nU9UrBehmtRNztTtuTgyDBiqR/xdxycJ1uLHycLqXl2SlmF4fH8yITKxD2rG5a/S1
+	 pXfYfJZ8juCqj3nlncQB6PO1Joghx+9pVTxjWBRQBJKPagE2hr9xGgH9SDYqWMkKuz7PG
+	 rYZhytTK2iOLS0Mw+4nWoMPFN389x0hhOZqqSb6Bogu/jMkqiaZgfpdcP1fWCDFPXw93c
+	 sbNPl/Gt2SjmI9Yve5Q8S6Hl66WvB9YG0QkiXNuWmUHr9tidHYw/K1wJtM6e0B9FbafL/
+	 IGyk4eop7r7SYmEnI79S9bgvZDgLNbV/eZPXzSPVcrHyZDYb/gS8+oWsbKNXCEB4m3A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1796294012;
+	bh=p2ETzIDhJvaulNMGXE9xdhNf8EbHXNMjRS9DuP1SP70=;
+	h=Date:To:References:In-Reply-To:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 From;
+	b=THdRHZQJbFb4dSdNKcXA1up8LWSsWcqhEoL+iODyZJnLHL/P4pBfjxyy5K3bleUGu
+	 JFcfy4fFzR3+R4YUw97de/njwrpupyqatce3q5Hh+kiAjyn3bbICPKnjK0x3cK52qA
+	 XlUmLpk/A3cLGrTJVu2aRPlmvLEu8LSFO69Y2ixjaZC/0MM7gJ0U0gkhm4ugyMH7l/
+	 o2irTmKXrNIjI+CGzAmnZgwVNGypXUtz2RkADWUGtkOrGBp9HmDM3OkNuZPiqiLhMZ
+	 Ev1jsMKdwTYYnFgCwy9yVXbLzJPxsS6McWZvtH/4anuzaQaQbMBE2HhouLKoZZ7O8b
+	 5PuueMcpLHDHg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id AE1AD85168;
+	Thu,  3 Dec 2026 10:33:32 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9F44C40D
+ for <buildroot@buildroot.org>; Thu,  3 Dec 2026 10:33:31 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 860BF40A30
+ for <buildroot@buildroot.org>; Thu,  3 Dec 2026 10:33:31 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bTACbvWwI3-z for <buildroot@buildroot.org>;
+ Thu,  3 Dec 2026 10:33:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3017640A2E
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com;
+ envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
+Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com
+ [IPv6:2a00:1450:4864:20::335])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3017640A2E
+ for <buildroot@buildroot.org>; Thu,  3 Dec 2026 10:33:28 +0000 (UTC)
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4bbd2c5931bso22730515e9.2
+ for <buildroot@buildroot.org>; Thu, 03 Dec 2026 02:33:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796294006; x=1796898806;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=m7DRE8miWT29/doUqeksITVVJfqMx0sXoeyH0VsEMKo=;
+ b=n/wvKcj+K+6w/RydeeTwr/LrUazC5Eaa7Kmx2u2m80VeYXUxl91RpfEfcZFYVMTdR0
+ 59HuTX6lNYMNFiCa/Az6ISIWjmAyRCc/LMsbVeyj37v7eFZWpN176w89jldT/DKJF8Dq
+ +/YMRvoBPgaux3SBsSPwEu7fg3hB8Va+s2rv3Fm5661LERiym1wDDyPxGy1POkLlqWcU
+ ROZ6DmKyxNonCZ3S4ywRXt6LBiUtfHPCxR3OR8DfxHbsBUUDdHLR81KjZ0DZhz572/4Z
+ JA3RP0liHj6Oqr+30oNpOFFdHke3b7CsUMG9SMgd7qIzcpF9QMwHKhJhdltXQ8TVpArI
+ Ry2Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF0Z6swqgHCPxx13dsLgutclziaiYkrV5no4v+CzKT8PfVeaMXzfjF9ONuCj6NFbJZsDv9KSc/XijY=@buildroot.org
+X-Gm-Message-State: APuU4Z/l+QiyKxmZUJJFCDBfez6yhyaVIScDy1dQeo2UiKR15/OpGVUT
+ WI4ONbjsyzl1JuBcK6MqvgcNdwx+abR1RC5NudyyK13OR+GhzbQHXco9xxfyYaNOv5g=
+X-Gm-Gg: AZFdTZfhGwbWq+dmpYh+aTRZfQAvDoP22xqNjG9ei/2REV1+OyYUjpyc+H0Ikv1XOVO
+ hGcVbOZGWAdg0XPhhMiLhTSYdmsvtpUYT0rxtTKyuooYLJXrJHDQ0E7kJ8Q4q194Z7pLs1EcVrS
+ o2st0TDqTzI0QsGCGX8iFeOYRYMjVTXBlomKoHMKEh0SqQDrVYSD0J+VNAC7XxpuA7y56c0hcV1
+ 3UU6ViKC5TIuK7BNMKgWtg7wlX9B+sXrpvF7BvxUzDe/U4KMxRv04IUTZqazOnrA/3J99EEanwB
+ H1Os9K4N7u/zICTkiCayf3074j5O6HJhlNaqVu1IdusTOurCf5a8WAFHiHE/chXaUjSfBo8r5zb
+ NkD9OkvRSL0Coj/yqJVCdFxHe+VEUuCDZGl3eZDHJobJ73iOKe3hfngXP1n22NfNPVjTHhDMwmC
+ wEeovMH1Ciflsk0nzbZAIr4JbHh0TTiLMWmhWRQZrh/TCyarKaUIhoptx5DjcLkEb4H0ZRTcsk3
+ VkcpkQvV5dppfQBDeLNv9u0k0Q7wj8oCHeiLMOhxpmeAob6p4SqeQeQTJhJd5dFJ6AnJ7PWw9XI
+ 8Dt0b7wyNHSduxiQRm1lnEhx8XL8kSY=
+X-Received: by 2002:a05:600c:3b88:b0:4a2:191f:7cbd with SMTP id
+ 5b1f17b1804b1-4bb888078a8mr924195095e9.11.1796294006130; 
+ Thu, 03 Dec 2026 02:33:26 -0800 (PST)
+Received: from [10.140.0.3] ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbe0030c6fsm70078225e9.2.2026.12.03.02.33.25
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 03 Dec 2026 02:33:25 -0800 (PST)
+Message-ID: <e2612892-ac38-4427-81b7-8e9c9f8d790d@mind.be>
+Date: Thu, 3 Dec 2026 11:33:25 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Queue-Id: 4jg6Y26HvNz3wk7
-Subject: [Buildroot] [PATCH 2/2] configs/raspberrypi*: bump kernel version
- to 981620d
+User-Agent: Mozilla Thunderbird
+To: James Hilliard <james.hilliard1@gmail.com>, buildroot@buildroot.org
+References: <20261201023618.1875364-1-james.hilliard1@gmail.com>
+Content-Language: en-US
+Autocrypt: addr=raphael.melotte@mind.be; keydata=
+ xsBNBF9jhjsBCACmkrLRBR22D1FiSlmQGKiSPPLY0lAYe6/DnBT7OsgiGIOWqmQL1ryGJmxI
+ 9PDMDGEBngJ6RyrsVlREt7ugoBEg75CrtYwXdTCB40fEPweceHtWwAQoOS3MDgFhdvd6uZvl
+ YWenR6RcbCo/LZaV/novslE1eCnADNChMOkp8jTAA0K2jIlEYexrzO+G3CcrKmo6naVxn56r
+ dn0kLnff4f/wvj+1l+J7m6GVL/8ckQ8fVQagLxQ5LHoxhIcOxKH1IEzf+gri/e+16gka7bWE
+ 4QUCEeGo/pBYysLinUP/6ArAmWoZXfGH3S0HiLBc/Yf4klnJ1nd6vZmxYKppOmy814+tABEB
+ AAHNK1JhcGhhw6tsIE3DqWxvdHRlIDxyYXBoYWVsLm1lbG90dGVAbWluZC5iZT7CwJQEEwEI
+ AD4CGwMFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQSjAZBvHnwkHJEj52rDTCsxdUfmrAUC
+ ak+EAAUJDM0xRQAKCRDDTCsxdUfmrAq+B/9jCJC+OUOxt3t4W/Iorf6qbMWf2LyX9fnhCwfJ
+ j4D2n9sZZZQzhQWvbgadZdfRigt6G0CXbQeomPRpSqjiI03ZK949++CXnaOY8eUkyO9a+LcK
+ ldAg0Tnn6b8Ctzmz26Ad92fgjXHGApyWlA8eOdlJq7v2QitsETy2WfW/W+OUU83eDpdE6x9k
+ xQKWiCoxYEpRqBYrKY5gFS7gMC2SzjBoscuY2XZHpdWeTWjgJkPyJrsAsgL1m2Tqr1YFp0Sr
+ A5oZDtUbL1pr/ds7s4t/hpnjFlFaVFmOsb43MeXV8fb8SVYEzKzYKY5Tf6oRgwiWVR6QphOl
+ V0oUMxLmLT+TifE0zjgEak+FQBIKKwYBBAGXVQEFAQEHQBGpVdJ784oGuZ9UHdNMBh+D3Wxx
+ Tuhm2m4PM12o6UluAwEIB8LAfAQYAQgAJhYhBKMBkG8efCQckSPnasNMKzF1R+asBQJqT4VA
+ AhsMBQkB4TOAAAoJEMNMKzF1R+as9sAH/0u4E/aKnSsc2k82/mWbgEVhVtPuKHxF5vwbWEz2
+ CcPluDN2VruhYXaEMhn6iIGHaiajq4/6vytdJowQZ4s1vlP4Jea5/iuIJOvQo9pKI1V2/l3S
+ Ji1o934tEkF6F4wV2tLiPW19Iq0Rtgi0hlrdQfw9Iqx4Y1L8zH7iXNHdHQdEkzdg9f6o6Vn+
+ e8MaeJfN31TxQEJWyJjRYa0mlWOLwmlUz14EYNgnXhv/hKHdBdyJ/9f6HWn6ZBRHQiS3+Tx6
+ kt2XcCDBF9w5QI2xoVTyCUchbN7vSiEx8H5vhl5Pwjf9Jzw5ts5XsCZnWZEAVCyNjTb+UwfO
+ 37Y2HGJAe9GA0kM=
+In-Reply-To: <20261201023618.1875364-1-james.hilliard1@gmail.com>
+Subject: Re: [Buildroot] [PATCH 1/2] package/python-botocore: bump to
+ version 1.44.15
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,259 +152,58 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+From: =?utf-8?q?Rapha=C3=ABl_M=C3=A9lotte_via_buildroot?=
+ <buildroot@buildroot.org>
+Reply-To: =?UTF-8?B?UmFwaGHDq2wgTcOpbG90dGU=?= <raphael.melotte@mind.be>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now based on 6.18.66
-
-Signed-off-by: Manuel Diener <manuel.diener@oss.othermo.de>
----
- board/raspberrypi/patches/linux/linux.hash  | 2 +-
- configs/raspberrypi0_defconfig              | 2 +-
- configs/raspberrypi0w_defconfig             | 2 +-
- configs/raspberrypi2_64_defconfig           | 2 +-
- configs/raspberrypi2_defconfig              | 2 +-
- configs/raspberrypi3_64_defconfig           | 2 +-
- configs/raspberrypi3_defconfig              | 2 +-
- configs/raspberrypi4_64_defconfig           | 2 +-
- configs/raspberrypi4_defconfig              | 2 +-
- configs/raspberrypi5_defconfig              | 2 +-
- configs/raspberrypi_defconfig               | 2 +-
- configs/raspberrypicm4io_64_defconfig       | 2 +-
- configs/raspberrypicm4io_64_uboot_defconfig | 2 +-
- configs/raspberrypicm4io_defconfig          | 2 +-
- configs/raspberrypicm5io_defconfig          | 2 +-
- configs/raspberrypizero2w_64_defconfig      | 2 +-
- configs/raspberrypizero2w_defconfig         | 2 +-
- 17 files changed, 17 insertions(+), 17 deletions(-)
-
-diff --git a/board/raspberrypi/patches/linux/linux.hash b/board/raspberrypi/patches/linux/linux.hash
-index fedfd9d4c9..ef2c1c4891 100644
---- a/board/raspberrypi/patches/linux/linux.hash
-+++ b/board/raspberrypi/patches/linux/linux.hash
-@@ -1,2 +1,2 @@
- # Locally calculated
--sha256  7c31df8061aae748a6e72417bfe743a54198fb5bdc96e229ecc605dc621d32ef  linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz
-+sha256  c1b74ccfeab6f94bbf4d0d0c25823779e54e9465466076e92024590ff3b287c8  linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz
-diff --git a/configs/raspberrypi0_defconfig b/configs/raspberrypi0_defconfig
-index 9c000dc39d..2c93d53058 100644
---- a/configs/raspberrypi0_defconfig
-+++ b/configs/raspberrypi0_defconfig
-@@ -8,7 +8,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi0/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi0/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcmrpi"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2708-rpi-zero"
-diff --git a/configs/raspberrypi0w_defconfig b/configs/raspberrypi0w_defconfig
-index a2392faf0b..8fbee23dd7 100644
---- a/configs/raspberrypi0w_defconfig
-+++ b/configs/raspberrypi0w_defconfig
-@@ -8,7 +8,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi0w/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi0w/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcmrpi"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2708-rpi-zero-w"
-diff --git a/configs/raspberrypi2_64_defconfig b/configs/raspberrypi2_64_defconfig
-index 2fa5523883..1aa148ebbf 100644
---- a/configs/raspberrypi2_64_defconfig
-+++ b/configs/raspberrypi2_64_defconfig
-@@ -9,7 +9,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi2-64/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi2-64/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2710-rpi-2-b"
-diff --git a/configs/raspberrypi2_defconfig b/configs/raspberrypi2_defconfig
-index 5e3af7864b..87012b3048 100644
---- a/configs/raspberrypi2_defconfig
-+++ b/configs/raspberrypi2_defconfig
-@@ -11,7 +11,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi2/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi2/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2709"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2709-rpi-2-b broadcom/bcm2710-rpi-2-b"
-diff --git a/configs/raspberrypi3_64_defconfig b/configs/raspberrypi3_64_defconfig
-index b1b171ed05..ceaa41bc7c 100644
---- a/configs/raspberrypi3_64_defconfig
-+++ b/configs/raspberrypi3_64_defconfig
-@@ -9,7 +9,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi3-64/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi3-64/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2710-rpi-3-b broadcom/bcm2710-rpi-3-b-plus broadcom/bcm2710-rpi-cm3"
-diff --git a/configs/raspberrypi3_defconfig b/configs/raspberrypi3_defconfig
-index 4cc73708e8..4bc3024ae5 100644
---- a/configs/raspberrypi3_defconfig
-+++ b/configs/raspberrypi3_defconfig
-@@ -11,7 +11,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi3/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi3/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2709"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2710-rpi-3-b broadcom/bcm2710-rpi-3-b-plus broadcom/bcm2710-rpi-cm3"
-diff --git a/configs/raspberrypi4_64_defconfig b/configs/raspberrypi4_64_defconfig
-index 2f7476f05d..dd87d155de 100644
---- a/configs/raspberrypi4_64_defconfig
-+++ b/configs/raspberrypi4_64_defconfig
-@@ -10,7 +10,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi4-64/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi4-64/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2711-rpi-4-b broadcom/bcm2711-rpi-400 broadcom/bcm2711-rpi-cm4 broadcom/bcm2711-rpi-cm4s"
-diff --git a/configs/raspberrypi4_defconfig b/configs/raspberrypi4_defconfig
-index a6df6fd923..8a445b7af5 100644
---- a/configs/raspberrypi4_defconfig
-+++ b/configs/raspberrypi4_defconfig
-@@ -11,7 +11,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi4/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi4/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2711-rpi-4-b broadcom/bcm2711-rpi-400 broadcom/bcm2711-rpi-cm4 broadcom/bcm2711-rpi-cm4s"
-diff --git a/configs/raspberrypi5_defconfig b/configs/raspberrypi5_defconfig
-index 6043db67da..430439a6be 100644
---- a/configs/raspberrypi5_defconfig
-+++ b/configs/raspberrypi5_defconfig
-@@ -9,7 +9,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi5/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi5/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2712"
- BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="board/raspberrypi/linux-4k-page-size.fragment"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
-diff --git a/configs/raspberrypi_defconfig b/configs/raspberrypi_defconfig
-index fd8508661c..1812344a18 100644
---- a/configs/raspberrypi_defconfig
-+++ b/configs/raspberrypi_defconfig
-@@ -9,7 +9,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypi/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypi/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcmrpi"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2708-rpi-b-rev1 broadcom/bcm2708-rpi-b broadcom/bcm2708-rpi-b-plus broadcom/bcm2708-rpi-cm"
-diff --git a/configs/raspberrypicm4io_64_defconfig b/configs/raspberrypicm4io_64_defconfig
-index dab24c1e8f..c62fd5e630 100644
---- a/configs/raspberrypicm4io_64_defconfig
-+++ b/configs/raspberrypicm4io_64_defconfig
-@@ -10,7 +10,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypicm4io-64/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypicm4io-64/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2711-rpi-cm4"
-diff --git a/configs/raspberrypicm4io_64_uboot_defconfig b/configs/raspberrypicm4io_64_uboot_defconfig
-index 01c95a0efe..2816c24655 100644
---- a/configs/raspberrypicm4io_64_uboot_defconfig
-+++ b/configs/raspberrypicm4io_64_uboot_defconfig
-@@ -10,7 +10,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypicm4io-64/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypicm4io-64/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2711-rpi-cm4"
-diff --git a/configs/raspberrypicm4io_defconfig b/configs/raspberrypicm4io_defconfig
-index 01e02fd300..8e4f44e2c0 100644
---- a/configs/raspberrypicm4io_defconfig
-+++ b/configs/raspberrypicm4io_defconfig
-@@ -11,7 +11,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypicm4io/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypicm4io/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2711-rpi-cm4"
-diff --git a/configs/raspberrypicm5io_defconfig b/configs/raspberrypicm5io_defconfig
-index adb92805e1..6bd38afa8c 100644
---- a/configs/raspberrypicm5io_defconfig
-+++ b/configs/raspberrypicm5io_defconfig
-@@ -9,7 +9,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypicm5io/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypicm5io/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2712"
- BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="board/raspberrypi/linux-4k-page-size.fragment"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
-diff --git a/configs/raspberrypizero2w_64_defconfig b/configs/raspberrypizero2w_64_defconfig
-index 66b070e43f..a767a012f9 100644
---- a/configs/raspberrypizero2w_64_defconfig
-+++ b/configs/raspberrypizero2w_64_defconfig
-@@ -8,7 +8,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypizero2w-64/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypizero2w-64/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2711"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2710-rpi-zero-2-w"
-diff --git a/configs/raspberrypizero2w_defconfig b/configs/raspberrypizero2w_defconfig
-index eb23324e11..62f306af2d 100644
---- a/configs/raspberrypizero2w_defconfig
-+++ b/configs/raspberrypizero2w_defconfig
-@@ -10,7 +10,7 @@ BR2_ROOTFS_POST_BUILD_SCRIPT="board/raspberrypizero2w/post-build.sh"
- BR2_ROOTFS_POST_IMAGE_SCRIPT="board/raspberrypizero2w/post-image.sh"
- BR2_LINUX_KERNEL=y
- BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
--BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,21b410140c47ffab5668399f6f143c7d7b935c8b)/linux-21b410140c47ffab5668399f6f143c7d7b935c8b.tar.gz"
-+BR2_LINUX_KERNEL_CUSTOM_TARBALL_LOCATION="$(call github,raspberrypi,linux,981620d53e4870a68c1ed61a5fbde4ac2eb3e461)/linux-981620d53e4870a68c1ed61a5fbde4ac2eb3e461.tar.gz"
- BR2_LINUX_KERNEL_DEFCONFIG="bcm2709"
- BR2_LINUX_KERNEL_DTS_SUPPORT=y
- BR2_LINUX_KERNEL_INTREE_DTS_NAME="broadcom/bcm2710-rpi-zero-2-w"
--- 
-2.56.1
-
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+T24gMTIvMS8yNiAzOjM2IEFNLCBKYW1lcyBIaWxsaWFyZCB3cm90ZToKPiBTaWduZWQtb2ZmLWJ5
+OiBKYW1lcyBIaWxsaWFyZCA8amFtZXMuaGlsbGlhcmQxQGdtYWlsLmNvbT4KClJldmlld2VkLWJ5
+OiBSYXBoYcOrbCBNw6lsb3R0ZSA8cmFwaGFlbC5tZWxvdHRlQG1pbmQuYmU+Cgo+IC0tLQo+ICAg
+cGFja2FnZS9weXRob24tYm90b2NvcmUvcHl0aG9uLWJvdG9jb3JlLmhhc2ggfCA0ICsrLS0KPiAg
+IHBhY2thZ2UvcHl0aG9uLWJvdG9jb3JlL3B5dGhvbi1ib3RvY29yZS5tayAgIHwgNCArKy0tCj4g
+ICAyIGZpbGVzIGNoYW5nZWQsIDQgaW5zZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkKPiAKPiBk
+aWZmIC0tZ2l0IGEvcGFja2FnZS9weXRob24tYm90b2NvcmUvcHl0aG9uLWJvdG9jb3JlLmhhc2gg
+Yi9wYWNrYWdlL3B5dGhvbi1ib3RvY29yZS9weXRob24tYm90b2NvcmUuaGFzaAo+IGluZGV4IGQy
+MGFhOTU1NTcuLjE2OTFiNzg1M2MgMTAwNjQ0Cj4gLS0tIGEvcGFja2FnZS9weXRob24tYm90b2Nv
+cmUvcHl0aG9uLWJvdG9jb3JlLmhhc2gKPiArKysgYi9wYWNrYWdlL3B5dGhvbi1ib3RvY29yZS9w
+eXRob24tYm90b2NvcmUuaGFzaAo+IEBAIC0xLDYgKzEsNiBAQAo+ICAgIyBtZDUsIHNoYTI1NiBm
+cm9tIGh0dHBzOi8vcHlwaS5vcmcvcHlwaS9ib3RvY29yZS9qc29uCj4gLW1kNSAgMzkyZDM2N2Nh
+ODE5YjIzNmVmMGE5YjAzZDYyMTIzNGQgIGJvdG9jb3JlLTEuNDMuMTI1LnRhci5nego+IC1zaGEy
+NTYgIGUzYWU1ZWJiZmE4MDMzMDE1OTU4YTljYjE2Y2VmNjdhMDU5MjkwMmNhOGFmYjQ2ZWYwNmU4
+YWU3NzQ3NTE4M2YgIGJvdG9jb3JlLTEuNDMuMTI1LnRhci5nego+ICttZDUgIGM0ZGRhN2NkZDUw
+NzU0MzMzNjY5OGEyMDg3YzU4M2NhICBib3RvY29yZS0xLjQ0LjE1LnRhci5nego+ICtzaGEyNTYg
+IDYwYTliNDgyZjBhNGJhNjYyZmI5ZjMzZmQ1YWNlM2U1OWVmM2FlNjA0NmZkNjAyMDI1MDgzNzU1
+NGUzZGJhZmEgIGJvdG9jb3JlLTEuNDQuMTUudGFyLmd6Cj4gICAjIExvY2FsbHkgY29tcHV0ZWQg
+c2hhMjU2IGNoZWNrc3Vtcwo+ICAgc2hhMjU2ICAwZDU0MmUwYzg4MDRlMzlhYTdmMzdlYjAwZGE1
+YTc2MjE0OWRjNjgyZDc4Mjk0NTEyODdlMTFiOTM4ZTk0NTk0ICBMSUNFTlNFLnR4dAo+ICAgc2hh
+MjU2ICBjZmM3NzQ5Yjk2ZjYzYmQzMWMzYzQyYjVjNDcxYmY3NTY4MTQwNTNlODQ3YzEwZjNlYjAw
+MzQxN2JjNTIzZDMwICB0ZXN0cy91bml0L2F1dGgvYXdzNF90ZXN0c3VpdGUvTElDRU5TRQo+IGRp
+ZmYgLS1naXQgYS9wYWNrYWdlL3B5dGhvbi1ib3RvY29yZS9weXRob24tYm90b2NvcmUubWsgYi9w
+YWNrYWdlL3B5dGhvbi1ib3RvY29yZS9weXRob24tYm90b2NvcmUubWsKPiBpbmRleCBlZmY2MGY5
+YTZjLi42ZDZhZjZlNmE1IDEwMDY0NAo+IC0tLSBhL3BhY2thZ2UvcHl0aG9uLWJvdG9jb3JlL3B5
+dGhvbi1ib3RvY29yZS5tawo+ICsrKyBiL3BhY2thZ2UvcHl0aG9uLWJvdG9jb3JlL3B5dGhvbi1i
+b3RvY29yZS5tawo+IEBAIC00LDkgKzQsOSBAQAo+ICAgIwo+ICAgIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMKPiAgIAo+IC1QWVRIT05fQk9UT0NPUkVfVkVSU0lPTiA9IDEuNDMuMTI1Cj4gK1BZVEhP
+Tl9CT1RPQ09SRV9WRVJTSU9OID0gMS40NC4xNQo+ICAgUFlUSE9OX0JPVE9DT1JFX1NPVVJDRSA9
+IGJvdG9jb3JlLSQoUFlUSE9OX0JPVE9DT1JFX1ZFUlNJT04pLnRhci5nego+IC1QWVRIT05fQk9U
+T0NPUkVfU0lURSA9IGh0dHBzOi8vZmlsZXMucHl0aG9uaG9zdGVkLm9yZy9wYWNrYWdlcy9hZC81
+Ny82ZDYzODYxNGM5NDBjNzNhNzUwYjhhNDIwMzk4OWIzZWRiZGU1ZmY3ZjgzY2Q5MDMxZTY1Y2I5
+N2Q2OWIKPiArUFlUSE9OX0JPVE9DT1JFX1NJVEUgPSBodHRwczovL2ZpbGVzLnB5dGhvbmhvc3Rl
+ZC5vcmcvcGFja2FnZXMvMGYvM2EvYmRjZmEyNDUxMGUwOTI4ZmQ5Y2IxNTRhYWRiODVhMTEzYTgw
+ZTNiNjZkNTM3ZWZlMTM0ZWNmMWUwMTFlCj4gICBQWVRIT05fQk9UT0NPUkVfU0VUVVBfVFlQRSA9
+IHNldHVwdG9vbHMKPiAgIFBZVEhPTl9CT1RPQ09SRV9MSUNFTlNFID0gQXBhY2hlLTIuMAo+ICAg
+UFlUSE9OX0JPVE9DT1JFX0xJQ0VOU0VfRklMRVMgPSBMSUNFTlNFLnR4dCB0ZXN0cy91bml0L2F1
+dGgvYXdzNF90ZXN0c3VpdGUvTElDRU5TRQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KYnVpbGRyb290IG1haWxpbmcgbGlzdApidWlsZHJvb3RAYnVpbGRy
+b290Lm9yZwpodHRwczovL2xpc3RzLmJ1aWxkcm9vdC5vcmcvbWFpbG1hbi9saXN0aW5mby9idWls
+ZHJvb3QK
