@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE121606A332
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E12606A330
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VuTLjz0U
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BrgulZE1
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9D2D4407C4;
-	Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D785161CB3;
+	Fri,  4 Dec 2026 13:04:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xILmyTV90bSh; Fri,  4 Dec 2026 13:04:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5200E402BB
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389448;
-	b=RbL8vtrMWJ1C5fTBqXnwn5NN8ASADcxQ8OhFTd2HoWZyJEISGnuHw9SDG4hb5gsJhei4
-	 VRt0O4FW98HqA/cglo0+qA1+1jWLMtcGQOxUw7hvKX5f50p/76jYTJ5lQeX8diCJhMvI4
-	 PImK9j4W9hGtsFjb8Ae75dXSuFGzm+zX3j8k69Iq50k0jY8okn0ULUEdMNN1cHx0DXxfV
-	 z/KpiFS3LWWzWbhU8WiH5i5GczUZj6lFX0gz8YQVasKJoaK8lWmtr+hnsdV/g807YTrNH
-	 wi925LL1TEDIlplHBYIp76z7WYhDNoQNtwCH/VZNqCd+oZ+Fv8MhsBR5bispZJtTjLQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1mZ4uNPjjAlY; Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AD3456064A
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389450;
+	b=Kwsac+ggmF2AtWv4WBO7Y+tPygVznZ59mthP6TJMDR2RgvBEiYppTbZOudFuFL81pDNB
+	 3SFIJ4frLhfRBgJEY3wVOz/6c39Ui/o3nvlmtnJx8qMbW2dH1jhjJGZL29N97n9S3sUfI
+	 PWdTYdWjBpcDWatFNmW8oI+ZNA0vJlWQcbSrmj47jZwahuTl8wLu48TG9H/lBoSKArl0d
+	 /c04r3bEmMnkSlcFNlzPK9S/SlrMvgwXoDSyz+2AeyI2Esm/9x0Ni1YmbY9oi8WIRv3v2
+	 QoVnrThzaOkNle+24hRsw0/DjhaTgkyU23hi63yvIOG72e8e/rOV6Mcd/Z24Ii4tvgQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389448;
+	c=relaxed/relaxed; t=1796389450;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=HJU/dCnfoMW5bUAraHP/0RvWExUfGIpmgpaqPfYUomM=;
-	b=HEEfa1xzcUKNsmGn11kbvlyVcQf5ewRXqxJIvBgp+DwyF9pMikKCcX7G2qUyHVesynYO
-	 OU0/oWI+lnI2AMQKvQDblpMbDjwtEXAATWKQ6fiUG3PlMxHU+PFxuiaJ2DFSHZYgMIl5v
-	 NaCHWmnkB4M0FomXGpBqVdjpZc4qutx5ivFBY7+V9atxNxTjE6A4+ufEJcPjGR7fXaaCQ
-	 3bef2AWMSqkD4rowbQqC0jjBRTlMTsbHLadDgT61jMrUBQSXEp7a3XWHYsZhMyISDwmCl
-	 muRfuMkbXcfSY8rthIdfqItQFrbrMZVL4k+SOZg6ECXKvER6KQrKbhLYcXpfVVoEYRA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=5zuu5G2jvG6sTyMza8H3hXJOla4ZqRt+OvAmGR1IItM=;
+	b=HMZe+FsA4TLxuwv1waBlidT7fvgTeR5mWq2rwxjnaa5OU6qziyz1VLpdTHWdhx2wYS5N
+	 zXPjvKqiBFnytu3Au6rH/sT2f0hC/VcLGq8MHFpNmpnPhV/M6Sl+by3U9dbp9RLmHJL5N
+	 tqbii5SyFm6Pbt5wcuWoETeW1e6ht1E3HM3+R8A3tr/6JtvJulxnGEo+wPLSJdsMEZUEz
+	 oTnasjJRgwhDKSaoI60o3E+V/Iko23lbfAL+zDyH3Qsl6yBQ8JbJ2Y6Kr4uSG8DOnUnBN
+	 OfBi0E6xYhBnXNJmgIyl21Qdo/9mYYGRAl9HDNPUHbcuI/sIoZQDMAdPwtsvujaBL+Q==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389448;
-	bh=HJU/dCnfoMW5bUAraHP/0RvWExUfGIpmgpaqPfYUomM=;
+	s=default; t=1796389450;
+	bh=5zuu5G2jvG6sTyMza8H3hXJOla4ZqRt+OvAmGR1IItM=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=VuTLjz0UNv5clW9qrZyaFIwVIwTVZ/aFPqaP+d437HHtscSZ/MB4zMezZdCKl/h03
-	 n6/9iiahs5Yw0cq3T0VQ5xAQkCtqP4PHGnTMyKx9OVSz+cl6G+F7Gcvyqi/6IszdNg
-	 ee34nhWv3yOSJ5cNWMLxMsZiRaOyUfaadIGyKT2qSeDEjNaZJvG0DEJPeWfTbmLSdf
-	 HBt8ZXeW/7RQA6han2lmeZKShYOY+HRv/x86iNLXkfHgBRYIGZJdOHIIOLrOut5jLd
-	 J3WlloTznkslVAqKRn5bmq8XybGfObvQpAog6vTeWm/lacNldA38DJjcYCw2oMD0Da
-	 hZvNhD7odWnvA==
+	b=BrgulZE1HbtdSkUKctDzPuh1A9nK6KBnBWpUk1ioB+V030X1AYPTvGF7bGVlwByrw
+	 zTjyWZmDoHznopx070Sg9v2DQXOlugGU9RCRiJj8gCBhRNiw1Ewp44XliqVh9OP077
+	 deh5UscOEwC1bJxSR/Hcx/wp97quykcTdDJoulPnk1pG+kyNrJtbdN9ia6ufJ0vLam
+	 8H+ZIbFzBky25vH1VR7mPlcnSOrFz93i9hPKKct8VfdBcCWngJSS2QpYuHSUjJ45en
+	 xvshSNpkk01P+9Jb8/mLmGY/k5WtmM3Th3J1MHMgr1Xkf0Tj2MsPXWnHmv7jgCF3vR
+	 Emyadu/LaSy4Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5200E402BB;
-	Fri,  4 Dec 2026 13:04:08 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AD3456064A;
+	Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 797A6E0
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:06 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 29D73120
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 6B6C961CD1
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:06 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 0FFF161C7C
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2FbUF6jBe9k9 for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:04:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9219961CEF
+ id OI_70J1476ez for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:04:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C536761C42
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
+ client-ip=2a00:1450:4864:20::42e; helo=mail-wr1-x42e.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
- [IPv6:2a00:1450:4864:20::32c])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9219961CEF
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:59 +0000 (UTC)
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4a214c5c4c0so8679585e9.3
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:59 -0800 (PST)
+Received: from mail-wr1-x42e.google.com (mail-wr1-x42e.google.com
+ [IPv6:2a00:1450:4864:20::42e])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C536761C42
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:06 +0000 (UTC)
+Received: by mail-wr1-x42e.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so555705f8f.3
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:04:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389438; x=1796994238;
+ d=1e100.net; s=20260707; t=1796389445; x=1796994245;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jaPaq+aASXBQ92IZSNReLwrzgFbJa9dZlj9A9sswx9c=;
- b=ToH8ax9TZyW5soaiOCLbpPRnYIUQKCrAZUOlj3aFJJ8DHs9tPdOmzYz7E2DYjCNIaE
- mRqkK4kpgD33eB2aOqrRLKjISesmf9Kk4xaVLtOCjw738mhMbSy3V4YXHSXfXDAPc5R2
- ZQRyLKj+NRW9fzJO/R5RxKoZ6ZEc5zi+nbjMqaBhzwIIBECz1fgjzuvgh1a88AciIcMj
- 0438BCaeJJ6FpihzXEbaoqYZCOOE/LnQGlpO1iLaGRfWLOWiZcT+MvltOFMnU+fCxAfI
- 386e3VFhI6keRtHgRe8D57PBmQgMwip30XJVEBDpNNDnW7UkCi1XEffG1j1u7iJRUZ20
- 6yGg==
-X-Gm-Message-State: APuU4Z+gpF0itpj+R2AMSd98m6FgLIDpxbblTsPTe4fPeFHZ5HlyF+Ad
- 9KbL+1jQ9Elxpyxesn9CEWTpGy2uOhHX1rJGn64i5T5h0eCLsOkNVB7jVMvQhqDBoMv3GFH5l5a
- EvOZ4xdI=
-X-Gm-Gg: AZFdTZfIPe/9l3IQCDe8UbnvW+FXvqNXLWnmfa0v14ektIBJ5uZ1fMovBdtyfqS9t+p
- ptHl097WiDWbK0bOivGOf+7L3NatMJUpTxg62iNPneRITK+ikavdsM7TaNebOc8oR/xc1Dv/DoJ
- VH4oWRf6JVaoobGcgwQKJv8RmaO1GZcCGydF94PeKVQKxEgcXvUfBgyrJ19vWYbwn/hUPpJReSb
- uRaJz219lqkTERoKJe1lOZZs7gEQZQ2MbiUC99fyFQVNb5wpEB4rl6ckIVKTkQIFQbGsYTgjSob
- Obhhds/pO0+7xwMUxfgAchcjqEtkG9stJwc7yd+rjqFokxKUdcLVG+HK9iqoIO1EpNVJbVXpcSg
- BU3++LrZuQ/FlpgF/jCbVZqEhuylRFE7mm4EEmaADX5LCBe+WW8C2JJn98HPA866HCkvL2KSWEB
- 1af7+p+ZPmh4QvKuPXsgxaq9qnNo5lxNIzKfmGPDAG/mKr0hO3LVrbdy2aztXcDDyYpWxuPjnGZ
- DGFgfZVgElYbJHT9bcp/FHdnusCkIjtxymmJB9NBejDglq0J3ufN3Zd7ayXc7+iKJykDumsxZYf
- jmr7EMUnluUS/v2OyFmbN04/viq1XxA=
-X-Received: by 2002:a05:600c:a48:b0:4a1:da58:1ee with SMTP id
- 5b1f17b1804b1-4bbeb8ef5ebmr40640305e9.31.1796389437840; 
- Fri, 04 Dec 2026 05:03:57 -0800 (PST)
+ bh=iSrdHIOAyyq+M5R1nhw9RROoTagwXlpwgWtptdjhQ/Q=;
+ b=1UJBHGwiQ35WakKFM03W7yLrn7BWNb7GUVztBeM1eFtPUqpsh+7nlR7M2SqIMzVdk5
+ r2oRG64WNvkaB93agc9CjhPgY0AsbejcI5VxN4r+tRhf5RxF3AHX2lDTNtCLDNaLp9O8
+ 2rsB5vEyzjlUD11fjK92AGk2252WvZOlMTrTlyt6WIHjubBR9lwwtD4799uST3oxcQE4
+ 2T8d4ihxcRnV1DKbq5GC0gfk96DAqVBXPlRoNXsA14B8VNIELzvlHnGf47g1ZvjmrdjA
+ IUgTk7pXU6F4zFPOJ/GlET14c7TtGmovaOCwYMsakWQaU5EJGlqoHz4hLFa5mPRTKprL
+ IIVg==
+X-Gm-Message-State: APuU4Z8a0bP7f8E7I4VRwQBSs2PBJXgoQaqkYKIrLpdN0eNEMMHMSjE7
+ hhMzhnTvHP7ELaHmRd0Ww93njsLxyY1DWzyglyZTvUdSbhlS76QPjPnliOceuNj9fvk4N6DzWzh
+ 7PuCe8xI=
+X-Gm-Gg: AZFdTZeWgkFxy27Zfzz/G/MA5XpGmgRjXOsXcG7vaUDBeL7hhgXK3LM6HX1U9wAmANq
+ pngN9pDlSLUyWKBpiC2yMQuz6EIWE7qm36UHhqeyfcOwXBd+YbD4bnUINWJ3AtCSJk78KHZ78H/
+ BTB+EYJpBecFD/0O2aRDqGyxQlUin089YwjwK9Oyj+Mx1LESQ7VBsBdzy073Ws5yd7yu8NtBEKL
+ tHDPORYksAtImMWfBSII+mLPXIwWX3u4avNjyanDxIlwpWYaRD2pSf8pwusNtP+/YXYwzVlDK28
+ 4owwCZpLPm87PRkihvWdYlaFR7hx0NXmJloTxhBIz8zVix37JsDAVT1UWeQyf34aaD8AE08CdUW
+ LSxCtuwcf3BasbZ3RkjUX+t+T2Y6sDJ1CTBydbGD2I/i3CZYKb9dBAH7eDI4a8o4nxldvM0JoBo
+ qxcbyrgfANl5LnvEDMxhgRbXYaL2rEnOMJSZz0yjEvE9NoKV/YOkNc/re5vD/z2gFG2mCzlVD+6
+ voVlnV8/aT9NB17YuPwjK7wQkBTIZJ+1Y2rm2xD3bxTVUgnze2Tt2vrpmrGuN0ISem2cEgMJgvO
+ Avamc2bZex2RpHPi0BncSDrATFkehNA=
+X-Received: by 2002:a05:6000:4710:b0:4a7:ed95:7c95 with SMTP id
+ ffacd0b85a97d-4d1eb7d82d2mr4194474f8f.51.1796389444872; 
+ Fri, 04 Dec 2026 05:04:04 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe00792c9sm161507495e9.3.2026.12.04.05.03.57
+ ffacd0b85a97d-4d1723b8ab8sm5249879f8f.20.2026.12.04.05.04.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:03:57 -0800 (PST)
+ Fri, 04 Dec 2026 05:04:04 -0800 (PST)
 To: buildroot@buildroot.org,
-	Peter Korsgaard <peter@korsgaard.com>
+	Thomas Perale <thomas.perale@mind.be>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:03:54 +0100
-Message-ID: <20261204130356.1526771-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:04:01 +0100
+Message-ID: <20261204130403.1526848-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129151325.480893-1-peter@korsgaard.com>
+In-Reply-To: <20261130130420.222096-1-thomas.perale@mind.be>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/screen: security bump to version
- 5.0.3
+Subject: Re: [Buildroot] [PATCH 2025.02.x 1/1] package/wireshark: security
+ bump to version 4.4.20
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -143,56 +143,85 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> From the release notes:
+> Fixes the following security issues:
 > 
-> 5.0.3 is a security fix release. It includes only a few code fixes,
-> types and security issues. It doesn't include any new features.
+> - wnpa-sec-2026-111 RTSE protocol dissector crash. Issue 21585. CVE-2026-130469.
+> - wnpa-sec-2026-112 NBAP protocol dissector crash. Issue 21630, Issue 21632. CVE-2026-130468.
+> - wnpa-sec-2026-114 ERF file parser crash. Issue 21635. CVE-2026-130466.
+> - wnpa-sec-2026-115 Ascend file parser large loop. CVE-2026-130465.
+> - wnpa-sec-2026-116 MsgPack and NNTP protocol dissector crashes. Issue 21746. CVE-2026-130464.
+> - wnpa-sec-2026-117 Android Logcat file parser crash. Issue 21639. CVE-2026-130463.
+> - wnpa-sec-2026-118 Multiple protocol dissector and file parser hangs. Issue 21747. CVE-2026-130462.
+> - wnpa-sec-2026-119 IEEE 1609.2 protocol dissector crash. Issue 21640. CVE-2026-130461.
+> - wnpa-sec-2026-120 Multiple protocol dissector crashes. Issue 21749. CVE-2026-130460.
+> - wnpa-sec-2026-121 Tektronix K12xx file parser large loop. CVE-2026-130459.
+> - wnpa-sec-2026-122 IrDA protocol dissector crash. Issue 21658. CVE-2026-130458.
+> - wnpa-sec-2026-123 Matter protocol dissector crash. Issue 21675. CVE-2026-130457.
+> - wnpa-sec-2026-124 ERF file parser crash. Issue 21682. CVE-2026-130456.
+> - wnpa-sec-2026-125 Kafka protocol dissector infinite loop. Issue 21684. CVE-2026-130455.
+> - wnpa-sec-2026-126 IEEE 1905 protocol dissector crash. Issue 21683. CVE-2026-130454.
+> - wnpa-sec-2026-127 OpenWire protocol dissector crash. Issue 21676. CVE-2026-130453.
+> - wnpa-sec-2026-129 Multiple protocol dissector infinite loops. Issue 21752. CVE-2026-130451.
+> - wnpa-sec-2026-130 Multiple protocol dissector crashes. Issue 21753. CVE-2026-130450.
+> - wnpa-sec-2026-131 TLS protocol dissector memory leak. Issue 21693. CVE-2026-130449.
+> - wnpa-sec-2026-132 Exported PDU protocol dissector crash. Issue 21695. CVE-2026-130448.
+> - wnpa-sec-2026-133 Exported PDU protocol dissector crash. Issue 21702. CVE-2026-130447.
+> - wnpa-sec-2026-134 ACN protocol dissector crash. Issue 21754. CVE-2026-130446.
+> - wnpa-sec-2026-135 Multiple protocol dissector crashes and infinite loops, and memory leaks. Issue 21755. CVE-2026-130445.
+> - wnpa-sec-2026-136 Multiple protocol dissector crashes. Issue 21757. CVE-2026-130442.
+> - wnpa-sec-2026-137 Multiple protocol dissector crashes. Issue 21758. CVE-2026-130443.
+> - wnpa-sec-2026-138 Multiple protocol dissector crashes. Issue 21759. CVE-2026-130440.
+> - wnpa-sec-2026-139 Multiple protocol dissector crashes. Issue 21760. CVE-2026-130439.
+> - wnpa-sec-2026-140 Dissection engine crash. Issue 21726. CVE-2026-130441.
+> - wnpa-sec-2026-141 Multiple protocol dissector crashes. Issue 21762. CVE-2026-130438.
+> - wnpa-sec-2026-142 PROFINET protocol dissector crash. Issue 21745. CVE-2026-130444.
+> - wnpa-sec-2026-143 Multiple protocol dissector crashes. Issue 21763. CVE-2026-130437.
+> - wnpa-sec-2026-144 Multiple protocol dissector memory leaks. Issue 21764. CVE-2026-130436.
+> - wnpa-sec-2026-146 Protocol dissector crashes. Issue 21768. CVE-2026-130434.
+> - wnpa-sec-2026-147 SCTP protocol dissector heap disclosure. Issue 21712.
+> - wnpa-sec-2026-148 iLBC audio codec crash. Issue 21779.
+> - wnpa-sec-2026-149 AMR audio codec crash. Issue 21772.
 > 
-> List of fixes:
-> * Fix use-after-free in FreeWindow() when a window has several
-> * Fix uninitialized buffer with padding escapes
-> * Restore rendition attribute modifiers (bug #67154)
-> * Fix off-by-one in resize CheckMaxSize guard
-> * Encoding fixes
-> * Manpage: correct rendition syntax and examples
-> * Security: add SocketPath size check
+> For release note, see:
+> https://www.wireshark.org/docs/relnotes/wireshark-4.4.20.html
 > 
-> https://lists.gnu.org/archive/html/info-gnu/2026-11/msg00007.html
-> 
-> Signed-off-by: Peter Korsgaard <peter@korsgaard.com>
+> (alternative to commit 0ef30085a250786b9747a80d1c929f1c00b08026)
+> Signed-off-by: Thomas Perale <thomas.perale@mind.be>
 
 Applied to 2025.02.x, 2026.08.x. Thanks
 
 > ---
->  package/screen/screen.hash | 4 ++--
->  package/screen/screen.mk   | 2 +-
->  2 files changed, 3 insertions(+), 3 deletions(-)
+>  package/wireshark/wireshark.hash | 6 +++---
+>  package/wireshark/wireshark.mk   | 2 +-
+>  2 files changed, 4 insertions(+), 4 deletions(-)
 > 
-> diff --git a/package/screen/screen.hash b/package/screen/screen.hash
-> index f030e45490..6d38799762 100644
-> --- a/package/screen/screen.hash
-> +++ b/package/screen/screen.hash
-> @@ -1,5 +1,5 @@
->  # Locally calculated after checking pgp signature
-> -# https://ftp.gnu.org/gnu/screen/screen-5.0.2.tar.gz.sig
-> -sha256  ca9a2c7e240919bc7ac12124593ae4529bb4eb5f7349d8857829b7e3f0b3b332  screen-5.0.2.tar.gz
-> +# https://ftp.gnu.org/gnu/screen/screen-5.0.3.tar.gz.sig
-> +sha256  941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2  screen-5.0.3.tar.gz
+> diff --git a/package/wireshark/wireshark.hash b/package/wireshark/wireshark.hash
+> index b17f4bcf17..4b59e30674 100644
+> --- a/package/wireshark/wireshark.hash
+> +++ b/package/wireshark/wireshark.hash
+> @@ -1,6 +1,6 @@
+> -# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.4.19.txt
+> -sha1  46c2805407197048d90dc7eac9f0a4a19d13815a  wireshark-4.4.19.tar.xz
+> -sha256  0499dddc0aeea500bc65196714e1e01097742efbc479a2d67a9a8b5dd57d6d04  wireshark-4.4.19.tar.xz
+> +# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.4.20.txt
+> +sha1  abe99d7634885b4fc5fdff59727325f5ea5db2f9  wireshark-4.4.20.tar.xz
+> +sha256  4965dbf1a9565ce1e38114fc1d286beee7faacc9a566fd12d8d951448f16c8dc  wireshark-4.4.20.tar.xz
+>  
 >  # Locally calculated
->  sha256  e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b  COPYING
-> diff --git a/package/screen/screen.mk b/package/screen/screen.mk
-> index ed225d1983..c89d8b0a99 100644
-> --- a/package/screen/screen.mk
-> +++ b/package/screen/screen.mk
+>  sha256  edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  COPYING
+> diff --git a/package/wireshark/wireshark.mk b/package/wireshark/wireshark.mk
+> index c394f85beb..9773d0b919 100644
+> --- a/package/wireshark/wireshark.mk
+> +++ b/package/wireshark/wireshark.mk
 > @@ -4,7 +4,7 @@
 >  #
 >  ################################################################################
 >  
-> -SCREEN_VERSION = 5.0.2
-> +SCREEN_VERSION = 5.0.3
->  SCREEN_SITE = $(BR2_GNU_MIRROR)/screen
->  SCREEN_LICENSE = GPL-3.0+
->  SCREEN_LICENSE_FILES = COPYING
+> -WIRESHARK_VERSION = 4.4.19
+> +WIRESHARK_VERSION = 4.4.20
+>  WIRESHARK_SOURCE = wireshark-$(WIRESHARK_VERSION).tar.xz
+>  WIRESHARK_SITE = https://www.wireshark.org/download/src/all-versions
+>  WIRESHARK_LICENSE = wireshark license
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
