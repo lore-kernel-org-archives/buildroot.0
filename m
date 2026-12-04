@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267A8606A332
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F9B606A322
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=EJF4I9dj
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=kwfJbZAS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 044D585E44;
-	Fri,  4 Dec 2026 13:02:12 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5D35A40E9C;
+	Fri,  4 Dec 2026 13:02:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Clvbyr4PDveD; Fri,  4 Dec 2026 13:02:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E5BD085E89
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389331;
-	b=g7NnnFJBX6kHCDsVxgt4JKgOcH6zihekofZCd6+DotX/x8LaKgfOwpabIud4lpt59q0i
-	 v3jlg95t0lU7wrkxqZpKGy2T8/KLZyA1xbtiW5RJ4s+FVnjb6q3r9Jjw9pCGncev+jJEU
-	 7HuQ8T9EoJ4DKz+twyoHGrYKaWwDGV8k67c4ikNcUobVgwyg2IbmQWKC1R5ofneElXjJA
-	 /bZvx4QCXPSYCccXwwlf2Hz6Fsiswwhbfj3tgru+PPmR/bwSZk/8r/sjd3evzXkvBLBe5
-	 gdEMWk3EC+udgKCQg/5qesI63X0mSJjVLWj4bChuF49wJHCX67m4S8FzyGVXpmpJk0Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XoNgUUXHPDry; Fri,  4 Dec 2026 13:02:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5E9D040E7C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389336;
+	b=TKnnhS2HSSwVSloRIqrWPCQYc7dYc7lUb7CDuDpUzEvkLJGS7TlnbccE7kZB8b9fX0XJ
+	 2R9GEK2Iuqg1aMfHYVmHSwgCMOJIGE0IxfI115moQMbW8YyijkKccPvIh14/eKon3FxIJ
+	 yN2EDbeiSlptFrjjwq020JCmOlTZ1AveuFsPtlIVFnDAzmjKTV2JJzrbH7XEhSPLghs6u
+	 XoCg1yXplELyxS/TcGCZag1+R6oJYUxIhvhwBUlrS79l15RwCJWjC5ok0+GBlSpH8RQhP
+	 j/iy6RaRPS6H4ZP3ZQaLNjfiPW79xL7nN8ROuAIGHSAwYA/+BF8Zf2nOQwHCBjGRbiQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389331;
+	c=relaxed/relaxed; t=1796389336;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=8RPKVKN4InCfjoVHzrE0kWrDaZKcklHHtQlZssncH80=;
-	b=G2yrR1+nHyGnMd+xxVxRIjgmVaMHoIgcH4QnzPyHMX+7N8DPw/P/tJjA+qRFNpzfgdAE
-	 Tgx1yCvC2xlJlqg1wceMFftI0dVlnWTqVY7fbeEpsVyKpk0r1z2p71BMqkMP0zX2YmBUN
-	 9U+pI+ku7Hg+hjvgf3Pg6JWZQZ5paIzP6PMTmBJGZW/D+kmXH7bttFLV+NrOvgTYKEH/V
-	 YBQu9oIqdq7/kIwKa5AsR/EiEvkgWePaRXc/0DX2t2/jTtLxiO5ecD2iwXRf3ClmAs9gW
-	 AT6uLWNLRCf23kLzQ+Ukvzsxx33p9856qFA3i5/rz0g4GckmGKWOZUxsAZUK8Q4sqaA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=IJrjCu6COIehj37liuxwp1O2TL3wQ+8QBCtxcxSEzn8=;
+	b=rZ3mzE0HdBOGzs9wQJiUwTIg66GBNC36TM7ycZyq/NvY4axpi0s5C2otVrTC5m5Buo4X
+	 7ZOKLO55xAqt2vnRAeQLXfQf0oq0W5AhFSAEcyIoGtc5PEp7ar/MfQxacgCBEeXdFqTjW
+	 lZgVegKtJECy+Jj39RoePKPYfiyTTsiLoV9RHStRLB2sg/JQo/EYCoc0J5m2RlRNNhDur
+	 dttbIjtfl1nWWmd4oNHkJRbmbqiltCDMRkwS9nvXyiSsRIb1ERasLdLqp3BJQfNHeZ9Xb
+	 pnFXHbVqdiVCqObksjQUQHx6EKBoYUd2EgTzhK9mTUJjdZ5panjYM75ztaluzCXJwaA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389331;
-	bh=8RPKVKN4InCfjoVHzrE0kWrDaZKcklHHtQlZssncH80=;
+	s=default; t=1796389336;
+	bh=IJrjCu6COIehj37liuxwp1O2TL3wQ+8QBCtxcxSEzn8=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=EJF4I9djMvCu6G2ck+TkDLDQsIcp+7lDQQ5Dl/5AhjqdwKIEhDOeZq2WeW3pQ1BJT
-	 cj1OBKpI3xZwnZzq5IeguLi0TsxTSboLhHKxuZ57xn1JuqkWEoTmPv8odTOO7hy7kN
-	 RJ8XvQGMNXgxT6HEA9H08cEgpLQcn+RVPYiE/vuWDYCyNVgWiWHq4VAw83mgpb/DuN
-	 DQJdrilBOGPI6E3o1/siaauXyJXCyJKQUbOklBGyIYP00ZdLSHa4jsE/C1P+xgOEoi
-	 QXZNUn8MD664Dd5fTUrpo3fG0L67VflBJ6LdIC8I8MDC/VjXAVhns3V5GvfOaDhWub
-	 XPdu3Eal4ju1A==
+	b=kwfJbZAS+FFc7XvmgGO11dsJ99mXAKUbrcLTJgCbdGslO2CNUQFvfo79ffG9Z6C6O
+	 XVHvylLydi7eMOP9TFt0zRh3edNhnJrYzWXah4+IBabIAbEsuJM85qfwZHAlIZYZDE
+	 oIAMuelw0YVRiFsIP0l2VnJ4REkFGrOx2+n81BbnQLwwp/Qq8WL9RxjxAczRhVbN6n
+	 woV2AcKL2bc3wzh4TCiYU1QDf7J8XhmT6RYjjdwRVDLWT9xsJFrMLWAOmqtg+ssvgN
+	 eHFuqAxi1UfcCQlgfAAPhb4vU1MahuzzwuuSlI0ccCm5PmgGGjJ9ZSqoUtr/p0KZ8D
+	 z3H9QUeZL8TCg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E5BD085E89;
-	Fri,  4 Dec 2026 13:02:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5E9D040E7C;
+	Fri,  4 Dec 2026 13:02:16 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id DC2B433E
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:09 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 54667E0
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id C010140E7E
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:09 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 4293C40E7E
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id sWiTbOuxtJWl for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:02:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F363740E95
+ id B__I5asngUSC for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:02:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F224540E7C
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com;
+ client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com
- [IPv6:2a00:1450:4864:20::434])
- by smtp4.osuosl.org (Postfix) with ESMTPS id F363740E95
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:07 +0000 (UTC)
-Received: by mail-wr1-x434.google.com with SMTP id
- ffacd0b85a97d-492fcbfaa88so564633f8f.3
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:02:07 -0800 (PST)
+Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
+ [IPv6:2a00:1450:4864:20::432])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id F224540E7C
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:10 +0000 (UTC)
+Received: by mail-wr1-x432.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58cfeso751384f8f.3
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:02:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389325; x=1796994125;
+ d=1e100.net; s=20260707; t=1796389329; x=1796994129;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ibLXno71M++++dJh25qJgyqs1Zr2/pMAVL9Sd5OlwMA=;
- b=F/J3WbzRDtqfYMeBuH8LE1hnCwJsNz2a8Q8HYhuF23dI8PqF62kOGcJAVYQI8j+0NA
- 24R3JPgE4pAwZyiLGUleFXerVmFBYNvavT3a5EKIepE0rvjUFd64iY1Pe32Aa1XNVrv8
- o5HJF+tV3drxLGYHyGiUo+rLfMz97i/5r35YX+n5oJvkmyaeMgAL5C+vrq7VYFLnyKsV
- Z9XGHPPmipQI06t1mz23/Gsi9BQhNuZKcW9H2nD4vNDNb7vUdFOjnKhqJqYAbfxOsbtr
- pW6j3a6Vnz1Hqs4DhlJWASgVZZoMGYjJ9wsKd70SYuh93YV8NPN6TcWqHdIQuccKBoGH
- Bfng==
-X-Gm-Message-State: APuU4Z8Z1WgT1cYS2vEHEc5fQAO/KfhovIUtjqDz8+LOLGTkuxOtJlen
- nLKlbvTpGX2O77wgJStNS1mvBZWFx/FP+nZ0huBkAwLvo1G2flGcC3BXxyA1zoKJIDsQK86s+qk
- nDYGGSV0=
-X-Gm-Gg: AZFdTZcBgPV4Xo3LoVw/DdDX/88p1hkFzU0RE+mGSapEz00Z4FW/uvSj8r36OWOrpSJ
- FRsjuiRVBXmX9ksfbYRK0SGooq+Cao5JWkk6mG/VVjtAKY3PDJPnBnBXF5x9k8I3bekazMxW5Fh
- xQV3UXI4K5AOplqTPBHGATM14tEcDEa9NcYpQMzMCnEdPzCZh1VXMynrKxMnCcdxsIe3xLwqCQ/
- 2TnPVyu6c19U0j2Rjoby98FTMx5WVYZVFEGkTZv33XyxafeZsesWLX7h+/GVkXTV/U0+gYVa79Z
- kRjOjM4fPyQcqGJxwWnvoUnpMPXnTXYQ7sPLrpB9dA7IM9FC2LmqKG171G9cq16TgPUHSnGXUBg
- x0Te0RqRXoAHggw5na0WWDOQ066l4OldmwVLoioH1TQ8PYcJ1G+07CGub17clVItsTtMNOjbr2Y
- gVRXKHi1dWED+miZHtDH//7fykE5uhPFPKX1vEa2UzmpMNICkyJvlRpt3F6Bm3yI+z+aFrfrPAz
- ZpHTnVONQf4LJ0Asz0yVrQRp7E0q+/gIXJWN8rCUE1PX5HGn2IrvwzM8sLp/wsG+OiU4lVie/OX
- E7AjGylcpaLv7q11on4IWMga1SOX2zQ=
-X-Received: by 2002:a05:6000:18a4:b0:498:bc2a:8f31 with SMTP id
- ffacd0b85a97d-4d1e9b20868mr4070580f8f.19.1796389325350; 
- Fri, 04 Dec 2026 05:02:05 -0800 (PST)
+ bh=XvmMVrf503STmlLywTS4rcjbSwAOpeOvhTqxPKXX7hc=;
+ b=t1RCTleRfU5OJOHiKlpaoQQWI3E3s/TK/rUaJE6yUcGXBT9uOtVy4kDSRHnMn0VsWX
+ eBUHIjqna4rwvToPfQWgJCoTExV70OuNil2wSL4jJF9iHRClts0CG3y6qnMD44tCP36o
+ Piyh7uVQpjUQfMp4jUS+lv0aqbKJNPViCcBpdeyL+F0c/S/DdR8c9g61xF9546Aev/xY
+ gEewJhVv1y4ZBCX4SUUOM6jLPpoAtFSvo8mpulAUEX2c6n3HYnPRSW1L3RE/okdJc3If
+ MVa6ArTVG2SdIHqwkuxM0fAIeCa0+pqWoLONx+lb0qRFckM1VoF+uyWkvRIUzzImAj/6
+ YyOA==
+X-Gm-Message-State: APuU4Z87r5TcI0Zu7MMkPWXD3WCVl0b3MKUQjM904KjVZ0oLx+ef69u5
+ hL2ICfykxISL2jJZ9ggGbstdtFFduZ8feko5DvVF3iebeZv33Q7yIEh4UYjGzbQsFzIQTS7ZJuY
+ 78J6KtDU=
+X-Gm-Gg: AZFdTZeDF0A9O8DXelUu6V3cFINi4hrdknVsvDX9ZUBE6ZkR7w1fMIWCmJVit+oB+CJ
+ /UrW4NG4R1bg2pulfZO4UjKiu7bmcxE8QRsZV4LsCj0dzF61Jnuiilob+qAKQcR2Zs83Ay9wnD2
+ T8ZwELszA+qKL+lCJ3wcGRnewq+6KeYKHFY2Zhj6cUhuWIRsyspWhE15SvFnEbSr8skFWVOVT+/
+ rXUX8g8O7SLsxFB0gGeKnLgf/C2Fff+M16ZTLOhKFnezNkcX9ESbbMLwU6AuRylATLtCTg2njAv
+ AkzL09UTBDM1SggM9ox+7fPSu1zg4lfiHd2QFR4BxuMnAuC3K4uZddif7p+aci1+jotO8sZRs2A
+ ssI7MgcjNy5qL1/xSiDbVx61+uUSl1v+QtOcdQm7Mfhu+nWXfoh8kVa+Wataz3lpruJVFNdThVr
+ E8i/BKy540x93DnGDo4hSOqXDFscymJRZrS/Q97n3EyHUfgSbkkiU2+6WuEsE3VwfVhVoRazUoB
+ 1ZS7Jmbz4/5KKpbbJMQKkONIb6qJbGNBgsuDFmyCgAB+nZCMsrIhQmG7+owdQ+YJs/j5nYZWtVH
+ oWWUD6bdmNsrgrF20lUZRBqdymWU4+A=
+X-Received: by 2002:a05:6000:2c13:b0:4aa:874c:a1c7 with SMTP id
+ ffacd0b85a97d-4d1eb1255a7mr3777842f8f.43.1796389329008; 
+ Fri, 04 Dec 2026 05:02:09 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d2f5494205sm1585201f8f.6.2026.12.04.05.02.04
+ ffacd0b85a97d-4d17340187dsm5581662f8f.27.2026.12.04.05.02.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:02:05 -0800 (PST)
+ Fri, 04 Dec 2026 05:02:08 -0800 (PST)
 To: buildroot@buildroot.org,
-	Yegor Yefremov <yegorslists@googlemail.com>
+	Fiona Klute <fiona.klute@gmx.de>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:02:02 +0100
-Message-ID: <20261204130204.1525559-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:02:05 +0100
+Message-ID: <20261204130207.1525588-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261022083720.2682440-1-yegorslists@googlemail.com>
+In-Reply-To: <20261105132521.3787872-1-fiona.klute@gmx.de>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH v3] package/attr: don't rely on kernel
- headers for struct xattr_args
+Subject: Re: [Buildroot] [PATCH v2 1/1] package/fakeroot: add patch to fix
+ segfault with glibc 2.44
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -143,142 +143,145 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> struct xattr_args was added to <linux/xattr.h> in Linux 6.13, but the
-> getxattrat() and setxattrat() syscall numbers can be defined
-> independently of the kernel headers: musl libc, for example, defines
-> them in <bits/syscall.h> for all kernel header versions.  Building
-> against kernel headers older than 6.13 with such a libc fails:
+> Glibc 2.44 changed handling of FTS.fts_statp in a way that causes
+> segfaults when using fts_read() with certain flags, please see patch
+> description for details. This showed in a Buildroot build on Arch with
+> BR2_TARGET_ROOTFS_CPIO_DRACUT=y: dracut-install uses fts_read() when
+> searching kernel modules to install, and segfaulted.
 > 
->   libmisc/xattrat.c:35:16: error: variable 'uargs' has initializer but
->   incomplete type
->      35 |         struct xattr_args uargs = {
-> 
-> Stop including <linux/xattr.h> and use our own definition of this fixed
-> part of the kernel ABI instead, so that the build no longer depends on
-> the kernel headers version.  The struct layout is identical to the
-> kernel definition (size 16, members at offsets 0, 8 and 12) on 32-bit
-> and 64-bit architectures.
-> 
-> Upstream: https://lists.nongnu.org/archive/html/acl-devel/2026-08/msg00000.html
-> 
-> This issue has been present since commit c804ebff5502 ("package/attr:
-> security bump version to 2.6.0"), as libmisc/xattrat.c and its
-> getxattrat()/setxattrat() wrappers were introduced in attr 2.6.0. It
-> therefore affects 2026.08 and later. The maintenance branches up to
-> 2026.05.x, including the 2026.02.x LTS, still use attr 2.5.2 and are
-> not affected.
-> 
-> Fixes:
-> https://autobuild.buildroot.org/results/10926ccaf3d3212d8816f5156ae2405b469195aa
-> 
-> Fixes: c804ebff5502eac6e7d84129bfb2becc400898c6 ("package/attr: security bump version to 2.6.0")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+> Signed-off-by: Fiona Klute (othermo GmbH) <fiona.klute@gmx.de>
 
-Applied to 2026.08.x. Thanks
+Applied to 2025.02.x, 2026.08.x. Thanks
 
 > ---
-> Changes v2 -> v3:
->   - describe since when the issue has been present and add a Fixes:
->     tag for the culprit commit
-> 
 > Changes v1 -> v2:
->   - add upstream URL
+> * patch was accepted upstream, change Upstream: URL from MR to commit
+>   on main
 > 
->  ...ly-on-kernel-headers-for-struct-xatt.patch | 85 +++++++++++++++++++
->  1 file changed, 85 insertions(+)
->  create mode 100644 package/attr/0002-libmisc-don-t-rely-on-kernel-headers-for-struct-xatt.patch
+> v1: https://patchwork.buildroot.org/project/buildroot/patch/20261016125527.1314651-1-fiona.klute@gmx.de/
 > 
-> diff --git a/package/attr/0002-libmisc-don-t-rely-on-kernel-headers-for-struct-xatt.patch b/package/attr/0002-libmisc-don-t-rely-on-kernel-headers-for-struct-xatt.patch
+>  ...t-FTS.fts_statp-to-NULL-fix-segfault.patch | 113 ++++++++++++++++++
+>  1 file changed, 113 insertions(+)
+>  create mode 100644 package/fakeroot/0001-Do-not-set-FTS.fts_statp-to-NULL-fix-segfault.patch
+> 
+> diff --git a/package/fakeroot/0001-Do-not-set-FTS.fts_statp-to-NULL-fix-segfault.patch b/package/fakeroot/0001-Do-not-set-FTS.fts_statp-to-NULL-fix-segfault.patch
 > new file mode 100644
-> index 0000000000..9ab7a99891
+> index 0000000000..3320897d1c
 > --- /dev/null
-> +++ b/package/attr/0002-libmisc-don-t-rely-on-kernel-headers-for-struct-xatt.patch
-> @@ -0,0 +1,85 @@
-> +From 9755020b815066732677d6107d40af12a58d1a0d Mon Sep 17 00:00:00 2001
-> +From: Yegor Yefremov <yegorslists@googlemail.com>
-> +Date: Fri, 28 Aug 2026 23:43:48 +0200
-> +Subject: [PATCH] libmisc: don't rely on kernel headers for struct xattr_args
+> +++ b/package/fakeroot/0001-Do-not-set-FTS.fts_statp-to-NULL-fix-segfault.patch
+> @@ -0,0 +1,113 @@
+> +From 5b72148221405de22589011e9f56247468a2c51a Mon Sep 17 00:00:00 2001
+> +From: Fiona Klute <fiona.klute@gmx.de>
+> +Date: Thu, 15 Oct 2026 18:25:16 +0200
+> +Subject: [PATCH] Do not set FTS.fts_statp to NULL, fix segfault
 > +
-> +struct xattr_args was added to <linux/xattr.h> in Linux 6.13, but the
-> +getxattrat() and setxattrat() syscall numbers can be defined
-> +independently of the kernel headers: musl libc, for example, defines
-> +them in <bits/syscall.h> for all kernel header versions.  Building
-> +against kernel headers older than 6.13 with such a libc fails:
+> +Glibc always allocates fts_statp since commit
+> +99303f387179332d64e5ee34a6b58e82a523bae5 ("io: Use gnulib fts
+> +implementation (BZ 22944, BZ 20331)"), and expects it to be allocated,
+> +including using fts_statp->st_size to indicate whether fts_read should
+> +stat the entry (see fts_set_stat_required() in io/fts.c). The
+> +structure is reused, and with that setting fts_statp to NULL causes a
+> +segfault on a following call that tries to set a field in fts_statp.
 > +
-> +  libmisc/xattrat.c:35:16: error: variable 'uargs' has initializer but
-> +  incomplete type
-> +     35 |         struct xattr_args uargs = {
+> +Instead of setting fts_statp to NULL and checking for that, check for
+> +FTS_NOSTAT and fts_info values indicating that fts_statp is undefined,
+> +and leave fts_statp alone if either is true.
 > +
-> +Stop including <linux/xattr.h> and use our own definition of this fixed
-> +part of the kernel ABI instead, so that the build no longer depends on
-> +the kernel headers version.  The struct layout is identical to the
-> +kernel definition (size 16, members at offsets 0, 8 and 12) on 32-bit
-> +and 64-bit architectures.
+> +Program to reproduce the problem with glibc versions newer than the
+> +commit mentioned above (pass at least one directory on the command
+> +line, files do not trigger the segfault):
 > +
-> +Upstream: https://lists.nongnu.org/archive/html/acl-devel/2026-08/msg00000.html
+> +int main(int argc, char **argv) {
+> +	if (!argv[1]) {
+> +		printf("no parameters!\n");
+> +		exit(1);
+> +	}
 > +
-> +Assisted-by: Claude:claude-opus-5
-> +Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+> +	FTS *fts = fts_open(&(argv[1]), FTS_NOSTAT | FTS_PHYSICAL, NULL);
+> +	if (!fts) {
+> +		perror("fts_open() failed");
+> +		exit(2);
+> +	}
+> +
+> +	for (FTSENT *ftsent = fts_read(fts); ftsent != NULL; ftsent = fts_read(fts)) {
+> +		printf("seen: %s\n", ftsent->fts_accpath);
+> +	}
+> +	if (errno != 0)
+> +		perror("fts_read() failed");
+> +
+> +	if (fts_close(fts) < 0) {
+> +		perror("fts_close() failed");
+> +		exit(3);
+> +	}
+> +	return 0;
+> +}
+> +
+> +Signed-off-by: Fiona Klute <fiona.klute@gmx.de>
+> +Upstream: https://salsa.debian.org/clint/fakeroot/-/commit/322d274c0899c82167794142ad2cd3e1a6e5ef07
 > +---
-> + libmisc/xattrat.c | 23 ++++++++++++++++++-----
-> + 1 file changed, 18 insertions(+), 5 deletions(-)
 > +
-> +diff --git a/libmisc/xattrat.c b/libmisc/xattrat.c
-> +index 5f6212c..c07c04d 100644
-> +--- a/libmisc/xattrat.c
-> ++++ b/libmisc/xattrat.c
-> +@@ -18,7 +18,7 @@
-> + */
+> + libfakeroot.c         |  9 ++++-----
+> + libfakeroot_inode64.c | 11 ++++-------
+> + 2 files changed, 8 insertions(+), 12 deletions(-)
+> +
+> +diff --git a/libfakeroot.c b/libfakeroot.c
+> +index 69e2f6f..4a00fb8 100644
+> +--- a/libfakeroot.c
+> ++++ b/libfakeroot.c
+> +@@ -2151,10 +2151,8 @@ FTSENT *fts_read(FTS *ftsp) {
+> +   }
+> + #endif /* LIBFAKEROOT_DEBUGGING */
+> +   r=next_fts_read(ftsp);
+> +-  if (r && ((ftsp->fts_options & FTS_NOSTAT)
+> +-            || r->fts_info == FTS_NS || r->fts_info == FTS_NSOK))
+> +-    r->fts_statp = NULL;  /* Otherwise fts_statp may be a random pointer */
+> +-  if(r && r->fts_statp) {  /* Should we bother checking fts_info here? */
+> ++  if (r && !(ftsp->fts_options & FTS_NOSTAT
+> ++             || r->fts_info == FTS_NS || r->fts_info == FTS_NSOK)) {
+> +     SEND_GET_STAT(r->fts_statp, _STAT_VER);
+> +   }
 > + 
-> + #include "config.h"
-> +-#include <linux/xattr.h>
-> ++#include <stdint.h>
-> + #include <sys/syscall.h>
-> + #include <unistd.h>
-> + #include <errno.h>
-> +@@ -27,13 +27,26 @@
+> +@@ -2173,7 +2171,8 @@ FTSENT *fts_children(FTS *ftsp, int options) {
+> + #endif /* LIBFAKEROOT_DEBUGGING */
+> +   first=next_fts_children(ftsp, options);
+> +   for(r = first; r; r = r->fts_link) {
+> +-    if(r && r->fts_statp) {  /* Should we bother checking fts_info here? */
+> ++    if (r && !(ftsp->fts_options & FTS_NOSTAT
+> ++               || r->fts_info == FTS_NS || r->fts_info == FTS_NSOK)) {
+> +       SEND_GET_STAT(r->fts_statp, _STAT_VER);
+> +     }
+> +   }
+> +diff --git a/libfakeroot_inode64.c b/libfakeroot_inode64.c
+> +index ba5802c..e5aecbd 100644
+> +--- a/libfakeroot_inode64.c
+> ++++ b/libfakeroot_inode64.c
+> +@@ -112,12 +112,8 @@ FTSENT *fts_read$INODE64(FTS *ftsp) {
+> +   }
+> + #endif /* LIBFAKEROOT_DEBUGGING */
+> +   r=next_fts_read$INODE64(ftsp);
+> +-#ifdef __APPLE__
+> +-  if (r && ((ftsp->fts_options & FTS_NOSTAT)
+> +-            || r->fts_info == FTS_NS || r->fts_info == FTS_NSOK))
+> +-    r->fts_statp = NULL;  /* Otherwise fts_statp may be a random pointer */
+> +-#endif
+> +-  if(r && r->fts_statp) {  /* Should we bother checking fts_info here? */
+> ++  if (r && !(ftsp->fts_options & FTS_NOSTAT
+> ++             || r->fts_info == FTS_NS || r->fts_info == FTS_NSOK)) {
+> +     send_get_stat64((struct stat64 *)r->fts_statp);
+> +   }
 > + 
-> + #pragma GCC diagnostic ignored "-Wunused-parameter"
-> + 
-> ++/*
-> ++ * struct xattr_args was added to <linux/xattr.h> in Linux 6.13, but the
-> ++ * syscall numbers can be defined independently of the kernel headers (musl
-> ++ * libc defines them in <bits/syscall.h>, for example), so we cannot rely on
-> ++ * the kernel headers to define the struct.  Use our own definition of this
-> ++ * fixed part of the kernel ABI instead.
-> ++ */
-> ++struct attr_xattr_args {
-> ++	uint64_t value __attribute__((aligned(8)));
-> ++	uint32_t size;
-> ++	uint32_t flags;
-> ++};
-> ++
-> + ssize_t
-> + getxattrat(int dirfd, const char *path, int at_flags, const char *name,
-> + 	   void *value, size_t size)
-> + {
-> + #ifdef __NR_getxattrat
-> +-	struct xattr_args uargs = {
-> +-		.value = (unsigned long)value,
-> ++	struct attr_xattr_args uargs = {
-> ++		.value = (uintptr_t)value,
-> + 		.size = size,
-> + 	};
-> + 
-> +@@ -50,8 +63,8 @@ setxattrat(int dirfd, const char *path, int at_flags, const char *name,
-> + 	   const void *value, size_t size, int flags)
-> + {
-> + #ifdef __NR_setxattrat
-> +-	struct xattr_args uargs = {
-> +-		.value = (unsigned long)value,
-> ++	struct attr_xattr_args uargs = {
-> ++		.value = (uintptr_t)value,
-> + 		.size = size,
-> + 		.flags = flags,
-> + 	};
+> +@@ -136,7 +132,8 @@ FTSENT *fts_children$INODE64(FTS *ftsp,
+> + #endif /* LIBFAKEROOT_DEBUGGING */
+> +   first=next_fts_children$INODE64(ftsp, options);
+> +   for(r = first; r; r = r->fts_link) {
+> +-    if(r->fts_statp) {  /* Should we bother checking fts_info here? */
+> ++    if (!(ftsp->fts_options & FTS_NOSTAT
+> ++          || r->fts_info == FTS_NS || r->fts_info == FTS_NSOK)) {
+> +       send_get_stat64((struct stat64 *)r->fts_statp);
+> +     }
+> +   }
 > +-- 
-> +2.34.1
+> +2.55.0
 > +
 _______________________________________________
 buildroot mailing list
