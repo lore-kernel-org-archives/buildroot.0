@@ -1,214 +1,139 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BBD606A330
-	for <buildroot@archiver.kernel.org>; Thu,  3 Dec 2026 21:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4974A606A32D
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 04:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BGwCAd7i
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K9j9mAa0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lO6cbnlE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id AFBFA86438;
-	Thu,  3 Dec 2026 21:45:36 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jMPjg2dUARG6; Thu,  3 Dec 2026 21:45:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8026E863FE
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796334335;
-	b=PyShstgIiyyceKsgGxqOSVTbLrsS/ixc5V1UksIRFGGkATWRte7ivYmuPHTbSd9LVRLb
-	 f5YS/r4wHayOB+DZnqVYpWTWShUlzE0T/r77VD3CyzKQhIVH5u/QAcPfrJVcQgELBYCx2
-	 ohEbSW4PIfj9nwM476O6pL/OKXCEFkSp5kV8FiIfnVzXvWnAMBalhRAULuzioiI7h11Sb
-	 7VrjFAEV25RhHECpMmdTp4e4Cpswvu2TwR2L+64QHBv/iQKrGD8TLI7DTH4xtP33OSHJM
-	 aG3bl5hp7srp8THcR/1H11si7yo04I9xrpR8dBXP5/jIinMuThHtt0VrWhIZdvNE3Uw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796334335;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM2-Signature:Message-Instance:X-UI-Sender-Class:Received:To:Cc:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Provags-ID:UI-OutboundReport:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
-	 Errors-To:Sender;
-	bh=Id2/SQ3RM8JlLfm9SeqrWFHhdvdGyYrpt8hQD6q0FxI=;
-	b=jlmWGFCXZRqulWsAlnKskPzs0rPnJUnKXxd1WRl1AgRQ2Vy7JKU0LBSu9Roolckoys1a
-	 KATJuWy1Xcbpb8gl3B2TUSC9mYdrpN7eBjSxRZ/kIrEy7tBrsITTZdV2s4eeyK9boTYaT
-	 kFcWNEBwGKBnlcF5vpre5eb1vVbZy/5ya6Q1PxI8/d7JxVnJmb+78ry1FfgjDTkbkYmsT
-	 EW095fvR8O5M6pQnw4NzXhKb4RYP2lTdPb5Cemjf4G+sY9ZOqLykVxf+3vGuBZO0gix/l
-	 apX0voiPe5Qy4UBVteh3Q8xNvwTY4wMuzubkulMb55Sgyov62i8nZOK/WToTHqSgnng==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796334335;
-	bh=Id2/SQ3RM8JlLfm9SeqrWFHhdvdGyYrpt8hQD6q0FxI=;
-	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=BGwCAd7ikHM9QVLPOJUhzxnXANAVcGR0cFnwdGxnW20vOzzPy27UqQdlW4VQj14zZ
-	 fVbeAgU5hU6gnU7ceCGgHHoQ7U2VrnzNKl5EFbyigiakOpQZtGclS3oPe8CIS1V9U0
-	 l+wSVh+WFuLX4+T/Yk53T3KXCbWtv+Bys7pB/jRvYHYSejV7Xi790pUGgtuPHpUY27
-	 YS/CLv7LixJti9obyRvzg2YmrHxPNutHx96qk+5Af1vrE75gsebfuaAicFFpRmag9s
-	 +Bt8M1/Q9dA1rwjS60aWBYeMCoIV+Z0H6VMHOsWYtFSW0LMDtVQOyp9hZ2QjlW6o7X
-	 nswa27eDojRUw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8026E863FE;
-	Thu,  3 Dec 2026 21:45:35 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 58F542FF
- for <buildroot@buildroot.org>; Thu,  3 Dec 2026 21:45:34 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3F1F2616FB
- for <buildroot@buildroot.org>; Thu,  3 Dec 2026 21:45:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 13B3060E86;
+	Fri,  4 Dec 2026 04:23:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7ojDkkviB5Ys for <buildroot@buildroot.org>;
- Thu,  3 Dec 2026 21:45:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AD95261ABB
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.17.21;
- helo=mout.gmx.net; envelope-from=ps.report@gmx.net; receiver=<UNKNOWN> 
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
- by smtp3.osuosl.org (Postfix) with ESMTPS id AD95261ABB
- for <buildroot@buildroot.org>; Thu,  3 Dec 2026 21:45:31 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1796334330; mf=PHBzLnJlcG9ydEBnbXgubmV0Pg==;
- rt=PGJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnPg==; d=gmx.net;
- s=s31663417:rsa-sha256:nUwv+sG/rS4nQBwzoUQhx8Ff2Wna
- nBmk507SIFwZq06/ePelbavepuZhvAYE0MJJNRAZn/+Z7qd75z6FN5T0I1+snW/3sWTMuTNT8ID
- 3n+B6Zf3aes9WHODDqsNuDppdzJO2V43EhvN5RIrk/Hp6L+mpUzxk0vtLmbKCRRtZc3cE/lQfck
- s4wGAfgyXB9GvA4qlrdf0jcA/9zT9QFJjjerXhihzn9WILBwPIIp6DLqJuGF0m/GU5XerLThrgD
- 7wu4+LehRjHWsd6hayQip0wiD8HqNngNxm7n9Q82pJ4gpoSH+pPSbzTHqg4N490yFRcsksBilSa
- gcg6mKWRYf/Kbg==;
-Message-Instance: m=1; h=sha256: wQDZW3dN5QcHqJm3CZG//QZ3J33rmbO1e8gvTMMBrI0=:
- iRpwBiYwfQ20iSoBQ6w8nyjUHVdGsoBT5HPL1xUCQtM=, sha512:
- FpPl7Cg2K0WHh0uOYf4UMQOuQMF5xjJZQzvgsZNZrk7Tr1eIvOLUWjs//g1xyl4PgqEmmHyuHTZULdXRqzr1Sw==:
- lMvoTyraKgivq3KWqEBXs5gx3GrVMpJkzWGH/gsxrIbWUdAJZrGjTfDeGd+XQ3J9fJEWfO5y3xwS0qqzp+UZiQ==;
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mw9QC-1yQvdF2f4u-00wYMJ; Thu, 03
- Dec 2026 22:45:21 +0100
-To: buildroot@buildroot.org
-Cc: Bernd Kuhls <bernd@kuhls.net>, Eric Le Bihan <eric.le.bihan.dev@free.fr>,
- Fiona Klute <fiona.klute@gmx.de>, Norbert Lange <nolange79@gmail.com>,
- Sen Hastings <sen@hastings.org>, Peter Seiderer <ps.report@gmx.net>
-Date: Thu,  3 Dec 2026 22:45:15 +0100
-Message-ID: <20261203214515.2242827-2-ps.report@gmx.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203214515.2242827-1-ps.report@gmx.net>
-References: <20261203214515.2242827-1-ps.report@gmx.net>
+ id fdnVPMJWuVD8; Fri,  4 Dec 2026 04:23:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9F54060E42
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796358228;
+	b=dSW18Xwm6Xg8b0VKKX/qS+VQJdBuqQCHhxcpluZWu3xhuM6qV3ap4LKfPNuFXeqLIkBE
+	 588fbp9hubzyOSRiMJcSeSMhVwC4fLUweXsJmGomsPYIWCEfNH8O6SwCVML23usVuPZbM
+	 gwIIB9iyOXUIIKWY99ph0aR9qfGr89pS/Cd/gs5GLiYjt8Uo8y7U89V71FmY+MPaOva1y
+	 D4CoNSuAdt9+pWqjRp55UBIYs9rjYERKu33tYxm5HRi45pFzkrv2DidwOPhPhydKCuKXb
+	 lR4i1C3YSpVPYrP6nxlpfretJlx1Ye77LsA5Q5H9a8t+NCK9xLPbRyo8r2ZwhtXtG3w==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796358228;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Message-ID:MIME-Version:To:From:Date:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=zZJ0wZN0VQt0WmC+2NdVslekhs+7D8wEK3jSoDIr4cY=;
+	b=mN0XF8qZL99ZL5d/CQ8c2VL6pN0CDbwRLBGJgaqRJ48LEFIEvggaOvVODM5o4gNWMC9E
+	 VneX45G9AEC63adiydUEzvrbg3ikDpcbgi5Rx49CMZbm++2ivKEeXnPQr2yjaSBYvtEXE
+	 zY4ieGEkNdsfkKjHzl0cY9aqoXdR+Y45HGdMSbEewZju1c/Lp5+3q/ragdSqhzTu2mMvT
+	 EQwIg9wURSXPkp26NV8PASAAbC9BWf/R3d738vhPR9lcVr9ez73pHYrfmd6LR1vkuKnNi
+	 8V13ADV2pI6LAtqSc1WR+Xq27LxP9HIWtN2rE4DaA5TTkW5KPavKHaR8bmYBpc6nIzA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1796358228;
+	bh=zZJ0wZN0VQt0WmC+2NdVslekhs+7D8wEK3jSoDIr4cY=;
+	h=To:From:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=K9j9mAa03OmBynqg7tQIoOL9UhjSsPLURjgDGHZeT+s6NEny97U9JcT5JAk5OYOQq
+	 86gUu3DGbYHk99Tz4Fod4qLmi24M3Klfgx6fkai+06R/Cbt3SGFrsTkpjPtB4UCzYz
+	 Q5JfNZeHWiVywUsbY2ebFxBtGJx3kEr8DmjLixtUrnDBr2qsQsBMEDiDpg2nmtp2ou
+	 IFXkdAjnDXEYtAkzpRxUjPeoVTJ0WB7YPmXdTLmTiDTgqcwKdt0eRuLS6CaotT0byp
+	 rZ5vvZRt7roO8hgIEt/6vwQumjQYx6BPWtMpTyfffDsS8cY62VDnOohrtYnhBriX0S
+	 Ul5XYCfgTn60Q==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9F54060E42;
+	Fri,  4 Dec 2026 04:23:48 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B4B1F76B
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 04:23:47 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9928A845A8
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 04:23:47 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bTGzMgDzGvsJ for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 04:23:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 38A8A84592
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
+ envelope-from=buildroot.notifications@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=lO6cbnlE
+Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
+ [IPv6:2a00:1450:4864:20::32b])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 38A8A84592
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 04:23:45 +0000 (UTC)
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bb64c99d2fso3593215e9.3
+ for <buildroot@buildroot.org>; Thu, 03 Dec 2026 20:23:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796358224; x=1796963024; darn=buildroot.org;
+ h=date:from:to:subject:content-transfer-encoding:mime-version
+ :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=4J4Z+NE8Qdum79baVEZV9XAwWkWukdERzWlF+KD6Kyw=;
+ b=lO6cbnlEw4AxwZQPhF63P7Qo2AfOS6YC99ryy9T6thrSArceiMABUmPOX4f3inTylL
+ nY3835FKZHofL/FPvQEpQ9MIPGN9T2dIGnrDBwfXUeLc8nTm6V3UcCxzYNFLzcWvq7qF
+ 1tkiPYul2w4xN3hzrxGVzSCgGBSsjM3QH0IhNyZX9fUOBrpnlzyGUWZHekiwuLKQd0uE
+ 2pXTK5W40OMtmi94sPEnQWGUV7wAfNb2OATQPm6mn86eI1Juk3QIlLQUdgBaUuZ0AZg0
+ k8sqGGsVw8Me2kwpWq/MxHnwMO75DmnFLSZi8+15ubTSLNyUUbNO85HnRc99Dk08tiZW
+ siOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796358224; x=1796963024;
+ h=date:from:to:subject:content-transfer-encoding:mime-version
+ :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=4J4Z+NE8Qdum79baVEZV9XAwWkWukdERzWlF+KD6Kyw=;
+ b=k2Exz0wghC0d2S5Fp7aoBVcUixR+o4XiGWAYOYM/rR9vwTBo/kwWnsfbe2cihLpt9k
+ BZPqYWmi37tew3sr77JzgcZcwZLXtcU3UBLXn99nHHcYfnbjKWvb8FIHhQghbuJFzUV4
+ sRKjNs8/S0MidkRb/bWtXbHe7xVhfbE0FA+KUAC+Lm4UM/em8kwG7tqEhVYgFhDhbSyR
+ qI2E28417qOAx0Q4ZjuR9HtvhqCyaPJvM0rrO56OA6E8MF/WZJ9LKLAp4oX1gi0wpSE3
+ OR/Ktct4m7YuiA6w+TkK6wV4TXl+xdYm8u+9n3Qt6QVCR6pVgG8SgSpUg/EHkAMavKyI
+ 0QzQ==
+X-Gm-Message-State: APuU4Z+5llLLB4h+SN5rHDYnuB8e0QOUwaHw9bApr+z15Vg6hBcaPc5k
+ VADHpT5crys8fF6QBcjFlg9Y2JrEDR/RSb3GQJRTthoHR+3g2CyQylZI6Cx0Dt6X
+X-Gm-Gg: AZFdTZcxXgLXcRgC40XeE76inHMrV2Uy7lac2tG82dkutHhatVANbeUyUNdpLmbKh0G
+ 9xCnKq538eqDphz64FEWfc8RtGSjgODPSrkOaNfWlmaT1oW9Wo9h/Bt+d9U+BIULHGH5exd3ZGC
+ rgD/8FeofEjipZlDtIQbbQqeyGBCtdBWeKuBGLNNrnDmlaDRltwQS8YePDm9XUduc6KfJAMLQqa
+ mKT9x7oCqWX0N5VZjoGc8bRaue9dabGKziwmipJSEGU6wCjF5AjagNtGU8ETUWKLPTBxg8DEk00
+ 25SOhlM3nRwseR2eLVSxCH/h16G/PKStPv7TBrb4gdwXDHuoLAG0RkR1CNVWZlD3lUs/6O1XoWo
+ FnW9zWHKDNwwG105ulVkw7VVXkHJJuMDU+7vHvlG8NFtDO/gURQ0CiVTs87qxMxEO6FylD8naaK
+ rnBGbOgsWuePilYXfXJoJUMLqYVbns/aW96cwFcJCR/Mv3u50Gth2FbyPoBly2L3YEuvmzoGdox
+ fq2tAgkuKmRP2mALM5Y6XNd/fdwudmHxsh4sSwxbzYX5duNOV7bb/3u3mgJTZpmwVcDcerujSAg
+ w3Wds2Fy6O/peeUUSF+BhvggeItF99rWUeGSSCzlY91Jp3KxhfxMqw==
+X-Received: by 2002:a05:600c:3b24:b0:4bb:685e:cc41 with SMTP id
+ 5b1f17b1804b1-4bbeb879732mr11867745e9.8.1796358224017; 
+ Thu, 03 Dec 2026 20:23:44 -0800 (PST)
+Received: from [138.201.205.61] ([2a01:4f8:173:1526::2])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bbe0030c6fsm137199245e9.2.2026.12.03.20.23.43
+ for <buildroot@buildroot.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 20:23:43 -0800 (PST)
+Message-ID: <6b12404f.2bb6edcb.13d098.4acc@mx.google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Provags-ID: V03:K1:1PxQZaz4ai1q64La3axc8tuvpC2OxNGYxtIhgnx6zJVYloyRS6c
- IBtIPJjUUEE8mAPrzX4O06Jrg+ObBduIGNla4EIqQyMgk33UQXxs8FmP1sBhIJTeggLdTIN
- mzIEHNLTNeaait7piU3In7VoGob3dUHDaF0R3XSPyi2J+OfAI+z6xxdhqNK+sluHwNJ/yR8
- uERXY/pYxV2Sh3OFe8mBg==
-UI-OutboundReport: notjunk:1;M01:P0:2fYPJPhlK+c=;wViM9AV+8nz9sP1PTnGM5wLbrmL
- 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
- 9zVNcS++ovlrW96Cu3Lxfgh1Zi1gmbUHn4JSA==
-Subject: [Buildroot] [PATCH v4 2/2] package/eudev: bump version to 3.3.0
+To: buildroot@buildroot.org
+From: Buildroot Notifications <buildroot.notifications@gmail.com>
+Date: Fri, 04 Dec 2026 04:23:43 -0000
+Subject: [Buildroot] [autobuild.buildroot.org] Daily results for 2026-12-03
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -218,184 +143,191 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Peter Seiderer via buildroot <buildroot@buildroot.org>
-Reply-To: Peter Seiderer <ps.report@gmx.net>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-- bump version to 3.3.0 (for details see [1] and [2])
-- disable new/optional systemd-hwdb (not needed on target/host)
-- add '--enable-tpm2' for target and '--disable-tpm2' for host compile
-- new group 'clock' (see [3], [4]) already moved to common udev package by
-  previous commit
-- add upstream patch 0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-  to fix compile with toolchains using kernel headers <= 5.10.x
-- change sysv start script usage 'udevadm control --start-exec-queue' to
-  'udevadm control --ping'
+Hello,
 
-[1] https://github.com/eudev-project/eudev/releases/tag/v3.3.0
-[2] https://github.com/eudev-project/eudev/blob/v3.3.0/NEWS.md
-[3] https://github.com/eudev-project/eudev/commit/bce05987bfea5cda8060f59159becb7de7353a46
-[4] https://github.com/eudev-project/eudev/commit/82956a47e9191f4c1d8a8ceacaeaf1a9d7581847
+Autobuild statistics for 2026-12-03
+===================================
 
-Signed-off-by: Peter Seiderer <ps.report@gmx.net>
----
-Changes v1 -> v2:
- - disable systemd-hwdb
- - add '--enable-tpm2' for target and '--disable-tpm2' for host compile
-   (as suggested by Fiona Klute)
- - add new group 'clock' to common udev package
-   (as suggested by Fiona Klute)
+      branch |  OK | NOK | TIM | TOT |
+  2025.02.x  | 11  |  9  |  0  | 20  |
+  2026.08.x  |  3  |  3  |  0  |  6  |
+    master   | 34  | 52  |  0  | 86  |
+     next    |  1  |  1  |  0  |  2  |
 
-Changes v2 -> v3:
- - remove existing group 'clock' from systemd
-   (as suggested by Fiona Klute)
+Classification of failures by reason for master
+-----------------------------------------------
 
-Changes v3 -> v4:
- - split group 'clock' move to extra patch
-   (as suggested by Fiona Klute)
- - add 0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-   (as suggested by Fiona Klute)
- - use 'udevadm control --ping'
-   (as suggested by Fiona Klute)
+                       unknown | 8 
+             host-libbpf-1.6.2 | 4 
+                 xenomai-3.2.5 | 3 
+                  chawan-0.5.1 | 2 
+                 glibmm-2.76.0 | 2 
+            host-mfgtools-0.02 | 2 
+          host-xfsprogs-6.19.0 | 2 
+                  xxhash-0.8.4 | 2 
+                        chawan | 1 
+        edk2-edk2-stable202608 | 1 
+            gdk-pixbuf-2.42.12 | 1 
+gemmlowp-16e8662c34917be006... | 1 
+             glibmm2_66-2.66.8 | 1 
+            host-go-src-1.27.4 | 1 
+libdill-32d0e8b733416208e04... | 1 
+               libglib2-2.90.1 | 1 
+               libunwind-1.8.3 | 1 
+           libwebsockets-5.1.0 | 1 
+               madplay-0.15.2b | 1 
+                 mdevd-0.1.6.5 | 1 
+                    ne10-1.2.1 | 1 
+               openldap-2.6.14 | 1 
+                   perl-5.42.3 | 1 
+python-remi-2022.7.27-37-g1... | 1 
+               python3-3.14.10 | 1 
+                   qemu-11.0.0 | 1 
+raw2rgbpnm-f28b903ca63b4c22... | 1 
+                   rsync-3.5.2 | 1 
+         s6-linux-init-1.1.2.1 | 1 
+                    sbctl-0.18 | 1 
+               tcf-agent-1.8.0 | 1 
+           uboot-tools-2026.07 | 1 
+uclibc-ng-test-132c6134d691... | 1 
+               valgrind-3.27.1 | 1 
+                    xen-4.22.0 | 1 
 
-Notes:
- - This version bump increases the target install size from 11.8 MB to
-   14.0 MB (according to graph-size). See following (uncomplete) list of
-   installed file size values:
 
-   eudev-3.2.15                        eudev-3.3.0
+Detail of failures for master
+-----------------------------
 
-   /lib/libudev.so.1.6.4  199K         /lib/libudev.so.1.7.15  339K
-   /sbin/udevd            435K         /sbin/udevd             927K
-   /usr/bin/udevadm       459K         /usr/bin/udevadm        979K
-   /lib/udev/scsi_id      139K         /lib/udev/scsi_id       275K
-   /lib/udev/cdrom_id     139K         /lib/udev/cdrom_id      271K
----
- ...util.c-add-missing-import-linux-fs.h.patch | 44 +++++++++++++++++++
- package/eudev/S10udevd                        |  2 +-
- package/eudev/eudev.hash                      |  2 +-
- package/eudev/eudev.mk                        | 10 +++--
- 4 files changed, 53 insertions(+), 5 deletions(-)
- create mode 100644 package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+  mips64el   |             chawan             | NOK | https://autobuild.buildroot.org/results/22a4b247de074d5b586307a69ef1b207b3a8e3d1 |     
+  aarch64    |          chawan-0.5.1          | NOK | https://autobuild.buildroot.org/results/a3f52c6ec78e76f05c1e64cc6ff363ef22b9bbbf |     
+   x86_64    |          chawan-0.5.1          | NOK | https://autobuild.buildroot.org/results/cfb6361e6b7ea60c83b891f6d07b80710e940891 |     
+   x86_64    |     edk2-edk2-stable202608     | NOK | https://autobuild.buildroot.org/results/b303363fb87d26a0454358a24c490077f256bd46 |     
+   x86_64    |       gdk-pixbuf-2.42.12       | NOK | https://autobuild.buildroot.org/results/9cae8e5f3a532c1409d0941c12c04f5d4f787012 | ORPH
+    arm      | gemmlowp-16e8662c34917be006... | NOK | https://autobuild.buildroot.org/results/f31814f2528857f19faefb94838ff6899f77b809 |     
+  aarch64    |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/8ca78364fb9ad829e8caaab13fa3498660fd67e6 |     
+   x86_64    |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/94453e4f42f4701014125f828eb3a7dcccf0e320 |     
+powerpc64le  |       glibmm2_66-2.66.8        | NOK | https://autobuild.buildroot.org/results/2fd75aa734240b0a64397f6b8c03a4e31a9fe1d6 |     
+    i686     |       host-go-src-1.27.4       | NOK | https://autobuild.buildroot.org/results/834afa38607578943a221e529bb5680fee3b3ad6 |     
+   x86_64    |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/f75df296446a20372ed19235f3eb97614cb3b6df |     
+    i686     |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/698c0fa31b65bf96ac32dd05cbb21442c3b7490d |     
+powerpc64le  |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/e215c33aa29c7a75131a6e58df6232ca2d4b25b7 |     
+  mips64el   |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/7f97345362a0b8f36e24f66ca9400fd6e402ed24 |     
+    arm      |       host-mfgtools-0.02       | NOK | https://autobuild.buildroot.org/results/be4bed8c1d41ba4b954e48f3fdef0833b3c977e2 |     
+    arm      |       host-mfgtools-0.02       | NOK | https://autobuild.buildroot.org/results/b019e27694413f9a8f6f9a14c02ca4227107182d |     
+  aarch64    |      host-xfsprogs-6.19.0      | NOK | https://autobuild.buildroot.org/results/b79867b3fae15ebb2b699b7419c1f5eca7470bb0 | ORPH
+  aarch64    |      host-xfsprogs-6.19.0      | NOK | https://autobuild.buildroot.org/results/510368b0c5ab05e7d996bfb595acf3f631d4d1b7 | ORPH
+    i686     | libdill-32d0e8b733416208e04... | NOK | https://autobuild.buildroot.org/results/a0c288acaf5d19c52e3cbb340cda67769a4c25f3 |     
+   x86_64    |        libglib2-2.90.1         | NOK | https://autobuild.buildroot.org/results/4378f8a9e491fec536567a9a6a6b18a4c7f98a65 |     
+    mips     |        libunwind-1.8.3         | NOK | https://autobuild.buildroot.org/results/d0218c28bd77eccf2c6f7f3f9e4ff46c3eabaa60 | ORPH
+   x86_64    |      libwebsockets-5.1.0       | NOK | https://autobuild.buildroot.org/results/f3c81fc9c0e792f3263f24e32cf0d5bd3051d2f1 |     
+powerpc64le  |        madplay-0.15.2b         | NOK | https://autobuild.buildroot.org/results/91799a1f652af1a3c8aa6f3e79f31b762fc83b73 | ORPH
+  mips64el   |         mdevd-0.1.6.5          | NOK | https://autobuild.buildroot.org/results/e91c3bf9e1729389f97c1a8abcc4cc1a658c1de2 |     
+  aarch64    |           ne10-1.2.1           | NOK | https://autobuild.buildroot.org/results/73976f13598840b8bd4e266067c6f7f14656a9bd |     
+    arm      |        openldap-2.6.14         | NOK | https://autobuild.buildroot.org/results/461aac1ccd7ae2b9e44254eed1d2c375bff357a0 |     
+  aarch64    |          perl-5.42.3           | NOK | https://autobuild.buildroot.org/results/8e395216657eb072ade380b4f74dfaf8d910b7a1 |     
+  aarch64    | python-remi-2022.7.27-37-g1... | NOK | https://autobuild.buildroot.org/results/ba6f2a56e66856a21499326143bfec0a76718b55 |     
+   x86_64    |        python3-3.14.10         | NOK | https://autobuild.buildroot.org/results/f5f943bdbb7b2ddcdba859c7a9a3d26a0efca994 |     
+  aarch64    |          qemu-11.0.0           | NOK | https://autobuild.buildroot.org/results/b6f399e13f65c98b36b51a268f43b67fe3f74bd6 |     
+    arm      | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/8008fbc421bee58be3e180b118710be2c0fe1f3a |     
+powerpc64le  |          rsync-3.5.2           | NOK | https://autobuild.buildroot.org/results/c6b69e8f286ddf68285ab51eb22e97f4bb05ae4b |     
+    arm      |     s6-linux-init-1.1.2.1      | NOK | https://autobuild.buildroot.org/results/44b1936aa6655505b660b705a37ee1e3bef27ad6 |     
+  mips64el   |           sbctl-0.18           | NOK | https://autobuild.buildroot.org/results/e60bb3d3ecca701b5eb6904430ed003ee2195f81 | ORPH
+powerpc64le  |        tcf-agent-1.8.0         | NOK | https://autobuild.buildroot.org/results/e1319ca7d2b92c11695cd0d990efc05c865adc6d |     
+    i686     |      uboot-tools-2026.07       | NOK | https://autobuild.buildroot.org/results/28f47c8437841a73eee41dc64ae36a43d1344bfb | ORPH
+   x86_64    | uclibc-ng-test-132c6134d691... | NOK | https://autobuild.buildroot.org/results/1f813d9c798344096e1c2497ffac70aab1a6106f |     
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/7e62041dcfe661067b2fd1d5f68ca9836bca51d9 |     
+  aarch64    |            unknown             | NOK | https://autobuild.buildroot.org/results/3f5c64d199851849d76388f764a007e2055ff0cf |     
+   x86_64    |            unknown             | NOK | https://autobuild.buildroot.org/results/7dcebc3d078ee56d3b9a748b554c20e4eae4fcfe |     
+  mips64el   |            unknown             | NOK | https://autobuild.buildroot.org/results/9af5a43bc2fcc0a256a0c2f44fbdb6a01b4c72bb |     
+   x86_64    |            unknown             | NOK | https://autobuild.buildroot.org/results/ce5fd781c956dd649c2dfaef7282b279d423c6f1 |     
+    arm      |            unknown             | NOK | https://autobuild.buildroot.org/results/339613bd43ae27f288f9f7ee2c3ec09b312705aa |     
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/786f0ba34892bb3e255b37a57aff7d5251e95cb6 |     
+    arm      |            unknown             | NOK | https://autobuild.buildroot.org/results/6b80d4dcf25e37fa0683c5015a4c27759a2f2b5c |     
+  mips64el   |        valgrind-3.27.1         | NOK | https://autobuild.buildroot.org/results/92e0edc2ba0e58344de89aeb066b77d6aaa1550e | ORPH
+   x86_64    |           xen-4.22.0           | NOK | https://autobuild.buildroot.org/results/6548eba3d3ccbe5064ce8fb9242ec8ad344bdfcf |     
+  mips64el   |         xenomai-3.2.5          | NOK | https://autobuild.buildroot.org/results/3a9603355834f7ae2d2496795139764fe2ce22a2 |     
+  mips64el   |         xenomai-3.2.5          | NOK | https://autobuild.buildroot.org/results/17ce2e542a184494977637d21c5d88b284d5ccb9 |     
+    sh4a     |         xenomai-3.2.5          | NOK | https://autobuild.buildroot.org/results/d5d577c3aa380599ad8da7b3f0c2928e101e1eae |     
+powerpc64le  |          xxhash-0.8.4          | NOK | https://autobuild.buildroot.org/results/664c07ef93862f3ee0929c042adbe4b595def810 | ORPH
+  mips64el   |          xxhash-0.8.4          | NOK | https://autobuild.buildroot.org/results/a72665c5f44efbd286608ca218ed0634fd9f9a20 | ORPH
 
-diff --git a/package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch b/package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-new file mode 100644
-index 0000000000..9241f19c59
---- /dev/null
-+++ b/package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-@@ -0,0 +1,44 @@
-+From 8c4317c7b76e15aa18f0c80678179599aedaad08 Mon Sep 17 00:00:00 2001
-+From: Fiona Klute <fiona.klute@gmx.de>
-+Date: Thu, 19 Nov 2026 21:43:53 +0100
-+Subject: [PATCH] blockdev-util.c: add missing import linux/fs.h
-+
-+In Buildroot tests using toolchains with kernel headers 5.10 (glibc,
-+musl, uclibc alike) building eudev fails with:
-+
-+blockdev-util.c: In function 'blockdev_get_sector_size':
-+blockdev-util.c:199:23: error: 'BLKSSZGET' undeclared (first use in this function)
-+  199 |         if (ioctl(fd, BLKSSZGET, &ssz) < 0)
-+      |                       ^~~~~~~~~
-+blockdev-util.c:199:23: note: each undeclared identifier is reported only once for each function it appears in
-+
-+BLKSSZGET is defined in linux/fs.h. The missing import is masked if
-+linux/btrfs.h is available, because it imports linux/fs.h in
-+turn. Except with kernel headers <= 6.1 [1], where linux/btrfs.h does
-+not import linux/fs.h.
-+
-+Systemd's src/shared/blockdev-util.c imports linux/fs.h, too.
-+
-+[1] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/uapi/linux/btrfs.h?h=v6.1.192
-+
-+Upstream: https://github.com/eudev-project/eudev/commit/8c4317c7b76e15aa18f0c80678179599aedaad08.patch
-+Signed-off-by: Peter Seiderer <ps.report@gmx.net>
-+---
-+ src/udev/blockdev-util.c | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/src/udev/blockdev-util.c b/src/udev/blockdev-util.c
-+index 823b0dc5c..fc9355143 100644
-+--- a/src/udev/blockdev-util.c
-++++ b/src/udev/blockdev-util.c
-+@@ -5,6 +5,7 @@
-+ #include <fcntl.h>
-+ #include <limits.h>
-+ #include <linux/blkpg.h>
-++#include <linux/fs.h>
-+ #include <stdio.h>
-+ #include <string.h>
-+ #include <sys/ioctl.h>
-+-- 
-+2.56.1
-+
-diff --git a/package/eudev/S10udevd b/package/eudev/S10udevd
-index 8eb764f652..4dc5eb3566 100644
---- a/package/eudev/S10udevd
-+++ b/package/eudev/S10udevd
-@@ -42,7 +42,7 @@ start() {
- 	# start-stop-daemon returns before udevd listens to kernel events.
- 	# Wait for it, or the events triggered below may get lost.
- 	i=0
--	while ! udevadm control --start-exec-queue 2>/dev/null; do
-+	while ! udevadm control --ping 2>/dev/null; do
- 		i=$((i + 1))
- 		[ "$i" -lt 50 ] || break
- 		sleep 0.1
-diff --git a/package/eudev/eudev.hash b/package/eudev/eudev.hash
-index 0e24957621..58aa19b695 100644
---- a/package/eudev/eudev.hash
-+++ b/package/eudev/eudev.hash
-@@ -1,3 +1,3 @@
- # Locally calculated
--sha256  eb69809fc0d1187f2463ab2149c53aa9f42a78e59f14ebea68eae6cb6b4fc1c3  eudev-3.2.15.tar.gz
-+sha256  8fba6e4f49ea4b1938828a3c2e7cc48874816c68621386e527076b6477f5d6ef  eudev-3.3.0.tar.gz
- sha256  ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6  COPYING
-diff --git a/package/eudev/eudev.mk b/package/eudev/eudev.mk
-index 0deb0e53c6..94634f4405 100644
---- a/package/eudev/eudev.mk
-+++ b/package/eudev/eudev.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--EUDEV_VERSION = 3.2.15
-+EUDEV_VERSION = 3.3.0
- EUDEV_SITE = https://github.com/eudev-project/eudev/releases/download/v$(EUDEV_VERSION)
- EUDEV_LICENSE = GPL-2.0+ (programs), LGPL-2.1+ (libraries)
- EUDEV_LICENSE_FILES = COPYING
-@@ -14,7 +14,9 @@ EUDEV_CONF_OPTS = \
- 	--disable-manpages \
- 	--libexecdir=/lib \
- 	--enable-kmod \
--	--enable-blkid
-+	--enable-blkid \
-+	--disable-systemd-hwdb \
-+	--enable-tpm2
- 
- # eudev requires only the util-linux libraries at build time
- EUDEV_DEPENDENCIES = host-gperf host-pkgconf util-linux-libs
-@@ -79,7 +81,9 @@ HOST_EUDEV_CONF_OPTS = \
- 	--disable-manpages \
- 	--disable-rule-generator \
- 	--disable-selinux \
--	--enable-hwdb
-+	--enable-hwdb \
-+	--disable-systemd-hwdb \
-+	--disable-tpm2
- 
- define HOST_EUDEV_INSTALL_CMDS
- 	$(INSTALL) -D -m 0755 $(@D)/src/udev/udevadm \
+
+Classification of failures by reason for next
+---------------------------------------------
+
+python-remi-2022.7.27-37-g1... | 1 
+
+
+Detail of failures for next
+---------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+powerpc64le  | python-remi-2022.7.27-37-g1... | NOK | https://autobuild.buildroot.org/results/3f86560dee805fb8937a4a00b2e5497013aa721f |     
+
+
+Classification of failures by reason for 2026.08.x
+--------------------------------------------------
+
+               firewalld-2.4.3 | 1 
+          linux-5.10.254-cip72 | 1 
+                  mender-3.5.3 | 1 
+
+
+Detail of failures for 2026.08.x
+--------------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+powerpc64le  |        firewalld-2.4.3         | NOK | https://autobuild.buildroot.org/results/085ba97eb25e4c39a2ca856b94b4acfaff4139be |     
+powerpc64le  |      linux-5.10.254-cip72      | NOK | https://autobuild.buildroot.org/results/c14a14f6f0660e1743eda0d12004d5641dd68880 | ORPH
+  aarch64    |          mender-3.5.3          | NOK | https://autobuild.buildroot.org/results/a5ad757dce5c09bd14a3607bfe8e4332b3781be7 |     
+
+
+Classification of failures by reason for 2025.02.x
+--------------------------------------------------
+
+             erofs-utils-1.8.5 | 1 
+                   fwupd-2.0.4 | 1 
+                  gensio-2.5.5 | 1 
+            host-go-src-1.27.4 | 1 
+ host-softether-4.30-9700-beta | 1 
+              libmodbus-3.1.11 | 1 
+              tinyproxy-1.11.2 | 1 
+                       unknown | 1 
+               valgrind-3.24.0 | 1 
+
+
+Detail of failures for 2025.02.x
+--------------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+   x86_64    |       erofs-utils-1.8.5        | NOK | https://autobuild.buildroot.org/results/5e35aa67162bb6fa7987525d8dfd8126a313a0ed |     
+  aarch64    |          fwupd-2.0.4           | NOK | https://autobuild.buildroot.org/results/2ce93c81ca52a34f6a7952e0d4aa91d54282ff4e |     
+   arceb     |          gensio-2.5.5          | NOK | https://autobuild.buildroot.org/results/0fd017262ef9e1f2c4ac67915bd629cf85afb580 |     
+    i686     |       host-go-src-1.27.4       | NOK | https://autobuild.buildroot.org/results/b8183098754d8eea041738955ed8cd68f098566d |     
+    i686     | host-softether-4.30-9700-beta  | NOK | https://autobuild.buildroot.org/results/7abd30b8624f820f8dfe275d39de12eb3901664d |     
+    i686     |        libmodbus-3.1.11        | NOK | https://autobuild.buildroot.org/results/84ad006163c0bd5aa4222a7a74c54b06146aa7bc |     
+   arceb     |        tinyproxy-1.11.2        | NOK | https://autobuild.buildroot.org/results/7e1bd3d5727860513663d3231c3fd11fc4f6d18c | ORPH
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/32389e694ad2f11119fe075049d910838fb5a714 |     
+  mips64el   |        valgrind-3.24.0         | NOK | https://autobuild.buildroot.org/results/31dc8aca9327cf5390233dcd2512fa646abe5ae2 | ORPH
+
+
+
 -- 
-2.56.1
-
+https://autobuild.buildroot.org
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
