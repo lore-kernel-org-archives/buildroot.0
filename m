@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1DB606A322
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467A5606A332
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XpIaqci/
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Mn1QILrc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BE29A86035;
-	Fri,  4 Dec 2026 13:03:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1F9DD40E9C;
+	Fri,  4 Dec 2026 13:03:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nxE7pTITypoh; Fri,  4 Dec 2026 13:03:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E665D85FC9
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389428;
-	b=s5xtlvQVU7ogn9FYd6nkh+MODUJUf3+glclsAUjAjeOF6whsT7M+c+CxuZp2+e1kMWdn
-	 mMWubnRd+HX1z6SeA/FVsJktbWMhT5qJyQmwUOEuVsiDqljGKUqlMBH0htb7MeWW+3b9l
-	 2npV5TRrBPpyDMEPH15P46NYWlaSgVTdLM0nON9E+uYEPZuU1S06macQLUiggNLAvRoNr
-	 KamZ08B9Y/s2P2ZWepb88I7NqYT3MSUN0xJCyXtM10Sjmob/n36ygUmywtGCvYyCOdMWG
-	 mUquPnvsKr7hHxcuEQSCcEfdCGRu4dsgcWIWpZ5yET+y8lMTEQJTXFOCxijlLX+mEMg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GJdeoHMwWJb3; Fri,  4 Dec 2026 13:03:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 599D740E91
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389431;
+	b=WEifCbJ74NMT5jmhKl+Sq+DaAN8W0bbAgOxVkTQeZkRs9jt3w1KC5Le7+vFK3qchK+Ix
+	 EAZgBz9d2IwFxzReHT3gWGb9rNlNVmFX2IeL3rAJRIJT7wsfVdRTsA+wZ9bg7SvcV5boE
+	 bH2uPcHUHW4uu8nRq+15S3F3b30rSiPtFMfQN2QoHKpd2qjQRLf/X2SKP1rhUmn51weIf
+	 lN/QrDxAo0pwfZRHC3PS0L4IGQqUpKddVNBVGuebD4Tivhas++oi/wxHuHoma7zvU8b2Q
+	 mARzzJel+XrNaLup1qUM3vPyitxE+e1s3U9zjZrSS/ueH8Z9XpktfDJ0T5SYT6FSg2w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389428;
+	c=relaxed/relaxed; t=1796389431;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=6qVA69bBKm7Pyh3Ip6aLDcYFS1SJlVhet+m/KZcZ9fs=;
-	b=bAIGwgFhYTWFqJIUkHTIRc2ZpqVoco02USYjTksA5H9o5GV6NwYeVmg1lTn15uaZRcBD
-	 BzVXAJXucBV3KSpNY8V2W9Msd3T2f3w4KvAKdfCqS362vFhudaQEfFeMWBsacXTKj0vfT
-	 bbdYgDn/BtuPhDO3/mqllEsFHWXOUVnNK2jOsMB9lMhIO2bhOImZlUlwKzyzLORtTfUn/
-	 2vIHxPPfblgEcl/e4bsiHPa717J3DbnAl9/RVCS1EhvBbvqXqPZ9N8FnYMTZFWj1PuFeN
-	 c7nhEs6I2/Sfh99C9SRLgQsuU+lr/yorejTr4n75wfMPFXWYcZ9peoRa1s2V/clbCmA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=PimMwhhD4ko63K6w3TNbGOh/YXR294nPTQKheoVCdG4=;
+	b=DwAH3VG5FyKNdCfro8VcVQl3dLRBJ/Bpv8KFFngcXBX60WLbr9/kSbVW0YhTRFKZ5O5X
+	 9reVOgu9btjI3L870coHVjGYrnC6AHQEMihrJteRQ9GwXzk1YuhSVwGswyFK6ys90pIvC
+	 LQRZAHWLHnDsSbeiHEtrmUJiz/Z/Au9dqSP9Vp1acR4jaTx3PT+lMrKEPjZQEKz0GlFFs
+	 lJy1kLT18JDw2wRP+sjnYXMFYy/H8Gr4o0VQBIe4vaF4s3sOzo5mHMn3YgReVYIGnLyk4
+	 ZjUXBJPhdFHpLnN/dSkXWgApBqWZJYQIX0CHJysn/1r/ApE0QHp0zatrUtV+mVaG/jQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389428;
-	bh=6qVA69bBKm7Pyh3Ip6aLDcYFS1SJlVhet+m/KZcZ9fs=;
+	s=default; t=1796389431;
+	bh=PimMwhhD4ko63K6w3TNbGOh/YXR294nPTQKheoVCdG4=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=XpIaqci/+DGZ3kFTH/Bcbw0fzclu5cVck6FwYYv0dKOEa/4iKahllngiMYBu1B/aK
-	 xbb+UnO6EHN01qeD8sC1DYyER4vWHtC3V7gGkMlUY6OAFUmnj2MZtBCzTyJUZhu8F6
-	 y/fO6vY9wE+T2rINoMJIwWWDYx68NMgKXMw4n1CvuIL+OD4jWT6pNr3xiODp/yvt6Z
-	 HguYXGoG0QeoW3AghJ/ibx2nZ/8xvpr3aZBnWzowf8UQm81byu3op9J+1LH4FxfO+G
-	 InCSLPK3gJC3s1kwbjzwyfsJZto6jse+IJcif8Jo4h5E4EcIEYwXWArVW2fa6Hk8SZ
-	 c13Mg932tquIg==
+	b=Mn1QILrcOG0xfgn/YlyTC1c4lGHwj0pAa06GzY3fmJFmEH3AHlFA5VoMTclP09h1K
+	 dWXh+eQN6g7/7bagLIq1gUChBhfo0ojyf4zBXdLEP/F1UkuIPGh7wez7kG1PV889dZ
+	 +6DOyk0yQezrfiOTU++wr5NFshFhh/JNwRQ0U2Vuq9kdG/q+K/qlMbUUQrtj8cUE15
+	 uAh2KxbIAVSm2gQ6+5LMW0zRCK5uOyE+4m0qF8jc6Goye4NRLViVcC7Aay8QJTroxn
+	 dS3WU4V37DJlNt5v1GPXLhpEYz8asKnRECR2s+8h4qarCSmLbULfih6rcx7sKuITXN
+	 rEftXilTE0qkA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E665D85FC9;
-	Fri,  4 Dec 2026 13:03:47 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 599D740E91;
+	Fri,  4 Dec 2026 13:03:51 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 1965A120
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:47 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id E743EE0
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id F3B2840E91
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:46 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id D9A3F40E91
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EYsxATQe8zCR for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:03:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2FC0940E8F
+ id FWSzN6fxWk_U for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:03:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1428D40E8F
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com;
+ client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com
- [IPv6:2a00:1450:4864:20::336])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 2FC0940E8F
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:45 +0000 (UTC)
-Received: by mail-wm1-x336.google.com with SMTP id
- 5b1f17b1804b1-4bbcb9bccf6so15284375e9.1
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:45 -0800 (PST)
+Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com
+ [IPv6:2a00:1450:4864:20::42f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1428D40E8F
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:48 +0000 (UTC)
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58cfeso752880f8f.3
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389424; x=1796994224;
+ d=1e100.net; s=20260707; t=1796389427; x=1796994227;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=CKhN42DSUG9Xl6rnEjZUDq1834tiGwFd/4eaGU6aDtA=;
- b=DCVOCuqp8ydIFajjhVMmBU4gFaAkkoEHX3eVuS3oIwz8iouLHwEQn1mO4E7nEIv8Bz
- uQY52aw/j2XoIcZz5h8sII0yNgzL4W85cwV7YNJo7xuXK17V784aWNrmacn68+tagDz9
- T2TNu+UvOKiR+uKyyy+TBbIwKxr8v9i/yh9gxEzHjBU4CpdgYmjzkSfj8G6+cTxz5+Su
- JfORtuAgMhkLqfQ4FYZ4bdmQ+z2Nc3WvvEQbAphoAWxQh8n44/UO0v6jh8fVPu5S66MQ
- ih6dBcSgUJ+Sr5bd97/N4Gz9q1qY2oOQSoAN4q8D54CCHC+DkNG5qQy0Q0qfwxvEZEPo
- hI1Q==
-X-Gm-Message-State: APuU4Z8Yyy/FQkwPV4r7vIRmjcGbJajt4+Bb3Emm4qsRZAqtN7PjZ98Q
- BQgZSOPEkqX2k9b95LtlHhGeGITyJ77X96JUC5W4FDMusXeHXZX2r1Xd0jsX/bBy5Eesa6U95tM
- fA6rytG4=
-X-Gm-Gg: AZFdTZe5p3yArSAEXVLSVM05TMlKzdOTwQ3C+iLSnqjfBNO1hdmUJJuEkZaXT6N91mV
- TCWzBkwoS3F5qoOD0Ebcu5ehFCSrMcD0ww6JhbPqjocuk56bOQuNGuYeevzdvXjh7A5wMdu/hbc
- n81G6Sa6p8tniqE8bUwxXLXh5+SWi/6TydHLYhvot2lfBInZy3wnbiEb+vJ5CwW8SNGpJ31Ssaj
- ofMqmmFh+mCyZ/SNd1g4OTZGFJXnLCirpROaEePTraRxtUV3pkA7IGC1dW8KurpzHTsvtOt+lwh
- BhbfYkddUWyXtO6nT2Kotul8bavcE2ysiJAEWsKNqRXODC6tkmsJG8AUHt8WGriOJWHE4aDGQOx
- kWr/PNDYB2okXZuKgcHMAhYy40cW6rutWXuh5SLD7qacNpKLsz7cWEnXB/VlM0wGmgxPCdiI69a
- /JpmU9lynLvlZ+NM/Zn2LbUO7lsZmmsxEl2ydUOUuJlYSJPlkEOkUldjSCbgN+GKS7dZH/+9EON
- qI2KFV4rdKyNVwwkI8rKw+EIm6TlMgDvSEN6BD48fkBBevVnamnztQ7ySNipFWL+XNRCbrgQXgf
- prRi0leqdkJiq15mMeD5O2M9BVr28E8=
-X-Received: by 2002:a05:600c:37cd:b0:4bb:5e8c:13bc with SMTP id
- 5b1f17b1804b1-4bbeb89471bmr39755145e9.7.1796389423897; 
- Fri, 04 Dec 2026 05:03:43 -0800 (PST)
+ bh=3H+7D5FkdltYVhNItqqmTWmPvoZewCZnmeqpy2bWL5I=;
+ b=s/GxDaE65l4LSdSj3XC3At4XyMEJX2MAVlnH/UG5kUy7PifYcQVBVYMpoJBPafWNln
+ T/gcKz+qc9m28VlbYPoiaGDnkagYebQQ4P8GBXXXSCOcxwpi/LkHUw5YIN9lJI2NjsGv
+ lOd90D2efWgPb1gI6tDVhULjLU+Jlg9fH6iaJc6hIZSrgOkd1prHIkZ/+M30/42a6oEt
+ RDsi6wIJUW1OaEqa2WBkFATlT8QWYebJbAK2vYh924jMx4gfATi5XzsAzzfLYKgamM7d
+ b8nPPWxXZ/a5oz5/2PI7NxUwR/8ZU6oXeaJWFPJi+wU6owaTf4taiyXNTplJpnVp1u91
+ AyKQ==
+X-Gm-Message-State: AB4q+uGDB9t/EKowuiRzqTkGzh35oOH6GHidV2AHZ9TfqGO+HR6iQWt+
+ hZO250/kK3UVfjXWzvdKRmSI10+y64aOJx+70UwW36BQlbGQJiSAdy0n21fTV5T39CgTy3MoPGG
+ 38f4WKk0=
+X-Gm-Gg: AZFdTZcw7xxKwn8fhqWLRX9LVwES6lbEwppG+DVPfe6I3gzpvS85VqVE+F28IJqv4Od
+ K+zDYDLvqNkaOqpOBnY/7rX8q36xluw9W1No3rD9CJvpn+LQU4zJp8AOkttYGhVY98SkS8lX8Be
+ TznZJcUwPby0Vjm4SkZ5K32Rs6Ke9sMbtfSGeLZSgaQs8tswQS8DAZ/iztuenYKF9QSrjxIthbz
+ /kf2mPkLfAtMpDy+bIS2S0SrH4Dy639woYdB2Irmp2bXMKpLxnVHO8njufPCZ3jT0pRHIyACsu4
+ dZJqBIauf807LpS/y/a/yNIA988evTVUSO8WRe8bCTWO5DxszEm0XNMzBqO+xr1E4haK6VwUbyP
+ rDhfxRthP7Dn1s/jmnLuambSKGhP+zrBEcWFue70U5nhe3ovXjqnhKltIgpJuB3YKN0u3pJzyLN
+ X9U+ac5M0ttpZXQrRm5jOVhJhI0bXDmOgRG5VQyTEFqTZKSZTVg4GRw2goQxhoUF0SXW1POiX4M
+ dKWVihVjFsKmM88V8uMSAudP/uxdFYx7FJStnh/U94DyPmkJ8fVQSqmbXEkY/ChtOfTtzVCu7S/
+ jMS6ue+9s0FonVEllaLCOEBbAUO8fCQ=
+X-Received: by 2002:adf:ea86:0:b0:48d:f996:1814 with SMTP id
+ ffacd0b85a97d-4d1ec81dedfmr3336906f8f.57.1796389427076; 
+ Fri, 04 Dec 2026 05:03:47 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe00a30absm156327945e9.10.2026.12.04.05.03.43
+ ffacd0b85a97d-4d17340187dsm5589368f8f.27.2026.12.04.05.03.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:03:43 -0800 (PST)
+ Fri, 04 Dec 2026 05:03:46 -0800 (PST)
 To: buildroot@buildroot.org,
  Shubham Chakraborty <chakrabortyshubham66@gmail.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:03:40 +0100
-Message-ID: <20261204130342.1526637-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:03:44 +0100
+Message-ID: <20261204130345.1526674-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261127150716.2258686-1-chakrabortyshubham66@gmail.com>
+In-Reply-To: <20261127151133.2261076-2-chakrabortyshubham66@gmail.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] DEVELOPERS: merge duplicate Shubham
- Chakraborty entries
+Subject: Re: [Buildroot] [PATCH 2/2] DEVELOPERS: add Shubham Chakraborty for
+ lsof
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -143,40 +143,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> Commit 8ddf1d864770 ("package/zstd: add pzstd support") accidentally
-> appended a second Shubham Chakraborty block with package/zstd/ at the
-> end of the file instead of placing it in the existing block.
-> 
-> Move package/zstd/ into the existing Shubham Chakraborty entry in
-> alphabetical order and drop the duplicate trailing block.
-> 
 > Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
 
-Applied to 2026.08.x. Thanks
+Applied to 2025.02.x, 2026.08.x. Thanks
 
 > ---
->  DEVELOPERS | 4 +---
->  1 file changed, 1 insertion(+), 3 deletions(-)
+>  DEVELOPERS | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 > diff --git a/DEVELOPERS b/DEVELOPERS
-> index 59fad7f26b..f4b5ae5fad 100644
+> index 59fad7f26b..693171c62c 100644
 > --- a/DEVELOPERS
 > +++ b/DEVELOPERS
-> @@ -3128,6 +3128,7 @@ F:	package/pv/
+> @@ -3124,6 +3124,7 @@ F:	package/font-awesome/
+>  F:	package/htop/
+>  F:	package/hyperfine/
+>  F:	package/libenca/
+> +F:	package/lsof/
+>  F:	package/pv/
 >  F:	package/screenfetch/
 >  F:	package/unrar/
->  F:	package/xterm/
-> +F:	package/zstd/
->  
->  N:	Simon Dawson <spdawson@gmail.com>
->  F:	boot/at91bootstrap3/
-> @@ -3690,6 +3691,3 @@ F:	package/tinc/
->  F:	support/testing/tests/package/test_libusb_compat.py
->  F:	support/testing/tests/package/test_libusb_compat/
->  F:	support/testing/tests/package/test_quazip.py
-> -
-> -N:	Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-> -F:	package/zstd/
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
