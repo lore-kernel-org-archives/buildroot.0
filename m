@@ -2,27 +2,27 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5C7606A322
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 23:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F40B606A322
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 23:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=SVAfOB5B
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cIveWZU3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 80D8C40EDB;
-	Fri,  4 Dec 2026 23:40:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 039B440EF0;
+	Fri,  4 Dec 2026 23:52:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JgtBBY4Pi3z0; Fri,  4 Dec 2026 23:40:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 35BB240E57
+ id rU_b187WI_Qf; Fri,  4 Dec 2026 23:52:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0A39840ED9
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796427640;
-	b=g3NriCdRhuaLHjvy+Ct+OTEaQVEfNwPKgibnTSCCxHTqWSjy2Gijh8XzYJdSODXLQd4b
-	 3A57mpdxEwR6JzlwIv7qAjKaqRLPhrRGGHa/sPnuCpP09MCeuErk+8/Jp5hawNAF+GdJ7
-	 oANTsmpTi+sVb7C4M5ghx6G70IyrYuFQcXPxKoKqL39oBDHSHaYpmg/+ynZYtRgbqac7j
-	 Qx24ybHsSDUz4qde5m/THoXbxlCxnJEHLGS/uqZWvsnIO4epCi85AzqHDq4E3K7ewiWEg
-	 gWKp8yuyvrtbBy9J5wuMWWA+ru8AUGr3eNQdyRR+544rdRZZqMyZiksDiJYbOPA1nXg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796428354;
+	b=FQB3sLpntIQKPfKkGn+wiFoeZpLHGTOKdWdZron+Pn3Nl8Tsi3jIfqjn0ul/OpWZawol
+	 ODU0ipk/odb8Iil3nOqy+Ag1MFnHokRD0EPlNHDsNT1DAAGjAS5rzCQSVwteXFXLhX8kz
+	 uXnyEyfBkcGfegnU/9KRtDbeNBHEJTuFvCkU+xYlqJHaHdDQ0yGQkgXe1H9r5H+yo4lkW
+	 4r1jCiYliKLjklm4QBWRAFi7kwqCoXbEItiDjtRpI3ssNgD+GR5lG+7DCk4VhHUZfpPd8
+	 zWhDeAgc/ZZddGhUK18ewh4BhbRbEXw0zE6XNYkDvzs7mBt88wMHInTGCape+wHkAjA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796427640;
+	c=relaxed/relaxed; t=1796428354;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,73 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Transfer-Encoding:Content-Type:Errors-To:Sender;
-	bh=3kx0fQG7a/rq7MSuXUPiQQ/W+SvcIBp5XqnAXy9h/0E=;
-	b=gMWyUOEgjfpV611sX2r5JO2heNMvnZurp1yJghzX2JOUtgl1+6OWJBP+verkeY5Wcv+X
-	 7cLhFjJ5vnK1pf4IpZ8uRaKX/1kI1h9kQTZcHCVM31RU5n9AGQTslJy3YY7r3SJr1Mb3w
-	 Cymjk3F2x9XSKthhVigGZp9Cum7i1y+bMZXAl7gGS8a3DQwBgbKX5+34F3zQwSdEmP5I4
-	 J7nyoUYMYilCYd9UsWFY8gv401KoR5OgGybFWAG40A196jjIJjUTivQ5jYbMjmxiJBbd2
-	 Tt1ebegO6Wt7PJmZ/U5SLTPAMth4wanKhFwFMNYvA0+bmHRUQwois6Bgv7hEhrNG25g==
+	bh=ky8BvwI+fA2eeet/56FHDcKwKdWf3MyFokLE5PyulIs=;
+	b=LIRJX4mChNBp+1Kbb0yyQffG/bMJUNKOTQ9LMy6fo5uJtidvs70s+pBiz4SmBYlworJ2
+	 H+KUhp/V7x7KXjnWPW15pQ9wzc0Mf2i8CB2YfstmRUgbPCBvxcDFfyF2yto6coJ7wBESW
+	 LgwFPDwnKYfMZyOKqP3QxtT44S1hv4Gv7VAhSuT4CJfJqNFy+wQp754orL+LJVHtHN2Ju
+	 BV4faLd/O3UIDItMMR6ZGFYV8yafz2pKkeqgyP/uggOJ4bvTph7kldEBnK3vZyYWZrXVY
+	 JgoOScUZ/QGFoVBv+EiiNG7rLEQxXhyCGKkYyQWy4CRIIyVSm/1B51YLYyn6WuKpipg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796427640;
-	bh=3kx0fQG7a/rq7MSuXUPiQQ/W+SvcIBp5XqnAXy9h/0E=;
+	s=default; t=1796428354;
+	bh=ky8BvwI+fA2eeet/56FHDcKwKdWf3MyFokLE5PyulIs=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=SVAfOB5B7W01fjQbCenDBndhvolgpSb7gXGxTdp8HK7YHp2fhX+/3JRkrDBGG7yBs
-	 C/MBaj2shjWlHbddqn/Kp8vZZS7Cu8GYFceo38NqE9Xov/vfXiR8RPZq5Ty1MJ4g+5
-	 HCQNClMcx2LMGNxS5GnLv9b3WbP/wM9QUaw8CFopbzg9OU5EvbvLanw9GSrZlooxyf
-	 81b+dmh7ZVFdn/AF5w39cnppxsBLVls7Bimx8l1Up5DlyIbpnXKOmyDEqMhw0uunc3
-	 9Bi3ZlnIjd+7uo6Lrt7VlcN8UKu9bW8X1MAK5etMV7JaALQh4qazoCxq/ASOiWy4Jo
-	 7ohC442+qQJrw==
+	b=cIveWZU3jN86VBQ7HvjAsbRaKC7aakJhO3VdxP3nOZro/3XTYSDR8G2ErmKlBjdUw
+	 c40noAaYnYrKs4g3vlJMnj470dy9DFNXq2Zu6G3fRa+08C9hvU3N1pwuCceBJlC88a
+	 NlwQn22eve8lQ/0uijDyeRrHrTo/KIljy/dAj8hT+iFk/iP2G+r85PM//8sw43/e38
+	 bedfB0iP/qNUWOsTRe3zSdLC4rl4z20SwTuyWDsnS9kpsO03rAgW/Rc7j1SHg8i14a
+	 IqZP7pQpSR4ASDbvKdax2DTTpEtF4EcSQyttT8f/fZRqxfJwjldTbqCiBjRlBshPKC
+	 +GVMj8/H3Pnug==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 35BB240E57;
-	Fri,  4 Dec 2026 23:40:40 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 971F22C7
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 23:40:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0A39840ED9;
+	Fri,  4 Dec 2026 23:52:34 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 299862C7
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 23:52:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 7D24840C79
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 23:40:38 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 0F31640ED9
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 23:52:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xCCisa7iVMRh for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 23:40:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org E1A0C40C71
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.17.22;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id y1urCDfg5RfH for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 23:52:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7BB7640ECE
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.17.20;
  helo=mout.gmx.net; envelope-from=fiona.klute@gmx.de; receiver=<UNKNOWN> 
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E1A0C40C71
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 23:40:32 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1796427629; mf=PGZpb25hLmtsdXRlQGdteC5kZT4=;
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7BB7640ECE
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 23:52:27 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1796428345; mf=PGZpb25hLmtsdXRlQGdteC5kZT4=;
  rt=PGJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnPg==; d=gmx.de;
- s=s31663417:rsa-sha256:VhYEliEjF2s6vN6taqDZ18chJdAZ
- eZSE0W/zMV3lQXF+lc62LDEa5t5LYvKoRnbptPDzGDvj2tOeBiAnHqJ1DxV5pBja1OGQe4Y1a/k
- ZCpDnBnbvq6YKuSPSSOYGDoPbqvAPsLAiJkjST9DFjj4E6oMnwKBIGIXOym7oF25yVARvNy1fiz
- yy1x1qpzHZyE/fUtEcY53qMfrfP+qbq5aacTZ607d2Qk79+LrS2mIfDY69sdFmw9aC8STwcxii9
- UfG3V9L6R7vVNlTRXKQpNX4AZXsBkWtaPb3n5JcPBpWmQoCCScpn40trUv3uOwMhV7cWRu8DWzK
- ORToZ48ZTPwISQ==;
-Message-Instance: m=1; h=sha256: MLnCa6GcsbLt5cd1fBOySiso+mSUWZ2jjn6c5ppJN4w=:
- vGIYfwEQeJ0PovKsLVXgDpxhs3THUGkU1LBXGdYwc5A=, sha512:
- wkoqjfBMFpnD6oOF5dJ+uCGYbgUA6dSxaWoSKK9b5VWtrtqPK6JeiogHjbg7FtQH8D3NGIam17Qiq4fFLB48rQ==:
- KaRuiHspNF/lf+bIKUMFM9d+oK4ExIaVweFbckP0bkWUlDg/4Sf+P3pTKpzzECs59eKbSgRzWTpLRVkrlYR+Eg==;
+ s=s31663417:rsa-sha256:g7iLuTQGZRs2MzxoUIEqIofxceld
+ U2B+wg+0LkTlUtbe9poaqdT6uGKRmcXGXpCeqm+woxw8DG7y+s9IAfxfFWef3xGk5wwZS59m8J+
+ JFDlf0d6Mg0szyxF6cp6P3RI5N3HCWv5yVKfBTG/4e5LUAAEVlTLKXstbDfaR70Hw/X2ekzHUZO
+ XaO/F3/jV2qZ1P72MacsntAYH41sBbhGMkJzM+v3LXgF50yNmhgkgS0OKtRIpUgm4qSI/iew/th
+ dG9v34yb81sMeU1IYVuH7wEZKaCpvVEnFyfNswnscZrFk/1BNDXhqFL0lm0wc/Fb0+rMec0i2eQ
+ Wo9wQ9n35bjDJw==;
+Message-Instance: m=1; h=sha256: WgZumHxoJhz6busohn5pxl2e4yqDwVKI70JZBvs6Poo=:
+ 3CHwesJYhEclwAlpBG90ajUl8woNjFUjTQIEJVSi0S8=, sha512:
+ yMlwfDXxwm9h/qw7a3VivywdIWkeH6Y+ya1ylPsStrh6nr1liq/veM4dyzeXj/j3KlRFBCWHGF3SgPidp1BPhg==:
+ +VPyG0T4LtBljemON+eDeYM4nbocVLxn1fHaVz5D1rdS1kHTfSpXU/3PtcoiEvENvgGxd8gMKBDqc+sTZU0dWQ==;
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1N17UQ-1yaxs217O6-016y5G; Sat, 05
- Dec 2026 00:40:24 +0100
-Message-ID: <3e5937a1-85d8-43a7-9206-871b3d38e71b@gmx.de>
-Date: Sat, 5 Dec 2026 00:40:22 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MFKGP-1xfyqn3lAf-009KiC; Sat, 05
+ Dec 2026 00:52:25 +0100
+Message-ID: <235caa2b-e47e-4227-95e4-be40b0412966@gmx.de>
+Date: Sat, 5 Dec 2026 00:52:24 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Peter Seiderer <ps.report@gmx.net>, buildroot@buildroot.org
-Cc: Bernd Kuhls <bernd@kuhls.net>, Eric Le Bihan <eric.le.bihan.dev@free.fr>, 
- Norbert Lange <nolange79@gmail.com>, Sen Hastings <sen@hastings.org>
-References: <20261203214515.2242827-1-ps.report@gmx.net>
- <20261203214515.2242827-2-ps.report@gmx.net>
+To: Sam Walker <samuelrandolphwalker@gmail.com>, buildroot@buildroot.org
+Cc: =?UTF-8?Q?Ga=C3=ABl_PORTAY?= <gael.portay+rtone@gmail.com>,
+ Julien Grossholtz <julien.grossholtz@openest.io>,
+ Martin Bark <martin@barkynet.com>
+References: <20261203035154.469-1-samuelrandolphwalker@gmail.com>
 Content-Language: en-US, de-DE-1901, de-DE
 Autocrypt: addr=fiona.klute@gmx.de; keydata=
  xsFNBFrLsicBEADA7Px5KipL9zM7AVkZ6/U4QaWQyxhqim6MX88TxZ6KnqFiTSmevecEWbls
@@ -143,117 +143,117 @@ Autocrypt: addr=fiona.klute@gmx.de; keydata=
  bCn+vBDsJwD9Hcht1eVRxnIq745SQ0naL48Q3HGpKdXZpJoBQZ8bSAFhRSb3m+P4PE272rLY
  6FCkqS+UeX7RBpPkkIDoL7WS9HdvDHuQ751D56WkTnIpoF+sgW6tOEcfgFrYf3rVvh6G3B8S
  FPSOJuHYnwzMFrDNxQQKb0uS/j1s2dnlS55MouCvd5pShM5iRFzE7k3CMeS4NkhFim0=
-In-Reply-To: <20261203214515.2242827-2-ps.report@gmx.net>
-X-Provags-ID: V03:K1:NRjNG9kkBcD3OevHMPRyAGD37qnJmm6eQhWsNpuHQy/Vip1fSAu
- PuNNLEwAUdg+1WQoCylCZT7QuvkitJFQjGjq97h+0Bp57Zipq3TuOW/OX+lqmO1Iyw0cyt9
- iVzs4YQonfn4I1i+DSu+5NpOCI4lZmDGPjsp9XRrFD6aYUp9fPTaoK83u6L/ezA2f4CKRws
- NBPoZ5THiBbB/cU7zlfKg==
-UI-OutboundReport: notjunk:1;M01:P0:6KkWgjL79c0=;HVkOqXcx97Jqt08RC4zIkHTPUVT
- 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
- f/5YVP++wxTiHIAvBtBAsyuGrqjQ==
-Subject: Re: [Buildroot] [PATCH v4 2/2] package/eudev: bump version to 3.3.0
+In-Reply-To: <20261203035154.469-1-samuelrandolphwalker@gmail.com>
+X-Provags-ID: V03:K1:Hn98WXwAWi+5FbTEZQyqVtvauagJIzblCgBHlfG/TcPymm8tj06
+ NVwwQGCmE02wBERDDYlTe+7WB1A+8c16QzRxaE1mgHGrGelk3gviXeN5a1mwSxU/AyLXvwi
+ /OGLwMB7tlSe17N4V2KNbqfm1/CQ58D0xnTWF2TYHBwI3LdI952vuS0pc1JHcABYG+SwJYC
+ Wu0IpLA/VMP5+zbYEftTg==
+UI-OutboundReport: notjunk:1;M01:P0:+FT5TqrxEOs=;W8ZeTIT+pOHC6zcW/SAUKcqhudO
+ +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
+Subject: Re: [Buildroot] [PATCH RESEND] configs/raspberrypi5: install the
+ DTB overlays
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -270,184 +270,81 @@ Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 03.12.26 um 22:45 schrieb Peter Seiderer:
-> - bump version to 3.3.0 (for details see [1] and [2])
-> - disable new/optional systemd-hwdb (not needed on target/host)
-> - add '--enable-tpm2' for target and '--disable-tpm2' for host compile
-> - new group 'clock' (see [3], [4]) already moved to common udev package by
->    previous commit
-> - add upstream patch 0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
->    to fix compile with toolchains using kernel headers <= 5.10.x
-> - change sysv start script usage 'udevadm control --start-exec-queue' to
->    'udevadm control --ping'
+Am 03.12.26 um 04:51 schrieb Sam Walker:
+> Raspberry Pi 5 boards with the BCM2712 D0 stepping (2 GB boards, and
+> 4 GB and 8 GB boards of hardware revision 1.1) do not boot an image
+> built from raspberrypi5_defconfig: the kernel never mounts the root
+> filesystem.
 > 
-> [1] https://github.com/eudev-project/eudev/releases/tag/v3.3.0
-> [2] https://github.com/eudev-project/eudev/blob/v3.3.0/NEWS.md
-> [3] https://github.com/eudev-project/eudev/commit/bce05987bfea5cda8060f59159becb7de7353a46
-> [4] https://github.com/eudev-project/eudev/commit/82956a47e9191f4c1d8a8ceacaeaf1a9d7581847
+> The firmware applies overlays/bcm2712d0.dtbo on these boards, and the
+> defconfig disables BR2_PACKAGE_RPI_FIRMWARE_INSTALL_DTB_OVERLAYS, so
+> the boot partition has no overlays directory.
 > 
-> Signed-off-by: Peter Seiderer <ps.report@gmx.net>
+> Drop that line, so the option takes its default (y) and the overlays
+> are installed, as raspberrypicm5io_defconfig already does. Mention it
+> in the readme note about overlays.
+> 
+> Tested on a Raspberry Pi 5 Model B Rev 1.1 (revision c04171, 4 GB,
+> D0) with 2026.02.3. With the stock image the board does not boot. It
+> boots when overlays/overlay_map.dtb and overlays/bcm2712d0.dtbo are
+> added to the boot partition and nothing else is changed, and it does
+> not boot with overlay_map.dtb alone. A full build of this defconfig
+> with the change also boots it. Not tested on a board with the
+> earlier C1 stepping.
 
-Series applied to master, thank you! :-)
+Is this still needed? Looking at 
+https://github.com/raspberrypi/firmware/issues/2044 it seems as if there 
+was a firmware bug, and the fixed version should load a different DTB 
+for D0 stepping. The closing comment sadly doesn't have any details, so 
+I'm not sure, but at least it doesn't say the report was wrong about that.
 
-FYI, I added a note that eudev now needs glibc >= 2.34 (if building with 
-glibc) so people with old toolchains know why it won't build.
+If that fix applies, "broadcom/bcm2712-d-rpi-5-b" might need to be added 
+to BR2_LINUX_KERNEL_INTREE_DTS_NAME to actually built that DTB.
 
 Best regards,
 Fiona
 
+> Fixes: https://gitlab.com/buildroot.org/buildroot/-/issues/59
+> Signed-off-by: Sam Walker <samuelrandolphwalker@gmail.com>
 > ---
-> Changes v1 -> v2:
->   - disable systemd-hwdb
->   - add '--enable-tpm2' for target and '--disable-tpm2' for host compile
->     (as suggested by Fiona Klute)
->   - add new group 'clock' to common udev package
->     (as suggested by Fiona Klute)
+> Resend: the first copy (2026-12-02) was rejected by the list because I
+> was not subscribed yet. The patch is unchanged.
 > 
-> Changes v2 -> v3:
->   - remove existing group 'clock' from systemd
->     (as suggested by Fiona Klute)
+>   board/raspberrypi/readme.txt   | 2 ++
+>   configs/raspberrypi5_defconfig | 1 -
+>   2 files changed, 2 insertions(+), 1 deletion(-)
 > 
-> Changes v3 -> v4:
->   - split group 'clock' move to extra patch
->     (as suggested by Fiona Klute)
->   - add 0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
->     (as suggested by Fiona Klute)
->   - use 'udevadm control --ping'
->     (as suggested by Fiona Klute)
-> 
-> Notes:
->   - This version bump increases the target install size from 11.8 MB to
->     14.0 MB (according to graph-size). See following (uncomplete) list of
->     installed file size values:
-> 
->     eudev-3.2.15                        eudev-3.3.0
-> 
->     /lib/libudev.so.1.6.4  199K         /lib/libudev.so.1.7.15  339K
->     /sbin/udevd            435K         /sbin/udevd             927K
->     /usr/bin/udevadm       459K         /usr/bin/udevadm        979K
->     /lib/udev/scsi_id      139K         /lib/udev/scsi_id       275K
->     /lib/udev/cdrom_id     139K         /lib/udev/cdrom_id      271K
-> ---
->   ...util.c-add-missing-import-linux-fs.h.patch | 44 +++++++++++++++++++
->   package/eudev/S10udevd                        |  2 +-
->   package/eudev/eudev.hash                      |  2 +-
->   package/eudev/eudev.mk                        | 10 +++--
->   4 files changed, 53 insertions(+), 5 deletions(-)
->   create mode 100644 package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-> 
-> diff --git a/package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch b/package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-> new file mode 100644
-> index 0000000000..9241f19c59
-> --- /dev/null
-> +++ b/package/eudev/0001-blockdev-util.c-add-missing-import-linux-fs.h.patch
-> @@ -0,0 +1,44 @@
-> +From 8c4317c7b76e15aa18f0c80678179599aedaad08 Mon Sep 17 00:00:00 2001
-> +From: Fiona Klute <fiona.klute@gmx.de>
-> +Date: Thu, 19 Nov 2026 21:43:53 +0100
-> +Subject: [PATCH] blockdev-util.c: add missing import linux/fs.h
-> +
-> +In Buildroot tests using toolchains with kernel headers 5.10 (glibc,
-> +musl, uclibc alike) building eudev fails with:
-> +
-> +blockdev-util.c: In function 'blockdev_get_sector_size':
-> +blockdev-util.c:199:23: error: 'BLKSSZGET' undeclared (first use in this function)
-> +  199 |         if (ioctl(fd, BLKSSZGET, &ssz) < 0)
-> +      |                       ^~~~~~~~~
-> +blockdev-util.c:199:23: note: each undeclared identifier is reported only once for each function it appears in
-> +
-> +BLKSSZGET is defined in linux/fs.h. The missing import is masked if
-> +linux/btrfs.h is available, because it imports linux/fs.h in
-> +turn. Except with kernel headers <= 6.1 [1], where linux/btrfs.h does
-> +not import linux/fs.h.
-> +
-> +Systemd's src/shared/blockdev-util.c imports linux/fs.h, too.
-> +
-> +[1] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/uapi/linux/btrfs.h?h=v6.1.192
-> +
-> +Upstream: https://github.com/eudev-project/eudev/commit/8c4317c7b76e15aa18f0c80678179599aedaad08.patch
-> +Signed-off-by: Peter Seiderer <ps.report@gmx.net>
-> +---
-> + src/udev/blockdev-util.c | 1 +
-> + 1 file changed, 1 insertion(+)
-> +
-> +diff --git a/src/udev/blockdev-util.c b/src/udev/blockdev-util.c
-> +index 823b0dc5c..fc9355143 100644
-> +--- a/src/udev/blockdev-util.c
-> ++++ b/src/udev/blockdev-util.c
-> +@@ -5,6 +5,7 @@
-> + #include <fcntl.h>
-> + #include <limits.h>
-> + #include <linux/blkpg.h>
-> ++#include <linux/fs.h>
-> + #include <stdio.h>
-> + #include <string.h>
-> + #include <sys/ioctl.h>
-> +--
-> +2.56.1
-> +
-> diff --git a/package/eudev/S10udevd b/package/eudev/S10udevd
-> index 8eb764f652..4dc5eb3566 100644
-> --- a/package/eudev/S10udevd
-> +++ b/package/eudev/S10udevd
-> @@ -42,7 +42,7 @@ start() {
->   	# start-stop-daemon returns before udevd listens to kernel events.
->   	# Wait for it, or the events triggered below may get lost.
->   	i=0
-> -	while ! udevadm control --start-exec-queue 2>/dev/null; do
-> +	while ! udevadm control --ping 2>/dev/null; do
->   		i=$((i + 1))
->   		[ "$i" -lt 50 ] || break
->   		sleep 0.1
-> diff --git a/package/eudev/eudev.hash b/package/eudev/eudev.hash
-> index 0e24957621..58aa19b695 100644
-> --- a/package/eudev/eudev.hash
-> +++ b/package/eudev/eudev.hash
-> @@ -1,3 +1,3 @@
->   # Locally calculated
-> -sha256  eb69809fc0d1187f2463ab2149c53aa9f42a78e59f14ebea68eae6cb6b4fc1c3  eudev-3.2.15.tar.gz
-> +sha256  8fba6e4f49ea4b1938828a3c2e7cc48874816c68621386e527076b6477f5d6ef  eudev-3.3.0.tar.gz
->   sha256  ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6  COPYING
-> diff --git a/package/eudev/eudev.mk b/package/eudev/eudev.mk
-> index 0deb0e53c6..94634f4405 100644
-> --- a/package/eudev/eudev.mk
-> +++ b/package/eudev/eudev.mk
-> @@ -4,7 +4,7 @@
->   #
->   ################################################################################
+> diff --git a/board/raspberrypi/readme.txt b/board/raspberrypi/readme.txt
+> index 8e1009f254..d6a7efe3e5 100644
+> --- a/board/raspberrypi/readme.txt
+> +++ b/board/raspberrypi/readme.txt
+> @@ -165,6 +165,8 @@ After building, you should obtain this tree:
+>       and 4s) use the miniuart-bt overlay to enable UART0 for the serial console;
+>       the Bluetooth uses the mini-UART instead. Alternative would be to disable
+>       the serial console in cmdline.txt and /etc/inittab.
+> +    The Raspberry Pi 5 installs them because boards with the BCM2712 D0
+> +    stepping need the bcm2712d0 overlay to boot.
 >   
-> -EUDEV_VERSION = 3.2.15
-> +EUDEV_VERSION = 3.3.0
->   EUDEV_SITE = https://github.com/eudev-project/eudev/releases/download/v$(EUDEV_VERSION)
->   EUDEV_LICENSE = GPL-2.0+ (programs), LGPL-2.1+ (libraries)
->   EUDEV_LICENSE_FILES = COPYING
-> @@ -14,7 +14,9 @@ EUDEV_CONF_OPTS = \
->   	--disable-manpages \
->   	--libexecdir=/lib \
->   	--enable-kmod \
-> -	--enable-blkid
-> +	--enable-blkid \
-> +	--disable-systemd-hwdb \
-> +	--enable-tpm2
->   
->   # eudev requires only the util-linux libraries at build time
->   EUDEV_DEPENDENCIES = host-gperf host-pkgconf util-linux-libs
-> @@ -79,7 +81,9 @@ HOST_EUDEV_CONF_OPTS = \
->   	--disable-manpages \
->   	--disable-rule-generator \
->   	--disable-selinux \
-> -	--enable-hwdb
-> +	--enable-hwdb \
-> +	--disable-systemd-hwdb \
-> +	--disable-tpm2
->   
->   define HOST_EUDEV_INSTALL_CMDS
->   	$(INSTALL) -D -m 0755 $(@D)/src/udev/udevadm \
+>   How to write the SD card
+>   ========================
+> diff --git a/configs/raspberrypi5_defconfig b/configs/raspberrypi5_defconfig
+> index 6043db67da..564d08fe8a 100644
+> --- a/configs/raspberrypi5_defconfig
+> +++ b/configs/raspberrypi5_defconfig
+> @@ -20,7 +20,6 @@ BR2_PACKAGE_XZ=y
+>   BR2_PACKAGE_RPI_FIRMWARE=y
+>   BR2_PACKAGE_RPI_FIRMWARE_CONFIG_FILE="board/raspberrypi5/config_5.txt"
+>   BR2_PACKAGE_RPI_FIRMWARE_CMDLINE_FILE="board/raspberrypi5/cmdline_5.txt"
+> -# BR2_PACKAGE_RPI_FIRMWARE_INSTALL_DTB_OVERLAYS is not set
+>   BR2_PACKAGE_KMOD=y
+>   BR2_PACKAGE_KMOD_TOOLS=y
+>   BR2_TARGET_ROOTFS_EXT2=y
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
