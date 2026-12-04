@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E12606A330
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3493F606A336
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BrgulZE1
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PxYAfyRH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D785161CB3;
-	Fri,  4 Dec 2026 13:04:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 143D886230;
+	Fri,  4 Dec 2026 13:04:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1mZ4uNPjjAlY; Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AD3456064A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389450;
-	b=Kwsac+ggmF2AtWv4WBO7Y+tPygVznZ59mthP6TJMDR2RgvBEiYppTbZOudFuFL81pDNB
-	 3SFIJ4frLhfRBgJEY3wVOz/6c39Ui/o3nvlmtnJx8qMbW2dH1jhjJGZL29N97n9S3sUfI
-	 PWdTYdWjBpcDWatFNmW8oI+ZNA0vJlWQcbSrmj47jZwahuTl8wLu48TG9H/lBoSKArl0d
-	 /c04r3bEmMnkSlcFNlzPK9S/SlrMvgwXoDSyz+2AeyI2Esm/9x0Ni1YmbY9oi8WIRv3v2
-	 QoVnrThzaOkNle+24hRsw0/DjhaTgkyU23hi63yvIOG72e8e/rOV6Mcd/Z24Ii4tvgQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QjVeJ3ZbvsAi; Fri,  4 Dec 2026 13:04:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0378685E90
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389453;
+	b=fesoLfIAuys83En8qW0YpbGFEfSpMSAa+8s7jByRygOuBIWqWJTaMPcVdypSyQpDrTQw
+	 fzLcjULAmDcJ87dTXcsH0roHVw3ApE0TMg5QvqwTTdhSUFTzxP++JyAlDcNCX/pDlnCYg
+	 6Aq0z49nTW0cxP7IxzTmuBz2NrdaJSTSzXHyCRki5QApEoR+S9GWXLg8FTOWRzniOvaao
+	 XALaHyLvUDudtQ+PIo2QaH8LlnVuX6seSLKrnO7ryR+FFDjkqk4HY9lQaWSBRqhU1e7my
+	 jdbENOdba1McpkJ8BW6d0rdnyn2OML91qZs888SxwdFrdj5WqWnjFM6ly0rS+57pPEw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389450;
+	c=relaxed/relaxed; t=1796389453;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=5zuu5G2jvG6sTyMza8H3hXJOla4ZqRt+OvAmGR1IItM=;
-	b=HMZe+FsA4TLxuwv1waBlidT7fvgTeR5mWq2rwxjnaa5OU6qziyz1VLpdTHWdhx2wYS5N
-	 zXPjvKqiBFnytu3Au6rH/sT2f0hC/VcLGq8MHFpNmpnPhV/M6Sl+by3U9dbp9RLmHJL5N
-	 tqbii5SyFm6Pbt5wcuWoETeW1e6ht1E3HM3+R8A3tr/6JtvJulxnGEo+wPLSJdsMEZUEz
-	 oTnasjJRgwhDKSaoI60o3E+V/Iko23lbfAL+zDyH3Qsl6yBQ8JbJ2Y6Kr4uSG8DOnUnBN
-	 OfBi0E6xYhBnXNJmgIyl21Qdo/9mYYGRAl9HDNPUHbcuI/sIoZQDMAdPwtsvujaBL+Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=A78Sxx+Z1s/DMN1YKjdXHgMUfxZ62O5S4eNuDmPpHgM=;
+	b=STzQa67eDaJk5vEFb0c9ubfq7g0wUX1HBIL5nGoSqsnyVjXV+JUgSFFV8u6h0msOEXNM
+	 OlHJ4AMWSx017N8n5Sx4Gi2FiQn3f/2/xWRxTEDqW+7vwoqjLwFQZQv5ZsEdX61TZTZka
+	 2VPoasXe6/tws8gLVmf4I9a5jc8abMNUJYtL8uRuJau6N+2IkgIjKaYBIGfbUitCa0g1y
+	 WIB0HzmpK9DsQ9pL1wjR+HAB5pHJmkH6IdrclggTb5BFKa2hqw8A1u9FQW6Xzg9TRUQ1b
+	 2x7/0WZow3ZaaKEAJV7rQKU+G/KwwkQR/hwE17kilIBosam8B5680gDABASGx25aYUQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389450;
-	bh=5zuu5G2jvG6sTyMza8H3hXJOla4ZqRt+OvAmGR1IItM=;
+	s=default; t=1796389453;
+	bh=A78Sxx+Z1s/DMN1YKjdXHgMUfxZ62O5S4eNuDmPpHgM=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=BrgulZE1HbtdSkUKctDzPuh1A9nK6KBnBWpUk1ioB+V030X1AYPTvGF7bGVlwByrw
-	 zTjyWZmDoHznopx070Sg9v2DQXOlugGU9RCRiJj8gCBhRNiw1Ewp44XliqVh9OP077
-	 deh5UscOEwC1bJxSR/Hcx/wp97quykcTdDJoulPnk1pG+kyNrJtbdN9ia6ufJ0vLam
-	 8H+ZIbFzBky25vH1VR7mPlcnSOrFz93i9hPKKct8VfdBcCWngJSS2QpYuHSUjJ45en
-	 xvshSNpkk01P+9Jb8/mLmGY/k5WtmM3Th3J1MHMgr1Xkf0Tj2MsPXWnHmv7jgCF3vR
-	 Emyadu/LaSy4Q==
+	b=PxYAfyRHiCFCkjg8/a1gJmzQmB5nFRj+ON7aIOTe+av7wkt/VCBwqPwcXVCrhBKsM
+	 lHOnnA3pBY4Tr54Ol2Qi9mRPq5nFW6IOFq6znL4lI2yXCWpnmWN8v9a93FbkPjKN01
+	 nM5al+c1Z68Y7tuRoCQH4ae4wqM2IbIWEMqKcrWo3JLSaUh7dJB9ki2CCAvLDptLez
+	 pNXw0gddiuCvONex08iq802qcZB27tRY4P1O4r+M6O+b196CBTNHCnDZUHem8EHiYK
+	 ctMs5KW4obZw67Osuq37yI7ZrAgNOBR3mR442BJ2hfwGglbm+JjM/wMlT6y53pIPRS
+	 9+s+X4L2uWUjw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AD3456064A;
-	Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 29D73120
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0378685E90;
+	Fri,  4 Dec 2026 13:04:13 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 434B8120
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 0FFF161C7C
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:08 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 21AB6404C9
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OI_70J1476ez for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:04:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C536761C42
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LwjeRyWbhfAv for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:04:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 05CE34047B
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42e; helo=mail-wr1-x42e.google.com;
+ client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wr1-x42e.google.com (mail-wr1-x42e.google.com
- [IPv6:2a00:1450:4864:20::42e])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C536761C42
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:06 +0000 (UTC)
-Received: by mail-wr1-x42e.google.com with SMTP id
- ffacd0b85a97d-4ac109a8a12so555705f8f.3
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:04:06 -0800 (PST)
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com
+ [IPv6:2a00:1450:4864:20::330])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 05CE34047B
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
+Received: by mail-wm1-x330.google.com with SMTP id
+ 5b1f17b1804b1-4b79502c27aso8013515e9.1
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:04:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389445; x=1796994245;
+ d=1e100.net; s=20260707; t=1796389449; x=1796994249;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=iSrdHIOAyyq+M5R1nhw9RROoTagwXlpwgWtptdjhQ/Q=;
- b=1UJBHGwiQ35WakKFM03W7yLrn7BWNb7GUVztBeM1eFtPUqpsh+7nlR7M2SqIMzVdk5
- r2oRG64WNvkaB93agc9CjhPgY0AsbejcI5VxN4r+tRhf5RxF3AHX2lDTNtCLDNaLp9O8
- 2rsB5vEyzjlUD11fjK92AGk2252WvZOlMTrTlyt6WIHjubBR9lwwtD4799uST3oxcQE4
- 2T8d4ihxcRnV1DKbq5GC0gfk96DAqVBXPlRoNXsA14B8VNIELzvlHnGf47g1ZvjmrdjA
- IUgTk7pXU6F4zFPOJ/GlET14c7TtGmovaOCwYMsakWQaU5EJGlqoHz4hLFa5mPRTKprL
- IIVg==
-X-Gm-Message-State: APuU4Z8a0bP7f8E7I4VRwQBSs2PBJXgoQaqkYKIrLpdN0eNEMMHMSjE7
- hhMzhnTvHP7ELaHmRd0Ww93njsLxyY1DWzyglyZTvUdSbhlS76QPjPnliOceuNj9fvk4N6DzWzh
- 7PuCe8xI=
-X-Gm-Gg: AZFdTZeWgkFxy27Zfzz/G/MA5XpGmgRjXOsXcG7vaUDBeL7hhgXK3LM6HX1U9wAmANq
- pngN9pDlSLUyWKBpiC2yMQuz6EIWE7qm36UHhqeyfcOwXBd+YbD4bnUINWJ3AtCSJk78KHZ78H/
- BTB+EYJpBecFD/0O2aRDqGyxQlUin089YwjwK9Oyj+Mx1LESQ7VBsBdzy073Ws5yd7yu8NtBEKL
- tHDPORYksAtImMWfBSII+mLPXIwWX3u4avNjyanDxIlwpWYaRD2pSf8pwusNtP+/YXYwzVlDK28
- 4owwCZpLPm87PRkihvWdYlaFR7hx0NXmJloTxhBIz8zVix37JsDAVT1UWeQyf34aaD8AE08CdUW
- LSxCtuwcf3BasbZ3RkjUX+t+T2Y6sDJ1CTBydbGD2I/i3CZYKb9dBAH7eDI4a8o4nxldvM0JoBo
- qxcbyrgfANl5LnvEDMxhgRbXYaL2rEnOMJSZz0yjEvE9NoKV/YOkNc/re5vD/z2gFG2mCzlVD+6
- voVlnV8/aT9NB17YuPwjK7wQkBTIZJ+1Y2rm2xD3bxTVUgnze2Tt2vrpmrGuN0ISem2cEgMJgvO
- Avamc2bZex2RpHPi0BncSDrATFkehNA=
-X-Received: by 2002:a05:6000:4710:b0:4a7:ed95:7c95 with SMTP id
- ffacd0b85a97d-4d1eb7d82d2mr4194474f8f.51.1796389444872; 
- Fri, 04 Dec 2026 05:04:04 -0800 (PST)
+ bh=bnHtelGbFdxhpK5UlrpYzX8cGZF0wXlQBiq5VIoL+xc=;
+ b=bzPqi/S6RJnk+IZ11b5yLkxsVDzRZAMDwS6dcI8lkBOu9wG85W+fpDxisY3DukQ/KA
+ UM0EMJWZ56RkWYnS7i4YpfGCKwLZlPnVk/dsLay6Q5BLLpmsBWXxU91a+wBCLuBdNra5
+ NAB1GgnoNI45w1OtNt5r6XUC2n6LqaLwoSWRjJOSiyB1YjMm+Y3TAgeNGwkvLEyp8+6Z
+ Ycem6yFUbwmKdK5ayAzKSjkvmrn5jvgdYb3AHAIYOl/v86ZP92LUDfpAms5cb9LXL8vu
+ maNLUKVlqlXOLMqqhkfvQ47fXEZqpk6qe0y6bzY2iLx7H/w/VEdhgQXuXT2qLt9UKKn8
+ tPTg==
+X-Gm-Message-State: APuU4Z+uiyE9dMX2CeLJrDc7rrF/schhv+/dIIe70OOxrz+q9STgMh+G
+ L8UPxGXMClszos+WBSWrAi/reO5q3IkeYSmLn8/69bqoanPg8QoqB2kfnIMA1VJMWkEvbTIhBu9
+ 3SzraDso=
+X-Gm-Gg: AZFdTZdKAlFLxwHYnMhIjhQRv4P6t5VY8nD/yYb2n2oaSO0RL3w2dXw09sWPlV9+iGo
+ pGcdtUjXXfwA9Pn4dtM/Z0i/qidhzW/heOUo5+rRYHPRnitdOz+4b8cl3Ufh7o4KTu4E44RnWcC
+ FO3EWUWNyj5svianYV0A/1oX78TriuOXfB4DtsG2s3T6gIliLRgsTxkepDuhVRjDilUOBZ4BZJ9
+ /MpnoP1YY6yC0cG8z/iQbhlSmy0nx9GCHkJQ4vLUpvTMPhFdoazvzXGrMOsZ7hJ9JQflOFw9Bh/
+ jjCeP643HqOfKRGIhw9j/j3Ndf3TpN+80TtqAwljgM/sQHNO7vu0UNURELp2hSsPnCUsLMByKKY
+ fyvRqR99J5sWUXuqpXWbD9Docsbp0UBplB2ZKs7fGdUwzzZ8O8sktfUgWWAKfv6ygg8BFGq4+cQ
+ dU/aqTrcXKxht7u1xoS33+uF06ZDefu5xzFnufvD6wtZfWjowX/uMLSekxDKA423vbuEYhHd9tc
+ oT0aqRRTVI6qsaFAzZaoHpWD1QYXSkQgADnaEN9Ok0gWP/nklHbYRa9wgqC2mbkkKg9xE/dgNzZ
+ yDbpGhSoCtpNFQxNepMBEhjplWBUb0Q=
+X-Received: by 2002:a05:600c:628b:b0:4ba:493b:3401 with SMTP id
+ 5b1f17b1804b1-4bbeb8bd811mr34591165e9.9.1796389449034; 
+ Fri, 04 Dec 2026 05:04:09 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1723b8ab8sm5249879f8f.20.2026.12.04.05.04.04
+ 5b1f17b1804b1-4bbea2d6aa8sm44159215e9.15.2026.12.04.05.04.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:04:04 -0800 (PST)
-To: buildroot@buildroot.org,
-	Thomas Perale <thomas.perale@mind.be>
+ Fri, 04 Dec 2026 05:04:08 -0800 (PST)
+To: buildroot@buildroot.org, Bram Vlerick <bram.vlerick@openpixelsystems.org>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:04:01 +0100
-Message-ID: <20261204130403.1526848-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:04:05 +0100
+Message-ID: <20261204130406.1526877-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261130130420.222096-1-thomas.perale@mind.be>
+In-Reply-To: <20261202-firewalld-drop-conflicting-patch-v1-1-e357ef5e1005@openpixelsystems.org>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH 2025.02.x 1/1] package/wireshark: security
- bump to version 4.4.20
+Subject: Re: [Buildroot] [PATCH 2026.08.x] package/firewalld: drop fix
+ policy patch
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -135,93 +134,95 @@ Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> Fixes the following security issues:
+> The 2026.08.x branch includes v2.4.3 of firewalld, applying
+> 0001-fix-policy-use-PK_ACTION_CONFIG-for-set-ZoneSettings.patch
+> to this version results in the following error:
 > 
-> - wnpa-sec-2026-111 RTSE protocol dissector crash. Issue 21585. CVE-2026-130469.
-> - wnpa-sec-2026-112 NBAP protocol dissector crash. Issue 21630, Issue 21632. CVE-2026-130468.
-> - wnpa-sec-2026-114 ERF file parser crash. Issue 21635. CVE-2026-130466.
-> - wnpa-sec-2026-115 Ascend file parser large loop. CVE-2026-130465.
-> - wnpa-sec-2026-116 MsgPack and NNTP protocol dissector crashes. Issue 21746. CVE-2026-130464.
-> - wnpa-sec-2026-117 Android Logcat file parser crash. Issue 21639. CVE-2026-130463.
-> - wnpa-sec-2026-118 Multiple protocol dissector and file parser hangs. Issue 21747. CVE-2026-130462.
-> - wnpa-sec-2026-119 IEEE 1609.2 protocol dissector crash. Issue 21640. CVE-2026-130461.
-> - wnpa-sec-2026-120 Multiple protocol dissector crashes. Issue 21749. CVE-2026-130460.
-> - wnpa-sec-2026-121 Tektronix K12xx file parser large loop. CVE-2026-130459.
-> - wnpa-sec-2026-122 IrDA protocol dissector crash. Issue 21658. CVE-2026-130458.
-> - wnpa-sec-2026-123 Matter protocol dissector crash. Issue 21675. CVE-2026-130457.
-> - wnpa-sec-2026-124 ERF file parser crash. Issue 21682. CVE-2026-130456.
-> - wnpa-sec-2026-125 Kafka protocol dissector infinite loop. Issue 21684. CVE-2026-130455.
-> - wnpa-sec-2026-126 IEEE 1905 protocol dissector crash. Issue 21683. CVE-2026-130454.
-> - wnpa-sec-2026-127 OpenWire protocol dissector crash. Issue 21676. CVE-2026-130453.
-> - wnpa-sec-2026-129 Multiple protocol dissector infinite loops. Issue 21752. CVE-2026-130451.
-> - wnpa-sec-2026-130 Multiple protocol dissector crashes. Issue 21753. CVE-2026-130450.
-> - wnpa-sec-2026-131 TLS protocol dissector memory leak. Issue 21693. CVE-2026-130449.
-> - wnpa-sec-2026-132 Exported PDU protocol dissector crash. Issue 21695. CVE-2026-130448.
-> - wnpa-sec-2026-133 Exported PDU protocol dissector crash. Issue 21702. CVE-2026-130447.
-> - wnpa-sec-2026-134 ACN protocol dissector crash. Issue 21754. CVE-2026-130446.
-> - wnpa-sec-2026-135 Multiple protocol dissector crashes and infinite loops, and memory leaks. Issue 21755. CVE-2026-130445.
-> - wnpa-sec-2026-136 Multiple protocol dissector crashes. Issue 21757. CVE-2026-130442.
-> - wnpa-sec-2026-137 Multiple protocol dissector crashes. Issue 21758. CVE-2026-130443.
-> - wnpa-sec-2026-138 Multiple protocol dissector crashes. Issue 21759. CVE-2026-130440.
-> - wnpa-sec-2026-139 Multiple protocol dissector crashes. Issue 21760. CVE-2026-130439.
-> - wnpa-sec-2026-140 Dissection engine crash. Issue 21726. CVE-2026-130441.
-> - wnpa-sec-2026-141 Multiple protocol dissector crashes. Issue 21762. CVE-2026-130438.
-> - wnpa-sec-2026-142 PROFINET protocol dissector crash. Issue 21745. CVE-2026-130444.
-> - wnpa-sec-2026-143 Multiple protocol dissector crashes. Issue 21763. CVE-2026-130437.
-> - wnpa-sec-2026-144 Multiple protocol dissector memory leaks. Issue 21764. CVE-2026-130436.
-> - wnpa-sec-2026-146 Protocol dissector crashes. Issue 21768. CVE-2026-130434.
-> - wnpa-sec-2026-147 SCTP protocol dissector heap disclosure. Issue 21712.
-> - wnpa-sec-2026-148 iLBC audio codec crash. Issue 21779.
-> - wnpa-sec-2026-149 AMR audio codec crash. Issue 21772.
+>   >>> firewalld 2.4.3 Patching
+>   Applying 0001-fix-policy-use-PK_ACTION_CONFIG-for-set-ZoneSettings.patch using patch:
+>   patching file src/firewall/server/firewalld.py
+>   Hunk #1 FAILED at 946.
+>   Hunk #2 FAILED at 970.
+>   2 out of 2 hunks FAILED -- saving rejects to file src/firewall/server/firewalld.py.rej
 > 
-> For release note, see:
-> https://www.wireshark.org/docs/relnotes/wireshark-4.4.20.html
+> Release v2.4.3 of firewalld already includes commit
+> 8cb2dedc0ec7 ("fix(policy): use PK_ACTION_CONFIG for set{ZoneSettings2,PolicySettings}")
+> which fixes CVE2026-4948.
 > 
-> (alternative to commit 0ef30085a250786b9747a80d1c929f1c00b08026)
-> Signed-off-by: Thomas Perale <thomas.perale@mind.be>
+> Therefor, this patch can be safely dropped.
+> 
+> Signed-off-by: Bram Vlerick <bram.vlerick@openpixelsystems.org>
 
-Applied to 2025.02.x, 2026.08.x. Thanks
+Applied to 2026.08.x. Thanks
 
 > ---
->  package/wireshark/wireshark.hash | 6 +++---
->  package/wireshark/wireshark.mk   | 2 +-
->  2 files changed, 4 insertions(+), 4 deletions(-)
+>  ...use-PK_ACTION_CONFIG-for-set-ZoneSettings.patch | 41 ----------------------
+>  1 file changed, 41 deletions(-)
 > 
-> diff --git a/package/wireshark/wireshark.hash b/package/wireshark/wireshark.hash
-> index b17f4bcf17..4b59e30674 100644
-> --- a/package/wireshark/wireshark.hash
-> +++ b/package/wireshark/wireshark.hash
-> @@ -1,6 +1,6 @@
-> -# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.4.19.txt
-> -sha1  46c2805407197048d90dc7eac9f0a4a19d13815a  wireshark-4.4.19.tar.xz
-> -sha256  0499dddc0aeea500bc65196714e1e01097742efbc479a2d67a9a8b5dd57d6d04  wireshark-4.4.19.tar.xz
-> +# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.4.20.txt
-> +sha1  abe99d7634885b4fc5fdff59727325f5ea5db2f9  wireshark-4.4.20.tar.xz
-> +sha256  4965dbf1a9565ce1e38114fc1d286beee7faacc9a566fd12d8d951448f16c8dc  wireshark-4.4.20.tar.xz
->  
->  # Locally calculated
->  sha256  edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  COPYING
-> diff --git a/package/wireshark/wireshark.mk b/package/wireshark/wireshark.mk
-> index c394f85beb..9773d0b919 100644
-> --- a/package/wireshark/wireshark.mk
-> +++ b/package/wireshark/wireshark.mk
-> @@ -4,7 +4,7 @@
->  #
->  ################################################################################
->  
-> -WIRESHARK_VERSION = 4.4.19
-> +WIRESHARK_VERSION = 4.4.20
->  WIRESHARK_SOURCE = wireshark-$(WIRESHARK_VERSION).tar.xz
->  WIRESHARK_SITE = https://www.wireshark.org/download/src/all-versions
->  WIRESHARK_LICENSE = wireshark license
+> 
+> ---
+> base-commit: 565415bba5810f1cd73743574de521a7e2e9cf49
+> change-id: 20261202-firewalld-drop-conflicting-patch-a814ea7e409a
+> 
+> Best regards,
+> --  
+> Bram Vlerick <bram.vlerick@openpixelsystems.org>
+> 
+> diff --git a/package/firewalld/0001-fix-policy-use-PK_ACTION_CONFIG-for-set-ZoneSettings.patch b/package/firewalld/0001-fix-policy-use-PK_ACTION_CONFIG-for-set-ZoneSettings.patch
+> deleted file mode 100644
+> index b875e69903..0000000000
+> --- a/package/firewalld/0001-fix-policy-use-PK_ACTION_CONFIG-for-set-ZoneSettings.patch
+> +++ /dev/null
+> @@ -1,41 +0,0 @@
+> -From 511a305c504e4c0928eda670598528309da3436d Mon Sep 17 00:00:00 2001
+> -From: Sizhe Zhao <prc.zhao@outlook.com>
+> -Date: Tue, 31 Mar 2026 20:46:50 +0800
+> -Subject: [PATCH] fix(policy): use PK_ACTION_CONFIG for
+> - set{ZoneSettings2,PolicySettings}
+> -
+> -Reference: https://access.redhat.com/security/cve/cve-2026-4948
+> -
+> -Upstream: https://github.com/firewalld/firewalld/commit/5fb3914ad830feff6cb2b0670457c60a323c6c6c
+> -CVE: CVE-2026-4948
+> -[Joachim: backport to 2.0.2]
+> -Signed-off-by: Joachim Wiberg <troglobit@gmail.com>
+> ----
+> - src/firewall/server/firewalld.py | 4 ++--
+> - 1 file changed, 2 insertions(+), 2 deletions(-)
+> -
+> -diff --git a/src/firewall/server/firewalld.py b/src/firewall/server/firewalld.py
+> -index be53fbab..ceaa4322 100644
+> ---- a/src/firewall/server/firewalld.py
+> -+++ b/src/firewall/server/firewalld.py
+> -@@ -946,7 +946,7 @@ class FirewallD(DbusServiceObject):
+> -         log.debug1("getZoneSettings2(%s)", zone)
+> -         return self.fw.zone.get_config_with_settings_dict(zone)
+> - 
+> --    @dbus_polkit_require_auth(config.dbus.PK_ACTION_CONFIG_INFO)
+> -+    @dbus_polkit_require_auth(config.dbus.PK_ACTION_CONFIG)
+> -     @dbus_service_method(config.dbus.DBUS_INTERFACE_ZONE, in_signature='sa{sv}')
+> -     @dbus_handle_exceptions
+> -     def setZoneSettings2(self, zone, settings, sender=None):
+> -@@ -970,7 +970,7 @@ class FirewallD(DbusServiceObject):
+> -         log.debug1("policy.getPolicySettings(%s)", policy)
+> -         return self.fw.policy.get_config_with_settings_dict(policy)
+> - 
+> --    @dbus_polkit_require_auth(config.dbus.PK_ACTION_CONFIG_INFO)
+> -+    @dbus_polkit_require_auth(config.dbus.PK_ACTION_CONFIG)
+> -     @dbus_service_method(config.dbus.DBUS_INTERFACE_POLICY, in_signature='sa{sv}')
+> -     @dbus_handle_exceptions
+> -     def setPolicySettings(self, policy, settings, sender=None):
+> --- 
+> -2.43.0
+> -
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
