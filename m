@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85830606A32C
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6FEA606A322
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=E/aa7YIP
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LbEeoJTD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6208F40E7E;
-	Fri,  4 Dec 2026 13:03:04 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B17A4608B1;
+	Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VBYl8WaMpgjR; Fri,  4 Dec 2026 13:03:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7E9EF40E80
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389383;
-	b=CfQZN9n13Q9vXnZUIFK1+qFj8EMLmPxwS1z5fsHjz423FxnhmUk9udiXtZLfadLdb8OG
-	 C9gDEng5WLfXbkNJq81PDQUwfrEGDxlht2+IDDcoy5fPh+vtHMwEOGOjGAnt0QYCoKPCq
-	 Fdzs+J2i3bxbsAdtyLN6HDYrLrE3z1FPOn947J6bkYo3htIY8QCCcGVyHdhEZeRe4ikba
-	 G0O17kqlxCYFeiaV+jCnig574Ar4bJK4szzwLTUyOm99iqG9PiUb0a4G9uZvnSzzrei4w
-	 AfnN0INAkXR+Q/tsSY1CHmmS8ptWC03kMJ49SAiR5p2/t1My0u3A9GUmvRf3uQLtL2Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TJKYSrBPM6G5; Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CFA17616B0
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389386;
+	b=a9a1iaA+lle9Pu0tRmkLx4NtyTy91cs4Sik8mt/cB9irRsEEi/0lfdji6UMCWcbRWmHW
+	 Uf7ZiUvYI20FKsLi1Ix0APbdnxLbWI1Tg3TsAkDt4PbvpLcFArageS0+dRLOKX3aSl2nH
+	 doS1lvstufgKqaNGIab5oRw0wV02XtuIilZtkb6v/kq+omhiC+FsPt6rTKkP/9hVSyZ8u
+	 +DolcxBBGWEmY4ZN9/+HgnqR+LBfnTo6CiuMG1qfA8951kpahGzP9ZmPhFbpjmTecxhZG
+	 PCKnPTlCdmHW9mFGmjOs8Wb8itXEPpm4WznT6tGonORaooQLwQ2lp4o3iozafndTsEg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389383;
+	c=relaxed/relaxed; t=1796389386;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=OPHxwKn16VpoOqiu5CjmxuUdxX0TJM5+JKgZYq2lbfs=;
-	b=LVysyho14b0ztdncj4Fh+GaMopcWQfrLUXA104ehDfUNLPOD8CEHoe3Y3roxqdq/G1TW
-	 NasyYkLFmUMJaval0iq+n3wo3byHiFP2HhvMIsctOD5cBcBLS83pFK+ysxxvsTIBFPg2Z
-	 ni7hp+nZ7fFKcENvEIOnsXMBAH9GYxEha3g0IbgZNKBH6xMR5bujblbCpHgDm1SzACKI3
-	 zflWgXDx/jTSKjVaFG/lzC6xXmmaMkUJhJ7uFJ/SnBZDY8gQ4ddzga6DThk1zAFctYq6f
-	 x+fekrIwnyRitB4NeD/9PpAygVwWhXqfIzxexr2a4pp1Pto/rG/JuvIVlgA1bnNFxUg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=AWx3UKTcP9P0t5VNq0jAkSsC231g/vq6hyAEcqgBW1Y=;
+	b=YenURLYKwT7BNVmqeVWA/JxiaHFgN3GBY81EcakvXq0Y8XWh4Ck/ltF+5OJQ0YWifmtq
+	 aHu/v59/UlsAvV/5XBkzR9nI2khiaEhl2Yyy6FRVQj7VB5dYMn+PH0Uh/r4VHx4jAMRlx
+	 3h3oJVPdAdchsGYY/DfCaAaI45aMz7tWp5axnrQ0hq2cZmeKmhBMOkg7YRiKRS4bRQi3m
+	 /GADFmfrWifx8sIl4GLxvDLTIwqG3ko5otOdBFeaKMDzvugv7OdBR+2NRHR7pM2nWl1Wo
+	 nyiOG9rZidSCHXIy52ttuZcwCPCclnvDxXxZq0bLTk37C/VYfjFPClXWCBEA82x//wA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389383;
-	bh=OPHxwKn16VpoOqiu5CjmxuUdxX0TJM5+JKgZYq2lbfs=;
+	s=default; t=1796389386;
+	bh=AWx3UKTcP9P0t5VNq0jAkSsC231g/vq6hyAEcqgBW1Y=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=E/aa7YIPFml/5bmYTmikVDoi05hka9MqbIILSm4+qJr7aFT29Rzrtw03N98jbVU9L
-	 ZbhBAG5eOGeiLfgdLBNPlA8wKsbKDw4RKuSUSfmPJ3O8h43zhEkHKiikncNhomx8Gf
-	 0md0eRWbgUbH5U87r5d9e9+PD5CK1sVshfpsj4yUU4vLdXt/BavzGEKGYnKKIwETUW
-	 nyvk9PA/ZjheLXfDVgCftQRjh6bXkuWHq570I1YXkIc58uulEUyRL76NRSzTz5jCNC
-	 e+SKlJ+0SyB7hlIG4fQRvG3eSJHjpGRwnmNexh97Fvrf9L2n3WTddQCGwLtyfu8YGz
-	 QKwIDhoShb+yA==
+	b=LbEeoJTD3jChGdTFqzBZ5H1JpV6SkRopK1DA4sy52fQtHJqlmG/KdrFBtQv78CeUL
+	 dW1mty+dfLcxph+HXoQ20wdvbMxr4DQPnNUQdw4gdn/DI59S42waih4j8UWeQ5vNBx
+	 2MojHFC7A+vA6PKp2VfchczZ6qPbAPxPtpA4fdUGW0hGupGOkO09PkRV2l748qdjUR
+	 Vxd51iqdUU9DghL8iGViI3QgjGk4fIY846oTZPf8SCJKeS4zp6UrE6NIsTsrnLgJDN
+	 Bs4Uu4qxO6GdgtYbndzK4RVhJE606/iZWFDZdtx0QRq+2jaT2UXeJ14EeKf4rXHVp0
+	 xVjziR6kMts4Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7E9EF40E80;
-	Fri,  4 Dec 2026 13:03:03 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id B051B9D5
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:02 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CFA17616B0;
+	Fri,  4 Dec 2026 13:03:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 15CB6E0
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A138285E49
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:02 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id EFDF6616B0
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SdfWfkIqTILR for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:03:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9884F84232
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zEHpNvB_K_61 for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:03:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 15E3F608B1
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com;
+ client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com
- [IPv6:2a00:1450:4864:20::32a])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9884F84232
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:00 +0000 (UTC)
-Received: by mail-wm1-x32a.google.com with SMTP id
- 5b1f17b1804b1-4a35a60499eso5314325e9.0
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:00 -0800 (PST)
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
+ [IPv6:2a00:1450:4864:20::32f])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 15E3F608B1
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:03 +0000 (UTC)
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bb606491faso3895485e9.3
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389378; x=1796994178;
+ d=1e100.net; s=20260707; t=1796389382; x=1796994182;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8m7fhyPgcaERnS8pdcjPXbsnlkyGt26oe1jOzgX9nfw=;
- b=kw+IocRgiEwsGa7TOETLJACDjulnB4CxWiDfZ6MZSofKLHUuC+nCUjsIn2kYPjLM9d
- EDwbrGYVx3eJoUqPSwNUysyIiWPFi6fVpqT6tAJGc683Pi1nQTNTDv7165H23RHpBw4u
- mnhUMfH70gNLCfFrSPzZKPf01QEWLQHtwK1peXnFpJpTLazrJbM/KIxVfPhfy341etFZ
- Vr2Q9BBqw9QRYvlsQdYRzL0B82Ks8rTrWnpvzbWjbz1zuVo+gaZa3QaTakfVwRbpJ6V9
- WT+7lDbwe8vx/RSS6LhIPLFdCjcQUlF02stdiDC/OfIgnXvyVPxIenVZ7ZTjOSgXNmKG
- PKPw==
-X-Gm-Message-State: APuU4Z/eRv5S7bt5I0Rq87iJ+4beOA+NOIpEnZT/FS62nvQ84O0rqPTQ
- nTohj3yC8gUJA4gP6nhb2ubWXidNVFJonqdTpmJdzdVkvePWVbhuPia87YVPbm/YVF93Ou4nfFX
- fnNehEOU=
-X-Gm-Gg: AZFdTZeBJt01O5kSPyqdQaMG0IQihp2SzSUy3g1dubpPw2vgmx2EQEQlOQpxtV8dSt7
- SP/5jSKORrO3gg/85A4ZYuz33STq9SEHUU1VtuWH2Ws8FCNp4EULc1ujESkeJTNYMBIyOKbhheU
- SAjprbmPllSRotHSCcDMSJiqBoR78vfiGRB4ln1e1AyRdICLYNs8fghCKOI/nREeISGTUkDnv0D
- 9R/PoLyYixnEBvyxce/JivAe+cWofeYGrdoJ1F9SXVI067j6YbpfzHGCZ8Qtzm3CpcT8DW29chG
- gfGCRK2Wdfo4ip5coUxsjisxpuTMt2kKe8tgNCNn+jLsAEMpEgqBbQ5+v5lkNDG7R4zV3tpm+us
- IyJM41/mWD1vAsbYcpPwmzLrU3m8Ai/LAMrFo4AFOagNNnkp1KmpioYI6F5OZ3X0uq9yLrsX46q
- 4RLbkMbiMJyeGvR0u2n/kPNuZu/syDYwSFlHIba1A1KqTU/LUfLaUCH4Uh9qaK0r2wPgeck8aYT
- GbAHt+hDC+SY++Q6oStua6xa87CHyXvdCTkDiiK1oqIEs6FLsfvBmDuTkjw+UxcRX1UNNh277ui
- Lqp2xJRN8sWN6/QsZCTEgg6i7L+s+L8=
-X-Received: by 2002:a05:600c:3ac5:b0:4bb:647d:dabe with SMTP id
- 5b1f17b1804b1-4bbeb6fc0e2mr36802005e9.3.1796389378397; 
- Fri, 04 Dec 2026 05:02:58 -0800 (PST)
+ bh=9w7ABRhEi+7KHGDP1FTGbnSG2bXBx2yUL74mJIp2Q3U=;
+ b=Q0ohs2AU3DPrxftJKxFBrHg5M9vZHp7o4oyXcUqvtn3lT597XGhdr3VcuZnmIFy8hB
+ COJ0Td7PSb9AX+K3Cs+qgPjHrm34KTO/1tZLhptrxJ+XASbiy+TzLzvLrVob7/KWSDzr
+ +YA+skEkibbbW+yTiLvZCYBwZ3utmT6JFNoSIVu8YtamzYyWsa6gRYd+9L7d/7Dqdeap
+ /jaSQPsGPpL3rtz9VaoPwjOGNKSP/mmAg8Xc0A/MPpr0M8My4JS6mbs5XUSvB9CjDGjK
+ ggolpoeSIPF/8I2DMJ4krysHqQkbyU2QYUTGYmHIUh2SqJL/jSBzqmYuS6/CCtd8cz9L
+ zosw==
+X-Gm-Message-State: APuU4Z+sHCoyP4Ughf54e7u81xknKidnJIwexR2x4mX6weWv/UnRwc92
+ Kc1otGh1hahk8PGuUUN3itmW4u/rhzODPmc3crn/+rWsY/qtjYZ5EZm8zWjm8X2J8IHqCVCfkRB
+ TwyOS1vo=
+X-Gm-Gg: AZFdTZf/7MyUpUJ/+YvImGo2jfI036mHV+Aqc2sMLynXDQjOFQ0uYEQ0qwhK2hY5PpK
+ L8r7OVQhtm4GX1OvSdeiR40/WHkum4Uur6tRQqHyULqVX5Qc6Xh+hu+MXdC7uCEQKvUQDdjn+0N
+ MMAuGLiQlEILRGSwLIBPBL92L1JOO9KREpl4zyfvxZAWjwB97xMB6UQDhD89k7uvjlPh1Q8ysqM
+ xsWRs2RmmvLvlBHVQt5Vmct/RMjgIJloc8nIhH9UVwNr6d3Onk7icBy/39Dostz4aC+ZcQyaylg
+ Uyzggt2NOJFiC8Fql1FM+BQIgjgz8p0TVUbMjLtbzU+DctKtcIKxXmC6p8SHVtI2o1+8ZkRtwbW
+ 40Wi0/LpOl6p/gc8Tc0LTtAzq9+RxUq4WzWRy2GZr1b6agexJP9muKiGvU5GKs1UGqofvud/au7
+ N7l2cbIeCtoRk9Qq/aESk4YzlmqfjpeBeK1N3JmfO9Sy/uBv5sWTLPHaWYxrmI5s3EC8QaEoYkn
+ Mhw1s7+bESlcWXC9DI1wO73+3+A8JWwbiHvd8ohtQnAxAZqQlWZXeOtGeKmd8u0kU0BthEy9k8/
+ NKhkRI4YdHmtMBpgFvMxaOB3FGbJW5Q=
+X-Received: by 2002:a05:600c:8907:b0:4bb:6de4:2f7c with SMTP id
+ 5b1f17b1804b1-4bbeb8d50d3mr27844315e9.20.1796389381827; 
+ Fri, 04 Dec 2026 05:03:01 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe008d0c8sm165173095e9.6.2026.12.04.05.02.57
+ 5b1f17b1804b1-4bbea29f9fesm50016485e9.10.2026.12.04.05.03.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:02:57 -0800 (PST)
-To: buildroot@buildroot.org,
-	Frank Vanbever <fvb@funkworks.be>
+ Fri, 04 Dec 2026 05:03:01 -0800 (PST)
+To: buildroot@buildroot.org, Adam Duskett <adam.duskett@amarulasolutions.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:02:55 +0100
-Message-ID: <20261204130256.1526088-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:02:58 +0100
+Message-ID: <20261204130300.1526120-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261124103554.696850-2-fvb@funkworks.be>
+In-Reply-To: <20261124120443.1909297-1-adam.duskett@amarulasolutions.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH 2/2] package/libmodsecurity: security bump
- version to 3.0.17
+Subject: Re: [Buildroot] [PATCH 1/9] package/flutter-engine: never build the
+ GLFW shell
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -135,82 +134,63 @@ Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> https://github.com/owasp-modsecurity/ModSecurity/blob/v3.0.17/CHANGES
+> When BR2_PACKAGE_LIBGLFW is enabled, --build-glfw-shell is passed to
+> flutter/tools/gn. On Linux, the GLFW shell adds the
+> //flutter/shell/platform/linux/config:x11 config, which is removed by
+> 0002-remove-explicit-x11-dependency.patch. When the desktop embeddings
+> are also enabled (i.e. with libgtk3), gn then fails:
 > 
-> Fixes the following security issues:
+>   ERROR Unresolved dependencies.
+>   //flutter/shell/platform/glfw:flutter_glfw(//build/toolchain/custom:custom)
+>     needs //flutter/shell/platform/linux/config:x11(//build/toolchain/custom:custom)
 > 
-> - CVE-2026-61812: HTML decoder missing entities, leading to evasion
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-cxqf-vgrr-xxrv
+> The GLFW shell is just an example desktop embedder which isn't installed
+> by the flutter package.
 > 
-> - CVE-2026-61813: Incorrect libcurl TLS hostname verification setting
->   in HttpsClient::download
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-2vqc-36qp-ccmw
+> Always pass --no-build-glfw-shell and drop the optional libglfw dependency.
 > 
-> - CVE-2026-73856: Response body inspection bypass
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-vmg8-j66p-vgvw
-> 
-> - CVE-2026-73857: XML request body processor uninitialized pointer
->   dereference
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-jx3r-phvx-2jmj
-> 
-> - CVE-2026-103932: PCRE2 @rxGlobal match-limit errors are converted to
->   no-match
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-5m93-4h75-3p2w
-> 
-> - CVE-2026-104259: removeComments transformation fails to strip
->   adjacent comments
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-qrch-pjfr-9g47
-> 
-> - CVE-2026-104269: RFC 2231 filename* parameter bypasses multipart
->   filename rules
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-5pww-8rfg-9crf
-> 
-> - GHSA-4j47-8qcr-jf59: t:base64DecodeExt discards the decoded value on
->   malformed base64 padding (no CVE assigned)
->   https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-4j47-8qcr-jf59
-> 
-> Signed-off-by: Frank Vanbever <fvb@funkworks.be>
+> Signed-off-by: Adam Duskett <adam.duskett@amarulasolutions.com>
 
 Applied to 2025.02.x, 2026.08.x. Thanks
 
 > ---
->  package/libmodsecurity/libmodsecurity.hash | 4 ++--
->  package/libmodsecurity/libmodsecurity.mk   | 2 +-
->  2 files changed, 3 insertions(+), 3 deletions(-)
+>  package/flutter-engine/flutter-engine.mk | 8 +-------
+>  1 file changed, 1 insertion(+), 7 deletions(-)
 > 
-> diff --git a/package/libmodsecurity/libmodsecurity.hash b/package/libmodsecurity/libmodsecurity.hash
-> index 011059d91d..25ef142383 100644
-> --- a/package/libmodsecurity/libmodsecurity.hash
-> +++ b/package/libmodsecurity/libmodsecurity.hash
-> @@ -1,5 +1,5 @@
-> -# From https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.16/modsecurity-v3.0.16.tar.gz.sha256
-> -sha256  739be3c71b1939f14e91afe1eeae654acbd440da11bd29790458840bc315b4c0  modsecurity-v3.0.16.tar.gz
-> +# From https://github.com/owasp-modsecurity/ModSecurity/releases/download/v3.0.17/modsecurity-v3.0.17.tar.gz.sha256
-> +sha256  f283b33d5c21130fd3a15c84a93a1abe12bd1949edaf44288b12af571b671a50  modsecurity-v3.0.17.tar.gz
+> diff --git a/package/flutter-engine/flutter-engine.mk b/package/flutter-engine/flutter-engine.mk
+> index e1c56ee62b..8c0bdad667 100644
+> --- a/package/flutter-engine/flutter-engine.mk
+> +++ b/package/flutter-engine/flutter-engine.mk
+> @@ -75,6 +75,7 @@ FLUTTER_ENGINE_CONF_OPTS = \
+>  	--embedder-for-target \
+>  	--linux-cpu $(FLUTTER_ENGINE_TARGET_ARCH) \
+>  	--no-build-embedder-examples \
+> +	--no-build-glfw-shell \
+>  	--no-clang-static-analyzer \
+>  	--no-enable-unittests \
+>  	--no-goma \
+> @@ -130,13 +131,6 @@ FLUTTER_ENGINE_DEPENDENCIES += libgles
+>  FLUTTER_ENGINE_CONF_OPTS += --enable-impeller-3d
+>  endif
 >  
->  # Locally calculated
->  sha256  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE
-> diff --git a/package/libmodsecurity/libmodsecurity.mk b/package/libmodsecurity/libmodsecurity.mk
-> index 653b4fd159..05f6d95f22 100644
-> --- a/package/libmodsecurity/libmodsecurity.mk
-> +++ b/package/libmodsecurity/libmodsecurity.mk
-> @@ -4,7 +4,7 @@
->  #
->  ################################################################################
->  
-> -LIBMODSECURITY_VERSION = 3.0.16
-> +LIBMODSECURITY_VERSION = 3.0.17
->  LIBMODSECURITY_SOURCE = modsecurity-v$(LIBMODSECURITY_VERSION).tar.gz
->  LIBMODSECURITY_SITE = https://github.com/owasp-modsecurity/ModSecurity/releases/download/v$(LIBMODSECURITY_VERSION)
->  LIBMODSECURITY_INSTALL_STAGING = YES
+> -ifeq ($(BR2_PACKAGE_LIBGLFW),y)
+> -FLUTTER_ENGINE_DEPENDENCIES += libglfw
+> -FLUTTER_ENGINE_CONF_OPTS += --build-glfw-shell
+> -else
+> -FLUTTER_ENGINE_CONF_OPTS += --no-build-glfw-shell
+> -endif
+> -
+>  ifeq ($(BR2_PACKAGE_LIBGTK3),y)
+>  FLUTTER_ENGINE_DEPENDENCIES += libgtk3
+>  FLUTTER_ENGINE_INSTALL_FILES += libflutter_linux_gtk.so
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
