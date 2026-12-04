@@ -1,85 +1,114 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C886E606A693
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 06:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500F7606A32C
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 08:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Krgze4K+
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sQBTtsTb;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=f2NyntpL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A12AA40D7D;
-	Fri,  4 Dec 2026 06:53:32 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dccJHfONl8QP; Fri,  4 Dec 2026 06:53:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9080340C93
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796367211;
-	b=oIqkIdvEy2mbOQTusYrsib11Z3Tc0JdJFCE3aP2ZZHRrI91R4pJuwuWy2gY9DEW9WwZP
-	 hYv73LnJpOflmZqIJKGx3sBEvHOBxUPaZPeQiaF3PxY4kAelCOi+coPQAYnr+oMI43Z9Q
-	 YwwiYq3CUMFp0KNeliOJJxVpFgMjG9bSLEon2HGM6K9v3xCFlyfwpfG2K7ICl2R1voR3b
-	 1Eoo0C8Ipml+PSbIlKBtMplXc+v311X5QWdX32lGM5D/kUaM6PS54TRTJ1oTsCfCJHv1k
-	 GGCOsqijWLKoOMHAUMRwBAGyWOkjRrfGoFbwx3dgxku7EjkZSUkdQO3h8YrZ5FMMxDA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796367211;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:Date:
-	 To:Message-ID:MIME-Version:Content-Disposition:X-Operating-System:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=oH2ig/W9tRhStXBdWjD1q0GBVSo1ay3+pouQAeMrOYs=;
-	b=Fl68N4DQXKaHZczgN+m/weCI3c2MidgZlv1o7HWbqWtyXRgTy+7i620O5uKsii7bpkok
-	 mUfMzIZN9/IscifxTyO1lEQ8u3ECsZvIxdpGAfBzD1ScHWZ0kGJnQIDVKb55gQQ4kHOYe
-	 2o43FVw9LtmfI+jsMrsc8b3yegRwK6uhUkTQPcv5jTpH7PVAXUWhiEPY5+BYpS3EQEmik
-	 Yp68L2xFdh+tQiETumBo/VW6XGylQLpMzQd55vaKxfHZUezPGIFu0Xm3AyuYJRmgPEPmX
-	 80RFIYg+Pyx+hQieEohchY/ItZKMoWc/CTizpJ1vrsSDvdBqUYWvbM4B2YvKm0zZ50w==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796367211;
-	bh=oH2ig/W9tRhStXBdWjD1q0GBVSo1ay3+pouQAeMrOYs=;
-	h=Date:To:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:From;
-	b=Krgze4K+kHrTQZfSYx0u2kZfQs9VQ4KtoA2Dtp81QGc0fY4MB8byS0RBFqrSX8Vwv
-	 P1Kt62Y9TcbAdnHR31uQdKPyzAsf2hrGa0kqCjid8u2rnl4UjB1yILWUE6f8O/e26X
-	 8Z4rCx20jXChxSjrwOH1KEjqOkERb8tZ+xx10WVFeqo49lcpMp4PPNdvGAG//l+fwo
-	 0iNRxEwSeyGWREUtjoxnrqrNjIu7Dmg+xPAqVjvW28tpzDa3M0VSgMXvHolCAHM8Eu
-	 AsQZq/GBaxHujeKgXOclBSYXEHDpKLf6iDB89rZskv2cWVstnPtIcmSlmSxvsE4HwC
-	 hxrBjquAP9t/A==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9080340C93;
-	Fri,  4 Dec 2026 06:53:31 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 4C397325
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 06:53:30 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 49D4984160
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 06:53:30 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1B04E85415;
+	Fri,  4 Dec 2026 08:21:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XdtV1Y9pR2s3 for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 06:53:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 69CF583C5C
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=89.238.66.15;
- helo=helium.openadk.org; envelope-from=wbx@openadk.org; receiver=<UNKNOWN> 
-Received: from helium.openadk.org (helium.openadk.org [89.238.66.15])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 69CF583C5C
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 06:53:28 +0000 (UTC)
-Received: by helium.openadk.org (Postfix, from userid 1000)
- id 106E831E4F59; Fri, 04 Dec 2026 07:53:25 +0100 (CET)
-Date: Fri, 4 Dec 2026 07:53:25 +0100
-To: buildroot@buildroot.org
-Message-ID: <axJjZRCuxq0wlDmy@waldemar-brodkorb.de>
+ id ASuRrrx-N__f; Fri,  4 Dec 2026 08:21:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 05C3D852D3
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796372493;
+	b=X4yTEmhROq+poLDeQqvdtOgaR1G75FYOFnbFihUKLYfCgkER4pL4xqpZ3n/4ruZ3FdUk
+	 DDc/3LR/b6i5bu8em2YIipVk7Waj1Yc1X4p74vdFyFKjNNHyAxlfpGh9YECLnn3w0o48v
+	 Ih7xV0GYA7pAFNGY08uH7db0J8DMJ5+ZxjPjIZscJlFiQ15q6/eoZMYIofXIPfrAtBVyV
+	 oMq1IO6hEItlDDezb6j2EVPXr4UWJ8C8mwJvfpS3iitJq9YNX1DnOU68myl+nWuPeiR7a
+	 2Yt6I10HUi11oRGVy4jcKbofjN0/Tv3HRpei2gb4iIl5UtfJlzFFot1ft3hPUeICCuA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796372493;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:Received:From:To:
+	 Cc:In-Reply-To:References:Date:Message-ID:User-Agent:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=8b0OKVBNPzF2WO50dZWCXQ2fD4p3PR0D0vLjP3uStn8=;
+	b=EWpTikVFmWOp0Rt+LiIXyM52APcLnkt+BcZvlvEb9chcSMtYKsHhVL2D/vJRKpZbR80y
+	 BnvVnzrhNUFb9/Rhfe7Lkq64qiW7p+OiFADEeTIDlY/G6LTeWNLW6WlkNGO1fw64rYgTu
+	 3dBBRCr3l7fUwbnLvgXAV+Fq0VhR3MC3xlDIyRelzcas+zcqYtLnfLA3piqqA/WblEEGx
+	 gBPKb1J/MCzrwTTdF6OIbvcUdlIeZp+oz1kD1ajt9XPt0e7cxpaIMONYAnVAqZxWbeUyK
+	 5hfQQwO+hPezsrSqh090xO5lq2fjwZ9ekQJM+JEbM+ifyd4V2/ebexCHb9qDjAT7T0Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1796372493;
+	bh=8b0OKVBNPzF2WO50dZWCXQ2fD4p3PR0D0vLjP3uStn8=;
+	h=From:To:Cc:In-Reply-To:References:Date:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=sQBTtsTb6Q7WNbgGk04dIYJwEEQ3zbs8IGqG4Rhf4rPOrM3VkwTPBKnat+Xl+Hj3e
+	 nUfvegSYadiT7SYVc9hSc9yRI1GFFte0HfOdOeJNlOqsYLXyBVYWWQGhFOLDZLT5tR
+	 i2J/DW2jlmuhyWh3aMweQ08lKhBnC5IXS0MuVCWgETQf7xU7PDQa1/3emxHlfTpQgd
+	 koaUCJ+aVUBBcXRRH4q7IGaP/fhxfE7ScRQSV2mKWi8+UbgAmC0xY2PY8FobEC/2Xr
+	 d8Awz7Ofb6FR9Q83hwNeYJwXGD3DTODctCew68NQxyw7p8fxeyAF1vRDjqU98cz5tk
+	 +2YaZOwzpfJDw==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 05C3D852D3;
+	Fri,  4 Dec 2026 08:21:33 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 643C1325
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 08:21:31 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 4A52240AE0
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 08:21:31 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4qmQvOfxWclT for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 08:21:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 121DE40AC8
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=34.202.193.197
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=34.202.193.197;
+ helo=sendmail.purelymail.com; envelope-from=peter@korsgaard.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=purelymail.com header.i=@purelymail.com
+ header.a=rsa-sha256 header.s=purelymail1 header.b=f2NyntpL
+Received: from sendmail.purelymail.com (sendmail.purelymail.com
+ [34.202.193.197])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 121DE40AC8
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 08:21:28 +0000 (UTC)
+DKIM-Signature: a=rsa-sha256;
+ b=f2NyntpLGuyXGvgzmTJQDCF1v4kN0iAhVvCDPhBU/t0rPfqv2fEKchvJIcrIoj1JrUF4Guqc/3JPbbmY/Ver9KonHja5DbQHeXAtHxUyZUfEFZTks2SH7HCPKMQiz1ExnLmaPTSIlrEudwsrVZ771zRXqAQzbrW1RnqwdXmDpiZn7FqLdtXpB5pxSrc3Yv7DsxRGDAlrPozSOxSRUChmKOnX1LgLvvGLZLfHDlF7jigQrXaSIQepuUslwa6H+7y+jMiSySp/Tesf0V5HgTFbdOugaXcqd4gyIEYVPvOWv6ANAjB/WHskCgUEr68tsYou39CJCNPJMJZx9JKjl6yHGw==;
+ s=purelymail1; d=purelymail.com; v=1;
+ bh=1ACkvIDUqb8S0EErONxwavE2DZ45QfzqKLOf0hmd+ec=;
+ h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID; 
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: buildroot@buildroot.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1275413643; 
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Fri, 04 Dec 2026 08:21:23 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+ (envelope-from <peter@korsgaard.com>) id 1xZOXi-000000091hm-20mn;
+ Fri, 04 Dec 2026 09:21:22 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Bernd Kuhls <bernd@kuhls.net>
+Cc: buildroot@buildroot.org
+In-Reply-To: <20261203210132.93306-1-bernd@kuhls.net> (Bernd Kuhls's message
+ of "Thu, 3 Dec 2026 22:01:32 +0100")
+References: <20261203210132.93306-1-bernd@kuhls.net>
+Date: Fri, 04 Dec 2026 09:21:22 +0100
+Message-ID: <8733sdpibh.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Operating-System: Linux 6.12.113+deb13-amd64 x86_64
-Subject: [Buildroot] [PATCH] perl-cgi-session: security bump to 4.49
+Subject: Re: [Buildroot] [PATCH 1/1] package/openvpn: security bump version
+ to 2.7.10
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -89,77 +118,31 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Waldemar Brodkorb via buildroot <buildroot@buildroot.org>
-Reply-To: Waldemar Brodkorb <wbx@openadk.org>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CGI::Session::ID::md5 versions before 4.49 for Perl generate predictable
-session ids from low-entropy sources
+>>>>> "Bernd" == Bernd Kuhls <bernd@kuhls.net> writes:
 
-Fixes:
-https://www.cve.org/CVERecord?id=CVE-2026-56016
+ > https://github.com/OpenVPN/openvpn/blob/v2.7.10/Changes.md
+ > Fixes CVE-2026-142094, CVE-2026-135412 & CVE-2026-142125.
 
-Signed-off-by: Waldemar Brodkorb <wbx@openadk.org>
----
+ > Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+ > ---
+ > Gitlab pipelines passed:
+ > https://gitlab.com/bkuhls/buildroot/-/commits/852a53b25bc4d28470204e3ee922df07155b212f
 
-This Update needs perl-crypt-sysrandom as runtime dependency now.
-Package sent to the list.
+Committed, thanks.
 
----
- package/perl-cgi-session/Config.in             | 1 +
- package/perl-cgi-session/perl-cgi-session.hash | 4 ++--
- package/perl-cgi-session/perl-cgi-session.mk   | 2 +-
- 3 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/package/perl-cgi-session/Config.in b/package/perl-cgi-session/Config.in
-index 42559cb2b3..83a8b0f698 100644
---- a/package/perl-cgi-session/Config.in
-+++ b/package/perl-cgi-session/Config.in
-@@ -2,6 +2,7 @@ config BR2_PACKAGE_PERL_CGI_SESSION
- 	bool "perl-cgi-session"
- 	depends on !BR2_STATIC_LIBS
- 	select BR2_PACKAGE_PERL_CGI # runtime
-+	select BR2_PACKAGE_PERL_CRYPT_SYSRANDOM # runtime
- 	help
- 	  Persistent session data in CGI applications.
- 
-diff --git a/package/perl-cgi-session/perl-cgi-session.hash b/package/perl-cgi-session/perl-cgi-session.hash
-index 1c5b7d2541..1dda588426 100644
---- a/package/perl-cgi-session/perl-cgi-session.hash
-+++ b/package/perl-cgi-session/perl-cgi-session.hash
-@@ -1,6 +1,6 @@
- # retrieved by scancpan from https://cpan.metacpan.org/
--md5  7f8983aaeb92a0ba77eca8bca6d8d43a  CGI-Session-4.48.tar.gz
--sha256  46756461c24ce7666b8108ddb96dbab612699df3012c80ef11016619fe1554f7  CGI-Session-4.48.tar.gz
-+md5  9c2613f4066495195ee16cdaa9e08166  CGI-Session-4.49.tar.gz
-+sha256  5fd88a830a35f54526787f036ae5e4a7d14b61c414cd29ad8631bf46e6971207  CGI-Session-4.49.tar.gz
- 
- # computed by scancpan
- sha256  b9e52465669f1fc29b38ffbc4f39425654611982cbee971aef07f3070446ab28  README
-diff --git a/package/perl-cgi-session/perl-cgi-session.mk b/package/perl-cgi-session/perl-cgi-session.mk
-index bd9f6ccb93..b53e4839af 100644
---- a/package/perl-cgi-session/perl-cgi-session.mk
-+++ b/package/perl-cgi-session/perl-cgi-session.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--PERL_CGI_SESSION_VERSION = 4.48
-+PERL_CGI_SESSION_VERSION = 4.49
- PERL_CGI_SESSION_SOURCE = CGI-Session-$(PERL_CGI_SESSION_VERSION).tar.gz
- PERL_CGI_SESSION_SITE = $(BR2_CPAN_MIRROR)/authors/id/M/MA/MARKSTOS
- PERL_CGI_SESSION_DEPENDENCIES = host-perl-module-build
 -- 
-2.47.3
-
+Bye, Peter Korsgaard
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
