@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F452606A334
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1EF606A32C
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mfzAMf7H
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VeinDxQa
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0EA2585ED0;
-	Fri,  4 Dec 2026 13:02:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1C92540E95;
+	Fri,  4 Dec 2026 13:02:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YAnQ7DLdusSX; Fri,  4 Dec 2026 13:02:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1CBEC85F1A
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389370;
-	b=O8AKs3QnTVLnc9lddt2T7ZoBODKgOhqRW0reOzJZMcLcus6hEJ90E4RvdahA8Z2N3Zru
-	 LnboKDe76dL7lb+2A96epMg8AZJWviN9rmUN1roRwMQcIJsNxYtAMWIbTpRhFEIkb8MPL
-	 0niIrdZLv9+B28KjEZ3uq0gY/sQ7Avs+j6OeOqjzvs3a8D01tfF15xWUPd1Bwi7Ewv/YB
-	 8fpjTFK5BpvlxvermFhKFOeNzJIc2GYNmx4iwy32GDwmma1KDsG7RefsRP2Ujs2JvKA9Y
-	 i+gsMn/N7krdLwBcvFeryZfM8dEMeaOYG0QgsS9MBlSda8+Vtsejkip4p79xFRWbP2g==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WKzq6Wk-UiYB; Fri,  4 Dec 2026 13:02:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7A8DC40E7E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389373;
+	b=mZlzP7TPm/MQDe2dSUPhz5kCQwHzUI5aDTYPnDFZ7lTwZ0JoYZPXGlKfBuk6itw6e2kz
+	 aoseWYDnfehcL6doDkQv+rUgng7S2vvthU2fXTSu2FIQ+Fg8Y8oz5lOpRJ+GeQrAdGqpX
+	 vT2cY98gyVyDGGJkNaX1xIEOP+4mRk3GAx75eHe7GfebpHTg83dfgw8e1jdGs0KkL6wpA
+	 wAkqp5mYHiVf7s8iwpk1cnudhyZoANvO8rH2jSHO/5RQQaj3pQqq1gNSUYJCKVPIVKbr3
+	 39Hf2idGl4xzdfYNP4iUHJQA1LjQj8KBmTlhU84Hfcc3Omv0SI/927Lz5NE4hnINrQQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389370;
+	c=relaxed/relaxed; t=1796389373;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,94 +31,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=dRY8FamYWIykaH7eQFnOd2XDEiuzWY6X/RWD2rXBCPI=;
-	b=rOeN2YR098v6mXdqocVRm+qv8YGj9wtix6/cGFQhXfM9OCjALX9PEVkOBawr2a0wuvgZ
-	 xN9QxVctggCIrlvlEmQ9effWWwbW1Pp+2bqF9LeSgYYOvj/6FWQtOf4su8WNgMEU77Far
-	 Js1h9aO6WOD72G7VJdngjp1eaM8ZKHTB6Fk0iqyRYYPkz56wbay3YAdjTPhsv2L/NoObG
-	 rDCnG+eg2hC/P1CA0F0x9tzoEjxme02bqRHDXfKWb4C0pje0Xblj0QrZ51/iICxjU8w6I
-	 kNoT8OsV/LS9YAufDAOsqzcK1ycToZw9Fs2P47RXHnjSsEDMjzJRwmJsKsCb2dBH58A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=FSlw8EqAPMysRn6czZ+GWdtVCGhzkg7f6DJirWGNeTk=;
+	b=IcJKbq/4T0VsRJfapNQOTV6H0aRdNe87AfcXSA6iwr7T/mJiNdmVxlsMAs+jcYvxrZwR
+	 dc0akVhj2mIT5KJYAVyJGy/kq+/P41kMYSMlDu6p11O95ASgOkcNnywYLBG15azUJeoSv
+	 O1haaTWA1SkY2Gq2ZSJzJCSujfRvX13lYEmYS/5lLQN+WXqQa5Q5mqFBF7SxzZOOR6VXF
+	 IVxqwgS2px8F0XeZFyknYRVbuPBJxicUQzQ9DDxmhCla32/WX7Wer08zqNyHXGJjgUEqy
+	 B1AIGBhmgsz1wrsMynVu2f4lij9VJoGSvYkXd2odIDcXMK4PLJmzlYaTpYLvc/vQQBA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389370;
-	bh=dRY8FamYWIykaH7eQFnOd2XDEiuzWY6X/RWD2rXBCPI=;
+	s=default; t=1796389373;
+	bh=FSlw8EqAPMysRn6czZ+GWdtVCGhzkg7f6DJirWGNeTk=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=mfzAMf7HqDCl2XW9YgXNm+XofCX1tO/8Qdmko2L9cVEN8Q1KicW0wlT/qQ3quTEJO
-	 XThcRG6XfJQDYxvwVBKzKgxEaWLA957sFGig/nyOfMY/uWVeSeipUcSGieTKpOCscT
-	 45OEkax82N3KVCGc1d0/usQYuuws/BB3yC/JqILIU0rfAWUUVmXIZrjLqgw1byxPdy
-	 SWEhM+zmQu18RBEcysNRbTvtqT5GpAkwLJADt1rRHBBGXjWAf27MPzMHJ50CtTGFS9
-	 PgMatLiafPeJ9kMiONx9LxMxg2Gw8E7r9dLQF0/fyA21ZYTkXaP0I3mVux3dzpzcXH
-	 xBQgbglq5OOwg==
+	b=VeinDxQaeiA/MzH2saoWsdkfga8fJ9Ky6jiqScHc3OKatSnCc3eM7uJd2FeoWIEZs
+	 o3ipQdqkEXl3XmVQplgHz2VuvVkGrixQWdSgRuTMdzl0Y0wfKIc/Y8zBzb1bpFCsx2
+	 ZXjMH0hTIZ2h6P4QhuuYcClzH7IjyLCzqfm1SiTF2osBIF0iuNjX07E3M+NMB2KaI5
+	 OPPe5a8W1exa4MRc6dr3vfZqhprdPFPjo3BQpDJiE2/37TH3Unlp68ylppfCguByzw
+	 N+606SqCC5wGdbBs8JI7b9FiD4YXJgQ7HcH7WKnm+CJErbEB7VuYaBFdyDeRaFU2o1
+	 Srgg9rk+TUvpw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1CBEC85F1A;
-	Fri,  4 Dec 2026 13:02:50 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 4E5749D5
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:49 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7A8DC40E7E;
+	Fri,  4 Dec 2026 13:02:53 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 713599D5
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CA44085F73
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:48 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 5758D40E7E
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9T2cwJBP84zP for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:02:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AAED585F1A
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Iue7aUFRxcNO for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:02:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D594E40E3C
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com;
+ client-ip=2a00:1450:4864:20::632; helo=mail-ej1-x632.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com
- [IPv6:2a00:1450:4864:20::436])
- by smtp1.osuosl.org (Postfix) with ESMTPS id AAED585F1A
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:47 +0000 (UTC)
-Received: by mail-wr1-x436.google.com with SMTP id
- ffacd0b85a97d-491f34b4e0fso393088f8f.2
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:02:47 -0800 (PST)
+Received: from mail-ej1-x632.google.com (mail-ej1-x632.google.com
+ [IPv6:2a00:1450:4864:20::632])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D594E40E3C
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:50 +0000 (UTC)
+Received: by mail-ej1-x632.google.com with SMTP id
+ a640c23a62f3a-c51d158acc6so191232766b.0
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:02:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389365; x=1796994165;
+ d=1e100.net; s=20260707; t=1796389369; x=1796994169;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=6Z/LGBScUX6NynHVYqPta6WA2sTiF3QgJavpigHenL4=;
- b=T7rg/xgS6lPhGsiOr/BUqMsOz7FEUz2Nc/EJGNyLCG4ehiN7szMu/SZmTcFSsiUkAD
- XQfDAjeOaXIf01vVPO4gO3kopgLokUsVIT0anhqZhjiRh82CIdHQ34e5AjZ7MUSaQVxL
- SUuVAPTdLpz1VlDnljgtxS2VmKJzJDN94erpbSipkHJBdFsj2xXtF2DmDccyOdjjc78Q
- EqJnyluGFIkeW36yG8nHqelBn/NrpRklwNS9gZKqIBjNaPS78kgnNdffSiqZT4vISb9O
- CYwFBI6T1cEBa6Po9rvpBcZVpbEZ1Wq04esZHa5EBBbkPOA+Dm3ZvPRM81q7HTEMDkYq
- kdmg==
-X-Gm-Message-State: APuU4Z/h3X6d25ydsypzM6uwXShVhZ6OZ1PtPBCBDAVOAR7TXbn7JfsP
- O5Tbb5esSev7u+PktXFjJdKeRElCMaWYKdmJ3LrmH+7s94EPiFZEfqZKqiYWLVjFnCFcDE14dpB
- +mzCjSQw=
-X-Gm-Gg: AZFdTZep/XpqNSY9kYjjf3I/SOvT4xt1iiM0lMLXxvj/RyHW5mIC9cnNJiJys+wTHeR
- EM07hTzjczE3Oi+BuBpo+AYPpDDcSOTUxTUU/zescY6kGiauOxe70hEVulx0lrpOiSprtXsxaKS
- 4sqMMt68tyGcaAbjgBxLHhyuTSGStLBYX4/jshT9xiYVCg29PyiDEpBMcUSFcN5B39srFBW6D/T
- OcspOgJGdYNA4BREWcM1Lkbrpy2YmV50L5LbMaKp4C+gwbBeH8oWIfWx+2k5qUBteaSVlAze0BT
- FEEKGKjpoCiL5RcRqhRR6SjVdy1r4tNXtm1c66wHbh7Ns8BpjITXgNFI2Rx4CNbBDwCG+iMKzB+
- DYnCWual/73oy3XmOR8S211/2sQ9poo1N0Hip3Xt3eMBuZVU7IwKjihFY9gRLl5aMMUuIldbdkT
- NJh+QE0N8+48bPaIBLtgV2kKvSgfWwEGsTbrm4aI6vwOXARJt8YhYPoa0lVbnawzDIffZ9abuJi
- 2mngTjr0hHk7PDveyM570e4xR5/kA1rps9vNA7Wnoi0lq2lLPXln0whmHesVxWQTUbQjW4S/5Qc
- ZyP1c4ZAUjCgVCPLyG93MrZTXvslViU=
-X-Received: by 2002:a05:600c:3b9a:b0:4bb:f078:9a47 with SMTP id
- 5b1f17b1804b1-4bbf0789a4amr1857145e9.17.1796389365437; 
- Fri, 04 Dec 2026 05:02:45 -0800 (PST)
+ bh=nOxOlsRCkk+e3VG3bb8nvWYYFTk8FBdY0aPds1nEVt8=;
+ b=Sp6ZMLwqy+6auJ61KSOi9mx6DE/NhUo9FVPPwkL9eqWTGfgdhRA3k1yEs2JGqHkrLQ
+ FrveGJsxzmdl9pWhWejDjsyBhDjB/vZ21xHL+W5wYaxeRC88jfKMNjZh7Xq+7wtNTsxa
+ qJcZ5VRZ/svuvd9fLqrREQVEo2C9LP2EN7vYQE0DIjWVcyOlTxm2onX3171MZjAwd1DH
+ oHUHVDm6PKd/QT+feSwCzr2dlUpG5km4xaTsuK3PWM0MzViAAn02KouJL4UbBbI+xgBZ
+ AQpeqWOtKprzIFO/igaoFb64YdEWqbSVzTeIqq7zy0kR5ql64l5kIgFQ7z67b3UBIgJW
+ 7Wwg==
+X-Gm-Message-State: APuU4Z/ZFRocceYayQ2DvOImRHHQ4tjXUYFNYp29K0Z139kI/32Sfpq/
+ H732ZvHsQ9J13lXF7Fff4rsPLEBpmiEpKOORCssspWr9mOwevZrLNou2rZzreKdqERqdNrqd/ka
+ jcHhXLdc=
+X-Gm-Gg: AZFdTZc7aetb2V8/JtmeEqqiLgkzqfZWrG5Xv5vus91LJAeDWMFliHSkESOQ/hIRTH/
+ 2PWx6QkD4xkph62Z/oLmgPNoWrMWV5ixYEuXrUaVC8vXQcUQXbzljI+Jd3KkycyBwBdJI59tNoo
+ gISIqDVpcod1K9S8XXy/OD/we8suew2fi3JXAwC8r/AD06TOMK1td6XOyVYpyuYraQKH783LKf2
+ 8SZWQ0TRjdp5psh4/xE+Dj5B1SZeyWYBsxe3pzZmHmbhnBOIkebEByyAJSx6YZf9C+MWXic9O5N
+ vEZGGJ+N08eCKmrL9I799bgI1XdJ5yaTyUay4LGXFfFmJsJLv5g/CwY8GNJuW95QF7cQ7/k/rWh
+ Jvbiqghl0NzvYA0ZwYDrxgfqOOK2q71dM75/PAzZpXLlNxViOomJIJTDYU9mmPbrUD9MflrP1nJ
+ RsQIGCAQasaU3p6H38/vCO2VfXW2uPQYOnhxGANbTnAWCeoTSb5oYE1xLjNLsfaSfhACP2x5gmG
+ 2M4MmYh+CX8ZXQV9rlSBRZGb1VxDuZieHe9ONUSSTgriZw1jP11xSDMnpvEhNvWfUNA6skIoENd
+ N+304bNCXXJsC/lGEp/4vmQfocMsGy0=
+X-Received: by 2002:a17:906:c141:b0:c4c:b4fe:c9f1 with SMTP id
+ a640c23a62f3a-c52624a4b62mr138976666b.35.1796389368601; 
+ Fri, 04 Dec 2026 05:02:48 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe0030c6fsm169668545e9.2.2026.12.04.05.02.44
+ ffacd0b85a97d-4d1723b8ab8sm5243162f8f.20.2026.12.04.05.02.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:02:45 -0800 (PST)
-To: buildroot@buildroot.org,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
+ Fri, 04 Dec 2026 05:02:48 -0800 (PST)
+To: buildroot@buildroot.org, Angelo Compagnucci <angelo.compagnucci@gmail.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:02:42 +0100
-Message-ID: <20261204130244.1525960-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:02:45 +0100
+Message-ID: <20261204130247.1525997-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261124090801.316109-1-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261124090911.2368475-1-angelo.compagnucci@gmail.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/cryptsetup: bump version to 2.8.9
+Subject: Re: [Buildroot] [PATCH] package/libkcapi: security bump to version
+ 1.5.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -136,52 +136,59 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> This is a stable security bug-fix release that hardens on-disk metadata
-> validation (LUKS1/LUKS2, OPAL, BITLK, verity) and fixes keyring handling.
+> Fixes the following security issues:
 > 
-> For release note, see:
-> https://gitlab.com/cryptsetup/cryptsetup/-/blob/v2.8.9/docs/v2.8.9-ReleaseNotes
+> - CVE-2026-71225: add safety measure to prevent IV reuse
+> - CVE-2026-71226: fix memory corruption
+> - CVE-2026-71227: fix potential for an infinite loop
 > 
-> Assisted-By: Claude Opus 5.5
-> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> License changes:
+> 
+> - COPYING: hash changed due to copyright year update.
+> 
+> Release notes:
+> https://github.com/smuellerDD/libkcapi/releases/tag/v1.5.1
+> 
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
 Applied to 2025.02.x, 2026.08.x. Thanks
 
 > ---
->  package/cryptsetup/cryptsetup.hash | 2 +-
->  package/cryptsetup/cryptsetup.mk   | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
+>  package/libkcapi/libkcapi.hash | 4 ++--
+>  package/libkcapi/libkcapi.mk   | 2 +-
+>  2 files changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/package/cryptsetup/cryptsetup.hash b/package/cryptsetup/cryptsetup.hash
-> index a0ef7aea9b..3e5e4ae572 100644
-> --- a/package/cryptsetup/cryptsetup.hash
-> +++ b/package/cryptsetup/cryptsetup.hash
+> diff --git a/package/libkcapi/libkcapi.hash b/package/libkcapi/libkcapi.hash
+> index 172b6cbcc7..3242350c00 100644
+> --- a/package/libkcapi/libkcapi.hash
+> +++ b/package/libkcapi/libkcapi.hash
 > @@ -1,5 +1,5 @@
->  # From https://www.kernel.org/pub/linux/utils/cryptsetup/v2.8/sha256sums.asc
-> -sha256  3acfa685f2dd7fcc832e0b77bc7093aa7da554a51ce8dafbb4138eaa854eee35  cryptsetup-2.8.8.tar.xz
-> +sha256  8667085a4f59174928948b501b4a2a68f7f1cce1cfe46170b8f40fa6534742b3  cryptsetup-2.8.9.tar.xz
->  sha256  45670cce8b6a0ddd66c8016cd8ccef6cd71f35717cbacc7f1e895b3855207b33  COPYING
->  sha256  cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  docs/licenses/COPYING.Apache-2.0
->  sha256  28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5  docs/licenses/COPYING.CC-BY-SA-4.0
-> diff --git a/package/cryptsetup/cryptsetup.mk b/package/cryptsetup/cryptsetup.mk
-> index 643a2b3f59..11657bf557 100644
-> --- a/package/cryptsetup/cryptsetup.mk
-> +++ b/package/cryptsetup/cryptsetup.mk
-> @@ -5,7 +5,7 @@
+>  # Locally calculated
+> -sha256  15b550c14165a266fa233b485d029d54508da593dfa6d1731ec5d5a285c716e9  libkcapi-1.5.0.tar.xz
+> -sha256  00e0a844d67b190580a9dc5943e555a3d0b2158e21d01a25526762c619979326  COPYING
+> +sha256  bd2e4c5731380922a8a6a45cc6dce0477bab000c917086f802d983d65441599a  libkcapi-1.5.1.tar.xz
+> +sha256  3f38f1c8bd93ca29e14ad64d46e070405d29b3e95b93f969e7edbf52e2d6f21b  COPYING
+>  sha256  e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4  COPYING.gplv2
+>  sha256  13aa749a5b0a454917a944ed8fffc530b784f5ead522b1aacaf4ec8aa55a6239  COPYING.bsd
+> diff --git a/package/libkcapi/libkcapi.mk b/package/libkcapi/libkcapi.mk
+> index 7a79dd55ae..a113eb7b01 100644
+> --- a/package/libkcapi/libkcapi.mk
+> +++ b/package/libkcapi/libkcapi.mk
+> @@ -4,7 +4,7 @@
+>  #
 >  ################################################################################
 >  
->  CRYPTSETUP_VERSION_MAJOR = 2.8
-> -CRYPTSETUP_VERSION = $(CRYPTSETUP_VERSION_MAJOR).8
-> +CRYPTSETUP_VERSION = $(CRYPTSETUP_VERSION_MAJOR).9
->  CRYPTSETUP_SOURCE = cryptsetup-$(CRYPTSETUP_VERSION).tar.xz
->  CRYPTSETUP_SITE = $(BR2_KERNEL_MIRROR)/linux/utils/cryptsetup/v$(CRYPTSETUP_VERSION_MAJOR)
->  CRYPTSETUP_DEPENDENCIES = \
+> -LIBKCAPI_VERSION = 1.5.0
+> +LIBKCAPI_VERSION = 1.5.1
+>  LIBKCAPI_SOURCE = libkcapi-$(LIBKCAPI_VERSION).tar.xz
+>  LIBKCAPI_SITE = http://www.chronox.de/libkcapi/releases/$(LIBKCAPI_VERSION)
+>  LIBKCAPI_AUTORECONF = YES
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
