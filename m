@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E885606A335
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2691606A335
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=n0rstMXG
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=CFvu1wuK
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4AD3040E95;
-	Fri,  4 Dec 2026 13:02:44 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CD38A616B0;
+	Fri,  4 Dec 2026 13:02:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Qd4YXOMgEaT2; Fri,  4 Dec 2026 13:02:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 76F7640E7E
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389363;
-	b=e+lXpaqzwz4O8L3HJZzrGJaBDy6KpgDBUQL3jMV+/0TGuXNAvi6Oi7cYx2kJ0WJ6ndn3
-	 caAl6+It3MFKFrB9NGCQ2BEfS2eiBiY10ctVjYLAiVELS5jLKCqbJ+wVUqLcPqMt3He1B
-	 52WMySAoH4+P4E4I+SufU9xa7+E4Oe91mTSIGRg9dgmPWf93ilrgBeBY8XM8QybU24R9I
-	 lAzFJS6AbI0PI57tW66lpLBkR8f26KesDdgbbAyKwhX0DRjYy62RUpak5n1scYTlNuRPJ
-	 H00yZomC7jL3RpfUZVoWHm9lkWPW4N5VsPzGI1KAckLlAx2vrMzRB6jX/Ngh/+Df9xQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id u_cojVVGIp8h; Fri,  4 Dec 2026 13:02:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C32AE61BF1
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389367;
+	b=R3aGXbm21pptY9dMh3DxZh5H2mjDXfrmGO7EDBFEpv27Lbjz31fgfUolI7vg0Dbhr5sC
+	 /gBoM0kKPviiuDvy1dpVx2zsnG8qZuHqvSYqxEao771TaoZoU7OZjYvHHBqX4CR96obXD
+	 4cMN8+DZmzZWffcxZ9bQjIf3bUkOsx6srscw8k2xhT22paDNSY288WM98dHPbwS4+1k/8
+	 uLdnf1R9qrfkulepShZerC8kRiY/XJI1X0cnkL4DUmas1f3hiIfVKbWHTTCCTJExYKndM
+	 pObvLDkDOO9uoFVAfao24I/x61gbpuGe3ZeUDlRLtIlch2E00+3oWrPt+KV84dyHF3A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389363;
+	c=relaxed/relaxed; t=1796389367;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,94 +31,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=KAMNECKFJhfbVVDitnzU/0rC71z/VJpwz6g4XicVeFU=;
-	b=sCcg0TrLqGlga56bMCxwWhd7g21jtIZxv4OYW7K+4iojU6toa8tdd2MiTiS4o2QeD3p6
-	 hia/KBbXjP3w9unV2H71W/u/nfSXTHAqvNP2S8HrF9jEyMYb2iseMDzvS+oJB2yq8bW4q
-	 8j7X4YnUYDMKg4A0HfsE/gMQAaOw5srWWdLFhG9SFGCkgE7HteabRw7vLDHWP7nwrzl07
-	 9fbudvVRcIrlR+OTX7H0ugJTLSXIpsj244Kl2cxDPc9mx8ORkCQ1f041EUPkbgFJ+0/Rn
-	 suq2tXKYETRKxMJDdj157iLLX2ZK3XzOjkndq0HiCApUXXpRTPdErfjwJMAIByh199g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=HnFGdYMivNkh5qrds0D+VDYqXmNAepDpfEsGfRyaatQ=;
+	b=H08R6FpfP9qDAojMF8/Ggz3vLys5BdLOx91/eWeoSLtRj+6giHOkJ0YtLPhYS6e9eikT
+	 DseBLEpdtxwcSA/+IhF/gLbuzFblybXdgsssgOC9wmnHu9DwXPDAXYQ1qvBZAs2lIPK3E
+	 WQ6AICDksvC+Q7WhBmnNPZIgV1KTAA1lKG0IAj7Ib/tKB3SIiBInFDH/tj3TRA57O5IMd
+	 XT9TusnU3sKpHrqizym01cHlYk3xda5EDQENNFKpQEHeF3FynKEZCs8IFj21EJD+ZTpyI
+	 MEtzTArgXIRUEJ+8lL8/3bm1oIAea4WmjeFz3DpRKbFv2+2qt/h/ltz/uUGGjzdLToA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389363;
-	bh=KAMNECKFJhfbVVDitnzU/0rC71z/VJpwz6g4XicVeFU=;
+	s=default; t=1796389367;
+	bh=HnFGdYMivNkh5qrds0D+VDYqXmNAepDpfEsGfRyaatQ=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=n0rstMXG73BLINjqlFLXhiN7lUDwR8Jm5pFO8nbaL1IqaWMZ2/ZCmvzgx1fD89nQ8
-	 Ongcc7NMsfXwMVNrM+itiPHQJBf05ODzwyaP1pRbgSlehHysYcufDnoASEJZTHVmvg
-	 YbtGer5tLsO/5pqulvMxoY/EWs+/5lq9ax7k9f5NxBqBlxJB4W0vZaDTJ4yb3md55k
-	 RyRSGdmngB6Hjz2dWfqDphn9p4FcVhrXrB3Tp/It+ITJ5E97nOuDQS4YGOMTZ1kBPd
-	 ScDAYdSEIZ6xBL64vd70vnyp3cSmQ6YhcYlw1SJyYdPY+K5hVuR/3ukUPfD1qrdDzM
-	 Qwv3/v6M+AzpA==
+	b=CFvu1wuKT6SQ147uEfTpMFZ9cysu2cyY3nGwrswJINH0zqMoO/uJ2D2eu8aQ9tPAo
+	 K3NsRuxTOQhLSoq6e/USlsEQSRivRaraNW7DZucSCDa1qwuubdHiT8Bj4g8erbOp18
+	 Rd9yptJsJvzomQNhNYkr3ahiSFY4pTyI1dI5BZKNltEYe8LRR1IZEjbcrRF264ftSO
+	 Z6Kqtf/66ZktOUsgI7R5D3D17DX4x5F4KbgoXsJfaH1RJEC9XTEqozmf6hInCuiw1v
+	 iO16lDeVJCZZVagQY8jovNlTBYrwnBeKU7HNGvdqkblkWoh1fH58wL22QaSPS737D6
+	 J/ckAx97+JFag==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 76F7640E7E;
-	Fri,  4 Dec 2026 13:02:43 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 79BAE9D5
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C32AE61BF1;
+	Fri,  4 Dec 2026 13:02:47 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 32D81E0
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6BA2B40E93
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:42 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 24BB440A30
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6PY_qoqsFOSe for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:02:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5A8EB40E80
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9UKmsZjLLeq5 for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:02:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8E30440048
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
+ client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 5A8EB40E80
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:40 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4ad6219f7d8so837561f8f.0
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:02:40 -0800 (PST)
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
+ [IPv6:2a00:1450:4864:20::32e])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8E30440048
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:02:44 +0000 (UTC)
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so6913065e9.0
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:02:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389359; x=1796994159;
+ d=1e100.net; s=20260707; t=1796389362; x=1796994162;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=J75vuWGGIhIMKa7pl8xbE/vBnOhTT5HJof1k102D6GY=;
- b=yEHJf3TCjh+y+s7eWiOWTzZxpeVAEYHFaMT7TDNoLG2WafWHZtc4ePcA2kh5876MhZ
- /OJV9x1+7GpYH3uuwUzKXJdZQZiY6q3GNdLVa1Hhe3lBhevOrG0+hqP7xxwaiKPATsIY
- y0NvT6a9u/CwA1c9K4vQxB7HDTrWZ9J9xXv6v1NOnQSXG9LxmC/D8zVPglCkl+LeMm9I
- VWu+VNm13pbGu7RVwIJNaunsT9Mk3rOsxsdTib8uhJ+svJryLy/+d8DNNQdxdpFgquBQ
- QDPgIADoao2vmK0sWxCyGGejisIsQdPJ4tuJ/t4BjlaZQTqrL3ZTEPK2NJ+3OwZ4nhgr
- zA1w==
-X-Gm-Message-State: APuU4Z8J2Q5pSWgocHMo4zG7fjlfc0DhRCVQnfs3De21EkC+IJTJjnM0
- SfTJvGXvBXwjphOqtu+t76im7qR1qdLDgAAlWn/83hbJOAG+2cvz0po3ln5PAoEv+wsRR+hihj2
- Pd5s/8zI=
-X-Gm-Gg: AZFdTZeuJhayxkdqsojr401GfZU2UJm52w57G78sO+/gdyZlj5j2hzRMkE40C0f3/r/
- sgH6RK08TyTYym4AbL9qnsdiJ8dt1iZErclVkf0Vx2MbGWk2b7ESL4d9dsw0tt7Es8W8XDWkZrn
- XKzsMGY0yJ12laPiQSDh3w30Kvx8sPPa/E7BhCQA2D1MxIFX5GjUy9iQtOiNRRny/SOdkoXKPak
- I6yDw6Cj/UO+wu3HtwmTKCLwbRrLDXzemgtBe//Qo12mDm1nKmT5sb4ud6mSnyDefqtCZXS23++
- HlbPJFny0WhIejKFJTcX/Kx26QaRBXCn9Wm7/9yJzDnAu/TdwiePJlFWGazi2x7ORNyUnqT4Puo
- vEpt7/rZ4eW7BmUKHmQKU86bPZesot6+3K9BUaDD9WRwWkOsLwG8RjEHfoTBKUuDP09qJn+JOtT
- gXdBL1zaM7yhGfSnMivSoSb9xSf4+wer+T0fJRGnLEAooDNj6gE+jU+ms/iDicxDCuGpbmcspcM
- XEaq01rtqbOnwkhcDIGfWmLg+HGQrHgnJXUWILhi0Uxuow6cb1D9+FHJ6mYPSr7zj6ydyR4urAp
- 42APPtJo5Na63p8oPr2wbuiqRbkIKHM=
-X-Received: by 2002:a05:6000:288c:b0:4a6:5a2a:f4c4 with SMTP id
- ffacd0b85a97d-4d1ea69ccd6mr4926896f8f.37.1796389358907; 
- Fri, 04 Dec 2026 05:02:38 -0800 (PST)
+ bh=ztEQYC04VUYSvGKtad4XZG1eW5v9DqTOQAyL3wpOkSU=;
+ b=bStxxxeDB7285FLnu4godx9mSOXdxHxk62CX05trtKaIm2g/HwsvmR1jmN0l13oPx6
+ NR4NW8wKu5EFZd10xjNoRUjam9meHqH4OtM7ksP6pJ3xiGFOJpPxdCjyhjBBKHFB56UL
+ rOLwpk1tMmJwhemTRu4fBbMpCbj3Tu1k2q7daPBMn7QDCoHebNCVjTutQGAYqpmQpL0i
+ cBha4aqiSBrf13hn1LqIls9vhPihtoYwWGaHC1QtzZqfgaAwh7Mwy0enC0c80i347Imf
+ +eZAOmunYsDRZ6rQefxf/Ma7+QWP0yJWdsQQ+/hXVOzRzylPj7Pwzk4qtJB7Ya4esg+v
+ E+5w==
+X-Gm-Message-State: APuU4Z+znIwnBQaai7hNfsvdvKqIg43Rr5mtCPp1uBg7z1s0L0cXAnwY
+ P7HzN6h2twGnTPhggt4+KHRFN5JcHwX6uLrEIVTk3d4SRADs5ipTm+GWrat97Cj6URriuR0F45X
+ O1rr3/xE=
+X-Gm-Gg: AZFdTZezQPgnRHf2+Be7RPshFH4fKDawUuSg+tLwF+LUbf29fxS1eVVSLx/mkzwOvA3
+ nuKxd0Dz507mK5tK8OCuhCFSCFrydzLChQyszuBlJ3XP6bATeT2JX1//WBFtt2NH4Iaj/I0xjPJ
+ GfBvNit1zz1vgmpHvSQIQi7l0jHWdoNpQO7aV3XpjRgdt2Yr3jkPspFU52F1jzURKUZ6vlqVEma
+ ZKklDYqeIup7PxPMSGFInAscJqPj3F0gz0OIXmy1ci+Kwp8E4Pf7gXRfMXBaNYezcgNWTknOR/9
+ 7RVcBWpYboXU/MWWSBNetXk6wDCZEr0AuCr3CUWyubF2AZyxPBhzdftqv25zb8G0gfiXf6gRH2X
+ h38ueYmsdbHADBNBQmv4FgANEG4AzlIbs3KnKpHyBZAPTw314ZU5kdqilgtXw6G1WZQnk07j2K4
+ FrIelnUwSzNc3kVUTlY3OouVUcj6Ipmaf9FE90p7wQT4Ke4W3g344JBgfwsZJBMnDqATBNakc+b
+ aSw3Rkpm7/Z4IqdCt88LD2no2e34Mp4jJbHmNiS9H1PWASxfabbw7W/cqlsh1Ox1vbP64m8CxRr
+ Y1/L1TbaFHXpv4QVEJmGUztYohbTWUg=
+X-Received: by 2002:a05:600c:8b86:b0:4bb:b7a7:8377 with SMTP id
+ 5b1f17b1804b1-4bbeb8df0dcmr33854415e9.32.1796389362192; 
+ Fri, 04 Dec 2026 05:02:42 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d174452809sm5388133f8f.53.2026.12.04.05.02.38
+ 5b1f17b1804b1-4bbea2a0484sm52802305e9.11.2026.12.04.05.02.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:02:38 -0800 (PST)
+ Fri, 04 Dec 2026 05:02:41 -0800 (PST)
 To: buildroot@buildroot.org, Angelo Compagnucci <angelo.compagnucci@gmail.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:02:36 +0100
-Message-ID: <20261204130237.1525897-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:02:39 +0100
+Message-ID: <20261204130240.1525929-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261123220017.3955658-3-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261123220017.3955658-4-angelo.compagnucci@gmail.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH v3 3/4] package/qt6/qt6languageserver: drop
- stale hash
+Subject: Re: [Buildroot] [PATCH v3 4/4] package/qt6/qt6multimedia: add
+ missing licenses
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -136,20 +136,28 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> qt6languageserver has a hash for LICENSES/Qt-GPL-exception-1.0.txt.
-> Upstream removed this file in 6.10.0. The package does not list it in
-> its _LICENSE_FILES, so the hash is never checked. Drop it.
+> Qt 6.9.1 and 6.11.1 added third-party code to qt6multimedia, without
+> its license information. Add it, following
+> src/multimedia/CMakeLists.txt and the qt_attribution.json files:
 > 
-> 2025.02.x has qtlanguageserver 6.8.5, which still has the file.
+> - tlsf, always built, since 6.11.1: BSD-3-Clause;
+> - dr_wav from dr_libs, always built, since 6.11.1: Unlicense or MIT-0;
+> - signalsmith-stretch, built with the ffmpeg plugin, since 6.9.1: MIT.
+> 
+> src/3rdparty/ffmpeg only has the license files of the system ffmpeg,
+> which the ffmpeg package already covers.
+> 
+> 2025.02.x has qtmultimedia 6.8.5, without this code.
 > 
 > Backport to: 2026.08.x
 > 
+> Fixes: 5ae304d96cb7c4df040ba1bdfedfb09b3d5a3417 ("package/qt6: bump version to 6.9.1")
 > Fixes: 05cd38635a1c2a8e6c44170b5eae8488b0c7a104 ("package/qt6: bump version to 6.11.1")
 > Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
@@ -157,28 +165,73 @@ Applied to 2026.08.x. Thanks
 
 > ---
 > Changes v2 -> v3:
->   - new patch, split from "package/qt6: drop hashes of removed license
->     files": only 2026.08.x needs it [Thomas Petazzoni]
+>   - new patch, split from "package/qt6/qt6multimedia: fix license
+>     information": the code added in 6.9.1 and 6.11.1, only on
+>     2026.08.x [Thomas Petazzoni]
 >   - add the "Backport to:" line
 > 
 > Changes v1 -> v2:
 >   - add Fixes: tags [Thomas Petazzoni]
->   - say in which version each module dropped the file
+>   - say which commits left the license information incomplete
 > 
-> Supersedes v2 (in part): https://patchwork.buildroot.org/project/buildroot/patch/20261123212022.3748880-1-angelo.compagnucci@gmail.com/
+> Supersedes v2 (in part): https://patchwork.buildroot.org/project/buildroot/patch/20261123212022.3748880-2-angelo.compagnucci@gmail.com/
 > 
->  package/qt6/qt6languageserver/qt6languageserver.hash | 1 -
->  1 file changed, 1 deletion(-)
+>  package/qt6/qt6multimedia/qt6multimedia.hash |  2 ++
+>  package/qt6/qt6multimedia/qt6multimedia.mk   | 10 ++++++++--
+>  2 files changed, 10 insertions(+), 2 deletions(-)
 > 
-> diff --git a/package/qt6/qt6languageserver/qt6languageserver.hash b/package/qt6/qt6languageserver/qt6languageserver.hash
-> index cb91c6fea5..f4b0727a54 100644
-> --- a/package/qt6/qt6languageserver/qt6languageserver.hash
-> +++ b/package/qt6/qt6languageserver/qt6languageserver.hash
-> @@ -8,4 +8,3 @@ sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  LICENS
->  sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
+> diff --git a/package/qt6/qt6multimedia/qt6multimedia.hash b/package/qt6/qt6multimedia/qt6multimedia.hash
+> index 4f8ea03008..19aeef8a92 100644
+> --- a/package/qt6/qt6multimedia/qt6multimedia.hash
+> +++ b/package/qt6/qt6multimedia/qt6multimedia.hash
+> @@ -9,6 +9,7 @@ sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENS
 >  sha256  da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  LICENSES/LGPL-3.0-only.txt
->  sha256  9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700  LICENSES/LicenseRef-Qt-Commercial.txt
-> -sha256  40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2  LICENSES/Qt-GPL-exception-1.0.txt
+>  sha256  66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172  LICENSES/MPL-2.0.txt
+>  sha256  40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2  LICENSES/Qt-GPL-exception-1.0.txt
+> +sha256  dd1c647e6f767f8ff4b2dfae0fed314726600a01e0cf1ef556afddd5fa96ff15  src/3rdparty/dr_libs/LICENSE
+>  sha256  51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb  src/3rdparty/eigen/COPYING.BSD
+>  sha256  66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172  src/3rdparty/eigen/COPYING.MPL2
+>  sha256  ebf65756959aabc5e321d98c04ddf528b80b6982ffec355f3c743ea24018d263  src/3rdparty/eigen/COPYRIGHTS
+> @@ -17,3 +18,4 @@ sha256  a46200592eb193853527250da098e6bb0c75424e7a2c7db8da526c4f301c3d88  src/3r
+>  sha256  2513c5ad87ce9e7feed2c9a159d336f0a0d12ff93adcd411f7a15a1ab678f7ac  src/3rdparty/resonance-audio/COPYRIGHTS
+>  sha256  cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  src/3rdparty/resonance-audio/LICENSE
+>  sha256  48b2d5072817ba4cf7c2ee7af788434d001f43d36ef05e0ce5b76d7cf7262b50  src/3rdparty/resonance-audio/third_party/SADIE_hrtf_database/LICENSE
+> +sha256  ee2ef82481ffb445ecdd4b3a4c1f82c0cddb2da8fe39d8e8dc384fffb3e7f06f  src/3rdparty/signalsmith-stretch/LICENSE.txt
+> diff --git a/package/qt6/qt6multimedia/qt6multimedia.mk b/package/qt6/qt6multimedia/qt6multimedia.mk
+> index e6485570c9..2cc61c0d81 100644
+> --- a/package/qt6/qt6multimedia/qt6multimedia.mk
+> +++ b/package/qt6/qt6multimedia/qt6multimedia.mk
+> @@ -10,7 +10,10 @@ QT6MULTIMEDIA_SOURCE = qtmultimedia-$(QT6_SOURCE_TARBALL_PREFIX)-$(QT6MULTIMEDIA
+>  QT6MULTIMEDIA_INSTALL_STAGING = YES
+>  QT6MULTIMEDIA_SUPPORTS_IN_SOURCE_BUILD = NO
+>  QT6MULTIMEDIA_CMAKE_BACKEND = ninja
+> -QT6MULTIMEDIA_LICENSE = GPL-3.0, LGPL-3.0
+> +QT6MULTIMEDIA_LICENSE = \
+> +	GPL-3.0, LGPL-3.0, \
+> +	BSD-3-Clause (tlsf), \
+> +	Unlicense or MIT-0 (dr_wav)
+>  
+>  QT6MULTIMEDIA_LICENSE_FILES = \
+>  	LICENSES/BSD-3-Clause.txt \
+> @@ -18,7 +21,8 @@ QT6MULTIMEDIA_LICENSE_FILES = \
+>  	LICENSES/GPL-2.0-only.txt \
+>  	LICENSES/GPL-3.0-only.txt \
+>  	LICENSES/LGPL-3.0-only.txt \
+> -	LICENSES/Qt-GPL-exception-1.0.txt
+> +	LICENSES/Qt-GPL-exception-1.0.txt \
+> +	src/3rdparty/dr_libs/LICENSE
+>  
+>  QT6MULTIMEDIA_CONF_OPTS = \
+>  	-DBUILD_WITH_PCH=OFF \
+> @@ -51,6 +55,8 @@ endif
+>  
+>  ifeq ($(BR2_PACKAGE_QT6MULTIMEDIA_FFMPEG),y)
+>  QT6MULTIMEDIA_CONF_OPTS += -DFEATURE_ffmpeg=ON
+> +QT6MULTIMEDIA_LICENSE += , MIT (signalsmith-stretch)
+> +QT6MULTIMEDIA_LICENSE_FILES += src/3rdparty/signalsmith-stretch/LICENSE.txt
+>  QT6MULTIMEDIA_DEPENDENCIES += ffmpeg
+>  # libxext/libxrandr are needed for ffmpeg plugin to build with X11
+>  # support:
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
