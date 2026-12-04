@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6FEA606A322
-	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366A4606A32F
+	for <buildroot@archiver.kernel.org>; Fri,  4 Dec 2026 13:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LbEeoJTD
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=bHi2IW0L
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B17A4608B1;
-	Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 132A884716;
+	Fri,  4 Dec 2026 13:03:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TJKYSrBPM6G5; Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CFA17616B0
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389386;
-	b=a9a1iaA+lle9Pu0tRmkLx4NtyTy91cs4Sik8mt/cB9irRsEEi/0lfdji6UMCWcbRWmHW
-	 Uf7ZiUvYI20FKsLi1Ix0APbdnxLbWI1Tg3TsAkDt4PbvpLcFArageS0+dRLOKX3aSl2nH
-	 doS1lvstufgKqaNGIab5oRw0wV02XtuIilZtkb6v/kq+omhiC+FsPt6rTKkP/9hVSyZ8u
-	 +DolcxBBGWEmY4ZN9/+HgnqR+LBfnTo6CiuMG1qfA8951kpahGzP9ZmPhFbpjmTecxhZG
-	 PCKnPTlCdmHW9mFGmjOs8Wb8itXEPpm4WznT6tGonORaooQLwQ2lp4o3iozafndTsEg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VaJ2oCjBmpRj; Fri,  4 Dec 2026 13:03:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2282984722
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796389390;
+	b=JLkOCOVaXozqI5nLpTyJ9uOcqwRIzhHhkMiGt+VCmDc2TpFqCPUq9UjQIN9zLpTRIDJ8
+	 aWGyfUg+asOOhxDWdSpO8JOFctddd5eNKRYd0doN1kgkm2hhwLYTynwmnb5zDH3UZ23Ws
+	 80iTn3O9zIUpigObJScvqBRGMBu9A7F9ENBNyRr5wtOYNccwly0Rb6z0M49u+oZxAv8H8
+	 VQZ2PuxadxcWDCnNWh3wQ0za7pwWWsx0BCY2UdjRlqYf+vnYnG+jo7sd7+AmFuc+r/kXR
+	 cR6qJz2QUdXbh+9PG0CUpPpMtc4JRm+U+1vuI5j6Xg7BSXa5HigET4xe6PgQNXWmtwA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796389386;
+	c=relaxed/relaxed; t=1796389390;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,94 +31,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=AWx3UKTcP9P0t5VNq0jAkSsC231g/vq6hyAEcqgBW1Y=;
-	b=YenURLYKwT7BNVmqeVWA/JxiaHFgN3GBY81EcakvXq0Y8XWh4Ck/ltF+5OJQ0YWifmtq
-	 aHu/v59/UlsAvV/5XBkzR9nI2khiaEhl2Yyy6FRVQj7VB5dYMn+PH0Uh/r4VHx4jAMRlx
-	 3h3oJVPdAdchsGYY/DfCaAaI45aMz7tWp5axnrQ0hq2cZmeKmhBMOkg7YRiKRS4bRQi3m
-	 /GADFmfrWifx8sIl4GLxvDLTIwqG3ko5otOdBFeaKMDzvugv7OdBR+2NRHR7pM2nWl1Wo
-	 nyiOG9rZidSCHXIy52ttuZcwCPCclnvDxXxZq0bLTk37C/VYfjFPClXWCBEA82x//wA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=MEgRSE5z+TK2FuLZ1No4sFx4CbxrT5gqGxf0tsOrrgY=;
+	b=PzBtIjUMNPKQDEr2DASRWoelafU23DieonVTaE05YD6HKTpx+CEFQZNI8bsCqqQkKjvZ
+	 bCMDlvBO5bnOrZpDU2PIIg3Nfu68/5NwTDrWFkdyFpG08kRadbyOC89N7E30QAGmev5OZ
+	 OjesWyjioUxNzI3qWZCEz1pYsyzcn1GAet6UfNoDqIGBznKbZKjtbczDNjfPSxlvgxdV5
+	 k+yaNVGH3Xrz+AXhDOndshGj/yOJcpI6TtHlyfz0i4/yKgCdrOFmOV4/qX4DlAA9a7OIp
+	 SCDEXEhJIIn2ZTbvVf4LdtPjB0YwpOai2e5bPIVMEtEutb+B9yNeMbi336TGTX11p5Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796389386;
-	bh=AWx3UKTcP9P0t5VNq0jAkSsC231g/vq6hyAEcqgBW1Y=;
+	s=default; t=1796389390;
+	bh=MEgRSE5z+TK2FuLZ1No4sFx4CbxrT5gqGxf0tsOrrgY=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=LbEeoJTD3jChGdTFqzBZ5H1JpV6SkRopK1DA4sy52fQtHJqlmG/KdrFBtQv78CeUL
-	 dW1mty+dfLcxph+HXoQ20wdvbMxr4DQPnNUQdw4gdn/DI59S42waih4j8UWeQ5vNBx
-	 2MojHFC7A+vA6PKp2VfchczZ6qPbAPxPtpA4fdUGW0hGupGOkO09PkRV2l748qdjUR
-	 Vxd51iqdUU9DghL8iGViI3QgjGk4fIY846oTZPf8SCJKeS4zp6UrE6NIsTsrnLgJDN
-	 Bs4Uu4qxO6GdgtYbndzK4RVhJE606/iZWFDZdtx0QRq+2jaT2UXeJ14EeKf4rXHVp0
-	 xVjziR6kMts4Q==
+	b=bHi2IW0LVoSqeU8CQBdViwoOgqK8jdOj1LiY9EYn7IfOtjc9cGLpcnnaikvJB0sjW
+	 U2kmaCZHRyz33SJs+6GM62rpfEkZg1ndj1JcWbGo85OOemNLqT4RJCvtc0n/cXHHpF
+	 1C6aYXJPOZK+w8RY41m8waYj1Yd5sUy0kwZVhTxioV1AAIjwZc7pPzWwZh5KnIMpGi
+	 XqmIuthT125z8J5DMYwjE67sbionQcwkqY8WxSr1oOhy6RYrsGLU4p60V5iCgR2oUQ
+	 IElR/zGT3xiSZLc2mwBJoHEwk+pBpwu8/w2zlBYinhchhntzXnOJkS98GcyMclP8qF
+	 TvpNBIMXvTCRA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CFA17616B0;
-	Fri,  4 Dec 2026 13:03:06 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 15CB6E0
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2282984722;
+	Fri,  4 Dec 2026 13:03:10 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3BFCE9D5
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id EFDF6616B0
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:04 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 2DE5C40E9F
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zEHpNvB_K_61 for <buildroot@buildroot.org>;
- Fri,  4 Dec 2026 13:03:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 15E3F608B1
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sGPZwT3EGnV9 for <buildroot@buildroot.org>;
+ Fri,  4 Dec 2026 13:03:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1F80940E92
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
+ client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
- [IPv6:2a00:1450:4864:20::32f])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 15E3F608B1
- for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:03 +0000 (UTC)
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bb606491faso3895485e9.3
- for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:03 -0800 (PST)
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
+ [IPv6:2a00:1450:4864:20::32e])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1F80940E92
+ for <buildroot@buildroot.org>; Fri,  4 Dec 2026 13:03:06 +0000 (UTC)
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4a5177d78c7so8820655e9.2
+ for <buildroot@buildroot.org>; Fri, 04 Dec 2026 05:03:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796389382; x=1796994182;
+ d=1e100.net; s=20260707; t=1796389385; x=1796994185;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9w7ABRhEi+7KHGDP1FTGbnSG2bXBx2yUL74mJIp2Q3U=;
- b=Q0ohs2AU3DPrxftJKxFBrHg5M9vZHp7o4oyXcUqvtn3lT597XGhdr3VcuZnmIFy8hB
- COJ0Td7PSb9AX+K3Cs+qgPjHrm34KTO/1tZLhptrxJ+XASbiy+TzLzvLrVob7/KWSDzr
- +YA+skEkibbbW+yTiLvZCYBwZ3utmT6JFNoSIVu8YtamzYyWsa6gRYd+9L7d/7Dqdeap
- /jaSQPsGPpL3rtz9VaoPwjOGNKSP/mmAg8Xc0A/MPpr0M8My4JS6mbs5XUSvB9CjDGjK
- ggolpoeSIPF/8I2DMJ4krysHqQkbyU2QYUTGYmHIUh2SqJL/jSBzqmYuS6/CCtd8cz9L
- zosw==
-X-Gm-Message-State: APuU4Z+sHCoyP4Ughf54e7u81xknKidnJIwexR2x4mX6weWv/UnRwc92
- Kc1otGh1hahk8PGuUUN3itmW4u/rhzODPmc3crn/+rWsY/qtjYZ5EZm8zWjm8X2J8IHqCVCfkRB
- TwyOS1vo=
-X-Gm-Gg: AZFdTZf/7MyUpUJ/+YvImGo2jfI036mHV+Aqc2sMLynXDQjOFQ0uYEQ0qwhK2hY5PpK
- L8r7OVQhtm4GX1OvSdeiR40/WHkum4Uur6tRQqHyULqVX5Qc6Xh+hu+MXdC7uCEQKvUQDdjn+0N
- MMAuGLiQlEILRGSwLIBPBL92L1JOO9KREpl4zyfvxZAWjwB97xMB6UQDhD89k7uvjlPh1Q8ysqM
- xsWRs2RmmvLvlBHVQt5Vmct/RMjgIJloc8nIhH9UVwNr6d3Onk7icBy/39Dostz4aC+ZcQyaylg
- Uyzggt2NOJFiC8Fql1FM+BQIgjgz8p0TVUbMjLtbzU+DctKtcIKxXmC6p8SHVtI2o1+8ZkRtwbW
- 40Wi0/LpOl6p/gc8Tc0LTtAzq9+RxUq4WzWRy2GZr1b6agexJP9muKiGvU5GKs1UGqofvud/au7
- N7l2cbIeCtoRk9Qq/aESk4YzlmqfjpeBeK1N3JmfO9Sy/uBv5sWTLPHaWYxrmI5s3EC8QaEoYkn
- Mhw1s7+bESlcWXC9DI1wO73+3+A8JWwbiHvd8ohtQnAxAZqQlWZXeOtGeKmd8u0kU0BthEy9k8/
- NKhkRI4YdHmtMBpgFvMxaOB3FGbJW5Q=
-X-Received: by 2002:a05:600c:8907:b0:4bb:6de4:2f7c with SMTP id
- 5b1f17b1804b1-4bbeb8d50d3mr27844315e9.20.1796389381827; 
- Fri, 04 Dec 2026 05:03:01 -0800 (PST)
+ bh=gZlnZjIhj2Y2Hpo2/Aj4wAbXfJTgunVTO3gjUhbvjVk=;
+ b=h3cMxGbmseYrg1t7qbVZs24/yYPAsJP5dlQ9E8xZzu5KvYOYq/tolBtQqnAwJc/9of
+ dyn2sfHDZ4zLHii1NP9sqEla9ySz4Y0McgM6ZlzMlYhwirguo0EW69UcWfEh710bGsBX
+ vlNKX2/OtESaDSUmD3uzVDiRTQeTcBtIuH9Hw8HazQoOlRkwzqXdL71U5bJpcYdMJCya
+ vhGfKnjMcMLrixXr12ee7uShCdZoLX9memPUoU92lN+fhS1N6SfqPgDRbeCh4Hk0SqYF
+ TdfyZryXJpKu0k7L+2KUjjmPAvTuA04696tXfXAqPKRVTOPosHmoAthhn9cTwVvzu7Kv
+ X4wQ==
+X-Gm-Message-State: APuU4Z9bcC5HjDR2YCNtkJYIhG+2juz/av7wxtSrmNHmGAjcut7s15nh
+ hywvcaVFlVv65pc3bmecwKCKbS1pTR9atArBSIb/A2AAo+GIsR9H8XtOgJIDrr07gBrd/8UNdiY
+ iFvMMhS4=
+X-Gm-Gg: AZFdTZd8JbYoa3IlfbkVzmTAoTEkb9mCG+eBe7QBYhl0hap4Kgd5VXBHgix2gXAhJLA
+ kiWdu246A1fqrRJTd0Rq09D3vgenZq8ptLlc9SIskAoahHaif+3Fzr4CUPiDxfoliup4EMt7pxW
+ Zx2NjxG/khBeOGOKB9GifiiU+wxfnc7enqFIc4PEkea0gEETIGhmxAYdGgP04wgvPbs42pAS52T
+ +HgCj4BJA+LBbt+OPhS4S8TFyk0w0Vm01ZyxhO5AijT4HiCbITo+rG6Spw1pew0CLmiAF5WgRRi
+ +Qk5g8xC/jDU+OVykoyAXlI3n2uo3ay8cBdEjm/+E50qEwBSn/ck+l7BUxAEItXw73Wq4M04m1C
+ yHRS5LjPgLfIcs5Y1VZhLQL65OxzC8DOwLvzLr3wdEVjjWGpL1/GR2kg3P9YMEFuWuu7klHjH1I
+ l0VQxQ0768Byu2V42LtU5nuGswliYwKXzHlt0K7uvouKLC9yycQJMfl4KgUFT06h1q7RZqXHQ28
+ psfY/WmWJEaPyAMIhrFHyQOebwY2+th1f4sDLmC13SVFVvuDtKdKYRVKDHJLEHZ2/e1K21CPZTB
+ tGoRT3XJIJyjfr4hpTX+NGgacD+JIYI=
+X-Received: by 2002:a05:600c:8b33:b0:49f:e8bf:8f9b with SMTP id
+ 5b1f17b1804b1-4bbeb6ec9c5mr36003305e9.4.1796389385187; 
+ Fri, 04 Dec 2026 05:03:05 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea29f9fesm50016485e9.10.2026.12.04.05.03.01
+ 5b1f17b1804b1-4bbeb6c80a5sm33604205e9.3.2026.12.04.05.03.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 05:03:01 -0800 (PST)
-To: buildroot@buildroot.org, Adam Duskett <adam.duskett@amarulasolutions.com>
+ Fri, 04 Dec 2026 05:03:04 -0800 (PST)
+To: buildroot@buildroot.org,
+ Giulio Benetti <giulio.benetti@benettiengineering.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Fri,  4 Dec 2026 14:02:58 +0100
-Message-ID: <20261204130300.1526120-1-raphael.melotte@mind.be>
+Date: Fri,  4 Dec 2026 14:03:02 +0100
+Message-ID: <20261204130303.1526159-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261124120443.1909297-1-adam.duskett@amarulasolutions.com>
+In-Reply-To: <20261124172409.1613791-1-giulio.benetti@benettiengineering.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH 1/9] package/flutter-engine: never build the
- GLFW shell
+Subject: Re: [Buildroot] [PATCH 1/2] package/kvmtool: drop 32-bit arm support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -134,63 +134,67 @@ Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> When BR2_PACKAGE_LIBGLFW is enabled, --build-glfw-shell is passed to
-> flutter/tools/gn. On Linux, the GLFW shell adds the
-> //flutter/shell/platform/linux/config:x11 config, which is removed by
-> 0002-remove-explicit-x11-dependency.patch. When the desktop embeddings
-> are also enabled (i.e. with libgtk3), gn then fails:
+> Upstream kvmtool dropped support for 32-bit arm with commit:
+> https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git/commit/?id=329fe56
+> "Drop support for 32-bit arm"
+> that was pulled in with the bump to 1117dbc8ceb2 (commit
+> b393bff8c44be37f0b56bee61fdd1fef29f16e43), so building for arm now fails
+> with:
 > 
->   ERROR Unresolved dependencies.
->   //flutter/shell/platform/glfw:flutter_glfw(//build/toolchain/custom:custom)
->     needs //flutter/shell/platform/linux/config:x11(//build/toolchain/custom:custom)
+> Makefile:224: *** This architecture (arm) is not supported in kvmtool.  Stop.
 > 
-> The GLFW shell is just an example desktop embedder which isn't installed
-> by the flutter package.
+> So let's drop BR2_arm and BR2_armeb from the supported architectures.
 > 
-> Always pass --no-build-glfw-shell and drop the optional libglfw dependency.
+> Fixes:
+> https://autobuild.buildroot.org/results/c6c/c6c10d55e603831c520e7e21f4c404b095158e41/
 > 
-> Signed-off-by: Adam Duskett <adam.duskett@amarulasolutions.com>
+> Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
-Applied to 2025.02.x, 2026.08.x. Thanks
+Applied to 2026.08.x. Thanks
 
 > ---
->  package/flutter-engine/flutter-engine.mk | 8 +-------
->  1 file changed, 1 insertion(+), 7 deletions(-)
+>  package/kvmtool/Config.in | 11 +++++------
+>  1 file changed, 5 insertions(+), 6 deletions(-)
 > 
-> diff --git a/package/flutter-engine/flutter-engine.mk b/package/flutter-engine/flutter-engine.mk
-> index e1c56ee62b..8c0bdad667 100644
-> --- a/package/flutter-engine/flutter-engine.mk
-> +++ b/package/flutter-engine/flutter-engine.mk
-> @@ -75,6 +75,7 @@ FLUTTER_ENGINE_CONF_OPTS = \
->  	--embedder-for-target \
->  	--linux-cpu $(FLUTTER_ENGINE_TARGET_ARCH) \
->  	--no-build-embedder-examples \
-> +	--no-build-glfw-shell \
->  	--no-clang-static-analyzer \
->  	--no-enable-unittests \
->  	--no-goma \
-> @@ -130,13 +131,6 @@ FLUTTER_ENGINE_DEPENDENCIES += libgles
->  FLUTTER_ENGINE_CONF_OPTS += --enable-impeller-3d
->  endif
+> diff --git a/package/kvmtool/Config.in b/package/kvmtool/Config.in
+> index 35225e0150..e978cce559 100644
+> --- a/package/kvmtool/Config.in
+> +++ b/package/kvmtool/Config.in
+> @@ -5,13 +5,12 @@ config BR2_PACKAGE_KVMTOOL
+>  	depends on (BR2_TOOLCHAIN_USES_GLIBC || BR2_TOOLCHAIN_USES_MUSL)
+>  	# Only mips big-endian seems to be supported (build breaks)
+>  	# Should work on powerpc64 but the build breaks with missing types
+> -	depends on BR2_aarch64 || BR2_arm || BR2_armeb || BR2_i386 || \
+> -		BR2_mips || BR2_x86_64 || BR2_riscv
+> +	depends on BR2_aarch64 || BR2_i386 || BR2_mips || BR2_x86_64 || \
+> +		BR2_riscv
+>  	# libfdt is only required for DT architectures...
+>  	# ...but it's not able to build for static targets
+> -	depends on !(BR2_STATIC_LIBS && (BR2_aarch64 || BR2_arm || \
+> -		BR2_armeb || BR2_riscv))
+> -	select BR2_PACKAGE_DTC if BR2_aarch64 || BR2_arm || BR2_armeb || BR2_riscv
+> +	depends on !(BR2_STATIC_LIBS && (BR2_aarch64 || BR2_riscv))
+> +	select BR2_PACKAGE_DTC if BR2_aarch64 || BR2_riscv
+>  	help
+>  	  kvmtool is a lightweight tool for hosting KVM guests.
+>  	  As a pure virtualization tool it only supports guests using
+> @@ -27,6 +26,6 @@ comment "kvmtool needs a glibc or musl toolchain"
 >  
-> -ifeq ($(BR2_PACKAGE_LIBGLFW),y)
-> -FLUTTER_ENGINE_DEPENDENCIES += libglfw
-> -FLUTTER_ENGINE_CONF_OPTS += --build-glfw-shell
-> -else
-> -FLUTTER_ENGINE_CONF_OPTS += --no-build-glfw-shell
-> -endif
-> -
->  ifeq ($(BR2_PACKAGE_LIBGTK3),y)
->  FLUTTER_ENGINE_DEPENDENCIES += libgtk3
->  FLUTTER_ENGINE_INSTALL_FILES += libflutter_linux_gtk.so
+>  comment "kvmtool needs a glibc or musl toolchain w/ dynamic library"
+>  	depends on BR2_USE_MMU
+> -	depends on BR2_aarch64 || BR2_arm || BR2_armeb
+> +	depends on BR2_aarch64
+>  	depends on !(BR2_TOOLCHAIN_USES_GLIBC || BR2_TOOLCHAIN_USES_MUSL) || \
+>  		BR2_STATIC_LIBS
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
