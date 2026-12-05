@@ -2,27 +2,27 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97972606A322
-	for <buildroot@archiver.kernel.org>; Sat,  5 Dec 2026 14:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF07606A322
+	for <buildroot@archiver.kernel.org>; Sat,  5 Dec 2026 14:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KJ5FR3rY
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=CcIz8BB5
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 73B6F40A46;
-	Sat,  5 Dec 2026 14:03:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 220A040AC2;
+	Sat,  5 Dec 2026 14:03:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9UlEPpAEQzSw; Sat,  5 Dec 2026 14:03:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 74E5340A4A
+ id 30gu3sXzpeGK; Sat,  5 Dec 2026 14:03:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ACC85409BF
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796479413;
-	b=Gz5Q0isDQhujJwTrj6SjFzHJci1Fq2/qUl6aA+Y1t8Q5ATTsIQtvZYepC/l8IPMxzJeD
-	 iz9z4qkKKHu/xIY+sTdQK+WimY2U3bqu6yq6WncaMBnaPveWOW9/uJ8IVwxkr9IAEdRJK
-	 sknYr0E0bOpBkKVlxeGC8JX8DLHFbixXc7/Fy6d10uidMSPnR+Lm7idtm6gVa/cVRIlMD
-	 JzX1oEgcxHq1rKglWDJZ3DcRUpQgMUfNuU3z2zbf/9LVIhgtksk/uoRLyMSLvQwIssbN+
-	 xjCTzhS0qa1NJD3r+UCcWJ/BbzI+V0eX6A4bMpeNUiFrrbKIJ6vM4EHJm5W9hmGkxXA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796479414;
+	b=cA5FFrutDKS3k+5gKeGgk//3ydRFg5KhO91UTRXuLMPre1SNbXFe+3UraOamgprF2LK6
+	 cBwwbPGZ0tFA8pD/waQNvGn8BFGLeWGCZi/p1cXbfDGWiFol7vvGSmeYJkya9SooViQq3
+	 Gw8PbtQeQ8yJs7WJ7k8k8BwKT69/bnYEcI8eC1Qhwc5QAK+pLWuC8p9HvkSWWEkqlBkEy
+	 jnc3SeN8Q0nLdObGH9mBdAyU3giw4X9snwXDgAhVj8OQeLX5I+/ARX9umBaepxbRM6ORg
+	 SE5WOXQrlGEG0kH7q65yD8EKb51f/6qLIzrMa3VusE99uU1+z+2K1WcNVuc7d4o4Lmw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796479413;
+	c=relaxed/relaxed; t=1796479414;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,43 +31,43 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=z9Hrkh9hPWm2F1Tv6wr3wZoIbofe9Lt1vRbGND+B9pw=;
-	b=c0gkBTu2M0g/1mpx3eyEB/bpbkS304UpmDrZ9lxCfe/qj1x2Udgl9637ku826iYMuiNy
-	 MurZ49wX2jXoXKLVY2/xokj56jmsFDYaFNzB18h1uwsVEtFlED4UDFPmbV+5NC+3BF5o0
-	 e0O48xKS+SikgQClQTp3S6IMPKk4VjwOjQO+LF/wverXBcyXXOVvKp14NekV57IcGt+8K
-	 6gQCXneAD/0xNagiTj8x0rduHFob48fdmkT2OtSI7374g+UXr+bKkmq0G/Ot+mmNp10XT
-	 SYYLv+x3diALrsrUC8wcCfksmlwMYssabFHvRHqrCt0JyCd5lZrmzsbGhT9bFC9TMkw==
+	bh=9OfbNDRJ3BBHf8g2ozIFwC+j+CMFJ7RzrtjkB+fkFW4=;
+	b=F9602C75kWZr2S2BpXR99YR8ewIlnHdSybOnsyNo36UrQf2HPcCtHAlZ2iCpgTq9y+lx
+	 6IPrqP4wQ83tMs3QgaoKmpO0GSWjt18CWV9OIqu6ZbEyHUA5JD2awaG5KdHLJFvBe1qFG
+	 gmCPYLPh6dvzSO9WzIgKbJqb8RPIyaNIejnRTljJOsxP+BBhd/J9NmA9s1oqlFPCFGXWl
+	 GmwxyZ3SJ2z+3opuFTMaNaY1yKcxFGro31aGr2jQ7U0bhGHdRfEDVD8WG4PvCPU0LFZkE
+	 1L2r/GFKWymNzgIfQiRr18jo7CTlOWgQpsM/nN2jdC/DsXepokQg3UvyKO4a77xehOA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	dmarc=none header.from=devoogdt.com;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796479413;
-	bh=z9Hrkh9hPWm2F1Tv6wr3wZoIbofe9Lt1vRbGND+B9pw=;
+	s=default; t=1796479414;
+	bh=9OfbNDRJ3BBHf8g2ozIFwC+j+CMFJ7RzrtjkB+fkFW4=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KJ5FR3rYgdvJjxJp82U/9CqMjba0ZyaYEF8XNqbb348IjRuokmNvAHsLu13sfz5Uz
-	 PSCJ81IqaUXd9P5OwUBtkgWiV7bbmibMFYu4kD0ig1hb+ANSw9OFJU2MZPFOd1zpSg
-	 h1ektFz6Gpt6631LPcMXY/3w6otEX5H5+gOsatbOlnZnxh9i3/pJs+J7KnjrpBldCw
-	 IHQEQ5a8hVoYZ36nQSPdW+oOV3PFr4HRwz35P5UNTQect1yLIClAp45pp+dJB/oAUX
-	 zh5DwZ6b/r2cKxQQk+W0DtxuyIEV+QepQC13TtKQqiBftlUiYZ7T5sKjClcjFj81/R
-	 MXao+LntEnlPQ==
+	b=CcIz8BB5vdPK+Hu5XE8Fj8kmcmz3A+TB/5KaXd+ZSWYbIu/K3sG2P9SBMfuyYZ6Wz
+	 GxgNEC5R48MMpIYdhdUn8QC3+rKFisGUci7mLucopqKrgdPpONaxbocQgssV3leBQT
+	 piA8Lg6Vo4+XxpC1gaLEMQmI++IaWjbrYC4cVZe6V8dXkhLdewDpion8ZZFqazc/hA
+	 7f04DQhOpj8wUsAdAouqQcgZGfhsbugs7mH1zOLVUFlJV6CyY7uLW5J+CrKakoFgtT
+	 O1N0AAwUKxVps2U85C4e8c++4j73aeWSyuOjOlkhvuhU3Ir4lqVz/jkfKINTduKDzs
+	 kcTvLmFR6taFA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 74E5340A4A;
-	Sat,  5 Dec 2026 14:03:33 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 3EEE62A8
+	by smtp4.osuosl.org (Postfix) with ESMTP id ACC85409BF;
+	Sat,  5 Dec 2026 14:03:34 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 94C1836A
  for <buildroot@buildroot.org>; Sat,  5 Dec 2026 14:03:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 30D1540A98
+ by smtp4.osuosl.org (Postfix) with ESMTP id 7B2B740A58
  for <buildroot@buildroot.org>; Sat,  5 Dec 2026 14:03:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id z-U8eU37epcW for <buildroot@buildroot.org>;
+ id nkMO8RApTlow for <buildroot@buildroot.org>;
  Sat,  5 Dec 2026 14:03:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 584CB40A42
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0BE5040A60
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=209.85.221.49
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.221.49;
  helo=mail-wr1-f49.google.com; envelope-from=thomas.devoogdt@gmail.com;
@@ -76,58 +76,59 @@ Authentication-Results: smtp4.osuosl.org;
  dmarc=none (p=none dis=none) header.from=devoogdt.com
 Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
  [209.85.221.49])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 584CB40A42
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 0BE5040A60
  for <buildroot@buildroot.org>; Sat,  5 Dec 2026 14:03:28 +0000 (UTC)
 Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-491971ac844so1669587f8f.2
- for <buildroot@buildroot.org>; Sat, 05 Dec 2026 06:03:27 -0800 (PST)
+ ffacd0b85a97d-48dee593f18so1954992f8f.3
+ for <buildroot@buildroot.org>; Sat, 05 Dec 2026 06:03:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796479406; x=1797084206;
+ d=1e100.net; s=20260707; t=1796479407; x=1797084207;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=JiRmkzj+6+mLSw7RwPfs91X987KxprpfJLlzyj87KOQ=;
- b=ys0P3ldsBJy9unD2GtE8FVjwfUj9bu20LL37y8YC7iUEQH7T5uEqEBuK63iIyBbUjX
- deGJvmOXtIBF+YmZ5iLpN5f0Bb5igU3EvIAfbf4Ypp3W79/euz2nhM5nflNBLLygNFEl
- Ndabq2GsZvLKXhPKopi3nGPMv+cue1dSTBr3pflcQDwgJwU2xMZTjVNfOYOOW8haoY21
- g2T7Z4gR4Jm2gUf5abDaUW6Zk0epWKwFSHKE7g39l6I8Df9jkrSN06JJN8zMTJX2Uki9
- HUVpS0mV+pHH5809b+g178eqboxRsVfu7ce7NrB4wPp7qeMxsH33371eN52yYgb01iKu
- EW7g==
-X-Gm-Message-State: AB4q+uFSPJAZG+8nKhYE0pDCBzmPEpar0FNz8qkokTc4CP+E7GfjOOJq
- m9lPfjlYvLI0mSGqLDZjXJdjN1NzTnNcm3IzMl7yrYZXkyCR98yM6Y7cVNCwO+delY9TFQ==
-X-Gm-Gg: AZFdTZcBnRhj5M3k7W3wDmDtdZlrZTztXW3EoKG/UbrvFLZzgfmiS9m8rjMLw1ZOd52
- Y915xiFw9bCMjwqgNaToD8FZ3hmOQZNXsyEj2WFnQrX5ikilCSc4M++86aH+D8+Ooq7OsZlp92E
- fpB+fOowI3wSeaaZfkXENwF3OcaqjqVaK9QDFtyn4LtbUNcS4xWkETc7LdRVjPAtOpsTX782Pvo
- 44c1Y+b+O8Imw/KeUMgyRwrCFyM6FHL24KwhhpguoHoqKclLS+pSPSp1qM7lWppCOlaaSZA8nub
- r39FT4YO/CRy8fnEMk9AT8n8NWLlS4VJV0UALDsXkl51R3JmsOqxcnE/3ovPrZ/1sAmzQ9jU8J/
- viVbbovMemOlTWrkYJ5Iuqb4Gbly+Iky2b/TAUkkcQYrgMEI4XMZ04Ktcg3gLcl1FyFCF1qzNzx
- 4oUs04UFXFebHIWKQsRKZMOq3hvsY1nFFM2TSvu4UzvOUUScQ8Wf3eUmhRV1vhSsokieXJQGGDm
- b7Hip3vNpSyYJRwE+OJP+N90ueGKMVipBaLQrkjs15HneoUJ1k5jVPpGiy4sSnx55CrkGHvg11a
- cskkENEgs7nQdKVAaL+o8SpuJ78iRFPsMjrEiDl1xzPWv42502nixVa7pJ0efUhv9enbPJokxll
- 2UtsYU56oN96BcZPOAvrh88lbG/BgRuSCvNNHK94AkiF3Q7X17kr0kcyDAklgFAOh
-X-Received: by 2002:a5d:40c1:0:b0:4a5:bb9f:9c3c with SMTP id
- ffacd0b85a97d-4d1ec91bafamr8042077f8f.53.1796479406170; 
+ bh=E0b7NHekR258qII5iuv8ZuoHOZhqnpuJ9juAYjwt3Xw=;
+ b=SBm7BN1HV05m0HGtu14FYRyzH2bGzu7FNWxSxfCZoqlrlWumg7XSbNWyctVSJGPnJv
+ NBuSPVDDCOpy7xOXtEZY7OwoUyPue/FaVwfO4bNvYWgm9991BvgwtvgT+6kETd5VUeJb
+ TQ2U5SVL0VCjhncqO3v58P/4h8nV1oKTMoCb7sK+7qucbB8eNtxDYtzoHRzuPSHy/F3E
+ uIjSkcVtX7wjGcrCv1iZqX/L7u2/AOiQUL5J/0owLhEnUcuBT+D7kYCSDciA21TKyNAr
+ q4Np7Gg6w+XxX8AovJ4yPNMMqQqwlDzKWArXe+cLjukcySNHaGygSW5WjIntM5Rl0zCF
+ rjCA==
+X-Gm-Message-State: AB4q+uHSfFIKJ9ScYyJ4s6lJxQiYzFyE0wLTy0fF+lR0GxlxBifELHXJ
+ 3rFAK8ce0c13hHUWHFMPARPbFZSH9yLwroHps7ZEmKxSC1yGvfc8y5hXryKfHv8rthbMNw==
+X-Gm-Gg: AZFdTZe8Q/DZvkpeu1VLJa6L5WH7ZUVi0rfxZFIOpOhBbn6Tw0n9cMT91b2dGYCu2DU
+ jVJafPWc6dKYmSC5SKS4gwLREnYUXhoGO2pGY+YJ7Weap92OgKJni7zvs9S+qXZOB6up7+KI+xY
+ Za4veOvze/KRugW45OpNwfGxqGmVZ2R+mRkBt3RyFELtyHZJ1l0nf0snmOfQNfuI6FQ/V1Tsr6q
+ CH32CXd+h5jaA/uczjJx3lbuEd/fD3AyLJOQOkCylZgPSAJFYgRVA+sGED9LfVv6c15AY1CyscO
+ EiuNZPgICnMQojqHE6AECXR3BKi+oAZC/jqEChU3/QGFoHncqNaUkUtIuhJcKfuS+KVbSdiGixd
+ S4tg/RhuofGfuczd4VNzyk4dybHJsP5vQpALwwwj39YOXWniEaufvm+WiLsv7cACMWU0k+YRJwh
+ B1KSaefkzDai40pY10tO4vmNewZ0ETsV1FgJEv6gZD9i0eiGmT35UbvtV4QLbhzc7ELWnzOb9FF
+ i5i507/tRFKN5er/B69I7IbsCUF1k4MCBX8qV9I1cdQz5eQnHANQCEhRUFOBnMT1IbCFc57CLFk
+ nOxib9sphDQI+x9xWzCM36OdPYZfVcgSbaGIP4hrSjkqQbQtfN1ZaS4Nd+SJ06GATWbZYj3bATo
+ cHUeNP6RyzfV5MuqhfmUQ0BP4ua4xvHfiHOkuLz43ClUN/DDRAvFOAtMfFZ6StKs8
+X-Received: by 2002:a05:6000:619:b0:4a7:1fca:e52e with SMTP id
+ ffacd0b85a97d-4d1ec91ba67mr10797477f8f.50.1796479406968; 
  Sat, 05 Dec 2026 06:03:26 -0800 (PST)
 Received: from KORLIN44614.barco.com
  ([2a02:a03f:eb5f:fa00:c0cb:2a56:d41a:ab8a])
  by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4d17302b0f6sm9246756f8f.31.2026.12.05.06.03.24
+ ffacd0b85a97d-4d17302b0f6sm9246756f8f.31.2026.12.05.06.03.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 06:03:25 -0800 (PST)
+ Sat, 05 Dec 2026 06:03:26 -0800 (PST)
 From: Thomas Devoogdt <thomas@devoogdt.com>
 To: buildroot@buildroot.org
 Cc: aperez@igalia.com, fontaine.fabrice@gmail.com, gregd72002@gmail.com,
  joseph.kogut@gmail.com, ju.o@free.fr, judge.packham@gmail.com,
  thomas.petazzoni@bootlin.com, thomas@devoogdt.com
-Date: Sat,  5 Dec 2026 15:03:05 +0100
-Message-ID: <20261205140310.2400263-7-thomas@devoogdt.com>
+Date: Sat,  5 Dec 2026 15:03:06 +0100
+Message-ID: <20261205140310.2400263-8-thomas@devoogdt.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205140310.2400263-1-thomas@devoogdt.com>
 References: <85f2856a44d51d39836c38b1b475affd@free.fr>
  <20261205140310.2400263-1-thomas@devoogdt.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 07/11] package/seatd: bump to version 0.9.3
+Subject: [Buildroot] [PATCH v2 08/11] package/syslog-ng: bump to version
+ 4.13.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -140,109 +141,63 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Release tag:
-https://git.sr.ht/~kennylevinsen/seatd/refs/0.9.3
+Release:
+https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.13.0
 
-The new libseat backend calls fork(), so the package now needs an MMU.
+Update the installed configuration header to match the new version.
 
 Signed-off-by: Thomas Devoogdt <thomas@devoogdt.com>
 ---
 v2: regenerated for 2027.02 release cycle.
 
- package/seatd/Config.in   | 4 ++++
- package/seatd/seatd.hash  | 2 +-
- package/seatd/seatd.mk    | 2 +-
- package/weston/Config.in  | 5 +++--
- package/wlroots/Config.in | 5 +++--
- 5 files changed, 12 insertions(+), 6 deletions(-)
+ package/syslog-ng/syslog-ng.conf | 2 +-
+ package/syslog-ng/syslog-ng.hash | 4 ++--
+ package/syslog-ng/syslog-ng.mk   | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/package/seatd/Config.in b/package/seatd/Config.in
-index 5473b237cef..c7ea750f377 100644
---- a/package/seatd/Config.in
-+++ b/package/seatd/Config.in
-@@ -1,5 +1,6 @@
- menuconfig BR2_PACKAGE_SEATD
- 	bool "seatd"
-+	depends on BR2_USE_MMU # fork()
- 	select BR2_PACKAGE_SEATD_BUILTIN \
- 		if !BR2_PACKAGE_SYSTEMD_LOGIND && !BR2_PACKAGE_SEATD_DAEMON
- 	help
-@@ -21,3 +22,6 @@ config BR2_PACKAGE_SEATD_DAEMON
- 	  Build the seatd daemon and support for it inside libseat.
+diff --git a/package/syslog-ng/syslog-ng.conf b/package/syslog-ng/syslog-ng.conf
+index ae6f190c922..4dc4baffd47 100644
+--- a/package/syslog-ng/syslog-ng.conf
++++ b/package/syslog-ng/syslog-ng.conf
+@@ -1,4 +1,4 @@
+-@version: 4.12
++@version: 4.13
  
- endif
-+
-+comment "seatd needs a toolchain w/ MMU"
-+	depends on !BR2_USE_MMU
-diff --git a/package/seatd/seatd.hash b/package/seatd/seatd.hash
-index ce70480d502..0df25d347fd 100644
---- a/package/seatd/seatd.hash
-+++ b/package/seatd/seatd.hash
+ source s_sys {
+ 	file("/proc/kmsg" program_override("kernel"));
+diff --git a/package/syslog-ng/syslog-ng.hash b/package/syslog-ng/syslog-ng.hash
+index 95621bde262..050d20bc167 100644
+--- a/package/syslog-ng/syslog-ng.hash
++++ b/package/syslog-ng/syslog-ng.hash
 @@ -1,5 +1,5 @@
- # Calculated locally
--sha256  819979c922a0be258aed133d93920bce6a3d3565a60588d6d372ce9db2712cd3  0.9.1.tar.gz
-+sha256  302564d54d8e28191fadfd734f2675ecb0c9e0615a58011b89ef15dfa4dbaa96  0.9.3.tar.gz
+-# From https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.12.0
+-sha256  03a03d19ac203dca53c7ec79a7005c8a850665a95ff4cd0f1e7bb4c497c64d46  syslog-ng-4.12.0.tar.gz
++# From https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.13.0
++sha256  e82daa3139d1cd790f2d8f2699c70b56a521d8e5218f7e52633dfad1b1f63297  syslog-ng-4.13.0.tar.gz
+ # Locally computed
+ sha256  d7d51f8d0f6ee9757a371080e7f5fa19ac73afbef14db6e981705cf1ec813d6b  COPYING
+ sha256  ce3324c9f22299cfc7c281e5a6ab40fbe9c2ea1a67cee87226cb8cd39db1e1d2  GPL.txt
+diff --git a/package/syslog-ng/syslog-ng.mk b/package/syslog-ng/syslog-ng.mk
+index 12c305b9cdb..6a790705e41 100644
+--- a/package/syslog-ng/syslog-ng.mk
++++ b/package/syslog-ng/syslog-ng.mk
+@@ -6,7 +6,7 @@
  
- # License files
- sha256  282a494803d666616bd726e0279636b5f6a31387ae19a707459074050f2600d3  LICENSE
-diff --git a/package/seatd/seatd.mk b/package/seatd/seatd.mk
-index c317d500169..09bdeff4535 100644
---- a/package/seatd/seatd.mk
-+++ b/package/seatd/seatd.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--SEATD_VERSION = 0.9.1
-+SEATD_VERSION = 0.9.3
- SEATD_SOURCE = $(SEATD_VERSION).tar.gz
- SEATD_SITE = https://git.sr.ht/~kennylevinsen/seatd/archive
- SEATD_LICENSE = MIT
-diff --git a/package/weston/Config.in b/package/weston/Config.in
-index 0cf20670e5b..78890ae4105 100644
---- a/package/weston/Config.in
-+++ b/package/weston/Config.in
-@@ -1,10 +1,11 @@
--comment "weston needs udev and a toolchain w/ C++, locale, threads, dynamic library, headers >= 5.0"
-+comment "weston needs udev and a toolchain w/ C++, locale, threads, dynamic library, MMU, headers >= 5.0"
- 	depends on !BR2_PACKAGE_HAS_UDEV || !BR2_TOOLCHAIN_HAS_THREADS || \
- 		!BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_0 || BR2_STATIC_LIBS || \
--		!BR2_ENABLE_LOCALE || !BR2_INSTALL_LIBSTDCPP
-+		!BR2_ENABLE_LOCALE || !BR2_INSTALL_LIBSTDCPP || !BR2_USE_MMU
- 
- config BR2_PACKAGE_WESTON
- 	bool "weston"
-+	depends on BR2_USE_MMU # seatd
- 	depends on BR2_INSTALL_LIBSTDCPP
- 	depends on BR2_PACKAGE_HAS_UDEV
- 	depends on !BR2_STATIC_LIBS # wayland
-diff --git a/package/wlroots/Config.in b/package/wlroots/Config.in
-index 6d2992cf2c6..302b2e2f650 100644
---- a/package/wlroots/Config.in
-+++ b/package/wlroots/Config.in
-@@ -4,12 +4,13 @@ comment "wlroots needs udev, EGL, OpenGL ES and GBM support"
- 		!BR2_PACKAGE_HAS_LIBGLES || \
- 		!BR2_PACKAGE_HAS_UDEV
- 
--comment "wlroots needs a toolchain w/ threads, dynamic library"
-+comment "wlroots needs a toolchain w/ MMU, threads, dynamic library"
- 	depends on !BR2_TOOLCHAIN_HAS_THREADS || \
--		BR2_STATIC_LIBS
-+		BR2_STATIC_LIBS || !BR2_USE_MMU
- 
- config BR2_PACKAGE_WLROOTS
- 	bool "wlroots"
-+	depends on BR2_USE_MMU # seatd
- 	depends on !BR2_STATIC_LIBS # wayland
- 	depends on BR2_TOOLCHAIN_HAS_THREADS # libdrm, wayland
- 	depends on BR2_PACKAGE_HAS_UDEV # libinput
+ # When updating the version, please check at runtime if the version in
+ # syslog-ng.conf header needs to be updated
+-SYSLOG_NG_VERSION = 4.12.0
++SYSLOG_NG_VERSION = 4.13.0
+ SYSLOG_NG_SITE = https://github.com/balabit/syslog-ng/releases/download/syslog-ng-$(SYSLOG_NG_VERSION)
+ SYSLOG_NG_LICENSE = LGPL-2.1+ (syslog-ng core), GPL-2.0+ (modules)
+ SYSLOG_NG_LICENSE_FILES = COPYING GPL.txt LGPL.txt
 -- 
 2.43.0
 
