@@ -1,124 +1,127 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8D8606A31F
-	for <buildroot@archiver.kernel.org>; Sat,  5 Dec 2026 18:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758B1606A336
+	for <buildroot@archiver.kernel.org>; Sat,  5 Dec 2026 18:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=V7//nGOi;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=jITYCzbJ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=a/K2ZpYy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=k9KuzhGt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9EFD660640;
-	Sat,  5 Dec 2026 18:27:05 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 471F040A00;
+	Sat,  5 Dec 2026 18:27:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Haigx8VYhBFP; Sat,  5 Dec 2026 18:27:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6D40A60642
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796495224;
-	b=JlJNtSQ0995ve+xOfZqXlmeoJCqNJ8nR5STJF6iuDMq0I83Vo90TweaT/B5oRYQxeBkZ
-	 UOiJIaYFUnGTQNBoKJCquk4QxQGmTxkGeoeOhWC/2ioVLJqiKXku81If3XpehwcRQDZy+
-	 kTIagZ6od0m8J/fDt1HUztkwteFF/MI6m8xgwSUr5eYSNJtSp+N7/xRaCMnZiXye1LyTM
-	 ImxEhToHYBkdgPbmy8xpnoZOpdLogKfrux4KjcDAKU2/ZqtT6MVEE8jOj9V64OU2VgIgD
-	 ASn00xwGkVZpo+l7iFM+RKLeSkYEPznHaeBiQ6zyf8GBk0SUhgldcHxBW0mitV3wbcQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1DyuXvJpEoLF; Sat,  5 Dec 2026 18:27:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D55D1409D1
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796495237;
+	b=Ost4Cf8wLUFghdLQY0/fvRD/h0Wc2dd/+kuu0Iua7CJoPYH7gKwsgO3wqmGymBX0c7eR
+	 nTd1WUgdHhW5yB+CkEPeE8txCFGyCwUEwH+tY+iMB+MVbF7XXiSqsK7nswCGNIKyGwSkH
+	 E8bWG48X707Wc2Hy4AHKcgqFppc6bA21G/e1ACc4xH/mp6QvQ/wyXjFLMR609lcOIQDkc
+	 oM0jNWEzekDorQRfkq7fSdlUIh/xqHR0GjSu+33KrTBZ8Lu5Oz3/wZIJCM6+7GFTiUZVx
+	 H900p6j8Ajx1Kz8PcLPwpe6ymg7J3s8imdHunJI7w6/JfbCkRRM0GbRbfSkKRTyLBsQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796495224;
+	c=relaxed/relaxed; t=1796495237;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:X-Spamd-Bar:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=pwC11rF7Cgl1xRKg/YRx5bVOOmmj64ncf9Tg46CXGag=;
-	b=oVebtAg8cBPnTpvOCQEJbMpHCUlIjQDh/PfX/034EYARXYgxAGIzQ5PqesxVh5fP5Ppf
-	 L/3OZYVPfn2i0C5jKT4PnYs2/sga1QQB/xwcdis2l8H7Z9XQ4Dv7Qz2itg3cuUyBSEc+d
-	 56I6WXVTOLZDWFsC58cQEtp7TgsgLBeqz/wMsRZnJ+7v9/GZifPTiLXD81wZFvvu3He4i
-	 8XQ+yF8wNwaN9a8vzydZEutOEuwkxGy1owkj9sM+I0kyC+x49UqRpSugvdrUTrgLHY5Qy
-	 8BtAQJfzDnpTG9JCF6WR3GoetZp9Nmqa91Wao3KYL9tOtjee3otXcBkaSWNnJ2I/YpQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kuhls.net;
-	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=jITYCzbJ;
+	bh=wzFfgohAXLCfr+HI1aq1EAo34UzR/zFec6ijwKwljvs=;
+	b=VZcss01SNY2hNHs0USVIC8s6tZ9oyaggvg5Zm79ebZ0lHGPJEcF/XcB4M1OXanUJUiDA
+	 LY+WnwhCCewCQPcLheedCiIniQI1J6D6z26JvlTb0m/OwOe4jfSlgPIusnuoWgnJbx631
+	 ondlNdXw9BswOjC6C8jAULavZ3lLWxy2zxaMhENeK+EIEapWWHq0VG7iGUGxl+VDS5AjH
+	 RxQ6kddKXBH9ZtIHO400/cg7t/QquZsYmDAhFnBpwu7DIQLYySYTkShOMY7c27J6ziFRH
+	 sOaLRdLgGA25u1KiPyP/sl6CmWyk3r2yK4Mi2MAcIZigQIsXiksXMuEBf+La/KZ9VmA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796495224;
-	bh=pwC11rF7Cgl1xRKg/YRx5bVOOmmj64ncf9Tg46CXGag=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=V7//nGOi8mZLjO9DfKbFIRjj+ZXt0XxiNUYpodF4fwBwB9uqwJCMdWc7fQne9PY7g
-	 7/exCpAZuCvrLr9AbMrIYBDtaYR/2SjVQj5x68/tiqne5GSdiP0G/AJQp25xhmJcAa
-	 PmcqZYOg/p45azrsMQ/6zoC7ITH3cssP956hl4dnN86G7R8E40RuHvv8gbAxVj93ef
-	 K2MpW6MzEBbmXl8IXMky0KXtTNO0U/H0orwMQjVhwfwWRVnP8ZsvDgXLOBmSjcaiTm
-	 yj9F26VuwjFad3ah7WY5BbZ7AbyvMgTvG+mkFM1OLvd7UG7fnX12Zi0eyE9zEncQau
-	 JtVe+7I1wblHQ==
+	s=default; t=1796495236;
+	bh=wzFfgohAXLCfr+HI1aq1EAo34UzR/zFec6ijwKwljvs=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=a/K2ZpYyhjklBsBFjO+zOi5cJWCjnsefQ+axUcypeBnlGujuyLIdV28I68ZlthLdp
+	 lwAOjk7L5YfsoBwwDz65kwzySK/06qTlKE5O/+iKjhszkha3aE4Wr1FPkuvpnxzGwD
+	 xH0QScjLgYks3PTp6FTRneXhq5vp/gUz1O6UqxSsDqklR7JaqIRqDnCmmYj1QHgzUY
+	 46UQhXP6mxnKZphJUkHrY+wvDekiiW9AzRfb6fkqos0bTsRPl3M9EuP7pMS3+fvS1h
+	 D88z1JNZacPFGtM0nIym1qO+YU5SaImaAeC5cxm1BI/YYfRwEVmsdCt2Vgud1r9Yib
+	 SMzRT238r/JJQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6D40A60642;
-	Sat,  5 Dec 2026 18:27:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D55D1409D1;
+	Sat,  5 Dec 2026 18:27:16 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 1D4C5325
- for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:27:03 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id EB217325
+ for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:27:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 0320660642
- for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:27:03 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id E811A60664
+ for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:27:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id L9pFQpYqca30 for <buildroot@buildroot.org>;
- Sat,  5 Dec 2026 18:27:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7ECBF60640
+ id KVXAZxMbluhk for <buildroot@buildroot.org>;
+ Sat,  5 Dec 2026 18:27:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 04B3560660
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
- header.s=kas202611250045 header.b=jITYCzbJ
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
+ header.a=rsa-sha256 header.s=kas202611250045 header.b=k9KuzhGt
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 7ECBF60640
- for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:26:59 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 04B3560660
+ for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:27:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
  s=kas202611250045; t=1796495217;
- bh=6H3uZC6InaOoAKjf1Mb7dJ/q3ykRGM1Ec5Ag8Dnu5+k=;
- h=From:To:Subject:Date:From;
- b=jITYCzbJZpPo5TUHFn72PnoALTn/is77mG4uLxuvh5ePLjY4EtHCBzBCT/cFCEBsY
- eanUOA+6TYWl5m37oMQsOsoG1i4yLsKO6TBosnFAdW36yk1sM/SnmOiGO1M9rzOTec
- 6tmm6RshVFSM5hCz89dGXIO1nyFDd9oFg6e3osJrJPW1sPXtHV9hLpzM+I5D652T2J
- L3UoQKNPhAjYWo85VkU9bQylLK2h7cCkYY3VWQ0EQjed/giNfr5oPZTqbbnOu3gKJ9
- mDQsJgqj5Fovybx3GKzhMATg77zp/2Qoql+QAQuIj5tKn6TloQYku7paYWRjo1Y51P
- AAjp5s53yphoA==
+ bh=RrHSyQRnzoHVOMD0l9kEiGhdeaULqJN/FIs0g+vBwhA=;
+ h=From:To:Subject:Date:In-Reply-To:From;
+ b=k9KuzhGtF7ax4oSOviUk45Bm28t6A/f8YhP9OBOCfbhON3pWwRIRiLTRPmLh8gPzE
+ YdXdoDd+ryOFHN2/kUvVsguH9A/ZXXxGQs9CqbcOWNAgOHjoVzt5wa6cQ5xiqd9TnT
+ Bxaz6LG1EwYFkjEMpNRafXTS/mnYmZGTGlFZN/doRH6du9+jWDfWNkEzRiKurPnxn/
+ MLfwxrIdy235P2q5v7uct3LkHYPZ42zeXoBeZFbkxCYvUwoEvO1Q5uXgmGB3R7f/3H
+ foGr+gUy1Y+VfZ8rSQPgyF5n6yw08pTRtGmTYuChFvCgX5LWR7No3q1yW2v3HYiVp+
+ v8sfZYYH9HKkQ==
 X-KAS-Sym: v3:f51bdf72230551df:gM0kw6hbiEaDxD+dVazrzDKulGbFXDox4xk0tQnwkaFEb
  cFVK3lDZIclZXF7VAXaA6DdVkATkjF3jI5ifUvN0MnCKwczKS2OxJJKSfnMDbsBt6Qy1U24oxaP
  Y0LT4OpMqFKdTFHXukh2drckH5tbA1H7HH53QArn+9LJwiIEYa0bSQGtpnVc71S6AMQI42D6XW3
  lvOte/G9LLQIFnYjykE8Xufgfii0qpy12Hc1BfdUvlGgKks4V63whiIITixYDSSXrKhGCtbvGwU
  gOkVL+InsDXAV8gxLLELDg2/qkxGzida51cRB9caNXNiDU/bYonm+AgADzUOSJVs4fel9Rrw==:
- uLgnxcfK4SAoPD5Kv8GSLlQuuShZTuK2908e5XyK8crPgcuS2t8kWouO3EJS60kDJPUGklYJmr2
- j2oQFe3s2Ya5+K59DRia5vdnYmfeCX5Mj1ZePwFGm1GTZeqNpeJ7N55YRmjlifldtG8zMzGuSDv
- DvYx4/MbP8HHu8a6quAH+S4Lo5eF/QsN1U37phITRYSQ2XDGXVtq90Ir5OFQRTi2tpZ3XUCxz9z
- Njw7M8E9EIXCCWdFAoEyCCMpFwBSOD3tDkhLlEv6yGb3EVfrhjLMKwpcadhYeDnxa9RnB1hyl7/
- kp9o2b8Wh84rCLXh1i2rO5uB/p5J+M1DWGSuMEyPsa4WHd694mekMN/Nc8iQS8rzv0BwnkGTOCh
- 5Da7C6zSFFQCuhsHjclus1P6pyAHPKhZ28+MTAu3dDSmuA0gPlAvLBjmRmpmEIyoMrvfHb4mRC6
- UZ1uFz2pWG0aDS+QpWyEk7iMf9avcZcBlLaZR8ttK0NR6hI4Z7rbL67yc56OrUhlIJ+wbSVcax3
- ULP55jSG7P6iyWI4ryqjq6FR7Iq1ZsfoKld9wRv+H/Svb0llw==
+ pemWVbPZp9mCLeL7t6s3a7NScSAJQNc1RQLubp/dFl82Rv7aLs+HbBOKwtKMR2oC1vx6LzRr3Ak
+ JREcVl5ScRH4BwdK2MGTJWb2v1FTRbo9lA0IY7VUzh7+Arc4kvWPhgxD+AhMQCCgmdVle5O+1ik
+ xBiCbku6kobaFGSSPlEkgcXPlWNBDBHl/WQFvpvkOIYHfxzxeN4AVyrnYv/9hdl67vA6O+4uSUS
+ AG3aHA54UzJisrHKyWEp0qnzqGG3vKIAV9Fkq93VKljiU6VAzx9eMw4U8D5aAdJ9mKHgBRsoSee
+ 6c0SySWfMGPmPnTlD2nvp9AITEKvA2ZhrbVdnEyCZj4w5UaMXtkukasW+9I6/RozFZQKBxee4Ss
+ bw7eg17V3eQVYDOQSHHsTjMxZDRCypLhY7EBLrySbptM5B9P8rUWahfHo75EuFqGUG718/KK8lZ
+ 57tYqkwn+dvczNGh3g6A575BopZGlVfWbmzJE+6SrmYKbQbCcsfg9E2IoiTu7GnxQJleUAcsQye
+ dag0iguUOBCAkgRYJlGmdZVtEy2a3heG+cT1gH5LNU98duTy/WJPPKVwJNQ3gXHsTeyyQA+pnW/
+ C66p
 Received: from fli4l.lan.fli4l (p54a1b636.dip0.t-ipconnect.de [84.161.182.54])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id DF4D2A4C5A31
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id F3839A4C5A32
  for <buildroot@buildroot.org>; Sat,  5 Dec 2026 19:26:56 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:45202)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xZuTI-000000002PG-17eo
+ (envelope-from <bernd@kuhls.net>) id 1xZuTI-000000002PG-1XfB
  for buildroot@buildroot.org; Sat, 05 Dec 2026 18:26:56 +0000
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Sat,  5 Dec 2026 19:26:54 +0100
-Message-ID: <20261205182656.559500-1-bernd@kuhls.net>
+Date: Sat,  5 Dec 2026 19:26:55 +0100
+Message-ID: <20261205182656.559500-2-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205182656.559500-1-bernd@kuhls.net>
+References: <20261205182656.559500-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: -
-Subject: [Buildroot] [PATCH 1/3] package/xmrig: needs gcc >= 7
+X-Spamd-Bar: --
+Subject: [Buildroot] [PATCH 2/3] package/xmrig: disable configure run-time
+ tests on risc-v
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,8 +131,8 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -139,68 +142,63 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QnVpbGRpbmcgZGVmY29uZmlnIGJvb3RsaW4tYWFyY2g2NC1nbGliYy1vbGQgd2hpY2ggdXNlcyBn
-Y2MgNi4zLjAgaXMKYnJva2VuIGFzIGRldGVjdGVkIGJ5IHRoZSBHaXRsYWIgcGlwZWxpbmVzOgoK
-SW4gZmlsZSBpbmNsdWRlZCBmcm9tIC9idWlsZHMvYmt1aGxzL2J1aWxkcm9vdC9ici10ZXN0LXBr
-Zy9ib290bGluLWFhcmNoNjQtZ2xpYmMtb2xkL2J1aWxkL3htcmlnLTYuMjcuMC9zcmMvY3J5cHRv
-L2dob3N0cmlkZXIvZ2hvc3RyaWRlci5jcHA6NTk6MDoKL2J1aWxkcy9ia3VobHMvYnVpbGRyb290
-L2JyLXRlc3QtcGtnL2Jvb3RsaW4tYWFyY2g2NC1nbGliYy1vbGQvYnVpbGQveG1yaWctNi4yNy4w
-L3NyYy9jcnlwdG8vZ2hvc3RyaWRlci8uLi8uLi9jcnlwdG8vY24vc3NlMm5lb24uaDoKIEluIGZ1
-bmN0aW9uIOKAmHVpbnQ2NHgyX3QgX3NzZTJuZW9uX3ZtdWxsX3A2NCh1aW50NjR4MV90LCB1aW50
-NjR4MV90KeKAmToKL2J1aWxkcy9ia3VobHMvYnVpbGRyb290L2JyLXRlc3QtcGtnL2Jvb3RsaW4t
-YWFyY2g2NC1nbGliYy1vbGQvYnVpbGQveG1yaWctNi4yNy4wL3NyYy9jcnlwdG8vZ2hvc3RyaWRl
-ci8uLi8uLi9jcnlwdG8vY24vc3NlMm5lb24uaDo4NTE6NTU6CiBlcnJvcjog4oCYdnJlaW50ZXJw
-cmV0X3A2NF91NjTigJkgd2FzIG5vdCBkZWNsYXJlZCBpbiB0aGlzIHNjb3BlCiAgICAgcG9seTY0
-X3QgYSA9IHZnZXRfbGFuZV9wNjQodnJlaW50ZXJwcmV0X3A2NF91NjQoX2EpLCAwKTsKCi9idWls
-ZHMvYmt1aGxzL2J1aWxkcm9vdC9ici10ZXN0LXBrZy9ib290bGluLWFhcmNoNjQtZ2xpYmMtb2xk
-L2J1aWxkL3htcmlnLTYuMjcuMC9zcmMvY3J5cHRvL2dob3N0cmlkZXIvLi4vLi4vY3J5cHRvL2Nu
-L3NzZTJuZW9uLmg6ODUxOjU5OgogZXJyb3I6IOKAmHZnZXRfbGFuZV9wNjTigJkgd2FzIG5vdCBk
-ZWNsYXJlZCBpbiB0aGlzIHNjb3BlCiAgICAgcG9seTY0X3QgYSA9IHZnZXRfbGFuZV9wNjQodnJl
-aW50ZXJwcmV0X3A2NF91NjQoX2EpLCAwKTsKCi9idWlsZHMvYmt1aGxzL2J1aWxkcm9vdC9ici10
-ZXN0LXBrZy9ib290bGluLWFhcmNoNjQtZ2xpYmMtb2xkL2J1aWxkL3htcmlnLTYuMjcuMC9zcmMv
-Y3J5cHRvL2dob3N0cmlkZXIvLi4vLi4vY3J5cHRvL2NuL3NzZTJuZW9uLmg6ODU3OjUwOgogZXJy
-b3I6IOKAmHZyZWludGVycHJldHFfdTY0X3AxMjjigJkgd2FzIG5vdCBkZWNsYXJlZCBpbiB0aGlz
-IHNjb3BlCiAgICAgcmV0dXJuIHZyZWludGVycHJldHFfdTY0X3AxMjgodm11bGxfcDY0KGEsIGIp
-KTsKCkRpc2FibGluZyBnaG9zdHJpZGVyIHN1cHBvcnQgd2lsbCBmaXggdGhlIHByb2JsZW0gYnV0
-IHRoZSBidWlsZCB3aWxsCmZhaWwgd2l0aCByYW5kb214OgoKL2hvbWUvYmVybmQvYnVpbGRyb290
-L291dHB1dC9idWlsZC94bXJpZy02LjI2LjAvc3JjL2NyeXB0by9yYW5kb214L2ludHJpbl9wb3J0
-YWJsZS5oOgogSW4gZnVuY3Rpb24g4oCYcnhfdmVjX2YxMjggcnhfc3dhcF92ZWNfZjEyOChyeF92
-ZWNfZjEyOCnigJk6Ci9ob21lL2Jlcm5kL2J1aWxkcm9vdC9vdXRwdXQvYnVpbGQveG1yaWctNi4y
-Ni4wL3NyYy9jcnlwdG8vcmFuZG9teC9pbnRyaW5fcG9ydGFibGUuaDo0NDE6Mzk6CiBlcnJvcjog
-4oCYdmNvcHlxX2xhbmVxX2Y2NOKAmSB3YXMgbm90IGRlY2xhcmVkIGluIHRoaXMgc2NvcGUKCkFs
-bCB0aGUgbWlzc2luZyBmdW5jdGlvbnMgd2VyZSBhZGRlZCB0byBnY2MgaW4gdmVyc2lvbiA3LjEu
-MDoKaHR0cHM6Ly9naXRodWIuY29tL2djYy1taXJyb3IvZ2NjL2NvbW1pdC8xNTliODcyNDUzNzg0
-ODc1YzE4YzMwYmJiMGJiM2MyNTEyNjc5ZTYxCgpXaGlsZSBidWlsZGluZyB4bXJpZyB3aXRob3V0
-IGdob3N0cmlkZXIgc3VwcG9ydCB3b3VsZCBub3QgYnJpbmcgc2VyaW91cwpsaW1pdGF0aW9ucyBh
-IHhtcmlnIGJ1aWxkIHdpdGhvdXQgcmFuZG9teCwgdGhlIGFsZ29yaXRobSBvZiBtb25lcm8sbWFr
-ZXMKbm8gc2Vuc2UuIFNvIHdlIHJhaXNlIHRoZSBtaW5pbXVtIGdjYyB2ZXJzaW9uIHRvIDcuCgpV
-cHN0cmVhbSBhZGRlZCB0aGUgZmFpbGluZyBnaG9zdHJpZGVyIGNvZGUgaW4gdmVyc2lvbiA2LjE5
-LjA6Cmh0dHBzOi8vZ2l0aHViLmNvbS94bXJpZy94bXJpZy9jb21taXQvZWViNDU5NTA2YzYyZTll
-YzRjZWMyYWUyN2NiZTk4ZjMwMTlkNDk4Mgp3aGljaCB3YXMgYWRkZWQgdG8gYnVpbGRyb290IHdp
-dGggY29tbWl0IDY3Y2VlZjhhZmZjYjAzMDBlZmNhYmFiODg2ZTk4MTlmNTYzNTFmZDYuCgpUaGUg
-YWRkaXRpb24gb2YgdGhlIGZhaWxpbmcgcmFuZG9teCBjb2RlIHByZWRhdGVzIHRoZSBhZGRpdGlv
-biBvZiB0aGUKeG1yaWcgcGFja2FnZSB0byBidWlsZHJvb3QuCgpTaWduZWQtb2ZmLWJ5OiBCZXJu
-ZCBLdWhscyA8YmVybmRAa3VobHMubmV0PgotLS0KIHBhY2thZ2UveG1yaWcvQ29uZmlnLmluIHwg
-NiArKystLS0KIDEgZmlsZSBjaGFuZ2VkLCAzIGluc2VydGlvbnMoKyksIDMgZGVsZXRpb25zKC0p
-CgpkaWZmIC0tZ2l0IGEvcGFja2FnZS94bXJpZy9Db25maWcuaW4gYi9wYWNrYWdlL3htcmlnL0Nv
-bmZpZy5pbgppbmRleCAyNzM2NzhhODhmLi4wMmQ1Yjc4NDc1IDEwMDY0NAotLS0gYS9wYWNrYWdl
-L3htcmlnL0NvbmZpZy5pbgorKysgYi9wYWNrYWdlL3htcmlnL0NvbmZpZy5pbgpAQCAtMTcsNyAr
-MTcsNyBAQCBjb25maWcgQlIyX1BBQ0tBR0VfWE1SSUcKIAkjIHhtcmlnIG5lZWRzIGZlbnYuaCB3
-aGljaCBpcyBub3QgcHJvdmlkZWQgYnkgdWNsaWJjCiAJZGVwZW5kcyBvbiAhQlIyX1RPT0xDSEFJ
-Tl9VU0VTX1VDTElCQwogCWRlcGVuZHMgb24gIUJSMl9TVEFUSUNfTElCUyAjIGxpYnV2Ci0JZGVw
-ZW5kcyBvbiBCUjJfVE9PTENIQUlOX0dDQ19BVF9MRUFTVF80XzkgIyBsaWJ1dgorCWRlcGVuZHMg
-b24gQlIyX1RPT0xDSEFJTl9HQ0NfQVRfTEVBU1RfNwogCWRlcGVuZHMgb24gQlIyX0lOU1RBTExf
-TElCU1REQ1BQCiAJc2VsZWN0IEJSMl9QQUNLQUdFX0xJQlVWCiAJaGVscApAQCAtMjUsMTEgKzI1
-LDExIEBAIGNvbmZpZyBCUjJfUEFDS0FHRV9YTVJJRwogCiAJICBodHRwczovL3htcmlnLmNvbQog
-Ci1jb21tZW50ICJ4bXJpZyBuZWVkcyBhIGdsaWJjIG9yIG11c2wgdG9vbGNoYWluIHcvIE5QVEws
-IGR5bmFtaWMgbGlicmFyeSwgQysrLCBnY2MgPj0gNC45IgorY29tbWVudCAieG1yaWcgbmVlZHMg
-YSBnbGliYyBvciBtdXNsIHRvb2xjaGFpbiB3LyBOUFRMLCBkeW5hbWljIGxpYnJhcnksIEMrKywg
-Z2NjID49IDciCiAJZGVwZW5kcyBvbiBCUjJfUEFDS0FHRV9YTVJJR19BUkNIX1NVUFBPUlRTCiAJ
-ZGVwZW5kcyBvbiBCUjJfVVNFX01NVQogCWRlcGVuZHMgb24gQlIyX1RPT0xDSEFJTl9IQVNfU1lO
-Q180CiAJZGVwZW5kcyBvbiAhQlIyX1RPT0xDSEFJTl9IQVNfVEhSRUFEU19OUFRMIHx8IFwKIAkJ
-QlIyX1RPT0xDSEFJTl9VU0VTX1VDTElCQyB8fCBCUjJfU1RBVElDX0xJQlMgfHwgXAogCQkhQlIy
-X0lOU1RBTExfTElCU1REQ1BQIHx8IFwKLQkJIUJSMl9UT09MQ0hBSU5fR0NDX0FUX0xFQVNUXzRf
-OQorCQkhQlIyX1RPT0xDSEFJTl9HQ0NfQVRfTEVBU1RfNwotLSAKMi41My4wCgpfX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpidWlsZHJvb3QgbWFpbGluZyBs
-aXN0CmJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnCmh0dHBzOi8vbGlzdHMuYnVpbGRyb290Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2J1aWxkcm9vdAo=
+Upstream commit https://github.com/xmrig/xmrig/commit/f661e1eb3070426c74b8efe0062f6b011711fc29
+added run-time tests to configure which fail when cross-compiling:
+
+CMake Error: try_run() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   RANDOMX_VECTOR_RUN_FAIL (advanced)
+For details see /builds/bkuhls/buildroot/br-test-pkg/bootlin-riscv64-glibc/build/xmrig-6.27.0/TryRunResults.cmake
+CMake Error: try_run() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   RANDOMX_ZICBOP_RUN_FAIL (advanced)
+For details see /builds/bkuhls/buildroot/br-test-pkg/bootlin-riscv64-glibc/build/xmrig-6.27.0/TryRunResults.cmake
+CMake Error: try_run() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   RANDOMX_ZBA_RUN_FAIL (advanced)
+For details see /builds/bkuhls/buildroot/br-test-pkg/bootlin-riscv64-glibc/build/xmrig-6.27.0/TryRunResults.cmake
+CMake Error: try_run() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   RANDOMX_ZBB_RUN_FAIL (advanced)
+For details see /builds/bkuhls/buildroot/br-test-pkg/bootlin-riscv64-glibc/build/xmrig-6.27.0/TryRunResults.cmake
+CMake Error: try_run() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   RANDOMX_ZVKB_RUN_FAIL (advanced)
+For details see /builds/bkuhls/buildroot/br-test-pkg/bootlin-riscv64-glibc/build/xmrig-6.27.0/TryRunResults.cmake
+CMake Error: try_run() invoked in cross-compiling mode, please set the following cache variables appropriately:
+   RANDOMX_ZVKNED_RUN_FAIL (advanced)
+For details see /builds/bkuhls/buildroot/br-test-pkg/bootlin-riscv64-glibc/build/xmrig-6.27.0/TryRunResults.cmake
+
+The upstream commit was first released in version 6.26.0 which was added
+to buildroot with commit 9874899101ee9b7436296841d03cb8e0940c5d7c.
+
+No autobuilders errors were recorded.
+
+Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+---
+ package/xmrig/xmrig.mk | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/package/xmrig/xmrig.mk b/package/xmrig/xmrig.mk
+index ec493c335a..7100143649 100644
+--- a/package/xmrig/xmrig.mk
++++ b/package/xmrig/xmrig.mk
+@@ -11,6 +11,16 @@ XMRIG_LICENSE_FILES = LICENSE
+ XMRIG_DEPENDENCIES = libuv
+ XMRIG_CONF_OPTS = -DWITH_CUDA=OFF
+ 
++ifeq ($(BR2_riscv),y)
++XMRIG_CONF_OPTS += \
++	-DRANDOMX_VECTOR_RUN_FAIL=OFF \
++	-DRANDOMX_ZBA_RUN_FAIL=OFF \
++	-DRANDOMX_ZBB_RUN_FAIL=OFF \
++	-DRANDOMX_ZICBOP_RUN_FAIL=OFF \
++	-DRANDOMX_ZVKB_RUN_FAIL=OFF \
++	-DRANDOMX_ZVKNED_RUN_FAIL=OFF
++endif
++
+ ifeq ($(BR2_PACKAGE_HAS_LIBOPENCL),y)
+ XMRIG_CONF_OPTS += -DWITH_OPENCL=ON
+ XMRIG_DEPENDENCIES += libopencl
+-- 
+2.53.0
+
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
