@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F12606A31F
-	for <buildroot@archiver.kernel.org>; Sat,  5 Dec 2026 18:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D76606A31F
+	for <buildroot@archiver.kernel.org>; Sat,  5 Dec 2026 18:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZTM60Nyk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=QBZdgmA2
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=jLvsO0ud;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=O61QeF2E
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 70F306064A;
-	Sat,  5 Dec 2026 18:03:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CE78340A3C;
+	Sat,  5 Dec 2026 18:03:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O9yUw2ixK5ET; Sat,  5 Dec 2026 18:03:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 68DE06064E
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796493788;
-	b=MIwRDhy0sdaQzW4T1V8KU9jwoDz97+dzyRMv/6+3/xoUxZZr8zwqs4tbjFwrEB6WhPAQ
-	 Pu1G3LEy3sIDBXkS+7LfG8FrWG1FjFBHlVShJ1q3cTZ0o1YOMVOskszFqHCcKSDQAhAzx
-	 zPMy1HsUadGLju479Qw6o19w7IarVLFj+UboI3OpWn/S+b1IUsD3d1hOyIskrlQmL1qHQ
-	 v1em2pTs1cE2tXhXPXgvbFCMym4WsLJqbWfUUAr++T0duIUvk8hImb6i1+WI+CjuJbU9m
-	 ZBd/U7Nulq723nUzssAVyDTADDtR8N9jViqzhYRydq9O+gyFUzC5/aGjSJ1Mlq9bb3w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4zGXlnOCzSh3; Sat,  5 Dec 2026 18:03:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CC8E240A07
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796493790;
+	b=kJn0IPfz2s+jl4wbf2Xz75FgBaATv0ML1fUFKY4vMRDBSG4/IU1Kz5f1Opqhj3+Q6gqG
+	 zUJdBlAOI3IwJ2JPi1mm45L7ZVxZKGrSNf3X5daIMc0sIRaYBPo5atw5rym1ec2tPnCMU
+	 tVNcs/fSJk+uh9kPUqLSieaZEl6RjHlN/ITEtB7v1ILwsGRbB8uVbSqmNYOgP52R94+0W
+	 wstmWu4sdwZupnJA0iqXXEypCNAyGbaNPU8cuU0//UyaMODUw/E4hARh3LVoW9z6pmc9A
+	 U6N6cQeMJ7Ye5ZOIl9ty6RGSolY+ZcFrADNieDK53umybQxaPUej16Afdv8YxVnrzPA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796493788;
+	c=relaxed/relaxed; t=1796493790;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,84 +32,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=R64PpAoc5fnlNXQjrx63a1mEcHcilxnQXobwWcpQMQg=;
-	b=iPy6NptQ9pPSnrtWCHlETqr0rqvKvdqY8LFXNuFxQep18b4JZYMvgqDJYr4RKNCbIDMP
-	 NoV2eI/oAwFqf+xhkxQaet2DP2gTKPjLg7AKcFzjjOINtDvybU5hLrc9yepdFvH90uFh6
-	 uVlQyOZQdB2dqvA4MAoaTx82sWZWEnexKlyxVsRTVCgQ1qzR7jzI3Oz6Qf1GgPjxatVJ7
-	 QaZg0yy0zxeFMEKgcagyLwgUAokdWKHkvP3thuc5R09YPvJ0sdE3l+pRYhZNk8T4orhuP
-	 V2vmn4xPXiMJ7EwEUErAYd6m8/H/N0M0V3eSDK79/neVs9P+T4UUxCCz4dGckLK9+0w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=QBZdgmA2;
+	bh=q/yG8rRH3huKwHJN6pDlD5NvA8NnFCSfv9aCKaMAOO0=;
+	b=iEMUAGvuHE7/Q8vhMVBQCKxWzRcDkKX1sZxQfinx08EVpZX0b9fBXnN2M5oS2ZqukdvZ
+	 341yaesm5Ldv7uMOF6Rv0nrCpeN3JslDYHfha0Paj+5/q18GrktdNqvu66K7NwITBF/BF
+	 nZrWo2hYfq/NMKPT0SyAwe1+Ez62s+5zeeAmt69KN9wHtcZkgH+zUWBgubALJThzC+feJ
+	 ZGBHv1YtarXKEgyf6+MVzFfOV2kVVUkUG/RmM6o16aCKyRaEPao1xPEHSXR+lcIJvfN8m
+	 8NeY3EkjK95YC03krhEEQwO+FU2ee1OcH9FmRhxX3jRNM7UF3axCsZPkWC5wXshAESQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796493788;
-	bh=R64PpAoc5fnlNXQjrx63a1mEcHcilxnQXobwWcpQMQg=;
+	s=default; t=1796493789;
+	bh=q/yG8rRH3huKwHJN6pDlD5NvA8NnFCSfv9aCKaMAOO0=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZTM60NykA9Pj+4x94UoyKrB0prYqHm2TL2MZilywGBeIejSihXDyS9Bc0IFARjwtQ
-	 9me+bST74U+VNYNIDm1ioyjst+wjXxnkUfHYGejq1T6HTbEIXq98VSeEy484odeCWD
-	 NO05W9pQQIxA79PZSsoa2+frOstRjawT/mdwN3m3vKYRvXXtTDn064yTMDDt8NBZ71
-	 1oG8IMyzmCENXQzkOfvgv0SeAlmmhw1V/5fMIz8oxdhGnsAvoNJodZhUwJ818LtSFj
-	 qTupcS8En+9oiW8urZiUGOp/6TUUTgXNHvZoZIIJZ2xxrquKSgmJ1PTSNJq23XoNOj
-	 oXgs3RZQDLVVQ==
+	b=jLvsO0udT7fR7RWIjfdjYJyo6EC7uNhWwqWn/CF8dpF6Lc/NlCtitHhFBEk/lGUzk
+	 FklPM6uviPQ0F1sXsnQfiFhrGSfKxQUhMyXFvQuuF3FPfx534SQEpEIhKl2uuRHo4o
+	 SOnP/zkMrueXX27nbINpMbEiEyJ5E1eHy1/fqIuyGA+V8Z5QHEZmP8cwmei0ixlvaH
+	 fq91Rl6jKuFpSxcp1Ox1hiNzLQ4IDKsKRJcNXhnpE6SYa1kRk/HufnV8voL6Tyyynl
+	 Pl3WYXqV7YqVJzYkajXHkF6A1YsbRwjbHQQL48i0ODYgXlLQh44Cieo/9C8SQqsUKV
+	 oKrZZinZWUytg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 68DE06064E;
-	Sat,  5 Dec 2026 18:03:08 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 428082C7
+	by smtp4.osuosl.org (Postfix) with ESMTP id CC8E240A07;
+	Sat,  5 Dec 2026 18:03:09 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 503CBA35
  for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:02:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3420D6064A
+ by smtp1.osuosl.org (Postfix) with ESMTP id 345578122D
  for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:02:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vq--rG13TDIk for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MDXXKk2mWy7l for <buildroot@buildroot.org>;
  Sat,  5 Dec 2026 18:02:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org ECF9B6064E
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=62.149.156.42
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0949281747
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=62.149.156.42
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.42;
  helo=smtpcmd0642.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=QBZdgmA2
+ header.a=rsa-sha256 header.s=a1 header.b=O61QeF2E
 Received: from smtpcmd0642.aruba.it (smtpcmd0642.aruba.it [62.149.156.42])
- by smtp3.osuosl.org (Postfix) with ESMTPS id ECF9B6064E
- for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:02:53 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 0949281747
+ for <buildroot@buildroot.org>; Sat,  5 Dec 2026 18:02:51 +0000 (UTC)
 Received: from localhost.localdomain ([87.20.76.210])
  by Aruba SMTP with ESMTPSA
- id Zu5vxP1XJNNN9Zu5zxnSOa; Sat, 05 Dec 2026 19:02:51 +0100
+ id Zu5vxP1XJNNN9Zu5xxnSOD; Sat, 05 Dec 2026 19:02:50 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796493771; bh=tNIORsfxk2SCvszP3viBiY3uy8l1Qb2aiUX/qxU7VSs=;
+ t=1796493770; bh=YNwFr1pQxNfIiwLcfOUub7jGsDJoSuy0hQXJsyJOwsQ=;
  h=From:To:Subject:Date:MIME-Version;
- b=QBZdgmA2hQ+Qr8c862S16kn2jSc/EX5jQ/cMGJ2+/mZ4UkhwXy9f0UWLzuoHh0mhO
- o7ombFKA14A9OnbUiQwKkzTzaDArIx6wjYsQHtvI8leilFiIEAntyQ4Lb/su155h3/
- mX3NnYZRkBpaxQas82RX2txWjAANlxZ4j3OTJ5xm3vMvkgriS2LbE85LeORICpHyPA
- rNGDAzI3PpHk7YcN1/IOBaRjxKr7PtPd8XcPyRleZReA+4YSsETOQx8rDVIfEl2npY
- JNe1vxq8yd0kqDryrqxK6E+pzcLeWUpY/uvLf//Sux8yFS/3GmFcm7+NHI91n08kuJ
- FLX0US/H6JVJg==
+ b=O61QeF2EHLeDTOj+dK02nLArdJ2FoAlPSD5aZIREVx3ayfBA7XHM6IbZZJuJS75Ln
+ 6S6ios5xf8FNSYZ4aGA5qEcXHlhQqx2AYr+Dn/k2tyZ28msGkEih3e6veItX/l59zg
+ o33mIvTCoV8L24RKF5znDEfGOh9tSSGuaPjHyrlAP5S4EgYYSD69gmuzUAYktNQM7h
+ 2RM3IUZX0kZPeo+T26clNlZVecXB/FIYK0FMd8HXaGwDlQjw5niACD6+w9MUFALojj
+ ICYUYlGwc6gfrUoUreL3IynW0y2F2oNNLjwbkpcdE0XYXGXnRJCtR2CuU95fvJwtFE
+ NUYBSQZrneV+g==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
- Fabrice Fontaine <fontaine.fabrice@gmail.com>
-Date: Sat,  5 Dec 2026 19:02:44 +0100
-Message-ID: <20261205180247.13158-9-giulio.benetti@benettiengineering.com>
+ James Hilliard <james.hilliard1@gmail.com>
+Date: Sat,  5 Dec 2026 19:02:40 +0100
+Message-ID: <20261205180247.13158-5-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205180247.13158-1-giulio.benetti@benettiengineering.com>
 References: <20261205180247.13158-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfJaPyr+ygwnW9pDvEM0zitZSZSrtNSlSM0BBqCxfsYOE8FOnsj2qS9Yx1C6wpMTjRAY9FWF6OevEnDyLhUMciWrH8mDdhXRQanJMr8/lekez1sGgMdGY
- UrTnWWn8GnaYrOGJ9bOIFz1zXIuNWgkRjxE0txt1ezIi7dSvIzDlKbGAxdJ9ovOpUN45DqEqqpoNqPK4IxdrS5/qPYGbmUXHgdKb3QAwHbc82NhVgz1GKAS+
- 9SgrOICW/Zzbh5r4LCMGQd7ddA7BU29OqD6ey3aelsyMg8yvGKAWM2OL6CdW6RSueSXFFlUA+f8ceujJco0B8A==
-Subject: [Buildroot] [PATCH 9/9] package/igd2-for-linux: fix build with
- 64-bit time_t on 32-bit
+X-CMAE-Envelope: MS4xfNK0LgPdNjgrsruvLFBUV3CPROAvnh6xs4DRZQzUDEHt2yQ0V9cow58rvreBPcL98VfG0VPwcyaVzfzSyPBYXDumTKNum6vIZRPw9iwJgVG/FW8MXhLE
+ oCMZlIsaI7o+um6PdeKoS+er2AvRLvzvk8Hf3l3PSP0bOSqBG6W3JzLpJSJhrw2ptZWiTaijQBKzXNkAAsl8CtgqGYo/wmL8odngoM+FGuB6+CKZJkSZXdr1
+ mJw/z5jTHvgjZyeNnSIEoglY1Sg/Y9m9SSvGjoyR06Gm2zYSuUlgh/w6UpR1VU3BuwP6UUU1WT1AQOh3wmVeZw==
+Subject: [Buildroot] [PATCH 5/9] package/superiotool: fix static build
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,115 +119,53 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-expirationTime is declared as a long int and its address is passed to
-ctime(), which fails with GCC >= 14 on 32-bit architectures with a
-64-bit time_t:
+superiotool links with -lpci only, so on static builds the libraries
+libpci.a depends on, like zlib, are missing:
 
-src/gatedevice.c:2640:265: error: passing argument 1 of 'ctime' from incompatible pointer type [-Wincompatible-pointer-types]
+names-parse.c:(.text+0x1d): undefined reference to `gzopen64'
 
-Add a local patch declaring expirationTime as a time_t, which also
-avoids truncating the timestamp, to fix the build failure.
+Retrieve the libraries to link with from pkg-config, which also returns
+the private libraries of libpci on static builds.
 
 Fixes:
-https://autobuild.buildroot.org/results/6a9/6a99fc124d410f01c7f8b40ca53b15820ecf9a61/
+https://autobuild.buildroot.org/results/cfa/cfa6bd8f81fc76bf7777dc861e94f20dcbffe2e5/
 
 Assisted-By: Claude Opus 5.5
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...mlist.h-make-expirationTime-a-time_t.patch | 76 +++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 package/igd2-for-linux/0001-pmlist.h-make-expirationTime-a-time_t.patch
+ package/superiotool/superiotool.mk | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/package/igd2-for-linux/0001-pmlist.h-make-expirationTime-a-time_t.patch b/package/igd2-for-linux/0001-pmlist.h-make-expirationTime-a-time_t.patch
-new file mode 100644
-index 0000000000..0464397c68
---- /dev/null
-+++ b/package/igd2-for-linux/0001-pmlist.h-make-expirationTime-a-time_t.patch
-@@ -0,0 +1,76 @@
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Sat, 5 Dec 2026 16:14:23 +0100
-+Subject: [PATCH] pmlist.h: make expirationTime a time_t
-+
-+expirationTime is a long int, which is not the same type as time_t on
-+32-bit architectures with a 64-bit time_t (e.g. with musl), so passing
-+its address to ctime() fails to build with GCC >= 14:
-+
-+src/gatedevice.c:2640:265: error: passing argument 1 of 'ctime' from incompatible pointer type [-Wincompatible-pointer-types]
-+
-+On those architectures a long int is also too small to hold the
-+timestamp, so it gets truncated when the expiration time is computed.
-+
-+Declare expirationTime as a time_t, and cast the remaining lease
-+duration to long int where it is printed with %li.
-+
-+Upstream: https://github.com/Orange-OpenSource/igd2-for-linux/pull/2
-+Assisted-By: Claude Fable 5.2
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ linuxigd2/src/gatedevice.c | 6 +++---
-+ linuxigd2/src/pmlist.h     | 3 ++-
-+ 2 files changed, 5 insertions(+), 4 deletions(-)
-+
-+diff --git a/linuxigd2/src/gatedevice.c b/linuxigd2/src/gatedevice.c
-+index e0aaf48..d663cfd 100644
-+--- a/linuxigd2/src/gatedevice.c
-++++ b/linuxigd2/src/gatedevice.c
-+@@ -1494,7 +1494,7 @@ int GetGenericPortMappingEntry(UpnpActionRequest *ca_event)
-+                 temp->m_InternalClient,
-+                 temp->m_PortMappingEnabled,
-+                 temp->m_PortMappingDescription,
-+-                (temp->m_IsStatic == 1)?0:(temp->expirationTime-time(NULL)));
-++                (temp->m_IsStatic == 1)?0:(long int)(temp->expirationTime-time(NULL)));
-+             action_succeeded = 1;
-+         }
-+         else if (!temp) // nothing in that index
-+@@ -1593,7 +1593,7 @@ int GetSpecificPortMappingEntry(UpnpActionRequest *ca_event)
-+                 temp->m_InternalClient,
-+                 temp->m_PortMappingEnabled,
-+                 temp->m_PortMappingDescription,
-+-                (temp->m_IsStatic == 1)?0:(temp->expirationTime-time(NULL)));
-++                (temp->m_IsStatic == 1)?0:(long int)(temp->expirationTime-time(NULL)));
-+             action_succeeded = 1;
-+         }
-+         else if (!temp)
-+@@ -2007,7 +2007,7 @@ int GetListOfPortmappings(UpnpActionRequest *ca_event)
-+                 chars_wrote = snprintf(&result_str[result_place], RESULT_LEN_LONG-result_place, xml_portmapEntry,
-+                                        pm->m_RemoteHost, pm->m_ExternalPort, pm->m_PortMappingProtocol,
-+                                        pm->m_InternalPort, pm->m_InternalClient, pm->m_PortMappingEnabled,
-+-                                       pm->m_PortMappingDescription, (pm->m_IsStatic == 1)?0:(pm->expirationTime-time(NULL)));
-++                                       pm->m_PortMappingDescription, (pm->m_IsStatic == 1)?0:(long int)(pm->expirationTime-time(NULL)));
-+ 
-+                 // if buffer runs out of space, return error
-+                 if (chars_wrote > RESULT_LEN_LONG-result_place)
-+diff --git a/linuxigd2/src/pmlist.h b/linuxigd2/src/pmlist.h
-+index 017500d..e79763f 100644
-+--- a/linuxigd2/src/pmlist.h
-++++ b/linuxigd2/src/pmlist.h
-+@@ -28,6 +28,7 @@
-+ #ifndef _PMLIST_H_
-+ #define _PMLIST_H_
-+ #include <arpa/inet.h>
-++#include <time.h>
-+ 
-+ #define DEST_LEN 100
-+ 
-+@@ -53,7 +54,7 @@ struct portMap
-+     char m_PortMappingDescription[50];
-+ 
-+     int expirationEventId;
-+-    long int expirationTime;
-++    time_t expirationTime;
-+ 
-+     struct portMap* next;
-+     struct portMap* prev;
+diff --git a/package/superiotool/superiotool.mk b/package/superiotool/superiotool.mk
+index a73be1d6e7..cbc1b59e1b 100644
+--- a/package/superiotool/superiotool.mk
++++ b/package/superiotool/superiotool.mk
+@@ -10,7 +10,7 @@ SUPERIOTOOL_SITE = https://coreboot.org/releases
+ SUPERIOTOOL_SUBDIR = util/superiotool
+ SUPERIOTOOL_LICENSE = GPL-2.0+
+ SUPERIOTOOL_LICENSE_FILES = util/superiotool/COPYING
+-SUPERIOTOOL_DEPENDENCIES = pciutils
++SUPERIOTOOL_DEPENDENCIES = host-pkgconf pciutils
+ 
+ SUPERIOTOOL_CFLAGS = \
+ 	$(TARGET_CFLAGS) \
+@@ -20,7 +20,8 @@ SUPERIOTOOL_CFLAGS = \
+ 
+ SUPERIOTOOL_CONFIGURE_OPTS = \
+ 	$(TARGET_CONFIGURE_OPTS) \
+-	CFLAGS="$(SUPERIOTOOL_CFLAGS)"
++	CFLAGS="$(SUPERIOTOOL_CFLAGS)" \
++	LIBS="`$(PKG_CONFIG_HOST_BINARY) --libs libpci`"
+ 
+ define SUPERIOTOOL_BUILD_CMDS
+ 	$(TARGET_MAKE_ENV) $(MAKE) $(SUPERIOTOOL_CONFIGURE_OPTS) \
 -- 
 2.47.3
 
