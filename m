@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDD4606A31F
-	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 17:10:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68865606A321
+	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 17:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=liuGeSK2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LVUbrHLP
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Zm3YPza1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=eg3KWfLS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 396B680F26;
-	Sun,  6 Dec 2026 17:10:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 43B8C4054D;
+	Sun,  6 Dec 2026 17:10:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9EFnBU6tyFbv; Sun,  6 Dec 2026 17:10:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ED45880F2C
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796577042;
-	b=YY+dvIWbhSJBiOmH5wIfXdH5OyJhYV/QcW4oHRasQgAhtqaCFVPFhBiFOiN8xyHMJXI0
-	 fAOS32Ska/NqxGInuDDMNQUzoY8CUdhjtjoRFQAzBwxG0z25+qy9w2RhCl/jOH/V80jc9
-	 y9K+f6JVSgeboxKm0lVvwleGk3xfVVcmtIg0cLEJHqUd+WFUlcvXnxvVeLZWM6JAlShlm
-	 LXIcF82pTW+rp02nBrwr9dv7NnBaA5O84AfIA9TOpkH5/cxl/ZFKR1AlVXAW8hHGQeaPH
-	 nHXNXHdvsNO6WtVsi1xCoo5o8x+1DeIpGKUFsjeBxNiucS/EV61FApa76utjxmctfig==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9Hs0WC1KrlCl; Sun,  6 Dec 2026 17:10:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 55A85405E9
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796577043;
+	b=nLztNoLbh76kyATJAvySjsbQuzUoXZUzXwHBwijwwq5hJgt/O0sIKJQDK64oTPbCN49/
+	 lewuoypnEtXtcbjVbt5rhnTkAICVz63ltRjztFCrWRuLpVHGx9NRkvJopuWcwNQ/EK//R
+	 zFegpKd9/4az0VRvUgo8YA/SyfZQfS6nTWstREU2wyfCaNK2/451TipFjtShCXVrBDKHq
+	 QICE12SnznyqrLDYp3JdmS+2joSyktyd28DNKpyd5dmjIuj+Bx0J3lt6oRCSgOAvmxOus
+	 O9X/ewURTdcmNg1lLieUfcTQReq5xg5pHmm08rDxVBlgJ0BxJ5WZu5oc/0yqgFenEeQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796577042;
+	c=relaxed/relaxed; t=1796577043;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,86 +32,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=cs4PSWBCZ89+lkMF3sE1tEgARkOkr+o7pXjEUOlJO44=;
-	b=gyTS7aCgI6P/kOqVLX549DnJru0LkvLPsWq5OqzoSvYu+wgvoO1ckqn9hF1AqdRGvSpb
-	 V42FOhbUTYN1ZgpD4zy74lgxf5p0m5KgakPaP5nlGcUQkwwUMTsgbamWDOaYV9oy7KiSi
-	 r5AuaKcY887foIk5H9eKwby0zf9rJPw7G2F1Bygx2EfLeaQNA4LSrFPVXUQRD/+oSoqqx
-	 VPEqr+41/i/XutuFgQuXi8l1iVBsalOPmcy/UAMh38bqZhjuvvZBsvlvRXFQ3ioUQUCdV
-	 oXLAowWr5UifynBFXxHk0EXGxsDAtSto0weXNEE+1rfypstL2AY1rS+8alaLuuo55xw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LVUbrHLP;
+	bh=STZF0BWTv4Fe05E0jdUR9HHOw9I7thXZL1kP84dK5Fo=;
+	b=qxh9auEE9d1CTZnuRbFmpA49ko4s9SEvxytuyL2ZVoKmLR5HE03BMxSVqd0xJbGgdqVy
+	 UJPygN1hAvZujLlyTsGZPf8dLB66FAzF14TFFi3ty02HAuENglWbNy6o4ZbwFRniY0qZX
+	 kvGHEbks+gK9mgKX3G1YzXtnnMUqwQ7IGZWtD162z/supK8KPnGvsnvuXlHc/tftqCN2s
+	 /O0ev1eWgRQk5QD6n0N3ECe+EBec1LWTgeFop18QvvHpawED2FSdfS4YR4BPEajDZJHLH
+	 es6O5p+tDkxA7EPQeOKlxeoH1Li230tH/lfs8XwsndNsSKerfIYmH5wcjHeJpa6vg4Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796577042;
-	bh=cs4PSWBCZ89+lkMF3sE1tEgARkOkr+o7pXjEUOlJO44=;
+	s=default; t=1796577043;
+	bh=STZF0BWTv4Fe05E0jdUR9HHOw9I7thXZL1kP84dK5Fo=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=liuGeSK2Okj5pUlwi5JwEFJ2T35rEifJbxNcufpGko6BeglGuSKGr8jUD0erdLRqa
-	 M6v8HnIBdeap7KJ821FjP3m0DW02xzd7df4sRtsUBaS8lyD4+m8xuVBxNDfdvZ6ipo
-	 ZYTccMdc55agKYcmReUuUs551EkzT7LyhzVlUYGn9C2cq8CaSU2mw+VmuLwe4XvcL1
-	 1AuPRtUa5BY9M1kAiIE7mAK0kAoyT6XwLf/JECrMMGqDZ3CSV4zxf+Hw7017dOnxu6
-	 3os51dfqo88d9Fewz5DjfxLT8wSJ9xrBc7H94+NHaehH66OWiIfGJqact8USB6XGu5
-	 UflErCXHjmCLA==
+	b=Zm3YPza181/BQ069WBeR1+8mHSIBr9+t+evAKjnxEupoTHPO7dyA93Nu+2AiRyJeT
+	 8xKuakPmHngKenvEuB7tDCcVnYRIWT8p7I3eIlnHSfGrQiw3vThkajqPQjfujeNhnW
+	 vWACfpe21ZZ0X7lLzkqcGi75+bBn4mwhHOpzUP76+BIc3uXAhd0yUhHKOndaFM+GyA
+	 ghTWiHaxzx3IDytE4iwQSznzAaRpIaRukwlFKgha+sgWN9xeNvd8dGD6iMHUrW5m2S
+	 VzyJkRl0/tB0zBk1RSxLM9fTyAtbfIYYo7qYTpRup+5eJXCK8wODIJwpTCdWOWQg/X
+	 5rktk7HtpCndQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ED45880F2C;
-	Sun,  6 Dec 2026 17:10:41 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 06CF92C7
+	by smtp4.osuosl.org (Postfix) with ESMTP id 55A85405E9;
+	Sun,  6 Dec 2026 17:10:43 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 08D557AA
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id EC54580F5E
+ by smtp3.osuosl.org (Postfix) with ESMTP id E36FC6069E
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id e38mmNVuJ66b for <buildroot@buildroot.org>;
- Sun,  6 Dec 2026 17:10:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6D7A480F42
-Authentication-Results: smtp1.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id edjE8_B-Antb for <buildroot@buildroot.org>;
+ Sun,  6 Dec 2026 17:10:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6D73760673
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.101;
  helo=smtpcmd10101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=LVUbrHLP
+ header.a=rsa-sha256 header.s=a1 header.b=eg3KWfLS
 Received: from smtpcmd10101.aruba.it (smtpcmd10101.aruba.it [62.149.156.101])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6D7A480F42
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6D73760673
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:38 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id aFkyx3lj7W41baFkyx6ppb; Sun, 06 Dec 2026 18:10:36 +0100
+ id aFkyx3lj7W41baFkyx6ppP; Sun, 06 Dec 2026 18:10:36 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796577036; bh=YOyoOJk+12wTSX2d05S9AW3KUkGz7+IjHpJFM47xbLk=;
- h=From:To:Subject:Date:MIME-Version;
- b=LVUbrHLPVVLq5ckr7Wpq1sASEbjbTS52N0jcZXLY8sezxj6ikPCzuIu+cAq2LOfPQ
- 4R2oOGEoTdSyqCeNjXnQD/GlBrbO4pkg2AaLFS0GZEgm1DZtrtCcx8fsTbwFvE4uJO
- 4Ig8AYAyd6+Ap2F3M3UHidjExn7ioOe88f9Ub7jqlWJmT48HxtEzerEN5pyCmv3oI+
- qqfKM6XKQFE34v831hygTQwjwsDuYN5QLdoLqCv2wuEVAt6RqsOCpdBNFrObxF3mx0
- 8deleBZ2vPKf+dl2F+JjNQ8wju1ot/SMPAbGkYHqbSC3RX9P0XeJPoC2Q2x50v40nD
- duGQUmN7nuP3Q==
+ t=1796577036; bh=c6fdfl3dmUSjLGUQ1f7e3uPrjnKYeDzr2o14DSh2VXw=;
+ h=From:To:Subject:Date:MIME-Version:Content-Type;
+ b=eg3KWfLSkhQYsABivkjYNyc8lwyTK3HMi3v5miRn0Rum9dD7AyTfYHR08O7ZwphBf
+ 84u4So4w5Nv7/3stPaqNCq6KFVWc1qVjteiNgIQHIFFTAC/mq/vFEZfw1p2QRjRfvL
+ tMMEKjy0BYClWOBrBXnShNLsWrMmJgBmzacxxkgr/NTuKRI1s/Qt4TJ/raIWMsSWFs
+ PVC+1fpOR6PadXsEHSmXba5oQUfzQwlq2bAQ2633SrkFpKLrmXVVIJYSfE8iGeQ0AS
+ LmsglQrbiC9QHR6kuKWszzKn+b+9O72j2Zns0JJJ97UJrlZtmVb91CdBCOftQDi05U
+ VXy54miS9MPdQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Sun,  6 Dec 2026 18:10:34 +0100
-Message-ID: <20261206171036.2047267-3-giulio.benetti@benettiengineering.com>
+ Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ Giulio Benetti <giulio.benetti+tekvox@benettiengineering.com>
+Date: Sun,  6 Dec 2026 18:10:32 +0100
+Message-ID: <20261206171036.2047267-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206171036.2047267-1-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261206171010.2025053-1-giulio.benetti@benettiengineering.com>
 References: <20261206171010.2025053-1-giulio.benetti@benettiengineering.com>
- <20261206171036.2047267-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfKb4vvq6OOOHXSBdnz3TDEX70owMfGOTCV6TFsx61fiW9x84XHN2ABDEt2MJZB6Szg4N/5D0/uEs09f2zB/+d0Yf0r8zcrod0EOQst4+nPDop9iz02hY
- 5FROcZxkm/VxJQvInLXmM5670a9bnFLZ9oOH5oxCmywz1nQqN6aRGaL2K50x6nCx3g02eq7MHuxTwpBLZ2u0XuzoKvApSsgdPFXvs7x2eygKm5gLpEO21GaG
- PHOnziLdb5bqDnzZ0rBG+OS6gcuJ94hbNcMVV+jGQeMMaXvLQiIYcGSLC+MTNmAvXUn2+DzyXcxrObGIeCuvjLhZZvKxC5qbL+hmBkoZW20=
-Subject: [Buildroot] [PATCH v6 07/11] support/testing: test_dotnet_runtime:
- add source variants
+ 5FROcZxkm/VxJQvInLXmM5670a9bnFLZ9oMpJRHIx7XzqMz1ykLMMr4tpv1Yg+a7jpoA1eNicBfBSFsOdme/XIKh4CljNen7cFoRnARxoN93lC/FY1zGLtJe
+ oBQuUIocpkKBh01V5yW/WkgDhu2uKotpsOcMkzEE7JIpoL68iRy3EutMqy2Lc0FudVaMrLGfz3OkQkjyCE/+mqBOtCpbM0UlSNiZZuAbyrK2z08sFyJf7GkK
+ EVsfVf+j5QvNlbYepx/AeoJ54QeYpf2ATW/Y4qHlzZuD/eaN+mc=
+Subject: [Buildroot] [PATCH v6 05/11] package/lttng-libust: fix segmentation
+ fault with musl
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,328 +120,96 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Also check the .NET runtime built from source, with the same version,
-architectures and C libraries as the pre-built one, and on riscv64 and
-loongarch64, that only have the variant built from source, also with
-glibc and musl.
-
-There is no Bootlin toolchain for loongarch64, so the Buildroot
-toolchain is used there, and there is no system QEMU for these two
-architectures in the reference Docker image, so host-qemu is built.
-
-The LTTng tracing support is enabled in these tests, so that the
-runtime loads its tracing provider and lttng-libust: the test checks
-that the provider is installed, and the application then runs with it.
-
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-Changes v5 -> v6:
-- also test riscv64 and loongarch64
-- the application added to the test is also run
-- enable the new LTTng tracing support option, and check that the
-  tracing provider is installed
----
- .../tests/package/test_dotnet_runtime.py      | 220 +++++++++++++++++-
- 1 file changed, 214 insertions(+), 6 deletions(-)
-
-diff --git a/support/testing/tests/package/test_dotnet_runtime.py b/support/testing/tests/package/test_dotnet_runtime.py
-index ad5bdf8054..3872c2b787 100644
---- a/support/testing/tests/package/test_dotnet_runtime.py
-+++ b/support/testing/tests/package/test_dotnet_runtime.py
-@@ -8,8 +8,6 @@ class TestDotnetRuntimeBase(infra.basetest.BRTest):
-     br2_external = [infra.filepath("tests/package/br2-external/dotnet-runtime")]
-     config = \
-         """
--        BR2_TOOLCHAIN_EXTERNAL=y
--        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN=y
-         BR2_PACKAGE_DOTNET_RUNTIME=y
-         BR2_PACKAGE_DOTNET_RUNTIME_ICU=y
-         BR2_PACKAGE_DOTNET_RUNTIME_OPENSSL=y
-@@ -19,6 +17,12 @@ class TestDotnetRuntimeBase(infra.basetest.BRTest):
-         # BR2_TARGET_ROOTFS_TAR is not set
-         """
- 
-+    bootlin_config = \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL=y
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN=y
-+        """
-+
-     def check_runtime(self, version):
-         self.login()
- 
-@@ -34,16 +38,17 @@ class TestDotnetRuntimeBase(infra.basetest.BRTest):
- 
-         # createdump and the debugger libraries are only installed
-         # with BR2_ENABLE_RUNTIME_DEBUG, and the LTTng tracing provider
--        # is not installed.
-+        # with the LTTng option.
-         fw = f"/usr/share/dotnet/shared/Microsoft.NETCore.App/{version}"
--        for f in ["createdump", "libmscordaccore.so", "libmscordbi.so",
--                  "libcoreclrtraceptprovider.so"]:
-+        for f in ["createdump", "libmscordaccore.so", "libmscordbi.so"]:
-             self.assertRunOk(f"test ! -e {fw}/{f}")
-+        lttng = "" if "_RUNTIME_LTTNG=y" in self.config else "! "
-+        self.assertRunOk(f"test {lttng}-e {fw}/libcoreclrtraceptprovider.so")
- 
-         # The host must report the RID of the target, including the C
-         # library, that it uses to find the native assets of the
-         # applications.
--        libc = "musl-" if "_MUSL_STABLE=y" in self.config else ""
-+        libc = "musl-" if "_MUSL" in self.config else ""
-         out, ret = self.emulator.run("dotnet --info", timeout=60)
-         self.assertEqual(ret, 0)
-         rids = [line.split()[1] for line in out
-@@ -78,6 +83,7 @@ class TestDotnetRuntimeArm(TestDotnetRuntimeBase):
-     # The .NET runtime needs ARMv7-A with the hard-float ABI on ARM,
-     # so infra.basetest.BASIC_TOOLCHAIN_CONFIG can't be used.
-     config = TestDotnetRuntimeBase.config + \
-+        TestDotnetRuntimeBase.bootlin_config + \
-         """
-         BR2_arm=y
-         BR2_cortex_a9=y
-@@ -98,6 +104,7 @@ class TestDotnetRuntimeAarch64(TestDotnetRuntimeBase):
-     rid_arch = "arm64"
- 
-     config = TestDotnetRuntimeBase.config + \
-+        TestDotnetRuntimeBase.bootlin_config + \
-         """
-         BR2_aarch64=y
-         BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-@@ -124,6 +131,7 @@ class TestDotnetRuntimeX8664(TestDotnetRuntimeBase):
-     rid_arch = "x64"
- 
-     config = TestDotnetRuntimeBase.config + \
-+        TestDotnetRuntimeBase.bootlin_config + \
-         """
-         BR2_x86_64=y
-         BR2_x86_corei7=y
-@@ -149,6 +157,76 @@ class TestDotnetRuntimeX8664(TestDotnetRuntimeBase):
-         self.emulator.login()
- 
- 
-+class TestDotnetRuntimeRiscv64(TestDotnetRuntimeBase):
-+    rid_arch = "riscv64"
-+
-+    # The .NET runtime needs RV64GC. There is no system QEMU for this
-+    # architecture in the reference Docker image.
-+    config = TestDotnetRuntimeBase.config + \
-+        TestDotnetRuntimeBase.bootlin_config + \
-+        """
-+        BR2_riscv=y
-+        BR2_RISCV_ISA_RVC=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyS0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.21"
-+        BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y
-+        BR2_TARGET_OPENSBI=y
-+        BR2_TARGET_OPENSBI_CUSTOM_VERSION=y
-+        BR2_TARGET_OPENSBI_CUSTOM_VERSION_VALUE="1.6"
-+        BR2_TARGET_OPENSBI_PLAT="generic"
-+        BR2_PACKAGE_HOST_QEMU=y
-+        BR2_PACKAGE_HOST_QEMU_SYSTEM_MODE=y
-+        """
-+
-+    def login(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        kernel = os.path.join(self.builddir, "images", "Image")
-+        bios = os.path.join(self.builddir, "images", "fw_jump.bin")
-+        self.emulator.boot(arch="riscv64",
-+                           kernel=kernel,
-+                           kernel_cmdline=["console=ttyS0"],
-+                           options=["-M", "virt", "-bios", bios,
-+                                    "-m", "1G", "-initrd", img])
-+        self.emulator.login()
-+
-+
-+class TestDotnetRuntimeLoongarch64(TestDotnetRuntimeBase):
-+    rid_arch = "loongarch64"
-+
-+    # There is neither a Bootlin toolchain nor a system QEMU in the
-+    # reference Docker image for this architecture.
-+    config = TestDotnetRuntimeBase.config + \
-+        """
-+        BR2_loongarch64=y
-+        BR2_TOOLCHAIN_BUILDROOT_CXX=y
-+        BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_18=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyS0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.21"
-+        BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG=y
-+        BR2_LINUX_KERNEL_VMLINUX=y
-+        BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
-+        BR2_LINUX_KERNEL_NEEDS_HOST_LIBELF=y
-+        BR2_PACKAGE_ZSTD=y
-+        BR2_PACKAGE_HOST_KMOD_ZSTD=y
-+        BR2_PACKAGE_HOST_QEMU=y
-+        BR2_PACKAGE_HOST_QEMU_SYSTEM_MODE=y
-+        """
-+
-+    def login(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        kernel = os.path.join(self.builddir, "images", "vmlinux")
-+        self.emulator.boot(arch="loongarch64",
-+                           kernel=kernel,
-+                           kernel_cmdline=["console=ttyS0"],
-+                           options=["-M", "virt", "-m", "1G",
-+                                    "-initrd", img])
-+        self.emulator.login()
-+
-+
- class TestDotnetRuntimeBinArmGlibc(TestDotnetRuntimeArm):
-     config = TestDotnetRuntimeArm.config + \
-         """
-@@ -207,3 +285,133 @@ class TestDotnetRuntimeBinX8664Musl(TestDotnetRuntimeX8664):
- 
-     def test_run(self):
-         self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcArmGlibc(TestDotnetRuntimeArm):
-+    config = TestDotnetRuntimeArm.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcArmMusl(TestDotnetRuntimeArm):
-+    config = TestDotnetRuntimeArm.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_MUSL_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcAarch64Glibc(TestDotnetRuntimeAarch64):
-+    config = TestDotnetRuntimeAarch64.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_GLIBC_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcAarch64Musl(TestDotnetRuntimeAarch64):
-+    config = TestDotnetRuntimeAarch64.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_MUSL_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcX8664Glibc(TestDotnetRuntimeX8664):
-+    config = TestDotnetRuntimeX8664.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcX8664Musl(TestDotnetRuntimeX8664):
-+    config = TestDotnetRuntimeX8664.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcRiscv64Glibc(TestDotnetRuntimeRiscv64):
-+    config = TestDotnetRuntimeRiscv64.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_GLIBC_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcRiscv64Musl(TestDotnetRuntimeRiscv64):
-+    config = TestDotnetRuntimeRiscv64.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_MUSL_STABLE=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcLoongarch64Glibc(TestDotnetRuntimeLoongarch64):
-+    config = TestDotnetRuntimeLoongarch64.config + \
-+        """
-+        BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+# gitlab-runner: large
-+class TestDotnetRuntimeSrcLoongarch64Musl(TestDotnetRuntimeLoongarch64):
-+    config = TestDotnetRuntimeLoongarch64.config + \
-+        """
-+        BR2_TOOLCHAIN_BUILDROOT_MUSL=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_LTTNG=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
--- 
-2.47.3
-
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+VGhlIGxpc3RlbmVyIHRocmVhZHMgb2YgbGlibHR0bmctdXN0IG5lZWQgbW9yZSB0aGFuIDEyOCBr
+QiBvZiBzdGFjaywKd2hpY2ggaXMgdGhlIGRlZmF1bHQgdGhyZWFkIHN0YWNrIHNpemUgb2YgbXVz
+bCwgc28gYW55IGFwcGxpY2F0aW9uIHRoYXQKbG9hZHMgbGlibHR0bmctdXN0LnNvIGNyYXNoZXMg
+d2l0aCBhIHNlZ21lbnRhdGlvbiBmYXVsdCBhdCBzdGFydHVwIHdpdGgKYSBtdXNsIHRvb2xjaGFp
+bi4KClRoaXMgaGFwcGVucyB3aXRoIHRoZSAuTkVUIHJ1bnRpbWUgYnVpbHQgZnJvbSBzb3VyY2Us
+IHRoYXQgbG9hZHMKbGliY29yZWNscnRyYWNlcHRwcm92aWRlci5zbywgd2hpY2ggaXMgbGlua2Vk
+IGFnYWluc3QgbGlibHR0bmctdXN0LnNvLgoKQmFja3BvcnQgdGhlIHVwc3RyZWFtIGNvbW1pdCwg
+bm90IHJlbGVhc2VkIHlldCwgdGhhdCByZXF1ZXN0cyBhdCBsZWFzdAo1MTIgS2lCIG9mIHN0YWNr
+IGZvciB0aGVzZSB0aHJlYWRzLgoKQXNzaXN0ZWQtYnk6IENsYXVkZSBGYWJsZSA1LjIKU2lnbmVk
+LW9mZi1ieTogR2l1bGlvIEJlbmV0dGkgPGdpdWxpby5iZW5ldHRpK3Rla3ZveEBiZW5ldHRpZW5n
+aW5lZXJpbmcuY29tPgotLS0KQ2hhbmdlcyB2NSAtPiB2NjoKLSBuZXcgcGF0Y2gKLS0tCiAuLi5h
+LW1pbmltdW0tbGlzdGVuZXItdGhyZWFkLXN0YWNrLXNpemUucGF0Y2ggfCA5MiArKysrKysrKysr
+KysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgOTIgaW5zZXJ0aW9ucygrKQogY3JlYXRlIG1vZGUg
+MTAwNjQ0IHBhY2thZ2UvbHR0bmctbGlidXN0LzAwMDItRml4LWVuc3VyZS1hLW1pbmltdW0tbGlz
+dGVuZXItdGhyZWFkLXN0YWNrLXNpemUucGF0Y2gKCmRpZmYgLS1naXQgYS9wYWNrYWdlL2x0dG5n
+LWxpYnVzdC8wMDAyLUZpeC1lbnN1cmUtYS1taW5pbXVtLWxpc3RlbmVyLXRocmVhZC1zdGFjay1z
+aXplLnBhdGNoIGIvcGFja2FnZS9sdHRuZy1saWJ1c3QvMDAwMi1GaXgtZW5zdXJlLWEtbWluaW11
+bS1saXN0ZW5lci10aHJlYWQtc3RhY2stc2l6ZS5wYXRjaApuZXcgZmlsZSBtb2RlIDEwMDY0NApp
+bmRleCAwMDAwMDAwMDAwLi5lMTQxOTAzODYxCi0tLSAvZGV2L251bGwKKysrIGIvcGFja2FnZS9s
+dHRuZy1saWJ1c3QvMDAwMi1GaXgtZW5zdXJlLWEtbWluaW11bS1saXN0ZW5lci10aHJlYWQtc3Rh
+Y2stc2l6ZS5wYXRjaApAQCAtMCwwICsxLDkyIEBACitGcm9tIDI4ZjdlOWRlYjNjZjIwNzUwNWI5
+MDk3ZTI1ZGY0YzVlZDJkMDQ3NDQgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tOiBPbGl2
+aWVyIERpb24gPG9kaW9uQGVmZmljaW9zLmNvbT4KK0RhdGU6IFRodSwgNSBOb3YgMjAyNiAxMjow
+OTowMiAtMDUwMAorU3ViamVjdDogW1BBVENIXSBGaXg6IGVuc3VyZSBhIG1pbmltdW0gbGlzdGVu
+ZXIgdGhyZWFkIHN0YWNrIHNpemUKK01JTUUtVmVyc2lvbjogMS4wCitDb250ZW50LVR5cGU6IHRl
+eHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKK0NvbnRlbnQtVHJhbnNmZXItRW5jb2Rpbmc6IDhiaXQK
+KworT0JTRVJWRUQgSVNTVUUKK+KUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKU
+geKUgQorCitBcHBsaWNhdGlvbnMgY29uZmlndXJlZCB3aXRoIHNtYWxsIGRlZmF1bHQgdGhyZWFk
+IHN0YWNrcyBjYW4gZXhoYXVzdCBhbiBVU1QKK2xpc3RlbmVyIHRocmVhZCBzdGFjayB3aGlsZSBw
+cm9jZXNzaW5nIGEgY29tbWFuZC4KKworQ0FVU0UKK+KUgeKUgeKUgeKUgeKUgQorCitUaGUgbGlz
+dGVuZXIgdGhyZWFkIGFsbG9jYXRlcyBhIDEyOCBLaUIgcGF5bG9hZCBidWZmZXIgb24gaXRzIHN0
+YWNrLiBUaGUKK2RlZmF1bHQgc3RhY2sgc2l6ZSBmb3IgYSBuZXcgcHRocmVhZCBjYW4gYmUgdG9v
+IHNtYWxsIHRvIGhvbGQgdGhpcyBidWZmZXIsCit0aGUgbGlzdGVuZXIgY2FsbCBjaGFpbiwgYW5k
+IGxpYmMgb3IgcHRocmVhZCBzdGFjayB1c2FnZS4KKworU09MVVRJT04KK+KUgeKUgeKUgeKUgeKU
+geKUgeKUgeKUgQorCitRdWVyeSB0aGUgc3RhY2sgc2l6ZSBpbiB0aGUgc2hhcmVkIHB0aHJlYWQg
+YXR0cmlidXRlcyB1c2VkIGZvciBVU1QgbGlzdGVuZXIKK3RocmVhZHMgd2l0aCBwdGhyZWFkX2F0
+dHJfZ2V0c3RhY2tzaXplKCkuIElmIGl0IGlzIGJlbG93IDUxMiBLaUIsIHJhaXNlIGl0Cit0byA1
+MTIgS2lCIHdpdGggcHRocmVhZF9hdHRyX3NldHN0YWNrc2l6ZSgpLiBQcmVzZXJ2ZSBkZWZhdWx0
+IHN0YWNrIHNpemVzCit0aGF0IGFscmVhZHkgbWVldCBvciBleGNlZWQgdGhpcyBtaW5pbXVtLgor
+CitLTk9XTiBEUkFXQkFDS1MKK+KUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKU
+geKUgeKUgQorCitBcHBsaWNhdGlvbnMgd2l0aCBhIGRlZmF1bHQgdGhyZWFkIHN0YWNrIHNpemUg
+YmVsb3cgNTEyIEtpQiByZXNlcnZlIG1vcmUKK3N0YWNrIG1lbW9yeSBmb3IgZWFjaCBsaXN0ZW5l
+ciB0aHJlYWQuCisKK0NoYW5nZS1JZDogSTRkNTI1NWYyMzQ5Njg1ZmFiNTgzZGZiOGVkM2Y0Y2Fi
+Yzc3MDgyYzUKK1NpZ25lZC1vZmYtYnk6IE9saXZpZXIgRGlvbiA8b2Rpb25AZWZmaWNpb3MuY29t
+PgorU2lnbmVkLW9mZi1ieTogTWF0aGlldSBEZXNub3llcnMgPG1hdGhpZXUuZGVzbm95ZXJzQGVm
+ZmljaW9zLmNvbT4KK1Vwc3RyZWFtOiBodHRwczovL2dpdGh1Yi5jb20vbHR0bmcvbHR0bmctdXN0
+L2NvbW1pdC8yOGY3ZTlkZWIzY2YyMDc1MDViOTA5N2UyNWRmNGM1ZWQyZDA0NzQ0CitTaWduZWQt
+b2ZmLWJ5OiBHaXVsaW8gQmVuZXR0aSA8Z2l1bGlvLmJlbmV0dGkrdGVrdm94QGJlbmV0dGllbmdp
+bmVlcmluZy5jb20+CistLS0KKyBzcmMvbGliL2x0dG5nLXVzdC9sdHRuZy11c3QtY29tbS5jIHwg
+MjAgKysrKysrKysrKysrKysrKysrKysKKyAxIGZpbGUgY2hhbmdlZCwgMjAgaW5zZXJ0aW9ucygr
+KQorCitkaWZmIC0tZ2l0IGEvc3JjL2xpYi9sdHRuZy11c3QvbHR0bmctdXN0LWNvbW0uYyBiL3Ny
+Yy9saWIvbHR0bmctdXN0L2x0dG5nLXVzdC1jb21tLmMKK2luZGV4IDA0NzBjZWU5Li44MjkxMTNm
+MSAxMDA2NDQKKy0tLSBhL3NyYy9saWIvbHR0bmctdXN0L2x0dG5nLXVzdC1jb21tLmMKKysrKyBi
+L3NyYy9saWIvbHR0bmctdXN0L2x0dG5nLXVzdC1jb21tLmMKK0BAIC04Myw2ICs4MywxNSBAQAor
+ICAqLworIHN0YXRpYyBpbnQgaW5pdGlhbGl6ZWQ7CisgCisrLyoKKysgKiBUaGUgbGlzdGVuZXIg
+dGhyZWFkIGFsbG9jYXRlcyBhIExUVE5HX1VTVF9DT01NX01BWF9QQVlMT0FEX1NJWkUgKDEyOCBL
+aUIpCisrICogcGF5bG9hZCBidWZmZXIgb24gaXRzIHN0YWNrLiBFbnN1cmUgYSBtaW5pbXVtIHN0
+YWNrIHNpemUgb2YgNTEyIEtpQiB0byBsZWF2ZQorKyAqIHJvb20gZm9yIHRoZSBidWZmZXIsIHRo
+ZSBsaXN0ZW5lciBjYWxsIGNoYWluLCBhbmQgbGliYy9wdGhyZWFkIHN0YWNrIHVzYWdlCisrICog
+ZXZlbiB3aGVuIHRoZSBhcHBsaWNhdGlvbiBjb25maWd1cmVzIGEgc21hbGxlciBkZWZhdWx0IHN0
+YWNrIHNpemUuIFByZXNlcnZlCisrICogbGFyZ2VyIGRlZmF1bHQgc3RhY2sgc2l6ZXMuCisrICov
+CisrI2RlZmluZSBMVFROR19VU1RfTElTVEVORVJfTUlOX1NUQUNLX1NJWkUgKDUxMiAqIDEwMjQp
+CisrCisgLyoKKyAgKiBUaGUgdXN0X2xvY2svdXN0X3VubG9jayBsb2NrIGlzIHVzZWQgYXMgYSBj
+b21tdW5pY2F0aW9uIHRocmVhZCBtdXRleC4KKyAgKiBIZWxkIHdoZW4gaGFuZGxpbmcgYSBjb21t
+YW5kLCBhbHNvIGhlbGQgYnkgZm9yaygpIHRvIGRlYWwgd2l0aAorQEAgLTI1MTcsNiArMjUyNiw3
+IEBAIHZvaWQgbHR0bmdfdXN0X2N0b3Iodm9pZCkKKyAJc3RydWN0IHRpbWVzcGVjIGNvbnN0cnVj
+dG9yX3RpbWVvdXQ7CisgCXNpZ3NldF90IHNpZ19hbGxfYmxvY2tlZCwgb3JpZ19wYXJlbnRfbWFz
+azsKKyAJcHRocmVhZF9hdHRyX3QgdGhyZWFkX2F0dHI7CisrCXNpemVfdCBzdGFja19zaXplOwor
+IAlpbnQgdGltZW91dF9tb2RlOworIAlpbnQgcmV0OworIAl2b2lkICpoYW5kbGU7CitAQCAtMjYz
+OCw2ICsyNjQ4LDE2IEBAIHZvaWQgbHR0bmdfdXN0X2N0b3Iodm9pZCkKKyAJaWYgKHJldCkgewor
+IAkJRVJSKCJwdGhyZWFkX2F0dHJfc2V0ZGV0YWNoc3RhdGU6ICVzIiwgc3RyZXJyb3IocmV0KSk7
+CisgCX0KKysJcmV0ID0gcHRocmVhZF9hdHRyX2dldHN0YWNrc2l6ZSgmdGhyZWFkX2F0dHIsICZz
+dGFja19zaXplKTsKKysJaWYgKHJldCkgeworKwkJRVJSKCJwdGhyZWFkX2F0dHJfZ2V0c3RhY2tz
+aXplOiAlcyIsIHN0cmVycm9yKHJldCkpOworKwl9IGVsc2UgaWYgKHN0YWNrX3NpemUgPCBMVFRO
+R19VU1RfTElTVEVORVJfTUlOX1NUQUNLX1NJWkUpIHsKKysJCXJldCA9IHB0aHJlYWRfYXR0cl9z
+ZXRzdGFja3NpemUoJnRocmVhZF9hdHRyLAorKwkJCQlMVFROR19VU1RfTElTVEVORVJfTUlOX1NU
+QUNLX1NJWkUpOworKwkJaWYgKHJldCkgeworKwkJCUVSUigicHRocmVhZF9hdHRyX3NldHN0YWNr
+c2l6ZTogJXMiLCBzdHJlcnJvcihyZXQpKTsKKysJCX0KKysJfQorIAorIAlpZiAodXN0X2FwcC5h
+bGxvd2VkKSB7CisgCQlwdGhyZWFkX211dGV4X2xvY2soJnVzdF9leGl0X211dGV4KTsKKy0tIAor
+Mi40Ny4zCisKLS0gCjIuNDcuMwoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX18KYnVpbGRyb290IG1haWxpbmcgbGlzdApidWlsZHJvb3RAYnVpbGRyb290Lm9y
+ZwpodHRwczovL2xpc3RzLmJ1aWxkcm9vdC5vcmcvbWFpbG1hbi9saXN0aW5mby9idWlsZHJvb3QK
