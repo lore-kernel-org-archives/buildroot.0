@@ -1,208 +1,148 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B352606A31F
-	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 21:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12185606A31F
+	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 21:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=jucgsLcV
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=U0Fi5jXZ;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLIe+8/l
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id ED4C5406A2;
-	Sun,  6 Dec 2026 21:11:28 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B370B8102F;
+	Sun,  6 Dec 2026 21:17:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jPOYOkEFZ8us; Sun,  6 Dec 2026 21:11:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EB1ED40694
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796591488;
-	b=lN4LK8oEiwZVN2+4UHpjv8KPv9SZK8VPrILS0GYN9F+Q4jKQ/NGw/ESL0NmD5HxWbZyK
-	 siJsV7kJScI10dam15ssf4RAvNrPq1Bbk8clH5RPAwu3++coutMcWr6+5pO517Bqr4tcY
-	 TORv9mQNNo38S67k/QKKoRvTaYrL+Gj48ark4WDqVZN6wuJA/FYHN9lWNsWsRtrkw2iZA
-	 6t5xvi/U8HhUP2RV/3KTit8uur6yVenk2kOk3r2QY8MDyTu3ssVgDzPf7nA23NeRa1y39
-	 BfCWf1flYYGRMiydVSnCO/1AGy+Q61JFSFz5eeZ6jwiBxuo0NA46wYA8QuVZttXqPrw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6NpOJlwwusLL; Sun,  6 Dec 2026 21:17:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ACE5080F85
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796591862;
+	b=nNvdZ4g4HZ1hKkN7a4qTX3nEs27yBlKjX6cj40UbykXbm4yYZ8g/ACiQGVdPGjtEww/S
+	 twKObLhcLyCAqGegizqmpW4VKeCwaRkuyQ1oGAhVa4cVq6deFYbOU4i9Gm5+KjuxaU6OK
+	 3kQUSYuEmaTjmdycwI7f35kKysgB6hoa4Gimn13tUSR+HA+E3W1gUpG46x806HoOJKfzq
+	 MKov5bqQTHpkICNpSajMH9i4LDLDfHGJ5o+ZiiHj3Km8T58D+3B4e5HA69GQYEKWbsQoF
+	 NPUjp6IOYF5Lj1ofavh1sSDsK4dFkHG+I4M4l3bwUe20anzffBULLn8RoNJuyKe2+6Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796591488;
+	c=relaxed/relaxed; t=1796591862;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM2-Signature:Message-Instance:X-UI-Sender-Class:Received:To:Cc:
-	 Date:Message-ID:X-Mailer:MIME-Version:X-Provags-ID:UI-OutboundReport:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Nm/gcWMvNjmcNCae9RayPKLlh/NkMetYn8DmzZLmrrE=;
-	b=eLzXFewdbQEJwwdafPz7lljaEh7FeOakW2ocY7p2+CBWylR6ZSXj4BgE3q+4mtOmbedC
-	 Lv6fRl0M0pn5XqwZdmq3WoYwNFmaDyE+JXEA1mdprpDuy/7/wG+4Y0Wedoh5nUWP0GSXI
-	 ongH6LQBrR+f1nnvy9c90fTAl9fVIc0s1uaLh3NfeH5ExJJVO4u3OAyCfF1X6YvR2TTxK
-	 72Mecw4YhPDLyYX3HQe/6NBx7byJZoigiVLN5IbwQmpakPH34BtAg4BPyOC2ryZMZBmZS
-	 08riFeFKBSD1KTOnYtEiiM4yegFWmJAes4DHyKar7zdRZk+rMCnG1JWConJIxjf6VsA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:Date:Message-Id:MIME-Version:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=EBa8tL9VqELkbKQ45/9odGG4ji0jIDPSfDvUuGkqbeM=;
+	b=bSZtZ2KduG63T/FuKCxYjsBjezTav4xDTrtSox2s3YDr/5PgMM/xAs+1Jm+j1pEVnYlX
+	 tsj5ufxEzk5pDyvYFKYsdbnZ/LEpQzqR+58f2O64ZypDecNKSdSyNvdtyEtyEFhc46NJw
+	 56GJQ2YElkisn/G4q9e43aGVF0AvMjzvko0a+SscWvsZohZBT2OpTTXsYDov1ABn4cLv9
+	 SpKOJNWPedQV9SLSfxrQoHSc81ul1YwaDscp3kBpzg9ylMTjiCY+hbDLbug+Z1gU7ds7Y
+	 KfL6I1nyy8EXwPK3ur7AwteXUnxSvNtO0ZlAMZh3ErLMUxo+p578pK+g3xpNx3m4YFQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796591488;
-	bh=Nm/gcWMvNjmcNCae9RayPKLlh/NkMetYn8DmzZLmrrE=;
-	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=jucgsLcVF2MTVgoOy80ICltQTiYduKJdUAFiu3SiNjK2ieORnzejxR8Nb6Dpo3yYD
-	 Ax1A3/IDXihOiEF0wpIotCdGxdPysX/vpoJ8XTApQVx4OO1CJjBdgTTEkXPOlcUlOI
-	 qF5elL8X9bBMPgXuc54mP8BMxZUGlYVsDOAp4DCh45LcQ5d1ULId0j6dIMkkQL8fTP
-	 QBgWeGkGlpGczpyVtdYggkq2FxjUAH6YnM1ENxJIO/q9t6TDpGc71epkV9AcuwuW0N
-	 e+vQjGL5a2Ha8r2vcDp/jV04PNjlOFlqMRpyEbc+jwXV+BRmVpEkyT3faRiyB2rBNK
-	 FHqgKZazTRrAg==
+	s=default; t=1796591862;
+	bh=EBa8tL9VqELkbKQ45/9odGG4ji0jIDPSfDvUuGkqbeM=;
+	h=From:Date:To:Cc:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=U0Fi5jXZHPraEU3QPnmjqnDDgqK7csDa3Uz9R37KKkqkofn+VdVZP7+kD3CWSxttb
+	 D0Zh73yjLb0g1eRtOWLLS4Lh4zPt6Z2X6WDwq09rLPN14UXtxqGIRPZw+Iy/ddnA8Q
+	 r8x64YsdnUzw2G+11enuN9Jg9s/orv8EOcnqjptWpey5S18TWSmwCs4DgjsJCvG0rl
+	 zjhNTMyeUhUlEXY8dm/sAiR4UJZEDs1cz6wT9sOvqmh3EfMfaOVt8Jhv1p8oJ2Y1s4
+	 t5BJjVuvf/8P4tayLSK+UtMK4MfAydOWVRoBEanyjV812Ix9hsEo5ctKXSQ5n/tojq
+	 qL+sYYJhvrDwQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EB1ED40694;
-	Sun,  6 Dec 2026 21:11:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ACE5080F85;
+	Sun,  6 Dec 2026 21:17:42 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 59D0531F
- for <buildroot@buildroot.org>; Sun,  6 Dec 2026 21:11:26 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id D51CD31F
+ for <buildroot@buildroot.org>; Sun,  6 Dec 2026 21:17:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 3FEAD400AF
- for <buildroot@buildroot.org>; Sun,  6 Dec 2026 21:11:26 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id C6D11400AF
+ for <buildroot@buildroot.org>; Sun,  6 Dec 2026 21:17:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 01lcjq7xnPBh for <buildroot@buildroot.org>;
- Sun,  6 Dec 2026 21:11:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B753540079
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.15.15;
- helo=mout.gmx.net; envelope-from=ps.report@gmx.net; receiver=<UNKNOWN> 
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
- by smtp2.osuosl.org (Postfix) with ESMTPS id B753540079
- for <buildroot@buildroot.org>; Sun,  6 Dec 2026 21:11:24 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1796591482; mf=PHBzLnJlcG9ydEBnbXgubmV0Pg==;
- rt=PGJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnPg==; d=gmx.net;
- s=s31663417:rsa-sha256:JEBPIIBlqJ13boYLjdZJHixtX0pd
- 6Q5OvUms7wK68QX9yeG3d65csb4/pCWUz1ZadpbvJ0iqUuoVAqc/F2B6ErDa4cmgcYjzhV42fSk
- 6zlvHUrFQlX+/9dYYxnnQpvJEjRp9tXHxPGUR+XYAan/XWgPY712F3LFRl9TstmYBmhvL5dKIwH
- ADLPitbqaOVe/XSSEfm2uqKUQMc5Tf+iJyiLeYEle7VqYIC5/8VAUwj47fsScno/udN9/MfWQrP
- pPpRbDS4gBH7XC7CufNU7wl1gf/63Xb/hz3IG7430YgA23JrsUkYQQH7Xq30sDmkT/P8yb76M4I
- xc2aZ6jeqc/SJg==;
-Message-Instance: m=1; h=sha256: 686xS8muFN0Z9r7ahH5r+ak079XxRy6lqYWHOG/ugSU=:
- 3jF++GJh9mr06q9yWnPR78Eqm1QsfLID50NATSBEBN0=, sha512:
- w0Z6V5LJsXVtgawUYmb37AaVoa2jb6tDdvAFU/NmbFUltvqCLukl2CMi8KsdYTznXr2hi9YwIjTevg1wwJBu9Q==:
- pmH9EA+BjIi5ag5DD7u9v0Vfu3/712BeoHuNJMc5euFL3eW4NaphhRwCUvDQ7Sr8eKo23x+LxvPzvD4wONdBPQ==;
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N8ofE-1yUnbb3HeQ-00yRBl; Sun, 06
- Dec 2026 22:11:21 +0100
-To: buildroot@buildroot.org
-Cc: Peter Seiderer <ps.report@gmx.net>
-Date: Sun,  6 Dec 2026 22:11:19 +0100
-Message-ID: <20261206211119.394776-1-ps.report@gmx.net>
-X-Mailer: git-send-email 2.56.1
+ id BLM1JvpXIPW1 for <buildroot@buildroot.org>;
+ Sun,  6 Dec 2026 21:17:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7D90440079
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::62d"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::62d; helo=mail-ej1-x62d.google.com;
+ envelope-from=fractalclone@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=dLIe+8/l
+Received: from mail-ej1-x62d.google.com (mail-ej1-x62d.google.com
+ [IPv6:2a00:1450:4864:20::62d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7D90440079
+ for <buildroot@buildroot.org>; Sun,  6 Dec 2026 21:17:39 +0000 (UTC)
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c554097da5fso166264566b.0
+ for <buildroot@buildroot.org>; Sun, 06 Dec 2026 13:17:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796591857; x=1797196657; darn=buildroot.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=dfBwU6j8v24Ccb0uuSSDcIScIXn9EOuxGZMC5EfJxbM=;
+ b=dLIe+8/lf0BdBG1pSnqKBACsm5KykJyGlhyFTgz2Ix93tgf5d0J+d0L93/Hm1VtTVs
+ hH1/eexwVdbPGB2dnx9Zim/tXLYYmSwO4XO+I7szn39Hji7r+IuLt2/9Fkj8QFJYH2qx
+ uOnHJkGDB7If7xfX5xZTOeihhzrdZZjKJHMN74UqJzV53XeKKrclZKpv+cSxGcjq+7sg
+ 9/7z/lyS95Qamu/It32y2YQLLdlSPGowuqA04QorPmHxbLAfOj0yX6b3XoCHxmKgvRpZ
+ DNvNaRkxpcm0Ni1EiuP80ItbiVWACPFwTFhhfNSFZnyz8TgTIratCjv+7w0f2f+lb4gJ
+ tFbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796591857; x=1797196657;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=dfBwU6j8v24Ccb0uuSSDcIScIXn9EOuxGZMC5EfJxbM=;
+ b=ZF+9tNVqFgjKwH5spdMHOqak8jNY1eB7O2WG/e/Kh4ttjVDw5fKcRx5Oj1EgkQSlpP
+ F8DOs2HrCVyxhR7OYnMI1JYt/FLCh1w30WltMGFAZ1Oj51aISLQbyDfoQjSuZOixNtwX
+ qTGCeoFUDP/4wbg8dHCxOpAxE+/K4masell6A1+IFs73Ii/Zq+w+DgaWZIG2I5pMfVR+
+ eBvL0pv/kihXpAYyRnG3MSUBLrBaAu3Ib5VT4dTLeOSWrur+qcdB7gjWuzbr7vItx+Tx
+ 2Bjar9+2YbF64Sz01F+dcfwBudZQswZmpGMbfvFQsRILT+T8EJaaMFov327P8uO2fUcQ
+ WewQ==
+X-Gm-Message-State: APuU4Z+VjkRv4i7TM3Ul8hToaTv5z23AoEgJX0rN0XHygX4Eltz6pDK5
+ MyEVWkPF7g1Zp7cFDTSbdHxgd4uyhc3Dwqy0iUpoRr8SlVjr8NOwos7Fh5F8TA==
+X-Gm-Gg: AZFdTZfyjQfQDVIBfQsrTt3+z/MIoIBP0P6GI+kLgs7sWfRciPfSLsfIimaVJvWVXPZ
+ WfukVnZEtjucIovMyoCEmaEjJEgy5W/i2+ddWNiUyDrKBvWoJvL0mW/4wCJcoxA5eQnjkmgfeUJ
+ QdS9JrJ7Q5sBWvh1MgSSWxwdabYFfsEHCIjnROb/KZFhQ2O+ioYxfCV6Yq26ofCdgzT87hqcBcK
+ iVjRzpf/3MYHY1iIMrphwSOR1UM5d12uSGNDLTRGp+brMTh5B+N7WSxv+PgSmENK2IQNp0TqC9c
+ NgdDOTvIGhid+6yyjwzA089tbp4bwMUpXJ01xYt7dMihoYXIL9OUTbY+8RS5z8mKkWJME46VWyh
+ Qu/rAavovyk+Nuz6MBYMSaQxUMeT1ikr3LGWe9C5LMPNGV1TeTqw66fZiDpYKXuapDxYbVzdEDN
+ WaMY8w0Y6LDEiuGL87YttqaJQs2mODFZDdOrxyFupJojZFNoRuzjq502tFC8+TjOAw1Jl7OV6Lv
+ 4TrWxWkx38ue22WLwEa7TxQvu5jQGzN5ztwb2DUsl3r2TgmWWxsaSthw+Q8LDZqjvmAlSzYJIgx
+ FcXGwLd01mvsLfgxpDhQa9DlGuETF86zRaSapAtwA/Rk1UR+YMv+er4NZ2flFpmeiY78woo=
+X-Received: by 2002:a17:907:3f10:b0:c55:53d9:bd53 with SMTP id
+ a640c23a62f3a-c5553d9c286mr98800766b.31.1796591857239; 
+ Sun, 06 Dec 2026 13:17:37 -0800 (PST)
+Received: from [10.100.0.17] ([102.117.150.74])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c52748bf380sm272405666b.24.2026.12.06.13.17.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 13:17:36 -0800 (PST)
+From: Jean-Paul Etienne <fractalclone@gmail.com>
+Date: Sun, 06 Dec 2026 22:17:16 +0100
+Message-Id: <20261206-rock-pi-4b-v3-0-56f513fdfec6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Provags-ID: V03:K1:oKQCaR1JIU3p1F4VDSsBiXZ+cFNKmSOWK34MjLaRsINdHsm7T2R
- EyVSfGvRcHIxdSotlvQsfmPgsmnSmbRAm7nkyu072i/2n9tRtBCiTjMUIRIWpBt6kOYva4n
- wsYYn0NhIvARLzxMVDX8Uz5+eL5qQktd5SvkAFdt5fbMIk4v5SwcNpN7v7dhmlDyUiZylfw
- QmyeInsPwiUYuXki5bwdg==
-UI-OutboundReport: notjunk:1;M01:P0:jUsuhK1cdnI=;XWpcuCUkFtFKnVPYV9pYclKwJkL
- azEuwsUEH7bf1lRNYbJnHxDZdMExc2bFRgPfy0MzaVGXKV3zlnKeHasOIll3iRxtjFW5VJlig
- VFMtQT8uZkH9tUtwnVVFPAYmxeqyxlcxSdO5nAVF/zb2E3zBTByHV26Fxnzp8DBRcqP3HBXpv
- eNUntWKI09VBMt1Nklk2cPdUAGDsyTULazi7Y3E8VdRJe4LqxpWHM73LVOFkyvY+cNtrH5mF/
- yw8Utlgs3Xv+E7T3j2gVw63FWhtjqTuCVNgF3QOX0LaTXuNcGZBPSiVVMdu6qNQU2BoWaANNW
- JVBf+YcqrPUHNFTAxZ7Z7e5RBjZeYDfK8UxXe0PI4aKR7K71b+qPcTPtpakX6qclN4i5NB6fO
- aM91m2zF78pb3JZkSYnC1x1Lwhh5jpkBLCp6GuwLNMZWAADuobrW3QJughT0qaCtxsWGlA+7a
- bf6lNiGQzXcN0+w5AUOhKXzISvENbIYr8BqR2/Amg8YsevphSoi8kyfkpIw6ZQ9sg1JCFPtH+
- DekYtsMyrF9Ln+wJDDylJHB3qOReMxIMlBZIDaJkJj+xKLC4m8s1z+C8kGwc0w00OU/giFT0j
- mBtUwnLVZe9Gv1hxMjl0S5iADGuv8XQLEoCJ1/LW8LxzSWrj4ATii+mUG15EERV8KBvR5LFTj
- +4Ksrv0XLdqDElTPM+gg1aD/lj5iyb3J3YiWXQiJcLBo0nNHy6mHGKhAE7h1oVLgsl57/lstW
- YBjKDEut6hIYatc2Hd988lHMibEHBnu05Qat6H8v8NF9TeUe+Tm90mZ3wDW0SoyD8DNeL4naF
- Nub4EJbbpT7vKzGODOccaK5SM0P6xl7aXnb6q2YE30hddOt9Z4DRaTOxHH5K3KReMZPBr6/pe
- 6QCmulCDvf1E3GjTA2Nlg9Js6iuBN/Hx8ZqF/OnxWiosg2QZOnVobtIOy4iPyYij1nvMDPmWF
- y/fE4+iMxsT1vIQ1iUuXnhroZ/U5ywQnb2Ue0IUuoCZQpil16FuZdwI65TCE3G4/xNPZvoPhT
- b9wYCAsA5Ir+f+CjdD9TkmvLKH2eNRPvQUZZPgpEy6787AHIl4bM3pS4CigDim+sllcNc7HN6
- qvKItXwili9b5V0pdWgHst3vRhjnFu+QC+X/dOZAiztG67EThDVojAOM0YcYoJkD05ldzqVSY
- UumUuhLET4xx0EfvdNdOricltct/moZCOsVgK/F5rjU6PmE/JTPtyrxUyvh8s+E7fSXXjITHh
- LS6uEd/vtXX1T2j3QlwCrWa8/aajMrw1rC3Am0qoukNrq2Z8tGGCD/IFZ+B+l+J1HOZVZMbKm
- GI7TNZrTH2P5DBVOhtuhgFPgATsUsrIlB1OHroo9YmE/lm1Q4kxYtZgz6qSKMcX8ULQf1WuU7
- frjxjqtjR8X3YG0F9sEGIvW0qX9OhRh67cScVRbgcdHW0j3wr096sUT6wiMs64LSNox5kCFod
- wyNS4zDz3QexXfbkfmGkoOBWAvnu28ezYpPRDYn1yp3aJUVTUQ3djDRnh13EvaiswRK8lyiwI
- kkLXkjOyeod6wWF4ilO8DnUDG1N9knRGSi2Fy3yw3smQqtgxO+TSF1E2lq+7eLY0yMj9Nj01c
- U4Db7hbDuBlagC+MkXxEFlark1ugWyb5gQ/q73AmxJGUb/EzTAPtOpDuh4B66FXnA9d8EMJiy
- KBz6udUuk9D35AcXKhrUDgYKALQSgOeTPyTV0BI/Oo0EBKVoXWn7tGVe1GD2NS2jG1qK6G0cT
- F/pAmm0QYBtZ2nEoup2olZLmAyloIAmD5AIgSPKpwxs61uyuqh/KGTb2v7nPLmtiGaJxWrSZf
- PwN2Ldb9KIkpWHB3Rf+C/pzHB+ikrJynikYf3I/HUQO1ugor6j4y+513YrgIiNTvtHX+bM842
- JCuBBKwqDj1vaS7Up96UgS73EKxHBoaJh5WylAmA8rMBHjEFasI/sdFRnjJrpTt7UgQLRM6T1
- KcKKbfwt8f/W0Nht+rYwDBlrKbT3UxRtWjUT5X9j9vN/VRht9pMNF9fceoN7xA1Hvpagg9MXq
- ZfPQzuUKEpeoZ2nZr8CMtxlJLjwphbXr8M6ahriWz0K+JLTve7yVcZSuk6+Jd9QQLpC5Lz140
- YVFKpec4a6FQTGKeyLnUFrVzDjB30vJfv1RU+LuQz/zJ+4QcfwZpIlRDYsCf2xXooEzNODzQz
- gLTgsiZb4IONDRtaJHyXH8qLxh3hkBD9hpr/ph6VX9ybKugVUPi/RG7QDV0goLgvdU2EXAMbZ
- avJAaev/ErK7fN+YLnKbli7h51zARBukGy0m65BtnGni87kpq9Lq9ah7a3YZlLBf6KpL7BuZG
- Y8JekU3t8WjTdaxyePUGjseUyP7HsiyKU1qoIquFi9aB47LTvnG2jujkGYWtiOvfSJ0UJo4b5
- ObAAMGKawzcVla8Q1vEyOqGXtY8Ie7sDh1FMR/5W4W2pVnx+W8/hghQA11XzoIuG2LMMiQF6e
- IzUFg/WCnwxHJpjHIkNfCxfnjr5Fm5RE2M1Xguh+CCSRgjUXgJMBaz99AKm0J87PpN0pQQ2sT
- cKctjp2u2Ig9nrXxRsfX5o2nFWZrJ/PCKempQlVVIxZoQ3au7MSJHgGdZD7W5ke31XEYAOr8K
- esfCL5suI8JDWiHtyHdbKpKLM2lYHH09pobeYKlyWdG7qV9kP2LuGtyAw1blPhqt2Pct+0lPL
- MaPo/VV+rGFUqKCuBulZOWGtGo4aPRx0vkeKY0KI1Bi/xOWVTxgV1Ao5Qs6+cpTs+lxCaJDRI
- 8ImJJpw9I/9MlHmgB/gS5t6KZTu5amolsWKO9HTwoiXXRHSLd8dzubNH/XBhNHVmmqTK+ncxZ
- 9S6FmU0OpoJ0MW0xbl5iDdQRADxYp5uM7NsadtPfZicC55mA17jDQtBwVEOaL2FRrf28gTzgh
- lXZOrHcmg+PJNsWiN1YP7hv1jvBeLPjPMjH8vqu4YTnwQbKeljQCAqlSflEws7QLupvwELdHn
- 9L/EFs9JTkiUclWgTXUfUzzelRCYkeWGosoCCBFtPbtBDagWZJelpHnn+G+PtdjSyNeCl9EHy
- 7stfUFGXTykULZKZkcPA/bGvzgnAKeVOSnCgFm3qOx3LdsT+bNzN59Kj0ADVhRy+C+Z8q1+kK
- Glq/Z3szaMpKn5MzVvOn2YAn+blDma0gOMnZt4Ruv7/lwYyYgv/xe/WdkvpYPcgA/5p5ji8nc
- cpoMlLDhRlTG18y9RrvgzSoJegVQOEDPCr/Jv38OlQPtmrtMuf1YKA8n1iufMMj3+1BmciumN
- Xa1wlDPEN1k+VfIYhWH4hE8Xziwk2gdarS4mtsli59+dldE9KNqCpQ2LAD2yXnXGRPsshV8JE
- u7BpP2fvZfJPk18bucQhKBD3W/bxsQgw2FHuiRSR+0/MeycOgCYIVe86AshDdXOphQyYhsd8K
- 3WOzHPHkpSLq3S+4S2yw5xy4DKYtgXW7rnuH+KEXwpjqpbBePnutMrdUH7HcZ2kiQzDTRDhbP
- RKdWiv+UPYREStNb/4XMKsQvUFiaTfdtZABRXwHGyamSy0WJDUAwXDaW/8+doIlx+ivLVUtrw
- iH8Bgr59+qTabZOdDGkBU/eN1e5vkXMlbFGwDbSuPluJiUE8r8O7ZeoB4vr1nzCRt5hSnZNYJ
- irSdlBo43S6+VTpxVeb4HN4eUwb9+lXOfF8mCXMvImBUMcC2jk0SiKcLK6FlXdbYXED2LyhsJ
- PSiIRoBRfmHYAqB7b/NGKInDu2aLrg6hQEFXQ0GwPvScm5+9q4XCo2IrjbGAqiEvNZik+p67t
- 70mguMIhQbR561TU4ESJtWgAIDo2adNYBNbrYJVHfOg9AkRxHZY3A6IzKZD8igQR/5QdhKj7R
- 3pBGpqti8hw9uVzKZ1AAgBFqcW3Eb6j09w7clplBXbgfXa+aLZLhnHga+73oL26SDjgXXzzG8
- iH1zfNTIw/+XWwxL9RP47u7qJFsd9pLKeZVcNN/JkRJDettZYHOeDJI3/hOdbsWOQbUPkutp5
- NGVU1/qOt/3ZSiA5dovpJHE7scd2ANg9mEj4XNH1u/4R5bjfmJp+y7/QtHPzOtLHByDp5LD7n
- akUt5bIdthpSTxAOYP0rp06juHZDrr/SkwpRTAAmJ4blSKCZbqruV9HghZ0KQ/8XFG81BXrhy
- D080SXkfKDy3zrf0Dd9G7hKFJ1jZz9nMHlZSPo26DIAPa7BpaSBGBZHoylCisnolizN0HacTH
- bUbNDpmw6VULsfNIcRveBwq+6WqFOsJb72AGbcIcSWZtgQE/aIjQ0fn8FJGNmE4UcjIwCN7Uf
- dm2nt5CHg7313W1gjwq7z/cA9Qi62mVx+hgg8iajqWDlv/fNptsIsGbF867SrBd4pex1AF4fA
- 3e5e90sOQXxMW8HDvpvkshYdUdVfeCwBKVQsjoBS3Bpzs7er3ZZaMc7AbuS6ETEI6ufIBLlbY
- uZjJt8+L8PfUdj2N9ACUw1rY/yIdYxfti7dXCjVOdK7tup70hdeGL3E7ZLq+S0Un2SdF1UFnN
- qm52j0hZJY4uYb7n7Ahk1X4stIIIRJly+MTry4Ya5Op9l9XPGaahIk9WooAUnYhYBnv87jxRn
- y4wdr8so2DzLm+ppp0YTaWuAy6/e2ViVmCEwUlbtGY2C3g+3aoncRoulZLAMxLhS21MXHu0e1
- 7BluLPM/AOZ6Ku9g6HDVk4OpjzGzQAd2FnvuhssJS9p0KcM0MU3N93SsXxUAzZrhwOdWizzzz
- T+O/9E2JCtTNSJiTKDZwUfzEj/FXV4Z55GaKvFjG8f6vELJmm4XYmGHLyyUfWYpkfJwHBRHGJ
- 4edTnXKjg73ID3J5bqeoeT/q4aA3b2nKFUzOjebpUh7HUoYJwFJEnkOVGz5I/RJOLuDnJ0UPv
- Qqae5LIRSc1/pQwVWmrGJW8H+QU3JzzMMOwknJ9fzZ8jqP2uDxN4HGHyEr1k94Q4SNcxXQ9zN
- Ym5WEbAt1dD4qJDfyXDGHzsPZLlnZYfF0ZN9s74aBe0pPbjrqoNbtqkKvemyzrcYZJmBA/z9k
- 3xC7ftu72W1+dQPGWbQB3AaVYBnQ6beSDOGAEqiLlPfwMmTYetH3ewEGc+H4oExzHC8+bkqAK
- bYOj8ezTeQiq28DVcpqtdBXGEjco0xz7QCNFdRLhrMWSpemXvbu6o1GcE9XyDtG4hm7t5IO9H
- 9e3Vag0R/KpTFG8whWQBLPheq031xc+aoyYMiONWtm/t++gMtKDJfOpmcrDQL+wU1RHosDklU
- vmCbZbgWyOep1C3BvsdJR4W7YzNRGUWitnjK8IaETlzsMAy39gH4fPh1Vc/M/GuPmaEGuDhaR
- PsLWfrzGFZWJFFDTqE+UrsSkq937kNtss/eKb6/JggXShOi3H1QZsZwydpG9fqOHL1qvPlrz9
- rSL8YeeebG44WpMQERqNPe8rg6mNTYjjldthZKmFpJ7lMajP31hFqZjN43kgltyufYGQj+atC
- ezn6eYh5d3AvffAiAIPV+5x39DcG2DOKcwhB3yFSSehiGctCxPFHwnLv8YCHqzcCHcHrgWzmI
- To+nEcbaUzt2DCLP7UX5xi4hY0ovSnDM0fAT5SFGT738sxljEoNIWEBhM3ow6/oLdNUs7pzwe
- KLbyyNzVhBrsDDIF9qHGKBr7MoG1asrVEWvqabi+JkSHMaybCN6AF9RSXzAXpRgH+pXlAb9Vh
- dK3l3tPA3KQbR9NeEhmhVt5OCi8XqxkJGTsFOMAUOLEPvwhMlMXfIxIqjSam85n7pvEj0Qlti
- JzLXqa8f37VH8JCtEiaE7HBsih0vwZ9oMMFFoiPABn/K805Ag22Xi86qYszgkRnX+DeH8hvUK
- xQrwwTum/2kipttUzYkGtaPCCkuvC/RxuomT5KmaQlSpS5IzXvK9GW4F7lFeX/GSxO/jamSZa
- rM/vN2TgzcOJ0EC9cq/77xOlxf7NZP/ED7L+eIPbw0rh+5DUK/bA+iJmJHIGtmfrsGfYoxuQ8
- kbm2Xfz3JseF06FZZWwl0QikyFMJDxwB3r+tUEcxuCNb7zqpF2muPzd5+37qjn2b6asMHe+hd
- 4x9Jlz97klEsEygvEVgTS956mD81PTJevb7Cc+3UmSI1+CfIeGzAeBRq5gUJO/TgIV+3NHeoh
- 6O2SGhF3oBB5VwdKJDJwQUfzOByLcqt+FdW4oIsvmoj/Rm5eOkNTFfEIZ2LQFE0R6TkU6rJpg
- +Clm4ZSOXbnXy3mkA35fo0PldRzK6x8wnZj3DCF1zVApAeb5JxWy+EPEEEUh9LRJ5iKBPIoDq
- 3q2u2qCA8YTwxieKMIs7d1hFKQh7BMNyfZdSiRsP0zjuzMLfC03pJfAagpuqfHnJb7VINyL+1
- Q+7jMWw0MhOrZaLQBYWcuanYslpMmPUdGmGFT4QOdqwr2yIREY0uiirCOJMrsnYau+1QF+kii
- eSINXc9//8eDKxtPFe9GS3XzRKb/8+nYsOFCFJo1LvsIlb59pglrlV5l85YAzjSj3O2md+3vl
- 42kY9gpQABmd5W5I3K3Ykp+2djdDPs/zc89a4mq2I3j0yXjxwcdF/viBaiSanhEva2pGruuCp
- M6fIAW4HG5SMIplE6jLwYdoy8UeV8yBkPbSQ5kY8JvaLG9zUAM87EJecxR+W5LkNWguTuakgn
- RnP2It1L0nOxUnMs3ShEXya+tfRTw/qZuTlKi4pqyql+GzNndd/gP38XxRas05kWZoNnFU76z
- WFSSlvpFW5uyuVEcqzu15wceLutoSq7461d3311Mc6xV7KX2BkruQkkuf/K6Cxb1JFZhwOOsU
- plk0SmVyrFcEpS3m/1nyXt7YgcT+ieH6eDHPuTmskYt3qqF9djFEvwoQWuJeGc6ofPPz3MgfN
- YJ3LXUDkhD2qie4MEvf5wY3J2/x5UmX+RdnTrbe06DSFD73hbCO0V3CFnu957/771st5JhIGn
- ZOeqFMeY7m4e0zcI/5tsEnFFxpopv+dNTGsVmSDYGCQHvDurXRGUxJV4AK4SyzFocey2gj8Fn
- XCClthfwdv2GflDE6bpE1Qb0CTra78VG5gAoYQS6pOIZ0/R6LGthLaYsH7S6caCYyRhyKBJ4Y
- yZYEiqsKpTS1ejL7wdKwG3nNaGRF9rj7a8gH+vmzHEPicdbZ4klowmin1pqcpKh9SOWMKKJdr
- 3sJd0l0Dp0tNzpmHqI63UYwSdAbcr8o/5GRXVlBx0/d6pu4b56k8dGTRex5EpxW4cR5aF9ZVz
- 6TebXa+d5Blpqb9aGQ9mu5A7vR80zsyTbNACMPsaC2qCcVgrb5CDm/e5OM8SfRXUyDQuKo/Eq
- roILuUcAmYg+bO/BOz2ajX/sq5r29iwRhxbAaKumjGU8gzeVwR8mTC2vli3x7GVwFcgmQqufA
- cYQ=
-Subject: [Buildroot] [PATCH v1] package/linux-pam: security bump version to
- 1.7.4
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw6CMBQFf4V0bU1bXsWV8TcIC2gvcBUoaYFoC
+ P9uwY0mLic5M2clDiyCI5dgJRYWdGgGD+EpIKothwYoas9EMJGwjKfUGvWgI9KoolLJLKq1zMJ
+ IEi+MFmp8HrG8+LCbqzuoaS/ktxk7bY2Zin3copuMfR3HC9+Vvx8Lp4yWXJcRAIvjJL02fYndW
+ Zme7B+L+Fbljyq8KjMuWMyYT8C3um3bGyQaaFP8AAAA
+X-Change-ID: 20260917-rock-pi-4b-8c894fd89348
+To: buildroot@buildroot.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Jean-Paul Etienne <fractalclone@gmail.com>
+X-Mailer: b4 0.16.0
+Subject: [Buildroot] [PATCH v3 0/3] Add support for ROCK-PI 4B board
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -212,60 +152,83 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Peter Seiderer via buildroot <buildroot@buildroot.org>
-Reply-To: Peter Seiderer <ps.report@gmx.net>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-- bump version to 1.7.4 (for details see [1], [2])
-- fixes CVE-2026-137898 ([3])
+This series adds support for the Radxa ROCK-PI 4B board.
 
-[1] https://github.com/linux-pam/linux-pam/releases/tag/v1.7.3
-[2] https://github.com/linux-pam/linux-pam/releases/tag/v1.7.4
-[3] https://github.com/advisories/GHSA-mfg6-j8xv-3fvx
-
-Signed-off-by: Peter Seiderer <ps.report@gmx.net>
+Signed-off-by: Jean-Paul Etienne <fractalclone@gmail.com>
 ---
- package/linux-pam/linux-pam.hash | 6 +++---
- package/linux-pam/linux-pam.mk   | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Changes in v3:
+- remove brcmfmac_sdio-firmware package and add radxa-firmware package.
+- board/radxa/rock4b: remove brcmfmac43456-sdio.clm_blob file, now directly available
+                      from radxa-firmware package.
+- board/radxa/rock4b: add post-image.sh file to generate images for both sdcard and emmc
+                      on a single build.
+- board/radxa/rock4b: update genimage.cfg to create vfat boot partition. This will allow
+                      generation of both sdcard and emmc images on a single build.
+- board/radxa/rock4b: update wpa_supplicant.conf with scan options.
+- board/radxa/rock4b: replace extlinux.conf with extlinux.conf.in template for use during
+                      the generation of sdcard and emmc images.
+- board/radxa/rock4b: remove copy of extlinux.conf file inside post-build.sh file as
+                      extlinux.conf handling is now done in post-image.sh file.
+- Link to v2: https://patch.msgid.link/20260918-rock-pi-4b-v2-0-89120500a1de@gmail.com
 
-diff --git a/package/linux-pam/linux-pam.hash b/package/linux-pam/linux-pam.hash
-index 8688dc2af6..23761ed72f 100644
---- a/package/linux-pam/linux-pam.hash
-+++ b/package/linux-pam/linux-pam.hash
-@@ -1,6 +1,6 @@
- # Locally computed hashes after checking signature at
--# https://github.com/linux-pam/linux-pam/releases/download/v1.7.2/Linux-PAM-1.7.2.tar.xz.asc
--# signed with the key 7BECFE3AF7B280BB52FF77F104BA4521C996DDE1
--sha256  3d86b6383fb5fd9eb9578d2cd47d92801191f4bf3f9bc61419bfefc8aa1e531a  Linux-PAM-1.7.2.tar.xz
-+# https://github.com/linux-pam/linux-pam/releases/download/v1.7.4/Linux-PAM-1.7.4.tar.xz.asc
-+# signed with key 04BA4521C996DDE1/FB3DCD19FF874735E4F61CE64E9FE8522F160EC2
-+sha256  c343f85891c6fbdd039599612a63144a4c6ebc1b74cad7cfd1e49315d67c0ab2  Linux-PAM-1.7.4.tar.xz
- # Locally computed
- sha256  133d98e7a2ab3ffd330b4debb0bfc10fea21e4b2b5a5b09de2e924293be5ff08  Copyright
-diff --git a/package/linux-pam/linux-pam.mk b/package/linux-pam/linux-pam.mk
-index a4be4fa3b6..d1e57d3236 100644
---- a/package/linux-pam/linux-pam.mk
-+++ b/package/linux-pam/linux-pam.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--LINUX_PAM_VERSION = 1.7.2
-+LINUX_PAM_VERSION = 1.7.4
- LINUX_PAM_SOURCE = Linux-PAM-$(LINUX_PAM_VERSION).tar.xz
- LINUX_PAM_SITE = https://github.com/linux-pam/linux-pam/releases/download/v$(LINUX_PAM_VERSION)
- LINUX_PAM_INSTALL_STAGING = YES
--- 
-2.56.1
+Changes in v2:
+- brcmfmac_sdio-firmware: account for Thomas's comments regarding cp
+- Link to v1: https://patch.msgid.link/20260917-rock-pi-4b-v1-0-a1da4ee05567@gmail.com
+
+To: buildroot@buildroot.org
+Cc: Jean-Paul Etienne <fractalclone@gmail.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+
+---
+Jean-Paul Etienne (3):
+      package/rockchip-rkdeveloptool: new host package
+      package/radxa-firmware: new package
+      configs/rock4b_defconfig: add support for Radxa ROCK-PI 4B board
+
+ DEVELOPERS                                         |  6 ++
+ board/radxa/rock4b/extlinux.conf.in                |  4 +
+ board/radxa/rock4b/genimage.cfg                    | 39 ++++++++++
+ board/radxa/rock4b/linux.fragment                  |  6 ++
+ .../rock4b/overlay/etc/modprobe.d/brcmfmac.conf    |  4 +
+ .../rock4b/overlay/etc/network/if-down.d/wpacli    |  1 +
+ .../rock4b/overlay/etc/network/if-up.d/wpacli      | 50 ++++++++++++
+ board/radxa/rock4b/overlay/etc/network/interfaces  |  9 +++
+ board/radxa/rock4b/overlay/etc/wpa_supplicant.conf |  8 ++
+ .../overlay/etc/wpa_supplicant/wpa_action.sh       | 20 +++++
+ .../patches/linux-headers/linux-headers.hash       |  1 +
+ board/radxa/rock4b/patches/linux/linux.hash        |  2 +
+ board/radxa/rock4b/patches/uboot/uboot.hash        |  2 +
+ board/radxa/rock4b/post-build.sh                   |  5 ++
+ board/radxa/rock4b/post-image.sh                   | 19 +++++
+ board/radxa/rock4b/readme.txt                      | 91 ++++++++++++++++++++++
+ configs/rock4b_defconfig                           | 63 +++++++++++++++
+ package/Config.in                                  |  1 +
+ package/Config.in.host                             |  1 +
+ package/radxa-firmware/Config.in                   | 15 ++++
+ package/radxa-firmware/radxa-firmware.hash         |  2 +
+ package/radxa-firmware/radxa-firmware.mk           | 26 +++++++
+ package/rockchip-rkdeveloptool/Config.in.host      |  9 +++
+ .../rockchip-rkdeveloptool.hash                    |  5 ++
+ .../rockchip-rkdeveloptool.mk                      | 17 ++++
+ 25 files changed, 406 insertions(+)
+---
+base-commit: dfd57d45027317b78bc58990c69770b3356b4194
+change-id: 20260917-rock-pi-4b-8c894fd89348
+
+Best regards,
+--  
+Jean-Paul Etienne <fractalclone@gmail.com>
 
 _______________________________________________
 buildroot mailing list
