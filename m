@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51FC0606A31F
-	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 17:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19BE606A31F
+	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 17:10:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PXWJbW5M;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=n80jvMw0
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=TegaFePp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=dTvoCyrQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2BFE24069B;
-	Sun,  6 Dec 2026 17:10:24 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 189428103B;
+	Sun,  6 Dec 2026 17:10:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7Qf-3tOZLiSG; Sun,  6 Dec 2026 17:10:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1753C40578
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796577022;
-	b=cdVUcwbJTgakrraKmjsfZhQJSB/M1dvwQUJ9WcWMJR8lve+XDrnKVMXJLjMnXQcyD2lx
-	 e5EdjaULnxJrPZGXUiXjn+PGZZKe6vG8e+7HQ2iTremPdcEf87zNV671nGvlFuDfVt5Js
-	 kr+jXitX89SUO9KHTfwfQ8EdHu0rMWxxbfxSAyqpfyPDPE2DgBksN0fu70VplNdrIp2LS
-	 72Z8/uyY0nd+WeMYejMUh0e8ckfQvXxgWtpNPvshpG7akqbxpqByYzgJFzkuTQl2DFPgH
-	 4dcMosqt5fNqF+Po61PSK+mggc+yUF4VT8ISjfPo8IRDxNO8kY50i6Qpx+/5LI24JoQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bWR7RDZjiByk; Sun,  6 Dec 2026 17:10:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 679FF8102F
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796577023;
+	b=sSS6coLky6iarJ77XZlctR2sF/KVMJ2NIY0hyetT6zgF8AFRNlPpBax1ZxsZQLvMEHbm
+	 ut0DQLfeRlPcWvU90sb7xbHVmnDm4eTdaQ3L/herLdIk+WJMXYYoDr0Tk4z8Uo75euw5u
+	 Bt65ABBeGDSWAFOn5gzh2v3lkLqzk78LZq1MbNWHM4JbQyq3dnfc3OCtaRc1eBFMVq1MP
+	 P/pcI7O3KaNUCotje8edb/ZLK+w8/KWr1+pLcH0Xo8NUU9iy/QU+zIZUi5eyVHaMsoUjh
+	 r3W0wnoe9qGBzYb1lLnNPVZIIJ3pB0ACV8rUyrbrv3yxDK0O9728S9lI1xoxslHmNwA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796577022;
+	c=relaxed/relaxed; t=1796577023;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=6ZOMmfsAq5HfTrgKz1Go1xwdH0kpcEO5BAhn0U+yDFc=;
-	b=sGMsCPo/Rrd0lP66vCCD3pbmxGdA+Nf69VH2FqgQI4y8LgLGRvyRjTYCj3GuKBKllfTH
-	 jS0bD50EFSqQAbDsU1+uBiQEw8YpotmQYeCBJ290FqiGI9vZwB8c9ZaMxXwpFTtUcITyy
-	 2WgmVubUh6eOVAIZT7fqiN8URZIzwqxQUdyT+aOuEUsCxOtyjqdwYjGtXW5dgf+v8Nt1H
-	 JWN85RVOuxwGl+oeY6Y8lKO/NwYBnnMo7hJdd2udWGi80gCtPsHN515KjLZ1j8ow1eoNV
-	 GwitidpEEkE3aZ79MevKNh9Nn6Ewd5kmsSptLS35uuMIp921T9JUxOeBxH797VCYBBw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=JuLnuK9P7trv1vOV5xU6vgkKW1MXjB0HISqhfCJEtaA=;
+	b=F/TysLd8KIdICD3M7sZphCUzcnycBX/A1jQeNlviDabWb8zXFCf8uJpr9CP8z3pdcISd
+	 9KvkzhkCwsmn3wNHp5vLDwfvAcaCDekspy0Z3lAURsUo4thj0yO3bHYXvmAA+DA/ms6uQ
+	 WQ23YukcleNWVq11V21mnTyZOrW+06R/8rNVR/WuLC/OeDoV5tYjxGpzH9XqRKkWnRTeZ
+	 2hHapehDo+y3FQJMLYYWKd71oN1GHx9EvxTZC6wrRM/rk8L7nGtphfkaLzgvajcfQ+P/S
+	 twtXd/PkQ+AWMwP0qbhZkmDDya9GloSkW7d386C97b/VpGK3la/7BFKTmG7YgmqrH4w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796577022;
-	bh=6ZOMmfsAq5HfTrgKz1Go1xwdH0kpcEO5BAhn0U+yDFc=;
+	s=default; t=1796577023;
+	bh=JuLnuK9P7trv1vOV5xU6vgkKW1MXjB0HISqhfCJEtaA=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=PXWJbW5M8y3y2LqjToOpC/1hDbXZGD4b88FkPRRmoaJ9DQjObf/HiTxp4PZsQinLL
-	 YsEtu778DNf4SLDAhBgl2RYteUk/2Gh2wAFZeqKdgvv9Lwkz/ojdQnH2EKf+heMcRu
-	 dC7A0CgOti+97UbsQjVlMpU6UJWtFEndQTYhg/MrlPIFUsMgfw8IWvPB8KaFH9oYai
-	 sD41INWvQNGAv6s/qrtfWNU0s7XVq5hZiJvjOU3pmQ/XXOmoHTKiQmhTlsavH+bDtM
-	 npx/j54T/Norg3r9vMWD9kr+4qIzK0wyAB1Ihdd+xjOCN9YFwRsPhsXURlj+sV+gWm
-	 gl1e8uZvumA6Q==
+	b=TegaFePpKUshl90FHyd6L8RclZ6OP0lAjcWV7qcwmK47USpJcaH0N+2GKlnf8203l
+	 gDf8kEfRKjj8SrGuFhDaOxVWWX02oQZZQbyr8n8LR33Nw9sU2oKIMyUC0WaP8hA06+
+	 Hxw1WA737X3uuOFcMuzOEfqSJhaIPjrCdv1m/rvusIPHA5gkUDC8tOXoQjypRMDD4w
+	 UEA1TnjNm8mqJDudn181eu+42y0hWAL6YerCqmzHNh5ouVbvm6M1/ri8cR/NKLpQfM
+	 dgb9oQW+uszkgZMiB1KAusan5VD7/jdRAvsVD5iJ554BVI1+G38EAVKyxevZD4ETJ7
+	 qmVp7HLvh0BHg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1753C40578;
-	Sun,  6 Dec 2026 17:10:22 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 3521B7AA
+	by smtp1.osuosl.org (Postfix) with ESMTP id 679FF8102F;
+	Sun,  6 Dec 2026 17:10:23 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6BACD2FF
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 26DAE6069E
+ by smtp3.osuosl.org (Postfix) with ESMTP id 656FA60673
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tf8A23AGTY3f for <buildroot@buildroot.org>;
- Sun,  6 Dec 2026 17:10:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 821DE60673
+ id hxbh8jhZLRbo for <buildroot@buildroot.org>;
+ Sun,  6 Dec 2026 17:10:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 609C060690
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.146
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.146;
@@ -75,40 +75,45 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.146;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=n80jvMw0
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=dTvoCyrQ
 Received: from smtpcmd13146.aruba.it (smtpcmd13146.aruba.it [62.149.156.146])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 821DE60673
- for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:13 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 609C060690
+ for <buildroot@buildroot.org>; Sun,  6 Dec 2026 17:10:15 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id aFkYxvOinmE5TaFkZxhL9p; Sun, 06 Dec 2026 18:10:11 +0100
+ id aFkYxvOinmE5TaFkZxhL9b; Sun, 06 Dec 2026 18:10:11 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796577011; bh=nBsbdm9jyoS4A5BFscCU/HzzCrGHGMW+C3ZGpwBd9zw=;
+ t=1796577011; bh=PW7w1wey40oj1DaB9TcuwymCU8jdugitaK82AxMKF4c=;
  h=From:To:Subject:Date:MIME-Version;
- b=n80jvMw0aYYtc9+k0dgz1pcelIdJEisnH42gZiZ4rojb7jidhkx1Cbik+0EC8h9WG
- rH9ktyFsfF74CbYy0SOzlw06UTnamYnN/FZL7WUphZPpVXu96kvocJW8kq9Pbq12tT
- wqVt10ibNQyPwzx9l8DDEGzRy0jV88XxP6Vw2wr1wECBChQWjQ91PTgcNC1m81HMgS
- ZMhj2zsQkEnBgnURhWlAV3yQ+kfgzAq4J2X50hBeA/NVRRHAOEqxGfreXQsSAmblwk
- i1gSvOIlOsOB0KEPK+S4AqAbbFT68pPaRgFv7Iy6zX5NF5GLwDGQPS60jrNCTSnjB0
- N93Y7Wr2wyF7w==
+ b=dTvoCyrQXnSaNz+hST4ix/SnVYI+8Ov62h/AB94jcEmaAjhx6Vrhh6hTP8YQFtRKI
+ 5O4GCNPlc/Zslfa1uG9iHNTkvbpItmW4gjOa7gq91qFbtN2MqlIxn89192teUIwt3d
+ H0BdV7XhwRF3M4bJFSR5PCaUWbztxkijcklkYYkeNzCoZgwroX7XG9LCIN/SZqnTjZ
+ dYzkc83jsg3CNM4gw/SjbP/GWWZFFRejCZlB+IBKGYGUjYkbSQehTDSDspeSFwAKFI
+ tO9F3jGTqdImFleqd5K1BMykjNAlFCYI0w3kswT7+V9UMio9dqp6ci6W1hSghPbtnO
+ jeK1dp0Z3khVw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Sun,  6 Dec 2026 18:10:09 +0100
-Message-ID: <20261206171010.2025053-4-giulio.benetti@benettiengineering.com>
+ Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ Jim Reinhart <jimr@tekvox.com>, James Autry <jautry@tekvox.com>,
+ Matthew Maron <matthewm@tekvox.com>,
+ Giulio Benetti <giulio.benetti+tekvox@benettiengineering.com>
+Date: Sun,  6 Dec 2026 18:10:07 +0100
+Message-ID: <20261206171010.2025053-2-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206171010.2025053-1-giulio.benetti@benettiengineering.com>
 References: <20261206171010.2025053-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfHeWxFMTFMflvyUyKzI7xa8diRQNqndTBhVNGE8LEMuEWrU9s7shs3LDmRXt5TDHqmvOZEM2UkTR9Yeqv6tgZtbNbhjTi68L6GwLnShlKHM0rdxk+S7A
- 1hCN0B/m0k2ppJLQrEDdvohVbN0OK2FbVUEG2XjPrJ4TWa0xwo6E3aOkVHt1WddkB3ain2Iyji+AdwFFZljawZFn0aQVkZ63WPnxwxyplsL/rkuZDUmxCJQW
- EZPJbn+jHDt0vGu8b5P/lGvn6RB9lZbvQiQeLAGhflcubyWJBo7/JLuI3EpHLCn9GJQV2zRhymtDokw/eaCgTwGoW8bsx+6LEoaRrEaMwNg=
-Subject: [Buildroot] [PATCH v6 03/11] support/testing: add dotnet-runtime
- runtime test
+ 1hCN0B/m0k2ppJLQrEDdvohVbN0OK2FbVUGZejquMBN8awmLByMngxPiZqZvPCmUbJEWAH+tIGZwsHr5icFUsBbPaW9dp4eb5HuRlcEbPPJ0uiUQtQXOSSlO
+ 9DHZMbfVhhM9IConfxSrzXKGn5c8ukmtDxw7cTVJ62TLNdDA2Mp8PF5yz6Ynv+Zr/fRO3auP9XZE6H/Iij5zNpESp0iHIr+z5LTeU9u1PiFt3ucdLkJb77K2
+ 3EikFWdolfXW1jRZ8ySYpTRhwiH/ROXU195GzyKn9ZmY51ok+KXQdLsASjiOsMiaGGzdk4MqYNs/HyqLe4auJe6ugXwehktmAuLU71BzkwED6rkMIbb0bqTq
+ zIGa0l1Q58AJ0KlA
+Subject: [Buildroot] [PATCH v6 01/11] package/dotnet/dotnet-runtime-bin: new
+ package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,453 +128,371 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that the pre-built .NET runtime can be found and executed by the
-dotnet host, without any environment variable or install_location
-file, that the host reports the RID of the target, and that the ICU,
-OpenSSL and Kerberos options install the libraries loaded at runtime,
-on ARMv7-A hard-float, AArch64 and x86_64, with glibc and musl. Also
-check that the files that are only used for debugging and for LTTng
-tracing are not installed.
+Add the pre-built .NET runtime provided by Microsoft, to execute .NET
+applications. The tarballs for aarch64, arm (ARMv7-A, hard-float, at
+least VFPv3-D16) and x86_64 are available for both glibc and musl.
 
-Then run a small application, built with the host .NET SDK, that uses
-the JIT, the GC, threads, P/Invoke, ICU and OpenSSL: the dotnet host
-commands above don't start the runtime itself.
+Only .NET 11 is supported: it is supported until November 2028, like
+the 10.0.x LTS version, and the applications built for older versions
+run on it with the Major roll forward policy, as the help text tells.
 
-On x86_64 a Haswell CPU is emulated, with AVX2 and without AVX-512 like
-many real CPUs: the runtime uses AVX2 when it is available, for example
-in the GC.
+Also add a dotnet-runtime virtual package, so that a variant built from
+source can be added later, like for rust and go. dotnet-runtime-bin is
+its only provider for now, so there is no variant choice yet. The
+architecture dependencies and the options are in the dotnet-runtime
+package, so that they are shared by all the variants.
 
+The packages are in the package/dotnet/ directory, like for go and qt6.
+dotnet.mk has what they share: the version, the download site and the
+.NET runtime identifier (RID) of the target.
+
+The runtime is installed in /usr/share/dotnet, which is its default
+location, so neither /etc/dotnet/install_location nor environment
+variables are needed. A /usr/bin/dotnet symlink puts the dotnet host in
+the PATH. The runtime loads its native libraries from its own
+directory, so LD_LIBRARY_PATH isn't needed either.
+
+The runtime only links against the libraries of the toolchain. ICU,
+OpenSSL and libkrb5 are loaded at runtime only when an application needs
+them, so they are installed with the ICU, OpenSSL and Kerberos options
+of the dotnet-runtime package. They are enabled by default, so that
+applications work out of the box (without ICU, they even fail to start
+unless they use the invariant globalization mode), and can be disabled
+when they are not needed.
+
+Some files of the runtime are not installed, and their list is in the
+dotnet-runtime package, to be shared by all the variants:
+- libcoreclrtraceptprovider.so, only used for LTTng tracing, so that
+  lttng-libust is not needed
+- createdump, libmscordaccore.so and libmscordbi.so, only used to write
+  core dumps and to debug the applications, unless
+  BR2_ENABLE_RUNTIME_DEBUG is set
+
+Cc: Jim Reinhart <jimr@tekvox.com>
+Cc: James Autry <jautry@tekvox.com>
+Cc: Matthew Maron <matthewm@tekvox.com>
 Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Signed-off-by: Giulio Benetti <giulio.benetti+tekvox@benettiengineering.com>
 ---
 Changes v5 -> v6:
-- build an application with the host .NET SDK and run it on the
-  target: the dotnet host commands don't start the runtime itself
-- emulate a Haswell CPU instead of Nehalem on x86_64, to also test the
-  AVX2 code of the runtime
-- check that createdump, the debugger libraries and the LTTng tracing
-  provider are not installed
+- move the packages to the package/dotnet/ directory, with the version,
+  the download site and the RID of the target in dotnet.mk
+- add the CPE ID
+- only install createdump, libmscordaccore.so and libmscordbi.so with
+  BR2_ENABLE_RUNTIME_DEBUG
+- download to the dotnet-runtime directory, that will be shared with
+  the variant built from source, which uses the same tarballs
 
 Changes v4 -> v5:
-- only 11.0
-- also test musl, AArch64 and x86_64
-- use the Bootlin toolchains, and build a kernel for AArch64 and x86_64
-- check the RID reported by the host
+- only support 11.0.x, and drop the version choice: 8.0.x is end of
+  life since November 2026 (zlib is not needed anymore), and 10.0.x
+  is supported until the same date as 11.0.x
+- document the Major roll forward policy for the applications built
+  for older versions
 
-Changes v3 -> v4:
-- new patch
+Changes v3 -> v4 (addressing Arnout's review):
+- rename to dotnet-runtime-bin and add the dotnet-runtime virtual
+  package, without a variant choice since dotnet-runtime-bin is its
+  only provider
+- add a choice between the 11.0.x (STS), 10.0.x and 8.0.x (LTS)
+  versions, in the dotnet-runtime package, bump to the latest releases
+  and use the sha512 hashes published by Microsoft, drop 6.0.x
+- depend on !BR2_TOOLCHAIN_USES_UCLIBC, drop the redundant threads
+  dependency, fix the comment and add "dynamic library" to it
+- drop all selects but zlib (BR2_PACKAGE_ZLIB +
+  BR2_PACKAGE_ZLIB_FORCE_LIBZLIB, only for 8.0)
+- add ICU, OpenSSL and Kerberos options to the dotnet-runtime package,
+  enabled by default, to install the libraries loaded at runtime
+- require ARMv7-A and at least a VFPv3-D16 FPU on ARM
+- use the upstream homepage in the help text
+- add ThirdPartyNotices.txt to the license files and the licenses
+- simplify the tarball name with _LIBC and _ARCH variables, drop
+  AZURE_FEED and the copy-paste leftover, use the new download host
+- drop /etc/dotnet/install_location and the profile.d script, add a
+  /usr/bin/dotnet symlink instead
+- only install dotnet, host and shared (not the .stamp files)
+
+Changes v2 -> v3:
+- drop the DOTNET_RUNTIME_PREBUILT_IDENTIFIER check, that breaks the
+  whole Buildroot build when the architecture is supported but the
+  package is not selected (a testing leftover)
+
+Changes v1 -> v2:
+- add depends on BR2_INSTALL_LIBSTDCPP and drop the select of
+  BR2_PACKAGE_LTTNG_LIBUST
 ---
- DEVELOPERS                                    |   2 +
- .../br2-external/dotnet-runtime/Config.in     |   1 +
- .../br2-external/dotnet-runtime/external.desc |   1 +
- .../br2-external/dotnet-runtime/external.mk   |   1 +
- .../package/dotnet-hello/Config.in            |   6 +
- .../package/dotnet-hello/NuGet.config         |   6 +
- .../package/dotnet-hello/Program.cs           |  58 +++++
- .../package/dotnet-hello/dotnet-hello.csproj  |  11 +
- .../package/dotnet-hello/dotnet-hello.mk      |  25 +++
- .../tests/package/test_dotnet_runtime.py      | 209 ++++++++++++++++++
- 10 files changed, 320 insertions(+)
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/Config.in
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/external.desc
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/external.mk
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Config.in
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/NuGet.config
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Program.cs
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.csproj
- create mode 100644 support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.mk
- create mode 100644 support/testing/tests/package/test_dotnet_runtime.py
+ DEVELOPERS                                    |  1 +
+ package/Config.in                             |  1 +
+ package/dotnet/Config.in                      |  1 +
+ .../dotnet-runtime-bin.hash                   | 10 ++
+ .../dotnet-runtime-bin/dotnet-runtime-bin.mk  | 29 ++++++
+ package/dotnet/dotnet-runtime/Config.in       | 98 +++++++++++++++++++
+ .../dotnet/dotnet-runtime/dotnet-runtime.mk   | 24 +++++
+ package/dotnet/dotnet.mk                      | 29 ++++++
+ 8 files changed, 193 insertions(+)
+ create mode 100644 package/dotnet/Config.in
+ create mode 100644 package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.hash
+ create mode 100644 package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.mk
+ create mode 100644 package/dotnet/dotnet-runtime/Config.in
+ create mode 100644 package/dotnet/dotnet-runtime/dotnet-runtime.mk
+ create mode 100644 package/dotnet/dotnet.mk
 
 diff --git a/DEVELOPERS b/DEVELOPERS
-index d1af34315e..eca9263b5c 100644
+index 59fad7f26b..d1af34315e 100644
 --- a/DEVELOPERS
 +++ b/DEVELOPERS
-@@ -1378,6 +1378,8 @@ F:	package/vim/
- F:	package/wilc-driver/
- F:	package/wireshark/
- F:	package/zlib-ng/
-+F:	support/testing/tests/package/br2-external/dotnet-runtime/
-+F:	support/testing/tests/package/test_dotnet_runtime.py
- F:	support/testing/tests/package/test_swugenerator.py
- F:	support/testing/tests/package/test_swupdate.py
- F:	support/testing/tests/package/test_swupdate/
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/Config.in b/support/testing/tests/package/br2-external/dotnet-runtime/Config.in
+@@ -1331,6 +1331,7 @@ F:	package/bind/
+ F:	package/binutils/
+ F:	package/cryptsetup/
+ F:	package/dash/
++F:	package/dotnet/
+ F:	package/erlang-jiffy/
+ F:	package/esp-hosted/
+ F:	package/gcc/
+diff --git a/package/Config.in b/package/Config.in
+index 49659b007e..c4bf92a14d 100644
+--- a/package/Config.in
++++ b/package/Config.in
+@@ -667,6 +667,7 @@ endmenu
+ menu "Interpreter languages and scripting"
+ 	source "package/4th/Config.in"
+ 	source "package/chicken/Config.in"
++	source "package/dotnet/Config.in"
+ 	source "package/duktape/Config.in"
+ 	source "package/enscript/Config.in"
+ 	source "package/erlang/Config.in"
+diff --git a/package/dotnet/Config.in b/package/dotnet/Config.in
 new file mode 100644
-index 0000000000..ebe5cdb432
+index 0000000000..5b3e609d43
 --- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/Config.in
++++ b/package/dotnet/Config.in
 @@ -0,0 +1 @@
-+source "$BR2_EXTERNAL_DOTNET_RUNTIME_PATH/package/dotnet-hello/Config.in"
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/external.desc b/support/testing/tests/package/br2-external/dotnet-runtime/external.desc
++source "package/dotnet/dotnet-runtime/Config.in"
+diff --git a/package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.hash b/package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.hash
 new file mode 100644
-index 0000000000..2e2dc56ec8
+index 0000000000..e92973dfb0
 --- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/external.desc
-@@ -0,0 +1 @@
-+name: DOTNET_RUNTIME
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/external.mk b/support/testing/tests/package/br2-external/dotnet-runtime/external.mk
++++ b/package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.hash
+@@ -0,0 +1,10 @@
++# From https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json
++sha512  4857a8f2c4ec2f21381916923b2c6a0e94d69ad0380abff9a53f7f99a80b52a00b2a2438c86500b27551047233b1d416ada85ead25b9637c80e9b822274008ee  dotnet-runtime-11.0.0-linux-arm.tar.gz
++sha512  b624e647c72e8f62a0d186aa96aad1b113732e8c39f010be6f95ec026feb2633187e33f24c3af5168daaa1d9b4bb0bb9c396f6d172d18660b9673bb507fa9f45  dotnet-runtime-11.0.0-linux-arm64.tar.gz
++sha512  dbca05e02a6c206c93d02fe7acb6ca9f8025aacca3d17b1383f25dc18b7a3c09cc2c2105d0be92b6a11273a5bb370ff6d56caeca5de0805d12a251f4a44895ca  dotnet-runtime-11.0.0-linux-musl-arm.tar.gz
++sha512  7b32d53ee1c98078f71e73b510332aeca7a70b974f38d93201857ba8b8870e0d175f1d206b15cde03fd145e130bcf86e7c5749e67efec20ff62de0132119f7e3  dotnet-runtime-11.0.0-linux-musl-arm64.tar.gz
++sha512  85e1d28610719a44119ff706bb09f17487380a47d6d0400adad72888ba2cef55e80e2566d15b2812af442ecde469d05d272e15ded04d515f628b40a5345c7854  dotnet-runtime-11.0.0-linux-musl-x64.tar.gz
++sha512  d0846e7ad4a6b07fe3fb7c033a381e6938ec16afbe0b7f7454ff2f9b58247cbbc35758cc785af424385c4572c801060cbd656a822ef624f4907d3cc10a16a080  dotnet-runtime-11.0.0-linux-x64.tar.gz
++# Locally computed
++sha256  cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310  LICENSE.txt
++sha256  d30078edf6426ec7ef9427b3048b407fee214d1eb7834a681a3a09290387d591  ThirdPartyNotices.txt
+diff --git a/package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.mk b/package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.mk
 new file mode 100644
-index 0000000000..4762304cd4
+index 0000000000..2ec5fde7ba
 --- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/external.mk
-@@ -0,0 +1 @@
-+include $(sort $(wildcard $(BR2_EXTERNAL_DOTNET_RUNTIME_PATH)/package/*/*.mk))
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Config.in b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Config.in
-new file mode 100644
-index 0000000000..ad008868d0
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Config.in
-@@ -0,0 +1,6 @@
-+config BR2_PACKAGE_DOTNET_HELLO
-+	bool "dotnet hello"
-+	depends on BR2_PACKAGE_DOTNET_RUNTIME
-+	depends on BR2_PACKAGE_HOST_DOTNET_SDK_BIN_HOST_ARCH_SUPPORTS
-+	help
-+	  Simple application for testing dotnet-runtime
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/NuGet.config b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/NuGet.config
-new file mode 100644
-index 0000000000..a3f3aea61c
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/NuGet.config
-@@ -0,0 +1,6 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<configuration>
-+  <packageSources>
-+    <clear />
-+  </packageSources>
-+</configuration>
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Program.cs b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Program.cs
-new file mode 100644
-index 0000000000..390481115d
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/Program.cs
-@@ -0,0 +1,58 @@
-+using System.Globalization;
-+using System.Runtime.InteropServices;
-+using System.Security.Cryptography;
-+using System.Text;
-+
-+// Exercises the runtime itself (JIT, GC, threads, P/Invoke) and the
-+// libraries that it loads at run time (ICU, OpenSSL).
-+
-+Console.WriteLine($"Hello from .NET {Environment.Version} on {RuntimeInformation.RuntimeIdentifier}");
-+
-+// P/Invoke into the C library
-+Console.WriteLine($"getpid: {(Native.getpid() == Environment.ProcessId ? "OK" : "FAIL")}");
-+
-+// GC: many allocations, with references between objects
-+var nodes = new List<Node>();
-+for (int i = 0; i < 500_000; i++)
-+{
-+    var n = new Node(i);
-+    if (nodes.Count > 0)
-+        n.Next = nodes[i % nodes.Count];
-+    nodes.Add(n);
-+    if (nodes.Count > 50_000)
-+        nodes.RemoveRange(0, 25_000);
-+}
-+GC.Collect();
-+Console.WriteLine($"GC: {(GC.CollectionCount(0) > 0 ? "OK" : "FAIL")}");
-+
-+// Threads, and loops that are hot enough to be compiled again by the
-+// tiered JIT
-+long total = 0;
-+Parallel.For(0, 4, i =>
-+{
-+    long sum = 0;
-+    for (int j = 0; j < 2_000_000; j++)
-+        sum += j % 7;
-+    Interlocked.Add(ref total, sum);
-+});
-+Console.WriteLine($"Threads: {total}");
-+
-+// ICU: culture data is not available in the invariant mode
-+var it = CultureInfo.GetCultureInfo("it-IT");
-+Console.WriteLine($"ICU: {1234567.89.ToString("N2", it)} {it.DateTimeFormat.GetMonthName(12)}");
-+
-+// OpenSSL
-+var hash = SHA256.HashData(Encoding.UTF8.GetBytes("Buildroot"));
-+Console.WriteLine($"SHA256: {Convert.ToHexString(hash).ToLowerInvariant()}");
-+
-+sealed class Node(int value)
-+{
-+    public int Value = value;
-+    public Node? Next;
-+}
-+
-+static partial class Native
-+{
-+    [LibraryImport("libc")]
-+    internal static partial int getpid();
-+}
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.csproj b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.csproj
-new file mode 100644
-index 0000000000..8243a8f6d2
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.csproj
-@@ -0,0 +1,11 @@
-+<Project Sdk="Microsoft.NET.Sdk">
-+  <PropertyGroup>
-+    <OutputType>Exe</OutputType>
-+    <TargetFramework>net11.0</TargetFramework>
-+    <ImplicitUsings>enable</ImplicitUsings>
-+    <Nullable>enable</Nullable>
-+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-+    <UseAppHost>false</UseAppHost>
-+    <NuGetAudit>false</NuGetAudit>
-+  </PropertyGroup>
-+</Project>
-diff --git a/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.mk b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.mk
-new file mode 100644
-index 0000000000..c74ae2f72e
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/dotnet-runtime/package/dotnet-hello/dotnet-hello.mk
-@@ -0,0 +1,25 @@
++++ b/package/dotnet/dotnet-runtime-bin/dotnet-runtime-bin.mk
+@@ -0,0 +1,29 @@
 +################################################################################
 +#
-+# dotnet hello
++# dotnet-runtime-bin
 +#
 +################################################################################
 +
-+DOTNET_HELLO_DEPENDENCIES = host-dotnet-sdk-bin dotnet-runtime
++DOTNET_RUNTIME_BIN_VERSION = $(DOTNET_VERSION)
++DOTNET_RUNTIME_BIN_SITE = $(DOTNET_SITE)/Runtime/$(DOTNET_RUNTIME_BIN_VERSION)
++DOTNET_RUNTIME_BIN_SOURCE = dotnet-runtime-$(DOTNET_RUNTIME_BIN_VERSION)-$(DOTNET_RID).tar.gz
++DOTNET_RUNTIME_BIN_DL_SUBDIR = dotnet-runtime
++DOTNET_RUNTIME_BIN_STRIP_COMPONENTS = 0
++DOTNET_RUNTIME_BIN_LICENSE = MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, \
++	Zlib, CC0-1.0, Unicode-DFS-2016, Public Domain
++DOTNET_RUNTIME_BIN_LICENSE_FILES = LICENSE.txt ThirdPartyNotices.txt
++DOTNET_RUNTIME_BIN_CPE_ID_VENDOR = microsoft
++DOTNET_RUNTIME_BIN_CPE_ID_PRODUCT = .net
++DOTNET_RUNTIME_BIN_PROVIDES = dotnet-runtime
 +
-+define DOTNET_HELLO_BUILD_CMDS
-+	cp $(DOTNET_HELLO_PKGDIR)/dotnet-hello.csproj \
-+		$(DOTNET_HELLO_PKGDIR)/NuGet.config \
-+		$(DOTNET_HELLO_PKGDIR)/Program.cs $(@D)/
-+	cd $(@D) && $(HOST_DOTNET_SDK_BIN_ENV) \
-+		DOTNET_CLI_HOME=$(@D)/.dotnet-home \
-+		NUGET_PACKAGES=$(@D)/.nuget \
-+		$(HOST_DIR)/bin/dotnet publish -c Release -o $(@D)/publish \
-+		-nodeReuse:false
-+endef
-+
-+define DOTNET_HELLO_INSTALL_TARGET_CMDS
-+	mkdir -p $(TARGET_DIR)/opt/dotnet-hello
-+	cp -a $(@D)/publish/. $(TARGET_DIR)/opt/dotnet-hello/
++# /usr/share/dotnet is the default install location, where both the
++# dotnet host and the application hosts find the runtime. The runtime
++# loads its native libraries from its own directory.
++define DOTNET_RUNTIME_BIN_INSTALL_TARGET_CMDS
++	mkdir -p $(TARGET_DIR)/usr/share/dotnet $(TARGET_DIR)/usr/bin
++	cp -a $(@D)/dotnet $(@D)/host $(@D)/shared $(TARGET_DIR)/usr/share/dotnet/
++	rm -f $(addprefix $(TARGET_DIR)/usr/share/dotnet/shared/Microsoft.NETCore.App/$(DOTNET_RUNTIME_BIN_VERSION)/,$(DOTNET_RUNTIME_REMOVED_FILES))
++	ln -sf ../share/dotnet/dotnet $(TARGET_DIR)/usr/bin/dotnet
 +endef
 +
 +$(eval $(generic-package))
-diff --git a/support/testing/tests/package/test_dotnet_runtime.py b/support/testing/tests/package/test_dotnet_runtime.py
+diff --git a/package/dotnet/dotnet-runtime/Config.in b/package/dotnet/dotnet-runtime/Config.in
 new file mode 100644
-index 0000000000..ad5bdf8054
+index 0000000000..c79c47f5c4
 --- /dev/null
-+++ b/support/testing/tests/package/test_dotnet_runtime.py
-@@ -0,0 +1,209 @@
-+import os
++++ b/package/dotnet/dotnet-runtime/Config.in
+@@ -0,0 +1,98 @@
++config BR2_PACKAGE_DOTNET_RUNTIME_ARCH_SUPPORTS
++	bool
++	default y if BR2_aarch64
++	# The official ARM binaries are built for ARMv7-A with the
++	# hard-float ABI. The CoreCLR JIT also needs at least a VFPv3-D16
++	# FPU.
++	default y if BR2_arm && BR2_ARM_EABIHF && \
++		(BR2_ARM_CPU_ARMV7A || BR2_ARM_CPU_ARMV8A) && \
++		(BR2_ARM_FPU_VFPV3 || BR2_ARM_FPU_VFPV3D16 || \
++		BR2_ARM_FPU_VFPV4 || BR2_ARM_FPU_VFPV4D16 || \
++		BR2_ARM_FPU_NEON || BR2_ARM_FPU_NEON_VFPV4 || \
++		BR2_ARM_FPU_FP_ARMV8 || BR2_ARM_FPU_NEON_FP_ARMV8)
++	default y if BR2_x86_64
++	depends on BR2_USE_MMU # fork()
 +
-+import infra
-+import infra.basetest
++config BR2_PACKAGE_DOTNET_RUNTIME
++	bool "dotnet-runtime"
++	depends on BR2_PACKAGE_DOTNET_RUNTIME_ARCH_SUPPORTS
++	depends on !BR2_TOOLCHAIN_USES_UCLIBC
++	depends on BR2_INSTALL_LIBSTDCPP
++	depends on !BR2_STATIC_LIBS
++	help
++	  The .NET runtime, needed to execute .NET applications.
 +
++	  Applications built for an older .NET version (for example
++	  net10.0) only run on this runtime with the Major roll forward
++	  policy: RollForward set to Major in their project, or
++	  DOTNET_ROLL_FORWARD=Major in their environment.
 +
-+class TestDotnetRuntimeBase(infra.basetest.BRTest):
-+    br2_external = [infra.filepath("tests/package/br2-external/dotnet-runtime")]
-+    config = \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL=y
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN=y
-+        BR2_PACKAGE_DOTNET_RUNTIME=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_ICU=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_OPENSSL=y
-+        BR2_PACKAGE_DOTNET_RUNTIME_KRB5=y
-+        BR2_PACKAGE_DOTNET_HELLO=y
-+        BR2_TARGET_ROOTFS_CPIO=y
-+        # BR2_TARGET_ROOTFS_TAR is not set
-+        """
++	  ICU, OpenSSL and libkrb5 are loaded by the runtime only when
++	  an application needs them. Use the options below to install
++	  the ones needed by your applications.
 +
-+    def check_runtime(self, version):
-+        self.login()
++	  https://docs.microsoft.com/dotnet/core/
 +
-+        # The dotnet host must be in the PATH, and must find the
-+        # runtime in its default location, without any environment
-+        # variable or /etc/dotnet/install_location file.
-+        out, ret = self.emulator.run("dotnet --list-runtimes", timeout=60)
-+        self.assertEqual(ret, 0)
-+        self.assertIn(f"Microsoft.NETCore.App {version} "
-+                      "[/usr/share/dotnet/shared/Microsoft.NETCore.App]",
-+                      out)
-+        self.assertRunOk("test ! -e /etc/dotnet/install_location")
++if BR2_PACKAGE_DOTNET_RUNTIME
 +
-+        # createdump and the debugger libraries are only installed
-+        # with BR2_ENABLE_RUNTIME_DEBUG, and the LTTng tracing provider
-+        # is not installed.
-+        fw = f"/usr/share/dotnet/shared/Microsoft.NETCore.App/{version}"
-+        for f in ["createdump", "libmscordaccore.so", "libmscordbi.so",
-+                  "libcoreclrtraceptprovider.so"]:
-+            self.assertRunOk(f"test ! -e {fw}/{f}")
++# The pre-built runtime provided by Microsoft is the only provider
++config BR2_PACKAGE_DOTNET_RUNTIME_BIN
++	bool
++	default y
++	select BR2_PACKAGE_HAS_DOTNET_RUNTIME
 +
-+        # The host must report the RID of the target, including the C
-+        # library, that it uses to find the native assets of the
-+        # applications.
-+        libc = "musl-" if "_MUSL_STABLE=y" in self.config else ""
-+        out, ret = self.emulator.run("dotnet --info", timeout=60)
-+        self.assertEqual(ret, 0)
-+        rids = [line.split()[1] for line in out
-+                if line.strip().startswith("RID:")]
-+        self.assertEqual(rids, [f"linux-{libc}{self.rid_arch}"])
++config BR2_PACKAGE_DOTNET_RUNTIME_ICU
++	bool "ICU support"
++	default y
++	depends on BR2_USE_WCHAR # icu
++	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_7 # icu
++	depends on BR2_HOST_GCC_AT_LEAST_7 # icu
++	depends on BR2_TOOLCHAIN_HAS_THREADS # icu
++	select BR2_PACKAGE_ICU
++	help
++	  Install ICU, needed by the globalization features (cultures,
++	  string comparison and casing, time zones, ...).
 +
-+        # The libraries loaded at runtime by the runtime must be
-+        # installed.
-+        self.assertRunOk("ls /usr/lib/libicuuc.so.* /usr/lib/libicui18n.so.*")
-+        self.assertRunOk("ls /usr/lib/libssl.so.* /usr/lib/libcrypto.so.*")
-+        self.assertRunOk("ls /usr/lib/libgssapi_krb5.so.2")
++	  Without ICU, applications fail to start, unless they are
++	  built with InvariantGlobalization set to true, or run with
++	  DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1.
 +
-+        # Run an application built with the .NET SDK, that uses the
-+        # JIT, the GC, threads, P/Invoke, ICU and OpenSSL.
-+        out, ret = self.emulator.run("dotnet /opt/dotnet-hello/dotnet-hello.dll",
-+                                     timeout=120)
-+        self.assertEqual(ret, 0)
-+        self.assertEqual(out, [
-+            f"Hello from .NET {version} on linux-{libc}{self.rid_arch}",
-+            "getpid: OK",
-+            "GC: OK",
-+            "Threads: 23999980",
-+            "ICU: 1.234.567,89 dicembre",
-+            "SHA256: e9dc6df8a582eb46f15a2b2384e428d1"
-+            "060411de8f7b62758d34967f1eb47c9b",
-+        ])
++comment "ICU support needs a toolchain w/ wchar, threads, gcc >= 7, host gcc >= 7"
++	depends on !BR2_USE_WCHAR || !BR2_TOOLCHAIN_HAS_THREADS || \
++		!BR2_TOOLCHAIN_GCC_AT_LEAST_7 || !BR2_HOST_GCC_AT_LEAST_7
 +
++config BR2_PACKAGE_DOTNET_RUNTIME_OPENSSL
++	bool "OpenSSL support"
++	default y
++	select BR2_PACKAGE_OPENSSL
++	select BR2_PACKAGE_OPENSSL_FORCE_LIBOPENSSL
++	help
++	  Install OpenSSL, needed by the cryptography and TLS features
++	  (System.Security.Cryptography, SslStream, HTTPS with
++	  HttpClient, ...).
 +
-+class TestDotnetRuntimeArm(TestDotnetRuntimeBase):
-+    rid_arch = "arm"
++config BR2_PACKAGE_DOTNET_RUNTIME_KRB5
++	bool "Kerberos support"
++	default y
++	select BR2_PACKAGE_LIBKRB5
++	help
++	  Install the MIT Kerberos GSSAPI library (libgssapi_krb5),
++	  needed by the Kerberos (Negotiate) authentication
++	  (NegotiateStream, HttpClient with default credentials, ...).
 +
-+    # The .NET runtime needs ARMv7-A with the hard-float ABI on ARM,
-+    # so infra.basetest.BASIC_TOOLCHAIN_CONFIG can't be used.
-+    config = TestDotnetRuntimeBase.config + \
-+        """
-+        BR2_arm=y
-+        BR2_cortex_a9=y
-+        BR2_ARM_ENABLE_NEON=y
-+        BR2_ARM_ENABLE_VFP=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-+        """
++	  NTLM authentication also needs the gss-ntlmssp plugin, which
++	  is not available in Buildroot.
 +
-+    def login(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        self.emulator.boot(arch="armv7",
-+                           kernel="builtin",
-+                           options=["-m", "512M", "-initrd", img])
-+        self.emulator.login()
++config BR2_PACKAGE_HAS_DOTNET_RUNTIME
++	bool
 +
++config BR2_PACKAGE_PROVIDES_DOTNET_RUNTIME
++	string
++	default "dotnet-runtime-bin" if BR2_PACKAGE_DOTNET_RUNTIME_BIN
 +
-+class TestDotnetRuntimeAarch64(TestDotnetRuntimeBase):
-+    rid_arch = "arm64"
++endif
 +
-+    config = TestDotnetRuntimeBase.config + \
-+        """
-+        BR2_aarch64=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.21"
-+        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
-+        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
-+        BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
-+        """
++comment "dotnet-runtime needs a glibc or musl toolchain w/ C++, dynamic library"
++	depends on BR2_PACKAGE_DOTNET_RUNTIME_ARCH_SUPPORTS
++	depends on BR2_TOOLCHAIN_USES_UCLIBC || !BR2_INSTALL_LIBSTDCPP || \
++		BR2_STATIC_LIBS
+diff --git a/package/dotnet/dotnet-runtime/dotnet-runtime.mk b/package/dotnet/dotnet-runtime/dotnet-runtime.mk
+new file mode 100644
+index 0000000000..84aa88259b
+--- /dev/null
++++ b/package/dotnet/dotnet-runtime/dotnet-runtime.mk
+@@ -0,0 +1,24 @@
++################################################################################
++#
++# dotnet-runtime
++#
++################################################################################
 +
-+    def login(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        kernel = os.path.join(self.builddir, "images", "Image")
-+        self.emulator.boot(arch="aarch64",
-+                           kernel=kernel,
-+                           kernel_cmdline=["console=ttyAMA0"],
-+                           options=["-M", "virt", "-cpu", "cortex-a57",
-+                                    "-m", "1G", "-initrd", img])
-+        self.emulator.login()
++# Files of the Microsoft.NETCore.App shared framework that are not
++# installed on the target, for all the variants.
 +
++# createdump and the debugger libraries are only used to write core
++# dumps and to debug the applications.
++ifneq ($(BR2_ENABLE_RUNTIME_DEBUG),y)
++DOTNET_RUNTIME_REMOVED_FILES += \
++	createdump \
++	libmscordaccore.so \
++	libmscordbi.so
++endif
 +
-+class TestDotnetRuntimeX8664(TestDotnetRuntimeBase):
-+    rid_arch = "x64"
++# libcoreclrtraceptprovider.so is only used for LTTng tracing and the
++# runtime doesn't need it: don't install it, so that lttng-libust, that
++# it is linked against, is not needed.
++DOTNET_RUNTIME_REMOVED_FILES += libcoreclrtraceptprovider.so
 +
-+    config = TestDotnetRuntimeBase.config + \
-+        """
-+        BR2_x86_64=y
-+        BR2_x86_corei7=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyS0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.21"
-+        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
-+        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/x86_64/linux.config"
-+        BR2_LINUX_KERNEL_NEEDS_HOST_LIBELF=y
-+        """
++$(eval $(virtual-package))
+diff --git a/package/dotnet/dotnet.mk b/package/dotnet/dotnet.mk
+new file mode 100644
+index 0000000000..3037ba2271
+--- /dev/null
++++ b/package/dotnet/dotnet.mk
+@@ -0,0 +1,29 @@
++################################################################################
++#
++# dotnet
++#
++################################################################################
 +
-+    def login(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        kernel = os.path.join(self.builddir, "images", "bzImage")
-+        self.emulator.boot(arch="x86_64",
-+                           kernel=kernel,
-+                           kernel_cmdline=["console=ttyS0"],
-+                           # A CPU with AVX2 and without AVX-512, like many
-+                           # real ones: the runtime has code paths for both.
-+                           options=["-cpu", "Haswell",
-+                                    "-m", "1G", "-initrd", img])
-+        self.emulator.login()
++# All the .NET packages have the same version
++DOTNET_VERSION = 11.0.0
 +
++DOTNET_SITE = https://builds.dotnet.microsoft.com/dotnet
 +
-+class TestDotnetRuntimeBinArmGlibc(TestDotnetRuntimeArm):
-+    config = TestDotnetRuntimeArm.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
-+        """
++# The .NET runtime identifier (RID) of the target, <OS>-<architecture>
++ifeq ($(BR2_TOOLCHAIN_USES_MUSL),y)
++DOTNET_OS = linux-musl
++else
++DOTNET_OS = linux
++endif
 +
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
++ifeq ($(BR2_aarch64),y)
++DOTNET_ARCH = arm64
++else ifeq ($(BR2_arm),y)
++DOTNET_ARCH = arm
++else ifeq ($(BR2_x86_64),y)
++DOTNET_ARCH = x64
++endif
 +
++DOTNET_RID = $(DOTNET_OS)-$(DOTNET_ARCH)
 +
-+class TestDotnetRuntimeBinArmMusl(TestDotnetRuntimeArm):
-+    config = TestDotnetRuntimeArm.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_MUSL_STABLE=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+class TestDotnetRuntimeBinAarch64Glibc(TestDotnetRuntimeAarch64):
-+    config = TestDotnetRuntimeAarch64.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_GLIBC_STABLE=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+class TestDotnetRuntimeBinAarch64Musl(TestDotnetRuntimeAarch64):
-+    config = TestDotnetRuntimeAarch64.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_MUSL_STABLE=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+class TestDotnetRuntimeBinX8664Glibc(TestDotnetRuntimeX8664):
-+    config = TestDotnetRuntimeX8664.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_STABLE=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
-+
-+
-+class TestDotnetRuntimeBinX8664Musl(TestDotnetRuntimeX8664):
-+    config = TestDotnetRuntimeX8664.config + \
-+        """
-+        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE=y
-+        """
-+
-+    def test_run(self):
-+        self.check_runtime("11.0.0")
++include $(sort $(wildcard package/dotnet/*/*.mk))
 -- 
 2.47.3
 
