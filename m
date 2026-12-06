@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50324606A326
-	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 15:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF88606A31F
+	for <buildroot@archiver.kernel.org>; Sun,  6 Dec 2026 15:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=of6/7vDn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ieOiKCmA
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=azEb9VPa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=lN3+v595
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 293748102F;
-	Sun,  6 Dec 2026 15:15:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 551BA6067E;
+	Sun,  6 Dec 2026 15:15:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Gz5WRqWKuOiQ; Sun,  6 Dec 2026 15:15:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 34E7A8103B
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796570113;
-	b=LK/Ohl157Jaj4uGYWMFNOSi69WRVZ82pvqIhF3uD7QyqfiCOigVM1VxaPvrFigWdmpJq
-	 05YBPOzUopeJdiGl4KKbtqLOs37gPTJZezB/femT3+B2/nATP0OYoweKAHzWd0HPfltwx
-	 200nZ0CdVCvykhaSccnjsVcCn3LsN1kJi8QlrRxZsp7LEXYOdDneTXRUF5UFdQ3D28yUz
-	 RHxI/wcui+HH3I7kohGyQXxtqfSBNKEtz7usOaPtBPJm6TNjuOE5FZLPABdZXaoYCwMhJ
-	 L9C5VcRHgR5Ui6yyHRPimmgSEtXsRVXrkNSXEHJ3etBI51Mynwf2RR/KmjfjPxQpxjg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nWI_GMqh2zbX; Sun,  6 Dec 2026 15:15:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 877EB606CE
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796570114;
+	b=KhIuHHWjmhcvkiHeUyioZU622DP4d83qyur+Z1WaKyx3ia157Te0SBSaS75rHVkAN7uX
+	 FlY3DdGcN+XxTKufD5KoCXeUVzbIJ0lspgyjp/068FMZ+LQ3L0TbMk2B/w9LHJlFuJHCz
+	 93YkqN3n1mi6VnluiDNLA464/amP+17HzJd7Rym6t6/ehfqu0DUHrozvOHbUXZFQGRYtP
+	 0nqYKg43D4YWbtVh5j7adX2A6b1JE/4ZO29HQjvB8SvbLULeSQVez54nwXeFYnj8z3dPS
+	 C+31MwMUggZ9pu5bFdVSTHju2BiKfHaLJYLMFf3b8QZP7fsduj7VHfN6LsUlpnM3z0g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796570113;
+	c=relaxed/relaxed; t=1796570114;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=21/l/KoEjuGQX1xcR0YPH9MR/53GX2Tz0JuDekK2SC8=;
-	b=eWwU8QlpN8VruyGIetAb8bxWM0KEukXiKvIm5G8VoTvKm6O97OwBS4/hid1ZHxiMNDG5
-	 tNJcfjYGO+gMv8C6Mffgcwsy/Rwcu8y7F+KDwx9OQEhIpeD9WCCdExcHiAZ3tVJk5dEoH
-	 fdJQq7Y2Sl/FY+uinAI65p19N57fxzQIOIHSdjwTYfOjPjUcyb0eizNKLn5FhyqEwcUeF
-	 PaNwNiSunO3bMKkBl/lWnwLo20WK8NN7iuCSKoD6X5OhWD5Bn7rAXb9KK1WlvNIj+EBiU
-	 Gpd0CEPt0sIQ8GAbG318Kn2x6OjWePgTDTAWORtTAZ4AevY8hFzvRjvlsIVPEbqE/ug==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=xFHCoJQ8unoKYx3+3GNJCAA0TiYMU/iAmEuHhATCZZI=;
+	b=Smn8pECUZAmTCW9EC/MGbi1+kfAaWf4UuSIuJn5iHXoBWhqE3VII3Po1lTZl9oEXWbuT
+	 iuMqraCgg7PuRalsXtSMOgsvmTCMfiNjARbS0ByMZjUsp0a4YR6IQcVGyRrg9nFQ4/MbZ
+	 WZM15IX6cAaOj0foc0XAUvzPqkAbIbv0OgESteBbU0U0Qn5X6x+sbR/T6al0GaCk/cl2J
+	 Ok+kyzqZCN4wCcZfouE9aftsMqQTj5+1NFpsKYxuAkYpn9+Gps8J3piu28Xi/JpTJblb4
+	 dQHvjNKYxltzr2jQz/kVVD24iDpStdZAcd14n1J5WyYSaCQqKavZysLs9JWnyAuK+kg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796570113;
-	bh=21/l/KoEjuGQX1xcR0YPH9MR/53GX2Tz0JuDekK2SC8=;
+	s=default; t=1796570114;
+	bh=xFHCoJQ8unoKYx3+3GNJCAA0TiYMU/iAmEuHhATCZZI=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=of6/7vDn+KIMiPiWQ/GdaJHtKWQYS6gDLy+voL5QFr0vUUNL06tsK+evPI3YwW5dj
-	 1h9HvlSCBsP8l9PTUhd64TMtlNGuedT/1hw+8BISV0+s75QJsj2dRbzGY8ul5iBcU6
-	 +kk+HnHrf3u88FNJJrl8fagTMgu7IH0T/ExBCWcwEbCR/VxIDs8gNon3j/QwiNBP6F
-	 hest10porjyJlJX65ywhUJvEtt9jNyLHDUzr3uP+Njpmi3Sn9H+4tixeT4apcQmeg6
-	 cZLUf0ED0opucGf1ijKuEWJ8+RdGS4CLotMJPJuHA76XtZTEdu+bVcK8kD9zWV4Zlo
-	 xRIaVbc8d5hwg==
+	b=azEb9VPamHwsqXzirUeRQLlsGqiRfJM7TrCNfS8UkCFMgcwQUSVqE8CUDxw5iCHwh
+	 DnZGvIhJRcweGdllrcck4OvFQvQvJCf84TYaB/x3X+wHjM86o9psMhs+jIesVYKMwx
+	 xM9a3JPOxqI6GYH0soeEQpTeEQxbgSSkk3Lek0oH+h/W4JFtMkjEOnnjfIWxeX3Kf9
+	 f+eAuDRfM9S4oc3zhAvxR44LD9lRQKfyu9HyAhG695lkeIh/oHhque3Fdw5YBVOwUG
+	 Jd9SYmwNkmhdKmc5aPJ8s0rSYgqDKmwGo34KMZa/G/4LqewzUA6nbItpiuPhmWDviy
+	 8S5OiJ8sv3Ryg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 34E7A8103B;
-	Sun,  6 Dec 2026 15:15:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 877EB606CE;
+	Sun,  6 Dec 2026 15:15:14 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 3CF1076B
+ by lists1.osuosl.org (Postfix) with ESMTP id 75E4E76B
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 15:15:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 3AAF840116
+ by smtp2.osuosl.org (Postfix) with ESMTP id 6809940024
  for <buildroot@buildroot.org>; Sun,  6 Dec 2026 15:15:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uaBJcBePV9V4 for <buildroot@buildroot.org>;
+ id XLwQjJcdYREJ for <buildroot@buildroot.org>;
  Sun,  6 Dec 2026 15:15:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D988040024
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 78C58400D7
 Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.106
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.106;
@@ -77,44 +77,44 @@ Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=ieOiKCmA
+ header.a=rsa-sha256 header.s=a1 header.b=lN3+v595
 Received: from smtpcmd10106.aruba.it (smtpcmd10106.aruba.it [62.149.156.106])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D988040024
- for <buildroot@buildroot.org>; Sun,  6 Dec 2026 15:15:07 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 78C58400D7
+ for <buildroot@buildroot.org>; Sun,  6 Dec 2026 15:15:08 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id aDxAx2suhW41baDxBx6cWP; Sun, 06 Dec 2026 16:15:05 +0100
+ id aDxAx2suhW41baDxBx6cWu; Sun, 06 Dec 2026 16:15:06 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796570105; bh=NPrryXTbA7ZczxbZt8juQ50Vn0mpOWYf5vI0DjQRpG8=;
+ t=1796570106; bh=1nig0ULAszlgHpu5tBuZlQECJ3Ofl3vtdQlPXPcVJWM=;
  h=From:To:Subject:Date:MIME-Version;
- b=ieOiKCmAKgJmKb0xMaRUR4joE46hqFwn6cZ1H2qya4urTBJ/CdbHGRzLNT6o9DouL
- jWXbddvizf9bPjrC+Op1/hn4SEw6VxDB9cf1xwhBmwaP8grz4GOCa8jSEl8f7EMm+D
- N42k0ZTsdONxTVGt7Bjzzn02Yx1bt1t+KgSRl9WDNVKWgayWm41g7xKsjsnREA2MSz
- X0iKTRMvlkiUFwMgeez+9pBFvVmcgT1hstwkkSy42u7UtHUy3ONDiXJbkJBHNupZBi
- NB4Ia7t9dHEh+gqEqP9i6F3v2YLN429C1ApWMqQ4ZxFnAue5ii5h7bYOaSt9ed+CDH
- iIexSHS2aqDuw==
+ b=lN3+v595Xg3eLK/VHBGPoHwHcpGMRPM/m+kWZbs06pWPbvStOU8qyCjhkhOrZw6sj
+ 9TbxCpiUowebp1GtBxiF6gGfKMVdBroSzUSFtBIijdQ6ZNKC0jnBxukZXSuu9YyuCu
+ RPYhxwSolbk19H2NvJGhorLcpOWiWC5c9bFvkf81wPP2oPUsFGamBcRwgBnc2Mnw/y
+ GyDIsxrWSQfCKdFiOVkCaJBDVbs0QNhz7IOhJLeWX6QVjld5YFurG9ycUOMn7fORuR
+ NR34EoR8NjliDfWtfb0xjkBCucbOhI7ljWfJsfQKC/BV9zkpsMhyc/ZMKFWP3SrM7T
+ nzuCc+kSZcn5w==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sun,  6 Dec 2026 16:15:02 +0100
-Message-ID: <20261206151504.3109499-3-giulio.benetti@benettiengineering.com>
+Date: Sun,  6 Dec 2026 16:15:03 +0100
+Message-ID: <20261206151504.3109499-4-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206151504.3109499-1-giulio.benetti@benettiengineering.com>
 References: <20261206151042.2857855-1-giulio.benetti@benettiengineering.com>
  <20261206151504.3109499-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfH9TSxczXYcmIl2X+T4jdsJydEFaafqJNZetc3NLbIEdci9z+tBJev16CT7Ke76HhdUPNTMlnSU6v4zU/cjqXQsOoK8sl548tiCaRpQuJxG49fgLqvEI
- A8cbXo1LYVW1kODDNREQ6dy9NtGAYYq0vy+2vv3/+8my//Aj+Kn3bZ10YPrGkCVv7/5NqXLjSm5JB8f/LPFqFfIjeQFhdvQsS9Vii/+DzFIQtbqvVQamY/Ph
- VHb7MZ/kLaXfFOnsbwyLgF65plEsgp5/jfcyjtqbf3hrj1jw0JYohwqyJ6O5FgrgMkZGncIRx6fyVY77sR8SWNcOK5FP/we72iT0hprA+B+m2xHulBj4y7qj
- NG5DQWuF8mEHGcB+6kP/+zL0gLHZq6WHs0Z+a+zi6Q8CguYQZ/PQXNUCZK5jpc/giLv4sX1TrFt8mYfaCJtMFu6hkUv3pUid8QXmQxsktJtoopq4Xt9FRjuF
- 22VqnajtPEpikEvJfHqHaycKfO6l7+MC/CWm0WXrJf1Es7sk+Q7Il+0HzPctag7FEZH5DlXZApRDHkOGHV/6RQbr/ZQlYl2GoJKmryC8Axn2TXYyksK3pSns
- o77uXEActZJ0m+XHBL4k/Muuss9JUj57w7YG697n9nGT0PcYmF2rpv/KWJDVjx2PfFXlWNinnEunwPeIad3dakYg5WWvdeYZ74qf6A+btfaQn/7sOVUn7CvN
- YEVltXJEbmiWyndQxicgDdFvUO+O/V2uHB+YI/qP9V/7ao3flBzlbwOgk+dhsVWCyalVR34p0SZBVl0MFcyt3v9v5+nNzXPS+Hs96rYhPIsTWJqT9nbzcwJH
- DRQ/5cQwVhQTNBWLsn+XpoiGZACdPERuzSqy0l6LWiK/ibum5u4EfZXKVf3cMW1c8Re5N2x6uH2JE1kTToyD4yWwjiQ23IlFK00p2vaDyckWGXCIQi/pifJg
- Zn+aykriiiEQJy7vaoXXDj/Cl1mC5dk3qB5EehxlDMcEpzNDQOCpc43cGd6jCJ2SH50TDGI0clGNdVrOSmxKDFchFyIdMI3gC6IgCiZbg7nQuo5pIjuZa6PA
- aSG4NfRL4gni4G1uvNY2sNFU24tb00Ofz05rreW8scLqp95Ig5rk0aDTk1Am0+dyEpS3CENBw7IoYnFdsrUb6IffgtLQE+HZYbBiDrp7bugievSm03BOkE+/
-Subject: [Buildroot] [PATCH 19/45] board/freescale/common/mxs: fix
- genimage.cfg.template coding style
+X-CMAE-Envelope: MS4xfPSL9QWWUepdWDBKSsBLtWfLDUhJOYX+9asK0+dp+OPJQxvP/Gaum9ClsTKuareao2vwGiolDIOZZ0OgNXbTSruVzUqQ+WrFeTfkuN6ojiYpK90Cd27N
+ VdF7p949GK4Efoic3ImF7B3hxaa4Ace3VtldnIqBtKm43JFsFuZ7Gwx0fzNmP42AU86J0iX/Mw47Ov2CrLRXrqHgvzAMnub+jRWu2apC4SXcmxtMuCK0hXhf
+ vZHFH5JR0J4QQW4WzysuFT+64x1PIK1EF1KvFdORWfA0zIGI4FtDYY64WAYEXDAOjZ8VP0HZkGbBB++u3Uw2UA5zTkSC7PRVwJMaMlWI1ymLKRvh0pV3+9mM
+ 6EH1ZVFs0sfQ0YP+wJa3JoMZdXMa1mxs2hMj5MSzFIM0gDuDo+3/EyFEon0I9IbJlSU16n779nH5hJTrov1JpleKWsGkc2156uCWLw8NSw2EsJ/UUMkYICqV
+ jw5tMOY5ZBjmPeL2iP1xOQ1U82vghNgTyK71v1INJtQkfTHFAfTDd4kySFxLl3C5/wIAFo3ffS7kT6BV0/TTSAvxtDtkiQQDFk3XgxOowT812KoBmACvvd9x
+ BRA0oQ6GU69R/1OyJfazQxX9/H0Y8H2N3h0XTbThSS4JSkXAzuFZrgmz7r0dV6z6KAKDmhq3MGtM6EGVAKrqUkQuqTCoplGG6pBsbRhOgUo1Ga0/nzsiW8Al
+ vqRfOemgqne2XcZD7pAj/88LULcUV2DMbOXnWWVRrHBpgXzTNERtWPVmv3CrRAk6TYU0TyNaOh+2CXMsWQ6aKYYEHxUm88DQZ/ZDIGLGLaWmKpzDPtl+NRXL
+ f5NAsurkvjHe5KFPS5mHR5KJV2JLn4GbUkAo9uDIYo4VuTxYfvWTXWJRBZC5d4la28+iil89SZiy0IVjZkiUeso958HsH5IAFnJTpFAD+3mYGp4EX2cx27/q
+ 3Py77TsDFHFCUQV7PGH8IQkmESc/GBx4JJO4c4zueLmOpB06HWo5uRkwFFG7wy/ZxxW5D+/yokO+OgUgopaTuom1cocRSURXav1u8auwbb/V5oldjBH6niYd
+ mc/5XKwiMIA3QOqtsvzm99DmM8av6J8glwg0fh6/t+/g2HPra/EejntduM5PvUFOZq9jUrXJxjgY3XTPQgSGmV0txQNwtUAbxZRwCjUoYkr5HmknCPHwLJik
+Subject: [Buildroot] [PATCH 20/45] board/freescale/imx8mm-evk: set
+ partition-type-uuid in genimage.cfg.in
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -158,40 +158,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 check-package doesn't check this file, since it contains placeholders, but
 the same rules apply:
 
- - add the missing empty line after the node
- - use the IEC units KiB and MiB in comments
+ - set partition-type-uuid for every GPT partition
+
+The partition-type-uuid that was missing is set to linux, which is what
+genimage uses by default.
 
 The generated image is not modified.
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- board/freescale/common/mxs/genimage.cfg.template | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ board/freescale/imx8mm-evk/genimage.cfg.in | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/board/freescale/common/mxs/genimage.cfg.template b/board/freescale/common/mxs/genimage.cfg.template
-index c9da452821..087994e593 100644
---- a/board/freescale/common/mxs/genimage.cfg.template
-+++ b/board/freescale/common/mxs/genimage.cfg.template
-@@ -1,8 +1,8 @@
- # Minimal SD card image for the Freescale MX23/MX28 Template
- #
- # We mimic the .sdcard Freescale's MX23/MX28 image format:
--# * u-boot.sb is placed at offset 1M,
--# * a FAT partition at offset 16 MB is containing zImage/uImage and DTB files
-+# * u-boot.sb is placed at offset 1MiB,
-+# * a FAT partition at offset 16 MiB is containing zImage/uImage and DTB files
- # * a single root filesystem partition is required (ext2, ext3 or ext4)
- #
- 
-@@ -13,6 +13,7 @@ image boot.vfat {
- 			%FILES%
- 		}
+diff --git a/board/freescale/imx8mm-evk/genimage.cfg.in b/board/freescale/imx8mm-evk/genimage.cfg.in
+index bc100b171d..6e79b1fa3a 100644
+--- a/board/freescale/imx8mm-evk/genimage.cfg.in
++++ b/board/freescale/imx8mm-evk/genimage.cfg.in
+@@ -12,6 +12,7 @@ image sdcard.img {
+ 	partition rootfs {
+ 		offset = 8M
+ 		image = "rootfs.ext4"
++		partition-type-uuid = linux
+ 		partition-uuid = %PARTUUID%
  	}
-+
- 	size = 16M
  }
- 
 -- 
 2.47.3
 
