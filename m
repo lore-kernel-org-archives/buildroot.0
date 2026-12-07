@@ -1,98 +1,97 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66284606A31D
-	for <buildroot@archiver.kernel.org>; Mon,  7 Dec 2026 23:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D556C606A31D
+	for <buildroot@archiver.kernel.org>; Mon,  7 Dec 2026 23:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=DXg/CDxQ
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=MGmrmw6Q
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B4E5D80FAB;
-	Mon,  7 Dec 2026 23:16:21 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LLvRGiF17HGb; Mon,  7 Dec 2026 23:16:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8E49980E69
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796685379;
-	b=VaYX1ZhQJZ7+UFlJglUvuKrrkCQmST9IzQtL+5QJlZbGdkP8wN1zIblVbOkB1ggdBwbQ
-	 svv3eK+uYRegVQPMUd7FHuidBuXe+RqzJ8Smot2dx/1xjmkZj75jxzxQro47uljAx3HR6
-	 g8VlB18gvJ5gnak7iabgzaKzzZBFm1hW5O0XHiFqMJ1uCXW7xLYezBeN45Gm7073e45JZ
-	 1aum0ro54Go7tb1TPv5S3L30/dSpOBMrcO5ordE9kYKcHau0HkKP78ae79+MUxhzMf6qm
-	 wH46HZyYNuM532YozXRhhVuQcsAHLAz1nJ5eAp+5RrqDAI9Mr4TlVTgWxmWRNmJbeHA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796685379;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
-	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
-	 Errors-To:Sender;
-	bh=/ZR0/029ZhdmUzCqLuXE0fVCfNbpXQwIB5U6QWU7g80=;
-	b=cd1moKqm1AZ1jA4RB660+2PLSlTBFI46xJhFitNey/KscmcXMhhXTVNO2b0NVJeTVq9p
-	 +ZAWLCa2RVB8VinHmQ/RCq2X1CREa/6mc5JGOC9r4Qa8pfkALq7kCnw+YUySTkIeTkDVG
-	 XMaLqOgYT3VxttKO2gFgEO7WxUiJEsnUD/+cm6/oJD9lk4I7TuOVzB4uXVoyUbTzQrJjP
-	 o3eu+FoTEO8KTtLfP1seRc4ThX1axPFQTNVwE+ls6nftoOegz6mgzB0/4/A5hAmBACdFW
-	 j6NKWlNOJiQacGNP2/N7jtTLUyMzZwnahi6FqFl+mBzu1l7Kykv8W3WuAt4YThso0Sg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796685379;
-	bh=/ZR0/029ZhdmUzCqLuXE0fVCfNbpXQwIB5U6QWU7g80=;
-	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=DXg/CDxQcNwVsTdcyRpRjDJFeC7gUnmZyxq9HrdgwAnaX1a/bi7YrS217Dtz0UPkC
-	 PM5cWOo1OeZajR6Ta/v5REJp2bM1qJYkVm2lGFYYMGgiN+ZzGf8lV8U6+/3VZcRy8Y
-	 JUUEtn2+v2qMNx5qkyLXe8KH7kCInD67fmBGnYu6ZE9HZrDp8NIEsJaH8SUt/YeW4O
-	 H3qM9qpj6mLf15U6JqoEgg3643NVjzlir4noo+8wK1cgQx+nIc2f9btRNEJXBrd97n
-	 2YfrwI4y8HZJsXBM0J5xMspn1CUP6CJ3/w127oSs0thwvsnUhOs/KRRGt9ROr4G4M2
-	 YPzYnQd2k8RHQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8E49980E69;
-	Mon,  7 Dec 2026 23:16:19 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 6A543109A
- for <buildroot@buildroot.org>; Mon,  7 Dec 2026 23:16:18 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 58CA0405DD
- for <buildroot@buildroot.org>; Mon,  7 Dec 2026 23:16:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7A3CA40639;
+	Mon,  7 Dec 2026 23:48:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Yd75TnYFzzfe for <buildroot@buildroot.org>;
- Mon,  7 Dec 2026 23:16:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E5C83405DA
+ id rpa1uQWZG2e1; Mon,  7 Dec 2026 23:48:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 87C2440611
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796687333;
+	b=m/9X1hO9ZyMWKN4ZNJmfxNbaKQu2LHMd8SV30ll49h43glThSRCrP+5vJSYxFOypPaxI
+	 Zb1+/vFltxFxzaqdMLiZxDRIad9ThRP3/vIabG6lncO8iKa2n9FSF833NiBUHzC4F3vEo
+	 6m7Sy7iIX7Xi0ZxaCbZwerK9po/UYASW3HOSxi83DyiahE34GHjiLu4WRdVMbj+e4f2Ct
+	 MhfJTOJWr+ToQZ4r0ncqZNAy0+SqjG0MTCFNMpctmOp082MDRb4fiomPCMPasufbq6Ok6
+	 1K/4C+cu5ZFGaDU80JR29IIdJ/9H6dAzQf41CI5/FRp/R1HMwxUaGQdr17XUhHRl7gA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796687333;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:References:
+	 Content-Language:Cc:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
+	 Errors-To:Sender;
+	bh=6okG6IiAK4tm/eX05QhPZE2CA1M19TUyW1RYLLMwaQs=;
+	b=jhN7Y/1OuN2HMjs2i+dpAbnVl0s5tZp1cMOqV60tIN1fWy5ThThaxpLbBL/XNlRrUp9H
+	 EYZ+dRqr9XHQ5V+UZcqAaKZ1AMcbWJtMoPvrLrkrd+Y7zZjq+1rAwwjiXZWQP6W2zjxxx
+	 Y6Ye5pLxwe2uGvQ+zl5+K4AoGfYFnVPyrz6F1jalG48wysNqGHjM4izxKpqWlzjgBHIgW
+	 KyDFv8A2T4i7kxQ+HPcSdlwd9wCDemJM9AA9c57kh5DRSL8kMEFe76O4SiUYh2BC+InGy
+	 wXaIqyKbZjwRc4NymnIcY5XTIuOVeuzWDiE7LQ69TkLzMis+Y3CKEJ0cL9EI9q9mkHw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1796687333;
+	bh=6okG6IiAK4tm/eX05QhPZE2CA1M19TUyW1RYLLMwaQs=;
+	h=Date:To:References:Cc:In-Reply-To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From:Reply-To:From;
+	b=MGmrmw6QSQo+Ibhfu8xWIjyjRfLgQCSp8F+Z9YgHIV5VYqwPb+0+xT4MQKiSOWFlJ
+	 X6KrTBJcZoHGKABC4uZHWR74rWc0Z4fEqzZDkua51CvmK1TzNLagTH6RbCaDiB/ShS
+	 TT2okTVcrSUjHxq6k3Y+kRCXImXRSIVwZmjiLW28witaxCu9naycl6Yy32jUxSgJlD
+	 CqFt1fJDtO9O+0laDmwGRvbIRqomNYzIKw/NjqmUDm7g1P2DbaxWV5smYtDKoDO4Cz
+	 zXsw496bOascz70O0xJ77Zcr6fQVEG93wNoUx9dBmoGSG/2LyG8wIwHDx7AEEagBKo
+	 /mPYAxwfaer6A==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 87C2440611;
+	Mon,  7 Dec 2026 23:48:53 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2883449E
+ for <buildroot@buildroot.org>; Mon,  7 Dec 2026 23:48:52 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0E432401A3
+ for <buildroot@buildroot.org>; Mon,  7 Dec 2026 23:48:52 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KYnLr3Qbu6Xl for <buildroot@buildroot.org>;
+ Mon,  7 Dec 2026 23:48:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1888F4019E
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
  helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
 Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp4.osuosl.org (Postfix) with ESMTPS id E5C83405DA
- for <buildroot@buildroot.org>; Mon,  7 Dec 2026 23:16:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 1888F4019E
+ for <buildroot@buildroot.org>; Mon,  7 Dec 2026 23:48:45 +0000 (UTC)
 Received: from [192.168.178.20] (unknown [212.37.174.96])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 843532C81D6D;
- Tue, 08 Dec 2026 00:16:14 +0100 (CET)
-Message-ID: <7d69a7ba-846b-46cd-8e93-0be8cee94b81@bubu1.eu>
-Date: Tue, 8 Dec 2026 00:16:14 +0100
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id 1552E2C85190;
+ Tue, 08 Dec 2026 00:48:43 +0100 (CET)
+Message-ID: <6b20f615-f1b7-437f-9c8f-f946c1103520@bubu1.eu>
+Date: Tue, 8 Dec 2026 00:48:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Vincent Fazio <vfazio@xes-inc.com>, Bernd Kuhls <bernd@kuhls.net>,
- "buildroot@buildroot.org" <buildroot@buildroot.org>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20261029173309.1785913-1-bernd@kuhls.net>
- <PH1P110MB1603D4EBA0679F6A1CCA234E9F7CA@PH1P110MB1603.NAMP110.PROD.OUTLOOK.COM>
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ buildroot@buildroot.org
+References: <20261205180247.13158-4-giulio.benetti@benettiengineering.com>
+ <20261207200323.2137981-1-giulio.benetti@benettiengineering.com>
 Content-Language: en-US
-In-Reply-To: <PH1P110MB1603D4EBA0679F6A1CCA234E9F7CA@PH1P110MB1603.NAMP110.PROD.OUTLOOK.COM>
-Subject: Re: [Buildroot] [External] - [PATCH 1/1] package/python3: fix
- non-NPTL build
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+In-Reply-To: <20261207200323.2137981-1-giulio.benetti@benettiengineering.com>
+Subject: Re: [Buildroot] [PATCH v2] package/firmware-utils: fix build with
+ uClibc-ng on aarch64
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -114,55 +113,44 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vincent, Bernd,
+Hi Giulio,
 
-On 11/16/26 18:56, Vincent Fazio wrote:
-> All,
+On 12/7/26 21:03, Giulio Benetti wrote:
+> mkzyxelzldfw passes the address of st_mtime to localtime(), but with
+> uClibc-ng on aarch64 st_mtime is an int and not a time_t, so the build
+> fails with GCC >= 14:
 > 
-[...]
->>
->> Upstream commit
->> https://github.com/python/cpython/commit/1bcc0d165ae66f5d88db5c5bcab82
->> 908d9a49537
->> first included in version 3.14.10 added the usage of
->> __builtin_thread_pointer which is only available with NPTL and causes
->> build error with linuxthreads:
+> src/mkzyxelzldfw.c:649:44: error: passing argument 1 of 'localtime' from incompatible pointer type [-Wincompatible-pointer-types]
 > 
-> I noticed this when testing 3.15 as well.
-> 
-> `mimalloc` is not the default allocator for Python unless you're using a GIL-less build, which we don't support (yet).
-> 
-> I think we have a few options:
-> 
-> 1. Squelch the error by configuring `--without-mimalloc` since the allocator isn't used by default
+> Add a patch, already submitted upstream, copying the value to a time_t
+> variable to fix the build failure.
 
-So my idea would be to disable mimalloc on non NPTL (i.e. linuxthreads) 
-configs. This allows still using PYTHONMALLOC=mimalloc on the "normal" 
-platforms and just disables it for the config we know can't work.
+Thanks for the patch. Now that I've properly looked at this, I don't 
+think we should fix it like this though.
 
-> 
-> 2. Patch the included mimalloc to guard with `__UCLIBC_HAS_TLS__`. My guess is running with PYTHONMALLOC=mimalloc [0] as is would lead to failures even with this fix due to use of offset registers [1] since uClibc exports __GLIBC__. If we patch in a `__UCLIBC_HAS_TLS__` guard it could fall back to a non-TLS solution.>
-> 3. Require `BR2_TOOLCHAIN_HAS_THREADS_NPTL` for Python builds. I tried running the Python unit tests (python -m test) on a build with linuxthreads and got a number of errors [2], so I'm not sure if we can really expect Python to work with linuxthreads or without thread support at all. I'm sure people's use cases differ (maybe they don't need certain aspects for their specific build)
+Two unrelated reasons here:
 
-I cannot judge the use-cases of people here either. I think I'd be fine 
-with this as well, but maybe we'll do the minimally invasive fix for now 
-and revisit this option, if python with linuxthreads continues to cause 
-troubles.
+1. I'm unconvinced that we actually need this package for the target. 
+Thomas actually raised the same question when this was submitted in 
+2021[1]. This question was never answered and a v3 was later applied 
+without questioning it again. Rather than fixing toolchain issues here, 
+should we maybe just drop it (the target variant)? OpenWRT doesn't seem 
+to have this for the target either.
+
+2. This fix (while working) is actually a workaround for a uclibc issue. 
+And actually Waldemar fixed exactly that last week[2]. So even if we 
+keep this package, the problem (which I reckon no-one would hit in 
+practice) would go eventually with the next uclib-ng bump.
 
 > 
-> Open to ideas and input from maintainers and people that use Python on uclibc.
+> [...]
 
-I think I used python on uclibc in the past, yes. But I've never used a 
-non NPTL toolchain.
+I've marked this as rejected in patchwork.
 
-> 
-> [0]: https://docs.python.org/3/using/cmdline.html#envvar-PYTHONMALLOC
-> [1]: https://github.com/python/cpython/blob/3.14/Include/internal/mimalloc/mimalloc/prim.h#L151
-> [2]: https://gitlab.com/buildroot.org/buildroot/-/work_items/193#note_4232557339
-> 
-> -Vincent
+[1] https://lists.buildroot.org/pipermail/buildroot/2021-August/683495.html
+[2] 
+https://github.com/wbx-github/uclibc-ng/commit/4803d4c1692d1371e3acf41d8cd81560f91f86dd
 
-Marcus
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
