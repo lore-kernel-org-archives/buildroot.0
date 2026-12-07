@@ -1,145 +1,113 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257E7606A336
-	for <buildroot@archiver.kernel.org>; Mon,  7 Dec 2026 19:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A840B606A31C
+	for <buildroot@archiver.kernel.org>; Mon,  7 Dec 2026 20:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K9CZoOi+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fosoykSU
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=rR+MVQTD;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ZtGSB57S
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id F119980DD6;
-	Mon,  7 Dec 2026 19:51:46 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7F14040368;
+	Mon,  7 Dec 2026 20:03:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nE1swygvs6gF; Mon,  7 Dec 2026 19:51:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3207280DD8
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796673106;
-	b=iITe2JclWmMb+f5NfYsaJTtFtmwA2Wkb4hH2iCGlcKOONJO1fPQYE3SyQw4W0hXPQVbC
-	 VUihA/CEsAGW80gWwVTT0cov1IdzQ2tBpoDR9S8O1UBnCwZIe/K7IVK/dq6CXn+iX5mNZ
-	 z0gOSgIFFGQ5Z2GPnWdjaC/XzBTEF4CIpZUPPcz8dt7YoRaC5xozVCu10jnPquBII1yHa
-	 u3ov9L/NkmZAXZQ0DBx+MCeXrtCpmGctXmZHLlMBxK/DGoEhARI6HBk33rMPL5ZMeRRmw
-	 oLf9d78xSa9jmmPvRA7cxoZrdsz5HlxLpKGaY7HJS+t1CHVMavdJEDkH/yi1y/VyykQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Vu6j1oNhtSRF; Mon,  7 Dec 2026 20:03:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8C0C340379
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796673810;
+	b=BiPFiwvGtWeQm1Cjb7UNgg8fiWYX2jclV8JjXEZn+i7xW3n2hJTqhvzGocKnKRs78eRC
+	 IDKSVUJGCPuUwf++DLRTG8Ao36ls9pCQrxB8c/HzRYIlZWe20ed9Mj6wyUgB0Y/9ZHZqh
+	 +55eDuFP7mZPYOz2ohtGcZ6m+ojLk5BIIOILl3AyIfygubKw4FQs0SMJwbM4DUD7Combj
+	 5Up/5I5N2mEmJgGi2JYQNubGc7MXbZ1hZTqky19tTzXmXiCqOB2/YOgtYZForGqpi4emW
+	 eHszd8wmmCS6CjbT+fXELjJzsGpyKv2iPkgqxOksRxzwq2L1CkWh/1o20dD47dVcqjQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796673106;
+	c=relaxed/relaxed; t=1796673810;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:To:Cc:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=ndDodfZAzCCNZTsFa6bGwsn3rMrT7U8tsIbrpZ5uWY8=;
-	b=Zm+cjkZ0utkgrO9l366Nd+a62VeNUdg5QqnH12D3glIYyPYIkAEc8XYoKgnTy2OHDltZ
-	 H6XJ4kBqHbOsdH8svuAahfn5Kam36b0JfHC+VXRuwphUUI3zS8icRFDPV/tk3VQIKeZiZ
-	 /KIW5h/65PiOy1AOLXrS8ZmE/+uokfeyrcY5gT2U46rgUiHxgmhKL0fZOL6IqWlNiNkOp
-	 w+mlPDORrM+hUh1PRvBKh5nNAr1MxkXcYm541wdtBhZ89GoCqGB6T6BbdD3BY0UTiyMTJ
-	 F+Zoz3Z+XOYMTsJ0MkYHsz+zvQBJ50BMVFtRoP6C9/GY0eQrblsbd3Z1bKrz5VdHS/w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fosoykSU;
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=TMXDEJoKyU/SdgtF0I9EnttXYSrKR+PHn5KXRM0uaqw=;
+	b=K2kUaQxn85AvNmPQn3gvSWVe0LgRYnYnb48bGwEbIG9FhoPYMOmET8N5WkA/HN89XFlm
+	 XibH8DgUCrT3NbeAoLJ3oSryB7A8HwzKiQwtWpRoJTMFG+pkIqgDZMx2e0gyoabBWwrWp
+	 2J8U06NueqVgZrFjEaX6YwRmr5tbflHbG6PlpEfJR+QnshG4Di7yqlhA4j+6bT5YGgJif
+	 NVrToXTn4x5uuHbcBMhZoQ3KWSWtaFiKaSW5QnEyEoXy0H20rewSiqyiazix1lrv+lv53
+	 tVUM2qeXi9d/iyeLmj6jKkaFLlb8k1dAJB2BhNn676MGP+HrKAiF85IHavNzwpitZ1Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ZtGSB57S;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796673106;
-	bh=ndDodfZAzCCNZTsFa6bGwsn3rMrT7U8tsIbrpZ5uWY8=;
-	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
+	s=default; t=1796673810;
+	bh=TMXDEJoKyU/SdgtF0I9EnttXYSrKR+PHn5KXRM0uaqw=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=K9CZoOi+d5ftkUwuoP2GF2t3qnRsNg1L3t0i21pID5CyYvLWgtfr3FAqyKPKy/VOS
-	 vIbMbf8WUBsKZs87rpYIEWiLBQZOPHfV3eCGbve4OYxVVOYef1sdLAH/p1hAsSoGfO
-	 n2tMrNB4tHq357x1oRPiBxok04WdVkroFC3fH4iMljOFbsvP9RDtFpFILXPB/jwCuU
-	 lwrXjTVC5bDIH/nhhXZA8wE1sFfAYgk6oEe748tCq3rM1HUgeJdhuiVLtUHEZJZnCo
-	 PSIb73K7nEgSIOtk0vS/+Sb8bRcBEKHwGR0PdLcmRqpQiVyvC1FCZMQ2EpU5PMAGKc
-	 VLTFapcJOJ1Vw==
+	b=rR+MVQTDwIhIhJwhyDoMdkd7g9joQNDlNkSS2YAvzp0qz3lvORu60lqhU37//5bI5
+	 Q0XGJnapPNiWHj2UA5w/nr7lY0Iv30bsJZZ+dPWuE/2qHd6M72DzPgTCKrpcrWSarm
+	 Aq9vwXSIPzyaRJ0lBtHpzLYoAouDvFPDAszqfheHjAsuYER3SaKVumSFmaWvelBP20
+	 rMTPQ3WudTGuWBHqb7P53DZcR0SG/v9DvLQ5BlGfoH5fg1rdl4Z9gF2JecJgxmVAW6
+	 jvwngLJS7p2TlvehoaDWtPOpLvQQC90s0YmOvQAx+Z5DLZzweZe/XPcO95gh1L3aEo
+	 9odQXYaAZ+1qg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3207280DD8;
-	Mon,  7 Dec 2026 19:51:46 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 17343372
- for <buildroot@buildroot.org>; Mon,  7 Dec 2026 19:51:45 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8C0C340379;
+	Mon,  7 Dec 2026 20:03:30 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id DA3D5372
+ for <buildroot@buildroot.org>; Mon,  7 Dec 2026 20:03:29 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E896880DD6
- for <buildroot@buildroot.org>; Mon,  7 Dec 2026 19:51:44 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id CB7A540379
+ for <buildroot@buildroot.org>; Mon,  7 Dec 2026 20:03:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iQr-TBbT03KI for <buildroot@buildroot.org>;
- Mon,  7 Dec 2026 19:51:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 04FB680DD8
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::12a"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::12a; helo=mail-lf1-x12a.google.com;
- envelope-from=festevam@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=fosoykSU
-Received: from mail-lf1-x12a.google.com (mail-lf1-x12a.google.com
- [IPv6:2a00:1450:4864:20::12a])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 04FB680DD8
- for <buildroot@buildroot.org>; Mon,  7 Dec 2026 19:51:43 +0000 (UTC)
-Received: by mail-lf1-x12a.google.com with SMTP id
- 2adb3069b0e04-5c3a86bdcc4so258969e87.0
- for <buildroot@buildroot.org>; Mon, 07 Dec 2026 11:51:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796673101; x=1797277901; darn=buildroot.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=vZYZqHmguq4fqNIOj4V/9j9qNsx1p5UpfPJp08YpMZg=;
- b=fosoykSUMQ35xcCt3QLX0ta6Jf702UPbaFLFXX3FFH6MWcqcdQKGusSO7DNFHXwgRt
- HXH5xZGwikBmetGZXFMD1mc+iwFbt1985t7gPxK25BQ5GHe5yXZUPOGxfQ0b2TwF2ysv
- RWl7ZtkZNIC8eTWLX2FCjnqFYxZQgJ0RlwQjLi7dxQXsu22yJNpb2gcgt9V3SdrTEV1b
- EFJcpPOI6tKI1QZU+kEGbuS7wyyRZy+smkg6wfjLYWKQb5d9dHpf7qDg4IWbFni2Udre
- JqHCooHUipA0pfFMUTI1JWy3QOZ6mXV83u1+MDlWfANz8Ugj3Lru1kDPd/WIiHlT+ktu
- 5nJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796673101; x=1797277901;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=vZYZqHmguq4fqNIOj4V/9j9qNsx1p5UpfPJp08YpMZg=;
- b=OPZduG9YFh8Z1fU4hY6dPTz+ETzh0S7jOkd20L1egFZmg467wh5gE64C5lMIEU9Oo+
- FOr4+NAxOQ2ff7YgStYczetdPP2yipOTrs0XFweindzfQjujekPq2vEcjpsVlabPc//k
- cH/tQfQ11iIVu3LV5YWAHroNAjUT2l3PZOMQV6mxPgORnVbf/EAYcilaEi1Xdx4yrQR0
- VVpQ6TQmCv2AjFSws2t2vMokGCh2gekjecEnybuCkGrdzVu7IVI5yIJXxXkFsgTAyVmB
- TD2sfWTUGsJmgNQlg+DY0hautAjJ99r90BowO9lmpiLvGpWYfqUYqRokXiOScKviRWVn
- K8Lw==
-X-Gm-Message-State: AB4q+uGEVceU2NYMynJbh/AHE+x6ZWuHVWfGhEei0wm8yO/IShrAaJ08
- lMEX1DYXdQCRlK1nD8vCdUaIa8Yiq01dvt5VMWn+wJXYW/7ud78aQGYGpaInbkAycfzPluL4AHR
- jlOz+sKkWiZW1utMw9U5Na6LYLqIJH48=
-X-Gm-Gg: AZFdTZf0w1kD97+Nm3bX/z0Q86EPwECuXEMj00La4Zzf22QYXzhHC8sp6ch9Z2raydR
- UGX4ag6fPANGryQ+WLBXZlfkbBzaKqpGCetc4F3/AgFG2usCzVH09bOWurw4sz7gOpwHKp0f2sz
- c3ohiFITr9ztJ35YTVmYJ6oLSqJKZ9lV622EBAJFwYKuC/P+qlMhhERwxnxjuzacWcqKbl3U9m2
- cXy3KVDmQhPsZ9CTwlcbE2lTFRbnyPKwGKcgHa18n88usSfK9BfDXfGeHI/tTOL79/bRoBQAbVa
- nc7wUZRos5MharMyr9cspPhIbzdteBXcbuvj7zEt+p1GCs/MgMJYb79RzE0wTht4liU4YKA9BD8
- s3Hqx4fqXvTL1Oa0TWFUzb0m1ym6zbYIn4pxw3+xasvfH6LPn39Xrb8TSr7ZZxbBCBNv5SYTX0O
- 4ql4t1IBqIOVM6LiGmGdcCD0hhB7A=
-X-Received: by 2002:a05:6512:39c6:b0:5c1:53bc:cb65 with SMTP id
- 2adb3069b0e04-5c38619b671mr3221173e87.52.1796673101156; Mon, 07 Dec 2026
- 11:51:41 -0800 (PST)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id IYMZy6rLx17T for <buildroot@buildroot.org>;
+ Mon,  7 Dec 2026 20:03:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EA8E140368
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=62.149.158.218
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.218;
+ helo=smtpcmd01-sp1.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=ZtGSB57S
+Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id EA8E140368
+ for <buildroot@buildroot.org>; Mon,  7 Dec 2026 20:03:25 +0000 (UTC)
+Received: from localhost.localdomain ([95.249.253.35])
+ by Aruba SMTP with ESMTPSA
+ id aevjxYPczLOpzaevjx4M0R; Mon, 07 Dec 2026 21:03:23 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1796673803; bh=9sL+t84/zTB7aoo3skeJObF2CQRgbcCuRwf3Yd9Cm/o=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=ZtGSB57SYY+6xWlKwF+sqVddWU5aq8jxtfHnV3dWUMAkkjPb+40O8v5pdE6mconPC
+ 5hRnDqt5F4e+LiuOGL0BW/VFoEa4HFOhI+RDgO5nP7oh0Y+wOib29Har6enPI0OPOQ
+ 0uiA20Uh900QrWmhvd+p8Sg3KMC5mm96OUcPAXDWOwke8C5rCuntUqYZ4jxD6EBgem
+ y9YhbfNpuKI9HmQzcW1kXFRNziZ9Q1cvilq7tiXHPdfdU+EajP6ur3uVCxBLs6Va84
+ EFlOCtoj3goV72kWBBFh4cLZi/1oKCDRxksYfE0cqqDxXznTWTJe3gF7JxTHaRIAnr
+ sXgKT39e9x37Q==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: buildroot@buildroot.org
+Date: Mon,  7 Dec 2026 21:03:23 +0100
+Message-ID: <20261207200323.2137981-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205180247.13158-4-giulio.benetti@benettiengineering.com>
+References: <20261205180247.13158-4-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207181225.199487-1-angelo.compagnucci@gmail.com>
-In-Reply-To: <20261207181225.199487-1-angelo.compagnucci@gmail.com>
-From: Fabio Estevam <festevam@gmail.com>
-Date: Mon, 7 Dec 2026 16:51:29 -0300
-X-Gm-Features: Aa3M54q1luu3d0f_1KDXbmCLkIPrNsRGkQLyDasQy72ulUQQJLmL5Nf6l-MD1C8
-Message-ID: <CAOMZO5CCnMK5=7_zxh4QX4ZRocpBkVM5gOqMUzdeMS64msZabQ@mail.gmail.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: buildroot@buildroot.org, Jean-Paul Etienne <fractalclone@gmail.com>, 
- Kilian Zinnecker <kilian.zinnecker@mail.de>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [Buildroot] [PATCH 0/4] Luckfox Pico Mini A and B: new
- defconfigs
+X-CMAE-Envelope: MS4xfFdhYfUim48bO+Mps8URw9RMmYFnLhSegMDYFftV0iPlQ3DDn1imwNJkbueU33Ko2jBrrH+mdTA0iTCx6malWCJK/VnUuWzlDsxeTk7GiL4REvZuW696
+ YZZlGy09RJhPBwiycpxqe4fEO2iPAwlPbOOfyalH15CCBZVBd+3D5yciAjbmGPbiWf5RlyneqL0sJlkc+G4PifaAYav7XtFU43L9mHl5tvyUok3gvV75l3JE
+Subject: [Buildroot] [PATCH v2] package/firmware-utils: fix build with
+ uClibc-ng on aarch64
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -149,27 +117,87 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQW5nZWxvLAoKT24gTW9uLCBEZWMgNywgMjAyNiBhdCAzOjEy4oCvUE0gQW5nZWxvIENvbXBh
-Z251Y2NpCjxhbmdlbG8uY29tcGFnbnVjY2lAZ21haWwuY29tPiB3cm90ZToKCj4gVGhlIFJWMTEw
-My9SVjExMDYgaXMgbm90IHN1cHBvcnRlZCBpbiBtYWlubGluZSB5ZXQuIEluIExpbnV4LCB0aGUK
-PiBkZXZpY2V0cmVlcyBmcm9tIFNpbW9uIEdsYXNzIGFuZCB0aGUgcGVyaXBoZXJhbCBzdXBwb3J0
-IGZyb20gVmxhZGlzbGF2Cj4gTGVvbm92IGFyZSBzdGlsbCB1bmRlciByZXZpZXcuIFRoZSBVLUJv
-b3Qgc2VyaWVzIGZyb20gU2ltb24gR2xhc3MgaXMKPiBkZWZlcnJlZCBvbiBwYXRjaHdvcmssIGFu
-ZCB3aXRoIHRoZSBjdXJyZW50IHNpdHVhdGlvbiBiZXR3ZWVuIFNpbW9uCj4gYW5kIHRoZSBVLUJv
-b3QgcHJvamVjdCBJIGRvbid0IGV4cGVjdCBpdCB0byBiZSBtZXJnZWQgc29vbi4KCkNhcmUgdG8g
-c3VibWl0IFNpbW9uJ3MgcGF0Y2ggc2VyaWVzIHRoYXQgYWRkcyBzdXBwb3J0IGZvciBSVjExMDNC
-LzExMDYKdG8gVS1Cb290PwoKVGhlIGluaXRpYWwgUlYxMTAzQiBzdXBwb3J0IGluIExpbnV4IGhh
-cyBiZWVuIGFjY2VwdGVkLCBzbyB3ZSBjYW4gdXNlCk9GX1VQU1RSRUFNIGluIFUtQm9vdC4KClRo
-YW5rcwpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpidWls
-ZHJvb3QgbWFpbGluZyBsaXN0CmJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnCmh0dHBzOi8vbGlzdHMu
-YnVpbGRyb290Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2J1aWxkcm9vdAo=
+mkzyxelzldfw passes the address of st_mtime to localtime(), but with
+uClibc-ng on aarch64 st_mtime is an int and not a time_t, so the build
+fails with GCC >= 14:
+
+src/mkzyxelzldfw.c:649:44: error: passing argument 1 of 'localtime' from incompatible pointer type [-Wincompatible-pointer-types]
+
+Add a patch, already submitted upstream, copying the value to a time_t
+variable to fix the build failure.
+
+Fixes:
+https://autobuild.buildroot.org/results/3e0/3e05a0b9acac193479bf3428c27498e8effa613d/
+
+Assisted-By: Claude Opus 5.5
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+Changes v1 -> v2:
+- fix Upstream: link, the patch was submitted to openwrt-devel, which
+  is not archived on lore.kernel.org (suggested by Marcus Hoffmann)
+- reword commit log to state the patch is already submitted upstream
+
+ ...w-do-not-assume-st_mtime-is-a-time_t.patch | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 package/firmware-utils/0001-mkzyxelzldfw-do-not-assume-st_mtime-is-a-time_t.patch
+
+diff --git a/package/firmware-utils/0001-mkzyxelzldfw-do-not-assume-st_mtime-is-a-time_t.patch b/package/firmware-utils/0001-mkzyxelzldfw-do-not-assume-st_mtime-is-a-time_t.patch
+new file mode 100644
+index 0000000000..d36f66af1e
+--- /dev/null
++++ b/package/firmware-utils/0001-mkzyxelzldfw-do-not-assume-st_mtime-is-a-time_t.patch
+@@ -0,0 +1,37 @@
++From: Giulio Benetti <giulio.benetti@benettiengineering.com>
++Date: Fri, 4 Dec 2026 16:00:00 +0100
++Subject: [PATCH] mkzyxelzldfw: do not assume st_mtime is a time_t
++
++On some C libraries the type of the st_mtime member of struct stat is
++not time_t, e.g. it is an int with uClibc-ng on aarch64, so passing its
++address to localtime() fails to build with GCC >= 14:
++
++src/mkzyxelzldfw.c:649:44: error: passing argument 1 of 'localtime' from incompatible pointer type [-Wincompatible-pointer-types]
++
++Copy the value to a time_t variable first.
++
++Upstream: https://lists.openwrt.org/pipermail/openwrt-devel/2026-December/045315.html
++Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
++---
++--- a/src/mkzyxelzldfw.c
+++++ b/src/mkzyxelzldfw.c
++@@ -575,6 +575,7 @@
++ 	struct firmware_file *file;
++ 	struct firmware_file *core_file = NULL;
++ 	struct stat attr;
+++	time_t mtime;
++ 	static const char *optstr = "e:v:b:c:m:d:i:o:r:t:x:h";
++ 	const char *capwap_version = "undefined";
++ 	const char *separator = " | ";
++@@ -644,9 +645,10 @@
++ 			if (stat(optarg, &attr))
++ 				error("Stat failed on %s\n", optarg);
++ 
+++			mtime = attr.st_mtime;
++ 			strftime(fw.files[fw.files_count].header.date,
++ 				 DATE_SIZE - 1, "%Y-%m-%d %H:%M:%S",
++-				 localtime(&attr.st_mtime));
+++				 localtime(&mtime));
++ 
++ 			strncpy(fw.files[fw.files_count].filepath, optarg,
++ 				PATH_MAX - 1);
+-- 
+2.47.3
+
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
