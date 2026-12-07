@@ -1,89 +1,92 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31816606A31F
-	for <buildroot@archiver.kernel.org>; Mon,  7 Dec 2026 02:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAD0606A31F
+	for <buildroot@archiver.kernel.org>; Mon,  7 Dec 2026 02:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=AsWMNIW6
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mo6aO4S3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 09AA0404E8;
-	Mon,  7 Dec 2026 02:30:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4FA8080F75;
+	Mon,  7 Dec 2026 02:30:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4WEuY0AomLvs; Mon,  7 Dec 2026 02:30:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9E255404EB
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796610642;
-	b=tXr3M17pWVnR6HlO9GnwGpD+sEQ92Roeby4VWtCnmOk5rCBcPeThdJbFs7vXC1y4sTBK
-	 KHPvkGYj/O5DQMo7Z8VnM3+QlFXQF80/ccFOtvIdIXM5aXOIMv5MGVDzJzw7zaUThMJxj
-	 INdSyh3NPuX22pHiJEY7X5d8LhHFGEH5bCQ+2IGwHQEbLFlG3Z79MJMhairN4RCyoW9GL
-	 QSF2inMh1Joi8oqMKfKNbR0gAYwFwyOI29jsCTcZyRDW3aKDgwMg4js6urd8mASMWxd/J
-	 9Ug2S5/uVQKCyYxTrbGhS765QPs4xrIXWGk86atZV11lSFyAIDSty86w/M9Ohe/wEuQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uAk51zI5pheS; Mon,  7 Dec 2026 02:30:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E73F480E99
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796610644;
+	b=KBw7SUkmdLUA0s2qRNPv5ciEQEJZLBaJCFx8iceDOtnBf6Go7RGmB1+HqPoDSUuNZRor
+	 R+Nk7GmzXf4Xf9ZIADdoc0bDIscicCqwg2LsvBhTv/6AstZztNUDUfMTZSnuR89WQXanR
+	 YWWF1hBElqKHKXjFPW6JRSnjGUiQNkhl2ZtjZVwH+PnrGDB8l1jisn+uMb5l1s4PAEPLt
+	 JzBlG7/Rh2Zlhdo+UvMJf9jr4TaM/QOOJ2SC6bA9ZV/tyPdlIiWXpQodYQ2LOyErejHma
+	 RfYbKx6CTI+zYSawvOka+IPclRPoUk7p7dQobQWpJN0Csw+ZuVFN4TTYU4uXvx8Zt2w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796610642;
+	c=relaxed/relaxed; t=1796610644;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Date:Message-ID:X-Mailer:MIME-Version:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=mfog+VpoMlpCfBi6bLYfodxWZpcHjSXUggdwtwl1FKU=;
-	b=iqz/UK42ZjaX0uPvG5/gcdIaoIIUO6qWZQZQCmg9fRBvgWbbkon4+iqzfEVNXe3HJ962
-	 R+0xXZERKTVUDAk2EyydkQ4H1QpCb9oh3Xvxml+jiINVNVHk4yJHW9DUsGiNFU6RMu0At
-	 z2VGsaxw4hrS2WRyHtqNNYXnBAhupwOhMD2k4NpNDn+9cvqWL9ofU8SjjI7PybMiIsZ3b
-	 INonFaKfXkauPDfsw/ZaPhMeBKsLVk0kw+OaRY3uyaUT7QtB8tJOsqgHUIsIDestwem/K
-	 lXAi/ILYOtHyW0f+UrQRH91yYPb/9QcDdPUb546QWpOyhJwTssW2EWCoxfgIkaUOxIg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=S+Chz+MaiLG02uA8hywnjmWUMEYQNQQ7wSqtGfjl8oU=;
+	b=fNyFVVUxxA6yWviQLCH5lBRJ8/I5TC6HUKlFC+HZBy+1HH1/ZXm12d6k1cn4xf8Ng8Zo
+	 hYf3STZLPQtOnNgRHmXQMDJGgaZm2YRLGUd5GKd+KHcpjL9K7kRA4UgxxoN0Zu9wXDYOk
+	 iddLX9YhXZEJbWE+kenIzC5/Mtd8fNXhevc3hFZK3fmo6ll0VYLWqnG7bLadmFjocppVe
+	 aSfdXHYd0IjbQXUmNQBC+vuk/ESpRnaurOtHmcy+YiJJJ4mtc9eoV8kahXdk2TuyNWL1v
+	 oEj3LEMEKGUggwbkf95P21lxSRP0hJaCiS6GUmS0C2ph5PP5mxG1YrhT8nZNa1U0Kkw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796610642;
-	bh=mfog+VpoMlpCfBi6bLYfodxWZpcHjSXUggdwtwl1FKU=;
-	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:From;
-	b=AsWMNIW6ub1rf2ooRJrqDETNdJR7P6Z2TMoDirfJj49z2FfuFV4t5CO5J5mm9HiRm
-	 MupRFKsechPyJERAoc6Qm8dVrvuK1lLrSRMXF+rQBmyB882ic7dncxHWeze+akzf9b
-	 KfDL51hqIA0yhF0TlSlsMwWU1t59EtNQZ7wYFzHpGyqTPBYwd91HYeGzxYcyJdhFpO
-	 zt+D2CKzl0iZ1Y5edEWZJ5o6DzOR296Prm8n1PDAjxlcJV+KnSiuSdP1sEyIr66/rK
-	 B8TQzyOpu/SCfKgQwKibhn4TANOuQ+273bdNFTNNR6KJQ8USq0bElHCZ8MvJiJuPzL
-	 M7y8JyRi4ssTg==
+	s=default; t=1796610644;
+	bh=S+Chz+MaiLG02uA8hywnjmWUMEYQNQQ7wSqtGfjl8oU=;
+	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 From;
+	b=mo6aO4S3zI6CnpZO9/08nFFBpzLD1onkvNRfUdw/uC6jMGn4Pi4PZitBITgepUtGi
+	 C3vlhPd7rSSTi7zcKGPoKSIyhfGx7EZnfQx4dj7gUwotCyJrNPY4uyXPGdcxq0XZO4
+	 AOvD3iGLuP7TVFJ/2DRSOmrROBg/J/jw/248FtcBFmK4OPseBGJ8nWYKt+v+oY6xNu
+	 UQF5kkVysMwG+UvdAOe9+/2/mXR4I+dk3rVJCaehzQ/xWlkNVgUqYo1m5nziNDaVFz
+	 bIbisecXKSXi7RbizG5hmjdqN5slP1+kxFxPBWbX6bm2eecOfbMdJyYDKMSFLXi2IV
+	 FWWGApOi2P8qA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9E255404EB;
-	Mon,  7 Dec 2026 02:30:42 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 184D625C
+	by smtp1.osuosl.org (Postfix) with ESMTP id E73F480E99;
+	Mon,  7 Dec 2026 02:30:43 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 19045938
  for <buildroot@buildroot.org>; Mon,  7 Dec 2026 02:30:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id EAFA7404EB
+ by smtp1.osuosl.org (Postfix) with ESMTP id EB13780E99
  for <buildroot@buildroot.org>; Mon,  7 Dec 2026 02:30:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tOMjj915_H1d for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id J2HlkwcsrQAu for <buildroot@buildroot.org>;
  Mon,  7 Dec 2026 02:30:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ABCDE404E8
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1E6BE80BE2
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
  helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
 Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp4.osuosl.org (Postfix) with ESMTPS id ABCDE404E8
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 1E6BE80BE2
  for <buildroot@buildroot.org>; Mon,  7 Dec 2026 02:30:39 +0000 (UTC)
 Received: from bubutux.fritz.box (unknown [212.37.174.96])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 4C5812C81C1C
- for <buildroot@buildroot.org>; Mon, 07 Dec 2026 03:30:36 +0100 (CET)
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id BE9C82C81C52
+ for <buildroot@buildroot.org>; Mon, 07 Dec 2026 03:30:37 +0100 (CET)
 To: buildroot@buildroot.org
-Date: Mon,  7 Dec 2026 03:28:19 +0100
-Message-ID: <20261207023024.356641-1-buildroot@bubu1.eu>
+Date: Mon,  7 Dec 2026 03:28:20 +0100
+Message-ID: <20261207023024.356641-2-buildroot@bubu1.eu>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207023024.356641-1-buildroot@bubu1.eu>
+References: <20261207023024.356641-1-buildroot@bubu1.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 1/2] package/pkg-cargo: fix building packages
- with OVERRIDE_SRCDIR
+Subject: [Buildroot] [PATCH v2 2/2] package/pkg-cargo: drop unnecessary
+ --locked argument for cargo install
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -105,85 +108,41 @@ X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Only add --offline and --locked if a cargo package isn't being built
-with OVERRIDE_SRCDIR enabled as the vendoring stage doesn't take place
-in this case.
+Since cargo/rust version 1.100 cargo install ignores the --locked
+argument. It uses the lockfile now by default [1] (while still not producing
+an error when the lock file isn't up to date.)
 
-This also fixes packages set to SITE_METHOD=local.
+Fixes: 9a96b1e6de52 ("package/{rust, rust-bin}: bump version to 1.100.1")
 
-We don't particularly care about offline builds during development and
-also not about the Cargo.lock file being outdated (which happens when
-adding/updating/removing dependencies during development).
-
-The cargo install call also has --offline and --locked parameters, these
-don't interfere at the install step here. (--offline cache is warm after a
-build. --locked on cargo install doesn't actually fail the installation, if the
-lockfile isn't up to date[1])
-
-[1] https://github.com/rust-lang/cargo/issues/9289
+[1] https://github.com/rust-lang/cargo/pull/17388
 
 Signed-off-by: Marcus Hoffmann <buildroot@bubu1.eu>
 ---
-v2:
-  - add a note into the docs about this
-  - adjust comment
-  - improve commit message around what --locked and --offline do/don't
-    do at install time
+v2: new patch
 ---
- docs/manual/adding-packages-cargo.adoc |  3 +++
- package/pkg-cargo.mk                   | 10 +++++-----
- 2 files changed, 8 insertions(+), 5 deletions(-)
+ package/pkg-cargo.mk | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/docs/manual/adding-packages-cargo.adoc b/docs/manual/adding-packages-cargo.adoc
-index 4df758537b..9eb46b48b7 100644
---- a/docs/manual/adding-packages-cargo.adoc
-+++ b/docs/manual/adding-packages-cargo.adoc
-@@ -99,3 +99,6 @@ injected into one of the dependencies will also be discovered by the
- hash check. In addition,  this mechanism allows the build to be
- performed completely offline since cargo will not do any downloads
- during the build. This mechanism is called vendoring the dependencies.
-+
-+Vendoring and offline builds are skipped for packages using the +local+ site
-+method or +<pkg>_OVERRIDE_SRCDIR+.
 diff --git a/package/pkg-cargo.mk b/package/pkg-cargo.mk
-index af8d925e17..c5cb3888b0 100644
+index c5cb3888b0..e81214d6f9 100644
 --- a/package/pkg-cargo.mk
 +++ b/package/pkg-cargo.mk
-@@ -211,7 +211,7 @@ endif
- # directory. This means that if cargo is started outside of a package
- # directory, its configuration file will not be taken into account.
- #
--# Also, we pass:
-+# Also, we pass (unless _OVERRIDE_SRCDIR is set):
- #  * --offline to prevent cargo from downloading anything: all
- #    dependencies should have been built by the download post
- #    process logic
-@@ -231,10 +231,10 @@ define $(2)_BUILD_CMDS
- 		$$(PKG_CARGO_ENV) \
- 		$$($(2)_CARGO_ENV) \
- 		cargo build \
--			--offline \
-+			$$(if $$($$(PKG)_OVERRIDE_SRCDIR),,--offline) \
- 			$$(if $$(BR2_ENABLE_DEBUG),,--release) \
- 			--manifest-path Cargo.toml \
+@@ -272,7 +272,6 @@ define $(2)_INSTALL_TARGET_CMDS
+ 			--path ./ \
+ 			--no-track \
+ 			--force \
 -			--locked \
-+			$$(if $$($$(PKG)_OVERRIDE_SRCDIR),,--locked) \
- 			$$($(2)_CARGO_BUILD_OPTS)
+ 			-Z target-applies-to-host \
+ 			$$($(2)_CARGO_INSTALL_OPTS)
  endef
- else # ifeq ($(4),target)
-@@ -245,10 +245,10 @@ define $(2)_BUILD_CMDS
- 		$$(HOST_PKG_CARGO_ENV) \
- 		$$($(2)_CARGO_ENV) \
- 		cargo build \
--			--offline \
-+			$$(if $$($$(PKG)_OVERRIDE_SRCDIR),,--offline) \
- 			--release \
- 			--manifest-path Cargo.toml \
+@@ -292,7 +291,6 @@ define $(2)_INSTALL_CMDS
+ 			--path ./ \
+ 			--no-track \
+ 			--force \
 -			--locked \
-+			$$(if $$($$(PKG)_OVERRIDE_SRCDIR),,--locked) \
- 			$$($(2)_CARGO_BUILD_OPTS)
+ 			$$($(2)_CARGO_INSTALL_OPTS)
  endef
- endif # ifeq ($(4),target)
+ endif
 -- 
 2.56.1
 
