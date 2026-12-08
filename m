@@ -2,170 +2,139 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80981606A31D
-	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 18:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E21606A682
+	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 19:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cEKhWLq9
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Rw/Za/yq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxDr6HG/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 53D4460668;
-	Tue,  8 Dec 2026 18:44:52 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B71766088B;
+	Tue,  8 Dec 2026 19:32:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gtyuki5GUzGj; Tue,  8 Dec 2026 18:44:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A5C70606EA
+ id 5QgV6Dp1svdX; Tue,  8 Dec 2026 19:32:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B0FD0605EF
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796755490;
-	b=ABJMZA0dPTccDi1nxrusz1qwmtFODIvVkTp7cVyjgoJiFkRvwlwGBlJyXEtQuaGyd7+X
-	 bi+yn62d89LFD//aP3GSWYYfGu0ypg9d6cWcje0tM0x90/gsfsvMBUN/XN4w0r4oPVeKm
-	 e+a1dHkl+OpgqJUg0IsNXcjrRBTE56jaRkuNNL4OhGVZpkPz7mML8BIbcUg8c7bMrF7tE
-	 E3b2r0Kq9jTJUP3Ur42r8uNg6qKjv84u9FMJsFZQTAM79JQ+KeB5BsrYenvXnhnyAT6zM
-	 r6i1UqQx9frrgJpcyHtRAc9zb6CFTrt3y/X37HcMMWzq9A01XAWZ7UySi1Qxa59rwNQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796758322;
+	b=kYpWNIFmjRRhmGEJFCXboRzcVnRsu+t70P0LGUufMwsGI9JOoBrIz3sjWqoMH+mYgblu
+	 kcL5JT5GzLx+y3iMmjMg+4v4AUa7l/1ZIDJxaVe6CJeeOQ21moVwo9fnW46fc+adhAYxq
+	 fLsmfxLpDm25O/eHuRBrnxDwzCJM0ixe7ZdqbpehhK1T5sQojFWuSc1GOgBsehzEEz6yd
+	 HX9uN0yzKgbIxl+0Fpz9N7MnjnWeIzXyOvoowKwYlRrs4VbN7Ne7bKTDKdgLPrXbSuQFI
+	 c1v9cd/pyQJX3LFZOJSn1cVAHOE23yfhL5jIRAFEjBf5+j7ZzrbqX8Y0V3bqtOOuyhQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796755490;
+	c=relaxed/relaxed; t=1796758322;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:To:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=e+znGEph7nUVtVuv4gLug+D0y6AnTGcK+JuJ38Kk5pA=;
-	b=deFr+jrVJW7RMi9eiQ1wVu8zjusBZojf69HZTwFk+7zMN0JtHbr/BDhxonHxOaEKAACm
-	 iDcK9eF1ngeWA49uG4od58rqbR5rPLd+Uke9xSGMtWaE89U5SvxZhNJ9Q9Qv7p7XaS2U9
-	 U2PUt1KRiLW4AVoC/CxQcB4gTOWxLuN5qQ8+0ZgAfwLIlH+A2pCAcMl/mHIX5Y2QdxFYD
-	 AJ4yAtQ4g5U10of9ASnwCbQMXhBF5XHBWsHL1xBwkWYCmL41e1Kvek22vEfkQSeuNAfFT
-	 Gb0O0Ujj5ND1MN1Yja+YPII3tcl4RLZdJbLW/mhCTrmhyD75tsFQOeWZLpVdUCAzY+w==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:To:Cc:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Errors-To:Sender;
+	bh=iktmBtMCYUXNGSL5vm/qplh7EiIbVRSzV9Y+P8OFSI0=;
+	b=W2WrU71pd2nMoq66IBB1wKobY6MLrnr5IvKJA25fUCUoygW6+Uf+p0anFyPMH4wtZkfd
+	 z1VGhq1f7GLI6ljgLYpbQB2kfGrfj0L0/VWPAgfNlT0kJ2JH3+APuvN/cupvrMaZnXjVs
+	 Ome2GqwphrNIu/loBcp9KsLmrMZReQT61/d6TukDKyF95Taj0ykePhZSSZ7/cTlZ6J7yl
+	 I46PXor50swFokKudyll/8uhsXs5dpEhwg/dtIY1uz+sDz5/ElCwVRhOg4OMWnKzOxqYO
+	 04xNjhraojLfJpYsazdhJ7FoiYsMKLmM7qcyLI+qt7sEI39JXjB2v8fS5DfClax58WA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796755490;
-	bh=e+znGEph7nUVtVuv4gLug+D0y6AnTGcK+JuJ38Kk5pA=;
-	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
+	s=default; t=1796758322;
+	bh=iktmBtMCYUXNGSL5vm/qplh7EiIbVRSzV9Y+P8OFSI0=;
+	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=cEKhWLq97vx87cGGYJWoT+hTx4YvQCbl30ikzSBz/xntcP6eX3LF6GYOtfzXhE3iu
-	 OeXMPvWOeOZAtLHE4+nvPaxRPxzAvY1uXDNR69Fgx86SDMEO2Ld7TfKYGXTp382eI/
-	 c6I/QBPfAT2yCHowndib4TxG0Dso4Dg+TbKSZlDmR06mHcsTKdsMsyOygKbMKOenxg
-	 VH4rWXXxSlzkkCZdUSyfF0FoiBdt5iOQZqLcrkXCVVQlNsadXQ6GPgIAFHqOjqf2WH
-	 jq+ox1jhy5R8mTEsFh8VjOdgwiYlM3OvbSAvWRjHi+bJM673Tz9TXUUIH3d+uiUv2D
-	 9YuWFuLWrpj7Q==
+	b=Rw/Za/yqpgxqFK4FK3g3U7dBxsHV560Im/en9rmZrYHrixwTc5oQBGPx7i/allylF
+	 GBynq+sHsMap5VbMMEZ4/aXNmzDpWjVqmKGU3H4zLvcn52Quq3ortoUuBH9NJzX0TH
+	 A2ab5MCKEX1u/CzZdYKX6ZRMsAa1vajyguny5Fu4Hq4rHaSpl46uGDTSM+f1c6TnFZ
+	 TMJcH+pS6IpTshLgkAU6kfD6dma2TYBEkorpgYYtUu8hl9nr4qtEsfrzoMhRfgQaER
+	 PsMIfMT5Zo0GWlsNcHlnhxRWixa+F16GnVK864Hn9W2LVgS4CNukAaexoBKbf6ic5u
+	 fqeZ9C7502rsA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A5C70606EA;
-	Tue,  8 Dec 2026 18:44:50 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 2AE6025C
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 18:44:49 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B0FD0605EF;
+	Tue,  8 Dec 2026 19:32:02 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 99457325
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:32:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 1C895402DE
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 18:44:49 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7B4A880C7A
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:32:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZqrkyOgMdmwO for <buildroot@buildroot.org>;
- Tue,  8 Dec 2026 18:44:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4ABB44007E
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rJiWnjWOtc3x for <buildroot@buildroot.org>;
+ Tue,  8 Dec 2026 19:31:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 25CB080C5C
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::112e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c405::5;
- helo=typpr03cu001.outbound.protection.outlook.com;
- envelope-from=gustavo.nihei@espressif.com; receiver=<UNKNOWN> 
-Received: from TYPPR03CU001.outbound.protection.outlook.com
- (mail-japaneastazlp170120005.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c405::5])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 4ABB44007E
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 18:44:46 +0000 (UTC)
-Received: from TYZPR04MB5414.apcprd04.prod.outlook.com (2603:1096:400:12e::8)
- by TYNPR04MB9692.apcprd04.prod.outlook.com with HTTP via P2P;
- Tue, 8 Dec 2026 18:44:40 +0000
-Received: from TYZPR04MB5414.apcprd04.prod.outlook.com
- ([fe80::c052:bef0:8b61:313b]) by TYZPR04MB5414.apcprd04.prod.outlook.com
- ([fe80::c052:bef0:8b61:313b%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 18:44:40 +0000
-To: buildroot@buildroot.org
-Date: Tue,  8 Dec 2026 15:44:29 -0300
-Message-ID: <20261208184430.2071251-1-gustavo.nihei@espressif.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260928150149.963781-1-gustavo.nihei@espressif.com>
-References: <20260928150149.963781-1-gustavo.nihei@espressif.com>
-X-ClientProxiedBy: CPYP284CA0051.BRAP284.PROD.OUTLOOK.COM
- (2603:10d6:103:81::20) To TYZPR04MB5414.apcprd04.prod.outlook.com
- (2603:1096:400:12e::8)
+ client-ip=2607:f8b0:4864:20::112e; helo=mail-yw1-x112e.google.com;
+ envelope-from=fractalclone@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=xxDr6HG/
+Received: from mail-yw1-x112e.google.com (mail-yw1-x112e.google.com
+ [IPv6:2607:f8b0:4864:20::112e])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 25CB080C5C
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:31:58 +0000 (UTC)
+Received: by mail-yw1-x112e.google.com with SMTP id
+ 00721157ae682-8b5e346b658so2493237b3.3
+ for <buildroot@buildroot.org>; Tue, 08 Dec 2026 11:31:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796758318; x=1797363118; darn=buildroot.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=0/eYzkMdU2mzn3ovVEB5+SQKt8/6wE3HkuS8YRIKwe8=;
+ b=xxDr6HG/PsFJwkbwshASqwOKLN/7/q1WOj6HVasBOMBJEUKeFx61jTHABGNq/lMa7N
+ oZ0vYMfwqjLw0ksCg2UDwBg6tE7/KAKfonBBJHg/OruxhOCn7YTy3/czan7VrkUD3Pki
+ FJMK5mXmKDhrZTazcrHwWIb/d16WOKYVI6DZjPDcCy1kAwV6Lk4Q7mVi06lkmfsKwFPi
+ GCSa4KDfQp8cUGDDmT9vK49ZcIM/y7GPDZY05ZKsnFf9Q7Y1oksRXg1xEvogpIV/QVm1
+ YwrqeRMa2GfoqlEWugHz0XN4OXrZBwSHfU8daQ1xhHk0bFtxFj2+HiPumzdPbwFzLJ1t
+ Bxqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796758318; x=1797363118;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=0/eYzkMdU2mzn3ovVEB5+SQKt8/6wE3HkuS8YRIKwe8=;
+ b=aI8y2I0mLL44zn7xY5w5R/CL3OAh4wG08QJ73AhcwTLM9t/plD2QvsXXom/t3HbWaj
+ KmXvNjjHbWd/mBibFjmxuNZDz6ZMAQHrPEG5jSaIryhfqMGi4gGEbj4CZT1o7/NA65Ao
+ 8actPqJL1xv+AfSbDqHJ8bNFsDCHRDs2BbuJc9Nu5PNVEuVrU88WDa3qSSFo8qKWdhAQ
+ 1YeGqvFDGLfok5uZcSH+5/rIq/rsBvh2NJz4mzYNzOqLWuSyC8E7ewyQAfaoBUEJtRoz
+ dGBa9G+gvGGkFFdAiEDk8797Vn4iVVOMb2g2FKGDTzCs9/OrUbvbE1g+z7JEXMyHh09G
+ FsNA==
+X-Gm-Message-State: AB4q+uHqJzWCxzUUa+MVu5JVqHs58z9KNFiCadTwykTLMmmT5VQSTCIW
+ 5McG2XEa8xCGOdRzo4LqJ2ytrqL5IAwWoMTwqIgV9tdgzJ+PAGvjn/et3oE/EIdmrC5eaAluyAI
+ FlhrlyGOilvglsbgMogHPO1fXikWtoQ/MXtbW
+X-Gm-Gg: AZFdTZdvS7i2WZdajA928oWEYzEsggrF4YXloCRxzOYlLWHdGElNusbfYFsQR3l1ref
+ nVLwTgEd77sMxeeZvojP3UJOdb8CBou3NxWf3Mphx4mah0FTY8z+6gcKToY9CaSpo/AHVz1bxhN
+ FZpm6CSLUh7su75H0OoN9KFZYXt0ilDQqYbU4VaRSLEokBrmPr3KnByUdFbthavtqgzmQf+Z9mk
+ mJW18ap630EG+pr0Cyou6CUcrNMAwbFGH8kwVxlmJuDviF/TqkPmh1wrtuno5eE52neDR9h1Z08
+ tomrOZbJFyFzEeuYFkgntx4nU1/eS1cMGqYJxRZWdtT+5E7AIBcH0draAWEXjbP0mBFLbahKil1
+ TgJ8cvclYf18e8BvGASaFbG00o55OeMpxkoiI6za1un4y1NFUCDOaIUKaWmmktsnA7/vfbZzTow
+ ==
+X-Received: by 2002:a05:690e:1183:b0:67d:e4c3:d850 with SMTP id
+ 956f58d0204a3-6802db50682mr40751d50.80.1796758317622; Tue, 08 Dec 2026
+ 11:31:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR04MB5414:EE_|TYNPR04MB9692:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: bf74b303-0252-492c-b3f4-f51311f4e983
-request-id: 6a1a1018-e1d7-40dd-2e0c-08df555b50f7
-X-MS-Office365-Filtering-Correlation-Id: 6a1a1018-e1d7-40dd-2e0c-08df555b50f7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|1800799024|10070799003|22082099003|18002099003|261102123227099003|56012099006|10067099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|261021121427099003|261021123027099003|261009223027099003|5023799004|3023799007|41080700001;
-X-Microsoft-Antispam-Message-Info: BSL04kl99Y02E9dkf5+8cjRn+jG2L0rVwI8v+m0J0O9fK/YE6/w8zvaUXOT0UgExHC17eQU7DuYqMwzCi3ViMyUpDwO0wKa9WBkqk/v/LD2jBqH07Et0FSyzc76XhEPEFmwO3wq/2ZpSiY7wxjVDVNVA/FsyQTB0BaCqQWBuCOBgulD3xIl54vzJOLxRfF+KrcsShplLYZDO/lWymuEwQf9rnvt9Vz6QaA2zjir2VPhx6uE8ogBUTKSzgBo+sF/Nl0cjWRGoKSz5QGh1+IqzX+teO4R2W8EU9ZBfw0Fuk3l2ifryOv12BQarlANp7ROWp++mbIvMGZKqlwACr+tidlnRygZmXIaokgEbwfT0q63dnzb409fm1G67UUppnPB2p14bniDIxqax+DPjXNImzO0ooh72TxsCoioS4mqJwgpeanrF8tuUC09cQ9OgIqo9XtReZaIZrTjw7nj0BLSoMpc1eV9Bk0Yy4XIZJlS1adwOLky1ZEQoPMUQskQR8OYeRcnEGkvJXsHwV7zNtxU8/enQrUMoTSoP9FoLM2W7K9CiVeF2HpY5AL/kk+r0M46hJBrF2MxDzAnhEIUWVEE+D2TxzNKWGk1mp1jHKupggXCjrjf7Pe47Oo6aExyx42wC4XoyR1lXnDLF615zqqu2C3OKuVDu1CN2jY1gocrgd4c=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(10070799003)(22082099003)(18002099003)(261102123227099003)(56012099006)(10067099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261009223027099003)(5023799004)(3023799007)(41080700001);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ZisKBl3gVYNoXaXSVQY03AfTpRHigMDpNiemVgGvBZjLOUkVPc8pD3SniJ2F?=
- =?us-ascii?Q?FoDoSfG0PBxAdtwLhk/8Jiq37SRoIhAVty5HRrfqaiAN7KDA4Fud3QNi9ECv?=
- =?us-ascii?Q?ZYInXDq3tBHHaLx7ImjbzyxwPRmAoPO65qCp8otS2EWmeSl5hXpxxsQf9y8A?=
- =?us-ascii?Q?F/b0MqPiYA0MrrRZQrH+OLeuKK/aWn0tHLMWm4+Bs+UOFeUZxc4RnRgwlLhH?=
- =?us-ascii?Q?VugzZfeFMyhuyK8wdf6/1nYBlMh6JjYIZCOzpTTrKm4yLeS0pgmtUCk4Nh4g?=
- =?us-ascii?Q?VjAv4lJkuEJYTN3RQFJaCPObbfF4ynlQZlc+zNooRx4CQY7Ua0P5DlQ5xyKV?=
- =?us-ascii?Q?D6DJvYL1//uy/oOaPVZpNwe5B3qVOiESOqHYERn45ZfUWk7aRNd2PwXKEySo?=
- =?us-ascii?Q?4STDcLL1mscIDVygLXY6H7Om1MwmuB0BVydn8ECthw7OSTEGLSktQOgqbFGa?=
- =?us-ascii?Q?9qAhkAnvd4rcjf1R36pDgKklM20bLn+xfsrcnpUJvj/pEvZfnHnO/qidRGiE?=
- =?us-ascii?Q?tCgoFEEb/604f1io9hh4+K8/wEshy0NgyNmOeoK44WIpuXZH+oRz+qeTzARh?=
- =?us-ascii?Q?c/b02GV4t/TiBCOOgahfysXBsX3HipFvPMmiY6dytribSpJn0w6/3fykB57t?=
- =?us-ascii?Q?NiHaNcDf44PvEHV/wFgcIqibvnsOzWgB6ubvmNL5JEeRWoSvlP7voB7EdZ7S?=
- =?us-ascii?Q?KIkLrwPBk9V3Zbm0HPani62cdUq9nPbmD6f1k5odPNe+AdGM9Xum88eOG8lG?=
- =?us-ascii?Q?4cnqmsJz82a3vZ54LR+Nh8/QlZ6KgoM59WTckygjnhnkLfXhM0hNPuOZ6dOC?=
- =?us-ascii?Q?QtEcqX2omUbGG/sDJOjMGGfs0SYCgWw6H5RLhiZKWfkT7f6iHW6gKJVQc9vn?=
- =?us-ascii?Q?qFGeePD2g7+kqyzWkw3ybtqrf1dHPXbeYBy+h3o4IQtWss5JFU6nTPZUrfYW?=
- =?us-ascii?Q?4mbQNGjlg9LYgZ3Eb1LE4maRJFiiAzJMR70A2qlGG11e/laNxHyWNJQFHD/K?=
- =?us-ascii?Q?rje4e9n6ZC7EJgNFf0avl0+5zWU9PuI3cDmE0bTW3FmMQsMUNiVJSHIHjbjA?=
- =?us-ascii?Q?2g8qrzuT0amib1AwD0j1kUgD3vyRs3LKZhMPZFmM7cNBH9WWk5MjeXOGIOnK?=
- =?us-ascii?Q?2DEolROb6zJxowPRw2CxuU45XkZ08iX4QQE5dSxWNFtOLPTgM6Dc8U+JfMYa?=
- =?us-ascii?Q?bvxREmRUUqvjx2y6RTQx4v4bjxIATQejw1el/1MiUCo8R9RAvzQx45rxRYYt?=
- =?us-ascii?Q?5aM/zDZNvgqo+mrQVS3mA9w1kQ8pMUuzI/hLwVXd1UEoQozPZRL07/3vCnTB?=
- =?us-ascii?Q?My8zJ2U8RH4b3SPf27IomquAMmnC27qeX0JcUEsNJtYtx5IhS1F4rrvNSCjw?=
- =?us-ascii?Q?6YpBG9f0ZQBvJ0SASLf8R0rBPOFIJ9KbxjF0qfkzdjpD2gpqTgQ9o6pr1iZ/?=
- =?us-ascii?Q?Y92u03s8g553bRtavwIWILi1B6eJXq3yk2j4+JIqs08vX7V9W3rV6uiCoV8w?=
- =?us-ascii?Q?8zYgU6GQs3S8HQdXPOIhya7LV5HzVOtznfH7c9wCQJjXuMag4G9XzA/6oHtG?=
- =?us-ascii?Q?ik7rJ5HnJqcPNRtWF3UBfjg1FXDh9G4f9ASVAJMWvf5dVtP3LLcZKJogZDmQ?=
- =?us-ascii?Q?ACSZ59bUEUrwX11gVYTgDLpXEigLuZ0Qnn1Sc8284qIYvfOY6bdT2l6qvr4z?=
- =?us-ascii?Q?w6dqwCz9bgBwcvkay/RH7HyP69vWAB6BTl/0H5aeRbIOnXLlGL4xq+cBqxk6?=
- =?us-ascii?Q?t7B802ts8armygscx8GDbUWOwrbkAWWWAvBiU2u09HqcXwak2RwuNHhfwut1?=
-X-MS-Exchange-AntiSpam-MessageData-1: rh/h7thni+Jis1AFEm/4bs8YhH51+gfCFX8=
-X-OriginatorOrg: espressif.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6a1a1018-e1d7-40dd-2e0c-08df555b50f7
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB5414.apcprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 18:44:40.0657 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5faf27fd-3557-4294-9545-8ea74a409f39
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2sI+uTJmIl+0ZJ/79SL2efdEEDTW5RAp8Vta2RlLqPIF+xXqxubJBAl1ynu8lX67YyLnVfHvLASG82SyIjm2KCCUwHXL0JHEnsvOiKR7LKs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR04MB9692
-Subject: [Buildroot] [PATCH v2] toolchain: install only the selected
- multilib dynamic loader
+References: <20261208-rock-pi-4b-v4-0-903547f4c575@gmail.com>
+ <20261208-rock-pi-4b-v4-1-903547f4c575@gmail.com>
+ <20261208163516.2496014-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261208163516.2496014-1-angelo.compagnucci@gmail.com>
+From: Jean-Paul Etienne <fractalclone@gmail.com>
+Date: Tue, 8 Dec 2026 20:31:46 +0100
+X-Gm-Features: Aa3M54o5bLk7dIvLmh79EpsDnDzYrJJRicOsU3xO83d0ZWzf4bihPVIolLoZnHY
+Message-ID: <CAN7e4jqkLy0kDhLYrsnHvSNSZF=uNeV30-UZQkrrVMToFcVy=Q@mail.gmail.com>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: buildroot@buildroot.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [Buildroot] [PATCH v4 1/3] package/rockchip-rkdeveloptool: new
+ host package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -175,357 +144,182 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Gustavo Henrique Nihei via buildroot <buildroot@buildroot.org>
-Reply-To: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
-Cc: Julien Olivain <ju.o@free.fr>,
- Gustavo Henrique Nihei <gustavo.nihei@espressif.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>,
- Arnout Vandecappelle <arnout@mind.be>, Romain Naour <romain.naour@gmail.com>,
- Anton Maklakov <anton@espressif.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============3591112817866768456=="
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Multilib external toolchains (such as those built with crosstool-NG)
-often place the dynamic loaders for all supported ABIs together in
-sysroot/lib while keeping each variant's libraries under its own
-ARCH_LIB_DIR (for example lib64, lib32/ilp32f, or usr/lib64).
+--===============3591112817866768456==
+Content-Type: multipart/alternative; boundary="00000000000044e752066224657e"
 
-copy_toolchain_sysroot currently mishandles these sysroots in both
-directions:
+--00000000000044e752066224657e
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-- When ARCH_LIB_DIR is not lib and contains no ld*.so.*, the fallback
-  copies every ld*.so.* from sysroot/lib with "cp", dereferencing
-  symlinks into regular files. Foreign-ABI loaders end up in staging/lib
-  as duplicate or wrong-architecture ELF binaries, and symlinked loaders
-  pointing into a multilib directory such as ../usr/lib64/libc.so are
-  duplicated instead of sharing staging's libc.so.
-- When ARCH_LIB_DIR is lib (for example the i386 -m32 multilib of an
-  x86_64/i386 musl toolchain, or default lp64d in a RV64/RV32 multilib
-  toolchain), rsync copies every ld*.so.* from sysroot/lib verbatim.
-  Foreign symlinks pointing to uncopied multilib directories (such as
-  ../usr/lib64/libc.so) become dangling in staging and cause
-  copy_toolchain_lib_root to abort with an empty LIBPATH, while foreign
-  regular-file loaders are installed into target/lib (and target/usr/lib
-  for merged-usr SDKs imported into split-usr targets).
+Hi Angelo,
+thanks for the review,
+fixes will be v5 version of the patch series
+Regards,
+Jean-Paul
 
-Query the active variant's dynamic loader path from the compiler driver
-(via -###) when shared libraries are enabled and pass it to a dedicated
-copy_toolchain_ldso helper after all library imports finish. Keep and
-install only that loader (and uClibc-ng's .so.1 companion when GCC
-requests ld*uClibc*.so.0) in staging/lib, resolving symlinks within the
-toolchain sysroot, retargeting them through simplify_symlink, and
-pruning foreign or dangling ld*.so.* entries from both staging/lib and
-staging/usr/lib.
 
-Reported-by: Anton Maklakov <anton@espressif.com>
-Signed-off-by: Gustavo Henrique Nihei <gustavo.nihei@espressif.com>
----
-Changes v1 -> v2:
-  - Extract copy_toolchain_ldso, install_toolchain_ldso_entry, and
-    resolve_sysroot_symlink helpers driven by the active variant's
-    dynamic loader path from the compiler driver (-###) when
-    BR2_STATIC_LIBS is unset, instead of scanning all
-    sysroot/lib/ld*.so.*. This fixes multilib sysroots with regular-file
-    foreign loaders (such as glibc >= 2.34 or dereferenced musl
-    tarballs), prefers ARCH_LIB_DIR before dirname(ARCH_LDSO) and /lib,
-    and prunes both staging/lib and staging/usr/lib after all library
-    imports complete.
-  - Resolve symlink chains confined within ARCH_SYSROOT_DIR and
-    SYSROOT_DIR, preserve versioned target filenames (such as
-    ld-2.31.so) alongside their loader symlink for
-    STRIP_FIND_SPECIAL_LIBS_CMD, and use simplify_symlink + "find -H" so
-    BR2_ROOTFS_MERGED_USR=y works.
-  - Preserve uClibc-ng's .so.1 companion (and synthesize .so.0 -> .so.1
-    when only .so.1 is present in sysroot), and fail fast if the dynamic
-    loader cannot be detected or installed on a shared build.
+On Tue, Dec 8, 2026 at 5:35=E2=80=AFPM Angelo Compagnucci <
+angelo.compagnucci@gmail.com> wrote:
 
-Link: https://patchwork.buildroot.org/project/buildroot/patch/20260928150149.963781-1-gustavo.nihei@espressif.com/
-Link: https://lists.buildroot.org/pipermail/buildroot/2018-June/589607.html
-Backport to: 2025.02.x
+> Hi Jean-Paul,
+>
+> Thanks for v4. All my v3 remarks are addressed but one, see below.
+> It builds fine here.
+>
+> On 08/12/26 15:02, Jean-Paul Etienne wrote:
+> > rkdeveloptool is an open-source command-line tool
+> > used to communicate with Rockchip devices over USB
+> > for flashing firmware, reading and writing flash storage
+> > and debugging.
+> >
+> > Signed-off-by: Jean-Paul Etienne <fractalclone@gmail.com>
+> > ---
+>
+> The changelog is missing. The manual asks for one in each patch,
+> below the "---" line [1]. The cover letter only says "account for
+> comments from Angelo Compagnucci", which does not tell what changed.
+> For example:
+>
+> Changes v3 -> v4:
+>   - use the github helper  (suggested by Angelo)
+>   - license is GPL-2.0+  (suggested by Angelo)
+>   - depend on host gcc >=3D 4.9 for host-libusb  (suggested by Angelo)
+>   - add the trailing slash in DEVELOPERS  (suggested by Angelo)
+>   - reword the help text  (suggested by Angelo)
+>   - explain why autoreconf is needed  (suggested by Angelo)
+>
+> The same goes for patches 2/3 and 3/3: their v3 changes are only in
+> the cover letter.
+>
+> [...]
+>
+> > +config BR2_PACKAGE_HOST_ROCKCHIP_RKDEVELOPTOOL
+> > +     bool "host rockchip-rkdeveloptool"
+> > +     depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_9 # host-libusb
+>
+> This is the target toolchain version. host-libusb needs the host
+> gcc, so this should be:
+>
+>         depends on BR2_HOST_GCC_AT_LEAST_4_9 # host-libusb
+>
+> It also matches your comment below, which already uses
+> BR2_HOST_GCC_AT_LEAST_4_9.
+>
+> > +comment "host rockchip-rkdeveloptool needs a toolchain w/ host gcc >=
+=3D
+> 4.9"
+> > +     depends on !BR2_HOST_GCC_AT_LEAST_4_9
+>
+> [...]
+>
+> [1]
+> https://buildroot.org/downloads/manual/manual.html#_patch_revision_change=
+log
+>
+> Changes Requested:
+> https://patchwork.buildroot.org/project/buildroot/patch/20261208-rock-pi-=
+4b-v4-1-903547f4c575@gmail.com/
+>
 
-Reproducer using crosstool-NG sample x86_64-multilib-linux-musl
-(sysroot/lib contains ld-musl-i386.so.1 -> ../usr/lib/libc.so and
-ld-musl-x86_64.so.1 -> ../usr/lib64/libc.so):
+--00000000000044e752066224657e
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-1. BR2_x86_64=y (ARCH_LIB_DIR=lib64):
-   - Unpatched master fails check-bin-arch during
-     toolchain-external-custom install because "cp" dereferences the
-     32-bit ld-musl-i386.so.1 into staging/lib and copies both 32-bit
-     and 64-bit loaders into target/lib:
-     ERROR: architecture for "/lib/ld-musl-i386.so.1" is "Intel 80386",
-     should be "Advanced Micro Devices X86-64"
-   - With v2: target/usr/lib/libc.so is installed once,
-     target/lib/ld-musl-x86_64.so.1 points to ../usr/lib/libc.so
-     (../../usr/lib/libc.so with BR2_ROOTFS_MERGED_USR=y), and
-     ld-musl-i386.so.1 is not installed.
+<div dir=3D"ltr"><div dir=3D"ltr">Hi=C2=A0Angelo,<div>thanks for the review=
+,</div><div>fixes will be v5 version of the patch series</div><div>Regards,=
+</div><div>Jean-Paul</div><div><br></div></div><br><div class=3D"gmail_quot=
+e gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Dec =
+8, 2026 at 5:35=E2=80=AFPM Angelo Compagnucci &lt;<a href=3D"mailto:angelo.=
+compagnucci@gmail.com">angelo.compagnucci@gmail.com</a>&gt; wrote:<br></div=
+><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border=
+-left:1px solid rgb(204,204,204);padding-left:1ex">Hi Jean-Paul,<br>
+<br>
+Thanks for v4. All my v3 remarks are addressed but one, see below.<br>
+It builds fine here.<br>
+<br>
+On 08/12/26 15:02, Jean-Paul Etienne wrote:<br>
+&gt; rkdeveloptool is an open-source command-line tool<br>
+&gt; used to communicate with Rockchip devices over USB<br>
+&gt; for flashing firmware, reading and writing flash storage<br>
+&gt; and debugging.<br>
+&gt;<br>
+&gt; Signed-off-by: Jean-Paul Etienne &lt;<a href=3D"mailto:fractalclone@gm=
+ail.com" target=3D"_blank">fractalclone@gmail.com</a>&gt;<br>
+&gt; ---<br>
+<br>
+The changelog is missing. The manual asks for one in each patch,<br>
+below the &quot;---&quot; line [1]. The cover letter only says &quot;accoun=
+t for<br>
+comments from Angelo Compagnucci&quot;, which does not tell what changed.<b=
+r>
+For example:<br>
+<br>
+Changes v3 -&gt; v4:<br>
+=C2=A0 - use the github helper=C2=A0 (suggested by Angelo)<br>
+=C2=A0 - license is GPL-2.0+=C2=A0 (suggested by Angelo)<br>
+=C2=A0 - depend on host gcc &gt;=3D 4.9 for host-libusb=C2=A0 (suggested by=
+ Angelo)<br>
+=C2=A0 - add the trailing slash in DEVELOPERS=C2=A0 (suggested by Angelo)<b=
+r>
+=C2=A0 - reword the help text=C2=A0 (suggested by Angelo)<br>
+=C2=A0 - explain why autoreconf is needed=C2=A0 (suggested by Angelo)<br>
+<br>
+The same goes for patches 2/3 and 3/3: their v3 changes are only in<br>
+the cover letter.<br>
+<br>
+[...]<br>
+<br>
+&gt; +config BR2_PACKAGE_HOST_ROCKCHIP_RKDEVELOPTOOL<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0bool &quot;host rockchip-rkdeveloptool&quot;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_9 # host-=
+libusb<br>
+<br>
+This is the target toolchain version. host-libusb needs the host<br>
+gcc, so this should be:<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 depends on BR2_HOST_GCC_AT_LEAST_4_9 # host-lib=
+usb<br>
+<br>
+It also matches your comment below, which already uses<br>
+BR2_HOST_GCC_AT_LEAST_4_9.<br>
+<br>
+&gt; +comment &quot;host rockchip-rkdeveloptool needs a toolchain w/ host g=
+cc &gt;=3D 4.9&quot;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0depends on !BR2_HOST_GCC_AT_LEAST_4_9<br>
+<br>
+[...]<br>
+<br>
+[1] <a href=3D"https://buildroot.org/downloads/manual/manual.html#_patch_re=
+vision_changelog" rel=3D"noreferrer" target=3D"_blank">https://buildroot.or=
+g/downloads/manual/manual.html#_patch_revision_changelog</a><br>
+<br>
+Changes Requested: <a href=3D"https://patchwork.buildroot.org/project/build=
+root/patch/20261208-rock-pi-4b-v4-1-903547f4c575@gmail.com/" rel=3D"norefer=
+rer" target=3D"_blank">https://patchwork.buildroot.org/project/buildroot/pa=
+tch/20261208-rock-pi-4b-v4-1-903547f4c575@gmail.com/</a><br>
+</blockquote></div></div>
 
-2. BR2_i386=y with BR2_TARGET_OPTIMIZATION="-m32" (ARCH_LIB_DIR=lib):
-   - Unpatched master copies ld-musl-x86_64.so.1 -> ../usr/lib64/libc.so
-     verbatim via rsync into staging/lib; usr/lib64 is not copied, so
-     copy_toolchain_lib_root aborts with:
-     LIBPATH empty after trying to resolve symlink
-     .../sysroot/lib/ld-musl-x86_64.so.1, please report a bug.
-   - With v2: ld-musl-x86_64.so.1 is pruned, target/usr/lib/libc.so is
-     installed once, and target/lib/ld-musl-i386.so.1 points to
-     ../usr/lib/libc.so (../../usr/lib/libc.so with
-     BR2_ROOTFS_MERGED_USR=y).
+--00000000000044e752066224657e--
 
- toolchain/helpers.mk                          | 144 +++++++++++++++++-
- .../pkg-toolchain-external.mk                 |  18 ++-
- 2 files changed, 157 insertions(+), 5 deletions(-)
+--===============3591112817866768456==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-diff --git a/toolchain/helpers.mk b/toolchain/helpers.mk
-index 21c710d0fb..0d1bfb3dcc 100644
---- a/toolchain/helpers.mk
-+++ b/toolchain/helpers.mk
-@@ -34,6 +34,111 @@ copy_toolchain_lib_root = \
- 		done; \
- 	done
- 
-+#
-+# Install a single dynamic loader entry into $(STAGING_DIR)/lib if it is
-+# not already present there. Regular files are copied directly; symlinks
-+# are retargeted to $(STAGING_DIR)'s flattened /lib or /usr/lib layout.
-+#
-+# $1: main sysroot directory of the toolchain
-+# $2: arch specific sysroot directory of the toolchain
-+# $3: arch library subdirectory (e.g. lib, lib32, lib64)
-+# $4: candidate directory in sysroot (e.g. /lib64 or /lib)
-+# $5: loader filename (e.g. ld-musl-x86_64.so.1)
-+#
-+install_toolchain_ldso_entry = \
-+	( \
-+		main_sysroot="$(strip $1)" ; \
-+		arch_sysroot="$(strip $2)" ; \
-+		arch_lib_dir="$(strip $3)" ; \
-+		ldso_dir="$(strip $4)" ; \
-+		ldso="$(strip $5)" ; \
-+		dest="$(STAGING_DIR)/lib/$${ldso}" ; \
-+		[ -e "$${dest}" ] && exit 0 ; \
-+		rm -f "$${dest}" ; \
-+		src="" ; \
-+		for dir in "/$${arch_lib_dir}" "$${ldso_dir}" "/lib"; do \
-+			cand="$${arch_sysroot}$${dir}/$${ldso}" ; \
-+			if [ -e "$${cand}" ] || [ -L "$${cand}" ]; then \
-+				src="$${cand}" ; \
-+				break ; \
-+			fi ; \
-+		done ; \
-+		[ -n "$${src}" ] || exit 0 ; \
-+		if [ ! -L "$${src}" ]; then \
-+			if [ -f "$${src}" ]; then \
-+				cp -f "$${src}" "$${dest}" || exit 1 ; \
-+			fi ; \
-+			exit 0 ; \
-+		fi ; \
-+		target="$(call resolve_sysroot_symlink,$${main_sysroot},$${arch_sysroot},$${src})" ; \
-+		[ -z "$${target}" ] && exit 0 ; \
-+		tname="$$(basename "$${target}")" ; \
-+		if [ -e "$(STAGING_DIR)/usr/lib/$${tname}" ]; then \
-+			staging_target="$(STAGING_DIR)/usr/lib/$${tname}" ; \
-+		else \
-+			if [ ! -e "$(STAGING_DIR)/lib/$${tname}" ]; then \
-+				rm -f "$(STAGING_DIR)/lib/$${tname}" ; \
-+				cp -f "$${target}" "$(STAGING_DIR)/lib/$${tname}" || exit 1 ; \
-+			fi ; \
-+			staging_target="$(STAGING_DIR)/lib/$${tname}" ; \
-+		fi ; \
-+		if [ ! -e "$${dest}" ]; then \
-+			ln -sf "$${staging_target}" "$${dest}" ; \
-+			$(call simplify_symlink,$${dest},$(STAGING_DIR)) ; \
-+		fi ; \
-+	)
-+
-+#
-+# Install the dynamic loader for the selected multilib variant into
-+# $(STAGING_DIR)/lib and prune any foreign or dangling ld*.so.* entries
-+# copied from a shared sysroot/lib or merged sysroot/usr/lib.
-+#
-+# $1: main sysroot directory of the toolchain
-+# $2: arch specific sysroot directory of the toolchain
-+# $3: arch library subdirectory (e.g. lib, lib32, lib64)
-+# $4: dynamic loader path from the compiler driver, or empty for static builds
-+#
-+copy_toolchain_ldso = \
-+	( \
-+		main_sysroot="$(strip $1)" ; \
-+		arch_sysroot="$(strip $2)" ; \
-+		arch_lib_dir="$(strip $3)" ; \
-+		ldso_path="$(strip $4)" ; \
-+		if [ -z "$${ldso_path}" ]; then \
-+			find -H "$(STAGING_DIR)/lib" -maxdepth 1 -name 'ld*.so.*' \
-+				-type l -xtype l -delete ; \
-+			if [ ! "$(STAGING_DIR)/lib" -ef "$(STAGING_DIR)/usr/lib" ]; then \
-+				find -H "$(STAGING_DIR)/usr/lib" -maxdepth 1 -name 'ld*.so.*' \
-+					-type l -xtype l -delete ; \
-+			fi ; \
-+			exit 0 ; \
-+		fi ; \
-+		ldso_dir="$$(dirname "$${ldso_path}")" ; \
-+		ldso_name="$$(basename "$${ldso_path}")" ; \
-+		if [ ! "$(STAGING_DIR)/lib" -ef "$(STAGING_DIR)/usr/lib" ]; then \
-+			find -H "$(STAGING_DIR)/usr/lib" -maxdepth 1 -name 'ld*.so.*' -delete ; \
-+		fi ; \
-+		case "$${ldso_name}" in \
-+		ld*uClibc*.so.0) \
-+			find -H "$(STAGING_DIR)/lib" -maxdepth 1 -name 'ld*.so.*' \
-+				! -name "$${ldso_name}" ! -name "$${ldso_name%.0}.1" -delete ; \
-+			$(call install_toolchain_ldso_entry,$${main_sysroot},$${arch_sysroot},$${arch_lib_dir},$${ldso_dir},$${ldso_name%.0}.1) || exit 1 ; \
-+			$(call install_toolchain_ldso_entry,$${main_sysroot},$${arch_sysroot},$${arch_lib_dir},$${ldso_dir},$${ldso_name}) || exit 1 ; \
-+			if [ ! -e "$(STAGING_DIR)/lib/$${ldso_name}" ] && \
-+			   [ -e "$(STAGING_DIR)/lib/$${ldso_name%.0}.1" ]; then \
-+				ln -sf "$${ldso_name%.0}.1" "$(STAGING_DIR)/lib/$${ldso_name}" ; \
-+			fi ;; \
-+		*) \
-+			find -H "$(STAGING_DIR)/lib" -maxdepth 1 -name 'ld*.so.*' \
-+				! -name "$${ldso_name}" -delete ; \
-+			$(call install_toolchain_ldso_entry,$${main_sysroot},$${arch_sysroot},$${arch_lib_dir},$${ldso_dir},$${ldso_name}) || exit 1 ;; \
-+		esac ; \
-+		if [ ! -e "$(STAGING_DIR)/lib/$${ldso_name}" ]; then \
-+			echo "Unable to install dynamic loader $${ldso_path} to staging." >&2 ; \
-+			exit 1 ; \
-+		fi ; \
-+	)
-+
- #
- # Copy the full external toolchain sysroot directory to the staging
- # dir. The operation of this function is rendered a little bit
-@@ -69,7 +174,9 @@ copy_toolchain_lib_root = \
- # It is possible that ARCH_LIB_DIR does not contain the dynamic loader
- # (ld*.so or similar) because it (or the main symlink to it) normally
- # resides in /lib while ARCH_LIB_DIR may be something else (e.g. lib64,
--# lib/<tuple>, ...). Therefore, copy the dynamic loader separately.
-+# lib/<tuple>, ...). Conversely, multilib sysroots may store loaders for
-+# several ABIs together in /lib. Use ARCH_LDSO (from the compiler driver)
-+# to keep and install only the loader for the selected multilib variant.
- #
- # Then, if the selected architecture variant is not the default one
- # (i.e, if SYSROOT_DIR != ARCH_SYSROOT_DIR), then we :
-@@ -107,12 +214,14 @@ copy_toolchain_lib_root = \
- # $5: support lib directories (for toolchains storing libgcc_s,
- #     libstdc++ and other gcc support libraries outside of the
- #     sysroot)
-+# $6: dynamic loader path for the selected variant, or empty
- copy_toolchain_sysroot = \
- 	SYSROOT_DIR="$(strip $1)"; \
- 	ARCH_SYSROOT_DIR="$(strip $2)"; \
- 	ARCH_SUBDIR="$(strip $3)"; \
- 	ARCH_LIB_DIR="$(strip $4)" ; \
- 	SUPPORT_LIB_DIR="$(strip $5)" ; \
-+	ARCH_LDSO="$(strip $6)" ; \
- 	for i in etc $${ARCH_LIB_DIR} sbin usr usr/$${ARCH_LIB_DIR} usr/sbin; do \
- 		if [ ! -d $${ARCH_SYSROOT_DIR}/$$i ] ; then \
- 			continue ; \
-@@ -144,9 +253,6 @@ copy_toolchain_sysroot = \
- 			$(call simplify_symlink,$$i,$(STAGING_DIR)) ; \
- 		done ; \
- 	fi ; \
--	if [[ ! $$(find $(STAGING_DIR)/lib -name 'ld*.so.*' -print -quit) ]]; then \
--		find $${ARCH_SYSROOT_DIR}/lib -name 'ld*.so.*' -print0 | xargs -0 -I % cp % $(STAGING_DIR)/lib/; \
--	fi ; \
- 	if [ `readlink -f $${SYSROOT_DIR}` != `readlink -f $${ARCH_SYSROOT_DIR}` ] ; then \
- 		if [ ! -d $${ARCH_SYSROOT_DIR}/usr/include ] ; then \
- 			cp -a $${SYSROOT_DIR}/usr/include $(STAGING_DIR)/usr ; \
-@@ -159,6 +265,7 @@ copy_toolchain_sysroot = \
- 	if test -n "$${SUPPORT_LIB_DIR}" ; then \
- 		cp -a $${SUPPORT_LIB_DIR}/* $(STAGING_DIR)/lib/ ; \
- 	fi ; \
-+	$(call copy_toolchain_ldso,$${SYSROOT_DIR},$${ARCH_SYSROOT_DIR},$${ARCH_LIB_DIR},$${ARCH_LDSO}) || exit 1 ; \
- 	find $(STAGING_DIR) -type d -print0 | xargs -0 chmod 755
- 
- #
-@@ -558,3 +665,32 @@ define simplify_symlink
- 	ln -sf "$${DOTS}$${REL_DEST}" "$${FULL_SRC}" ; \
- )
- endef
-+
-+# Resolve a symlink chain within the toolchain sysroot without escaping to
-+# the host filesystem. Absolute link targets are interpreted relative to
-+# the variant sysroot ($2); relative targets may also point into the main
-+# sysroot ($1). Prints the resolved regular file path, or nothing if invalid.
-+#
-+# $1: main sysroot directory
-+# $2: arch specific sysroot directory
-+# $3: symlink path
-+resolve_sysroot_symlink = \
-+	$$( \
-+		main_root="$$(readlink -f "$(strip $1)")" ; \
-+		arch_root="$$(readlink -f "$(strip $2)")" ; \
-+		path="$(strip $3)" ; \
-+		hops=0 ; \
-+		while [ -L "$${path}" ] && [ $${hops} -lt 16 ]; do \
-+			hops=$$((hops + 1)) ; \
-+			link="$$(readlink "$${path}")" ; \
-+			case "$${link}" in \
-+			/*) path="$${arch_root}$${link}" ;; \
-+			*)  path="$$(dirname "$${path}")/$${link}" ;; \
-+			esac ; \
-+		done ; \
-+		path="$$(readlink -m "$${path}")" ; \
-+		case "$${path}" in \
-+		"$${arch_root}"/*|"$${main_root}"/*) \
-+			[ -f "$${path}" ] && printf '%s\n' "$${path}" ;; \
-+		esac ; \
-+	)
-diff --git a/toolchain/toolchain-external/pkg-toolchain-external.mk b/toolchain/toolchain-external/pkg-toolchain-external.mk
-index 270cf814ed..b612d319eb 100644
---- a/toolchain/toolchain-external/pkg-toolchain-external.mk
-+++ b/toolchain/toolchain-external/pkg-toolchain-external.mk
-@@ -370,6 +370,13 @@ define toolchain_find_libc_a
- $$(readlink -f $$(LANG=C $(1) -print-file-name=libc.a))
- endef
- 
-+# Returns the dynamic loader path passed by the compiler driver to the linker,
-+# or empty if none (e.g. -static).
-+define toolchain_find_ldso
-+$$(CCACHE_DISABLE=1 LC_ALL=C $(1) -### -x c /dev/null -o /dev/null 2>&1 | \
-+	sed -rn -e '/collect2.*[ "]--?dynamic-linker/{s/.*[ "]--?dynamic-linker"?([= ]| +"?)([^ "]+)"?.*/\2/p; q}')
-+endef
-+
- # Integration of the toolchain into Buildroot: find the main sysroot
- # and the variant-specific sysroot, then copy the needed libraries to
- # the $(TARGET_DIR) and copy the whole sysroot (libraries and headers)
-@@ -410,6 +417,10 @@ endef
- #                       considered when searching libraries for copy
- #                       to the target filesystem.
- #
-+# ARCH_LDSO:            the dynamic loader path passed by the compiler driver
-+#                       for the selected multilib variant, or empty when
-+#                       BR2_STATIC_LIBS=y.
-+#
- # Please be very careful to check the major toolchain sources:
- # Buildroot, Crosstool-NG, CodeSourcery and Linaro
- # before doing any modification on the below logic.
-@@ -450,6 +461,11 @@ define TOOLCHAIN_EXTERNAL_INSTALL_SYSROOT_LIBS
- 	$(Q)SYSROOT_DIR="$(call toolchain_find_sysroot,$(TOOLCHAIN_EXTERNAL_CC))" ; \
- 	ARCH_SYSROOT_DIR="$(call toolchain_find_sysroot,$(TOOLCHAIN_EXTERNAL_CC) $(TOOLCHAIN_EXTERNAL_CFLAGS))" ; \
- 	ARCH_LIB_DIR="$(call toolchain_find_libdir,$(TOOLCHAIN_EXTERNAL_CC) $(TOOLCHAIN_EXTERNAL_CFLAGS))" ; \
-+	ARCH_LDSO="$(if $(BR2_STATIC_LIBS),,$(call toolchain_find_ldso,$(TOOLCHAIN_EXTERNAL_CC) $(TOOLCHAIN_EXTERNAL_CFLAGS)))" ; \
-+	if [ -z "$(BR2_STATIC_LIBS)" ] && [ -z "$${ARCH_LDSO}" ] ; then \
-+		echo "Unable to detect the toolchain dynamic loader." >&2 ; \
-+		exit 1 ; \
-+	fi ; \
- 	SUPPORT_LIB_DIR="" ; \
- 	if test `find $${ARCH_SYSROOT_DIR} -name 'libstdc++.a' | wc -l` -eq 0 ; then \
- 		LIBSTDCPP_A_LOCATION=$$(LANG=C $(TOOLCHAIN_EXTERNAL_CC) $(TOOLCHAIN_EXTERNAL_CFLAGS) -print-file-name=libstdc++.a) ; \
-@@ -466,7 +482,7 @@ define TOOLCHAIN_EXTERNAL_INSTALL_SYSROOT_LIBS
- 		ARCH_SUBDIR=`echo $${ARCH_SYSROOT_DIR} | sed -r -e "s:^$${SYSROOT_DIR}(.*)/$$:\1:"` ; \
- 	fi ; \
- 	$(call MESSAGE,"Copying external toolchain sysroot to staging...") ; \
--	$(call copy_toolchain_sysroot,$${SYSROOT_DIR},$${ARCH_SYSROOT_DIR},$${ARCH_SUBDIR},$${ARCH_LIB_DIR},$${SUPPORT_LIB_DIR})
-+	$(call copy_toolchain_sysroot,$${SYSROOT_DIR},$${ARCH_SYSROOT_DIR},$${ARCH_SUBDIR},$${ARCH_LIB_DIR},$${SUPPORT_LIB_DIR},$${ARCH_LDSO})
- endef
- 
- # Create a symlink from (usr/)$(ARCH_LIB_DIR) to lib.
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
+
+--===============3591112817866768456==--
