@@ -2,139 +2,120 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90117606A31D
-	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 11:53:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A80606A31D
+	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 12:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=kW5sR1dO;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=KtP3M8n6
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ohouh4i1
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6E3FB405CB;
-	Tue,  8 Dec 2026 11:53:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EA56A40554;
+	Tue,  8 Dec 2026 12:08:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TruTruYRFzQm; Tue,  8 Dec 2026 11:53:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EBFD4405C0
+ id may9laUyxLtF; Tue,  8 Dec 2026 12:08:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DAB37405B2
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796730829;
-	b=HGljcJJ8RGlF3Aro1AbSgEg9Y4zv+hHRAz/4gULCRuE5BaZkIVwMkUiORnGdD6DSiI3n
-	 New6AJHO3w4FM2vc5m4YJP/rKsI3lEfTX0No8QgvkwHoSokvHukp1l2u5adE2pz87gyKb
-	 +nPPsvzxvMv1fMv9VhZArnNbMGxZ5pHp50zwcfHCVxnnuoEV6QD+5N8EZWr/basiMjhKm
-	 ak0JgjS0n7YJvVfq93QEzpUq0sxWReBx4CxWfQY9NfHnNUFsorKfES4sx+SzKbFdujaL2
-	 xdsMmIPBZwGZJ9YfYP1VXLZhg46WSsFYeg96VrHD06LP1f1Oq9n+2RXKL+/KWZzcZTg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796731719;
+	b=AsFO5JYeubM3MLCvMN6+X+OJi2RUFtkgNlTzXy1D310NAHIPH7PYyW/+7Oh4uMjrpjBa
+	 gFocJ1NeaI1p4c7r/16n0nnHstHT+5t2LEMcPB1w0HzhaTGAO6cIE2/unp9I6h86ycNac
+	 tgN947Mb/jFM4pUtdvqEnnT8X61PRMfz9X9tw4h/WgGfZGqNe/ozutjEDS/wVz/pfmweC
+	 23btZmLl5bt/xQwvO/fKCqtsf3+4nUzCE2KPXVdRp7fRaDWuIOVf3g2gsXLJv8arI2f57
+	 7QYgXTKNdM8y+qKLULd+pCjTAg5qmh4uITWlgekQQelP0AbGtiajItm+4lZnqZ4t3hg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796730829;
+	c=relaxed/relaxed; t=1796731719;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=5NlE43xOcDI01sG34GuC3KHe0yGZHKqfYaRUrn9OGCs=;
-	b=J6L8KPTH6j1WqyyaCNacGKgrcZQWOcV3Kcl8EB8d1saN1I0j0qJjHT1AdvZX1WjLJjCz
-	 DN2IKpszSrUF9EE99O2GOWgGowxORJGyzu/7LpNiSwcIDdeRBOP+VkAWSBIczw+Bu8jLx
-	 w7LWIGloB8R1FlPRe8CllQ3DaT8WflfZfhoOZbSUPhgXQdKZBgEIYYSzyC/dHKuv5XSUc
-	 dKOLUWFDqTGHGbVD1KDZr99SXAEL+HjsDYmCsP2OJ9KAnHO2U3hhTyJyFLWKtCSIZu8py
-	 AoWysIkEeUihRuF6uEEnqM0aKMGI7UOsCa8OX5kx+GmxTtURILqHDrOUzQ9TI618qqw==
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=2tFrGwrDuq0yzkCtQejgdxsoWtXWZGS3rbQe8MT+N0A=;
+	b=TgoNyIA2rc23oGhQi+oahEX/snrp/WOo5yZ+m6NNisM2Z/XPnDsCYojATK3oiMVZVzUU
+	 ogxxJWE4FOYJKZjmOZNyoUeMitr5YRjLla15qtm1tQ6tOCdJwCiZmJ1qvaWCsYqdUgANx
+	 gSw8gw9w3CVmIjM+tNpQInyyP1FprUkl2uRW8gShp8mGsVD9xRm0d+6ADUNEYuUDBlOGW
+	 mL//Gvym9w0/rGzbfFro4MS3ukgMWSRRM8xn4ROgmh2TqsOHanKGzvYYdvilPkDrlepCU
+	 fO9VuMUz89t+vPNfTBU8ZkX5itgiY8OfC398l3zMrnR4PuEXRUy2Uc7io3OBJdgQGfg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796730829;
-	bh=5NlE43xOcDI01sG34GuC3KHe0yGZHKqfYaRUrn9OGCs=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=kW5sR1dONTdHQ1d+DNrX3g0hto2Y/IW4UYQ4axf8JRbhVeiMggnNmAn6cNDLBY96Y
-	 SWpKZhicbRQxolHnviy1GHbU7C8Jxc1XR2o/UWRrdHS2f/Yy+VvJk7GebKrAeM1kkL
-	 KcWjIARtUdN9QvJbO2KoQ+m+lQW7L0GP7SrABbVgTTS9SE0yNVAWW3LPdOQDe2V08H
-	 rsR828P3lD1ixfmcjbmlcOGHJCvkMBsNJFGb3+b/TmfOhXKeR1iAgsowqZdhr5y4IL
-	 ESud2Y3QUfFLfImGBsuHh6hve91jPqEBjUbXLajDGOpsK8vX4RVce41LadhsfaFjGQ
-	 r/pncoyl4SKZQ==
+	s=default; t=1796731718;
+	bh=2tFrGwrDuq0yzkCtQejgdxsoWtXWZGS3rbQe8MT+N0A=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
+	b=ohouh4i16/1TXeMWR+as+pdOglTWuMnuEBqvtBhH7QwW22+L5/27SwZhMU2WV1u97
+	 1lSWMyfIKMHGXuWoRnSIvu9LyT+1e8CYmUyBRJJgg+kQpzn/dXGZUh4YYfO98GWuKn
+	 IC8kbB8wpuOz49N9yaLSFauIwlLLlkHP9r94rKxfPb1ewzroFozRMvYIZTX+zv1pwt
+	 LU1VVaRryJzqtHlblv8AY2y0DynEWji6wK56GpEle1Aq1udcyaAFckQk4AJOpGsUZZ
+	 4tokM0Qcnzau4FpW3SJgPYMF6a/IrhF6ydGT1K9YE06+kQS0SMkc0SvMGMu4OCOVh2
+	 ppfuza/CrhTpw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EBFD4405C0;
-	Tue,  8 Dec 2026 11:53:48 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6C74C95F
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 11:53:46 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DAB37405B2;
+	Tue,  8 Dec 2026 12:08:38 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6860325C
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 12:08:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5E555400F1
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 11:53:46 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 4B2C3403D9
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 12:08:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id graPbvSkf1eF for <buildroot@buildroot.org>;
- Tue,  8 Dec 2026 11:53:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 54855400AD
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::62c"
+ id 7qfT6VH4QGbn for <buildroot@buildroot.org>;
+ Tue,  8 Dec 2026 12:08:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org E4F99400E5
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::62c; helo=mail-ej1-x62c.google.com;
+ client-ip=2a00:1450:4864:20::62f; helo=mail-ej1-x62f.google.com;
  envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=googlemail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
- header.a=rsa-sha256 header.s=20260707 header.b=KtP3M8n6
-Received: from mail-ej1-x62c.google.com (mail-ej1-x62c.google.com
- [IPv6:2a00:1450:4864:20::62c])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 54855400AD
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 11:53:43 +0000 (UTC)
-Received: by mail-ej1-x62c.google.com with SMTP id
- a640c23a62f3a-c5235be7be9so645966066b.2
- for <buildroot@buildroot.org>; Tue, 08 Dec 2026 03:53:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20260707; t=1796730821; x=1797335621; darn=buildroot.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=2f0XFHAWhP0oRyiUffRTuwU2+XQGF0bAjEL+pYrCEQM=;
- b=KtP3M8n6zlHeaFj1M0ElRswHcXvZ5ykCqfBhbVtlLe4AlBXiSqFa3Tn96aPWBwCXIX
- waPJu17tTfvC43VVVQXY0R1qiL07hEnCrH4eFArGP3BoFkqJjoP9qWvVbjdJcSOw8ZiQ
- x9N8EouECsNraDe5oTeK9VrzKDkAuf3FLk2CTHG22kmq/fppx1bx6+7E5HCJvxLhM5xh
- auWJ3nuWNw8lFE2DRz6H3VzV3+/BWqAVQYlWGScVvjYHMCWHCPjn3iDFDDNTwKzZIZWv
- 0gJDoEkrZ0AG/XqoGeIRd2uwoNN4h185ICIX6EBJJEO4fsKfAMi2bHva8Hd1iWJjPfjV
- Snxg==
+Received: from mail-ej1-x62f.google.com (mail-ej1-x62f.google.com
+ [IPv6:2a00:1450:4864:20::62f])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id E4F99400E5
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 12:08:35 +0000 (UTC)
+Received: by mail-ej1-x62f.google.com with SMTP id
+ a640c23a62f3a-c55435ba668so122152066b.0
+ for <buildroot@buildroot.org>; Tue, 08 Dec 2026 04:08:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796730821; x=1797335621;
+ d=1e100.net; s=20260707; t=1796731714; x=1797336514;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2f0XFHAWhP0oRyiUffRTuwU2+XQGF0bAjEL+pYrCEQM=;
- b=n4YYaqiK2hLEJhAFNRPgJJ4zk0WH2Y7x/ybmDh79NJPbf6taNW9ZxrZZCOourEEGC0
- ConchVk9+xF56WTpmm9ePviKOuul+eYDxpMoDwydD68JmbZutLyDtKg/tv66cOOX17u+
- zdyh9X7TD6mAoDaiskMQNARBcSbIunuOaJCHWR31e5iRXRKqjeDj8AJujY60hpJaI+bL
- zRGk24y7Hs8jTpRHwgF1IFKyvOqo04EsZEDGlJcL/BWhj8Gla2QBNS6trOx/+0Vh1HeO
- NrMqNwYBjg9QlOKbsLfHLm+N72lGX+j0qvLN84CtmXUtAwdA2GKX13PetuMrwetpqv7y
- 9ZeA==
-X-Gm-Message-State: APuU4Z9g59aOACLmtfFKRlypxja60/Ta2nvOXekTCIfjvXNRl4tTVo3Z
- b0aREkPFHAVjs56qsJGV2dhLJoL7iL3k1fiWN7YtlQw0EHZ/9rMK9kNkfWaBdA==
-X-Gm-Gg: AZFdTZd5hLdB8VtBrsEFqwVDKu5sdw3Rjt+BWPy76TH+yJv6d82zFQVkISH7pmvPudY
- UZcOdFkDDTLyAHK3jEs6xNN4rmFc/aJNR6ucZTmUaaydnWUMxzi2jgxT4+ar2sU8mOVoI+S+lPd
- EuC4ZH+T8g+3QXOdf6a8duuINvv+RNlID9j6PAp1ogvGTM8GOxNFGVGUkVck1KBtO0F12HTBAqj
- p0CG9OyBTCa+RoLmPCLO4vA9XbmRCcMrFGqPYrOZbihw/WCt1Ua1XQsleiEBEeTwTRQm4D8aYoQ
- A3JzR5t/EctEFj5Z2e5Rc4oX5goU23Hr5w1rHafMxnGPzDLDbGItwPX5LrGZuGu0gpgodYQ4TGq
- 1qn/Q3Mcoz4XUrMX1T29jJr5Jn83YTvdoMwR7LirXTO6nVR9URKTm+7z13nhBXivaIuSekURBsD
- 2tiDjDH9it79sBuCf9XaFumPknQr3nYO/2P+BTbbPPwZvMBQ82zauZwaX2O5srJpPuOWCo0Iy9s
- iv6fL1qJJrlDUOI0hmEqyeGa18pIErVfzDTorWue57Xdk98I7LeWnFAuB4kEzguDIGfocsTuZcV
- xn5lnQfDSEt6YLaDznD51KOo0S/Vr5C2qh5etkwDmDpDzxJm95cZODhqIC4yHdpOF29ROGDcJY8
- +SFbAFcN8
-X-Received: by 2002:a17:907:3d8b:b0:c55:732e:837a with SMTP id
- a640c23a62f3a-c55732e86demr202607166b.1.1796730821428; 
- Tue, 08 Dec 2026 03:53:41 -0800 (PST)
+ bh=WI3oXVhAZsSMNy6YCE4dhw7CjE6F9aQhGV9WW+XEyWM=;
+ b=RhPPCQgfSkNglCeNtHeRF2HAIZZ/+pXK0ti8BCA9DfzJ053hdnw8KZTsrVvWbJnmw5
+ t5PeZ0qqSIFyo0Imc4KrfpPxu0HrZ5KmxpWLk2dw5sin0rASRNWJUTQBlZPwL1CZNYan
+ x/Qc1bmFdzCn+CTf6L7+PNSiMj93pl1Fih8e9S/kYlkZ2jo9ubRpKyI7gT5+R1N9pKy4
+ W3CI6EHf/SRyKiazfecLba8kfs71qEv96EwZwIVFIonxd+LWl3EIw1P1jH54gRmkKqdQ
+ OmYFmgovIdIT0Xy0SfMQ9338TCRC6XJW27sWvjwANSAc1McO0t067BDdZijM5f5ils/U
+ jWqg==
+X-Gm-Message-State: APuU4Z8f06LlL1RvjrtuQcwAEAHNVFQ2OMPE9KOOIWXaHOHgorddemtG
+ 2rDNbNJDtGa0/6wImX99uZa+1MahleBb2ZaDbEEjyz2dLbalZmmq9ulRORQXdw==
+X-Gm-Gg: AZFdTZcutuTChCWexpz8LsAu7tBDNS7LQfbXHso5pkpsTdxKIzu4kNJYlqhWtnpMmed
+ vCQo9c8rgEMiKkptfvj5m0gVoWRbXzg375NJRFwIuIDKDtimW3MN/AK0FN7UWUtrvabEs3UIPap
+ ZkJGgB/FALyM3l2dlui4YYRFHKYQcGTOidZDVSXmyhiHqFipEAbH0ay8pCV4Zz6Ny8k2hb2GQMY
+ FI+e62CnPEUdWeWAZSi5+u50d8Wp/cA8ga2mOjF9IXRJOtt+0Qc9HA4KLzXOKH1RkDckWCubLEW
+ 8FtsBJ1o9zDPaqKQa1KbDC35uKeA8lefqtgedAGWiEsZWK2MO0TtnMMpxs7sXwBqYap5/mVoI2D
+ y7drT8vipB3wHrVH5uTXivGy8xVHulnaSVE+aMxzU3mOc3NiXkabhopIjFg644bHFqS8Hfjw5H4
+ 6VSoJYRzWCfBGEWdhYUtGYKYRHuHT9MHwZOTHMXWBAejS/b3FZq/8cnzbQw0cP1BwxVtiTptx3k
+ kY7aEwjE2k5l2c/HhsG09vcC87iL0ujf9KfzrPyJrPem8PewsRo0OUPT3dIJ7E0bE+wuP+0yiN/
+ lPrjO075ouhRIe6Dn+CCtOQQ2K5y8+43WTPFZ7+xQQ130ubcx6eVQnmJeMDQXLCYOxMKndw4+l7
+ lZimnMBML
+X-Received: by 2002:a17:907:928d:b0:c55:4202:ade0 with SMTP id
+ a640c23a62f3a-c554202e1a0mr503554866b.8.1796731713547; 
+ Tue, 08 Dec 2026 04:08:33 -0800 (PST)
 Received: from development2.visionsystems.local (mail.visionsystems.de.
  [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c558f8b0d43sm5019366b.60.2026.12.08.03.53.40
+ a640c23a62f3a-c557c55df53sm62229766b.55.2026.12.08.04.08.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 03:53:40 -0800 (PST)
-From: Yegor Yefremov <yegorslists@googlemail.com>
+ Tue, 08 Dec 2026 04:08:32 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Tue,  8 Dec 2026 12:53:39 +0100
-Message-Id: <20261208115340.2720885-1-yegorslists@googlemail.com>
+Date: Tue,  8 Dec 2026 13:08:32 +0100
+Message-Id: <20261208120832.2767018-1-yegorslists@googlemail.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 1/2] package/zynaddsubfx: add mxml 4.x support
+Subject: [Buildroot] [PATCH] package/zynaddsubfx: fix build with musl and
+ gcc >= 13
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,371 +125,167 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Pierre-Jean Texier <texier.pj2@gmail.com>, Julien Olivain <ju.o@free.fr>
+From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
+Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
+Cc: Julien Olivain <ju.o@free.fr>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Backport upstream commit f57e0ce3a56a ("Support MXML4, if available"),
-which makes the build look for mxml4.pc first and adapts XMLwrapper to
-the mxml 4.x API, while keeping mxml 3.x support.
+With musl, the build fails with:
 
-This is needed for the upcoming mxml bump to 4.x, which installs the
-library as libmxml4 with an mxml4.pc file, so that without this patch
-the configure step fails with:
+  In file included from /build/zynaddsubfx-3.0.6/src/DSP/Filter.cpp:24:
+  /build/zynaddsubfx-3.0.6/src/DSP/../Params/FilterParams.h:102:9: error: 'int64_t' does not name a type
+    102 |         int64_t last_update_timestamp; // timestamp of last update to this structure,
+        |         ^~~~~~~
 
-  -- Checking for module 'mxml'
-  --   Package 'mxml' not found
+Several headers in src/Params/ use the fixed-width integer types
+without including <cstdint>. Since gcc 13, libstdc++ headers no
+longer pull it in indirectly, and on musl no other header does either.
 
+Backport upstream commit 806674849b27 ("fixed cstdint issue in
+msys2/mingw64 windows compilation"), which adds the missing includes.
+FilterParams.h has no <stdint.h> include to replace in 3.0.6, so the
+patch adds <cstdint> there instead.
+
+The missing includes have been there since the package was added in
+commit 18a863063735 ("package/zynaddsubfx: new package"); the failure
+shows up with gcc 13, and commit 56e7ca5dbc46 ("package/zynaddsubfx:
+fix build with gcc 13") only fixed the MidiIn.h and Bank.h cases. It
+therefore affects 2023.11 and later, including all maintenance
+branches.
+
+Fixes:
+https://autobuild.buildroot.org/results/3aee638622fed5f29871d0bbff4cb4c3fd1fe55d
+
+Fixes: 18a863063735e2c658fa6947a4e540e9dda6c431 ("package/zynaddsubfx: new package")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
-Changes v1 -> v2:
-  - rebased on master, no changes
+The "package/mxml: bump to version 4.0.7" series also adds a
+package/zynaddsubfx/0005-*.patch; whichever is applied second needs
+its patch renumbered to 0006. The two patches touch different files.
 
- .../0005-Support-MXML4-if-available.patch     | 328 ++++++++++++++++++
- 1 file changed, 328 insertions(+)
- create mode 100644 package/zynaddsubfx/0005-Support-MXML4-if-available.patch
+ ...sue-in-msys2-mingw64-windows-compila.patch | 107 ++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ create mode 100644 package/zynaddsubfx/0005-fixed-cstdint-issue-in-msys2-mingw64-windows-compila.patch
 
-diff --git a/package/zynaddsubfx/0005-Support-MXML4-if-available.patch b/package/zynaddsubfx/0005-Support-MXML4-if-available.patch
+diff --git a/package/zynaddsubfx/0005-fixed-cstdint-issue-in-msys2-mingw64-windows-compila.patch b/package/zynaddsubfx/0005-fixed-cstdint-issue-in-msys2-mingw64-windows-compila.patch
 new file mode 100644
-index 0000000000..388c4375b0
+index 0000000000..cb19ab0c8d
 --- /dev/null
-+++ b/package/zynaddsubfx/0005-Support-MXML4-if-available.patch
-@@ -0,0 +1,328 @@
-+From f57e0ce3a56ab508cce8946f78c94de91ed9c313 Mon Sep 17 00:00:00 2001
-+From: Johannes Lorenz <j.git@lorenz-ho.me>
-+Date: Sun, 12 Jan 2025 15:33:11 +0100
-+Subject: [PATCH] Support MXML4, if available
++++ b/package/zynaddsubfx/0005-fixed-cstdint-issue-in-msys2-mingw64-windows-compila.patch
+@@ -0,0 +1,107 @@
++From 28b3ff931598823f6af3413333335300d914f1bf Mon Sep 17 00:00:00 2001
++From: kpatch <konpatsourakis@gmail.com>
++Date: Sat, 5 Aug 2023 16:10:36 +0300
++Subject: [PATCH] fixed cstdint issue in msys2/mingw64 windows compilation
 +
-+Improve comments
-+
-+MXML4: Free memory
-+
-+Fixup test, so it works on mxml3 and 4
-+
-+Fix MessageTest for MXML4
-+
-+Upstream: https://github.com/zynaddsubfx/zynaddsubfx/commit/f57e0ce3a56ab508cce8946f78c94de91ed9c313
++Upstream: https://github.com/zynaddsubfx/zynaddsubfx/commit/806674849b276a560d2996f25ba0ddbfe50838ef
++[Yegor: FilterParams.h has no <stdint.h> include in 3.0.6, add <cstdint>
++ instead of replacing it]
 +Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 +---
-+ src/CMakeLists.txt        |  5 ++-
-+ src/Misc/XMLwrapper.cpp   | 93 +++++++++++++++++++++++++++++++--------
-+ src/Tests/MessageTest.cpp | 16 +++----
-+ src/Tests/PluginTest.cpp  | 21 ++++++++-
-+ 4 files changed, 104 insertions(+), 31 deletions(-)
++ src/Params/ADnoteParameters.h  | 1 +
++ src/Params/Controller.h        | 1 +
++ src/Params/EnvelopeParams.h    | 1 +
++ src/Params/FilterParams.h      | 1 +
++ src/Params/LFOParams.h         | 1 +
++ src/Params/PADnoteParameters.h | 2 +-
++ src/Params/SUBnoteParameters.h | 1 +
++ 7 files changed, 7 insertions(+), 1 deletion(-)
 +
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 396f28fe..555825d4 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -33,7 +33,10 @@ if(PKG_CONFIG_FOUND AND NOT (${CMAKE_SYSTEM_NAME} STREQUAL "Windows"))
-+     pkg_check_modules(NTK_IMAGES ntk_images)
++diff --git a/src/Params/ADnoteParameters.h b/src/Params/ADnoteParameters.h
++index 5274299..f7ae4b6 100644
++--- a/src/Params/ADnoteParameters.h
+++++ b/src/Params/ADnoteParameters.h
++@@ -16,6 +16,7 @@
 + 
-+     pkg_check_modules(FFTW3F REQUIRED fftw3f)
-+-    pkg_check_modules(MXML REQUIRED mxml)
-++    pkg_check_modules(MXML mxml4)
-++    if(NOT MXML_FOUND)
-++        pkg_check_modules(MXML REQUIRED mxml)
-++    endif()
++ #include "../globals.h"
++ #include "PresetsArray.h"
+++#include <cstdint>
 + 
-+     pkg_search_module(LASH lash-1.0)
-+     mark_as_advanced(LASH_LIBRARIES)
-+diff --git a/src/Misc/XMLwrapper.cpp b/src/Misc/XMLwrapper.cpp
-+index e1c55a49..b34c843c 100644
-+--- a/src/Misc/XMLwrapper.cpp
-++++ b/src/Misc/XMLwrapper.cpp
-+@@ -32,9 +32,30 @@ namespace zyn {
-+ int  xml_k   = 0;
-+ bool verbose = false;
++ namespace zyn {
 + 
-+-const char *XMLwrapper_whitespace_callback(mxml_node_t *node, int where)
-++#if MXML_MAJOR_VERSION <= 3
-++// Mimic datatypes present in mxml4 for compatibility
-++typedef int mxml_ws_t;
-++typedef int mxml_descend_t;
-++// Mimic typenames present in mxml4 for compatibility
-++constexpr int MXML_DESCEND_ALL = MXML_DESCEND;
-++constexpr int MXML_DESCEND_NONE = MXML_NO_DESCEND;
-++constexpr int MXML_TYPE_OPAQUE = MXML_OPAQUE;
-++constexpr int MXML_TYPE_ELEMENT = MXML_ELEMENT;
-++constexpr int MXML_TYPE_TEXT = MXML_TEXT;
-++#endif
-++
-++const char *XMLwrapper_whitespace_callback(void*, mxml_node_t *node, mxml_ws_t where)
-+ {
-++#if MXML_MAJOR_VERSION >= 4
-++    // New node types in MXL4
-++    if(mxmlGetDirective(node))  // "?xml" directive
-++        return "\n";
-++    else if(mxmlGetDeclaration(node))  // "!DOCTYPE" declaration
-++        return nullptr;
-++#endif
-++
-+     const char *name = mxmlGetElement(node);
-++    assert(name);
++diff --git a/src/Params/Controller.h b/src/Params/Controller.h
++index 5345ece..8a0f29c 100644
++--- a/src/Params/Controller.h
+++++ b/src/Params/Controller.h
++@@ -17,6 +17,7 @@
 + 
-+     if((where == MXML_WS_BEFORE_OPEN) && (!strcmp(name, "?xml")))
-+         return NULL;
-+@@ -67,13 +88,21 @@ const char *XMLwrapper_whitespace_callback(mxml_node_t *node, int where)
-+     return 0;
-+ }
++ #include <stdint.h>
++ #include "../globals.h"
+++#include <cstdint>
 + 
-++#if MXML_MAJOR_VERSION <= 3
-++// Wrapper, because int and mxml_ws_t are different types
-++inline const char *XMLwrapper_whitespace_callback(mxml_node_t *node, int where)
-++{
-++    return XMLwrapper_whitespace_callback(nullptr, node, where);
-++}
-++#endif
-++
-+ //temporary const overload of mxmlFindElement
-+ const mxml_node_t *mxmlFindElement(const mxml_node_t *node,
-+                                    const mxml_node_t *top,
-+                                    const char *name,
-+                                    const char *attr,
-+                                    const char *value,
-+-                                   int descend)
-++                                   mxml_descend_t descend)
-+ {
-+     return const_cast<const mxml_node_t *>(mxmlFindElement(
-+                                                const_cast<mxml_node_t *>(node),
-+@@ -92,16 +121,22 @@ XMLwrapper::XMLwrapper()
-+     minimal = true;
-+     SaveFullXml=false;
++ namespace zyn {
 + 
-+-    node = tree = mxmlNewElement(MXML_NO_PARENT,
-+-                                 "?xml version=\"1.0f\" encoding=\"UTF-8\"?");
-++    node = tree = mxmlNewXML("1.0");
-++    assert(node);
-+     /*  for mxml 2.1f (and older)
-+         tree=mxmlNewElement(MXML_NO_PARENT,"?xml");
-+         mxmlElementSetAttr(tree,"version","1.0f");
-+         mxmlElementSetAttr(tree,"encoding","UTF-8");
-+     */
++diff --git a/src/Params/EnvelopeParams.h b/src/Params/EnvelopeParams.h
++index 2aca26d..dfb13b1 100644
++--- a/src/Params/EnvelopeParams.h
+++++ b/src/Params/EnvelopeParams.h
++@@ -17,6 +17,7 @@
++ #include "../globals.h"
++ #include "../Misc/XMLwrapper.h"
++ #include "Presets.h"
+++#include <cstdint>
 + 
-+-    mxml_node_t *doctype = mxmlNewElement(tree, "!DOCTYPE");
-+-    mxmlElementSetAttr(doctype, "ZynAddSubFX-data", NULL);
-++    mxml_node_t *doctype =
-++#if MXML_MAJOR_VERSION <= 3
-++        mxmlNewElement(tree, "!DOCTYPE");
-++        mxmlElementSetAttr(doctype, "ZynAddSubFX-data", NULL);
-++#else
-++        mxmlNewDeclaration(tree, "DOCTYPE ZynAddSubFX-data");
-++#endif
-++    assert(doctype);
++ namespace zyn {
 + 
-+     node = root = addparams("ZynAddSubFX-data", 4,
-+                             "version-major", stringFrom<int>(
-+@@ -164,7 +199,7 @@ bool XMLwrapper::hasPadSynth() const
-+                                        "INFORMATION",
-+                                        NULL,
-+                                        NULL,
-+-                                       MXML_DESCEND);
-++                                       MXML_DESCEND_ALL);
++diff --git a/src/Params/FilterParams.h b/src/Params/FilterParams.h
++index 5486f2c..75125d7 100644
++--- a/src/Params/FilterParams.h
+++++ b/src/Params/FilterParams.h
++@@ -17,6 +17,7 @@
++ #include "../globals.h"
++ #include "../Misc/XMLwrapper.h"
++ #include "PresetsArray.h"
+++#include <cstdint>
 + 
-+     mxml_node_t *parameter = mxmlFindElement(tmp,
-+                                              tmp,
-+@@ -204,7 +239,15 @@ char *XMLwrapper::getXMLdata() const
-+ {
-+     xml_k = 0;
++ namespace zyn {
 + 
-++#if MXML_MAJOR_VERSION <= 3
-+     char *xmldata = mxmlSaveAllocString(tree, XMLwrapper_whitespace_callback);
-++#else
-++    mxml_options_t *options = mxmlOptionsNew();
-++    mxmlOptionsSetWhitespaceCallback(options, XMLwrapper_whitespace_callback, /*cbdata*/nullptr);
-++    char *xmldata = mxmlSaveAllocString(tree, options);
-++    mxmlOptionsDelete(options);
-++#endif
-++
++diff --git a/src/Params/LFOParams.h b/src/Params/LFOParams.h
++index e5ce3f2..30d4de1 100644
++--- a/src/Params/LFOParams.h
+++++ b/src/Params/LFOParams.h
++@@ -17,6 +17,7 @@
++ #include <Misc/Time.h>
++ #include <rtosc/ports.h>
++ #include "Presets.h"
+++#include <cstdint>
 + 
-+     return xmldata;
-+ }
-+@@ -317,8 +360,15 @@ int XMLwrapper::loadXMLfile(const string &filename)
-+     if(xmldata == NULL)
-+         return -1;  //the file could not be loaded or uncompressed
-+ 
-++#if MXML_MAJOR_VERSION <= 3
-+     root = tree = mxmlLoadString(NULL, trimLeadingWhite(
-+-                                     xmldata), MXML_OPAQUE_CALLBACK);
-++                                           xmldata), MXML_OPAQUE_CALLBACK);
-++#else
-++    mxml_options_t *options = mxmlOptionsNew();
-++    mxmlOptionsSetTypeValue(options, MXML_TYPE_OPAQUE);
-++    root = tree = mxmlLoadString(NULL, options, trimLeadingWhite(xmldata));
-++    mxmlOptionsDelete(options);
-++#endif
-+ 
-+     delete[] xmldata;
-+ 
-+@@ -330,7 +380,7 @@ int XMLwrapper::loadXMLfile(const string &filename)
-+                                   "ZynAddSubFX-data",
-+                                   NULL,
-+                                   NULL,
-+-                                  MXML_DESCEND);
-++                                  MXML_DESCEND_ALL);
-+     if(root == NULL)
-+         return -3;  //the XML doesn't embbed zynaddsubfx data
-+ 
-+@@ -384,8 +434,15 @@ bool XMLwrapper::putXMLdata(const char *xmldata)
-+     if(xmldata == NULL)
-+         return false;
-+ 
-++#if MXML_MAJOR_VERSION <= 3
-+     root = tree = mxmlLoadString(NULL, trimLeadingWhite(
-+-                                     xmldata), MXML_OPAQUE_CALLBACK);
-++                                           xmldata), MXML_OPAQUE_CALLBACK);
-++#else
-++    mxml_options_t *options = mxmlOptionsNew();
-++    mxmlOptionsSetTypeValue(options, MXML_TYPE_OPAQUE);
-++    root = tree = mxmlLoadString(NULL, options, trimLeadingWhite(xmldata));
-++    mxmlOptionsDelete(options);
-++#endif
-+     if(tree == NULL)
-+         return false;
-+ 
-+@@ -394,7 +451,7 @@ bool XMLwrapper::putXMLdata(const char *xmldata)
-+                                   "ZynAddSubFX-data",
-+                                   NULL,
-+                                   NULL,
-+-                                  MXML_DESCEND);
-++                                  MXML_DESCEND_ALL);
-+     if(root == NULL)
-+         return false;
-+ 
-+@@ -531,11 +588,11 @@ void XMLwrapper::getparstr(const string &name, char *par, int maxstrlen) const
-+         return;
-+     if(mxmlGetFirstChild(tmp) == NULL)
-+         return;
-+-    if(mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_OPAQUE) {
-++    if(mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_TYPE_OPAQUE) {
-+         snprintf(par, maxstrlen, "%s", mxmlGetOpaque(mxmlGetFirstChild(tmp)));
-+         return;
-+     }
-+-    if((mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_TEXT)
-++    if((mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_TYPE_TEXT)
-+        && (mxmlGetFirstChild(tmp) != NULL)) {
-+         snprintf(par, maxstrlen, "%s", mxmlGetText(mxmlGetFirstChild(tmp),NULL));
-+         return;
-+@@ -555,11 +612,11 @@ string XMLwrapper::getparstr(const string &name,
-+     if((tmp == NULL) || (mxmlGetFirstChild(tmp) == NULL))
-+         return defaultpar;
-+ 
-+-    if(mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_OPAQUE
-++    if(mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_TYPE_OPAQUE
-+        && (mxmlGetOpaque(mxmlGetFirstChild(tmp)) != NULL))
-+         return mxmlGetOpaque(mxmlGetFirstChild(tmp));
-+ 
-+-    if(mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_TEXT
-++    if(mxmlGetType(mxmlGetFirstChild(tmp)) == MXML_TYPE_TEXT
-+        && (mxmlGetText(mxmlGetFirstChild(tmp),NULL) != NULL))
-+         return mxmlGetText(mxmlGetFirstChild(tmp),NULL);
-+ 
-+@@ -684,8 +741,8 @@ std::vector<XmlNode> XMLwrapper::getBranch(void) const
-+     std::vector<XmlNode> res;
-+     mxml_node_t *current = mxmlGetFirstChild(node);
-+     while(current) {
-+-        if(mxmlGetType(current) == MXML_ELEMENT) {
-+-#if MXML_MAJOR_VERSION == 3
-++        if(mxmlGetType(current) == MXML_TYPE_ELEMENT) {
-++#if MXML_MAJOR_VERSION >= 3
-+             XmlNode n(mxmlGetElement(current));
-+             int count = mxmlElementGetAttrCount(current);
-+             const char *name;
-+@@ -705,7 +762,7 @@ std::vector<XmlNode> XMLwrapper::getBranch(void) const
-+ #endif
-+             res.push_back(n);
-+         }
-+-        current = mxmlWalkNext(current, node, MXML_NO_DESCEND);
-++        current = mxmlWalkNext(current, node, MXML_DESCEND_NONE);
-+     }
-+     return res;
-+ }
-+diff --git a/src/Tests/MessageTest.cpp b/src/Tests/MessageTest.cpp
-+index ef7558df..f6810a2f 100644
-+--- a/src/Tests/MessageTest.cpp
-++++ b/src/Tests/MessageTest.cpp
-+@@ -105,22 +105,16 @@ class MessageTest
-+             mw->transmitMsg("/presets/copy", "s", "/part0/kit0/adpars/VoicePar0/FMSmp/");
-+ 
-+             TS_ASSERT_EQUAL_STR("Poscilgen", mw->getPresetsStore().clipboard.type.c_str());
-+-            // a regex would be better here...
-+-            // hopefully, mxml will not change its whitespace behavior
-+-            assert_non_null(strstr(mw->getPresetsStore().clipboard.data.c_str(), "<par name=\"base_function_par\" value=\"32\" />"),
-+-                    "base_function_par at right value", __LINE__);
-+-
-+-            /* // better test this without string comparison:
-++	    //Use XMLwrapper to validate copied XML
-+             {
-+                 XMLwrapper xml;
-+                 bool couldPutXml = xml.putXMLdata(mw->getPresetsStore().clipboard.data.c_str());
-+                 TS_ASSERT(couldPutXml);
-++		xml.enterbranch("Poscilgen");
-+                 unsigned char copiedBasefuncPar = xml.getpar127("base_function_par", 0);
-+-                TS_ASSERT_EQUALS(copiedBasefuncPar, 32);
-+-            }*/
-+-
-+-            //printf("clipboard type: %s\n",mw->getPresetsStore().clipboard.type.c_str());
-+-            //printf("clipboard data:\n%s\n",mw->getPresetsStore().clipboard.data.c_str());
-++		xml.exitbranch();
-++                TS_ASSERT_EQUAL_INT(+copiedBasefuncPar, 32);
-++            }
-+ 
-+             TS_ASSERT_EQUAL_INT(osc_dst.Pbasefuncpar, 64);
-+             TS_ASSERT_EQUAL_INT(osc_oth.Pbasefuncpar, 64);
-+diff --git a/src/Tests/PluginTest.cpp b/src/Tests/PluginTest.cpp
-+index 665a7311..dd0c4214 100644
-+--- a/src/Tests/PluginTest.cpp
-++++ b/src/Tests/PluginTest.cpp
-+@@ -15,6 +15,7 @@
-+ #include <cstdlib>
-+ #include <iostream>
-+ #include <fstream>
-++#include <regex>
++ #define LFO_SINE      0
++ #define LFO_TRIANGLE  1
++diff --git a/src/Params/PADnoteParameters.h b/src/Params/PADnoteParameters.h
++index 14c2eda..818a63a 100644
++--- a/src/Params/PADnoteParameters.h
+++++ b/src/Params/PADnoteParameters.h
++@@ -19,7 +19,7 @@
++ #include "Presets.h"
 + #include <string>
-+ #include "../Misc/MiddleWare.h"
-+ #include "../Misc/Master.h"
-+@@ -228,12 +229,30 @@ class PluginTest
++ #include <functional>
++-
+++#include <cstdint>
++ namespace zyn {
 + 
-+         void testLoadSave(void)
-+         {
-++            // Do the load/save
-+             const string fname = string(SOURCE_DIR) + "/guitar-adnote.xmz";
-+-            const string fdata = loadfile(fname);
-++            string fdata = loadfile(fname);
-+             char *result = NULL;
-+             master[0]->putalldata((char*)fdata.c_str());
-+             int res = master[0]->getalldata(&result);
++ /**
++diff --git a/src/Params/SUBnoteParameters.h b/src/Params/SUBnoteParameters.h
++index c40a08d..acf8b93 100644
++--- a/src/Params/SUBnoteParameters.h
+++++ b/src/Params/SUBnoteParameters.h
++@@ -17,6 +17,7 @@
++ #include <stdint.h>
++ #include "../globals.h"
++ #include "Presets.h"
+++#include <cstdint>
 + 
-++            // Fixup, because d44dc9b corrupted guitar-adnote.xmz:
-++            // Replace "1.0f" with "1.0" and "UTF-8" with "utf-8" in `<?xml...`
-++            fdata = std::regex_replace(fdata,
-++                                       std::regex(R"(<\?xml version="1\.0f" encoding="UTF-8"\?>)"),
-++                                       R"(<?xml version="1.0" encoding="utf-8"?>)");
-++
-++            // Fixups, because guitar-adnote.xmz was saved with MXML3
-++#if MXML_MAJOR_VERSION >= 4
-++            // guitar-adnote has tags ending on " />" - we remove the space
-++            fdata = std::regex_replace(fdata, std::regex(" />"), "/>");
-++            // Remove trailing newline
-++            if (fdata.size() >= 1 && fdata[fdata.size() - 1] == '\n') {
-++                fdata.pop_back();
-++            }
-++#endif
-++
-++            // Checks
-+             TS_ASSERT_EQUAL_INT((int)(fdata.length()+1), res);
-+             TS_ASSERT(fdata == result);
-+             if(fdata != result)
++ namespace zyn {
++ 
 +-- 
 +2.34.1
 +
