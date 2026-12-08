@@ -1,123 +1,126 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECD1606A31D
-	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 08:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FFC606A32D
+	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 08:03:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=a2dLY89Q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=MdmuO127
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=QfYUrn7Z;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=dL/v+VM0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 93EAB80E1F;
-	Tue,  8 Dec 2026 08:03:44 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4997D406BD;
+	Tue,  8 Dec 2026 08:03:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id h_CkcHpYyyxf; Tue,  8 Dec 2026 08:03:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DFCFF80DE7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796717023;
-	b=TVKc0+zBSupVZA4K5B1U4qUpojnR+UAlLVUzrJD0lKtL/4soI6Ub7f84Zp5sEHzrIERp
-	 eqQjoONfn83aDay4fq+ySQl8roIyC1ufr9LSXwDXVU1CXrxVWQLhC73lHOZ0aqT9mAK8p
-	 O3zpbf92gsoexsLgqIl+nsM9ScfEfuVokpaSHMtnW/Pf1rpBRZTEifT95RLjcZuH1sPBv
-	 zCGsfsIpS3ApE3kvFHAZD7whmdCqLeT7IRsKZdTVCzlG4cS3X+2Hxyx890/dp0CtR+lwa
-	 9JCxj8kT5P7T7MXUPeNHCqI+amxJsf2650y0YsLXCXvrzN9edqrvzAwyn+gKrKpRRrg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OXU7wqtoIS9H; Tue,  8 Dec 2026 08:03:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3FA9C406F5
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796717034;
+	b=I5UfK1e8QH8MqXfvaJiqYXSCI1eCOO2YZLCpmHEiLv2rkxvQLLyhFXmUZOrs5tuzQFPV
+	 K6uQ7LHdylcKPQ+Of+pV9J/vWj/rc7m8eAkctQX3emzITeMR1qK9UuJo8U8toIvoPjmsQ
+	 f5PUAuhcz/mwYFQmjvB91wH9re0nXSpqmpWZ7Gv0KRAbCBgULKWi5mvm7Yfauo21BgMy4
+	 iWNaY4G/54b1nTAlI7P+hrZ2ykNSC7/zV6GZFtKscUwWZkR2HPdlllKbOaxh7rnkBA0m3
+	 YbCeKP0AwFl/CII7gnfwr26YHcJhiLBq43hpBcwRi35v/dlACZ2K0inZha34X56YNyQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796717023;
+	c=relaxed/relaxed; t=1796717034;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:X-Spamd-Bar:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=569Zm/1B6CiJKJbtVbNuNFufT5rKYH2q5L05X41kyrE=;
-	b=O5wGnQORGu1DNntTeIGn1fvfrBDbdvQeNFbPRzPaqDhE3yT9UdKtE/wUnAddjtCg+SAw
-	 tJnePIMzf5K65sRiXSzGkxrh3Rul0wRLf1gED7nxUiGWh+9wsirmMt/jwY73jGqaSUA9J
-	 +6ShZfAbkRCAdRWIPm4MdKerGOZ8wyXEc8N0nFAxJahizSn4wVI2T0P0K5Mo42UUY/EJn
-	 5GUfLZOMtKxQ3xCkr64/IilrH7XgEo3jLJh4W77J+WDTdygjZmJvXkns/8WKIPFiNP6QH
-	 dVFuMSWFi3OsGGMqhOj309A+g3c5VHv+0fLQTt5MMaxKYzkvKVpZcGsKaPBHecY4LVg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=dlq9Eg+L+QdCjzY1h4IzB8mgYqBz3cC/KtpDn9NKuF8=;
+	b=W7pd2HDslBAhio54/uCjUaiZe9X7WPjXHer+suYt/RTWgzbEZBOSkYImuRX4vNFKosiJ
+	 1wWV7Aqz6uF0nxjIAET2q0DiFo4xTYNb+hj1TMWTjEOF5TpXXQ4xQQiM8zj4hTAc0wYZw
+	 7fRehJPqc6R+jh583KJjS/F3JeYKIJ85NsOZUY8Vkr+5Hdd4o67T9oCIN0MP0cdKvKIKZ
+	 kYoyTIZ2v1XvV4dADJnsRsZfmZoe346Lku41PviQa2U8+ZIno1hgHizzgIbXG62XdYr+2
+	 Wy99P/ld8jgQmILuQtwRfFCgiZWXCMLkS3/FNtbg7US+VvG79RIfJ/P2AWKFDDehzkQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796717023;
-	bh=569Zm/1B6CiJKJbtVbNuNFufT5rKYH2q5L05X41kyrE=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=a2dLY89QfcVIdNI7j/BkGfmRTzNjh5TntLHRbfJj58E+xkzsLLqG3MxuwBNnkAAGY
-	 4wSH/OmTvyBg9h9USFLDWqr9lgC4L2G3ESygq1OUf7jd5p0JRrcit6TfXGIJzg2rPm
-	 +JCE4kJ5kJJqlVdbkjVOgGaG1s55OTKK29tN6dxDhdRnTF9qbDerEfB1lrLeTttlF8
-	 DqrVTMD+p2cbkZ/KZPRK2rU2jdNf7XSYjB7y4DCZcABiQTEqMjeRlgru74ya2InFiE
-	 1ES3jb1J4GrSvVAc9DEMvlfts/y9mkXzpuDtO8Bzj+x5//T2dS5O8I9tQGvMMzbMmS
-	 mvb51g68C4HzA==
+	s=default; t=1796717034;
+	bh=dlq9Eg+L+QdCjzY1h4IzB8mgYqBz3cC/KtpDn9NKuF8=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=QfYUrn7ZJosXOHjTbCmFzL2R0W4PwjJTKkF+/yMpjeghdJaU5kexpSmYv9Yq/11rv
+	 lTg8LDNlJLijgFJ/9D7AWh6FSFj+HRMytKhA6Nt8VoCc1PcHhmtgIqvehcBTvKWQJp
+	 4NfTCPQuR9UyGetX6d3QmsgWys7cGneNYnwiN+Ws8cD0I+FSCqi0v0v5Y2CLn8RRyv
+	 X2IqUOfVxw7rfrilZZ6CQQ9X4gjxGkDMuKlB4rlg2sFjK53tihajUK5v2ka4G+91fX
+	 by6RbRNJMOMDQr/vMhLshiqXYpxoxp8BSI2B5MYLVIVOrdEVDIj0DX/WvgZQXy7rsa
+	 zTX/B46SG0BoQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DFCFF80DE7;
-	Tue,  8 Dec 2026 08:03:42 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 5343495F
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 08:03:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3FA9C406F5;
+	Tue,  8 Dec 2026 08:03:54 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2E6BD49E
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 08:03:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 39B4B406F5
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 08:03:41 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 147C880E18
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 08:03:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id phoyLR9iJvTq for <buildroot@buildroot.org>;
- Tue,  8 Dec 2026 08:03:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 84BC8406BD
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id avjJJ9xh2V4T for <buildroot@buildroot.org>;
+ Tue,  8 Dec 2026 08:03:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 355B080E14
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
- header.a=rsa-sha256 header.s=kas202611250045 header.b=MdmuO127
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
+ header.s=kas202611250045 header.b=dL/v+VM0
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 84BC8406BD
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 08:03:38 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 355B080E14
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 08:03:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
  s=kas202611250045; t=1796717016;
- bh=2iRU5ZpYnkXCkFe8m6yVT/yL8ttKT9QwdlMOlpXNxNk=;
- h=From:To:Subject:Date:From;
- b=MdmuO127X/Tflf39g5ZiML0Rz6RtjxMp9IgqmeATYwxFRkjdzCvAsKupoSqyitqbC
- 9roXJ927zT3cemzZdncFFjLG6jlzA7SrtwVVqPqkKXxGvJAXOHuxDOCGmOlvDkyoDv
- mOCMsKfxxd+WaekdzmgReuFruw/M+ZFs6PXKtYBLMHUy0zq9nw2pPIUu64ec0O0m2s
- Hzz2VtOXBa/rtWIvXOJotkEnKV/eioNbKnPDPjbXM6WdbeMLwAL0B1GoV44Dr5Er7L
- SSuxBa2fAzXblfHsUUUlqwQZf3cCVD+ybp8ooKF1bbZjXmaND9y0pQLV0dlHyOVLpR
- Df3Mk3rg7VGnA==
+ bh=mYYNSph31qwu/f/ioyn0ZSpcIthcQ/XomNO+jeziEJM=;
+ h=From:To:Subject:Date:In-Reply-To:From;
+ b=dL/v+VM0r4KU2r62AponamgtcMBFUGsBtg9cwlGj2ofJVuat47Jq60pcjscjIQU1/
+ WDjNCUcioM9XFWlIfkuUI4HBdONwST7oPnYQf8NNaw8GrBvdNH7iCs6k8EZme42FCb
+ pkX1EWUPDo2+cfkSChOXx7c4qnCmDMBJvVl0WivB++4slCwgTBVFvhFERgydKJjbt2
+ BeDVohHCS+3LHrU5kOreNz+yebxq4yD4DwEZbDmdqBxDa16v1IVX9vym3kaaZe/Szi
+ L4t3+sLCwiuS/qpXA/zlfqd6K5qdVI3n/yKcrRTyHj+EbZYDyFVOE9eVs9QBp966qb
+ vCT6CFjOc2XrQ==
 X-KAS-Sym: v3:f51bdf72230551df:K3Mj/kvVs3GX1+8wHpGuuMPO2cs91UwNleu7rnEHV+zkQ
  jKkPgL1FpbSiig0XitYX4phzxvwVYUE9i9hfEtTSCSQ8UzqJWMVaUazLlLC2MogP6PCGdOXDM/h
  JiBi1H4G4beeEYWmHHPqc2ADLsp0cJ/+XUWHVu5STvVmS1iW+ZGjl2qcsbI/1P+JSUS8fPslhpm
  5XN0yAzw53krfME2EdFe7PUIVzQpe4B6dYDgvv+7s9hssGXi/vabtiSj+E2nZ/7r67glA7yI9f3
  0qeN1JtQ/NJwi/6EZQGnUUjz1E3i0zWL24HDjVqKH5dZHVkHVXMMs6jnneWshdNmB0qNUqhw==:
- va/D4WqgA4BqPJNGQ+NQpCZjXYliokUeuM6nIeipos2BAXu96nkfFkC9zABXaic1oiG5BQAtIcT
- MMcPeMhWBrMZpXyzmW9cZ6yY5D/8Z5mBcWPbbTQvUYuggxOOJy9zCMcgxLJ/KI4EC+PJJT9Waol
- IloFx/52qF9B/A99Uo/cBUbW/bm3O9DOJMEFeHmDs0ufvtmPXUeM88ePpMUNUF06In0UuLD7Xs3
- nHYlN75JrPi746Qv/K2WIv03aw9L2fsPIJb0P5ESW489xjOom2h2+s/oUfT6utkW3UsROAQFtsD
- tfIZnHGLEadMa27CkVJ9gnOvQ61gceBUYb6ksqWPUEG50YjW5uW5CXSQHnexxLDe/feD7xo94Jz
- s1aN67Lt07EAUfGk0ZFFW3JAfjuchunHa5ldmfRnYc+mwnoDiKL96jKRLfm0qYZpjRToqfAlOWi
- QylHHAxNR2Y2KzGomf4bRtLaxzfXPGQLiRwCFjj7krJnT3Pg5YMjWkWPVrUMqegbgTzeIAH771r
- 9niqPUeGxA9K27QwbAsABdvD4MDQ0P7v2U724eLrX1RE5E4f3451yZ0sSrptH++t3evtxrNvVp9
- oLbVIA==
+ I63a2+RMYuZhMahUo93tjgA+m8PiHu7qIxNEni5+dwh2RVJWi6vcjhT5yH+eqqF+AF3iKfr6PQJ
+ AOfzIxck5qhy4hMxd0vP1aOQE2IxCVO/7PhZC20GONx4bPzDPSofHPJVegGsK21Tzc4BQmYqkEF
+ dMbor1RDMMroEk3S+snGpoLTivIPdK+fy7/lFGdIAC4rv2hqKAJMh0Tw7j5VmzJ8dwMStxRUirj
+ u5rOiPOvIPf87EIE0HLWeb+CfvN4noI4pgl0vv4U3XtO4Ze6YOhrmwE7o4mkQOlvk13OlCyjf9C
+ W1ZjMj40wBrBx5BJ3yceF6lIKqLEkPkEbwyA0ipfzjwSNl1OdxNOFDVzeFVCYhAWMzJ2WinRdFT
+ 1JHoEXI3U75q2w8Sj9kcGgozRMHd1Hl8w4ArnoI26nrpgG6hIz1Y59c9Dt6mrFBsm77NBFfuTfj
+ X74RXoSC9YH8k/ZE3+Pp0WSx6tX679tBM5Rt1jEm14YZM381AehDcNosUiwbZ3fLv0DLd2dM8B+
+ FdAeVzykKVkn7Peqz09mxyTj5bj6pelBVkTiYt70f/u4EKE+WYeNr4AFrWuU3tTLPdiPIXJ0cZQ
+ WiFo
 Received: from fli4l.lan.fli4l (p54a1b160.dip0.t-ipconnect.de [84.161.177.96])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id 30CE8A4C5C64
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id 38B8FA4C5C67
  for <buildroot@buildroot.org>; Tue,  8 Dec 2026 09:03:36 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:35378)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xaqAh-000000005Lm-40ZQ
- for buildroot@buildroot.org; Tue, 08 Dec 2026 09:03:35 +0100
+ (envelope-from <bernd@kuhls.net>) id 1xaqAi-000000005Lm-0ocX
+ for buildroot@buildroot.org; Tue, 08 Dec 2026 09:03:36 +0100
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Tue,  8 Dec 2026 09:03:34 +0100
-Message-ID: <20261208080335.3655755-1-bernd@kuhls.net>
+Date: Tue,  8 Dec 2026 09:03:35 +0100
+Message-ID: <20261208080335.3655755-2-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208080335.3655755-1-bernd@kuhls.net>
+References: <20261208080335.3655755-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: --
-Subject: [Buildroot] [PATCH 1/2] package/intel-mediadriver: bump version to
+X-Spamd-Bar: +
+Subject: [Buildroot] [PATCH 2/2] package/intel-vpl-gpu-rt: bump version to
  26.4.4
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
@@ -134,201 +137,44 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://github.com/intel/media-driver/releases/tag/intel-media-26.4.4
-
-Removed patch which is not needed anymore due to upstream commit
-https://github.com/intel/media-driver/commit/56a34b35e26e99a4cc18f8c72a84218c9d96dca4
+https://github.com/intel/vpl-gpu-rt/releases/tag/intel-onevpl-26.4.4
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- ...ate-cmake_minimum_required-to-3.5-co.patch | 149 ------------------
- .../intel-mediadriver/intel-mediadriver.hash  |   2 +-
- .../intel-mediadriver/intel-mediadriver.mk    |   2 +-
- 3 files changed, 2 insertions(+), 151 deletions(-)
- delete mode 100644 package/intel-mediadriver/0001-Media-Common-Update-cmake_minimum_required-to-3.5-co.patch
+Series passed Gitlab pipelines:
+https://gitlab.com/bkuhls/buildroot/-/commits/f3f347156b0d3d2020826144fe7cc0bc2fb0a23d
 
-diff --git a/package/intel-mediadriver/0001-Media-Common-Update-cmake_minimum_required-to-3.5-co.patch b/package/intel-mediadriver/0001-Media-Common-Update-cmake_minimum_required-to-3.5-co.patch
-deleted file mode 100644
-index a4ec03d307..0000000000
---- a/package/intel-mediadriver/0001-Media-Common-Update-cmake_minimum_required-to-3.5-co.patch
-+++ /dev/null
-@@ -1,149 +0,0 @@
--From c8a2c037e25498e366467860b461b8681cea5356 Mon Sep 17 00:00:00 2001
--From: Rudi Heitbaum <rudi@heitbaum.com>
--Date: Fri, 28 Mar 2025 05:06:53 +0000
--Subject: [PATCH] [Media Common] Update cmake_minimum_required to 3.5
-- consisently across CMakeLists
--
--Some of the CMakeLists.txt are already requiring CMake 3.5.
--Update remaining files to 3.5.
--This supports the compilation with cmake-4.0.0
--
--Signed-off-by: Rudi Heitbaum <rudi@heitbaum.com>
--Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
--Upstream: https://github.com/intel/media-driver/pull/1919
--[Bernd: rebased for version 26.3.5]
--Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
-----
-- Tools/MediaDriverTools/GenDmyHex/CMakeLists.txt          | 2 +-
-- Tools/MediaDriverTools/GenKrnBin/CMakeLists.txt          | 2 +-
-- Tools/MediaDriverTools/KernelBinToSource/CMakeLists.txt  | 2 +-
-- Tools/MediaDriverTools/KrnToHex/CMakeLists.txt           | 2 +-
-- Tools/MediaDriverTools/KrnToHex_IGA/CMakeLists.txt       | 2 +-
-- cmrtlib/CMakeLists.txt                                   | 2 +-
-- media_driver/linux/ult/CMakeLists.txt                    | 2 +-
-- media_driver/linux/ult/libdrm_mock/CMakeLists.txt        | 2 +-
-- media_driver/linux/ult/ult_app/CMakeLists.txt            | 2 +-
-- media_driver/linux/ult/ult_app/googletest/CMakeLists.txt | 2 +-
-- os_release_info.cmake                                    | 2 +-
-- 12 files changed, 12 insertions(+), 12 deletions(-)
--
--diff --git a/Tools/MediaDriverTools/GenDmyHex/CMakeLists.txt b/Tools/MediaDriverTools/GenDmyHex/CMakeLists.txt
--index 2c72d282d..025b93542 100644
----- a/Tools/MediaDriverTools/GenDmyHex/CMakeLists.txt
--+++ b/Tools/MediaDriverTools/GenDmyHex/CMakeLists.txt
--@@ -18,7 +18,7 @@
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR 
-- # OTHER DEALINGS IN THE SOFTWARE.
-- 
---cmake_minimum_required (VERSION 2.8)
--+cmake_minimum_required(VERSION 3.5)
-- project(IntelGenDmyHexTool) 
-- add_compile_options(-std=c++11)
-- 
--diff --git a/Tools/MediaDriverTools/GenKrnBin/CMakeLists.txt b/Tools/MediaDriverTools/GenKrnBin/CMakeLists.txt
--index cc586ba76..519ca954d 100644
----- a/Tools/MediaDriverTools/GenKrnBin/CMakeLists.txt
--+++ b/Tools/MediaDriverTools/GenKrnBin/CMakeLists.txt
--@@ -18,7 +18,7 @@
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR 
-- # OTHER DEALINGS IN THE SOFTWARE.
-- 
---cmake_minimum_required(VERSION 2.6)
--+cmake_minimum_required(VERSION 3.5)
-- 
-- project(GenKrnBin)
-- 
--diff --git a/Tools/MediaDriverTools/KernelBinToSource/CMakeLists.txt b/Tools/MediaDriverTools/KernelBinToSource/CMakeLists.txt
--index 713d08600..91eacf15d 100644
----- a/Tools/MediaDriverTools/KernelBinToSource/CMakeLists.txt
--+++ b/Tools/MediaDriverTools/KernelBinToSource/CMakeLists.txt
--@@ -18,7 +18,7 @@
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR 
-- # OTHER DEALINGS IN THE SOFTWARE.
-- 
---cmake_minimum_required (VERSION 2.8)
--+cmake_minimum_required(VERSION 3.5)
-- project(IntelKernelBinToSourceTool) 
-- add_compile_options(-std=c++11)
-- 
--diff --git a/Tools/MediaDriverTools/KrnToHex/CMakeLists.txt b/Tools/MediaDriverTools/KrnToHex/CMakeLists.txt
--index a3cb7341c..e2bfde5e8 100644
----- a/Tools/MediaDriverTools/KrnToHex/CMakeLists.txt
--+++ b/Tools/MediaDriverTools/KrnToHex/CMakeLists.txt
--@@ -18,7 +18,7 @@
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR 
-- # OTHER DEALINGS IN THE SOFTWARE.
-- 
---cmake_minimum_required (VERSION 2.8)
--+cmake_minimum_required(VERSION 3.5)
-- project(KrnToHexTool) 
-- add_compile_options(-std=c++11)
-- 
--diff --git a/Tools/MediaDriverTools/KrnToHex_IGA/CMakeLists.txt b/Tools/MediaDriverTools/KrnToHex_IGA/CMakeLists.txt
--index af622be19..40e4eba17 100644
----- a/Tools/MediaDriverTools/KrnToHex_IGA/CMakeLists.txt
--+++ b/Tools/MediaDriverTools/KrnToHex_IGA/CMakeLists.txt
--@@ -18,7 +18,7 @@
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- # OTHER DEALINGS IN THE SOFTWARE.
-- 
---cmake_minimum_required(VERSION 2.6)
--+cmake_minimum_required(VERSION 3.5)
-- 
-- project(KrnToHex_IGA)
-- 
--diff --git a/media_driver/linux/ult/CMakeLists.txt b/media_driver/linux/ult/CMakeLists.txt
--index 9fb5b39ee..f06b49011 100644
----- a/media_driver/linux/ult/CMakeLists.txt
--+++ b/media_driver/linux/ult/CMakeLists.txt
--@@ -17,7 +17,7 @@
-- # OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- # OTHER DEALINGS IN THE SOFTWARE.
---cmake_minimum_required(VERSION 3.1)
--+cmake_minimum_required(VERSION 3.5)
-- 
-- if ("${BUILD_TYPE}" STREQUAL "debug")
--     set(CMAKE_BUILD_TYPE "Debug")
--diff --git a/media_driver/linux/ult/libdrm_mock/CMakeLists.txt b/media_driver/linux/ult/libdrm_mock/CMakeLists.txt
--index 438715a91..e5d2c88ed 100644
----- a/media_driver/linux/ult/libdrm_mock/CMakeLists.txt
--+++ b/media_driver/linux/ult/libdrm_mock/CMakeLists.txt
--@@ -17,7 +17,7 @@
-- # OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- # OTHER DEALINGS IN THE SOFTWARE.
---cmake_minimum_required(VERSION 2.8)
--+cmake_minimum_required(VERSION 3.5)
-- 
-- project(libdrm_mock)
-- 
--diff --git a/media_driver/linux/ult/ult_app/CMakeLists.txt b/media_driver/linux/ult/ult_app/CMakeLists.txt
--index 1b24fed7f..64217b9fe 100644
----- a/media_driver/linux/ult/ult_app/CMakeLists.txt
--+++ b/media_driver/linux/ult/ult_app/CMakeLists.txt
--@@ -17,7 +17,7 @@
-- # OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- # OTHER DEALINGS IN THE SOFTWARE.
---cmake_minimum_required(VERSION 3.1)
--+cmake_minimum_required(VERSION 3.5)
-- 
-- project(devult)
-- 
--diff --git a/media_driver/linux/ult/ult_app/googletest/CMakeLists.txt b/media_driver/linux/ult/ult_app/googletest/CMakeLists.txt
--index 6b1f74335..bba044a97 100644
----- a/media_driver/linux/ult/ult_app/googletest/CMakeLists.txt
--+++ b/media_driver/linux/ult/ult_app/googletest/CMakeLists.txt
--@@ -17,7 +17,7 @@
-- # OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- # ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- # OTHER DEALINGS IN THE SOFTWARE.
---cmake_minimum_required(VERSION 2.8)
--+cmake_minimum_required(VERSION 3.5)
-- 
-- project(devult)
-- 
---- 
--2.34.1
--
-diff --git a/package/intel-mediadriver/intel-mediadriver.hash b/package/intel-mediadriver/intel-mediadriver.hash
-index 8db088c2f3..2a97043cf4 100644
---- a/package/intel-mediadriver/intel-mediadriver.hash
-+++ b/package/intel-mediadriver/intel-mediadriver.hash
+ package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.hash | 2 +-
+ package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.mk   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.hash b/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.hash
+index f3f0e4f6cf..f00afb9eb0 100644
+--- a/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.hash
++++ b/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.hash
 @@ -1,3 +1,3 @@
  # Locally computed
--sha256  eb19d3aef73c57a72ca4272daef16b6398a548db28aa7e175f83686ecd10df6d  intel-media-26.4.3.tar.gz
-+sha256  f72b39f325046c811d257fa9cdf239f0f91bfdce357586bd6aa7759b685067d3  intel-media-26.4.4.tar.gz
- sha256  74979d5aaee78b8da82e3aafd415a216b6131dfff6d95d6930927c8a4e3bded3  LICENSE.md
-diff --git a/package/intel-mediadriver/intel-mediadriver.mk b/package/intel-mediadriver/intel-mediadriver.mk
-index 8ce98ded8f..b661c2f9d6 100644
---- a/package/intel-mediadriver/intel-mediadriver.mk
-+++ b/package/intel-mediadriver/intel-mediadriver.mk
-@@ -6,7 +6,7 @@
+-sha256  7f791492a8ee789240f6ce0021a8c464d348d28437905d8178c50ecc5fb89578  intel-vpl-gpu-rt-26.4.3.tar.gz
++sha256  a11cc8e32b5b708fe5bc9e2152526c79a143cb3906c7a81601eb713879c81d49  intel-vpl-gpu-rt-26.4.4.tar.gz
+ sha256  c31c3cc5fd66d1250dbca1c3d9011a9f874537442ac71c8de80f2f0fed13f297  LICENSE
+diff --git a/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.mk b/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.mk
+index a0f80941d4..06610b7a9d 100644
+--- a/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.mk
++++ b/package/intel-vpl-gpu-rt/intel-vpl-gpu-rt.mk
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
  
- # based on https://software.intel.com/en-us/articles/build-and-debug-open-source-media-stack
- 
--INTEL_MEDIADRIVER_VERSION = 26.4.3
-+INTEL_MEDIADRIVER_VERSION = 26.4.4
- INTEL_MEDIADRIVER_SITE = https://github.com/intel/media-driver/archive
- INTEL_MEDIADRIVER_SOURCE= intel-media-$(INTEL_MEDIADRIVER_VERSION).tar.gz
- INTEL_MEDIADRIVER_LICENSE = MIT, BSD-3-Clause
+-INTEL_VPL_GPU_RT_VERSION = 26.4.3
++INTEL_VPL_GPU_RT_VERSION = 26.4.4
+ INTEL_VPL_GPU_RT_SITE = $(call github,intel,vpl-gpu-rt,intel-onevpl-$(INTEL_VPL_GPU_RT_VERSION))
+ INTEL_VPL_GPU_RT_LICENSE = MIT
+ INTEL_VPL_GPU_RT_LICENSE_FILES = LICENSE
 -- 
 2.53.0
 
