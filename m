@@ -2,139 +2,148 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E21606A682
-	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 19:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60893606A31D
+	for <buildroot@archiver.kernel.org>; Tue,  8 Dec 2026 19:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Rw/Za/yq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxDr6HG/
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZQIKNFdp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSMtjnrq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B71766088B;
-	Tue,  8 Dec 2026 19:32:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 34D2C6088B;
+	Tue,  8 Dec 2026 19:34:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5QgV6Dp1svdX; Tue,  8 Dec 2026 19:32:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B0FD0605EF
+ id o1fBXkeXjttF; Tue,  8 Dec 2026 19:34:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2391560A8D
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796758322;
-	b=kYpWNIFmjRRhmGEJFCXboRzcVnRsu+t70P0LGUufMwsGI9JOoBrIz3sjWqoMH+mYgblu
-	 kcL5JT5GzLx+y3iMmjMg+4v4AUa7l/1ZIDJxaVe6CJeeOQ21moVwo9fnW46fc+adhAYxq
-	 fLsmfxLpDm25O/eHuRBrnxDwzCJM0ixe7ZdqbpehhK1T5sQojFWuSc1GOgBsehzEEz6yd
-	 HX9uN0yzKgbIxl+0Fpz9N7MnjnWeIzXyOvoowKwYlRrs4VbN7Ne7bKTDKdgLPrXbSuQFI
-	 c1v9cd/pyQJX3LFZOJSn1cVAHOE23yfhL5jIRAFEjBf5+j7ZzrbqX8Y0V3bqtOOuyhQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796758466;
+	b=ksSo5h+szk5Nqt1j3aG7piNOVMKatlPq3eHBhieTjafd0uBAvudBLA7uJp5Q6UR0yCLS
+	 zGKKKObGwHmmoiZf3UkqLiBZ/TGlVk0kRu45JHUqeLileEoPSxfB94T5Osoreeo06NMRZ
+	 +7NQZTv0iwZIiqnp0tHuxHCZy69lGxXD5eO7duR3LmQk+SYvGjWIpr/1LC+OOFCMDnlIr
+	 qm2EKl6b5rtmKZQZcJA7B97ZMOPvWZemUeFL700am4Crada+U6GEwmX6L3dCuZ3wiZgJo
+	 TaENhVZrp4nG5l4HypjIxqWHJ4QZmMJaEn68WDmlRUj2qa+cA08EFZ6OO8dzePlTNWQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796758322;
+	c=relaxed/relaxed; t=1796758466;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:To:Cc:Subject:X-BeenThere:X-Mailman-Version:
+	 X-Received:Received:From:Date:Message-Id:MIME-Version:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:Subject:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Errors-To:Sender;
-	bh=iktmBtMCYUXNGSL5vm/qplh7EiIbVRSzV9Y+P8OFSI0=;
-	b=W2WrU71pd2nMoq66IBB1wKobY6MLrnr5IvKJA25fUCUoygW6+Uf+p0anFyPMH4wtZkfd
-	 z1VGhq1f7GLI6ljgLYpbQB2kfGrfj0L0/VWPAgfNlT0kJ2JH3+APuvN/cupvrMaZnXjVs
-	 Ome2GqwphrNIu/loBcp9KsLmrMZReQT61/d6TukDKyF95Taj0ykePhZSSZ7/cTlZ6J7yl
-	 I46PXor50swFokKudyll/8uhsXs5dpEhwg/dtIY1uz+sDz5/ElCwVRhOg4OMWnKzOxqYO
-	 04xNjhraojLfJpYsazdhJ7FoiYsMKLmM7qcyLI+qt7sEI39JXjB2v8fS5DfClax58WA==
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=KPGonG+oK2DYff+75f3tpgdUY+mupmZf3/ut9h9KOeM=;
+	b=ZF/qtphGS5AfDUFJqYf7t1UvEnVplYNMt05h21qIsXSOYIMgmkktQEPjtK35G8350jPq
+	 ONEJ0lPhxsEVdqMU4o+q/CzGLwlmTNk5cReBvwUjiprBs49Sp0ozxET2zeB/ppDUldS8X
+	 QN2eNK5fKoWX0dXSg0ni2JmBM0MiUrC7Ss2e+2I2Qnc7Gq6u5sEAiwcbrGh37Lv3nd/+d
+	 2nENgw5eC7rfU9h3pqhbNQ882RnzL3sd20TTu5V8hSGpjB10WZLbIjnt/s3arPkneyr7Z
+	 420v5Y+OzoGT6uhNZB3DViJGd+3Xnj3nPDiS3SwxqctVd3fQ++JIHlyzbFsoPWxFyTw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796758322;
-	bh=iktmBtMCYUXNGSL5vm/qplh7EiIbVRSzV9Y+P8OFSI0=;
-	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=Rw/Za/yqpgxqFK4FK3g3U7dBxsHV560Im/en9rmZrYHrixwTc5oQBGPx7i/allylF
-	 GBynq+sHsMap5VbMMEZ4/aXNmzDpWjVqmKGU3H4zLvcn52Quq3ortoUuBH9NJzX0TH
-	 A2ab5MCKEX1u/CzZdYKX6ZRMsAa1vajyguny5Fu4Hq4rHaSpl46uGDTSM+f1c6TnFZ
-	 TMJcH+pS6IpTshLgkAU6kfD6dma2TYBEkorpgYYtUu8hl9nr4qtEsfrzoMhRfgQaER
-	 PsMIfMT5Zo0GWlsNcHlnhxRWixa+F16GnVK864Hn9W2LVgS4CNukAaexoBKbf6ic5u
-	 fqeZ9C7502rsA==
+	s=default; t=1796758466;
+	bh=KPGonG+oK2DYff+75f3tpgdUY+mupmZf3/ut9h9KOeM=;
+	h=From:Date:To:Cc:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=ZQIKNFdpfxIECNm2Utp4L8rX1BZjQ7c1o44hPXLkz4pkx21s9M/cwAPlWxCOoT8Sh
+	 HsCL7JQ6abYq9rxQ3HBZdO5BAy+erMh8KRBtuUxSu5VhU3bGw0r85FmyqQfExtHzXr
+	 DPsMgI49CqqRCe0jLVrj1KCT54DCkUB2ebKj7h54/woq1dHTiP6ELMhFe5PHCqXc1D
+	 /w1gmma/Lrg0e4Qjq/VR4lOHGg9Hx5Kl8qtcx3Ck9qZlbiWjQZQROUggp4kAmdEjWn
+	 EeC00aPUKB5lP82l4ApzzKse/Q2cShxhudBfxbi4/syM2ffTXUivXt1/22nResxuzP
+	 iSlwe42CCFrJg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B0FD0605EF;
-	Tue,  8 Dec 2026 19:32:02 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 99457325
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:32:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2391560A8D;
+	Tue,  8 Dec 2026 19:34:26 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1F7CE37D
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:34:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 7B4A880C7A
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:32:00 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 1CC0D405B6
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:34:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rJiWnjWOtc3x for <buildroot@buildroot.org>;
- Tue,  8 Dec 2026 19:31:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 25CB080C5C
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::112e"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BqtDoVNQoORY for <buildroot@buildroot.org>;
+ Tue,  8 Dec 2026 19:34:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F24B64005E
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::62f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::112e; helo=mail-yw1-x112e.google.com;
+ client-ip=2a00:1450:4864:20::62f; helo=mail-ej1-x62f.google.com;
  envelope-from=fractalclone@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=xxDr6HG/
-Received: from mail-yw1-x112e.google.com (mail-yw1-x112e.google.com
- [IPv6:2607:f8b0:4864:20::112e])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 25CB080C5C
- for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:31:58 +0000 (UTC)
-Received: by mail-yw1-x112e.google.com with SMTP id
- 00721157ae682-8b5e346b658so2493237b3.3
- for <buildroot@buildroot.org>; Tue, 08 Dec 2026 11:31:58 -0800 (PST)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=iSMtjnrq
+Received: from mail-ej1-x62f.google.com (mail-ej1-x62f.google.com
+ [IPv6:2a00:1450:4864:20::62f])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F24B64005E
+ for <buildroot@buildroot.org>; Tue,  8 Dec 2026 19:34:22 +0000 (UTC)
+Received: by mail-ej1-x62f.google.com with SMTP id
+ a640c23a62f3a-c52640e8b95so15714666b.1
+ for <buildroot@buildroot.org>; Tue, 08 Dec 2026 11:34:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796758318; x=1797363118; darn=buildroot.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0/eYzkMdU2mzn3ovVEB5+SQKt8/6wE3HkuS8YRIKwe8=;
- b=xxDr6HG/PsFJwkbwshASqwOKLN/7/q1WOj6HVasBOMBJEUKeFx61jTHABGNq/lMa7N
- oZ0vYMfwqjLw0ksCg2UDwBg6tE7/KAKfonBBJHg/OruxhOCn7YTy3/czan7VrkUD3Pki
- FJMK5mXmKDhrZTazcrHwWIb/d16WOKYVI6DZjPDcCy1kAwV6Lk4Q7mVi06lkmfsKwFPi
- GCSa4KDfQp8cUGDDmT9vK49ZcIM/y7GPDZY05ZKsnFf9Q7Y1oksRXg1xEvogpIV/QVm1
- YwrqeRMa2GfoqlEWugHz0XN4OXrZBwSHfU8daQ1xhHk0bFtxFj2+HiPumzdPbwFzLJ1t
- Bxqg==
+ d=gmail.com; s=20260707; t=1796758461; x=1797363261; darn=buildroot.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=iSLJpkO5DNszTGWhpuPBqtWOkKPSPemXIAfew1LSxWI=;
+ b=iSMtjnrqR8cU3ClTxCHqz5H5/mV37hPll7YEhsVFAZ6nNiNvFM/afz9S8pTOR0bzVQ
+ yWngfbSaHUVun+Mo0I0jibcyUA4yMpDgv2Pi0P/YF/GjcVCZlX37IoZW0w4KbNIrVypE
+ zUTLrXaJn+mI/h12o9gpA63lsSiN+mMh87N/fYuVMlH+6akS8dALCiiM/L80gdcodAlU
+ wnvwflYk8uQf+t6QM8+z8nciLOjXaUPy4ELQ6SlZSr4G5N2gxQFcqK/TvDMqc5ovQdUi
+ sqT4ZyhdQNUW4dKtxJ00nQf30I7g2K5vxPEo6ApgDwKtc073OxJmNH6nED+svYFDMP2R
+ /ovA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796758318; x=1797363118;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ d=1e100.net; s=20260707; t=1796758461; x=1797363261;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=0/eYzkMdU2mzn3ovVEB5+SQKt8/6wE3HkuS8YRIKwe8=;
- b=aI8y2I0mLL44zn7xY5w5R/CL3OAh4wG08QJ73AhcwTLM9t/plD2QvsXXom/t3HbWaj
- KmXvNjjHbWd/mBibFjmxuNZDz6ZMAQHrPEG5jSaIryhfqMGi4gGEbj4CZT1o7/NA65Ao
- 8actPqJL1xv+AfSbDqHJ8bNFsDCHRDs2BbuJc9Nu5PNVEuVrU88WDa3qSSFo8qKWdhAQ
- 1YeGqvFDGLfok5uZcSH+5/rIq/rsBvh2NJz4mzYNzOqLWuSyC8E7ewyQAfaoBUEJtRoz
- dGBa9G+gvGGkFFdAiEDk8797Vn4iVVOMb2g2FKGDTzCs9/OrUbvbE1g+z7JEXMyHh09G
- FsNA==
-X-Gm-Message-State: AB4q+uHqJzWCxzUUa+MVu5JVqHs58z9KNFiCadTwykTLMmmT5VQSTCIW
- 5McG2XEa8xCGOdRzo4LqJ2ytrqL5IAwWoMTwqIgV9tdgzJ+PAGvjn/et3oE/EIdmrC5eaAluyAI
- FlhrlyGOilvglsbgMogHPO1fXikWtoQ/MXtbW
-X-Gm-Gg: AZFdTZdvS7i2WZdajA928oWEYzEsggrF4YXloCRxzOYlLWHdGElNusbfYFsQR3l1ref
- nVLwTgEd77sMxeeZvojP3UJOdb8CBou3NxWf3Mphx4mah0FTY8z+6gcKToY9CaSpo/AHVz1bxhN
- FZpm6CSLUh7su75H0OoN9KFZYXt0ilDQqYbU4VaRSLEokBrmPr3KnByUdFbthavtqgzmQf+Z9mk
- mJW18ap630EG+pr0Cyou6CUcrNMAwbFGH8kwVxlmJuDviF/TqkPmh1wrtuno5eE52neDR9h1Z08
- tomrOZbJFyFzEeuYFkgntx4nU1/eS1cMGqYJxRZWdtT+5E7AIBcH0draAWEXjbP0mBFLbahKil1
- TgJ8cvclYf18e8BvGASaFbG00o55OeMpxkoiI6za1un4y1NFUCDOaIUKaWmmktsnA7/vfbZzTow
- ==
-X-Received: by 2002:a05:690e:1183:b0:67d:e4c3:d850 with SMTP id
- 956f58d0204a3-6802db50682mr40751d50.80.1796758317622; Tue, 08 Dec 2026
- 11:31:57 -0800 (PST)
+ bh=iSLJpkO5DNszTGWhpuPBqtWOkKPSPemXIAfew1LSxWI=;
+ b=K+N2cJcDALAHaTEksCe5C7R8wzOCS2vCji6REIBjWKgzOqfUHBiRJvDocH4AhNUQOZ
+ pgBhq6OIGV9YAb0jSJeV5lX5H527FPZZW8IqWCWvVsyImLDmtLzkYkljN4UEak2KPSyk
+ p5hHAMLYqi4NJBb8/zX/Hp4L4m1N/qiWavJ120o2LTFMoACmhqdDp2Ugp6lI5rGUOoWJ
+ 8DvHTKjLQ8g6zj/Wrb9DqtBMsnfOHCKHJewhUwPEfMZCd3Pg12sqqlp6kvW/OWkO10MK
+ Be+aINLX+regvuJSemSNe869SuNp5UCp4juoJ3nSSwyZl2punjQfSLfWAiDDRLKZVO0h
+ u2qg==
+X-Gm-Message-State: APuU4Z8LWo/Ax50Oab8gxWzt4yAftqWbJ9nT1hyoOV+PD+Tob44kQttl
+ 90rx5VzWFyYfpqQoc+P43PKv/eOpXNrh4TgxNX6bT6LUK0DltBG2NMGLyo2kPw==
+X-Gm-Gg: AZFdTZewtjvgx0WfLib8ngIvfjpQUUDIIhI06j0mu4ikkzOcF53WIxZ6YPdy+7057TK
+ ri1JkgS6b+VCvT2INYFedIRbETEyJQ5iIXQ7+t2XQPt6tRY3y/iocX4ALvJ+hqzax2ij9rkk/Pp
+ 3eureLwDoyp6fWkMVDdpc6+IzjchN0UVmq6ZXtbaDT0RMEeXLPqJ3zJDVSoJZOFsFquaVSygG0o
+ 8FVoh5TMfvz1gRrnrJWM+ADYT5+XU3yzLLvWD6CrIqEUhGX2BAaADlcAYgGXMPfRQb+ASeCcHkm
+ gMrhfeSEwLTx1AJ/Fvymyf7xNhD8Hz1Yjbr/h88BgFa0c2V7qxHBDtFwTbFJePJKP3fOYrFEEgd
+ 5r3iTun8M0RCnRKX5aogLUB3ipxFdeprQuwIOvgZnGdEt49rf2FQF7CnXwlzr/Sx+yQrgHFYWDR
+ J+wIYvrWIEhju/SGuzT3XO5tO+8TyE0FLyWjs4bGO7ZVri+V6pcrLl6yhm0UA8qVyuAt6gMqKkx
+ 2Vb3P7okzS/jsMzkxrkwueX9AW8EGChTfQeKfWE6U8auE/eswvAQzuvljD0P04FdoWQV7rzflxG
+ yeZIpxSXj93Nhk1DIB5aSUgFbm3Fc7DrMm85M/+thqNubthLUO6bGJhn+veDgzg8x/MLFBQ=
+X-Received: by 2002:a17:906:f191:b0:c52:6c3a:58e7 with SMTP id
+ a640c23a62f3a-c55960f5ae2mr35325866b.14.1796758460645; 
+ Tue, 08 Dec 2026 11:34:20 -0800 (PST)
+Received: from [10.100.0.17] ([102.117.153.51])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c559798251csm7256866b.9.2026.12.08.11.34.19
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 11:34:20 -0800 (PST)
+From: Jean-Paul Etienne <fractalclone@gmail.com>
+Date: Tue, 08 Dec 2026 20:33:59 +0100
+Message-Id: <20261208-rock-pi-4b-v5-0-d7b535efcf14@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208-rock-pi-4b-v4-0-903547f4c575@gmail.com>
- <20261208-rock-pi-4b-v4-1-903547f4c575@gmail.com>
- <20261208163516.2496014-1-angelo.compagnucci@gmail.com>
-In-Reply-To: <20261208163516.2496014-1-angelo.compagnucci@gmail.com>
-From: Jean-Paul Etienne <fractalclone@gmail.com>
-Date: Tue, 8 Dec 2026 20:31:46 +0100
-X-Gm-Features: Aa3M54o5bLk7dIvLmh79EpsDnDzYrJJRicOsU3xO83d0ZWzf4bihPVIolLoZnHY
-Message-ID: <CAN7e4jqkLy0kDhLYrsnHvSNSZF=uNeV30-UZQkrrVMToFcVy=Q@mail.gmail.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: buildroot@buildroot.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [Buildroot] [PATCH v4 1/3] package/rockchip-rkdeveloptool: new
- host package
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23NzY7CIBQF4FcxrAfD36XgajKvYVxUuCgzKgZqo
+ zF9d6kmpjWzPMn5zrmTgjliIavFnWTsY4npVAN8LYjbt6cd0uhrJoIJzSxvaE7uj54jVVtqnLE
+ qeGOlMqSCc8YQr8+x9eaVy2X7i64bF9Y/l3jwOaVuM5b3sXQp357HPR/Jvx89p4y23LcKkQHo5
+ nt3bONh6dKRjB+9mFIzo6JSY7lgwFidwE8q37R29IzKSkEH4DL4gE5/UjWl81dVqWUSVBOUgwa
+ mdBiGB1uXzA1yAQAA
+X-Change-ID: 20260917-rock-pi-4b-8c894fd89348
+To: buildroot@buildroot.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Jean-Paul Etienne <fractalclone@gmail.com>
+X-Mailer: b4 0.16.0
+Subject: [Buildroot] [PATCH v5 0/3] Add support for ROCK-PI 4B board
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,182 +153,94 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============3591112817866768456=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3591112817866768456==
-Content-Type: multipart/alternative; boundary="00000000000044e752066224657e"
+This series adds support for the Radxa ROCK-PI 4B board.
 
---00000000000044e752066224657e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Jean-Paul Etienne <fractalclone@gmail.com>
+---
+Changes in v5:
+- all patches: add change log as suggested by Angelo
+- package/rockchip-rkdeveloptool: account for comments from Angelo (see specific patch)
+- Link to v4: https://patch.msgid.link/20261208-rock-pi-4b-v4-0-903547f4c575@gmail.com
 
-Hi Angelo,
-thanks for the review,
-fixes will be v5 version of the patch series
-Regards,
-Jean-Paul
+Changes in v4:
+- package/rockchip-rkdeveloptool: account for comments from Angelo Compagnucci
+- Link to v3: https://patch.msgid.link/20261206-rock-pi-4b-v3-0-56f513fdfec6@gmail.com
 
+Changes in v3:
+- remove brcmfmac_sdio-firmware package and add radxa-firmware package.
+- board/radxa/rock4b: remove brcmfmac43456-sdio.clm_blob file, now directly available
+                      from radxa-firmware package.
+- board/radxa/rock4b: add post-image.sh file to generate images for both sdcard and emmc
+                      on a single build.
+- board/radxa/rock4b: update genimage.cfg to create vfat boot partition. This will allow
+                      generation of both sdcard and emmc images on a single build.
+- board/radxa/rock4b: update wpa_supplicant.conf with scan options.
+- board/radxa/rock4b: replace extlinux.conf with extlinux.conf.in template for use during
+                      the generation of sdcard and emmc images.
+- board/radxa/rock4b: remove copy of extlinux.conf file inside post-build.sh file as
+                      extlinux.conf handling is now done in post-image.sh file.
+- Link to v2: https://patch.msgid.link/20260918-rock-pi-4b-v2-0-89120500a1de@gmail.com
 
-On Tue, Dec 8, 2026 at 5:35=E2=80=AFPM Angelo Compagnucci <
-angelo.compagnucci@gmail.com> wrote:
+Changes in v2:
+- brcmfmac_sdio-firmware: account for Thomas's comments regarding cp
+- Link to v1: https://patch.msgid.link/20260917-rock-pi-4b-v1-0-a1da4ee05567@gmail.com
 
-> Hi Jean-Paul,
->
-> Thanks for v4. All my v3 remarks are addressed but one, see below.
-> It builds fine here.
->
-> On 08/12/26 15:02, Jean-Paul Etienne wrote:
-> > rkdeveloptool is an open-source command-line tool
-> > used to communicate with Rockchip devices over USB
-> > for flashing firmware, reading and writing flash storage
-> > and debugging.
-> >
-> > Signed-off-by: Jean-Paul Etienne <fractalclone@gmail.com>
-> > ---
->
-> The changelog is missing. The manual asks for one in each patch,
-> below the "---" line [1]. The cover letter only says "account for
-> comments from Angelo Compagnucci", which does not tell what changed.
-> For example:
->
-> Changes v3 -> v4:
->   - use the github helper  (suggested by Angelo)
->   - license is GPL-2.0+  (suggested by Angelo)
->   - depend on host gcc >=3D 4.9 for host-libusb  (suggested by Angelo)
->   - add the trailing slash in DEVELOPERS  (suggested by Angelo)
->   - reword the help text  (suggested by Angelo)
->   - explain why autoreconf is needed  (suggested by Angelo)
->
-> The same goes for patches 2/3 and 3/3: their v3 changes are only in
-> the cover letter.
->
-> [...]
->
-> > +config BR2_PACKAGE_HOST_ROCKCHIP_RKDEVELOPTOOL
-> > +     bool "host rockchip-rkdeveloptool"
-> > +     depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_9 # host-libusb
->
-> This is the target toolchain version. host-libusb needs the host
-> gcc, so this should be:
->
->         depends on BR2_HOST_GCC_AT_LEAST_4_9 # host-libusb
->
-> It also matches your comment below, which already uses
-> BR2_HOST_GCC_AT_LEAST_4_9.
->
-> > +comment "host rockchip-rkdeveloptool needs a toolchain w/ host gcc >=
-=3D
-> 4.9"
-> > +     depends on !BR2_HOST_GCC_AT_LEAST_4_9
->
-> [...]
->
-> [1]
-> https://buildroot.org/downloads/manual/manual.html#_patch_revision_change=
-log
->
-> Changes Requested:
-> https://patchwork.buildroot.org/project/buildroot/patch/20261208-rock-pi-=
-4b-v4-1-903547f4c575@gmail.com/
->
+To: buildroot@buildroot.org
+Cc: Jean-Paul Etienne <fractalclone@gmail.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 
---00000000000044e752066224657e
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+---
+Jean-Paul Etienne (3):
+      package/rockchip-rkdeveloptool: new host package
+      package/radxa-firmware: new package
+      configs/rock4b_defconfig: add support for Radxa ROCK-PI 4B board
 
-<div dir=3D"ltr"><div dir=3D"ltr">Hi=C2=A0Angelo,<div>thanks for the review=
-,</div><div>fixes will be v5 version of the patch series</div><div>Regards,=
-</div><div>Jean-Paul</div><div><br></div></div><br><div class=3D"gmail_quot=
-e gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Dec =
-8, 2026 at 5:35=E2=80=AFPM Angelo Compagnucci &lt;<a href=3D"mailto:angelo.=
-compagnucci@gmail.com">angelo.compagnucci@gmail.com</a>&gt; wrote:<br></div=
-><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border=
--left:1px solid rgb(204,204,204);padding-left:1ex">Hi Jean-Paul,<br>
-<br>
-Thanks for v4. All my v3 remarks are addressed but one, see below.<br>
-It builds fine here.<br>
-<br>
-On 08/12/26 15:02, Jean-Paul Etienne wrote:<br>
-&gt; rkdeveloptool is an open-source command-line tool<br>
-&gt; used to communicate with Rockchip devices over USB<br>
-&gt; for flashing firmware, reading and writing flash storage<br>
-&gt; and debugging.<br>
-&gt;<br>
-&gt; Signed-off-by: Jean-Paul Etienne &lt;<a href=3D"mailto:fractalclone@gm=
-ail.com" target=3D"_blank">fractalclone@gmail.com</a>&gt;<br>
-&gt; ---<br>
-<br>
-The changelog is missing. The manual asks for one in each patch,<br>
-below the &quot;---&quot; line [1]. The cover letter only says &quot;accoun=
-t for<br>
-comments from Angelo Compagnucci&quot;, which does not tell what changed.<b=
-r>
-For example:<br>
-<br>
-Changes v3 -&gt; v4:<br>
-=C2=A0 - use the github helper=C2=A0 (suggested by Angelo)<br>
-=C2=A0 - license is GPL-2.0+=C2=A0 (suggested by Angelo)<br>
-=C2=A0 - depend on host gcc &gt;=3D 4.9 for host-libusb=C2=A0 (suggested by=
- Angelo)<br>
-=C2=A0 - add the trailing slash in DEVELOPERS=C2=A0 (suggested by Angelo)<b=
-r>
-=C2=A0 - reword the help text=C2=A0 (suggested by Angelo)<br>
-=C2=A0 - explain why autoreconf is needed=C2=A0 (suggested by Angelo)<br>
-<br>
-The same goes for patches 2/3 and 3/3: their v3 changes are only in<br>
-the cover letter.<br>
-<br>
-[...]<br>
-<br>
-&gt; +config BR2_PACKAGE_HOST_ROCKCHIP_RKDEVELOPTOOL<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0bool &quot;host rockchip-rkdeveloptool&quot;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_9 # host-=
-libusb<br>
-<br>
-This is the target toolchain version. host-libusb needs the host<br>
-gcc, so this should be:<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 depends on BR2_HOST_GCC_AT_LEAST_4_9 # host-lib=
-usb<br>
-<br>
-It also matches your comment below, which already uses<br>
-BR2_HOST_GCC_AT_LEAST_4_9.<br>
-<br>
-&gt; +comment &quot;host rockchip-rkdeveloptool needs a toolchain w/ host g=
-cc &gt;=3D 4.9&quot;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0depends on !BR2_HOST_GCC_AT_LEAST_4_9<br>
-<br>
-[...]<br>
-<br>
-[1] <a href=3D"https://buildroot.org/downloads/manual/manual.html#_patch_re=
-vision_changelog" rel=3D"noreferrer" target=3D"_blank">https://buildroot.or=
-g/downloads/manual/manual.html#_patch_revision_changelog</a><br>
-<br>
-Changes Requested: <a href=3D"https://patchwork.buildroot.org/project/build=
-root/patch/20261208-rock-pi-4b-v4-1-903547f4c575@gmail.com/" rel=3D"norefer=
-rer" target=3D"_blank">https://patchwork.buildroot.org/project/buildroot/pa=
-tch/20261208-rock-pi-4b-v4-1-903547f4c575@gmail.com/</a><br>
-</blockquote></div></div>
+ DEVELOPERS                                         |  6 ++
+ board/radxa/rock4b/extlinux.conf.in                |  4 +
+ board/radxa/rock4b/genimage.cfg                    | 40 ++++++++++
+ board/radxa/rock4b/linux.fragment                  |  6 ++
+ .../rock4b/overlay/etc/modprobe.d/brcmfmac.conf    |  4 +
+ .../rock4b/overlay/etc/network/if-down.d/wpacli    |  1 +
+ .../rock4b/overlay/etc/network/if-up.d/wpacli      | 50 ++++++++++++
+ board/radxa/rock4b/overlay/etc/network/interfaces  |  9 +++
+ board/radxa/rock4b/overlay/etc/wpa_supplicant.conf |  8 ++
+ .../overlay/etc/wpa_supplicant/wpa_action.sh       | 20 +++++
+ .../patches/linux-headers/linux-headers.hash       |  1 +
+ board/radxa/rock4b/patches/linux/linux.hash        |  2 +
+ board/radxa/rock4b/patches/uboot/uboot.hash        |  2 +
+ board/radxa/rock4b/post-build.sh                   |  5 ++
+ board/radxa/rock4b/post-image.sh                   | 19 +++++
+ board/radxa/rock4b/readme.txt                      | 91 ++++++++++++++++++++++
+ configs/rock4b_defconfig                           | 63 +++++++++++++++
+ package/Config.in                                  |  1 +
+ package/Config.in.host                             |  1 +
+ package/radxa-firmware/Config.in                   | 15 ++++
+ package/radxa-firmware/radxa-firmware.hash         |  2 +
+ package/radxa-firmware/radxa-firmware.mk           | 26 +++++++
+ package/rockchip-rkdeveloptool/Config.in.host      | 12 +++
+ .../rockchip-rkdeveloptool.hash                    |  5 ++
+ .../rockchip-rkdeveloptool.mk                      | 18 +++++
+ 25 files changed, 411 insertions(+)
+---
+base-commit: dbdbf250f16b959c777813e0c600af7ad48f6a38
+change-id: 20260917-rock-pi-4b-8c894fd89348
 
---00000000000044e752066224657e--
-
---===============3591112817866768456==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Best regards,
+--  
+Jean-Paul Etienne <fractalclone@gmail.com>
 
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
-
---===============3591112817866768456==--
