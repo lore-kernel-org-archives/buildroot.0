@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96195606A32D
-	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 10:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC16606A31D
+	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 10:57:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PIZQiPHX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kR+D2kz8
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YVDFv/cl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b299eSxL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6624D802AE;
-	Wed,  9 Dec 2026 10:57:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CDC1280A8C;
+	Wed,  9 Dec 2026 10:57:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MYez2Yf0vdTe; Wed,  9 Dec 2026 10:57:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6298380AE3
+ id T1zwRiPwcpny; Wed,  9 Dec 2026 10:57:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3D591802F8
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796813851;
-	b=LLmwJIj1WUucf1YBkcsxMTXxlRRlC+m+2GzZwOUdtDy22bAh3Gfo9ZxZMibYD3ukuOI0
-	 dup9eIegmEL5RRSMi35QCZuoJqJJ6nEmQh0aBKe46vHQ+1YXDaaSM82wx6qztdM9BNVv5
-	 FPbXXg39TyCgm4FhU6D3EkyHpNFVn7IAbr6YN+LQB5chHCS8Tc8hVCy/SgAAMvPRAM/LV
-	 I3JGcTzAlOqDf13IbBpWBphQ1tXPRb8t3URSaTN03VqRrRertENcHcvY0YCz/JshzIBbD
-	 dp7NyPxEzkvLhC5NjTD14gXeoyiohKY/mbKOTKaIK8a3ckFTBsccM0bJF/Z2TCCo+uQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796813853;
+	b=hhUqRV4GO/ZVqyN3jNiCCOnEHsmgHo9Envtl+e41+sN4jkHn3BVq2g4CPQDafbowcnFV
+	 fnVheKKKheqbXRhFAWCm5Gx+qxZR0ZT1H+z9qpPdnZeuzLLVeCaBj0dULoPLbihJHvE/f
+	 5fDtMLJqCIh/FrhZz1Xt4bT1DZ0ZeqqyIwO4HnvKSgtEhFULwgBy+DCJxnNxXEDt0Wi3+
+	 YN65F/+cwmSvuktwKvl4Muw+rZSUOPJxPHLUXZAbin/Ae5Svt5DyM+1a7t7XE9JQpobzl
+	 VHjBgROZY4FNm+kXPBKDrCD8+VjBNskz1fVDP8cSGVuNFa9YqqarVOjpQqJmxOqzxng==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796813851;
+	c=relaxed/relaxed; t=1796813853;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=1woj2jfxAJ4wLUeuJZFlfHNOXI00dwYKSUyxBlKpkFw=;
-	b=eUvZmvllUT+Eg30dLYFRe0y4KO+ZZd6IyuzZoCT8F62RR1MLTz2W0+ymwHeULfeIAnn7
-	 FacjZn4m1ebD1oo5sH1wZ3pWu8ap075eB+0ebCdb/QNKRmNXfEKmQy2iAYyb41FjtOlMw
-	 cdxRI8a7n1oYRx44tET6+bEKAPkWaryWGIem3jiOmcEpKuzGuccSXeqBRLlIod6JFcJh8
-	 Lyk1Gp9atRa0gNwrCKMEPuQO7rWYRzBnAwZBimmOP/eAtUMTX9UXrPmj0PF6XKzwF5Stn
-	 si6hO9hTir1YI1xcs5hJdA0seOU8cQ+B7ubaO6tKG0uinfvcKbNuESz4ViI9iWwFk/A==
+	bh=4CpsX9a9ghtmG+8AkSBSey23X3ni7AHJoHz0do5G4Hs=;
+	b=HqJHwe1Dcjd5QjqrlnDOTZk0J3491+5U9URJS+DUYbz0+RrU+QvMR4ijqMIntLR0xGRU
+	 es9+NIZ1QwjL9QRa7l1lOKJGKPnXSYufSO/DwlpEUv744E1kRfUv3D1LQCvfVODrYXJ7r
+	 zZM2XSFTJgJRuA045ZlyMeMa8P++z5/0LgOP0kpjqexGRc72/MmSdThok16pBIL7QsORx
+	 yrN4NDzNBSBspGyADLD1NyROpviaLF31uEDzdChqvS8USOvF3IDGaSAmSpellBKAbJbYC
+	 sXITYSKxmrOnYVaWbf7mRgEEWB6TVj/dOAI3u9ulS4TEpzNq7tK9jlkmm8g6CvUJFSg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796813851;
-	bh=1woj2jfxAJ4wLUeuJZFlfHNOXI00dwYKSUyxBlKpkFw=;
+	s=default; t=1796813853;
+	bh=4CpsX9a9ghtmG+8AkSBSey23X3ni7AHJoHz0do5G4Hs=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=PIZQiPHXTX6DGaB5hpu3JIGYsBOwxPvfYGuHKf0T24+aGJSwKVYB9d6G62E0Dezd5
-	 ueF0NiSioe8q+Z4MyuZjCMM45BCoe1kuumggoB6ROZVvn5A5WLDWTRbvN0jJs5CWKz
-	 fHYMy/7pmaSVfokkY06ElxWZUWJveNE0MHa7VQHLWRNhexHVfg9e5FpyoFYWiRQf9p
-	 xIFSHyyvKU/24OfOT0TI85bWEJyGC+tp65ZCoRriw5EDe9yn+K3ux3v/gjdvzJ7LyZ
-	 siwjNTpVpvkxgEMoPHML7GltdBMCPGyLHgaCdq8cXHCuBd72nzAUtRtf4dr90Qowmx
-	 4r0T3RScOaWaQ==
+	b=YVDFv/cluz7kJtLmIVFbXFXPziDi88nbZMiyK0ahPdMnX1TzKFDIMzKC8ECzBqqG+
+	 LVAfpL43BXIXDtlzCd0Z46Vwk0wO2pKhRkxZ1e0G37gHZ2z2oTVExx8WreWlJIIfOe
+	 7o4QilcykMLP22ityISCC3ly0gqiWGSfAWlTSjAW+ZeQ4fwYfeewyDicv6Mqw1xGvG
+	 2Uj8/ke+bUXxR3ZQx3hzNL78DrwxZXxmLxWVKbvkTjo2feSB7CqjliQzy0nTPj8+h2
+	 jkLT1/3tzHu18mA3WAKj2DgtY1N3FsyluaayC6qY6cK7cssycKgvlCgXUUkVWjc95t
+	 AWCbuerpHcWpw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6298380AE3;
-	Wed,  9 Dec 2026 10:57:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3D591802F8;
+	Wed,  9 Dec 2026 10:57:33 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 105E31C6
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:57:23 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 62D2E2BD
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:57:24 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 020456085A
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:57:23 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 48C8460828
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:57:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id q2XLG_slntLP for <buildroot@buildroot.org>;
- Wed,  9 Dec 2026 10:57:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 026AD60828
+ id zjJF4znOVu8h for <buildroot@buildroot.org>;
+ Wed,  9 Dec 2026 10:57:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C808D6084E
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
+ client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=kR+D2kz8
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 026AD60828
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:57:21 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4ba013938d7so5096845e9.2
- for <buildroot@buildroot.org>; Wed, 09 Dec 2026 02:57:21 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=b299eSxL
+Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
+ [IPv6:2a00:1450:4864:20::32c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C808D6084E
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:57:22 +0000 (UTC)
+Received: by mail-wm1-x32c.google.com with SMTP id
+ 5b1f17b1804b1-4a35a60499eso4990135e9.0
+ for <buildroot@buildroot.org>; Wed, 09 Dec 2026 02:57:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796813840; x=1797418640; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1796813841; x=1797418641; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=U5ckoEz6YYPF1GM30aPxbm7RvW3eq4xITtMAzxuGZE8=;
- b=kR+D2kz8QP3jTiVKwdf56baiiWgWIHuRo17ExjeFYlOfHPLpflssKnETtXbpvyiizG
- 1vsewwzvxq3Gh+j7tZ4LAOtkbq5Q4W11ag3FSwRQFCtfZUJhSrLnaa2ReFiASA/nLqzU
- DW2dStK3c/ObmknCo/MvQo+wxY/JM1xereiimiD7hP3sYLyxjul7ypS7pjRw0LwzITkv
- jBqaeqRKn/lPwdOmmERQ9GGNvHUUqggc8NvivPKPxCJbIgOycN2ntwkz/mtDTiwamvQD
- XJU8ZT129qVGNohfiyIG7SxFNE6CB/bM2rxagoNJwOMyIdNRInwiyak9354gi0NupzME
- B2IQ==
+ bh=/+CCBIg/H39K42YSdkWA+hGnS7kCPLhMAWCgIMh9LGE=;
+ b=b299eSxLXb1+Btvm2M/zNGvg0gQNnqih6sW3/z/M+OGdXBZ6Au/mKZtpIRi1Ys1526
+ QuGxb4YoQ+IDuJb3gzbrHP0eAtc7yUNoGq4V1yV2nBKYStWV6nVS660cuMbs33VZYGHe
+ ZNWs8Pe59cowNe9WwPxqlHrMg+wj8LUGmiEI/V4TgSzbFAplkDEnwEcjay2zOqDh++bb
+ b3spq9U+oCgZaTmjSI0IHaNNU9dNWXmn8u96Da/htK2t7ASW18Rqqa6LtwF80Q0O4fVz
+ LUtZhmIHaRtnZEkWSpT6nfTnsSZH7g1lpzIA259nChf40t1UJdpI8abfpgun4i+I+x9A
+ trmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796813840; x=1797418640;
+ d=1e100.net; s=20260707; t=1796813841; x=1797418641;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=U5ckoEz6YYPF1GM30aPxbm7RvW3eq4xITtMAzxuGZE8=;
- b=FU/ERZIsSFkkgxmQS8n/2XhfujHF3q+gxPlDf49a1ehAjLXBGhC2wrKDq4t2itmhdb
- BohQAMvjraWiBqIG+ACtsPYCoCLsAijYAaZ7X0FihcTqamnWrz87B0q5g40E02rW0zqq
- EUErQjXOhJh54i8lj69cE85TrSLr34nwJK0dkPQ07/b8Y6FeVRqA7tAv6IOLrFH5skdv
- FFaMfCJa0MQCNmrBiH7as5H7VqBIH4GAssA5Is/B6S51V+mRjvL6LFWNBp+PjJ3ZOQXi
- 2Dp2VNqkD36qIoD6Pt4SzvtLn5quYl+rNQzWtF10Ax/7xWx8Uyo7+ZryKzynMugPnrNt
- RckA==
-X-Gm-Message-State: APuU4Z8DVa2/ZX/a91/NkuqkfPS1aLTpm7h8ITz8pbdBPlRBfB24qxkP
- 9KyXvCU1290g/Ht+uGkgH9HC39bvUbNdCRAwzQihpXWyICAJIs94YhKKPuGqBY+jkjk=
-X-Gm-Gg: AZFdTZd2/tad+Jt2frPXpBvjVM9fmkNjN0mj9HYC9dKgQh2wEnzofvE+8nPCL1Z7NSd
- MeuwopcU3SIoVJQk30MzxAEhMpXmgiNCJ0jPlzJLqAW2w9DWlFrJW/sbry9LHbFa00ueCDzPrR8
- tYqH+qKyIKaPKMdtAhZvd2cYPWTsR7cyEpzMbieDTPps5OpTFTS3gHGvHEdvy5IYCyWwtYHysUO
- atEGe4xmkvnu3a8aBqiHiyqYI4uOpIaANM+Zk8QYWFfI41KVSqCT1UB2cNPfVUQQ2Dc7OenXYO5
- lAJZ3MRpJnwNK4SurQ/Fou/zE48z7B/mm+ToV08KyGPmDqML551beOFrGN/ltF0XlXJLhhZlkvC
- 4gHf9r+PCAZa28e6/qC8iGCurKRTUJrDwbfNuUFHpD1Ws0NAJzorMQkR4Vl4+phjHcGbS1GykKr
- 9HvQYzIwqvbV9/kXOT+eNcb1x0X77O/sa2l6JDIYsA4ikUgmAakUSRDyEASDRXsPabNMh/H975x
- 8MhcqrMc5pqC+Bd0yzsNdWBktQGZ9HWhSR6az1/DTv2/ZzM2PFgHJcCbCW6pj9YV4APx6Dmyaa+
- tPUQeccQRkfVLSUasMpN1jFO7aDJey6DBblQucdCntVoPRh+Z08=
-X-Received: by 2002:a05:600c:3b07:b0:4bb:a5e1:720a with SMTP id
- 5b1f17b1804b1-4bc0ed1901emr46243385e9.15.1796813839350; 
- Wed, 09 Dec 2026 02:57:19 -0800 (PST)
+ bh=/+CCBIg/H39K42YSdkWA+hGnS7kCPLhMAWCgIMh9LGE=;
+ b=X9+PADD4gqHqve0ZIK5vzwWorpGUZcJt4BnLEqf5x0vElBqPxZUT8OoJf7d+FbitJA
+ wDWXU1vwLCcrwyYNCxV7N0bC/rl4Cv8Xzr3+2XylOUgoCcHX9ZsuHwz8IX3/K0IPjHyD
+ ErQR5APvUXf6QZaAU62ypu4/dN7DLrWt6fvxp/xPl02skKGczGPeeiLHMupRAp3h1kb7
+ ZkTy8lQOSWJ3GNAnKacVJbAH8J+Dl7uBeO/pWE+BE7aIQLJ5zdilC4NfOLXK0X03NH4a
+ xvVXbDmIFtxz94wbI2y5xfuhA0AeGY0hCOBdbYUBdEQMK+P1oUdDvLw8e6T/A9gNdTj2
+ iMpw==
+X-Gm-Message-State: APuU4Z+Yr9OxceezwqoTYzt2ktKeY0W9yxy/dkRS1G3hTIihJMRZku2w
+ +RBhoWdbo30NZ74ZQnwE0t59qrRuDwla4X/L7XhaLpyfN7qED6sw1XdO9s0nrS+APfM=
+X-Gm-Gg: AZFdTZdXF0ppvWqvBbeiCFQqUfNiJHvkX7dOPta0wlFAKCrBFXwLfVFTcQThgsBerC4
+ 8ziu6hBrnnIXGw5B6jT2tczySxZJHuI8DtOyu8ywapqQYLNlqUeUZBGSkLeqoFXRpu7JWaGFHH1
+ Ee1kOA4mxW6McRb0kgJvu4IhhghRAMRECDXrmoVhBqJvQPuinXimc3c/IaW/aCjN47EjOlqZuS/
+ TkyydKOkPaucAlt8X5uZiVj0ucbB74uO1htn1jn+Egz2ZTNALytJqpenYwaJuSTEI/Fbu1W2o8n
+ 4UlPmk+xYO683TRXc4DEqXKl4RJC68kJNrJO40JSq0j0A0kZiWHtzO1w7GikG6bNd1IL0yWghR4
+ 5WoOcBtyBXNR7LPlK7CVyRYpaF1Ce5yVnxR9w8RjHZAv2Fd/1Q5Wgs6VrhR2xzMRNGmv74fv7Dv
+ 6BvBEqRGJ7VmG6Zh4c8Hx6pabSN+udWFFtyH4WzKqUjrDzWxTlIA+CmJg9tDbX4DROEtWC1r7Th
+ pe1sVhlKdiVy7E8WciZXlA5xCjK/233QgiXwGlXL0qsjbRzuk54VZbnSKr6GIaeiB9wN2wrjPXX
+ iOSU9v+xRcNZBkCC++Iww9F0vV7Ujf/hg68DnFVZ9Cp60lVa6ISx
+X-Received: by 2002:a05:600c:8718:b0:4bb:875b:f23f with SMTP id
+ 5b1f17b1804b1-4bc0ed406fcmr40311535e9.33.1796813840552; 
+ Wed, 09 Dec 2026 02:57:20 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc0f2468cfsm42066875e9.5.2026.12.09.02.57.17
+ 5b1f17b1804b1-4bc0f2468cfsm42066875e9.5.2026.12.09.02.57.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 02:57:18 -0800 (PST)
+ Wed, 09 Dec 2026 02:57:20 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Wed,  9 Dec 2026 11:57:10 +0100
-Message-ID: <20261209105712.154171-5-angelo.compagnucci@gmail.com>
+Date: Wed,  9 Dec 2026 11:57:11 +0100
+Message-ID: <20261209105712.154171-6-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209105712.154171-1-angelo.compagnucci@gmail.com>
 References: <20261116213612.873856-1-angelo.compagnucci@gmail.com>
  <20261209105712.154171-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v6 4/5] package/python-matplotlib: support Qt6
- display
+Subject: [Buildroot] [PATCH v6 5/5] support/testing: add python-matplotlib
+ runtime test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -166,74 +166,143 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "qt display" option of matplotlib needs the Python bindings of Qt.
-Until now, it only worked with Qt5 and python-pyqt5.
+The test uses the same configuration as the python-pyside6 test: Qt6
+with the offscreen platform, on an Aarch64 machine. It checks two
+backends of matplotlib:
 
-With Qt6, use python-pyside6. The Qt backend of matplotlib finds the
-bindings at run time, and it supports both PyQt5 and PySide6.
-
-Qt5 and Qt6 cannot be enabled together, so the option selects the
-bindings that match the Qt version of the configuration.
+- Agg, the default one, which draws to PNG and SVG files;
+- QtAgg, the Qt backend, which must find the PySide6 bindings.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
 Changes v5 -> v6:
-  - Shorter title, was "add Qt6 support to the Qt display"
+  - No change
 
 Changes v4 -> v5:
-  - New patch: the Qt display of matplotlib works with Qt6 too, with
-    python-pyside6. With Qt5 it still uses python-pyqt5. It was already
-    in the second v4, sent by mistake
+  - New patch: a runtime test of matplotlib with Qt6, based on the
+    python-pyside6 test. It was already in the second v4, sent by
+    mistake
 
- package/python-matplotlib/Config.in            | 15 +++++++++++----
- package/python-matplotlib/python-matplotlib.mk |  6 ++++++
- 2 files changed, 17 insertions(+), 4 deletions(-)
+ DEVELOPERS                                    |  2 +
+ .../tests/package/sample_python_matplotlib.py | 39 +++++++++++++++
+ .../tests/package/test_python_matplotlib.py   | 48 +++++++++++++++++++
+ 3 files changed, 89 insertions(+)
+ create mode 100644 support/testing/tests/package/sample_python_matplotlib.py
+ create mode 100644 support/testing/tests/package/test_python_matplotlib.py
 
-diff --git a/package/python-matplotlib/Config.in b/package/python-matplotlib/Config.in
-index 13894004aa..8cd931ffb0 100644
---- a/package/python-matplotlib/Config.in
-+++ b/package/python-matplotlib/Config.in
-@@ -35,10 +35,17 @@ if BR2_PACKAGE_PYTHON_MATPLOTLIB
- 
- config BR2_PACKAGE_PYTHON_MATPLOTLIB_QT
- 	bool "qt display"
--	depends on BR2_PACKAGE_QT5 # python-pyqt5
--	select BR2_PACKAGE_PYTHON_PYQT5
--	select BR2_PACKAGE_QT5BASE_FONTCONFIG
--	select BR2_PACKAGE_QT5BASE_WIDGETS
-+	depends on BR2_PACKAGE_QT5 || \
-+		(BR2_PACKAGE_QT6 && \
-+		BR2_PACKAGE_QT6_GL_SUPPORTS && \
-+		BR2_PACKAGE_LLVM_ARCH_SUPPORTS) # python-pyside6
-+	# Qt5
-+	select BR2_PACKAGE_PYTHON_PYQT5 if BR2_PACKAGE_QT5
-+	select BR2_PACKAGE_QT5BASE_FONTCONFIG if BR2_PACKAGE_QT5
-+	select BR2_PACKAGE_QT5BASE_WIDGETS if BR2_PACKAGE_QT5
-+	# Qt6
-+	select BR2_PACKAGE_PYTHON_PYSIDE6 if BR2_PACKAGE_QT6
-+	select BR2_PACKAGE_QT6BASE_FONTCONFIG if BR2_PACKAGE_QT6
- 
- endif
- 
-diff --git a/package/python-matplotlib/python-matplotlib.mk b/package/python-matplotlib/python-matplotlib.mk
-index 067bd68685..244663f719 100644
---- a/package/python-matplotlib/python-matplotlib.mk
-+++ b/package/python-matplotlib/python-matplotlib.mk
-@@ -27,8 +27,14 @@ PYTHON_MATPLOTLIB_CONF_ENV += \
- 	_PYTHON_SYSCONFIGDATA_NAME=$(PKG_PYTHON_SYSCONFIGDATA_NAME) \
- 	PYTHONPATH=$(PYTHON3_PATH)
- 
-+# The Qt backend of matplotlib finds the Python bindings of Qt at run
-+# time: PyQt5 with Qt5, PySide6 with Qt6.
- ifeq ($(BR2_PACKAGE_PYTHON_MATPLOTLIB_QT),y)
-+ifeq ($(BR2_PACKAGE_QT5),y)
- PYTHON_MATPLOTLIB_DEPENDENCIES += python-pyqt5
-+else
-+PYTHON_MATPLOTLIB_DEPENDENCIES += python-pyside6
-+endif
- endif
- 
- $(eval $(meson-package))
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 4cf5ce24f4..68806a0666 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -270,7 +270,9 @@ F:	package/sshguard/
+ F:	package/sunwait/
+ F:	package/sysdig/
+ F:	package/uthash/
++F:	support/testing/tests/package/sample_python_matplotlib.py
+ F:	support/testing/tests/package/sample_python_pyside6.py
++F:	support/testing/tests/package/test_python_matplotlib.py
+ F:	support/testing/tests/package/test_python_pyside6.py
+ F:	support/testing/tests/package/test_qt6.py
+ F:	support/testing/tests/package/test_qt6/
+diff --git a/support/testing/tests/package/sample_python_matplotlib.py b/support/testing/tests/package/sample_python_matplotlib.py
+new file mode 100644
+index 0000000000..beb84da680
+--- /dev/null
++++ b/support/testing/tests/package/sample_python_matplotlib.py
+@@ -0,0 +1,39 @@
++import os
++
++import matplotlib
++
++
++def plot(name):
++    import matplotlib.pyplot as plt
++    fig, ax = plt.subplots()
++    ax.plot([1, 2, 3], [1, 4, 9])
++    fig.canvas.draw()
++    fig.savefig(name)
++    assert os.path.getsize(name) > 0
++    return fig
++
++
++def test_agg():
++    # The default backend, with no display
++    matplotlib.use("Agg")
++    fig = plot("/tmp/plot.png")
++    assert type(fig.canvas).__name__ == "FigureCanvasAgg"
++    plot("/tmp/plot.svg")
++
++
++def test_qtagg():
++    # Without DISPLAY, matplotlib takes the system for headless, and
++    # refuses the Qt backend. With a QApplication running, it accepts it.
++    from PySide6.QtWidgets import QApplication
++    app = QApplication([])
++    matplotlib.use("QtAgg")
++    from matplotlib.backends.qt_compat import QT_API
++    assert QT_API == "PySide6"
++    fig = plot("/tmp/plot-qt.png")
++    assert type(fig.canvas).__name__ == "FigureCanvasQTAgg"
++    QApplication.shutdown(app)
++
++
++if __name__ == "__main__":
++    test_agg()
++    test_qtagg()
+diff --git a/support/testing/tests/package/test_python_matplotlib.py b/support/testing/tests/package/test_python_matplotlib.py
+new file mode 100644
+index 0000000000..de07c1975b
+--- /dev/null
++++ b/support/testing/tests/package/test_python_matplotlib.py
+@@ -0,0 +1,48 @@
++import os
++
++from tests.package.test_python import TestPythonPackageBase
++
++
++# gitlab-runner: 2xlarge
++class TestPythonPy3MatplotlibQt6(TestPythonPackageBase):
++    __test__ = True
++    # The same configuration as the python-pyside6 test:
++    # - Aarch64, to have more than 256 MB of memory;
++    # - an ext4 root filesystem on a virtio disk, not a cpio initrd.
++    #   The image is big, and this saves memory.
++    config = \
++        """
++        BR2_aarch64=y
++        BR2_TOOLCHAIN_EXTERNAL=y
++        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
++        BR2_LINUX_KERNEL=y
++        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
++        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.1.81"
++        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
++        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
++        BR2_PACKAGE_MESA3D=y
++        BR2_PACKAGE_MESA3D_GALLIUM_DRIVER_SOFTPIPE=y
++        BR2_PACKAGE_MESA3D_OPENGL_EGL=y
++        BR2_PACKAGE_MESA3D_OPENGL_ES=y
++        BR2_PACKAGE_QT6=y
++        BR2_PACKAGE_QT6BASE_DEFAULT_QPA="offscreen"
++        BR2_PACKAGE_PYTHON3=y
++        BR2_PACKAGE_PYTHON_MATPLOTLIB=y
++        BR2_PACKAGE_PYTHON_MATPLOTLIB_QT=y
++        BR2_TARGET_ROOTFS_EXT2=y
++        BR2_TARGET_ROOTFS_EXT2_4=y
++        BR2_TARGET_ROOTFS_EXT2_SIZE="512M"
++        # BR2_TARGET_ROOTFS_TAR is not set
++        """
++    sample_scripts = ["tests/package/sample_python_matplotlib.py"]
++    timeout = 60
++
++    def login(self):
++        drive = os.path.join(self.builddir, "images", "rootfs.ext4")
++        kern = os.path.join(self.builddir, "images", "Image")
++        self.emulator.boot(arch="aarch64",
++                           kernel=kern,
++                           kernel_cmdline=["root=/dev/vda console=ttyAMA0"],
++                           options=["-M", "virt", "-cpu", "cortex-a57", "-m", "512M",
++                                    "-drive", f"file={drive},if=virtio,format=raw"])
++        self.emulator.login()
 -- 
 2.53.0
 
