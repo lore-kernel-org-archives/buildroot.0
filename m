@@ -2,139 +2,255 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315D6606A330
-	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 09:09:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4CD606A6A8
+	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 10:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sb1myXY3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=TiJIgaiu
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UpDR0LeI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 44C0A80E48;
-	Wed,  9 Dec 2026 09:09:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 94A4D80E27;
+	Wed,  9 Dec 2026 10:05:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pxzZd_5AgyKx; Wed,  9 Dec 2026 09:09:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E59BD80C53
+ id BQPsDAR9lnNN; Wed,  9 Dec 2026 10:05:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C521080E1F
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796807392;
-	b=nXSZjE/vBk4z5WBWvPEP6hjzffezm8l4HFRnaNoNLtiBUsbFgA7svM+ZdMC4UmPWCK39
-	 uKWwXbyFCYqnttgvz9VT0Ye8DNsshPIy7WgnIHx6dkKQpqVOZ4PhhrPlETbsQwCEgo2V1
-	 vCGFye7p2DGy7BwPQ31OzEUkNXOjkeRP7w42Bl681nlYF7oXpdFho0eKF1I1GaAyWoumY
-	 s5cP2lqmaUr5iZsqntTkwlRPwPLHGloohZ3szQi++X+26kja0e1Ca/vgF1jqkW7soe7gi
-	 tyOGkuf2w1pjysY6QCvtUhbo/H+SBjaZIDy2TWy5d4AdsjzSXCYR3fmP6pBGqu8+Mig==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796810755;
+	b=D1OfpGSqBNOg2BP4zIZ6f8fs/heV4oukU+aeXQaAjeDHkw3MNg1QhcKHa2SDwyBWmU/z
+	 ITzrhpwStEFXSnENfBEzGpMFe7boHYbMHZTjuOHI11k/TYVhC4/LABxQI98i6S+snmP4+
+	 z6vMI2+75eyZluAW6mlBt1oU09up3S7sANagagrBgCZIF60bsEVyz3FNvmQ5f7UVuVnOF
+	 ef9mdgqnFLodePpzEQABMcQfZRAiiFR2oEU97HWDtyF/NolVNO3+kP3o/SgmoukAjltET
+	 271FZ2mUnSGEdM2cRuknOMdX9ParQXnpWe32fzpe+oyM8/+rn6FjMQdTcEc+H+9+bDA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796807392;
+	c=relaxed/relaxed; t=1796810755;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:MIME-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM2-Signature:Message-Instance:X-UI-Sender-Class:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:References:
+	 Content-Language:Autocrypt:In-Reply-To:X-Provags-ID:UI-OutboundReport:
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=odka7+z9Sw2ArqeWr0aq1Egk9x6KOFutKtcNPngvmqE=;
-	b=X60dGx9gaSYfFSGSxZwEKzKg3HFrIwSV9nuA/cZvLzD3HmI45YrJkJQW3zgwDI3ciO0u
-	 VBYOmrUdaeylnZc87l5Qpa8V49uRq/Gbvq/MOKUBkpE9E2JdXVINzPm1ubUfN9V/baW/l
-	 WPrsjpYzUSjGI7QRvY2sAXL3bZCxZHqbnHvAFstpqiaHFAr05mTPMua+cn8EyhFpod5xV
-	 OplkU5v9+X+M6mZPBVcN2N6/OyvIy0b/RZAyqRPgFYF7LiCiNIivduSYm6mHvYZrPgHap
-	 RilWtSW0yVxmTWvIlqLINLV4NiciIYkRRW06wiYRgoW/9mhQ6fk+OeVVOgjcmsl1vXg==
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
+	 Reply-To:Content-Transfer-Encoding:Content-Type:Errors-To:Sender;
+	bh=EilmB7hD3ac2F4nSkZg36ihYAgt2T0eU6s3LEz1mDWg=;
+	b=KXCSIhLHDmwNI8Q0cOoP5pSK9wyVU1SLxgmULlOEg78z97gU5vPiIQmSqVRyrkMPZYpb
+	 kc5ObH1m1s+lVopmtnXC7IjYXxXsdVpfqPZqaTJ8gFlyRAkjF0ZTd4AVfcZTl6k/ORaDj
+	 dYSISTQw2EbSlDFX1IRKPMnYbu+A2AJ3fp6G+Zi3/AeH3Bpg4wGNNIO+ctxWqkP4R5QC8
+	 3P1IMsCo+ymrh+F6rsO7K7AWWHmbK9HL0CFDdIP64cvuVpXqYIKPSBDtypX33s2Ym+CS2
+	 vH/S7cDsciY1dbQL4K8wpnnrYuBJZMXWs2Z81Q6XXjpFsk8/pl6hdYa2bJam4/zNs6Q==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796807392;
-	bh=odka7+z9Sw2ArqeWr0aq1Egk9x6KOFutKtcNPngvmqE=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=sb1myXY36CErZdO74eRVdn0QegkrU9pG2FXPiuXwWatVE8S19UISvSHhVSphH2Lur
-	 7G9PtEM8+ns1RjXipwN1pGSlk13QetrsgtpbNgyj9wXAUSXQQkB1pRQhsvgriikZty
-	 Xe43kzBaM35swEepemq32wx8cXslNdHfJSAlhr3PU2H28Ry7bVmlptV7071GX0jlf2
-	 8uF7RIl8OacBl6RKtORD2yJq2J4GysSkAuqk7PVSla+GLcKdLq71oPMSzkLhJ+wL9/
-	 or0xdydCzAUOOk5tj4ggZdtmyYaRrTYuFsRiVTR0ok4cF/5uqipThagc2HsAP/fetW
-	 UtXmWGwSLaeYw==
+	s=default; t=1796810755;
+	bh=EilmB7hD3ac2F4nSkZg36ihYAgt2T0eU6s3LEz1mDWg=;
+	h=Date:To:References:In-Reply-To:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 From;
+	b=UpDR0LeIvOGYhgQqDVfFIBwuiJQP2LPeosjyDCWAUAmqnu5SO2JAYN5rikHcpQBCi
+	 SPUi8NPMTWMOWslUV10g/vVYWM75RBkzod62SCIrs5LhlrCGA9MOyI2+2q+Xm71Eho
+	 Sz1bTciO2Y8mkAo4VHpb3WpZS9BGm8DtajP3iYvDMC2ktITwaqNSrJV/Gx4qlguOVJ
+	 APfKL8tE8X+MDPTLdpYsafdhr3k19grDexDvGkm1RMdcPYK9v0VwTmPB7ymWVnp7Z0
+	 F8iUo23Ri6cnof9sQwbilOdcPiDQ5FCxO3CpEwC9/tDSjJtZs0AG7V7kq6/OZst0Me
+	 1JYOLdToo6Q9Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E59BD80C53;
-	Wed,  9 Dec 2026 09:09:51 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C521080E1F;
+	Wed,  9 Dec 2026 10:05:55 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id AA1E02FF
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 09:09:49 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 6401F4DD
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:05:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 90346400EA
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 09:09:49 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 55D8B400EA
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:05:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BFxh5PmD1gI5 for <buildroot@buildroot.org>;
- Wed,  9 Dec 2026 09:09:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1C91D40076
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::62c"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::62c; helo=mail-ej1-x62c.google.com;
- envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=googlemail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
- header.a=rsa-sha256 header.s=20260707 header.b=TiJIgaiu
-Received: from mail-ej1-x62c.google.com (mail-ej1-x62c.google.com
- [IPv6:2a00:1450:4864:20::62c])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1C91D40076
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 09:09:47 +0000 (UTC)
-Received: by mail-ej1-x62c.google.com with SMTP id
- a640c23a62f3a-c55725f83eeso80241966b.0
- for <buildroot@buildroot.org>; Wed, 09 Dec 2026 01:09:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20260707; t=1796807386; x=1797412186; darn=buildroot.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=zzK82Aj4EoLaSTm7sPK8KZZX4gfoBJ26/KqP/FsM1rM=;
- b=TiJIgaiuhb9vtsJSkUlscC5GC6NVJkN2i4Dp6JCqvAfIYOOB72u0ZTOXB9Yo2YJEW/
- tV1zrcxM577K30KYCqWtzDuWiAi5vsFv+VLDDrKMfFhtl/cmvWTdUTB1PsZ9QDjj3KQz
- xJUM69bolbXBNP8NZn4gYZouQNn+s7kFKkKThvPg7GgC6IN4mW+fPFWx4XeLv2uA9BTa
- DgyaFXPTFxzb3B5aLUN/xNMMDo7fexO1aUOlL/OS1k3XFsJ2c+U/HkjoQdJKYS8axi3u
- l+m0gjql+gDSF1Bbp24Desg0aiqb9kc2GIY2R/tqW+iOkz0H70snuS6wE60DADRhDqTp
- xUxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796807386; x=1797412186;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=zzK82Aj4EoLaSTm7sPK8KZZX4gfoBJ26/KqP/FsM1rM=;
- b=MU+7ikL4IFALw21QGNuL500YZkaXLRT1ucKkj24Kmk5MDdlpBa075zeSnmxe4WnUiH
- Q7DkzB3bmzEWUuPbp86ScizYFluRIK0Ca3dFloI6wXSp0x1LnD6nVwLdlkl2oZpWaGGJ
- RwxrlMycQuqZyDHFSt6AJZOFlwVGTTv95F8F7w7vUoCPqFYiKP3W71BOoa9ERMnUPFM9
- xXdX8H6Qzs8QEAe8KBaN0oNuV0OM5z35Iol4Ig/W1ReTyMAITlE/5LmQQFiSMfAfBcqr
- EXuYYhf4RYSGsAn6OZ61k7fTz1HTT7Fw8k8pkiLNZfhlADnQ/xU8bQJg7ZPfivtwqlFK
- 2ReA==
-X-Gm-Message-State: APuU4Z88te2fMzJuK5pZijYLucUd+m8XcaFOCsD1vpTXH5zWFvRUX8d9
- kqe9n2WRnAasNoSXnXj3zF7orwdbTCncrxhDaeGRFMJvdIbNLwW2pm+TINIWRw==
-X-Gm-Gg: AZFdTZeH9icp7OAdQ55SPp/CP3LZ9gQRE6m9gEP5zy4EXZnnh7XKvqA3pHJi1bFrbb+
- oXELz35q5qNTfVGJLa+R6rCGTpGw5CDoRpc2CwEzuOGt46xV57QaKx59fm9EavqaiRd2cY0j06M
- CAAxaqQyAuoppH2mJQ1ft2DstyHMy9k99OifcLQb1LiwFDAk5Atq5QjVZmoMTH5vlTJFaTLHEaM
- eUpTLa2m/rzQhO3sKvha7Lz12dUZgPsQu2czbNyOu0uAK9E+WNAkL5SC7bp+g2bJzE1YYWi17Ev
- E2wsIMtFILMWTUM7E3KgUl68ZxIfLb11NlQJSTfS5MU05kZmYrv/q2iCvs5cyVQGe9V5qPkYu0b
- Lhe1K2ov4Iut834PfaevlhM8f55F3WaXb6izKFj8LrcivdFUwGD9IikEyyJs1REVTtGnP/Sfwx0
- 452sljeoEvDhZXOQM/yJ4MqdeRBBVNaDalgydBeZ8nXuVl7RPK2TuwfkowkcoL9tQXbSnDQILcE
- XtuqN9QyerPeE9gj6fdvA06AwGxR6fRx7OzgHRy6+mVNnBDblA0j+D5/3Ak6bZDplfa6D/SrFSq
- 4vEi0Nk9CuvT7ITdDu2TFe8tGqkjYEbk0A7fL1Gw6JtRpY9LHyEc19tDjrf0GGOJIzLFQEZGtoB
- +/zw6j5YH
-X-Received: by 2002:a17:906:3a85:b0:c55:8652:d131 with SMTP id
- a640c23a62f3a-c5596065ed0mr116812566b.10.1796807385622; 
- Wed, 09 Dec 2026 01:09:45 -0800 (PST)
-Received: from development2.visionsystems.local (mail.visionsystems.de.
- [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5597983fedsm62357966b.8.2026.12.09.01.09.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 01:09:45 -0800 (PST)
-From: Yegor Yefremov <yegorslists@googlemail.com>
-To: buildroot@buildroot.org
-Date: Wed,  9 Dec 2026 10:09:44 +0100
-Message-Id: <20261209090944.8524-1-yegorslists@googlemail.com>
-X-Mailer: git-send-email 2.34.1
+ id 3iRJnN9THswW for <buildroot@buildroot.org>;
+ Wed,  9 Dec 2026 10:05:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 63ABB40076
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.17.22;
+ helo=mout.gmx.net; envelope-from=fiona.klute@gmx.de; receiver=<UNKNOWN> 
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 63ABB40076
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 10:05:50 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1796810747; mf=PGZpb25hLmtsdXRlQGdteC5kZT4=;
+ rt=PGJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnPg==; d=gmx.de;
+ s=s31663417:rsa-sha256:neuKyc9lfhXaiZ6UTkh40f2rQWdh
+ hpoBnvg5grfyMzfYfgHdFDVYh4Y6DXldamGRseQdjkUn9llNTFVQEhvjpPfbHv21Oz8d+vCaMW6
+ x8/kQ7Q9WNzNFvO0Yi2QWz5ZIllr2KDhswq1ty4GDp57rgh7n+UsXWBft97AjZ8NMt1TQbN5axt
+ P68NbTZma4dG48VDiTtcx77fxFVpzGaqngjiBPfkSpNOXAV0reW8afdL0l8H8u7ijNd/FGMhyRy
+ Pnj3pznL6vJrl2rttcAw6aVo5B4DCJufN2biS6vgIus601GgZQCJZwmH7ln93qN1cL65sV0OZrI
+ pHiNmPkX3/ja8w==;
+Message-Instance: m=1; h=sha256: Nu6XY5StKq1BBftkf/XBOh5fwGIvbeO/4ETtD95ixRY=:
+ 3xII2SpS+bI0LH9wUi7lfNnK3Y0I4zdv5Eo8lQCNr1c=, sha512:
+ 3lISlrAHZ3vvIvzGsUcmywYy/6wcJGuQKs1Uc0TIEQV0TB8/P1UOwxw33aSHRgbRwZcCTZwTt0RkKHaocid7EQ==:
+ xQb39GUsUxrAiWB86+shwrG0G610wPMLmqi744CsdriaFVC6CY5qiFoFgkCfmr0oVwuLACze1BJ8ybqjKafRtA==;
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mof9F-1yCU2F2LIP-00kcew; Wed, 09
+ Dec 2026 11:05:46 +0100
+Message-ID: <6cbf90a6-3bc5-4eaf-822d-8a4fa225809f@gmx.de>
+Date: Wed, 9 Dec 2026 11:05:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/libcurl: security bump to version 8.24.0
+User-Agent: Mozilla Thunderbird
+To: Bernd Kuhls <bernd@kuhls.net>, buildroot@buildroot.org
+References: <20261209064444.206118-1-bernd@kuhls.net>
+Content-Language: en-US, de-DE-1901, de-DE
+Autocrypt: addr=fiona.klute@gmx.de; keydata=
+ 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
+In-Reply-To: <20261209064444.206118-1-bernd@kuhls.net>
+X-Provags-ID: V03:K1:yzkpc3FaSXtfD9r/pUVyVJ3GVOXF5hxJ+JKMIRpKp9NQSwVuQ4l
+ IIFiGXJNOL5qTugRGvzyB2v8d7ZvetWR7vJVW/POseMUk/xrmqlkeB790+rROtjN5tzeMJO
+ rJta1uD638n7rOKRX/EKtL10xmlRsGE9Iok1ymluLHbyfYmocGkxPfFBfSYwgEV5O4U71Vy
+ 5d1+b03vEsxeaS0Y/U0Xw==
+UI-OutboundReport: notjunk:1;M01:P0:mjI7I/Ck3aA=;c9H5JIYCGpmG0G8rtHLhdO+zoZy
+ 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
+ l+YyZZ7trqv2Zdd+CMUk2NMDT1UzsTQnFc/Fg==
+Subject: Re: [Buildroot] [PATCH 1/1] DEVELOPERS: remove Bernd Kuhls from
+ eudev
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,369 +260,39 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
+From: Fiona Klute via buildroot <buildroot@buildroot.org>
+Reply-To: Fiona Klute <fiona.klute@gmx.de>
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fixes the following vulnerabilities:
+Am 09.12.26 um 07:44 schrieb Bernd Kuhls:
+> Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 
-- CVE-2026-111480: pause UAF from within callback
-  https://curl.se/docs/CVE-2026-111480.html
+Applied to master, thanks!
 
-- CVE-2026-111481: server-set cookie still aborts cookie jar load
-  https://curl.se/docs/CVE-2026-111481.html
-
-- CVE-2026-111482: libssh2 known hosts prefix match
-  https://curl.se/docs/CVE-2026-111482.html
-
-- CVE-2026-111483: GnuTLS accepts non-successful OCSP staples
-  https://curl.se/docs/CVE-2026-111483.html
-
-- CVE-2026-111878: OpenSSL provider UAF on TLS shutdown
-  https://curl.se/docs/CVE-2026-111878.html
-
-- CVE-2026-111950: TLS session cache diff scheme reuse
-  https://curl.se/docs/CVE-2026-111950.html
-
-- CVE-2026-111951: curl -OJ truncate without filename
-  https://curl.se/docs/CVE-2026-111951.html
-
-- CVE-2026-111952: OpenSSL provider use-after-free again
-  https://curl.se/docs/CVE-2026-111952.html
-
-- CVE-2026-111954: upload reader failed redirect UAF
-  https://curl.se/docs/CVE-2026-111954.html
-
-- CVE-2026-115528: wolfSSL TLS connect without cert
-  https://curl.se/docs/CVE-2026-115528.html
-
-- CVE-2026-124333: pinning bypass with TLS early data
-  https://curl.se/docs/CVE-2026-124333.html
-
-- CVE-2026-124334: SCP upload failure ignored
-  https://curl.se/docs/CVE-2026-124334.html
-
-- CVE-2026-125700: borrowed header list duphandle UAF
-  https://curl.se/docs/CVE-2026-125700.html
-
-- CVE-2026-125701: HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin
-  https://curl.se/docs/CVE-2026-125701.html
-
-The remaining five issues fixed in this release only affect Schannel
-(Windows) and SecTrust (Apple) builds.
-
-https://curl.se/ch/8.24.0.html
-
-Drop patch 0001, which is part of this release, and with it
-LIBCURL_AUTORECONF.
-
-NTLM support has been removed, so drop the now unknown --disable-ntlm
-option.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
----
- ...o-detect-explicit_bzero-in-configure.patch | 235 ------------------
- package/libcurl/libcurl.hash                  |   6 +-
- package/libcurl/libcurl.mk                    |   5 +-
- 3 files changed, 4 insertions(+), 242 deletions(-)
- delete mode 100644 package/libcurl/0001-build-auto-detect-explicit_bzero-in-configure.patch
-
-diff --git a/package/libcurl/0001-build-auto-detect-explicit_bzero-in-configure.patch b/package/libcurl/0001-build-auto-detect-explicit_bzero-in-configure.patch
-deleted file mode 100644
-index 475c55b6e6..0000000000
---- a/package/libcurl/0001-build-auto-detect-explicit_bzero-in-configure.patch
-+++ /dev/null
-@@ -1,235 +0,0 @@
--From e55a7ff40ebe1974735205135dfb3bf9e3db269b Mon Sep 17 00:00:00 2001
--From: Viktor Szakats <commit@vsz.me>
--Date: Mon, 9 Nov 2026 19:24:43 +0100
--Subject: [PATCH] build: auto-detect `explicit_bzero()` in configure
--
--Replacing compile-time auto-detection. Mainly due to MUSL, which offers
--no means to detect its presence or version via the preprocessor,
--requiring costly configure-time detection.
--
--After this patch `explicit_bzero()` is used with MUSL 1.1.20+
--(2018-09-04), and potentially more platforms which wasn't expliticly
--opted-in previously.
--
--This in turn avoids this link-time error, and suspect toolchain bug,
--when falling back to the local memzero, combined with LoongArch ld
--2.45.1 + gcc 16.2.0:
--```
--gcc/loongarch64-buildroot-linux-musl/16.2.0/.../loongarch64-buildroot-linux-musl/bin/ld: read-only segment has dynamic relocations
--```
--Ref: https://autobuild.buildroot.org/results/558c08d552920e45628254bdc029518120a35ae1
--
--Reported-by: Yegor Yefremov
--Fixes #23844
--Follow-up to 982e2e8c75f157940ef100f59dea94c4eb607058 #21989
--Follow-up to 066478f6346a2d987a9ecc3bd3bf45764d69c1c4 #21598
--
--Closes #23866
--
--Upstream: https://github.com/curl/curl/commit/e55a7ff40ebe1974735205135dfb3bf9e3db269b
--Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
-----
-- CMake/unix-cache.cmake     |  9 +++++
-- CMakeLists.txt             |  5 ++-
-- configure.ac               |  6 +++-
-- lib/cf-socket.c            |  4 +++
-- lib/curl_config-cmake.h.in |  3 ++
-- lib/curl_setup.h           | 15 +++------
-- m4/curl-functions.m4       | 67 ++++++++++++++++++++++++++++++++++++++
-- 7 files changed, 96 insertions(+), 13 deletions(-)
--
--diff --git a/CMake/unix-cache.cmake b/CMake/unix-cache.cmake
--index b6b544442046..468bd3e4dc01 100644
----- a/CMake/unix-cache.cmake
--+++ b/CMake/unix-cache.cmake
--@@ -69,6 +69,15 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux" OR
--        CMAKE_SYSTEM_NAME STREQUAL "NetBSD")
--   set(HAVE_EVENTFD 1)
-- endif()
--+if(CYGWIN OR
--+   CMAKE_SYSTEM_NAME STREQUAL "Linux" OR  # glibc 2.25+, MUSL 1.1.20+
--+   CMAKE_SYSTEM_NAME STREQUAL "DragonFlyBSD" OR  # 5.6+
--+   CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" OR  # 11 r272673+
--+   CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")  # 5.5+
--+  set(HAVE_EXPLICIT_BZERO 1)
--+elseif(APPLE)
--+  set(HAVE_EXPLICIT_BZERO 0)
--+endif()
-- if(ANDROID AND ANDROID_PLATFORM_LEVEL GREATER_EQUAL 34)
--   set(HAVE_MEMSET_EXPLICIT 1)
-- endif()
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index a9df7a21bc3c..23f21dd37d47 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -1739,7 +1739,10 @@ if(NOT WIN32)
-- 
--   check_symbol_exists("memset_s" "string.h" HAVE_MEMSET_S)
--   if(NOT HAVE_MEMSET_S)
---    check_function_exists("memset_explicit" HAVE_MEMSET_EXPLICIT)
--+    check_symbol_exists("explicit_bzero" "string.h" HAVE_EXPLICIT_BZERO)
--+    if(NOT HAVE_EXPLICIT_BZERO)
--+      check_function_exists("memset_explicit" HAVE_MEMSET_EXPLICIT)
--+    endif()
--   endif()
-- endif()
-- 
--diff --git a/configure.ac b/configure.ac
--index d6a542311116..ebefb158a27f 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -4242,7 +4242,11 @@ if test "$curl_cv_native_windows" != "yes"; then
-- 
--   CURL_CHECK_FUNC_MEMSET_S
--   if test "$curl_cv_func_memset_s" = "no"; then
---    AC_CHECK_FUNCS([memset_explicit])
--+    dnl Use complex detection to avoid misdetection on old Linux.
--+    CURL_CHECK_FUNC_EXPLICIT_BZERO
--+    if test "$curl_cv_func_explicit_bzero" = "no"; then
--+      AC_CHECK_FUNCS([memset_explicit])
--+    fi
--   fi
-- fi
-- 
--diff --git a/lib/cf-socket.c b/lib/cf-socket.c
--index 97b5fa89d219..9073274ba0c2 100644
----- a/lib/cf-socket.c
--+++ b/lib/cf-socket.c
--@@ -59,6 +59,10 @@
-- #include <inet.h>
-- #endif
-- 
--+#ifdef __DragonFly__
--+#include <sys/param.h>  /* for __DragonFly_version */
--+#endif
--+
-- #include "urldata.h"
-- #include "curl_trc.h"
-- #include "if2ip.h"
--diff --git a/lib/curl_config-cmake.h.in b/lib/curl_config-cmake.h.in
--index 45c5de970dce..dbbbd04fdfb8 100644
----- a/lib/curl_config-cmake.h.in
--+++ b/lib/curl_config-cmake.h.in
--@@ -234,6 +234,9 @@
-- /* Define to 1 if you have the `opendir' function. */
-- #cmakedefine HAVE_OPENDIR 1
-- 
--+/* Define to 1 if you have the explicit_bzero function. */
--+#cmakedefine HAVE_EXPLICIT_BZERO 1
--+
-- /* Define to 1 if you have the memset_explicit (C23) function. */
-- #cmakedefine HAVE_MEMSET_EXPLICIT 1
-- 
--diff --git a/lib/curl_setup.h b/lib/curl_setup.h
--index d4d0f25bfe24..504b21210352 100644
----- a/lib/curl_setup.h
--+++ b/lib/curl_setup.h
--@@ -1638,9 +1638,8 @@ typedef struct sockaddr_un {
-- #endif
-- 
-- /* For FreeBSD it is included from curl/curl.h */
---#if defined(__DragonFly__) || defined(__OpenBSD__) || defined(__NetBSD__)
---#include <sys/param.h>  /* for __DragonFly_version, OpenBSD,
---                           __NetBSD_Version__ */
--+#ifdef __NetBSD__
--+#include <sys/param.h>  /* for __NetBSD_Version__ */
-- #endif
-- 
-- /* NetBSD before 6.1 did not set SS_NBIO for SOCK_NONBLOCK. */
--@@ -1660,16 +1659,10 @@ typedef struct sockaddr_un {
-- #endif
-- #elif defined(HAVE_MEMSET_S)
-- #define curlx_memzero_low(buf, size)  (void)memset_s(buf, size, 0, size)
--+#elif defined(HAVE_EXPLICIT_BZERO)
--+#define curlx_memzero_low(buf, size)  explicit_bzero(buf, size)
-- #elif defined(HAVE_MEMSET_EXPLICIT)
-- #define curlx_memzero_low(buf, size)  (void)memset_explicit(buf, 0, size)
---#elif defined(__CYGWIN__) || \
---  (defined(__NEWLIB__) && !defined(__CLIB2__)) || \
---  (defined(__GLIBC__) && \
---    (__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 25))) || \
---  (defined(__DragonFly__) && __DragonFly_version >= 500600 /* 5.6+ */) || \
---  (defined(__FreeBSD__) && __FreeBSD_version >= 1100037 /* 11.0+ */) || \
---  (defined(__OpenBSD__) && OpenBSD >= 201405 /* 5.5+ */)
---#define curlx_memzero_low(buf, size)  explicit_bzero(buf, size)
-- #elif defined(__NetBSD__) && __NetBSD_Version__ >= 702000000 /* 7.2+ */
-- #define curlx_memzero_low(buf, size)  (void)explicit_memset(buf, 0, size)
-- #endif
--diff --git a/m4/curl-functions.m4 b/m4/curl-functions.m4
--index 64046a834afb..2edbdf0fb5f4 100644
----- a/m4/curl-functions.m4
--+++ b/m4/curl-functions.m4
--@@ -3956,6 +3956,73 @@ AC_DEFUN([CURL_CHECK_FUNC_MEMSET_S], [
--   fi
-- ])
-- 
--+dnl CURL_CHECK_FUNC_EXPLICIT_BZERO
--+dnl -------------------------------------------------
--+dnl Verify if explicit_bzero is available.
--+
--+AC_DEFUN([CURL_CHECK_FUNC_EXPLICIT_BZERO], [
--+
--+  tst_links_explicit_bzero="unknown"
--+  tst_proto_explicit_bzero="unknown"
--+  tst_compile_explicit_bzero="unknown"
--+
--+  AC_MSG_CHECKING([if explicit_bzero can be linked])
--+  AC_LINK_IFELSE([
--+    AC_LANG_FUNC_LINK_TRY([explicit_bzero])
--+  ],[
--+    AC_MSG_RESULT([yes])
--+    tst_links_explicit_bzero="yes"
--+  ],[
--+    AC_MSG_RESULT([no])
--+    tst_links_explicit_bzero="no"
--+  ])
--+
--+  if test "$tst_links_explicit_bzero" = "yes"; then
--+    AC_MSG_CHECKING([if explicit_bzero is prototyped])
--+    AC_EGREP_CPP([explicit_bzero],[
--+      $curl_includes_string
--+    ],[
--+      AC_MSG_RESULT([yes])
--+      tst_proto_explicit_bzero="yes"
--+    ],[
--+      AC_MSG_RESULT([no])
--+      tst_proto_explicit_bzero="no"
--+    ])
--+  fi
--+
--+  if test "$tst_proto_explicit_bzero" = "yes"; then
--+    AC_MSG_CHECKING([if explicit_bzero is compilable])
--+    AC_COMPILE_IFELSE([
--+      AC_LANG_PROGRAM([[
--+        $curl_includes_string
--+      ]],[[
--+        char buf[2];
--+        explicit_bzero(buf, sizeof(buf));
--+      ]])
--+    ],[
--+      AC_MSG_RESULT([yes])
--+      tst_compile_explicit_bzero="yes"
--+    ],[
--+      AC_MSG_RESULT([no])
--+      tst_compile_explicit_bzero="no"
--+    ])
--+  fi
--+
--+  AC_MSG_CHECKING([if explicit_bzero might be used])
--+  if test "$tst_links_explicit_bzero" = "yes" &&
--+     test "$tst_proto_explicit_bzero" = "yes" &&
--+     test "$tst_compile_explicit_bzero" = "yes" &&
--+     test "x$curl_disallow_explicit_bzero" != "xyes"; then
--+    AC_MSG_RESULT([yes])
--+    AC_DEFINE_UNQUOTED(HAVE_EXPLICIT_BZERO, 1,
--+      [Define to 1 if you have the explicit_bzero function.])
--+    curl_cv_func_explicit_bzero="yes"
--+  else
--+    AC_MSG_RESULT([no])
--+    curl_cv_func_explicit_bzero="no"
--+  fi
--+])
--+
-- dnl CURL_RUN_IFELSE
-- dnl -------------------------------------------------
-- dnl Wrapper macro to use instead of AC_RUN_IFELSE. It
-diff --git a/package/libcurl/libcurl.hash b/package/libcurl/libcurl.hash
-index 086f3d8978..33ac07f0c0 100644
---- a/package/libcurl/libcurl.hash
-+++ b/package/libcurl/libcurl.hash
-@@ -1,7 +1,7 @@
--# From https://github.com/curl/curl/releases/tag/curl-8_23_0
-+# From https://github.com/curl/curl/releases/tag/curl-8_24_0
- # after checking pgp signature:
--# https://curl.se/download/curl-8.23.0.tar.xz.asc
-+# https://curl.se/download/curl-8.24.0.tar.xz.asc
- # signed with key 27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2
--sha256  8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5  curl-8.23.0.tar.xz
-+sha256  fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174  curl-8.24.0.tar.xz
- # Locally computed
- sha256  82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681  COPYING
-diff --git a/package/libcurl/libcurl.mk b/package/libcurl/libcurl.mk
-index a8cbe65385..0fe0cf741c 100644
---- a/package/libcurl/libcurl.mk
-+++ b/package/libcurl/libcurl.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--LIBCURL_VERSION = 8.23.0
-+LIBCURL_VERSION = 8.24.0
- LIBCURL_SOURCE = curl-$(LIBCURL_VERSION).tar.xz
- LIBCURL_SITE = https://curl.se/download
- LIBCURL_DEPENDENCIES = host-pkgconf \
-@@ -14,14 +14,11 @@ LIBCURL_LICENSE = curl
- LIBCURL_LICENSE_FILES = COPYING
- LIBCURL_CPE_ID_VENDOR = haxx
- LIBCURL_INSTALL_STAGING = YES
--# 0001-build-auto-detect-explicit_bzero-in-configure.patch
--LIBCURL_AUTORECONF = YES
- 
- # Likewise, there is no compiler on the target, so libcurl-option (to
- # generate C code) isn't very useful
- LIBCURL_CONF_OPTS = \
- 	--disable-manual \
--	--disable-ntlm \
- 	--disable-curldebug \
- 	--disable-libcurl-option \
- 	--disable-ldap \
--- 
-2.34.1
-
+> ---
+>   DEVELOPERS | 1 -
+>   1 file changed, 1 deletion(-)
+> 
+> diff --git a/DEVELOPERS b/DEVELOPERS
+> index b1495ac737..fb506eb8ec 100644
+> --- a/DEVELOPERS
+> +++ b/DEVELOPERS
+> @@ -394,7 +394,6 @@ F:	package/dovecot/
+>   F:	package/dovecot-pigeonhole/
+>   F:	package/dtv-scan-tables/
+>   F:	package/ethtool/
+> -F:	package/eudev/
+>   F:	package/exim/
+>   F:	package/fetchmail/
+>   F:	package/ffmpeg/
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
