@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F81606A31A
-	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 21:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92439606A31A
+	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 21:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hlTUOIZ4;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gfaaJIVC
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=n+DLpiXM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=D6cr+zQz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AC62560C01;
-	Wed,  9 Dec 2026 21:43:13 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6DEDA81FDE;
+	Wed,  9 Dec 2026 21:43:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8jgE4vZku_eX; Wed,  9 Dec 2026 21:43:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 52F0C60ADA
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796852592;
-	b=Q5xhKg4UujLWbIlpSCDgNHTr2uZcxAbztUSXBYD/+F7vD+i9ZIQVFi/sneoFcu0aygqC
-	 BUL2Z1caG6Zi1H2mtM0dAnf6SHNEzl/EiS3EEpfoCqhnYzkdy2wfJqps1U7qTGY6nlUTc
-	 L77EqqdI/+3w0QY7X56zF3S9HPBIi5xMQ0nXUMIiE1NCow+LoE2saHS7UtYCl+HOwlDTF
-	 v68IYisrWyJbzGzf+adiYOdquc0YMZF3pLVxK2DYrovE6zthfvxM0Fks5AfPRYKXuggiA
-	 FN+DMotLT/b42QwRm4UwDZaKV0uU+f442XS1MtegLfBvM7WkaFlZr3PUyIepEmaNvWw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0F4rR8CBixBY; Wed,  9 Dec 2026 21:43:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8A60F812A4
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796852595;
+	b=n98DBsZg1c1tL2xPvZpkfGMud/DLGtpVt7xtQs5A3IcOx3yXMoA9XT2AmZdjVM1UR7Jz
+	 YUo5UFJg8Aa3CMAA2LhRoaNRQDKfBUCnl/B6I8OlF2ExH/2ErCC01SSZh1yQQYUBfzJvs
+	 ACboinxnjj+4b3HV1OUz9eX/FwjFwzlhIu/yUtDkeqH7TOOGlSGd5qKbf1EkkFYS1DKJN
+	 RkVRWhKitgIKEMgDrYWlpu5WgJU5rwvo+DbALLq9vNdOraASnfuBIzMGeulyjxvzZ1XqI
+	 DItEzThfzN1fWg1fdc+/RrH1PiMDvN17g1BhqaJH5GvCjiJ5JqiEa7DvK0mAg4rXNXA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796852592;
+	c=relaxed/relaxed; t=1796852595;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,80 +32,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=9LXxN5Gs4Stb034SJxfBwkVcNjQ11uF6koNAqwMdnW4=;
-	b=NXiHZXxmaFD7MgynQuOsEVY0HOliZ44YgPF6fjfpneQpY5uErwr6DX4Gql8LFdJ6HlvG
-	 Bf7XbACUpYk0lStOgjfBfnIMWeTUrzaRtem8Wu9xA+erX03WD99UowlBfsg8p7dkSAv4u
-	 jRe46QYrnglnw4gJ91Sg8XI9lEFVfh2neUouAbblRwmjh120sL9SpWNmnjyy/EtyoOwvY
-	 OWLZuH3icmCw3pKyeQfEJppIQm9pmLKsIXUwE7zJAcisN5Ya/F4NvSwANT1Nb8G3gG5Pu
-	 ugMZqL9brPrNh43tV6K+SOEymjconsfskAmus44u2sSHLP5CfqQ0eqPyvpn7YNF7eRg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=+c4s2omJ5skqkH/H7LuznvfiGo8oTiMt2WalDAZSA0M=;
+	b=SoA599Q9rpUDyRQu1N0iiPXrucGoa2NAgNt7ksuZljAWQvZH3laGSAF8F+ju91f3pdNd
+	 oMrkXRczTWMSFcFeQo+8uYhs0gcJYxFNWFplgj+/kFQPEjq9WzHa19L/rlxRKsMPXMSv1
+	 OwKKqgdvB5kfGKklBpYU3F5qyBWcRoXZrS9BRaUbQRavwhsVTlUNSnILrRUiZ4UOp9Z7U
+	 2k+ItB78RhJztKz82dX4tasaZWBPSvoeXt5fedUhzGHxmJRW/zz7GQF5hqM366/Eh4U0e
+	 XhtAKOXhldkk3m3WxilsL+H5TErS+m4TQlw2ZXI31vTK9zegwLQh2+J7F0mTZchYKiA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gfaaJIVC;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=D6cr+zQz;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796852592;
-	bh=9LXxN5Gs4Stb034SJxfBwkVcNjQ11uF6koNAqwMdnW4=;
+	s=default; t=1796852595;
+	bh=+c4s2omJ5skqkH/H7LuznvfiGo8oTiMt2WalDAZSA0M=;
 	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=hlTUOIZ4WoSuL9vUA5p39LpV5gdNvCgxwwY9MZfgV4TvfXcHrm+idkA1cX0CeGHU8
-	 fefydT0muzZkkY0w70bNhgoOsFYeha87p2O82FLtcAbS3i4aKGJNkkiKSdoRPWedyO
-	 ypXAxsEov2D4vvbtBxepH1HrtByc6WRSZo/ix1quYnNNELhdgSHQD7mq2M59eHgppB
-	 WZHY9z8L38nt6GUoxxJ/nDglHHVBGwfASi7FGHj3ua05JtD2r8/061E6q3uiQxA3Lj
-	 sKQzwKsUZmTlc46cKdmabCl4/6xQ+W3W3VzqJmMy/yMVoXWJmx0i8U5do+TRTiFA87
-	 XanSAi1IFQkqA==
+	b=n+DLpiXMHTfFSHgeOD0VxqBqiSp3O9ohzzdWBlKUn7SA/NLQ/bW51a7ukCevBu4Hg
+	 CbdHDoSQn2gl2+hyX5l4zvqbnaJiNWi1vlsbtePphEL65bAFoNzTF6gYNMBhNedQGr
+	 9z4AIy4Eq/OOCgKfNS4ii/jFNQ0njacQnL5nFZfx5sZxKDJ6eABddKMqkohbkIEfWm
+	 PYxIo3Z+FNOOyM3gqdMRMgdhM86SgjbAtDqXgHrwcjVzH7dBAlYJX5hrZSaSE1F2au
+	 Vsz+rrHGE7hnlNnNhV4gi8FZ4cP6pbn4ZNlw+8E9O1Bw0qkRUHI79QpuYNqeqjPZzk
+	 BL2ULJmuGHSGQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 52F0C60ADA;
-	Wed,  9 Dec 2026 21:43:12 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id D1C0A372
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 21:43:11 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8A60F812A4;
+	Wed,  9 Dec 2026 21:43:15 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7F24D317
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 21:43:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C397160B4C
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 21:43:11 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 710B781FDE
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 21:43:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RQ3BpiBCh1Iw for <buildroot@buildroot.org>;
- Wed,  9 Dec 2026 21:43:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1218E60B00
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=62.149.156.87
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.87;
- helo=smtpcmd0987.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BYKQmukiWOpU for <buildroot@buildroot.org>;
+ Wed,  9 Dec 2026 21:43:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 532DB81E85
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=62.149.158.132
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.132;
+ helo=smtpcmd04132.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=gfaaJIVC
-Received: from smtpcmd0987.aruba.it (smtpcmd0987.aruba.it [62.149.156.87])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 1218E60B00
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 21:43:09 +0000 (UTC)
+ header.a=rsa-sha256 header.s=a1 header.b=D6cr+zQz
+Received: from smtpcmd04132.aruba.it (smtpcmd04132.aruba.it [62.149.158.132])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 532DB81E85
+ for <buildroot@buildroot.org>; Wed,  9 Dec 2026 21:43:13 +0000 (UTC)
 Received: from localhost.localdomain ([80.183.149.96])
  by Aruba SMTP with ESMTPSA
- id bPRNxapvz2DgZbPRNx97bF; Wed, 09 Dec 2026 22:43:09 +0100
+ id bPRQxLhJstleFbPRQx17WQ; Wed, 09 Dec 2026 22:43:12 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796852589; bh=85lucwwCpBMIr76nPmiFkA6iVMr3oYcoLLAo0bqqP6E=;
+ t=1796852593; bh=Zq3VC+73azgbRNZLVhDXSGkjUowWAa3uUvzw9Ijjncw=;
  h=From:To:Subject:Date:MIME-Version;
- b=gfaaJIVCg0S1tTgZjrZDTgq7/7jchFi4Z+NnlYTjvyO+uldi2/7StmUDxwyvP6nr4
- TMY91Wz2npxc2G0ucYmv7IU+J+E0hrt4MTNsuy2UDxNfRKIMN78S9Ec3W+JKM9qeis
- fdZXkXP4baZXC2a+OIzm988oVcjNkXwpT8GPyCjGE3Jcej/68wSG5kJPWfvkdsDomX
- SoG6HLIOXTpOzHIIabeUl5B1y3aDkIRaLLFZ2mKFvX4ulhK83C62PRxLXd+Z2b5Or+
- 6iYldHbI19MqtJhNKWo4Rk3lDCyNsgCdIdHtHNOWTF5Xd6ENnr6GNSIgvmF+Ovztr7
- /Mctyq6tNVQzQ==
+ b=D6cr+zQzTCM4AR+63eQLMeQ4fvb4hpjMSUQgQUYckU9AhvbSufVBbkJ4vuyWwB36m
+ jsA94WFSBD3U4UvEbvLKucHkOGecR4z/m2uPMIxeEx95O2FeWGUk/9dTDJM055gaKM
+ fXNrOpc+hkR5ctKnjYbBmAyBaT6H2TIy3ZAFMxnffHZ4Ukyy2vfOJ4ni+Or/W+x7qs
+ t3eNCpRrLk9XsTeJ+ltdWCDp+Zoba52bcVOjhP1r2+CUrlnh+wtp7K0rNLIrVqjKhs
+ YJpIj7+FNRrp6p6GjmxZ05nuPzuxQPN4lIU6UXLMI1t9fsUkhRbCGbE1YLBkElQqWk
+ l91LfjGLCs3zg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
- =?UTF-8?q?No=C3=A9=20Rubinstein?= <noe.rubinstein@gmail.com>
-Date: Wed,  9 Dec 2026 22:43:08 +0100
-Message-ID: <20261209214309.3307071-1-giulio.benetti@benettiengineering.com>
+ Bernd Kuhls <bernd@kuhls.net>
+Date: Wed,  9 Dec 2026 22:43:11 +0100
+Message-ID: <20261209214312.3307129-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfCDLeoshMTXe1LtV/lHZzZ08f9M3v45o1k23D7qVTlc3p1UtgefZd+NNrWpQnrYqM1QR6KxKjDnatxx2/5PUMBcWuptGLDiUa1SQWwCbFUsr7OJMZ+x1
- NOyJJN6/bEPCMrUyIQD2wwkBAgsuVzAewidurUWkLI9m4m/+qEs4os9UQHCaSH98TpCb1AS+4o/SwYfjvLLmyL3C+xO9ezfqj++7QyyH/OnLIQOkHfGVmmIo
- YORmchEoQPmBDIfIcgZEPhngwlUr6ahcdRn4x5+9eTwfonwB1MwRD6e2hx2UHZm3rNPFTwjsahK+v4GO4Ab9Ag==
-Subject: [Buildroot] [PATCH] package/trousers: link with libiconv when needed
+X-CMAE-Envelope: MS4xfJhmyP44TUCSriJjfK4Nqm9fQTL2hKNEgZDAKf5/4NJ180H3PAKVmBGUkdG6plA6NxwPj1SbKm/teoCDU/Ze7LbhXcvRN+IsN2L+wiSmMFkzHoHnjFUe
+ MN/HbqzlLpi5dR7VBfaXd1WASfGcEzofCeOzpBaGWO8QscOOdh5qo4l0tyLDCDHrOgxul29MQaBwLZqGMxllWWPa8sAzlrwWPPjmQ21VupdSRamM7nOPKryD
+ RF8qGphYOyHGkTtFpUZ79Ww8OU/jU1id4NzPtpOmhY1MC4wQvwcIuOzl0aBWqC22eOtZHVG5wCpvoKsTfcMQeA==
+Subject: [Buildroot] [PATCH] package/wireless_tools: fix build with musl
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,43 +126,63 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-libtrousers uses iconv(), but the configure script does not check
-for it. When iconv is provided by the libiconv package, libtspi.so is
-not linked with it, so linking programs using it fails, e.g. botan:
+ifrename.c uses basename() without including <libgen.h>. Recent musl
+versions no longer declare it in <string.h>, so the build fails with
+GCC >= 14:
 
-ld: .../usr/lib/libtspi.so: undefined reference to `libiconv'
-ld: .../usr/lib/libtspi.so: undefined reference to `libiconv_close'
-ld: .../usr/lib/libtspi.so: undefined reference to `libiconv_open'
+ifrename.c:1816:15: error: implicit declaration of function 'basename' [-Wimplicit-function-declaration]
 
-Pass LIBS="-liconv" when libiconv is enabled.
-
-0.3.15 is the latest release.
+Add a patch including <libgen.h>. The upstream repository is archived.
 
 Fixes:
-https://autobuild.buildroot.org/results/034/034a082ecffbc41043e65c134b260f68f939b0c5
+https://autobuild.buildroot.org/results/c5c/c5cbfe5392ca03fda6d0957c29864d6a2b84e0b0
 
 Assisted-By: Claude Opus 5.5
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/trousers/trousers.mk | 3 +++
- 1 file changed, 3 insertions(+)
+ ...rename-include-libgen.h-for-basename.patch | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 package/wireless_tools/0002-ifrename-include-libgen.h-for-basename.patch
 
-diff --git a/package/trousers/trousers.mk b/package/trousers/trousers.mk
-index b84425dea4..2df359cfd8 100644
---- a/package/trousers/trousers.mk
-+++ b/package/trousers/trousers.mk
-@@ -14,8 +14,11 @@ TROUSERS_INSTALL_STAGING = YES
- TROUSERS_AUTORECONF = YES
- TROUSERS_DEPENDENCIES = host-pkgconf openssl
- 
-+# libtrousers uses iconv(), but the configure script does not check
-+# for it, so link explicitly with libiconv when it is needed.
- ifeq ($(BR2_PACKAGE_LIBICONV),y)
- TROUSERS_DEPENDENCIES += libiconv
-+TROUSERS_CONF_ENV += LIBS="-liconv"
- endif
- 
- ifeq ($(BR2_arc770d)$(BR2_arc750d),y)
+diff --git a/package/wireless_tools/0002-ifrename-include-libgen.h-for-basename.patch b/package/wireless_tools/0002-ifrename-include-libgen.h-for-basename.patch
+new file mode 100644
+index 0000000000..39bc1f7e83
+--- /dev/null
++++ b/package/wireless_tools/0002-ifrename-include-libgen.h-for-basename.patch
+@@ -0,0 +1,33 @@
++From e23a4ed86cdb25df814efd46896414bedbca6588 Mon Sep 17 00:00:00 2001
++From: Giulio Benetti <giulio.benetti@benettiengineering.com>
++Date: Wed, 9 Dec 2026 21:27:43 +0100
++Subject: [PATCH] ifrename: include libgen.h for basename()
++
++ifrename.c uses basename() but does not include <libgen.h>, it only
++works with C libraries that also declare basename() in <string.h>.
++Recent musl versions no longer do, so the build fails with GCC >= 14:
++
++ifrename.c:1816:15: error: implicit declaration of function 'basename' [-Wimplicit-function-declaration]
++
++Include <libgen.h>, which is the standard header for basename(). The
++POSIX version may modify its argument, which is fine here since
++linkpath is a malloc()ed buffer that is freed right after.
++
++Upstream: dead, the repository has been archived
++Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
++---
++ ifrename.c | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/ifrename.c b/ifrename.c
++index 7b07a67..a9b32a2 100644
++--- a/ifrename.c
+++++ b/ifrename.c
++@@ -48,6 +48,7 @@
++ #include <getopt.h>		/* getopt_long() */
++ #include <linux/sockios.h>	/* SIOCSIFNAME */
++ #include <fnmatch.h>		/* fnmatch() */
+++#include <libgen.h>		/* basename() */
++ //#include <sys/syslog.h>
++ 
++ #include "iwlib.h"		/* Wireless Tools library */
 -- 
 2.47.3
 
