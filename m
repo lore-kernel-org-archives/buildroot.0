@@ -1,114 +1,112 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C78606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 16:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC21606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 16:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=JlZpb/bn;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=EurOtIfD
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Nd1urTJe;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ix+koLHD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D86E240B74;
-	Thu, 10 Dec 2026 16:17:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 11CF781FA1;
+	Thu, 10 Dec 2026 16:25:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id W71TMWV8Q1y3; Thu, 10 Dec 2026 16:17:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0605C40B79
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796919464;
-	b=jrwZTLDBV6jYtZIdDJISX2oqFsT+J8Nmyz2XVCOaAv/b5ZAY/2wgLg/UsXPzdpLJlvq/
-	 chJcvh2+P4lLaKuGNhV8uMHcLuyxanvDDBlEQi2rob5ZhS1gSTNuvnGmM/8gQrcZJWfZ2
-	 Szrs+GlZrtEhbpB7VLTBbJoeXmJdnBXJHte26pgqNANNlzYrcZncsH29oO+SHxqTyaSs4
-	 sbkHUkxBKCpw7FudYOYnD/8kQ2fZYpmHQSes8ZM3KflcqFLFhlNtiaHdBZdEaABcYI5oh
-	 glcsMQGOU8bzjI2HMffeZPPriaKbGv+9d3nixCzrGiv5pZGaiW+MNqgvkDxFQLCASAw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fno3NwqHkmCt; Thu, 10 Dec 2026 16:25:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3E00E81EA5
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796919913;
+	b=sQPABfuH3yAww5hbGoOGTC1+SRIAva2BQgIbso0hRqejJLM+CKQmUZGnWggQkbYaCl3g
+	 pg+xu4E44kPjTEDDmrt4D1+ULmmR7xx3VEOZd4rmlobeCYIjKvcKr3kcxonyspmS5CcfV
+	 cCT5CRt93ayCkbv4UuqOYe7NWAfvrUuPQ9uRmfx9y74aIFe67fl9bihgQ5q7ot/4im7aK
+	 /9Th7YAOtUNQskgE/4TXKyBT4LnOeXs575xFV163uvUtLF4HY1ZaAcc98OJxIDQsEKCCH
+	 zFiY+3GcJQ+Qo7dwYDFdesPN4hzo9KdzIw7bLiItmw9o3NSpD3iwy16BQPa9QZV54fw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796919464;
+	c=relaxed/relaxed; t=1796919913;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=0ILz5ZgNWuWTSbuW4+SZ378UUvimI0wK6KllCqg/0xk=;
-	b=LltgcbebjhFcTEZzRjV0brbceFZiPgirgfzCy+6tM7ewE+8ubj876elUuJ2sM1L3A54u
-	 RQpWumx2yvjKKNzOSTJtgjy9/deynGhv80AsM04qxRzZI83oI/CQRTHTz25+GThDPHkpF
-	 rS4vnOh63i5Z1Hk929SOkMOdvTauLrmj2DQV1IMdp7Q+9AVq4KGTaRWBLDUGkUZaf8m36
-	 m9dewwUneIRS+mIjCHFA9ycDSAYeB0fpq3VDwdpy70u2mlCuzdQ/F6IMGwss+mpqmhkYb
-	 g6I3ilPqv6dLZ0q+EpUWV1mhb2hL/lCRZjuJ5T5cpoVcVkOsS2CItMzQKYCp3VIgwcA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=QpJXOLahVLgSV99f5TvfSR1vPWgS2LpUJhRfFiV/2j8=;
+	b=j/MjZzpvMNexPF8spt7IQpo6StFNCddGtrvr2Kp+rTEJO5LLrH2F8pwlzKRoCP6LudAx
+	 iTD4NIz0eQjGYfhOonFbaEp+GFA+jqaKtjNpW6ZWRgRC1I3TlBTsU+tZBEDsWwnseeau1
+	 EcnCFRaa0waSpaQV+O2XZhDQyxiBoXIf48UIiw7UJDAZSl9Ay2sfaDqDBccnad6/Rjs/X
+	 My1z6XYpu7BwoFUvqVxSNxsRAUzu3aXSrcJp8tHHCU7kYqNPffLi9rmGy2/gwmMrb2GHn
+	 +WV3yCnJlHMr6T8jaPt41GiO+xc1XlC7J7xwWPKviAdagmZhhlOygadD/OHaWpUoWKQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=EurOtIfD;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ix+koLHD;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796919464;
-	bh=0ILz5ZgNWuWTSbuW4+SZ378UUvimI0wK6KllCqg/0xk=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=JlZpb/bnngoLCiiAnVydyRy1DFczuADu4jBXtyMadnhadfubAkJ/ZJ1sAHJSHNgUF
-	 NxvE21c8mfQe5bYN9T3fMoBa0Tt6IwNCl9mIC/mBjk8EHMuIE7o2fDBHKhQYkhUlE3
-	 +cOzBdU+3Q307IruNxwCRO5VlgwDUtbVVwQlqD38JZUruHkQNv4iNU4d5eMu1DbEQJ
-	 SzS+HeUWEcjMnObSjNrAox++/QyeHdACjJ1vdyHgxDS9ZUcjon0ztJ9ytdjFuvy0bp
-	 2kiqhTJ7wJOUuM/+WWzj2MZMDVg7+c1oVVlqPHI3qvkUEdX31EuErA2WXNNOyohlO0
-	 is8+fx4dMgbxg==
+	s=default; t=1796919913;
+	bh=QpJXOLahVLgSV99f5TvfSR1vPWgS2LpUJhRfFiV/2j8=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=Nd1urTJe+vinkveOXDg4v0oEtxsIBW7QbVAl/6AVM+ObWliD6mieyqfplFGAL/Oj2
+	 VTfyc0IseTyG1C6bmV6tDQDVzggAJFicTF7HrkV9LWxF5n4JinI6Gd5U+HA/q1ZqAf
+	 QXgAS6cag673aUsYyQyRkHtvNZ0X/Aaq/OEnX4SaPXOWtO0wjAKKIGpl4uCstY7DB6
+	 ggatr485ZKxpKY5rs5SGiyNnCzzYcukwlPBtWM/VI+5bQSbd115WrxxPA9m8H0hGn/
+	 /cNhA/fBmaLQyKB2kHNjFKImkmK9rvB0QSELfkp9g50fPmwVhcvvmaF+4r/yMbG/+c
+	 kLGBhpIBA3Vkw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0605C40B79;
-	Thu, 10 Dec 2026 16:17:44 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 4AADD76E
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 16:17:43 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3E00E81EA5;
+	Thu, 10 Dec 2026 16:25:13 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 24F502FF
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 16:25:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 30D2240B79
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 16:17:43 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0AE7481EA5
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 16:25:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ewbFcVTLRlqq for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 16:17:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 687EE40B74
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=62.149.155.132
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.132;
- helo=smtpdh18-1.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Tj-uzq0xM5xQ for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 16:25:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 43DC881E9A
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.117
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
+ helo=smtpcmd11117.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=EurOtIfD
-Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 687EE40B74
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 16:17:40 +0000 (UTC)
+ header.s=a1 header.b=ix+koLHD
+Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 43DC881E9A
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 16:25:09 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id bgptxBSroFYYXbgpux4u1i; Thu, 10 Dec 2026 17:17:38 +0100
+ id bgx9xeYdx6VShbgx9xYAoB; Thu, 10 Dec 2026 17:25:07 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796919458; bh=wUzrfNsa7lCic67e6YhtDg5dwcK63PCIDnAhqAffwjw=;
+ t=1796919907; bh=egFvJRyaXBwBhloS1cRavjpVtxL5SyFHUhc69L5AZ7I=;
  h=From:To:Subject:Date:MIME-Version;
- b=EurOtIfDjFEPL27hsXjeuP+6OsXFHnGMOdsfzgT4BrSaCbwypcjwq6QPV5kPaLzlv
- xY+j+1IdYNhPIEfEXAkEY9Fk2LABoZu8qGKXxM+V9S9HpsW0z+RRcT2bwr1yn0Ar4v
- fQ2CdUAJ8NKsWndnS3N7rDMzeLhWRNZGWsDCA7bfcoBENCrttkxvCOR6B4RQ3nV7Cc
- tGVMAxQh/d5GvWiyUoSNuL5JxgNS4ODg/Q1d6e3sCO7JsYygZ2h5yv79XTw+notMWu
- +Aiwmu3T+SfNQT7O/dp0POmCY7VE7LDI6HcWFKoBHaRAw/2u8ijuzcfE9nQcOhm16K
- oDjjZ0sQjmRlQ==
+ b=ix+koLHD5RXSr2AqBMD3DQdosyCazxyqruCZwLud0Ahk3rs4or01vtj0mzeSPlCTG
+ N3y2HsCPPrkjbgMfN9pQGaEtK/WdfAKiA+Z7kxjBTXy/otu74hhEp8BzNTsl88W5/g
+ HbNoLK3Geh0EpYuSuNwACf1oCpYNoYmDwAwkeCTOyIML02VKBNu409Ew0liM2iPRDz
+ c7HUTiWOIfyjhTZtUSdMOVRiufV7Pb3bF5F8K5HjYAA79gQIBv8yLrw/smZZNnMoIE
+ EtuIjk3aQKjaCNqd1NIdMZXa9Tw8a3lOfO+pq6Y8y0D/MrhxCqTKeYiSELUIJDQblN
+ u48tceajezdcA==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 17:17:37 +0100
-Message-ID: <20261210161737.1769623-1-giulio.benetti@benettiengineering.com>
+To: buildroot@buildroot.org
+Cc: Louis Aussedat <aussedat.louis@gmail.com>,
+ Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Thu, 10 Dec 2026 17:25:07 +0100
+Message-ID: <20261210162507.1974423-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260218062831.545089-1-james.hilliard1@gmail.com>
-References: <20260218062831.545089-1-james.hilliard1@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfA13s2hlsKQ2fSeUoEjauK6dhqOhnAmklZOdaj8pwtW9ndpDntKZQoTz6uwNWy/B/RJ6eP9u7XqC3W/Hq+unUrQh6mlsGZsA5XtjvtobMeOJhWnvedsT
- DhA1PmT282Qw4jNYSxcAu+Y1VxJGwaMoKAfUWOoKfIMIDGrI5NtzQUgiF4atQkqcb5qt/lUnOm1DhT23GlWL923wQowaeBceNDgSIrqsFtlzFWjaxF1cV4uf
- nsYf+EwiwIz9y2+/fl9jJUK7ZLRypNxkY6JPtMNfwzQ=
-Subject: Re: [Buildroot] [PATCH 1/1] package/lua: link liblua.so with $(LIBS)
+X-CMAE-Envelope: MS4xfIuCBrPDNZ/6vMUNdzzvQp6WrsUlKmmZli1zhBM4xbu6sp7Jq5PAemW5X9MRo3WMk5a/9YBUTsrY3DdOCI+Hq1ckxwfb1n7HgSmj6Tz0TR5k/FYuS10h
+ sH+FBy03IS/KCmhnG46xYIM3OY5gjYKjNyGF0QV2umdV0jdBytAOUk5/3dr7KfRZDT2UtgBzp5IC+BiuiEdnEZYCxISoDxRAmrr9/oVrtDHGyHz05HuijJVp
+ kVpWxqcsEq3/66KyJI7nJzJU4ie8ek/7Ht5DeXQqA5v0ipwuGixZibZk7RC9lSCBYYRi4BA7IGTgU2reyjsSOA==
+Subject: [Buildroot] [PATCH] package/rtl8189es: bump to version 2026-12-10
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,59 +119,62 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi James,
+With gcc >= 13, Xtensa code doing 32x32->64 bit multiplications calls
+the libgcc helper __umulsidi3(), but the Linux kernel provides it only
+since version 6.1 with commit:
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=8939c58d68f97ce530f02d46c9f2b56c3ec88399
+so building the module against Linux < 6.1 fails with:
+ERROR: modpost: "__umulsidi3" [.../8189es.ko] undefined!
 
-On 18/02/26, James Hilliard wrote:
-> The shared liblua.so rule omitted $(LIBS), so direct deps like
-> -lm were not recorded.
+This version provides a local __umulsidi3() for Xtensa when Linux < 6.1,
+merged upstream with:
+https://github.com/jwrdegoede/rtl8189ES_linux/pull/133
 
-The fix makes sense to me, thanks for the detailed explanation of the
-IFUNC failure with libinput/weston in your follow-up.
+It also adds support for building with Linux 7.4 (cfg80211 key ops
+prototypes and ndo_do_ioctl removal).
 
->  package/lua/5.4.8/0002-shared-libs-for-lua.patch | 2 +-
+Fixes:
+https://autobuild.buildroot.org/results/8f41b0f1e08ea5d8edfafdfbcd64188343df3f64
 
-This does not apply anymore: Lua has been bumped to 5.4.9 in the
-meantime (commit 6fbe63e14c), so please rebase. Note also that there is
-a pending series removing Lua 5.3 and adding Lua 5.5, so the 5.3.6 hunk
-will likely go away and a 5.5 one will be needed.
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+ package/rtl8189es/rtl8189es.hash | 2 +-
+ package/rtl8189es/rtl8189es.mk   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-> ++	$(CC) -o $@.$(PKG_VERSION) -shared -Wl,-soname="$@.$(PKG_VERSION)" $? $(LIBS)
+diff --git a/package/rtl8189es/rtl8189es.hash b/package/rtl8189es/rtl8189es.hash
+index 218feac40c..0319b4aa57 100644
+--- a/package/rtl8189es/rtl8189es.hash
++++ b/package/rtl8189es/rtl8189es.hash
+@@ -1,2 +1,2 @@
+ # Locally calculated
+-sha256  c65493802f1030756cd6978598819937b0a78f09d1210622c50847c040113848  rtl8189es-f4712611578312fcd67795a0d43d78eb70378238.tar.gz
++sha256  544933e991b5499ff09b720351d7a74bb63bf38accab9ccb940c1f514be349bd  rtl8189es-d4303dc9e9c7a61bf96dd3183645f365aedc8f0c.tar.gz
+diff --git a/package/rtl8189es/rtl8189es.mk b/package/rtl8189es/rtl8189es.mk
+index 26d8aee690..3fee383273 100644
+--- a/package/rtl8189es/rtl8189es.mk
++++ b/package/rtl8189es/rtl8189es.mk
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-RTL8189ES_VERSION = f4712611578312fcd67795a0d43d78eb70378238
++RTL8189ES_VERSION = d4303dc9e9c7a61bf96dd3183645f365aedc8f0c
+ RTL8189ES_SITE = $(call github,jwrdegoede,rtl8189ES_linux,$(RTL8189ES_VERSION))
+ RTL8189ES_LICENSE = GPL-2.0
+ 
+-- 
+2.47.3
 
-$(LIBS) also contains $(MYLIBS), which for the target is
-"-lreadline -lhistory -lncurses" (or -llinenoise) when those are
-enabled, so liblua.so would get DT_NEEDED entries for libraries that
-only the lua interpreter uses. Would it be better to only add -lm and
--ldl (the latter needed by loadlib.c, since lua.mk sets
--DLUA_USE_DLOPEN for shared builds), or did you intentionally want the
-full $(LIBS)?
-
-I've build-tested your change rebased on 5.4.9, on current master in
-the Buildroot CI docker image: x86_64 glibc (Bootlin bleeding-edge),
-lua 5.4 with readline, libinput, eudev.
-
-- master: liblua.so.5.4.9 has only NEEDED libc.so.6, and your reproducer
-  fails:
-
-    libinput-list-devices: Relink `/usr/lib/liblua.so.5.4.9' with
-    `/lib/libm.so.6' for IFUNC symbol `ceil'
-
-  followed by a segfault (exit 139)
-
-- with your patch: NEEDED is libm.so.6 libreadline.so.8
-  libhistory.so.8 libncurses.so.6 libc.so.6, and libinput-list-devices
-  runs fine
-
-So it fixes the issue, and it shows the overlinking mentioned above.
-
-Best regards,
-Giulio
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
