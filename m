@@ -2,93 +2,97 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C034606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 19:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E3F606A687
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 19:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=O6KeXpwY
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=aTj2mTyU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E7B1660671;
-	Thu, 10 Dec 2026 19:44:52 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BD2C360874;
+	Thu, 10 Dec 2026 19:54:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WpYqr_ttBmU8; Thu, 10 Dec 2026 19:44:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E809360B20
+ id Esz3DvAfbynP; Thu, 10 Dec 2026 19:54:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CCAF860B27
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796931892;
-	b=fYUBGfDklY7NxZ8JIzQCJRI5P7rTSCckOWwxtZi9Fjvb5SDWBykwYf5Cfh5VhDTBXuJp
-	 kQLgPeFtWrofXmzsmFzPNVfBb5HdDOeS28AHT3Lv0FMWK3yBXQZRZbVwhxuQkVpyFVMfN
-	 9xwG1M4D8OZG9IPNWHnevHLvU7MZGuhg5Vdxukh24VZo0ZUW5wiFfG4kJpQoJ45cYG8RD
-	 WUiMTyNrbTd7lSsvQGzec+QO/9KTHk4gikcVRaoXp9PrBBlpQHV+Ro69XDydKCWnXs2Nb
-	 J4ccTe8RN4g0CoSIim8/bwF1Azv//V+GzUvhcrD5TiJzRMdQf3fDZDCNq9X7bKxbgzw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796932480;
+	b=F0RDtLI7IvbDvEeqLs4QesmVY5t+nNB/pDAh+hr5hYMf2cQwEhLcK3oMhEGBYWO7R7bG
+	 Wc/OghsWrdPJdw6L95Tz9sEYg9f5aocYw7ksvQ82fg5koXqrWt1tquzPy2g808sYXf/tD
+	 DjpaXAI6oPq3W/ca4GwijcljupT+e5CTRPIN6VXxghgeD5YBf56Up7BP+mKLGgrv1kBLf
+	 0iePVipWybonYXVN0bwVByQtF5IHEgW7myKMgpZRtAP1rmyCSJSbmO5lswUYoFsME+Oiu
+	 nOAU7C2E5q26R1tYT0VP2iSkjdFETHRFuOzCIRrNZTYg0ghhaJl6xgIB9yZ79XjUCdA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796931892;
+	c=relaxed/relaxed; t=1796932480;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:MIME-Version:Date:To:Cc:In-Reply-To:References:User-Agent:
-	 Message-ID:X-Sender:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
-	 Errors-To:Sender;
-	bh=zHAlxNHTux7/1JPS0dCt/cpKvKG4ow/0lKpfQ4G8WCY=;
-	b=pbhW4FcHMDw9GQujSv9T8i7dSP9awYHal9p6NEX77NtMrKwsXVyVyYXQs/VLdKuI9oq8
-	 9rg/FC8eRwnQ6YjC2fsbMBPZ3w7XJGudVaPoyHLwTzcwXP+4osDCRQbw3TDVbwjQ3zoxD
-	 eRj69tKS59UCqcLhbG54t/c6gDa5RR1INTBcAGhHA9vzq07dh/Qkhn6vERb3Z41aFkcok
-	 cyNko7wsFTOblcC6Bym+K0ti9nH3QeHfJp1SWM66XnFa1TLOAMURB5WGMOykk5OYbqmya
-	 kG5VJOZTuqcdKFjCAiJWkcSlWDkQLCyG3TxAG0QjPuav2VRmYEJ0xYyhkv2Xby8e7zA==
+	 Received:Received:Date:Message-Id:MIME-Version:X-B4-Tracking:
+	 X-Change-ID:To:X-Mailer:X-Last-TLS-Session-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Os8wtisOnDmGjp5q8DWEVqqaPe9vVFuu8OvVM3e4XCQ=;
+	b=ZWylp0OK1ulelN8VVZBmkjoJODoeenBYDbX/g3tWiAz6YOHG4wgtSsvCS6gPa7r+BQaQ
+	 ut5SoTbf/V2vvDRFUmt+J247QKacaqiXejGyI9tyLX1KCu2L2U5BCCs1kIbY4hk2KGaMx
+	 uHNWLP+JJFX9jpNGQaZI9zBfiJ9We3igK92DgRvFofg1l3E/haj4kVtBeOQJf2z/1QrYl
+	 Bcl94HSYhSpnmJEY5wHcnZAvpPWErxW1LlOfDr7VQfSCLJEzTnDe+vpYZdueN0cmdW3lc
+	 MpicKDbvLZ59Ait16UtJ7u9tujBb6xttaXgsTFEifhsOXEUFyEx4xvycAgD49W7GofA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796931892;
-	bh=zHAlxNHTux7/1JPS0dCt/cpKvKG4ow/0lKpfQ4G8WCY=;
-	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=O6KeXpwYl8tDFTlhA483/W0OXfi0ZT8clNLq/dqdwork1URlyScT5gpgfU4ArJzB+
-	 ZlNg2PSlVFK3xurQOZuOmKz4uMxXDwk/YMrKlp5mSD8SZ2cZU7HTm1siEHmcDs4UiA
-	 ei/pLDeOsxrhZuuUKWZ3TfA1uRbmyt7HX3Yy+cm5QEv5zIKVz4Wqa+2FlVYxTq2i1t
-	 JJi3YMSsa1Ph/M7/CbNrh241tQje8JcEQ9Xet4raWzNhn1QTrWYqcqfBEM36sxJ7kq
-	 L2SxKkCtkVIfK/tCMuzDcQ1M+nS/cX1BUdFH78s+fLBpUh212M4Q/7a665jFFuJRRs
-	 lZJ0X5aRe6l0w==
+	s=default; t=1796932480;
+	bh=Os8wtisOnDmGjp5q8DWEVqqaPe9vVFuu8OvVM3e4XCQ=;
+	h=Date:To:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
+	b=aTj2mTyUA9n0Q1WOStfOzQU/AHcgDityJVdRL+jRx6ZL+Hhwv7JL+fZusstH8cfYj
+	 jJV+J0/nujDe9pAdY60uwrTS9/lxFOfm0FngRkpMLzTQblhSNfl4sO/kfdqqswufLR
+	 bX8TTW86uFBc++/BXVAOqFkrQd9jMfeicR5mKma1RXhLNJ//FqYbWka8Q+EMJAiqm0
+	 SzYQwNETEUDhUB9IK7dsUsDoAtHur2UUYSNWTpNHWYr99Cete/MTt823jdVVBU/XzL
+	 7dDI0Dtrv8kVMR/9n5gRwCrCIfDgnCxtDbcglBjHuy2aEWHpZBlFek9WBUztPMghsE
+	 rj80NEfcH+ibA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E809360B20;
-	Thu, 10 Dec 2026 19:44:51 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id A11132FF
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 19:44:50 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CCAF860B27;
+	Thu, 10 Dec 2026 19:54:40 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id E20CB426
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 19:54:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 8775C60B20
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 19:44:50 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 9D09660B27
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 19:54:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8jbCp03x6cCG for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 19:44:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 20CA160671
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::14;
- helo=smtp5-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
-Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [IPv6:2a01:e0c:1:1599::14])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 20CA160671
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 19:44:47 +0000 (UTC)
-Received: from webmail.free.fr (unknown [172.20.246.3])
- (Authenticated sender: ju.o@free.fr)
- by smtp5-g21.free.fr (Postfix) with ESMTPA id 2B4CD6014E;
- Thu, 10 Dec 2026 20:44:44 +0100 (CET)
-Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
- (HTTP/1.0 POST); Thu, 10 Dec 2026 20:44:44 +0100
+ id rHCMyO4qJQ3C for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 19:54:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CC96460874
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=luca.ceresoli@bootlin.com;
+ receiver=<UNKNOWN> 
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id CC96460874
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 19:54:35 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 9AE9F4E41961;
+ Thu, 10 Dec 2026 19:54:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 6EDE360861;
+ Thu, 10 Dec 2026 19:54:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 5586D11ED06AC; Thu, 10 Dec 2026 20:54:26 +0100 (CET)
+Date: Thu, 10 Dec 2026 20:54:08 +0100
+Message-Id: <20261210-ti-sgx-updates-bbb-v1-0-9fa12ce11d8d@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 20:44:44 +0100
-To: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: buildroot@buildroot.org
-In-Reply-To: <20261210164348.2838840-1-giulio.benetti@benettiengineering.com>
-References: <20261210164348.2838840-1-giulio.benetti@benettiengineering.com>
-User-Agent: Webmail Free/1.6.22
-Message-ID: <9ff7060e60a70b4d9c611430ae1b36d4@free.fr>
-X-Sender: ju.o@free.fr
-Subject: Re: [Buildroot] [PATCH] package/util-linux: security bump to 2.41.6
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrE2iLRKuIhYtg7FAOiUScXfF8
+ i3+v0DIMwnUyQWeDhZelwiVJtBNdhkJuY8GnelSaZVhYJTxxH3rbSBB5xwWVV5oY02pyEAMN08
+ Dn9+0aX/L7mbqwnuC+34AfX81u3YAAAA=
+X-Change-ID: 20261210-ti-sgx-updates-bbb-594523a361e3
+To: buildroot@buildroot.org
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
+Subject: [Buildroot] [PATCH 0/5] Upgrade TI AM335x GPU support to latest
+ TISDK versions
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -98,74 +102,78 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Julien Olivain via buildroot <buildroot@buildroot.org>
-Reply-To: Julien Olivain <ju.o@free.fr>
+From: Luca Ceresoli via buildroot <buildroot@buildroot.org>
+Reply-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Eric Le Bihan <eric.le.bihan.dev@free.fr>,
+ =?utf-8?q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Lothar Felten <lothar.felten@gmail.com>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 10/12/2026 17:43, Giulio Benetti wrote:
-> Security fixes:
-> 
->  CVE-2026-76642 - mount(8) post-mount hooks execute after helper 
-> failure.
->    When an external mount.<type> helper exits nonzero, post-mount hooks
->    (X-mount.idmap, X-mount.owner/group/mode) still execute as if the
->    mount had succeeded, allowing privileged operations on the
->    pre-existing target filesystem.
-> 
->  CVE-2026-78410 - mount(8) TOCTOU race on source path.
->    In restricted (SUID, non-root) mode, the source path is
->    canonicalized with realpath() as euid=0, following symlinks through
->    user-writable directories. Additionally, open_tree() follows
->    symlinks in intermediate path components. A local attacker can
->    redirect a privileged mount or post-mount ownership change to an
->    arbitrary path.
-> 
->  CVE-2026-78408 - nsenter(1), unshare(1) file descriptor leak.
->    File descriptors in nsenter and unshare were not created with
->    O_CLOEXEC, potentially leaking them across exec.
-> 
->  wall(1), write(1) - hostname escape sequence injection.
->    Additional fix for CVE-2024-28085: the banner headers still
->    interpolated the system hostname without sanitization.
-> 
-> Full release notes: 
-> https://www.kernel.org/pub/linux/utils/util-linux/v2.41/v2.41.6-ReleaseNotes
-> 
-> Drop local patch 
-> 0003-loopdev-use-openat2-RESOLVE_NO_SYMLINKS-for-backing-.patch
-> since it's part of this release, and with it the CVE-2026-27456 entry 
-> in
-> UTIL_LINUX_IGNORE_CVES.
-> 
-> The CVE-2026-78410 fix in 2.41.6 uses RESOLVE_NO_SYMLINKS in
-> libmount/src/hook_idmap.c without including fileutils.h, that provides
-> its fallback definition. glibc may define it through its own headers,
-> but musl doesn't, so the build fails with:
-> 
->   libmount/src/hook_idmap.c:335:33: error: 'RESOLVE_NO_SYMLINKS' 
-> undeclared
-> 
-> Moreover the fallback value is wrong (0x02 is RESOLVE_NO_MAGICLINKS,
-> not RESOLVE_NO_SYMLINKS that is 0x04), making the protection silently
-> ineffective, and the same fix breaks the build when libmount is built
-> without mountfd support (mnt_open_tree() undeclared).
-> 
-> So add 3 upstream patches from the stable/v2.41 branch to both
-> util-linux and util-linux-libs, that also builds libmount, to fix all
-> of them.
-> 
-> Assisted-by: Claude Fable 5.2
-> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+This series upgrades the software components to support the TI AM335x GPU,
+such as the one on the BeagleBone Black.
 
-Applied to master, thanks.
+The ti-sgx-km and ti-sgx-um packages in their newer versions are not
+sufficient anymore to make the GPU work. A mesa3d fork by TI is now
+necessary to provide the userspace libraries, so add it as a new package
+called mesa3d-pvr.
+
+Also add a few improvements to the beaglebone defconfig so that it is ready
+to support the GPU out of the box by simply enabling the needed packages:
+ti-sgx-km, ti-sgx-um and mesa3d-pvr.
+
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+---
+Luca Ceresoli (5):
+      package/ti-sgx-um: remove stale target hook
+      package/mesa3d-pvr: new package
+      package/ti-sgx-{km, um}: bump to TISDK 11 versions
+      configs/beaglebone: linux: enable fragment for GPU
+      configs/beaglebone: add workaround patch to let glmark2-es2-drm run on the TI SGX driver
+
+ .checkpackageignore                                |   2 -
+ ...rst-config-when-no-config-scores-positive.patch |  48 ++++++++++
+ configs/beaglebone_defconfig                       |   1 +
+ package/Config.in                                  |   1 +
+ ...Update-lp_bld_misc.cpp-to-support-llvm-19.patch |  39 ++++++++
+ .../0001-drisw-fix-build-without-dri3.patch        |  58 ++++++++++++
+ .../0001-gallium-Fix-build-with-llvm-17.patch      |  41 +++++++++
+ ...vm-Call-StringMapIterator-from-llvm-scope.patch |  32 +++++++
+ ...on-misdetects-64bit-atomics-on-mips-clang.patch |  26 ++++++
+ ...-check-for-all-linux-host_os-combinations.patch |  44 +++++++++
+ ...ext-don-t-try-zink-if-not-enabled-in-mesa.patch |  42 +++++++++
+ package/mesa3d-pvr/Config.in                       |  88 ++++++++++++++++++
+ package/mesa3d-pvr/mesa3d-pvr.hash                 |   4 +
+ package/mesa3d-pvr/mesa3d-pvr.mk                   | 100 +++++++++++++++++++++
+ package/mesa3d-pvr/series                          |   7 ++
+ package/ti-sgx-km/ti-sgx-km.hash                   |   5 +-
+ package/ti-sgx-km/ti-sgx-km.mk                     |  28 +++---
+ .../0001-Makefile-do-not-install-init-script.patch |  39 --------
+ package/ti-sgx-um/Config.in                        |  24 -----
+ package/ti-sgx-um/S80ti-sgx                        |  56 ------------
+ package/ti-sgx-um/ti-sgx-um.hash                   |   2 +-
+ package/ti-sgx-um/ti-sgx-um.mk                     |  31 +++----
+ 22 files changed, 566 insertions(+), 152 deletions(-)
+---
+base-commit: 6cb49645753b2b629915222cf377f587cebcc489
+change-id: 20261210-ti-sgx-updates-bbb-594523a361e3
+
+Best regards,
+--  
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
