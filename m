@@ -2,146 +2,99 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EEF606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 13:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E201606A334
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 14:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=DrqFmYMw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=mj8DbhP+
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UZ8NiWD2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B3EBF81F2F;
-	Thu, 10 Dec 2026 13:39:37 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 553C481F66;
+	Thu, 10 Dec 2026 14:03:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ib6Ba23ayu12; Thu, 10 Dec 2026 13:39:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DECFB81F18
+ id MLXY-9fw6zt1; Thu, 10 Dec 2026 14:03:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9556081E4D
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796909977;
-	b=dyMw+DEBpKDB0jkkS7N+LX7DLG/rwd/lxhOlb+vlryF7C1tgsEp5Ursa5cdpin1q+NTX
-	 BhUzzbEaMq2pvPbdkWwXhBUJW3lg9YhAVrOm8zhDAEA/WonNZlgqoEu00iJIwl9cJf2Ag
-	 Mwluz6wNw6K4zSbDyu6MmauFtmAmghMJ90zMBqrQFEYHMp78aXGxTU6+1Uo8uoJ2Bu8Av
-	 e42+CPI7+chpHIZsde9XrHrWvzrj6HnH4xQQx4n6I9Z69T4438kSMByJlzIRRpJEYt9lM
-	 aNyl8lFVhCTkQAOF2gvnLi95K3EfhG/e2JsICRyTtxJEbblj6jpku/ti4JTAFYGKesA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796911404;
+	b=dXO3y7TeoaoU9Yuor6uSWd5CfdmdhfvK/PErP1JUCcFUE22yIKsctzeTFYVzG6JcF3nv
+	 +zWxSQnZeL3Sh1f6yDflkHNpV4FwaojO0hoXslI8u3AxP4+dnYZC4lg+QKSKmCOpCJa2F
+	 BXI+e8jeYxzyRMwXZp5lP3GSJmyiYV1mAiV2hQFidqyEZbO8ivkTY/248KItPKJ4B1a+/
+	 S5Teoq4u6gyWP10X7XxJXrP8oOHuRbijlmC5iSjo+iyokOyU3TixaskWSjTq4Ks8/iFMK
+	 17uXQ09U/hhthl9kv3QYoEPRqKIiwCvdlCeA1MWXGMYkw0cMS2mZmE+0NI8B6bsPlvQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796909977;
+	c=relaxed/relaxed; t=1796911404;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=MJscBmIw3xqHT7FCTeb4dXMFo47KAsX84mEFtUq9/hA=;
-	b=c+bahvrJUduggTJpr+sXwp9nab8Okvo9iO4JD5M5Y0kAPvI+OCBPplhDQg/Gz15wLsfI
-	 6MJERti/3SHE3ZdXG/iXPngZA58fE4KkxZ/tXTfazy9sCmXojbrCr3LSBO5oONg0MmDnO
-	 aaXiFfnno79YCZJeFxDdDwpJJx84jW8h9aLLLoHpEXikD0hkIiDRjlS4bIsks9jDBwGwP
-	 wl2pSiGw59nlzQa1JN4JmBm0FY+PyLBVdp9W54X/Giu4SaIaA3ZR3PyfHeyHAiUSuurXQ
-	 aIJ/5tzVH9mR1wfxYnxGcPYOAUl39ASR+VyRACLCs5qIhcLrs0ElPZBUagtKT3S2xFA==
+	 Received:Received:Mime-Version:Date:Message-Id:Cc:To:X-Mailer:
+	 References:In-Reply-To:X-Last-TLS-Session-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
+	 Errors-To:Sender;
+	bh=O1TNVIYmiKQkhWCqaOoStfHfvja3+ugTC8/412Qiz1M=;
+	b=rVNRcHYiUmu/7Ro2ZBsV8TM8psTxNbJMVkw4/9b6Bs7w6wE+PqA6a5ExANIawsWSM7Af
+	 TrEfrqc+uEzNKq3mYZVLZV7+KCxyQEZppQaRrt4lCXWAHeQKq2fmx6JPObhtQB55buV/m
+	 2NX0L3cTKjaAy5w+Y8BAVfb9mZG/U07r0KMUZDVE2p/poZZ2Kwse8EKAZXG9PP47Or9fK
+	 ZQZAX9PpRAQthOPrSspkKfsttC8JIuqe79/++giOwenctxJQ5nc9V7atqpX5/prh8VTam
+	 3yqB592jnXlVCYRMoDqyXUrMkFPOv5L9UziFWMpcHbaBMxmrnV3x6Yp2fI6PzijrXVw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=mj8DbhP+;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796909977;
-	bh=MJscBmIw3xqHT7FCTeb4dXMFo47KAsX84mEFtUq9/hA=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1796911404;
+	bh=O1TNVIYmiKQkhWCqaOoStfHfvja3+ugTC8/412Qiz1M=;
+	h=Date:Cc:To:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Cc:From;
-	b=DrqFmYMw+/1+7jvkweHD2cVpDqcU4WbR+/EOHxNiABsqcsQag91aUPvov2rnnYm1g
-	 6aOawExS3eLf51wzqX8cWrKvRUMxdxaTtAtrpH69T+X5llzsIeDvFC5PUVxMBpsekg
-	 g+d2BwfXCqVnQfxK+daWgZli1BA6FLrCb//O6tM8Z5thUioRyrmeezxoxFPpIpfLPa
-	 wl2048qBX86Z2SQLXcyWIlkYnCwVmDi1BiheoDceOUqr7JlQMANfBK1hQaWeCr7j6W
-	 V2dK7fwZCyect2gcQdqDXv7+glUCc8pe6BJp6W9fA1gyuc7LhAWOvV8CjjFcEv9U69
-	 y1DaVwZ8X6dpA==
+	 From:Reply-To:From;
+	b=UZ8NiWD23abbE8qqyPhzQoB8Rq5lAJsnqE/GheYCaYV/pATv0aqlQPk1KDNU2U6Ss
+	 69AUU3CPZDbrg/nvYiVmdk+Nlq6tBG8Spz7UIA54R5GwrGD8fR6rMf8wqtooEuV0GH
+	 CUcCHf8CLZv00lMi5LF+VaEH4B1u064kJe24Yg8mWJTN3b5TSpiWeRr6cItlT2YxaF
+	 0IFZ1boJfAlXLdEm2TMiFPcmJT2UiYFF2a+w+hSXTzbSWPBbH1mx3MttAgEusNSm2X
+	 7ZLwieBdv3WAHS67s0yHFMwYI0+jbISnkN+ZrowKsHXlpZhmLN0Wc/dXBFe/10/xpZ
+	 WDYLFP5nFhvig==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DECFB81F18;
-	Thu, 10 Dec 2026 13:39:36 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 279C72FF
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 13:39:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9556081E4D;
+	Thu, 10 Dec 2026 14:03:24 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8EEFD478
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:03:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 0D36381F18
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 13:39:35 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8C39140646
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:03:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BmQrvpJL9V3i for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 13:39:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2427281F0B
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::529"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::529; helo=mail-ed1-x529.google.com;
- envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=googlemail.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
- header.a=rsa-sha256 header.s=20260707 header.b=mj8DbhP+
-Received: from mail-ed1-x529.google.com (mail-ed1-x529.google.com
- [IPv6:2a00:1450:4864:20::529])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2427281F0B
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 13:39:33 +0000 (UTC)
-Received: by mail-ed1-x529.google.com with SMTP id
- 4fb4d7f45d1cf-6b47c1a3c74so3033050a12.3
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 05:39:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20260707; t=1796909972; x=1797514772; darn=buildroot.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pOfqf2AB4wy+Kt6DXLFGp/sYk7PrSltpQHSg8mGDDIg=;
- b=mj8DbhP+8J/5BbD8v4AgkJqOQwRhMFfWJycJ8AEC7gFsFkcAfLCqdY6zaazyNPU8Vs
- PDQmn/PdDCzQfhJjhADVDVq3jj/uU85DQzsPDE6ZTG/tIU/Nfg4KxuHCcKz7ASe4rprb
- sxw8E+WmNCgdxlYsU8g1OatdAY81lCZBoK7GxQQdIzWVs6zEWwkZd0mN6cjuaor19HM/
- 7NKrwigf1SNRWm0fNjIGsZ+636Fll5v9UHtDK9NWoNvTGAtmtFn71NMS6jIFeL+tM7av
- F/srGV7OfPQBkZZtQbpEpqfCBFbP90AemX8Lshyz8mALWpXvX1YrwrkeGspeYlpjC/OC
- 4NTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796909972; x=1797514772;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=pOfqf2AB4wy+Kt6DXLFGp/sYk7PrSltpQHSg8mGDDIg=;
- b=K3MDfQL5LMQFkjNM4l4OPZORCeuENPxoEFnryOYYQZ8+29kZvGBRmLILJvTbdFov8n
- xDu6ZxGhfjgYMJBPne9a3Om/IRnD7Vfpk6VPsCRwIErpsEqHG5hMh0i2/5j+aLPlD0J1
- GP7Ts0oz0+O/yT7x0++lkVowqueV00zXCPo0fY/6J0PnwjHpHp7gDlBOzP2qWEdBAMXR
- qzdobZFGUrod/D3fIhiXog8abfNP4t0JbX3F84DgPOodkbEkq77R4hvfVBakAaoTXHFI
- iL9HZ8DLbtkqZQqpj9RLM+MvGHCk8flTUhaYo8yOJygeT0l6vM9qiNAi7/Tm/NDVi/7k
- kg9A==
-X-Gm-Message-State: AB4q+uE/LyTJvNab4jlpXM/lMk6Y9rx7uRmlDYuJjA2/zXNPjmEAnmz0
- sk31ccpD9LfRaOhdRKNs5TZq2YHyY05EHKEjTAapQlvgjvnbUCpbEyTujj8aZw==
-X-Gm-Gg: AZFdTZdns/rrKir1Iuij3o1Q3lQhjgGLg1OPgpcbgU5kHSO1JeAs7h41VHYSlKbL57W
- SgGD1dvnrxOxlw8m7OqIcYVbvDXS59axD4xiS6yt5w7kcPZzOzBzvuMZnyh9JdkDJ+NzJ4mYpa5
- FHBhdbN1ZyAzBVuTPAckjKioZZXNBVho0DjnA8BEghw4ishAVpWxI0574/uIKYMzQFSxMpybsA1
- F5BZ45Wz7II12WDBE1fOKjDv3LSFVrd4HDMC0Xxm2o7uneHOhTuhVHsDgjVQafqtpm9mRIySz2D
- SwkZuv+PslaJFq1pEpufVn0HTzdEx3hz47J/sYoIO7VWh3IRiIbmrcfpgBBGI6Zqtmn8LI8z63P
- 37yXB9WEHPxS93n5Wet5uEyOz13jn3iFA5FUZhX3dMAXLmnttpzrp4/BZo6bBPM6xc0mCkKegeN
- vJTCZh8y2Pd66vo6EUuOjniZa3N/ZATEEWEo8RyJtvXK8VPmDNXKY66h8PGaoy9AqspxP0+BnSZ
- hFzMSuBYThMsGmnherJ5ABarbl8DbvR2W5r8Kszn2m+PM/65sdRO3S2a18fs9L97yI4+ipiqcAt
- 5E+UqliPp6kLqX1b7r/Dbur3rYFTLm9YzoNrUlqokR99IQmUOiBJsWAqO9fTEVXIyZ5TZDsumy+
- ils+AY5B+
-X-Received: by 2002:a05:6402:2395:b0:6b5:709e:2196 with SMTP id
- 4fb4d7f45d1cf-6be65f5ccf0mr2569900a12.40.1796909971440; 
- Thu, 10 Dec 2026 05:39:31 -0800 (PST)
-Received: from development2.visionsystems.local (mail.visionsystems.de.
- [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6be65e25416sm1773832a12.1.2026.12.10.05.39.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 05:39:30 -0800 (PST)
-From: Yegor Yefremov <yegorslists@googlemail.com>
-To: Pavel Bozhko <pavelboshko@gmail.com>
-Date: Thu, 10 Dec 2026 14:39:30 +0100
-Message-Id: <20261210133930.1082677-1-yegorslists@googlemail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209081431.10540-1-pavelboshko@gmail.com>
-References: <20261209081431.10540-1-pavelboshko@gmail.com>
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id d9z-bKJl2fDj for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 14:03:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8782D40645
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.bonnefille@bootlin.com;
+ receiver=<UNKNOWN> 
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8782D40645
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:03:19 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 2FD51C08CBF
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:03:30 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id A246F604ED;
+ Thu, 10 Dec 2026 14:03:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 27D4611ED124B; Thu, 10 Dec 2026 15:03:13 +0100 (CET)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/cpcd: new package
+Mime-Version: 1.0
+Date: Thu, 10 Dec 2026 15:03:08 +0100
+Message-Id: <DNH3XBOMDOKE.3BATYVDQE96A6@bootlin.com>
+Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Eric Le Bihan"
+ <eric.le.bihan.dev@free.fr>, "Fiona Klute" <fiona.klute@gmx.de>, "Thomas
+ Bonnefille" <thomas.bonnefille@bootlin.com>
+To: "Bastien Curutchet" <bastien.curutchet@bootlin.com>,
+ <buildroot@buildroot.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261210-rasdaemon-bump-v2-1-95c1f3b72fed@bootlin.com>
+In-Reply-To: <20261210-rasdaemon-bump-v2-1-95c1f3b72fed@bootlin.com>
+X-Last-TLS-Session-Version: TLSv1.3
+Subject: Re: [Buildroot] [PATCH v2] package/rasdaemon: bump version to 1.0.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,58 +104,269 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: buildroot@buildroot.org
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+From: Thomas Bonnefille via buildroot <buildroot@buildroot.org>
+Reply-To: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Content-Type: multipart/mixed; boundary="===============8134240276545289540=="
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pavel,
+--===============8134240276545289540==
+Content-Type: multipart/signed;
+ boundary=52d4e40abaaee85eef713d0a350f1bc4162c06f98e3faac7e650dc320af4;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
 
-On Wed, Dec 9, 2026 at 9:14 AM Pavel Bozhko <pavelboshko@gmail.com> wrote:
+--52d4e40abaaee85eef713d0a350f1bc4162c06f98e3faac7e650dc320af4
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+
+Hello,
+
+On Thu Dec 10, 2026 at 1:50 PM CET, Bastien Curutchet wrote:
+> A new release is available, in it:
+> ...
+> - remove the SQLite fix patch.
+
+You forgot to remove the SQLite patch in your commit so the build fails
+with :
+```
+Applying 0001-rasdaemon-fix-build-when-sqlite-isn-t-enabled.patch using pat=
+ch:=20
+can't find file to patch at input line 27
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+...
+```
+
+> - add LIBSTDCPP dependency in the Config.in
+> - add a patch to fix uClibc build failures
 >
-> CPCd is the Silicon Labs co-processor communication daemon. It lets
-> several protocol stacks share one UART, SPI or SDIO link to a
-> secondary processor, and installs the cpcd daemon together with
-> libcpc.
+> Signed-off-by: Bastien Curutchet <bastien.curutchet@bootlin.com>
+> ---
+> Changes in v2:
+> - Fix error message in startup script.
+> - Link to v1: https://lore.kernel.org/r/20261209-rasdaemon-bump-v1-1-6f06=
+1458a337@bootlin.com
+> ---
+>  ...01-events-signal-fix-build-with-uClibc-ng.patch | 61 ++++++++++++++++=
+++++++
+>  package/rasdaemon/Config.in                        |  1 +
+>  package/rasdaemon/S95rasdaemon                     |  4 +-
+>  package/rasdaemon/rasdaemon.hash                   |  2 +-
+>  package/rasdaemon/rasdaemon.mk                     | 17 +++---
+>  5 files changed, 73 insertions(+), 12 deletions(-)
+>
+> diff --git a/package/rasdaemon/0001-events-signal-fix-build-with-uClibc-n=
+g.patch b/package/rasdaemon/0001-events-signal-fix-build-with-uClibc-ng.pat=
+ch
+> new file mode 100644
+> index 0000000000..8aefe573ea
+> --- /dev/null
+> +++ b/package/rasdaemon/0001-events-signal-fix-build-with-uClibc-ng.patch
+> @@ -0,0 +1,61 @@
+> +From 0a1bf833a26dc8d33be6d239b5facc976fabf450 Mon Sep 17 00:00:00 2001
+> +From: Bastien Curutchet <bastien.curutchet@bootlin.com>
+> +Date: Wed, 9 Dec 2026 11:58:56 +0100
+> +Subject: [PATCH] events: signal: fix build with uClibc-ng
+> +MIME-Version: 1.0
+> +Content-Type: text/plain; charset=3DUTF-8
+> +Content-Transfer-Encoding: 8bit
+> +
+> +Build with uClibc toolchains fail with the following errors because the =
+uClibc
+> +doesn't expose BUS_MCEERR_AR and BUS_MCEERR_AO in signal.h:
+> +  ../events/ras-signal-handler.c:74:10: error: =E2=80=98BUS_MCEERR_AR=E2=
+=80=99 undeclared here (not in a function)
+> +     74 |         [BUS_MCEERR_AR] =3D "Hardware memory error consumed: a=
+ction required",
+> +        |          ^~~~~~~~~~~~~
+> +  ../events/ras-signal-handler.c:74:10: error: array index in initialize=
+r not of integer type
+> +  ../events/ras-signal-handler.c:74:10: note: (near initialization for =
+=E2=80=98signal_msg=E2=80=99)
+> +  ../events/ras-signal-handler.c:75:10: error: =E2=80=98BUS_MCEERR_AO=E2=
+=80=99 undeclared here (not in a function)
+> +     75 |         [BUS_MCEERR_AO] =3D "Hardware memory error detected in=
+ process but not consumed: action optional",
+> +        |          ^~~~~~~~~~~~~
+> +  ../events/ras-signal-handler.c:75:10: error: array index in initialize=
+r not of integer type
+> +  ../events/ras-signal-handler.c:75:10: note: (near initialization for =
+=E2=80=98signal_msg=E2=80=99)
+> +  ../events/ras-signal-handler.c:82:10: error: array index in initialize=
+r not of integer type
+> +     82 |         [BUS_MCEERR_AR] =3D "BUS_MCEERR_AR",
+> +        |          ^~~~~~~~~~~~~
+> +  ../events/ras-signal-handler.c:82:10: note: (near initialization for =
+=E2=80=98errcode_str=E2=80=99)
+> +  ../events/ras-signal-handler.c:83:10: error: array index in initialize=
+r not of integer type
+> +     83 |         [BUS_MCEERR_AO] =3D "BUS_MCEERR_AO",
+> +        |          ^~~~~~~~~~~~~
+> +  ../events/ras-signal-handler.c:83:10: note: (near initialization for =
+=E2=80=98errcode_str=E2=80=99)
+> +
+> +Define BUS_MCEERR_AR and BUS_MCEERR_AO when they aren't already defined
+> +by the C-library to fix this issue. It's safe to do this because these
+> +values come from the stable Linux UAPI header siginfo.h.
+> +
+> +Signed-off-by: Bastien Curutchet <bastien.curutchet@bootlin.com>
+> +Upstream: https://github.com/mchehab/rasdaemon/pull/285
+> +---
+> + events/ras-signal-handler.c | 8 ++++++++
+> + 1 file changed, 8 insertions(+)
+> +
+> +diff --git a/events/ras-signal-handler.c b/events/ras-signal-handler.c
+> +index 5693bcf..7876e68 100644
+> +--- a/events/ras-signal-handler.c
+> ++++ b/events/ras-signal-handler.c
+> +@@ -67,6 +67,14 @@ enum {
+> + 	TRACE_SIGNAL_LOSE_INFO,
+> + };
+> +=20
+> ++#ifndef BUS_MCEERR_AR
+> ++#define BUS_MCEERR_AR 4
+> ++#endif
+> ++
+> ++#ifndef BUS_MCEERR_AO
+> ++#define BUS_MCEERR_AO 5
+> ++#endif
+> ++
+> + static char *signal_msg[] =3D {
+> + 	[BUS_ADRALN] =3D "invalid address alignment",
+> + 	[BUS_ADRERR] =3D "non-existent address",
+> +--=20
+> +2.56.1
+> +
+> diff --git a/package/rasdaemon/Config.in b/package/rasdaemon/Config.in
+> index 5e66bb55f7..6227366f73 100644
+> --- a/package/rasdaemon/Config.in
+> +++ b/package/rasdaemon/Config.in
+> @@ -2,6 +2,7 @@ config BR2_PACKAGE_RASDAEMON
+>  	bool "rasdaemon"
+>  	depends on !BR2_STATIC_LIBS # libtraceevent
+>  	depends on BR2_TOOLCHAIN_HAS_THREADS
+> +	depends on BR2_INSTALL_LIBSTDCPP
+>  	select BR2_PACKAGE_LIBTRACEEVENT
+>  	select BR2_PACKAGE_ARGP_STANDALONE if !BR2_TOOLCHAIN_USES_GLIBC
+>  	help
+> diff --git a/package/rasdaemon/S95rasdaemon b/package/rasdaemon/S95rasdae=
+mon
+> index 390ff9c902..afde1bfead 100644
+> --- a/package/rasdaemon/S95rasdaemon
+> +++ b/package/rasdaemon/S95rasdaemon
+> @@ -10,8 +10,8 @@ PIDFILE=3D"/var/run/$DAEMON.pid"
+>  start() {
+>  	printf "Starting %s: " "$DAEMON"
+> =20
+> -	if ! grep -q debugfs /proc/mounts ; then
+> -		echo "FAIL : debugfs is missing"
+> +	if ! grep -q tracefs /proc/mounts ; then
+> +		echo "FAIL: tracefs is missing"
+>  		return 1
+>  	fi
+> =20
+> diff --git a/package/rasdaemon/rasdaemon.hash b/package/rasdaemon/rasdaem=
+on.hash
+> index e1b600a489..5c9cacf2a6 100644
+> --- a/package/rasdaemon/rasdaemon.hash
+> +++ b/package/rasdaemon/rasdaemon.hash
+> @@ -1,3 +1,3 @@
+>  # Locally calculated
+> -sha256  7e12459f9477036491ac2b1e4c07cc3e8efea6dcd30525a263ab1f83910b773a=
+  rasdaemon-0.8.4.tar.gz
+> +sha256  5c6c0c5439e4273f16493dd8c9bda67393735a353a45faa402fc28f7f3dc5081=
+  rasdaemon-1.0.1.tar.gz
+>  sha256  39bc367cd7cd291d217447632b28a74be414a52b142b1875ac8789184aeca7b2=
+  COPYING
+> diff --git a/package/rasdaemon/rasdaemon.mk b/package/rasdaemon/rasdaemon=
+.mk
+> index a6f53a7b6a..d2801efa4d 100644
+> --- a/package/rasdaemon/rasdaemon.mk
+> +++ b/package/rasdaemon/rasdaemon.mk
+> @@ -4,32 +4,31 @@
+>  #
+>  ########################################################################=
+########
+> =20
+> -RASDAEMON_VERSION =3D 0.8.4
+> +RASDAEMON_VERSION =3D 1.0.1
+>  RASDAEMON_SITE =3D $(call github,mchehab,rasdaemon,v$(RASDAEMON_VERSION)=
+)
+>  RASDAEMON_LICENSE =3D GPL-2.0+
+>  RASDAEMON_LICENSE_FILES =3D COPYING
+> -RASDAEMON_AUTORECONF =3D YES
+> =20
+>  RASDAEMON_DEPENDENCIES =3D libtraceevent
+>  # rasdaemon uses argp.h which is not provided by uclibc or musl by defau=
+lt.
+>  # Use the argp-standalone package to provide this.
+>  ifeq ($(BR2_PACKAGE_ARGP_STANDALONE),y)
+> -RASDAEMON_DEPENDENCIES +=3D argp-standalone
+> -RASDAEMON_CONF_ENV +=3D LIBS=3D"-largp"
+> +RASDAEMON_DEPENDENCIES +=3D argp-standalone $(TARGET_NLS_DEPENDENCIES)
+> +RASDAEMON_LDFLAGS +=3D -largp $(TARGET_NLS_LIBS)
+>  endif
+> =20
+>  ifeq ($(BR2_PACKAGE_SQLITE),y)
+> -RASDAEMON_CONF_OPTS +=3D --enable-sqlite3
+> +RASDAEMON_CONF_OPTS +=3D -Dsqlite3=3Denabled
+>  RASDAEMON_DEPENDENCIES +=3D sqlite
+>  else
+> -RASDAEMON_CONF_OPTS +=3D --disable-sqlite3
+> +RASDAEMON_CONF_OPTS +=3D -Dsqlite3=3Ddisabled
+>  endif
+> =20
+>  ifeq ($(BR2_PACKAGE_RASDAEMON_AER),y)
+>  RASDAEMON_DEPENDENCIES +=3D pciutils
+> -RASDAEMON_CONF_OPTS +=3D --enable-aer
+> +RASDAEMON_CONF_OPTS +=3D -Daer=3Denabled
+>  else
+> -RASDAEMON_CONF_OPTS +=3D --disable-aer
+> +RASDAEMON_CONF_OPTS +=3D -Daer=3Ddisabled
+>  endif
+> =20
+>  define RASDAEMON_INSTALL_INIT_SYSV
+> @@ -37,4 +36,4 @@ define RASDAEMON_INSTALL_INIT_SYSV
+>  		$(TARGET_DIR)/etc/init.d/S95rasdaemon
+>  endef
+> =20
+> -$(eval $(autotools-package))
+> +$(eval $(meson-package))
+>
+> ---
+> base-commit: 5a136f4b7b7fed03c703d277b3700fb44eb127e0
+> change-id: 20261204-rasdaemon-bump-9c5b7e4e7268
+>
+Best regards,
+Thomas Bonnefille
 
-Thanks for the package. I ran test-pkg -a on it:
+--52d4e40abaaee85eef713d0a350f1bc4162c06f98e3faac7e650dc320af4
+Content-Type: application/pgp-signature; name="signature.asc"
 
-- br-arm-basic and bootlin-x86-i686-musl fail to link
-  (__stack_chk_fail, __stack_chk_fail_local) because CMakeLists.txt
-  unconditionally adds -fstack-protector-strong. Could you add a patch
-  dropping it, so that Buildroot's BR2_SSP_* setting applies instead?
+-----BEGIN PGP SIGNATURE-----
 
-- cpcd doesn't build with mbedtls 4.x (mbedtls/ecdh.h, ctr_drbg.h,
-  entropy.h and gcm.h are private there), and Buildroot will eventually
-  move to 4.x. Upstream has an ENABLE_ENCRYPTION option, and cpcd builds
-  fine with it off. Could you make mbedtls optional instead of selecting
-  it?
+iHUEABYKAB0WIQTQT2V0EKPIM2RnVpHcsfBJI7PEOgUCaxqxHAAKCRDcsfBJI7PE
+OsnyAQCMC+mrKGz6x/K41jAmvbW7dHd7PUDU/cKy8iGNayPacAD/ckG2QdBtL3Xq
+tvmf8zwgYQHTc0H6SUegLKwI6iBIuAw=
+=nZzB
+-----END PGP SIGNATURE-----
 
-    ifeq ($(BR2_PACKAGE_MBEDTLS),y)
-    CPCD_DEPENDENCIES += mbedtls
-    CPCD_CONF_OPTS += -DENABLE_ENCRYPTION=ON
-    else
-    CPCD_CONF_OPTS += -DENABLE_ENCRYPTION=OFF
-    endif
+--52d4e40abaaee85eef713d0a350f1bc4162c06f98e3faac7e650dc320af4--
 
-- Nit: the comment about the missing ARCHIVE destination explains the
-  !BR2_STATIC_LIBS dependency, so it would fit better next to it in
-  Config.in than above CPCD_INSTALL_STAGING.
+--===============8134240276545289540==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-(The aarch64-glibc-old failure is in mbedtls 3.6.7 itself, unrelated.)
-
-(Review drafted with help from Claude.)
-
-Regards,
-Yegor
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
+
+--===============8134240276545289540==--
