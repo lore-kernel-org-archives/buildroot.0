@@ -2,110 +2,110 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0EA606A327
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 14:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ACC4606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 14:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=MBPMF3yQ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=dRnk/hn1
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=TKHzTlah;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LtX8v5ct
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D76DB81EB0;
-	Thu, 10 Dec 2026 14:08:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id AB74481FDB;
+	Thu, 10 Dec 2026 14:08:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JzbZVNqXINmf; Thu, 10 Dec 2026 14:08:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BB09D81EA1
+ id cC93GYzFFIeW; Thu, 10 Dec 2026 14:08:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 60D9381EDE
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796911734;
-	b=gfJolsswNDlKWpUDV++pQujxiYkRgNc+ARNQ3p81HGAzlVphtiFeORXQ4U2cUqkzZYZN
-	 M0Ud10C+hu5OzG7whZlZRCQ8JfCNICmywFMFcX4IRhcwydu1dinaJHWS6D6BxtfcgekUR
-	 eXddoC5FOaCGWz7nK7ukLk6ODAmSMpDxVxetrlP4m9RcORvDOAZ09jPbhVpHPxtf41Uqv
-	 rDqrqsPnkhWdLF0YHcJhQF8Qd5VVsE4VYiCn03LwQ9aKQeDceLXBonxBdqRSedpvrLkNz
-	 3je/EK3hLabZjn9FuYC/PDeukxsHjKeYln9m0Z62y2Q1phS9iUJTHyeJKBGyssIkFEw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796911736;
+	b=cT67DKK8AbM32KJVDlOtIB7NgXf48Fkzh2sK/XOSUA7MkA+5/6QBVVxZER9Ef7IfmTz/
+	 PgggV6Emf2nVf23WvT5pay4t9dlCzNdClbhmNvnqaQNqUDnpNW+LWDTI2HRAVrfQ6a/Mz
+	 JAEAfeUA14UFurktVhu2K4VtS3V+yF22vO32IpVKShZIMt3m1pnjJKHOa3rnSCmp81U8p
+	 4h3uhW3rU6IZrlAH+YcykmCXw7M/Yg5D4QB++se1EVa3nMsuUHw9C9RWV3GCvJ/wiNvKR
+	 x2Wp2lijZxfFNv9r9Sr/RrLnLABrVF1nfbhiwlHPdBdcZ3p7H4nlLDtKrxKHvCq8urg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796911734;
+	c=relaxed/relaxed; t=1796911736;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:MIME-Version:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
 	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=1wkKlobasVaMfI6Rea73vK1XAzFt6KLz0e1dG6jqQOo=;
-	b=dmcuHDxn89LU07IYeoUoWDpifRKaOHkJ3QGsrzt73mSXLZ2WUmaDIgJWR3voYhx2I4LE
-	 rpvgMJymdz4/0MabNaxmXeK790dG9WKqMsCSFI1YFrDKvi+1A23Wpg086tqFtj8926WXI
-	 rYo/wpNz1he4hcBjXPDys4w+2X0MBlBxTbkNdjiMlfh0fppVPBvR1FWiTmFlZx49pMWnD
-	 Dqy9QmBfVEed/RbnRNPIua/9cw/31krEpIkh2HbHfcA3xvCrk5OG3ObOKH1MiMNcP2e+6
-	 erHPQPuTWEACVtdDR7if7jsde7OVvdtMtciTZURVEwkJGyRJRs7dAZSWeN8d2oyJDCg==
+	bh=OvJUWnEJOMVfkHmmDxzDcdhAb0UuzaFC+VMJlDK3rK0=;
+	b=e1FtTL0Yo8m9qG7EIt2ZNU++VgVIn7NRcdBrX6VR2FMq9zL3tNRYZA5/B5wHK9Kua0Cz
+	 rPeSg/SFZLmh75i/LA9moC3qBvHnCuKMmcLgRRVHBvxTMEE18mTVjW/2Z92buusLurTBi
+	 US4FC1fcsqZPDd25nRiNXlLHRpmaOeGB+8CmVwC17zLUW9XSrwp0cJ5aMh3YvDQSOMGlC
+	 DuTy4xbTLNngpDCRb8aMJSW/LvMbxWBKmHoX49vLuBNxb7SnPleEN+gyn438gC7xlQnw/
+	 57+/QCQtT4qqvs2Yo66HhDdfqedao9fk/6L9pTtF1LrlRo+8D83VAvbmEdQ2iFy11VQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b="dRnk/hn1";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796911734;
-	bh=1wkKlobasVaMfI6Rea73vK1XAzFt6KLz0e1dG6jqQOo=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=MBPMF3yQa7/ZecZqQukdPyayeBC5mDm9pM5+fMhsQFACW9cN15P+yFGFf/OTmOHmO
-	 KSVyNXd/uwJ5da6qE3R5HQvbckfZzWbIwotojgMBKwo435aA8lJ/uqTOVW8FcYRh7t
-	 K0jYjihOXEZDO/b4S7QiaAbtEfAex0jry8ribRCNuF6MLczd8/CDopHH5UmJKoJb5W
-	 3Spx9FGzNRbm2OmdCKfXSZPOpY/4JZboh+N7oQpE0ICsSgMKiFBhzA35EFXUhAweGk
-	 K6tSAXCZs7yQcF6njsf+0q2pa/QhRgLcvlUgS4elOOpFT0VOLJifRfIeprSAL/avAH
-	 x/6J6e/tMVylw==
+	s=default; t=1796911736;
+	bh=OvJUWnEJOMVfkHmmDxzDcdhAb0UuzaFC+VMJlDK3rK0=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=TKHzTlahupfwygq8Yk1ig2UVeoTX8oHGNEpaRjQmNco1L0wnxI4P36rzOVuG1Hu3G
+	 wewZNGtBqyGboX2W4Xv9Sd4Gh/yRwzKs+j905jlFZH2x17Fy4X1rASKdJp6GgZ0SVa
+	 I0V2aPkxWHkpYHlIOdwZxt3L1bILLVfYTx60SoLNhzKofUBDxf1DBB9X9v8BStSJFC
+	 zuOvHhICm2o+YSaDOn0Ik5/SVhaNf0RjTQMCpjjNhghtyKa6pePi6sDCwUkVA5xsaZ
+	 HpGD88sQpgjzS53sN5hYCQX2G2lH6xfZpwMIosajVyaAR821eH3lZYLjePtzYM4XbH
+	 8aLEZtBSy2Tbw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BB09D81EA1;
-	Thu, 10 Dec 2026 14:08:54 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 69080325
+	by smtp1.osuosl.org (Postfix) with ESMTP id 60D9381EDE;
+	Thu, 10 Dec 2026 14:08:56 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9E6DF2FF
  for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:08:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4F4A981339
+ by smtp3.osuosl.org (Postfix) with ESMTP id 84F9E605D3
  for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:08:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BCwRZoCYB8ic for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 14:08:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EBE0181E54
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=62.149.155.133
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.133;
- helo=smtpdh18-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GzObtoXkt2ym for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 14:08:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EC0AE608D1
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.117
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
+ helo=smtpcmd11117.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=dRnk/hn1
-Received: from smtpdh18-2.aruba.it (smtpdh18-2.aruba.it [62.149.155.133])
- by smtp1.osuosl.org (Postfix) with ESMTPS id EBE0181E54
+ header.s=a1 header.b=LtX8v5ct
+Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id EC0AE608D1
  for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:08:46 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id bepAxA7RxFYYXbepAx3vih; Thu, 10 Dec 2026 15:08:44 +0100
+ id bepAxcoVT6VShbepAxX6g9; Thu, 10 Dec 2026 15:08:44 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796911724; bh=IruElZbqJ2qVo2xAyAgPzaiJ9uclKWCOUTE4WnL7k2w=;
+ t=1796911724; bh=K16Ka3nLBs4Cb7MQPksm+NLJnl47ioOxJBX+aLSf+74=;
  h=From:To:Subject:Date:MIME-Version;
- b=dRnk/hn1uhVZExsT3gSROG4vSSVRfnSs4T66Hme47hkseyJOfJgj+AJtSHSV1LBsS
- q6CaesLVU9AEG32fzu72iuHwQlX80/UIFTCa/i2vdgi6QKBx9iGxeliD15ZHoMK8m4
- wbdMqcDQk/LlOXyC3yOT/EAcV3Nndueah99IsSFJfDgHj089bDKHPgmwUMfAmXQyId
- 5T7eqZWsiLWGmBUG6k8qGmX0/kSMGgjcMW/3dffUjoBTMF/dfSMMVB+eLNC3xCBshy
- e3p0ttcrhWqWhKNPZWyivhzFOQvTfSMrDQPYvK8y0obWNcM5VihDwYDBSrQ1PwEoSw
- +8r38mdZ7rDgw==
+ b=LtX8v5ctsvmEMLkzwuhU3BZaiUpmJUXxKnIZ4LeG4TPXDrGLQEctAlyKZKKADzgOD
+ L4MOTBNrCMGEamTfFgfjBGDQQMpjfzPnsoihXU+m3xiBDwyLlH3NHE43uFQZ2/o1Hy
+ CUUZAjuwl7puEMv9f03ofRaKIC7ld01QpK7BLSbmguK+GKI7GH/XKvU43xFDy4Ksug
+ k0+9dNEsQyCpUuOwmrQmaf3ylwTkj1WLGyCosB7B28AIopF5vtIcPjjlMa7xKBfIuJ
+ v5l8k/OUUD63yKIaIZ+DMfiLZ00i68xLS7DjYvJS3KZpA7gFiXq1Lv86akVhV4f/4N
+ pIgc814DgH5kw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 15:08:43 +0100
-Message-ID: <20261210140843.1421767-1-giulio.benetti@benettiengineering.com>
+Cc: fontaine.fabrice@gmail.com,
+ Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Thu, 10 Dec 2026 15:08:44 +0100
+Message-ID: <20261210140844.1421786-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfJVhciMMsWZos0MkpMApCrlukUA+0fO5PJvpHDg0ZLkg8B1N2/nnMpOkXEYH6Yw/kgr1ar8GEGmew964ejWlcRuA8TtWrmSIKdbs1NTUDlbj7lbtBwSh
- 1Uhg9BPAmDAechbedUvsYRxNOJS4ZhAlVLVkdTBuYCS0qUk2+ZszFyma0NSq/ZUyKAmPDhSdYXFRcjL+Sw1WHlKOFd9SGJkvvqsnOszePf9KP8C0D2LVfSNK
- bo3HhkmTUzUcu9Nbb+Yf57pMSXe0evD9CwmvG9l2BrzKEijPFPabtWS/+G9HHmssMp750MOzvD8VwmSwAwJHzg==
-Subject: [Buildroot] [PATCH v2] package/acl: fix build with musl and kernel
- headers < 6.13
+X-CMAE-Envelope: MS4xfBDZr7Q747gZQkr/XMMFmyvm/UiQKjVhkGCOJHaXyjyUjtCYj/kF66L9G+6vLvvJMRBmBjF3cVBNggWMoVaz0zgM4VjfncBAGvpzebpnaD8IohnNipsX
+ ywQI3HB9+A1oaBg3qwgWP3wBb94toWZF9p0xL7dsTpJmGViCnxQAa9rYFxIVWrFsS1GhZLCE4NxRRGl0AAKhuv3Y9stJpJXN0+xg3bhu3xyPzifhoiOvPd04
+ zCfYbXuXd65T6OogQJAAZM/7wZIqol9GR2rNGkC0U8diaTtrkivl9L9lxKecIPi7l9aEDyWP3+9cvQeMItFFqA==
+Subject: [Buildroot] [PATCH v2] package/rtl_433: fix build with toolchains
+ without libasan
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,124 +115,85 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-struct xattr_args is only defined in <linux/xattr.h> since Linux 6.13,
-but musl already defines __NR_getxattrat and __NR_setxattrat, so the
-build fails with older kernel headers:
+rtl_433 25.12 adds -fsanitize=undefined -fsanitize=address to
+CMAKE_C_FLAGS_DEBUG. CMake builds its try_compile() test programs with
+the Debug flags, even though Buildroot builds rtl_433 in Release mode,
+so all the checks fail to link when the toolchain has no libasan and
+libubsan, which is the case for the Buildroot internal toolchains:
 
-libmisc/xattrat.c:37:16: error: variable 'uargs' has initializer but incomplete type
-libmisc/xattrat.c:38:18: error: 'struct xattr_args' has no member named 'value'
+  ld: cannot find libasan_preinit.o: No such file or directory
+  ld: cannot find -lasan: No such file or directory
+  ld: cannot find -lubsan: No such file or directory
 
-Add a patch defining a local structure with the same layout.
+As a result, FindThreads fails and configure aborts:
 
-2.4.0 is the latest release.
+  CMake Error at CMakeLists.txt:182 (message):
+    Threads support not found.
 
-Fixes: d1111db6fc1b96579d799acba3edc177de9dc7a9 ("package/acl: security bump version to 2.4.0")
+Backport the upstream commit that moves the sanitizer options to
+generator expressions, which are not applied to try_compile().
+
+25.12 is the latest release.
+
+Fixes: 7c1c82a04545 ("package/rtl_433: bump version to 25.12")
 Fixes:
-https://autobuild.buildroot.org/results/4a7/4a783a3f96f6ac93a982e6672254b88a13a755e6
+https://autobuild.buildroot.org/results/40d/40dcab2f8429095b61e10405414cbcec0683a421
 
-Tested-by: Yegor Yefremov <yegorslists@googlemail.com>
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 V1->V2:
-* add Fixes: tag pointing to the commit that introduced the issue, as
-  suggested by Yegor Yefremov
-* point the Upstream: tag to the acl-devel archive, as suggested by
-  Yegor Yefremov
-* add Yegor Yefremov's Tested-by
+* add Fixes: tag pointing to the commit that introduced the issue
 ---
- ...ely-on-linux-xattr.h-for-struct-xatt.patch | 71 +++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 package/acl/0002-libmisc-do-not-rely-on-linux-xattr.h-for-struct-xatt.patch
+ ...-Fix-to-use-asan-ubsan-on-Linux-only.patch | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 package/rtl_433/0001-build-Fix-to-use-asan-ubsan-on-Linux-only.patch
 
-diff --git a/package/acl/0002-libmisc-do-not-rely-on-linux-xattr.h-for-struct-xatt.patch b/package/acl/0002-libmisc-do-not-rely-on-linux-xattr.h-for-struct-xatt.patch
+diff --git a/package/rtl_433/0001-build-Fix-to-use-asan-ubsan-on-Linux-only.patch b/package/rtl_433/0001-build-Fix-to-use-asan-ubsan-on-Linux-only.patch
 new file mode 100644
-index 0000000000..2e87b631b4
+index 0000000000..7068bd4740
 --- /dev/null
-+++ b/package/acl/0002-libmisc-do-not-rely-on-linux-xattr.h-for-struct-xatt.patch
-@@ -0,0 +1,71 @@
-+From 6336f4a8da9bb97830fcc562864823af9ac75f79 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Wed, 9 Dec 2026 21:29:27 +0100
-+Subject: [PATCH] libmisc: do not rely on <linux/xattr.h> for struct xattr_args
++++ b/package/rtl_433/0001-build-Fix-to-use-asan-ubsan-on-Linux-only.patch
+@@ -0,0 +1,28 @@
++From 879bb970005ac0ab3091548b092c62ef88bcf902 Mon Sep 17 00:00:00 2001
++From: "Christian W. Zuckschwerdt" <christian@zuckschwerdt.org>
++Date: Fri, 5 Jun 2026 16:06:45 +0200
++Subject: [PATCH] build: Fix to use asan/ubsan on Linux only
 +
-+struct xattr_args has only been defined in <linux/xattr.h> since
-+Linux 6.13, but the C library may define __NR_getxattrat and
-+__NR_setxattrat on its own, which is the case with musl. When building
-+with older kernel headers, the build then fails with:
-+
-+libmisc/xattrat.c:37:16: error: variable 'uargs' has initializer but incomplete type
-+libmisc/xattrat.c:38:18: error: 'struct xattr_args' has no member named 'value'
-+
-+Define a local structure with the same layout, which is part of the
-+kernel ABI, instead.
-+
-+Upstream: https://lists.nongnu.org/archive/html/acl-devel/2026-12/msg00000.html
++Upstream: https://github.com/merbanan/rtl_433/commit/397d0f52c3bedea1dc41c448f74fe1170587e4e9
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ libmisc/xattrat.c | 17 ++++++++++++++---
-+ 1 file changed, 14 insertions(+), 3 deletions(-)
++ CMakeLists.txt | 6 ++++--
++ 1 file changed, 4 insertions(+), 2 deletions(-)
 +
-+diff --git a/libmisc/xattrat.c b/libmisc/xattrat.c
-+index a85ad78..cab8c93 100644
-+--- a/libmisc/xattrat.c
-++++ b/libmisc/xattrat.c
-+@@ -18,7 +18,7 @@
-+ */
-+ 
-+ #include "config.h"
-+-#include <linux/xattr.h>
-++#include <stdint.h>
-+ #include <sys/syscall.h>
-+ #include <unistd.h>
-+ #include <errno.h>
-+@@ -27,6 +27,17 @@
-+ 
-+ #pragma GCC diagnostic ignored "-Wunused-parameter"
-+ 
-++/*
-++ * Same layout as struct xattr_args from <linux/xattr.h>, which only
-++ * defines it since Linux 6.13, while the C library may already define
-++ * __NR_getxattrat and __NR_setxattrat.
-++ */
-++struct acl_xattr_args {
-++	uint64_t value;
-++	uint32_t size;
-++	uint32_t flags;
-++};
-++
-+ #include "xattrat.h"
-+ 
-+ ssize_t
-+@@ -34,7 +45,7 @@ getxattrat(int dirfd, const char *path, int at_flags, const char *name,
-+ 	   void *value, size_t size)
-+ {
-+ #ifdef __NR_getxattrat
-+-	struct xattr_args uargs = {
-++	struct acl_xattr_args uargs = {
-+ 		.value = (unsigned long)value,
-+ 		.size = size,
-+ 	};
-+@@ -52,7 +63,7 @@ setxattrat(int dirfd, const char *path, int at_flags, const char *name,
-+ 	   const void *value, size_t size, int flags)
-+ {
-+ #ifdef __NR_setxattrat
-+-	struct xattr_args uargs = {
-++	struct acl_xattr_args uargs = {
-+ 		.value = (unsigned long)value,
-+ 		.size = size,
-+ 		.flags = flags,
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 6dc1f79..53cb45c 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -92,8 +92,10 @@ if(("${CMAKE_C_COMPILER_ID}" STREQUAL "GNU" OR "${CMAKE_C_COMPILER_ID}" MATCHES
++     # set(CMAKE_C_FLAGS_RELEASE -O2)
++     # CMake Debug default for GCC/Clang is "-g -DNDEBUG"
++     # set(CMAKE_C_FLAGS_DEBUG -g3 -O0)
++-    # make use of ASAN
++-    set(CMAKE_C_FLAGS_DEBUG "-ggdb -fsanitize=undefined -fsanitize=address -fno-omit-frame-pointer")
+++    set(CMAKE_C_FLAGS_DEBUG "-ggdb -fno-omit-frame-pointer")
+++    # make use of ASAN only on Linux
+++    add_compile_options($<$<AND:$<CONFIG:Debug>,$<PLATFORM_ID:Linux>>:-fsanitize=undefined$<SEMICOLON>-fsanitize=address>)
+++    link_libraries($<$<AND:$<CONFIG:Debug>,$<PLATFORM_ID:Linux>>:-fsanitize=undefined$<SEMICOLON>-fsanitize=address>)
++ endif()
++ if("${CMAKE_C_COMPILER_ID}" MATCHES "Clang")
++     # make sure we don't accidentally copy more than an int
 -- 
 2.47.3
 
