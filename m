@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99798606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 15:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1317A606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 15:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=jLCOqoET;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jMnQTJ02
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZtQk2vEH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aF3bbWQH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 761D640B9E;
-	Thu, 10 Dec 2026 15:11:24 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E6D2D60A9C;
+	Thu, 10 Dec 2026 15:11:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id C5oOZHN9Xm_2; Thu, 10 Dec 2026 15:11:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0C6DA40BA7
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796915483;
-	b=NxSrSUJ0M08zN0nnyQrDcHYMwCU2P0FE5uaHQKIAbN1t5pY7YqEAlQLXhMpHJIFwrDbv
-	 I8IGqyr+b3Va7UHS/qvoQIfXjePvyCu17izQuvMx4x69wBHrzR8W84B7FnWx2QW557Ba+
-	 OL6mdH8VJRVjzXohFOuwVPuU8xt+u7dvl5D3m21iIwwfOmiGyGHfecHxX/cT3B/VqR7dc
-	 LGbEaEOrS5aQQU08uOGfhGCF0MnxTcslvi8YFN5AFGlMKCubaJmnfceMP/qUixf/lNWHu
-	 TsoLe9pxrf7SuSfGeIgXX2Hmhyi3xhSuvXm+vs7ewFlvmc3hkGOhYDGkKpWX59+Su+A==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 65UssCgOQXIN; Thu, 10 Dec 2026 15:11:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C264F60AA4
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796915484;
+	b=PujG7apCx2MYFj753P9RMtIDRzFDDO5JRi8X3k7Pg2MTG0hFen6wFNkuAALXemq9mD15
+	 uxOoWQ4hYEl8AvyapwuyRhs0qp1SiO+fjKlDRp6kxySWJYOitzek/nCJLdufNtMoFTFio
+	 a5DOj9HYDW61FtIyy0myAHHOrW7MqGoPXmccURkjXOwRs0zhksr9awfjC+hBpl9cMWoqP
+	 vPk+/SScT/VFV7DzyU4PdTZVynay2+6clv9ljS8MaI5SZE2rk+FfNrcyRHTdZ58BWU0Jd
+	 2KBXubyPPJDQfEQArDAZyX7gld1HopAAxNm/4DkCXsV1tQ/3/NYnua0yvrZ66WT3ufQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796915483;
+	c=relaxed/relaxed; t=1796915484;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=+D4bPrwnzNme/vLjiVpCnQFR7/+Kv8OtykJQaHaeJiM=;
-	b=N1xxRl5eMb1ztMV0Alc1rGDovwh9jCnfoTn1dmWAgvGNdvFrB2rQeNewrZ+fAGFo9egu
-	 2GUZtP+VdKd746tjhJhBSazPAelid97885t+GE1vFbfVpvXdhWylP+9WbOq0GO7DdBlzo
-	 GY6G2g+QhzRZ4/UPlFyWmcnmOacuNITlksajlVShg/csG6ZuVsp7F+aCS6SHY6jFtgm97
-	 hpm2jBbousJACcpVNNmEHDzj1R1lh/Cg1Pc7cLQB3/uDLCRKk4Qfq5w+9vYjJSSCxBFj9
-	 PQ0glqEwdnZvJaQ80yAafij55gI6xlWr+rQVf1D5E2SuEqj2/cZE0QGeH2m9V23FjZw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=v6aGnBd03fCmqFjo395TWVdamVjkCjevaIXyhXppFww=;
+	b=T5ygPcYuchEEoMdnZNfVduWH1hq/YhSsiqhqyP09deNForxkK9Phl28SScRr9ITBcbBL
+	 6ML/nMXLbRVEFY2b/dopO6rC2XTcYCN2kVGBv8oC9jjxk33M5cJOEESPvIow8b6xKVw+V
+	 fMbHKZo/yXpwDgMEW7Fre3N50SM3u8k5Wg2CJC91FjqOTJRFqSjNeh/03pNckXQs61zw8
+	 lHsSDDsmm1Mn/kK3KQ9Az3Hbe0uXbVbP0t7/REZHXtK1hkI9/nogLruDtSu8D0gkoPqEc
+	 IFJt35NQZHwrylNJsesCoQs90XitBei7JeNQ/iylE2cCgM0z5/tFZD8R+MUJ4UMLZAQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796915483;
-	bh=+D4bPrwnzNme/vLjiVpCnQFR7/+Kv8OtykJQaHaeJiM=;
+	s=default; t=1796915484;
+	bh=v6aGnBd03fCmqFjo395TWVdamVjkCjevaIXyhXppFww=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=jLCOqoETgHU3DYUj+2mP/8OQqwTRS3tbS9SORF2Ci8m+uCmpy1aDRgvADfQXCTZlK
-	 zAlnUgnnUVAsCtOvFc0FYMd3zkmoTPKBd0QTR6sTsrf9n48wi+p8gvEDzotRx+u2f1
-	 6Lo4U1AAG0gNxDq4JS8uLZjttdLWdY0dbYKoCSMW+PK0Dn81ej5pse8pJu8S39/6nk
-	 W3PSqo1ldTEKxcQQlnncWAeXQQ1dQ9lu47StbN4/RtGAfObJH4dCF7fquFpVSt61TW
-	 4ZNNUfL0XYdHQaz47Jdx2sbQMF7HyMeHRix0ZuRH4o46QbqWg5WZK6Z6i97VD70aHx
-	 UpTUeLPFuXjiw==
+	b=ZtQk2vEH8BW6Fpw9E4bsZ+KimQniHu1EQ7gYL0+qnITDGw9maoi1x4IwS2DcTWuTo
+	 0UpSZ55FZfxFiOF0RZr9Zsf6rDSR+BjTkKY9mEz/ervkiI/PapOhQkpL89x3xSR01Y
+	 m6if9Jb2xs3/ORpAxxiN/hBvdL2MoQopCgwaDDWqEhmvJWJTYWhJ6pVZtdL1iCOxyH
+	 G1YhqQQB3SLjR3jJZLMxYJLYL6spe5VXy76IXVNegfhfRfwMTAO027K9MIKwvlZk4o
+	 hDsh6JX7AkuQjkXkLmq4JYUd/GJkEr9EcseNjHCJirnGCdvOTPPUtRcrTIa1A7jUJf
+	 SzxBZ7Rsv/SeQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0C6DA40BA7;
-	Thu, 10 Dec 2026 15:11:23 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id E961B426
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:11:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C264F60AA4;
+	Thu, 10 Dec 2026 15:11:24 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id CF134478
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:11:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id DB2D682020
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:11:20 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id B4D6F40B2E
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:11:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PnQf4HR1xkNa for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 15:11:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6BEDD8201E
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32d"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qrmKg525oeTf for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 15:11:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5D999406B2
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::329"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32d; helo=mail-wm1-x32d.google.com;
+ client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=jMnQTJ02
-Received: from mail-wm1-x32d.google.com (mail-wm1-x32d.google.com
- [IPv6:2a00:1450:4864:20::32d])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6BEDD8201E
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:11:18 +0000 (UTC)
-Received: by mail-wm1-x32d.google.com with SMTP id
- 5b1f17b1804b1-4bc1e2f1123so8816865e9.3
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 07:11:18 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=aF3bbWQH
+Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
+ [IPv6:2a00:1450:4864:20::329])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 5D999406B2
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:11:19 +0000 (UTC)
+Received: by mail-wm1-x329.google.com with SMTP id
+ 5b1f17b1804b1-4bc1e2f1123so8817055e9.3
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 07:11:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796915477; x=1797520277; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1796915478; x=1797520278; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qoZiXzL92Ayejahb8PI3jvnYdVZ78k237tOjP/baBDk=;
- b=jMnQTJ02rNkizWriRMuW14kZ15Ptp059vc+48tAyLNMIf0lMEz96JB8UA9uny9R0Gu
- zoqXnI5LrR5NXQXX2pwPHwI+MkAXLFYewpLGnANT6wxmB7kpH70H/XDqkt876P1vSoQe
- MxR/ULyig/jH0S7pApBq4KlnsRHxnTaJjetyhwrjI9Kr1QfBeaBTTMe61XuFuZkj6HB7
- CKSxBWm00mUZnTVOYYP7FSOfiDv9ol96QlIgfSuBPFvbzbB4e/dwtEZMJbFkG6nKJlz6
- bFnFXmOLxbO5+rGlMbO7CrfqvqdVl+4KJ25x4bhldbxcPY/StE8zr42WUm3r3LIudY7n
- kvbQ==
+ bh=We4LhoqTQX7Pa40PMXzsl+62mvi87cUDPUR2/3YBfEo=;
+ b=aF3bbWQH2SjEcg+rBzq5nXyg3PRkabFdVY1897Qrynm0wIACMFTLwKov4ug7mOk9Dr
+ wxmMV6dVlRiHylcTVJGD5ZKBr5r5kpGbsyiRmqPXDhxi1S4vy9ePucBDmIgtsC8zi+z2
+ UyXnRMmBEKNtPHYr6VJmmxC/dRYq3AgXh5bNzcqaX0PJjAijIo3vaeyWdmvqnmLJHm9q
+ ppZdzHbLcH69yb5EZZ8xRNNQyauIELLWYSUSziP2t8UjO2MJ+09f+OwPIFCyWx8+kfrL
+ PVuelVgdrdzFaZQ+wzkHSbHv2tF4aii4O0xWNWOK8fggz8lwW8HDF1jL8+9OZjcP48sJ
+ +bbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796915477; x=1797520277;
+ d=1e100.net; s=20260707; t=1796915478; x=1797520278;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qoZiXzL92Ayejahb8PI3jvnYdVZ78k237tOjP/baBDk=;
- b=RqLxdTZi2NvV357LBM16ViTRLDgYkqpVfzz+YHkqOEWSAiUgj/Dr0UUorkmAv6Yd5A
- YD8jM9EpiVBTW3ANy50vnamU00eczBHmnq/TKXN0eA6aIEd97OaOXle8lB/MN9rPcLXY
- TedohMV0PhEfx/tu164l2oiOyH0pF7x5h7r7bFnZk34aqiui7alyyktXpYPwAQACcFMQ
- 1C4sfPG7JGhVZslpMUUTDRk9p1oLkDqwK9UFlea9GwH3sJupgn2cAF/AvlBKfqRzafOh
- KonmQuAHaRuSiVKWVh5o5W+u/FPBMvIdd3OAd8VDZTFfTDcoD1v4RdLbt6v69HqtTy+C
- tLyA==
-X-Gm-Message-State: APuU4Z/hrpEDhDfmdhZ0stdqw1MoDUYeOju7zF8pmM2+Y47AWsSl7PML
- x2o6RkYh6hpp/jnbIJ8N9amm31AAAF6UdMg3Jvy1/BL27mlKghDCI6kx9VU+GfNFABw=
-X-Gm-Gg: AZFdTZeS98xK6TWB2J7UStwt6q0yEhqMS9RwwcaLrMbBPIW2zOYUpn4XblED3zmRSRg
- qfhneQClQpmDlW8MRzg/jPnIvZCAYdut8sCkaKjksQXPkXy6Zb3m6CzbWk2td2jfipbzu4z0ScQ
- x56YlU5wK8v7bm4SRrQnQc6lRah9Md7cEw5Y3kjK3V5xv1ZPKc3+fuP7+OwNqqa72XS5JBwAGav
- xATtQHbeEFekcOZ6vDm+2WX15Uh9lysHsNkZjz6LHD9s+EmlU+GuNsJcOWnSC4I2WJvHESW9lXc
- vNtSdkLbBXfFcswTHbsiccxr2rX69YiHn99/6uBo2PMwqwJW6MeX1e5J6Oa9/ql3F23ygOzpb3X
- EB4Sopsy0zgSE34/KIZtRLBR1aQPZvF4D+RAZvoFN9nc4x6y6KZfm8cGQ2WdBO6zSJi3kp7n49H
- gR3B2tBk6LtvN6SkewBstY69ToSmu8U+85feCkW/nn35Qr7671nFWNAK9Zi7F3S/iEBxkhE1u1G
- VnzJPf0WTsH2+GS1ednRzrgs+NoMRldOGHTQNQQsPwHRRkdBZIocTV8lYz7LJ98R7dg2GkcgZx3
- A7zZqeREZfCOzB44TxoeuAUKTVh//66LDs0KRxyDTji5tP+hNKk=
-X-Received: by 2002:a05:600c:3f19:b0:4bb:a60e:a316 with SMTP id
- 5b1f17b1804b1-4bc0ed18613mr115160525e9.12.1796915476716; 
- Thu, 10 Dec 2026 07:11:16 -0800 (PST)
+ bh=We4LhoqTQX7Pa40PMXzsl+62mvi87cUDPUR2/3YBfEo=;
+ b=F7obTRRspgzvRmbfLzSsZirt0rSk7oTqJNqNYU+eujAMhJS0FlGYy7k272hAAoDPzs
+ mcEsY/kg4L9St/AQx47aoeSJaIhXWkXVBhXDVSY7zLgQYiBkkxhe4iJ8CsWpbszx5xWV
+ RXlwkvXxfDoDvs52NtJ0eyxSIK3yWfBXPq9kHkAYIv0kaDlYP+ffSA1gP5JY91kboLBN
+ 5gLvlmo5juqjIcbWg9/8CmuSGLXFA92g5R0ms7IiLxMbMdkr3OflRpBwlex157HiwI9V
+ DbFseCnIrUA46qNKBJTRjDSpP3vaLUirqIahLfrtLWmx9nHDkcp9T8Dzj4B3sxrRvBHm
+ iLkQ==
+X-Gm-Message-State: APuU4Z+yrgGiX/I9MGGvqh8bbyBVVTxKCfdUN6Ul4cQeroqr+nDM6okL
+ kcuiEUvXAljAkhVI0KL6nhEVZeb/A8FzHV4LiZZkz97qahHmSP9C55OOKBD9ry5Epfc=
+X-Gm-Gg: AZFdTZcGwB8oRId7s7PwDDdxVY5WzeMg+Bd/u67VEgOCA3QFpmBb+7SRawz4vxJZEKH
+ INyivy+Du1utxeqJCWp+0vO0LsR/h1Zc4RuOlmG5/A1KiuKXDNQQn0gRFD8BlnoU6U9slmWRBzo
+ HtUJquYR1hFGegkGA6Q6azWpxF9vGh7/IVG0vREGwiFFKPwg6ebUpoIOqyT7wD9HbZxAg5fW/L9
+ m63r+RRSQiw+BJN6Z6n3RwzE51ugx9Pu6FB+zL0CVkuoHHEzErw+sep+FBdGbMQv85Bp5SL+gMB
+ /WORJ3/bX8Dihx9TSJctNUBl7wm5gfyVa5kQZy1uh4zVjNHGqKnXBBqaw5IVpnHTgs7gXRQXS+R
+ 2jXK9oIHpDiNjjp9OAEMbheXdMfTnA4PJfEvzkzHGESmIExkjBAFLu83R7pmaCog1jeh8MR+J4C
+ ar6AJA9Ea4sxu5j0l2Yh/vaL+JUYFwr0FoBdJlywLvkozzC1AJWIItlOh8Wxp/UsxBx1tztvrO/
+ dKc5nYKh4cADsXQoyKuBfbEUMA3wDvmrquhk2d6GE/pBb5Y5WKSGHyRoc6/uoXlSAXj4OM2Alsx
+ 0lyq7bdYsk+CqJJ6gLXxqJFZO9Sk5pDU0pRyouR3HSh0Ti7pkfs=
+X-Received: by 2002:a05:600c:314a:b0:4bb:7581:2bb9 with SMTP id
+ 5b1f17b1804b1-4bc0ed26af0mr108223245e9.22.1796915477979; 
+ Thu, 10 Dec 2026 07:11:17 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1b4d6e31sm63857315e9.14.2026.12.10.07.11.15
+ 5b1f17b1804b1-4bc1b4d6e31sm63857315e9.14.2026.12.10.07.11.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 07:11:16 -0800 (PST)
+ Thu, 10 Dec 2026 07:11:17 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 16:11:09 +0100
-Message-ID: <20261210151112.2421995-3-angelo.compagnucci@gmail.com>
+Date: Thu, 10 Dec 2026 16:11:10 +0100
+Message-ID: <20261210151112.2421995-4-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210151112.2421995-1-angelo.compagnucci@gmail.com>
 References: <20261209105712.154171-1-angelo.compagnucci@gmail.com>
  <20261210151112.2421995-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v7 2/5] package/python-pyside6: new package
+Subject: [Buildroot] [PATCH v7 3/5] support/testing: add python-pyside6
+ runtime test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -160,32 +161,16 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Dylan Bespalko <dylan.bespalko@gmail.com>
 
-PySide6 is the official Python binding of Qt6, from the Qt for Python
-project. It is built with the Shiboken6 generator, from the same
-release tarball.
+The test imports the PySide6 modules, and uses a class of each one.
 
-The bindings are built only for the Qt6 modules that are enabled in
-the configuration.
-
-A PySide6 program needs a Qt platform plugin. Select one with
-BR2_PACKAGE_QT6BASE_DEFAULT_QPA at build time, or with the
-QT_QPA_PLATFORM environment variable at run time.
-
-pyside-tools is not packaged. It holds pyside6-uic and pyside6-rcc,
-but the Qt host tools do the same job and write Python code:
-
-  $(HOST_DIR)/libexec/uic -g python
-  $(HOST_DIR)/libexec/rcc -g python
-
-Buildroot has Python bindings for Qt5 only, in python-pyqt5. This
-package adds the bindings for Qt6.
+It runs with the offscreen Qt platform plugin, so it needs no display.
 
 Signed-off-by: Dylan Bespalko <dylan.bespalko@gmail.com>
 Co-developed-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
@@ -195,199 +180,279 @@ Changes v6 -> v7:
   - No change
 
 Changes v5 -> v6:
-  - Bump to 6.12.1, like python-shiboken6
-  - Fix the license string: GPL-3.0 with the Qt exception covers
-    a QtOpenGL header, not tools; the BSD-3-Clause files are cmake
-    files, the examples are not built
+  - No change
 
 Changes v4 -> v5:
   - No change
 
 Changes v3 -> v4:
-  - Split from the python-shiboken6 patch
-  - Bump to 6.11.3. The package moves to package/qt6/, follows
-    QT6_VERSION and uses the tarball of python-shiboken6
-  - Depend on BR2_PACKAGE_QT6_GL_SUPPORTS instead of selecting it: it
-    is a blind option. Depend on BR2_PACKAGE_LLVM_ARCH_SUPPORTS too
-  - Drop --compiler-path=$(HOST_DIR)/bin/clang: shiboken already uses
-    the cross compiler in a cross build. Drop STANDALONE=ON: it is for
-    wheels that bundle Qt
-  - Fix the condition of OpenGLWidgets. Add the Quick modules only when
-    qt6declarative has Quick support
-  - Keep the upstream order of the modules in MODULES: they are built
-    in that order
-  - Help text: point to "uic -g python" and "rcc -g python" instead of
-    pyside-tools [Dylan Bespalko]
-  - DEVELOPERS: v3 added an entry for Dylan. v4 does not: the packages
-    are now in package/qt6/, which already has maintainers. Dylan, tell
-    me if you want to be listed
+  - Split from the package patch
+  - Use the current mesa3d options and an ext4 root filesystem
+  - Look up the QML files with QLibraryInfo
+  - Write the asserts as statements, for flake8
+  - DEVELOPERS: v3 had the test files in a new entry for Dylan. v4 has
+    them in my entry. Dylan, tell me if you want to be listed
 
- package/qt6/Config.in                         |  1 +
- package/qt6/python-pyside6/Config.in          | 32 +++++++
- .../qt6/python-pyside6/python-pyside6.hash    |  9 ++
- package/qt6/python-pyside6/python-pyside6.mk  | 86 +++++++++++++++++++
- 4 files changed, 128 insertions(+)
- create mode 100644 package/qt6/python-pyside6/Config.in
- create mode 100644 package/qt6/python-pyside6/python-pyside6.hash
- create mode 100644 package/qt6/python-pyside6/python-pyside6.mk
+ DEVELOPERS                                    |   2 +
+ .../tests/package/sample_python_pyside6.py    | 165 ++++++++++++++++++
+ .../tests/package/test_python_pyside6.py      |  63 +++++++
+ 3 files changed, 230 insertions(+)
+ create mode 100644 support/testing/tests/package/sample_python_pyside6.py
+ create mode 100644 support/testing/tests/package/test_python_pyside6.py
 
-diff --git a/package/qt6/Config.in b/package/qt6/Config.in
-index ee8863cf1f..25a3b3f234 100644
---- a/package/qt6/Config.in
-+++ b/package/qt6/Config.in
-@@ -44,6 +44,7 @@ menuconfig BR2_PACKAGE_QT6
+diff --git a/DEVELOPERS b/DEVELOPERS
+index bff9d99808..29d7e54b10 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -272,6 +272,8 @@ F:	package/sshguard/
+ F:	package/sunwait/
+ F:	package/sysdig/
+ F:	package/uthash/
++F:	support/testing/tests/package/sample_python_pyside6.py
++F:	support/testing/tests/package/test_python_pyside6.py
+ F:	support/testing/tests/package/test_qt6.py
+ F:	support/testing/tests/package/test_qt6/
  
- if BR2_PACKAGE_QT6
- 
-+source "package/qt6/python-pyside6/Config.in"
- source "package/qt6/python-shiboken6/Config.in"
- source "package/qt6/qt6base/Config.in"
- source "package/qt6/qt6charts/Config.in"
-diff --git a/package/qt6/python-pyside6/Config.in b/package/qt6/python-pyside6/Config.in
+diff --git a/support/testing/tests/package/sample_python_pyside6.py b/support/testing/tests/package/sample_python_pyside6.py
 new file mode 100644
-index 0000000000..1b1a2ecc04
+index 0000000000..f2677c6286
 --- /dev/null
-+++ b/package/qt6/python-pyside6/Config.in
-@@ -0,0 +1,32 @@
-+config BR2_PACKAGE_PYTHON_PYSIDE6
-+	bool "python-pyside6"
-+	depends on BR2_PACKAGE_PYTHON3
-+	depends on BR2_PACKAGE_QT6
-+	depends on BR2_PACKAGE_QT6_GL_SUPPORTS # QtGui OpenGL classes
-+	depends on BR2_PACKAGE_LLVM_ARCH_SUPPORTS # python-shiboken6
-+	select BR2_PACKAGE_PYTHON_SHIBOKEN6
-+	select BR2_PACKAGE_QT6BASE_GUI
-+	select BR2_PACKAGE_QT6BASE_OPENGL
-+	select BR2_PACKAGE_QT6BASE_WIDGETS
-+	select BR2_PACKAGE_OPENSSL if BR2_PACKAGE_QT6BASE_NETWORK # QtNetwork SSL classes
-+	help
-+	  Qt for Python: the official Python bindings of Qt6.
++++ b/support/testing/tests/package/sample_python_pyside6.py
+@@ -0,0 +1,165 @@
++import os
 +
-+	  The bindings cover the Qt6 modules that are enabled.
 +
-+	  A PySide6 program needs a Qt platform plugin. Select one
-+	  with BR2_PACKAGE_QT6BASE_DEFAULT_QPA at build time, or with
-+	  the QT_QPA_PLATFORM environment variable at run time.
++def qml_file(name):
++    from PySide6.QtCore import QLibraryInfo
++    qml_dir = QLibraryInfo.path(QLibraryInfo.LibraryPath.QmlImportsPath)
++    return os.path.join(qml_dir, name)
 +
-+	  pyside6-uic and pyside6-rcc are not installed. To convert
-+	  .ui and .qrc files to Python, use the Qt tools:
-+	  "$(HOST_DIR)/libexec/uic -g python" and
-+	  "$(HOST_DIR)/libexec/rcc -g python".
 +
-+	  https://doc.qt.io/qtforpython-6/
++# The essential modules: ALL_ESSENTIAL_MODULES in PySideHelpers.cmake
++def test_python_pyside6_qt():
++    from PySide6.QtCore import Qt
++    enum = Qt.white
++    assert str(enum) == 'GlobalColor.white'
 +
-+comment "python-pyside6 needs an OpenGL-capable backend"
-+	depends on BR2_PACKAGE_PYTHON3
-+	depends on BR2_PACKAGE_QT6
-+	depends on BR2_PACKAGE_LLVM_ARCH_SUPPORTS
-+	depends on !BR2_PACKAGE_QT6_GL_SUPPORTS
-diff --git a/package/qt6/python-pyside6/python-pyside6.hash b/package/qt6/python-pyside6/python-pyside6.hash
++
++def test_python_pyside6_qtcore():
++    from PySide6 import QtCore
++    obj = QtCore.QObject()
++    obj.setObjectName('MyObject')
++    assert obj.objectName() == 'MyObject'
++
++
++def test_python_pyside6_qtgui():
++    from PySide6 import QtGui
++    color = QtGui.QColor.fromRgb(255, 255, 255, 255)
++    assert color.name(QtGui.QColor.HexArgb) == "#ffffffff"
++
++
++def test_python_pyside6_qtwidgets():
++    from PySide6 import QtWidgets
++    app = QtWidgets.QApplication()
++    label = QtWidgets.QLabel('Hello World')
++    assert label.text() == 'Hello World'
++    QtWidgets.QApplication.shutdown(app)
++
++
++def test_python_pyside6_qtprintsupport():
++    from PySide6 import QtWidgets
++    from PySide6 import QtPrintSupport
++    app = QtWidgets.QApplication()
++    p = QtPrintSupport.QPrinter()
++    assert p.creator() == ''
++    QtWidgets.QApplication.shutdown(app)
++
++
++def test_python_pyside6_qtsql():
++    from PySide6 import QtSql
++    db = QtSql.QSqlDatabase()
++    assert db.hostName() == ''
++
++
++def test_python_pyside6_qtnetwork():
++    from PySide6 import QtNetwork
++    host_info = QtNetwork.QHostInfo()
++    assert host_info.localHostName() == 'buildroot'
++
++
++def test_python_pyside6_qttest():
++    from PySide6 import QtTest
++    text = QtTest.QTest.toPrettyCString('hello there', 5)
++    assert text == '"hello"'
++
++
++def test_python_pyside6_qtconcurrent():
++    from PySide6 import QtConcurrent
++    future = QtConcurrent.QFutureQString()
++    assert future.isRunning() is False
++
++
++# The optional modules: ALL_OPTIONAL_MODULES in PySideHelpers.cmake
++def test_python_pyside6_qtdbus():
++    from PySide6 import QtDBus
++    message = QtDBus.QDBusMessage()
++    assert message.errorMessage() == ''
++
++
++def test_python_pyside6_qtxml():
++    from PySide6 import QtXml
++    doc = QtXml.QDomDocument('temp.xml')
++    assert doc.toString() == ''
++
++
++def test_python_pyside6_qtopengl():
++    from PySide6 import QtOpenGL
++    log = QtOpenGL.QOpenGLDebugLogger()
++    assert log.isLogging() is False
++
++
++def test_python_pyside6_qtopenglwidgets():
++    from PySide6 import QtWidgets
++    from PySide6 import QtOpenGLWidgets
++    app = QtWidgets.QApplication()
++    _ = QtOpenGLWidgets.QOpenGLWidget()
++    # QOpenGLWidget is not supported on this platform: only create it.
++    QtWidgets.QApplication.shutdown(app)
++
++
++def test_python_pyside6_qtquickcontrols():
++    from PySide6 import QtWidgets
++    from PySide6 import QtQuick
++    app = QtWidgets.QApplication()
++    view = QtQuick.QQuickView()
++    assert str(view.status()) == 'Status.Null'
++    view.setSource(qml_file('QtQuick/Controls/Universal/Label.qml'))
++    assert str(view.status()) == 'Status.Ready'
++    view.close()
++    QtWidgets.QApplication.shutdown(app)
++
++
++def test_python_pyside6_qtquickwidgets():
++    from PySide6 import QtWidgets
++    from PySide6 import QtQuickWidgets
++    app = QtWidgets.QApplication()
++    view = QtQuickWidgets.QQuickWidget()
++    assert str(view.status()) == 'Status.Null'
++    view.setSource(qml_file('QtQuick/Controls/Universal/Label.qml'))
++    assert str(view.status()) == 'Status.Ready'
++    QtWidgets.QApplication.shutdown(app)
++
++
++def test_python_pyside6_qtserialport():
++    # The port does not need to exist: the test never opens it.
++    from PySide6 import QtSerialPort
++    ser = QtSerialPort.QSerialPort()
++    ser.setPortName('/dev/tty')
++    assert ser.portName() == 'tty'
++
++
++def test_python_pyside6_qtsvg():
++    from PySide6 import QtSvg
++    renderer = QtSvg.QSvgRenderer()
++    renderer.setFramesPerSecond(30)
++    assert renderer.framesPerSecond() == 30
++
++
++def test_python_pyside6_qtsvgwidgets():
++    from PySide6 import QtWidgets
++    from PySide6 import QtSvgWidgets
++    app = QtWidgets.QApplication()
++    widget = QtSvgWidgets.QSvgWidget()
++    widget.setObjectName('MyObject')
++    assert widget.objectName() == 'MyObject'
++    QtWidgets.QApplication.shutdown(app)
++
++
++if __name__ == "__main__":
++    test_python_pyside6_qt()
++    test_python_pyside6_qtcore()
++    test_python_pyside6_qtgui()
++    test_python_pyside6_qtwidgets()
++    test_python_pyside6_qtprintsupport()
++    test_python_pyside6_qtsql()
++    test_python_pyside6_qtnetwork()
++    test_python_pyside6_qttest()
++    test_python_pyside6_qtconcurrent()
++    test_python_pyside6_qtdbus()
++    test_python_pyside6_qtxml()
++    test_python_pyside6_qtopengl()
++    test_python_pyside6_qtopenglwidgets()
++    test_python_pyside6_qtquickcontrols()
++    test_python_pyside6_qtquickwidgets()
++    test_python_pyside6_qtserialport()
++    test_python_pyside6_qtsvg()
++    test_python_pyside6_qtsvgwidgets()
+diff --git a/support/testing/tests/package/test_python_pyside6.py b/support/testing/tests/package/test_python_pyside6.py
 new file mode 100644
-index 0000000000..c0d1217246
+index 0000000000..d93be0bb26
 --- /dev/null
-+++ b/package/qt6/python-pyside6/python-pyside6.hash
-@@ -0,0 +1,9 @@
-+# From https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz.sha256
-+sha256  0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300  pyside-setup-everywhere-src-6.12.1.tar.xz
++++ b/support/testing/tests/package/test_python_pyside6.py
+@@ -0,0 +1,63 @@
++import os
 +
-+# Hash for license files
-+sha256  62803a6fcceef9091a129d7293d2469ea332b35d30f5e1bc4c628a9f35f3d29c  LICENSES/BSD-3-Clause.txt
-+sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  LICENSES/GPL-2.0-only.txt
-+sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
-+sha256  da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  LICENSES/LGPL-3.0-only.txt
-+sha256  40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2  LICENSES/Qt-GPL-exception-1.0.txt
-diff --git a/package/qt6/python-pyside6/python-pyside6.mk b/package/qt6/python-pyside6/python-pyside6.mk
-new file mode 100644
-index 0000000000..05120940d3
---- /dev/null
-+++ b/package/qt6/python-pyside6/python-pyside6.mk
-@@ -0,0 +1,86 @@
-+################################################################################
-+#
-+# python-pyside6
-+#
-+################################################################################
++from tests.package.test_python import TestPythonPackageBase
 +
-+# Qt for Python must have the same version as Qt6
-+PYTHON_PYSIDE6_VERSION = $(QT6_VERSION)
-+PYTHON_PYSIDE6_SITE = https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-$(PYTHON_PYSIDE6_VERSION)-src
-+PYTHON_PYSIDE6_SOURCE = pyside-setup-everywhere-src-$(PYTHON_PYSIDE6_VERSION).tar.xz
-+PYTHON_PYSIDE6_DL_SUBDIR = python-shiboken6
-+PYTHON_PYSIDE6_SUBDIR = sources/pyside6
-+PYTHON_PYSIDE6_LICENSE = \
-+	LGPL-3.0 or GPL-2.0 or GPL-3.0 (bindings), \
-+	GPL-3.0 with Qt-GPL-exception-1.0 (QtOpenGL header), \
-+	BSD-3-Clause (cmake)
-+PYTHON_PYSIDE6_LICENSE_FILES = \
-+	LICENSES/BSD-3-Clause.txt \
-+	LICENSES/GPL-2.0-only.txt \
-+	LICENSES/GPL-3.0-only.txt \
-+	LICENSES/LGPL-3.0-only.txt \
-+	LICENSES/Qt-GPL-exception-1.0.txt
-+PYTHON_PYSIDE6_CPE_ID_VENDOR = qt
-+PYTHON_PYSIDE6_CPE_ID_PRODUCT = pyside
-+PYTHON_PYSIDE6_SUPPORTS_IN_SOURCE_BUILD = NO
-+PYTHON_PYSIDE6_INSTALL_STAGING = YES
 +
-+PYTHON_PYSIDE6_DEPENDENCIES = \
-+	host-python-shiboken6 \
-+	python-shiboken6 \
-+	qt6base
++# gitlab-runner: 2xlarge
++class TestPythonPy3PySide6(TestPythonPackageBase):
++    __test__ = True
++    # This test needs its own configuration:
++    # - Aarch64, to have more than 256 MB of memory;
++    # - an ext4 root filesystem on a virtio disk, not a cpio initrd.
++    #   The image is big, and this saves memory.
++    config = \
++        """
++        BR2_aarch64=y
++        BR2_TOOLCHAIN_EXTERNAL=y
++        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
++        BR2_LINUX_KERNEL=y
++        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
++        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.1.81"
++        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
++        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
++        BR2_PACKAGE_MESA3D=y
++        BR2_PACKAGE_MESA3D_GALLIUM_DRIVER_SOFTPIPE=y
++        BR2_PACKAGE_MESA3D_OPENGL_EGL=y
++        BR2_PACKAGE_MESA3D_OPENGL_ES=y
++        BR2_PACKAGE_QT6=y
++        BR2_PACKAGE_QT6BASE_GUI=y
++        BR2_PACKAGE_QT6BASE_WIDGETS=y
++        BR2_PACKAGE_QT6BASE_PRINTSUPPORT=y
++        BR2_PACKAGE_QT6BASE_SQL=y
++        BR2_PACKAGE_QT6BASE_SQLITE=y
++        BR2_PACKAGE_QT6BASE_NETWORK=y
++        BR2_PACKAGE_QT6BASE_TEST=y
++        BR2_PACKAGE_QT6BASE_CONCURRENT=y
++        BR2_PACKAGE_QT6BASE_DBUS=y
++        BR2_PACKAGE_QT6BASE_XML=y
++        BR2_PACKAGE_QT6BASE_OPENGL=y
++        BR2_PACKAGE_QT6BASE_DEFAULT_QPA="offscreen"
++        BR2_PACKAGE_QT6DECLARATIVE=y
++        BR2_PACKAGE_QT6DECLARATIVE_QUICK=y
++        BR2_PACKAGE_QT6SERIALPORT=y
++        BR2_PACKAGE_QT6SERIALBUS=y
++        BR2_PACKAGE_QT6SVG=y
++        BR2_PACKAGE_PYTHON3=y
++        BR2_PACKAGE_PYTHON_PYSIDE6=y
++        BR2_TARGET_ROOTFS_EXT2=y
++        BR2_TARGET_ROOTFS_EXT2_4=y
++        BR2_TARGET_ROOTFS_EXT2_SIZE="512M"
++        # BR2_TARGET_ROOTFS_TAR is not set
++        """
++    sample_scripts = ["tests/package/sample_python_pyside6.py"]
++    timeout = 60
 +
-+# The modules are built in the order of this list, and a module needs
-+# the ones before it. Keep the order of ALL_ESSENTIAL_MODULES and
-+# ALL_OPTIONAL_MODULES in sources/pyside6/cmake/PySideHelpers.cmake.
-+PYTHON_PYSIDE6_MODULES = \
-+	Core \
-+	Gui \
-+	Widgets \
-+	$(if $(BR2_PACKAGE_QT6BASE_PRINTSUPPORT),PrintSupport) \
-+	$(if $(BR2_PACKAGE_QT6BASE_SQL),Sql) \
-+	$(if $(BR2_PACKAGE_QT6BASE_NETWORK),Network) \
-+	$(if $(BR2_PACKAGE_QT6BASE_TEST),Test) \
-+	$(if $(BR2_PACKAGE_QT6BASE_CONCURRENT),Concurrent) \
-+	$(if $(BR2_PACKAGE_QT6BASE_DBUS),DBus) \
-+	$(if $(BR2_PACKAGE_QT6BASE_XML),Xml) \
-+	OpenGL \
-+	OpenGLWidgets
-+
-+ifeq ($(BR2_PACKAGE_QT6DECLARATIVE),y)
-+PYTHON_PYSIDE6_DEPENDENCIES += qt6declarative
-+PYTHON_PYSIDE6_MODULES += Qml
-+ifeq ($(BR2_PACKAGE_QT6DECLARATIVE_QUICK),y)
-+PYTHON_PYSIDE6_MODULES += \
-+	Quick \
-+	QuickControls2 \
-+	$(if $(BR2_PACKAGE_QT6BASE_TEST),QuickTest) \
-+	QuickWidgets
-+endif
-+endif
-+
-+ifeq ($(BR2_PACKAGE_QT6SERIALPORT),y)
-+PYTHON_PYSIDE6_DEPENDENCIES += qt6serialport
-+PYTHON_PYSIDE6_MODULES += SerialPort
-+ifeq ($(BR2_PACKAGE_QT6SERIALBUS),y)
-+PYTHON_PYSIDE6_DEPENDENCIES += qt6serialbus
-+PYTHON_PYSIDE6_MODULES += SerialBus
-+endif
-+endif
-+
-+ifeq ($(BR2_PACKAGE_QT6SVG),y)
-+PYTHON_PYSIDE6_DEPENDENCIES += qt6svg
-+PYTHON_PYSIDE6_MODULES += Svg SvgWidgets
-+endif
-+
-+# The Qt headers are in the sysroot, so shiboken takes them for system
-+# headers and skips them. PYSIDE_TREAT_QT_INCLUDE_DIRS_AS_NON_SYSTEM
-+# makes it process them.
-+PYTHON_PYSIDE6_CONF_OPTS = \
-+	-DBUILD_TESTS=OFF \
-+	-DMODULES="$(subst $(space),;,$(strip $(PYTHON_PYSIDE6_MODULES)))" \
-+	-DPYSIDE_TREAT_QT_INCLUDE_DIRS_AS_NON_SYSTEM=ON \
-+	-DQFP_SHIBOKEN_HOST_PATH=$(HOST_DIR) \
-+	-DQFP_PYTHON_HOST_PATH=$(HOST_DIR)/bin/python3
-+
-+$(eval $(cmake-package))
++    def login(self):
++        drive = os.path.join(self.builddir, "images", "rootfs.ext4")
++        kern = os.path.join(self.builddir, "images", "Image")
++        self.emulator.boot(arch="aarch64",
++                           kernel=kern,
++                           kernel_cmdline=["root=/dev/vda console=ttyAMA0"],
++                           options=["-M", "virt", "-cpu", "cortex-a57", "-m", "512M",
++                                    "-drive", f"file={drive},if=virtio,format=raw"])
++        self.emulator.login()
 -- 
 2.53.0
 
