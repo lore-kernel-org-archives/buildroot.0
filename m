@@ -1,87 +1,115 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDCE606A31D
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 15:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B99F606A327
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 15:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=MDZXSMXp
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=H1oDqJdk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=iEC1WPBl
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DB9AD607D4;
-	Thu, 10 Dec 2026 15:36:53 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4BF9740AFD;
+	Thu, 10 Dec 2026 15:37:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CmH9UlD3V2MU; Thu, 10 Dec 2026 15:36:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CF96060AB3
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796917012;
-	b=NlWGvBrr+TXolN7vgV+QDW4dUq3IQAwxTCGdSYKhU2+8hUT42v9Yas2gUpXxBChs8mD6
-	 QSqcaxVDVztvslAodf+/3pyVvMjS6YWwF/pBFfHSLoV1d0MRVHY3dUwPX1gy1aMfRWxEN
-	 PP8ksoT6sE9nRnwUfZwwxTOt2GnV8GB10/0Yu5GXigpGPTcJmmn5wHV8Izrjy6yubsj1+
-	 eK+b8HR6l542HCgI7Q3Cofq3orRIPMB1oOjvj/sJkA1FQi4VpbZiCEuMKPL1R2y1Q8WkB
-	 Zk11ijO+wJJezaM0i8XJQ+eKWvWFzJWdB20YbMqK1ZeOWH4vkV2fy8EMgIM4vDWsh9Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id IHXqBrPAeWaS; Thu, 10 Dec 2026 15:37:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5037640B1B
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796917028;
+	b=LUKq0YBXnrHGtiEa002CNRJe0In2xuzC9ndMiopAOttqqepebpcWSbqC6r1NZycSk3t6
+	 GCDbfYL6ZQRN/P9G+cleQMQmh0xAAZt7zvfQWC4ZW1EwQiGRptfdsffWyky9TjeIgP6Ep
+	 ziJQeFZqB76BvbvtaoOMBiVDBl+YTq20rqzTSBWQYz0hDfy8FBTyNfiJaqcAYJHpOiHOa
+	 Ohoc0iGPZt3svUqPodXUz7svS9/FsjG9jdE42UBsBTt7UZZOqYlVcf1E1Nyl+S6HiK2Gk
+	 Tcs+wLqpC1hksOkWXpnoworR/+OJIfNqLXIWbs16U4//yv+yAJplkOoBZf5gphehyqA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796917012;
+	c=relaxed/relaxed; t=1796917028;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Date:Message-ID:X-Mailer:MIME-Version:X-Last-TLS-Session-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=KSivW0nQ0pXyGQkzlUl6rdR3qoBvg36e8zCZC9heZss=;
-	b=jWK0XZi2wBKqjoPFeBCnoTY4s2BcFQ9LihJmniNS+1eNIe4dQwENJYcpBBlHT+gUZpC2
-	 AjMyBhPqa2LJ4pF2ybb0YvctHzEB4EMxpB+AdXwCT8J8miVZYRf+rvCc0mkstKPWSFlQO
-	 nu/zg3L/Ak7+ayDSA/E2tJs1vzjmIIMrJ5b75JZavlHQa2KcWG0ZTBRQ3C3+eY6t+VGHP
-	 Tucv6VLDBd3lD7CZS2If/4M+HyCQSCYW57lnoUOQpxdTDameP4vDUE9TbV/nDTCSo3G3J
-	 jg5cjwiIUHuGdqLXHrmsKfMj+ae1/Ap2/oh2IDEN4bf8XppttGcDoM4V4JuIrf1Yw/A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=mpRwiT7mwkN8scsFS/nS4GLHAORIR1H9hpHLUm0e0lM=;
+	b=pw+EnpiCprxfiJofXNAGctAExWx9+u83dhAShIrXrnnWh/bP6oZN6RXpCJqDvWr8N4Fg
+	 8+ZTxMc9T4bYw0D0D68u1wcTlDMH1uMfeV+6jNh+x9IUMHDPP3AbkWreJ0arNF6k3MH0H
+	 5njS26FG8Ew0qDETYSQELl8u+qM7pv+MxYKYOd3HNyOCylxZLEgnNFBhi0hzoX9/uzqF9
+	 purZJxGn3ARv2pxelxZdhPN29A+A4ehRP78cp8/GORHAzdWT19hhgwVbKLFXM6aaZLPxo
+	 O1rOU59OTm+NxV/gXiaRpGVfC4edAqG12YQbvX/cwmK/Gjg8Uzm4Xz/BpXTLUeWYbpg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=iEC1WPBl;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796917012;
-	bh=KSivW0nQ0pXyGQkzlUl6rdR3qoBvg36e8zCZC9heZss=;
-	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:From;
-	b=MDZXSMXpcTJMBH6wY0ml8hl11Gx0RUgJJpiDVPDeZ0EpgUAmVVUeIJQwSenvErljM
-	 7U9sdGcqdNpOR299rPAHDZO++ihrFrNdVYARZSyqBdvNp2C74j5HLSykeOelcsWa9C
-	 MlCihTz8Fb97g3cFzvaB5wMn2DytMsxWKiDGcaXXzk+45tfSL2beuK+7cjFzJdrzwD
-	 4ct0dFxMWxrzmhtTCH5SgPpFlELtF3n+DWJ5NcMyW0c67lPo38hSI+CD97XK3ogSBl
-	 NgtIsLiIsl+caBxGa3iDpSTLPzVJyOhs1nu2n8bEKx7IJsnif4dY7ILPi/klEdr8PV
-	 O56gitISwAqhg==
+	s=default; t=1796917028;
+	bh=mpRwiT7mwkN8scsFS/nS4GLHAORIR1H9hpHLUm0e0lM=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=H1oDqJdkensiHI3T6rE6haq0ymAleXO7/ljTk+ejU4Sw0R6uEgV47n34prUl3yzXO
+	 a/jjCg+zpH2fL/pnGkuDxbqbYUPI1ToITOXaGRMaLatRC/tf9ObVT8om/Q8QjI3na0
+	 TTvPIinnAr4U9LiwA2TlftaCNnsl0Af/iPq9oh1Eo51khG0/qoJvVtG52/A4qENvMl
+	 ntQ/CxKCh5aPrxvMV4dOmli3MUfa6RhBipTeVaDupe98SZlKIBNIyYH6zsJVKpbleP
+	 IhQ7yyI5mpxnjTn+zc49fqWZJykQR/z4La4QSVYcLBM5ffvU75RVScj0U8uuw3cZgi
+	 8NS1jpj0/pEgQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CF96060AB3;
-	Thu, 10 Dec 2026 15:36:52 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 813FD36A
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:36:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5037640B1B;
+	Thu, 10 Dec 2026 15:37:08 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 98667372
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:37:06 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 673298201E
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:36:51 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8A2E340B1B
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:37:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u3XIOUVFu1NI for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 15:36:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E0E8F82004
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:4f8:1c0c:5073::1; helo=mail.heine.tech;
- envelope-from=buildroot@heine.tech; receiver=<UNKNOWN> 
-Received: from mail.heine.tech (mail.heine.tech [IPv6:2a01:4f8:1c0c:5073::1])
- by smtp1.osuosl.org (Postfix) with ESMTPS id E0E8F82004
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:36:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 5FF9D1814BE; Thu, 10 Dec 2026 16:36:46 +0100 (CET)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VyTuf6GsDhYd for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 15:37:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 22EFA40AFD
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=62.149.155.132
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.132;
+ helo=smtpdh18-1.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=iEC1WPBl
+Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 22EFA40AFD
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 15:37:04 +0000 (UTC)
+Received: from localhost.localdomain ([95.249.253.35])
+ by Aruba SMTP with ESMTPSA
+ id bgCcxB1wcFYYXbgCcx4bS7; Thu, 10 Dec 2026 16:37:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1796917022; bh=5s5184tT5Y7f9ZV1E4D1yVRY8D0MjgAdLqKtdoRxHd4=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=iEC1WPBlDElim1zG/53mr/LjLg8cZU37Z3X6c/ohgDiXetvJuylFySDasEdyURaO4
+ g6qSPQ2i1RlN2PDEM5hNKjPgnLWhEYjGfq8VJbhbUsPVE/dqi2zFUgh5qbL11o7P9Q
+ UIIsit+TUnC1RjbvIzNyRj/saKk4kYPWD7g0gYmr6au7NIHZ3tt9OB2M1os8R/7RI8
+ LnyHln658MAJpBKtiQ/cV6PaWEKNpU+goMETyI4mPgXx4SFzfvatTgmWYJxjFAUBZK
+ Kceob2g38T4w3r0fnN1C373HPLQDGQmsubet3QZ5mE58ZduLvkQaY8wFvC+bSAcUM6
+ pKc+n4dePRieA==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 16:35:59 +0100
-Message-ID: <20261210153559.3833334-2-buildroot@heine.tech>
-X-Mailer: git-send-email 2.53.0
+Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Thu, 10 Dec 2026 16:37:02 +0100
+Message-ID: <20261210153702.93862-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210152959.3848422-1-giulio.benetti@benettiengineering.com>
+References: <20261210152959.3848422-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH v3] package/boost: fix building MPI and
- graph-parallel
+X-CMAE-Envelope: MS4xfPWtr530IV8xMrKr42NS/+h0ItRBGMndsiCZm7+G5BAE/iXmx7mSkxCqpvZ9ks5yL+vs/fYcWl1diXcd7T1w4WQAd8qw17JRUPp/Kn3YNY4+BIHKk80o
+ kxDQQGOa3QxyEhvNz5piq5ZYV7esTKwZtvSM2JUyD2D4EFrrmWxjwndoK/WFkhsa5JQNUPEjYq0lnK1Z/OkJ+8B5vgbmEBBLGnM+SOyCDWJNkX9C+oqbffHF
+ 0Mjw/LIs54IQS3W8Hx5Ux2hG3aaTlc2X04TtZIbwwvmXF7DKoApWFwfS29ECh2vj
+Subject: [Buildroot] [PATCH v2] package/resiprocate: fix configure crash
+ with CMake 3.25.0/3.25.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -91,142 +119,103 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Michael Nosthoff via buildroot <buildroot@buildroot.org>
-Reply-To: Michael Nosthoff <buildroot@heine.tech>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Boost skips its MPI and parallel graph libraries when MPI support is not
-configured, so enabling these options can succeed without installing the
-requested libraries.
+Since commit 79adde0180 ("package/resiprocate: bump version to 1.13.2"),
+resiprocate is built with CMake and we preset
+HAVE_CLOCK_GETTIME_MONOTONIC_EXITCODE=0, because the
+check_c_source_runs() test for CLOCK_MONOTONIC can't be run when
+cross-compiling.
 
-Select Open MPI and Boost.Serialization for Boost.MPI, propagate Open
-MPI's requirements, and select Boost.MPI for parallel graph.
-Configure MPIs target headers and library explicitly, since the
-target compiler wrappers cannot run on the build host.
+With CMake 3.25.0 and 3.25.1 (3.25.1 is the version of Debian 12 and of
+the Buildroot reference Docker image), configure then crashes:
 
-Extend the BOOST_CHECK_TARGET_LIBRARIES pattern to not match
-graph_parallel for graph.
+  -- Performing Test HAVE_CLOCK_GETTIME_MONOTONIC
+  Segmentation fault (core dumped)
+  make: *** [package/pkg-generic.mk:263: [...]/build/resiprocate-1.14.0/.stamp_configured] Error 139
 
-Fixes:
- warning: skipping optional Message Passing Interface (MPI) library.
- note: to enable MPI support, add "using mpi ;" to user-config.jam.
- note: to suppress this message, pass "--without-mpi" to bjam.
- note: otherwise, you can safely ignore this message.
+The root cause is CMake bug #24295 [1]. In 3.25, check_c_source_runs()
+calls try_run() with the new keyword-dispatched signature
+(SOURCE_FROM_VAR), which has no source file argument, but when
+cross-compiling try_run() still dereferences that argument. The bogus
+value is only read to write the help text of the try_run() cache
+variables that must be set by hand, i.e. when one of them is missing.
+check_c_source_runs() passes RUN_OUTPUT_VARIABLE, so besides
+HAVE_CLOCK_GETTIME_MONOTONIC_EXITCODE CMake also expects
+HAVE_CLOCK_GETTIME_MONOTONIC_EXITCODE__TRYRUN_OUTPUT, which we don't
+set, and it crashes. CMake fixed it in 3.25.2 with commit 2f85ec0a37d1
+("try_run: Avoid crash in keyword-dispatched signature when
+cross-compiling") [2].
 
-Fixes: f64a740f3604 ("boost: New package added. Version 1.47")
-Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
+Preset the output variable too (the test program prints nothing), like
+package/clamav and package/mariadb already do for their try_run()
+checks: then no try_run() variable is missing and the crashing code
+isn't reached. Requiring a newer host CMake instead would rebuild
+host-cmake on many hosts that don't have the bug.
+
+No autobuilder has reported this: their resiprocate failures since
+79adde0180 are only the missing .git directory and missing sox ones,
+so presumably none of them runs CMake 3.25.0 or 3.25.1. It shows up
+when building in utils/docker-run, and on Debian 12 hosts.
+
+Fixes: 79adde0180 ("package/resiprocate: bump version to 1.13.2")
+
+[1] https://gitlab.kitware.com/cmake/cmake/-/issues/24295
+[2] https://gitlab.kitware.com/cmake/cmake/-/commit/2f85ec0a37d1ad75956dd81016a8c7ab90ff845b
+
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
-V2: remove superflous whitespace at EOL
-V3: actually send the patch intended for V2
----
- package/boost/Config.in | 25 +++++++++++++++++++++++++
- package/boost/boost.mk  | 18 ++++++++++++++++--
- 2 files changed, 41 insertions(+), 2 deletions(-)
+Changes v1 -> v2:
+- explain the root cause (CMake bug #24295, fixed in 3.25.2) and why
+  presetting __TRYRUN_OUTPUT avoids it
+- add Fixes: tag pointing to the commit that introduced the issue
+  (there is no autobuilder failure to point to, see commit log)
+- subject: the crash only happens with CMake 3.25.0 and 3.25.1
 
-diff --git a/package/boost/Config.in b/package/boost/Config.in
-index a76e00682d..55de357beb 100644
---- a/package/boost/Config.in
-+++ b/package/boost/Config.in
-@@ -157,10 +157,22 @@ config BR2_PACKAGE_BOOST_GRAPH
+Build-tested inside utils/docker-run (Buildroot reference image,
+Debian 12, CMake 3.25.1):
+- at 79adde0180 (resiprocate 1.13.2): configure crashes without this
+  patch, passes with it.
+- on current master, together with "package/resiprocate: fix build
+  without sox on the host" [3], which is needed as well on hosts
+  without sox (the reference image has none): x86_64 bootlin glibc
+  stable builds; utils/test-pkg: configure passes on all toolchains,
+  build OK on bootlin-armv5-uclibc and bootlin-armv7-glibc,
+  armv7m-uclibc skipped. bootlin-x86-64-musl, br-arm-full-static and
+  bootlin-aarch64-glibc-old fail later, at compile time in rutil/
+  (strerror_r() return type with musl, missing dlfcn.h when static,
+  std::hash specialization with gcc 6), unrelated to this patch.
+
+[3] https://patchwork.buildroot.org/project/buildroot/patch/20261106163259.832314-1-thomas.perale@mind.be/
+
+ package/resiprocate/resiprocate.mk | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/package/resiprocate/resiprocate.mk b/package/resiprocate/resiprocate.mk
+index 4af7bb7e76..2f08366508 100644
+--- a/package/resiprocate/resiprocate.mk
++++ b/package/resiprocate/resiprocate.mk
+@@ -21,7 +21,8 @@ RESIPROCATE_CONF_OPTS += \
+ 	-DBUILD_REPRO=OFF \
+ 	-DBUILD_RETURN=OFF \
+ 	-DBUILD_TFM=OFF \
+-	-DHAVE_CLOCK_GETTIME_MONOTONIC_EXITCODE=0
++	-DHAVE_CLOCK_GETTIME_MONOTONIC_EXITCODE=0 \
++	-DHAVE_CLOCK_GETTIME_MONOTONIC_EXITCODE__TRYRUN_OUTPUT=
  
- config BR2_PACKAGE_BOOST_GRAPH_PARALLEL
- 	bool "boost-graph_parallel"
-+	depends on BR2_USE_MMU # boost-mpi -> openmpi
-+	depends on BR2_TOOLCHAIN_HAS_ATOMIC # boost-mpi -> openmpi
-+	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # boost-mpi -> openmpi
-+	depends on !BR2_STATIC_LIBS # boost-mpi -> openmpi
-+	depends on !BR2_sparc # boost-mpi -> openmpi
-+	select BR2_PACKAGE_BOOST_MPI
- 	help
- 	  The PBGL graph interface and graph components are generic, in
- 	  the same sense as the the Standard Template Library (STL).
- 
-+comment "boost-graph_parallel needs a toolchain w/ dynamic library, NPTL"
-+	depends on BR2_USE_MMU
-+	depends on BR2_TOOLCHAIN_HAS_ATOMIC
-+	depends on !BR2_sparc
-+	depends on BR2_STATIC_LIBS || !BR2_TOOLCHAIN_HAS_THREADS_NPTL
-+
- config BR2_PACKAGE_BOOST_IOSTREAMS
- 	bool "boost-iostreams"
- 	select BR2_PACKAGE_BZIP2
-@@ -258,10 +270,23 @@ comment "boost-math needs a toolchain w/ gcc >= 5.0"
- 
- config BR2_PACKAGE_BOOST_MPI
- 	bool "boost-mpi"
-+	depends on BR2_USE_MMU # openmpi
-+	depends on BR2_TOOLCHAIN_HAS_ATOMIC # openmpi
-+	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # openmpi
-+	depends on !BR2_STATIC_LIBS # openmpi
-+	depends on !BR2_sparc # openmpi
-+	select BR2_PACKAGE_BOOST_SERIALIZATION
-+	select BR2_PACKAGE_OPENMPI
- 	help
- 	  Message Passing Interface library, for use in
- 	  distributed-memory parallel application programming.
- 
-+comment "boost-mpi needs a toolchain w/ dynamic library, NPTL"
-+	depends on BR2_USE_MMU
-+	depends on BR2_TOOLCHAIN_HAS_ATOMIC
-+	depends on !BR2_sparc
-+	depends on BR2_STATIC_LIBS || !BR2_TOOLCHAIN_HAS_THREADS_NPTL
-+
- config BR2_PACKAGE_BOOST_NOWIDE
- 	bool "boost-nowide"
- 	help
-diff --git a/package/boost/boost.mk b/package/boost/boost.mk
-index 1dcc4a4b3a..b0db2146ab 100644
---- a/package/boost/boost.mk
-+++ b/package/boost/boost.mk
-@@ -27,6 +27,17 @@ ifeq ($(BR2_PACKAGE_BOOST_IOSTREAMS),y)
- BOOST_DEPENDENCIES += bzip2 zlib
- endif
- 
-+ifeq ($(BR2_PACKAGE_BOOST_MPI),y)
-+BOOST_DEPENDENCIES += openmpi
-+
-+# The target MPI compiler wrappers cannot run on the build host.
-+define BOOST_CONFIGURE_MPI
-+	echo "using mpi : : <include>$(STAGING_DIR)/usr/include <library-path>$(STAGING_DIR)/usr/lib <find-shared-library>mpi <define>OMPI_SKIP_MPICXX=1 ;" >> $(@D)/user-config.jam
-+endef
-+
-+BOOST_POST_CONFIGURE_HOOKS += BOOST_CONFIGURE_MPI
-+endif
-+
- ifeq ($(BR2_PACKAGE_BOOST_PYTHON),y)
- BOOST_FLAGS += \
- 	--with-python-root=$(HOST_DIR) \
-@@ -181,7 +192,10 @@ endef
- 
- # These hooks will help us to detect missing select in Config.in
- # Indeed boost buildsystem can select a library even if the user has
--# disable it
-+# disabled it
-+# Pattern checked is libboost_<library_name>* to also match libraries that
-+# install files with suffixes like "libboost_math_c99.so".
-+# Special handling is done for graph to avoid matching graph_parallel.
- define BOOST_REMOVE_TARGET_LIBRARIES
- 	rm -rf $(TARGET_DIR)/usr/lib/libboost_*
- endef
-@@ -190,7 +204,7 @@ BOOST_PRE_INSTALL_TARGET_HOOKS += BOOST_REMOVE_TARGET_LIBRARIES
- 
- define BOOST_CHECK_TARGET_LIBRARIES
- 	@$(foreach disabled,$(BOOST_WITHOUT_FLAGS),\
--		! ls $(TARGET_DIR)/usr/lib/libboost_$(disabled)* 1>/dev/null 2>&1 || \
-+		! ls $(TARGET_DIR)/usr/lib/libboost_$(disabled)$(if $(filter graph,$(disabled)),.,)* 1>/dev/null 2>&1 || \
- 			! echo "libboost_$(disabled) shouldn't have been installed: missing select in boost/Config.in" || \
- 			exit 1;)
- endef
+ ifeq ($(BR2_PACKAGE_GEOIP),y)
+ RESIPROCATE_CONF_OPTS += -DUSE_MAXMIND_GEOIP=ON
 -- 
-2.53.0
+2.47.3
 
 _______________________________________________
 buildroot mailing list
