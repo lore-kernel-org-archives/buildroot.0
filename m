@@ -2,142 +2,112 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A875606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 17:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380C6606A31D
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 17:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VQqwe+St;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=upISfxtL
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=jIm9aBD9;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=IP3sYjfm
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6D213812F5;
-	Thu, 10 Dec 2026 17:10:41 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0CF1681FB6;
+	Thu, 10 Dec 2026 17:31:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aNVg6-PykwpM; Thu, 10 Dec 2026 17:10:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 69DFB812FA
+ id m4UGpy2UobJA; Thu, 10 Dec 2026 17:31:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9120E81FB8
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796922640;
-	b=LsgjID2Onqo5NQBd0IA9qIb9uIGltn9QCA5axhlY8kos2wa88loe7N0MGiWFkUBeqrjX
-	 47SqmZBdoPKRP/15LNH+W9RHK4xxDBqXx2DHN+rcD83Kf5Oja1RsMTTB5IRX40MHTl8XU
-	 coQ5o0/TAZDnHEmHCVRrPVGtYlOFmTFPHSZF5bs5GzzK27vf6sZX8WRubIZh0+fAOmk6S
-	 UVJpV9G9c0K601FFHb/vNuGw+bqIdsxDRnXiL9ov1/Iw+oJs1JFH5lf3q7cwFceF1r3b0
-	 tjbgAx1e1yO7BQv/MfLv+RG2oWYKGidf0gV5hhfCmW3lxLSH4alWezSvzeTNg552iiw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796923897;
+	b=V0R64I+fC+6aPwvX3jdA1PHBtDNHhSQpFHjUcLzOa+2Dh1S1/crbpS7uF49iZ+gEU/JO
+	 4O1Gm8yi27XsLtHUUedyVKJJhZ245L3lHtfT7nABEOrBQCwheZ/1Fvb8QBbSEKelpOCsI
+	 4Avv5rLO0VbRtdnEo3EzYh/dPu3MYtCOSnidcpMyLSnYIhs/hzuFoF1YPmoAKtlh+DEYo
+	 +W/4FAOjPVY+rP4IobuS5UuxfTZcRIkb2y5aSsg5dLZXnlAwDjLTltMIsiUefJ6TRHDJw
+	 FBPFBZPHADutt4TsOrtEowyLnLfPNjI6EjU7rU8eUsDwHNZKOVJDhsVl3zun2R2UqIg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796922640;
+	c=relaxed/relaxed; t=1796923897;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=eBrWVWQ/F8Mae70UgqAFEpW9lUAzk5eO8M0gkwEkCzo=;
-	b=aLFRgKmrlBZuGfDMNvnmWvLzhU15PCOycvk6fJvXw70NVat1zHZX6skFPQbZ8DiXWwDF
-	 m+HW/SQBX3MFzgnG7fE0EBdrC4XfWdB/k3EZzqv8bAEJ0fBYP/04qaiiBY8Mv5lMalDKb
-	 ADDN2NjcIRwKbATGquHCAwDK6jaoSG3Mi0QAuRQT7V8KPUXVQsrFFmJk2IkoDpqJWjZ5f
-	 cc2uU25nnbJ8YU1aszTD8YlA9ag6nHOj6tbXC0AHzTl8xyD1R/uUIcjrqjtszVahygfHL
-	 2whDJ2Fip87s2tS10Tht/uPN5LR2YHBnri1cuxcDbibRrL/BnvAyNDQRJ72/7M/GdWA==
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=OvjgdQdZgYTHC9GsvAjDy8BAjRRaDnH4kK+eqoI8u/8=;
+	b=QcsgJCkWSYUVZKiBEMGeWMnQZKmXr/wpEFyZFVJ+WMkE+bgshTqBQDvNP12/NuTS9EKP
+	 HQ8SpvulUjUMisZ4uBK6f5SUg2p4X65UCkNz8nklS+unf7ZCVrCL01HWnRX31uuZ72QS5
+	 bHf49WZJW/WKZmuD6xMSa1p1P/sbi7WJn25gJcxn2bGm80UvOfVR127VgXK7sjf6xKPxN
+	 2joS6akoIl2F/W/i/rn+Uhe+8Cn6lSYP0KsytFf7puNeNG2FZEZROrZvWd50nz/Q2vyLo
+	 C0fo8ZlcEhFyRP7qP1PU+sUgJydXcOuktJ/kgwSw2b29XX0fvtW9+YTnobyabJDq7Pw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796922640;
-	bh=eBrWVWQ/F8Mae70UgqAFEpW9lUAzk5eO8M0gkwEkCzo=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=VQqwe+StuOuB5gz2Okzb3ckl1NLPqJHZy58mdNnP631lZ1mdUb2EsIFq3Ydjr2yZy
-	 RVu4oO0kPYx0NHJMySSg1LTbL8+mCBId3Otfuuek52PEr2iWPIpcw38qkwkOkCUK8n
-	 kcphrWuePv5rOfvikMt686Q31JeglRM1yI0Q004n0T4CkJ8gx1+9f5u1pRV45L8WRm
-	 bylR9iyUnjUjDutvmuuPr6RgmA2MbVs8dGJKugjsB8KR8wB51goEoebOUmgY08XXVj
-	 FcfE4cdk7cjT02QG7+arberMNUvfh8fgBRl0nf/9FHhg+iXEenInu3Mm86CPJ8Tbjp
-	 tl5tRkwFHXyhg==
+	s=default; t=1796923897;
+	bh=OvjgdQdZgYTHC9GsvAjDy8BAjRRaDnH4kK+eqoI8u/8=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=jIm9aBD9nXPmqIrlcUfoI608p8EBllceoKO346fWt0akgsMT515ceJtrk/pwy6fwP
+	 yVRNwujKSrS2K5PCcfZiWQAKOM4AZNfImlfzBhhcUetrfnvdkV2TnIviH0rWL6WQGq
+	 YwVXWtPV/SKrSv03Vu6Fl2XlzGgdwGcix4Cxd4j+fs3dDj0U30l2SvvEGLatFIgViG
+	 eiUqDwvtiYEL81JgIgkeT2VP1qSEjy6PhqQp6jmvHpyfowqxTn0FY0HvsmS4tA54mi
+	 GOcocS8aGu9mSjzdMJ2yX1m7HI0HlAi/Gh+1FfwlziMra+mI/lwQvKkeOPwfiQ+58c
+	 mtx4g/oXjhQVQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 69DFB812FA;
-	Thu, 10 Dec 2026 17:10:40 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 58DD2372
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 17:10:39 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9120E81FB8;
+	Thu, 10 Dec 2026 17:31:37 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 546EA372
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 17:31:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 3E8E3400E3
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 17:10:39 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 5162860B13
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 17:31:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xFRB1Zf1Xlln for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 17:10:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4EB8A400D8
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::c2e"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c2e; helo=mail-oo1-xc2e.google.com;
- envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=upISfxtL
-Received: from mail-oo1-xc2e.google.com (mail-oo1-xc2e.google.com
- [IPv6:2607:f8b0:4864:20::c2e])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 4EB8A400D8
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 17:10:37 +0000 (UTC)
-Received: by mail-oo1-xc2e.google.com with SMTP id
- 006d021491bc7-70b875f6f13so57653eaf.0
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 09:10:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796922637; x=1797527437; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=n2q5/fgNpfGhtzCmxVEFude1khGAFCSPnX0yBlnKhVk=;
- b=upISfxtLy7RyEjIMBcB/rrWWZBxtiTzA3qWgdhUBurfH9tVCr2MSDBEGKqDonoo9U6
- IQrY0F1ZCYUqh1KJT4uHubHC7+TfA16bdOHABz/f2L4AmavC8pu63x9F9HSk4lwMaTYr
- /KCo862q+ILIlBSlnLqNAoPyGcCWKt4FVv/kcrrAWjYV/nSdfmCcJy7bp2pZl8zA0XvP
- BCeIwnJQP6lAMDcRYXLE+LYHpjJr4LTmNuB6XhYI6C9vIeZPie8Zxr2vRbWODyWq6nJm
- lRJ/13Y25NNEPzIdk5IwXBaVWhyKgR91+ii8tG47u0JlJfNVA02ZOukNr1lTUqQEmgY8
- yX/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796922637; x=1797527437;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=n2q5/fgNpfGhtzCmxVEFude1khGAFCSPnX0yBlnKhVk=;
- b=e5aj/UAxlld3VudBJ8XuIVl3hDJnZL+nmsgfZ73fKGXnzfl+e4bwUbbh2+GVyyE9/h
- Gg+I+oCvAWFdQIMbdwCS4Xvx80rfI2nZoSADoM26c2hMVR+THCl+mB9T6Q4dzazdYrxh
- /g8F5qJjuWWEJpYrTakzR3LHsFA1D8tFV3AyzNxHnDNnWZ4U9yGx7F39CwX5SQJan+S5
- hio2ko8avBtvWeCk1patpzfiYXTCK6+cajeBhLTBGdDkGKSFotG8s/QqbinFg5ODM+AT
- AJbIdu/Df6/arF+9IjSmA0qIrcEMalmLTYFi1hg7PUmfnJyAMMCqQvgOI2L0Cyrr1wRF
- mWzg==
-X-Gm-Message-State: APuU4Z8/GHD9DcQ7hGcatQehepwAm6ot+pGdlouQYj4R9pTVGQIdiQip
- 9RjK0o+8Bpv/GAmj3Maq8EYFhrwmFj5s/HbZKg8zhk7MC3ac4qFo7cEofwkiGjoN
-X-Gm-Gg: AZFdTZcnQHWaay8RqJ/XHwJvegJS6adjgiTPxHeH4m6YHz2aXC0rKVaCbpbqA1hNVdl
- 24l4jACgD3zL7aBnPMeYH6yAVaw6GWnY3fD9n6EBjSS/TajkVySlNxjVWYIX4FVd/R+hASyzAt8
- X1HNx2XsQkU4ZPIPKwagdKEPpAyBumjAInuKuBgX0v6AgjZ4l7nR1QKcPgYh/PHlzPx63nxtwVy
- OdjAmP3hwi+bTCGV5iPKfdDbxmfiA2jDZa51cQvEYfQ89NrbjbcyFkxrShkCmABoRQyuZpY1LE3
- LVNCHeF1BW54y5MwF8MTtDCMNx/wXXwqzgz8wKLH95UFRwv5sjRo7E8iMdHm2Rt0yg5T5KP9lfJ
- qMnYhNdKvB3LIvywCzjpQsaHs14nIUbcrq5xZFRj5X8WKYy8cJEyS+CEo3kgcvJdcaF1EQaca1P
- 00n7/moO0xaIaoXnYqs5txF/tCzRC9C0V7xECpFk00OxAWAoQfhb/RP5qcc0ZiLJkO2WhEn7TCd
- SZWZqY9lrjRmZwbJivTpF42lkv9fc6ISmmog4cKKUjEhIqXcMncm8hMPp4vS7plCrc7UmfyeImN
- t8yBj3b37uIZ5WQie/VA5/w3qe0fKjO5ffLYhtG7BIPia370PYG/WBZuKGHCrk7NfftgnOFtoqv
- 5/QZX3dkV8Jwud1Pne4gFc6o18LIka4cQZwsf5ODv9HfZsnxnS5vgRtUM6Yg4u3EpAHrxZxKq43
- b9whpkOna0rftiBDt8pYa5iDXK9b/OTSsg/ceJrf2tUSITYGdptFjW95spgqc5noyTkLT0jr/j/
- wl2u1Vju2KjqQEvE1WEdcQSIw==
-X-Received: by 2002:a05:6820:3510:10b0:71a:df61:2f8 with SMTP id
- 006d021491bc7-71c29bd1c33mr3688785eaf.85.1796922636476; 
- Thu, 10 Dec 2026 09:10:36 -0800 (PST)
-Received: from james-x399.tailafd1a.ts.net (174-29-20-82.hlrn.qwest.net.
- [174.29.20.82]) by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71c4affab27sm118385eaf.3.2026.12.10.09.10.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 09:10:36 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-To: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 10:10:33 -0700
-Message-ID: <20261210171035.2548147-1-james.hilliard1@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id k_lea-XqhANp for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 17:31:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DE36860B11
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.116
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.116;
+ helo=smtpcmd11116.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=IP3sYjfm
+Received: from smtpcmd11116.aruba.it (smtpcmd11116.aruba.it [62.149.156.116])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id DE36860B11
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 17:31:32 +0000 (UTC)
+Received: from localhost.localdomain ([95.249.253.35])
+ by Aruba SMTP with ESMTPSA
+ id bhzMxfLpo6VShbhzMxYZQN; Thu, 10 Dec 2026 18:31:28 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1796923888; bh=2MR0Io8u2T4h9AdahGK6FCc7MjVu4kos5Mh4gsEMRlE=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=IP3sYjfmJfqAyF+JZYvuGsxZULimzbr3URGb7QEINEUzQVR9AP2giDXACZtkaOzr9
+ nSnQmXlq1+qtTLJpMZmH2TcpRUg7o97Q2jJ0iId4/xeG3WnP13rbSXObz6vxwic/Ps
+ Hk1ZYIKBDBX/7aAcDUrBnd+L3dVllw1/6bty7yG/l6lqp9oQw+yQsr9h0MmEAmdHvJ
+ ZrxE5076g+D/PZj32cjg2FamBPrgpFfAVwufF6+GBXZ+Xr8Ei87Pe240uNug0A3c9c
+ tly9tXSqAKujNmEQCUaGjHGu6OoHdAW1WBFavhyyndXULjgnBWb43ua4Z+js/iDLXi
+ g/87qCMyVuANQ==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: Charlie Jenkins <charlie@rivosinc.com>
+Cc: buildroot@buildroot.org
+Date: Thu, 10 Dec 2026 18:31:28 +0100
+Message-ID: <20261210173128.3968985-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20250527-fix_support_lib-v1-1-18610605348c@rivosinc.com>
+References: <20250527-fix_support_lib-v1-1-18610605348c@rivosinc.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2] package/python-versioneer: bump to version
- 0.30
+X-CMAE-Envelope: MS4xfIqAXCiOu/JBso4mIvad2UgYzpLKKZJd2kkia0q8ZgAACtP74e2L4bua4juKKh0El43g0a9pAinLZC/jukts4yDBajsXI2Xwbjl6OaE7Pjs75fxXTku/
+ tP5v/elXdE9Qe1eB4zrZsQoG9ywc8H0Oli4PRS4d2YGlAoVnW+zX/zUx0qtovEbjSr6J6JLrpOYCIo76sTW66l1tVajYgva81kVKibkNIgyNM8PKEmvdDkRU
+ +GzygaknS2p05U4zdSI3l46Od39FRuhB30dpEbBt/YM=
+Subject: Re: [Buildroot] [PATCH] toolchain-external-custom: Fix support lib
+ dir
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,75 +117,60 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: ju.o@free.fr, James Hilliard <james.hilliard1@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-python-constantly pins versioneer[toml]==0.29 in its pyproject.toml.
-Skip the build dependency check for python-constantly, which also builds
-with 0.30 and generates the same package version.
+Hi Charlie,
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes v1 -> v2:
-  - Fix the python-constantly build with versioneer 0.30 (Julien Olivain).
----
- package/python-constantly/python-constantly.mk   | 2 ++
- package/python-versioneer/python-versioneer.hash | 4 ++--
- package/python-versioneer/python-versioneer.mk   | 4 ++--
- 3 files changed, 6 insertions(+), 4 deletions(-)
+On 27/05/25, Charlie Jenkins wrote:
+> +		echo "LIBGCC_SO_LOCATION_RESULT: $${LIBGCC_SO_LOCATION}" ; \
+[...]
+> +			echo "SUPPORT_LIB_DIR: $${SUPPORT_LIB_DIR}" ; \
 
-diff --git a/package/python-constantly/python-constantly.mk b/package/python-constantly/python-constantly.mk
-index 466c9bf455..9303f3fc16 100644
---- a/package/python-constantly/python-constantly.mk
-+++ b/package/python-constantly/python-constantly.mk
-@@ -11,5 +11,7 @@ PYTHON_CONSTANTLY_SETUP_TYPE = setuptools
- PYTHON_CONSTANTLY_LICENSE = MIT
- PYTHON_CONSTANTLY_LICENSE_FILES = LICENSE
- PYTHON_CONSTANTLY_DEPENDENCIES = host-python-versioneer
-+# pyproject.toml pins versioneer[toml]==0.29.
-+PYTHON_CONSTANTLY_BUILD_OPTS = --skip-dependency-check
- 
- $(eval $(python-package))
-diff --git a/package/python-versioneer/python-versioneer.hash b/package/python-versioneer/python-versioneer.hash
-index 44cbeb1593..4693fe9fab 100644
---- a/package/python-versioneer/python-versioneer.hash
-+++ b/package/python-versioneer/python-versioneer.hash
-@@ -1,5 +1,5 @@
- # md5, sha256 from https://pypi.org/pypi/versioneer/json
--md5  1703d6ced3656553066fa71e42c5eee6  versioneer-0.29.tar.gz
--sha256  5ab283b9857211d61b53318b7c792cf68e798e765ee17c27ade9f6c924235731  versioneer-0.29.tar.gz
-+md5  d4259c263e8cfd1f0465c3d2bb7e2d9c  versioneer-0.30.tar.gz
-+sha256  697506f246140c80859e5ea4b1433fd80eff649a806e7cfc853f64fb3fc056a8  versioneer-0.30.tar.gz
- # Locally computed sha256 checksums
- sha256  b5065838cbac452dfc855ba6e6e031481ad2c68406f70d21ead9321374653e6c  LICENSE
-diff --git a/package/python-versioneer/python-versioneer.mk b/package/python-versioneer/python-versioneer.mk
-index 5dbf0dd1c2..1492e5575d 100644
---- a/package/python-versioneer/python-versioneer.mk
-+++ b/package/python-versioneer/python-versioneer.mk
-@@ -4,9 +4,9 @@
- #
- ################################################################################
- 
--PYTHON_VERSIONEER_VERSION = 0.29
-+PYTHON_VERSIONEER_VERSION = 0.30
- PYTHON_VERSIONEER_SOURCE = versioneer-$(PYTHON_VERSIONEER_VERSION).tar.gz
--PYTHON_VERSIONEER_SITE = https://files.pythonhosted.org/packages/32/d7/854e45d2b03e1a8ee2aa6429dd396d002ce71e5d88b77551b2fb249cb382
-+PYTHON_VERSIONEER_SITE = https://files.pythonhosted.org/packages/72/74/a699f62f1d63d47e375987205bd63f02524b06447337d7443ff9cbeeff5e
- PYTHON_VERSIONEER_SETUP_TYPE = setuptools
- PYTHON_VERSIONEER_LICENSE = Unlicense
- PYTHON_VERSIONEER_LICENSE_FILES = LICENSE
--- 
-2.53.0
+These debug echos should be dropped.
 
+> -	if test `find $${ARCH_SYSROOT_DIR} -name 'libstdc++.a' | wc -l` -eq 0 ; then \
+> -		LIBSTDCPP_A_LOCATION=$$(LANG=C $(TOOLCHAIN_EXTERNAL_CC) $(TOOLCHAIN_EXTERNAL_CFLAGS) -print-file-name=libstdc++.a) ; \
+> +	if test `find $${ARCH_LIB_DIR} -name 'libgcc_s.so' | wc -l` -eq 0 ; then \
+> +		LIBGCC_SO_LOCATION=$$(LANG=C $(TOOLCHAIN_EXTERNAL_CC) $(TOOLCHAIN_EXTERNAL_CFLAGS) -print-file-name=libgcc_s.so) ; \
+
+This path is shared by all external toolchains (Bootlin, ARM, Linaro,
+custom...), not only the custom one, so the subject should be
+"toolchain/toolchain-external: ...". It also changes two things at
+once:
+
+1. the test now runs on ARCH_LIB_DIR instead of the whole
+   ARCH_SYSROOT_DIR, so SUPPORT_LIB_DIR is set much more often;
+2. it looks for libgcc_s.so instead of libstdc++.a.
+
+For 2: libgcc_s.so is a linker script on many toolchains, and it does
+not exist at all for static-only toolchains (BR2_STATIC_LIBS). There
+-print-file-name just echoes "libgcc_s.so" back, so it falls through
+silently, but it should be thought through.
+
+For 1: the original comment above SUPPORT_LIB_DIR explains it is meant
+for toolchains that keep libstdc++ *outside* the sysroot (Linaro/ARM).
+Taking libraries from a second directory for toolchains where they are
+already in the sysroot could change what ends up in staging/target.
+This needs testing at least with the toolchains covered by
+support/testing/tests/toolchain, plus a crosstool-ng one. Could you say
+which you tested?
+
+Also, you mention this depends on your v3 "toolchain-external: Fix
+external toolchains when BR2_ROOTFS_MERGED_USR", which is still pending
+and no longer applies to master (toolchain/helpers.mk changed with
+merged-bin support in 28694dcec7). Sending both as a series, rebased on
+master, would make them easier to review together.
+
+Best regards,
+Giulio
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
