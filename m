@@ -2,143 +2,148 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DA9606A323
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 10:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F50606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 10:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Df97z0/W;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrM87WFi
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Vfydy8v3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FbX/Ndrz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D523F40BE9;
-	Thu, 10 Dec 2026 10:43:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C269F40435;
+	Thu, 10 Dec 2026 10:43:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hpyyngM5sfCl; Thu, 10 Dec 2026 10:43:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0DB3140BE2
+ id wg5PZOvpX8OQ; Thu, 10 Dec 2026 10:43:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B0BDA40467
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796899387;
-	b=UDfvYdNqQ9ldJXtX89YT4xzE4qvukGaahknyfZefBCUeBDvz03n/SmOKZQ/lBXc33jjN
-	 Jh9+eVcYLIVtIXEQRFbB7KeVcjAGQkGDNm+ORJ5kdgd8i1cDDxUnfkUJmIOYuc5HkbQ53
-	 6McYQeBXkbUuN8ULZPUT11Ez8HOisctZ5s3FpjNha6TOkYxbxkzRdoTzKOk5LMci1nVzV
-	 GCIUaYVa/2JBYvO8RhlWwLkp8Qhq9XsfdbtAG9S8zH1g4WEg7dZfPgU7OSYi5KWGxqm91
-	 WAqXtmg41Xo5SGLrTBPJB7rJexWckYV4ODlGD4Y5OZfxCt/eWlcfEiz+oj/l2QrhYKg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796899397;
+	b=FwJcD1CkqWMlynbc/M7ufb8owZ5vK/2rDtGiafiLDutJxF1mX45dFbv9P0hOETZw7lHv
+	 0ehP5Hftk4i61sAM0j1rjL5PNiryb1YvoSWulNW7vUZukuMfLAa2/ZeZb6Fwb9NcH9+85
+	 zTHjpBBQSsv9/JtLQteyVKIloBTu1oWLuUzwTW6POlmENdek4/H8FH29Q/HyMKS1/qEFu
+	 dTWLYSGWZT2jOVPZyDqpmvERynVuv5nDbXAKxeBhyst/a4md1R9fOVIntll2sVjdCeAwT
+	 bJXlrcB2cI/9h/89lk8RQBTA2WnA97Q03vMspxBE+kojCsgM+hnFVkgb+76pEojbjDg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796899387;
+	c=relaxed/relaxed; t=1796899397;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Date:From:To:Cc:Message-ID:MIME-Version:
-	 Content-Disposition:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=+3/7RUpLUwtEYshkdKRBrUSn/RpqDw/xKPhbEwCVGAg=;
-	b=pCt4onEa2ujcs1Ot7KXLAxeEgglSJXl2oKj9QhRB94GfO9kUveghRdaq1B8vAZ4QvUtW
-	 9aOlOMB54tDpQ1ONMPN5lTSa4KTHopGdPnSOtl56PSXVk5CxAl0gSv/gGZe1V6olAP7CK
-	 RYXq5fSJ+6fBn7Asb7qGAlKQw71MsjoTdDQXVlE5bPhud5bxmzgZPUhCEH6gGQF+ez2/G
-	 jBOBAlHRWA+cVlFT31GYv1Had7yuWhUvoAyradoLSABRegDkO/AXeaLS55fpUOmjlTTjX
-	 xrzcEq2b+HaCd1fpmLuyZjoUgAL23Mx9cQRDShIonoFoe5p30Bfm7Mg2hSkTiSxURZg==
+	 X-Received:Received:Date:From:To:Cc:Message-ID:References:
+	 MIME-Version:Content-Disposition:In-Reply-To:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=BNwf5cX9oEN2ZqQpHjHgMXoMZiL00jM9NS2MnKksaII=;
+	b=bWOKq+nRNGGf69TVV+0sDEOEfLpIDb7ZvJbKOwChBhIEHqzR36u5dZUNEnkm58Gn6Crp
+	 2kEhBIeAB6Sh57w4fhMuL2NHcy/My7DbibucYMlNQFsNu1HqAsY0SeUSTJJg8ONlQNRHD
+	 oXFX5AXDoDNVF5iUG77pj0Y0iUmRMuPAi02Jgk7n/fXOnLHK40yxLlgLcFgSj2E36/7v5
+	 osjSu1SONttT1qQql8MDBYTHQ0nMJhWIHdjSzXGdDAWoS5erfhXNL0sELzf/Utspz23/V
+	 tBqASIGHXNNfQwbGWCXr/7VXDDGCYk/zIvtDYsbxsEfJoJkUGQJad3HX4gUALL5GOYw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796899387;
-	bh=+3/7RUpLUwtEYshkdKRBrUSn/RpqDw/xKPhbEwCVGAg=;
-	h=Date:From:To:Cc:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=Df97z0/WzSJuGPmI9S2yp5cmj/Z4JV2SlfO0B28A4Ch0Xn57SPTvSlj0xXZpT7zwM
-	 3lccn2nX5Baya4aqW3uZKZxq5XJ7aRify3r1LjO/nix/MGvvG3HcsnZyTvjZyYc42H
-	 /CsNDiEcxtSk5Jlw0a9Mxj4iXxgO3buKOJVxkhJNrHDpQacLbMTk4ck7kuvNDlKdFL
-	 WzizFqlUegNwDRQ7pEHVF8YGpEgq5lXy+qfycUbcZ4eqrwm7C4XcAIUswVJ1nZ+lQu
-	 D6OMrlWVolm/fUOLAAXwGfOA9ZaiEByxkummQTJM50ft8crGB32q8h+c8QlDwWIsJl
-	 kl452oWfs2Kaw==
+	s=default; t=1796899397;
+	bh=BNwf5cX9oEN2ZqQpHjHgMXoMZiL00jM9NS2MnKksaII=;
+	h=Date:From:To:Cc:References:In-Reply-To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Vfydy8v3TUTkPaGxMGjnXeolQpIGLBenns/co7EvvoA//ZEPNXWf3CghAJ2fRl/bU
+	 +hZShxkBlmxXoLyTEtRUq03KODiP5vVbLIQmlaBIMurCBu5eOJLiUX2xhWqvEJfx1T
+	 EbA/ZkowLRzrSdDKHEm+PViamSPi0wQLU5wA0JRgxlc/Ztz4zJrjEypJ32FB468R8c
+	 vTfhfMwxIeTHIl4IQmFUksNQg9U/8qG83nIBkXjl99d3a4Y0wF9lXfiYfp+nEZhbFb
+	 X6Ynvouh3ykIeV/4KD4C6NLFlnQK3/rvFDgb+SgGzTLqhidMr8nJZjP2NaBnxPV+4H
+	 nkyPGXN3QVDwg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0DB3140BE2;
-	Thu, 10 Dec 2026 10:43:07 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id E3BF747A
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 10:43:05 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B0BDA40467;
+	Thu, 10 Dec 2026 10:43:17 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A9129111
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 10:43:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E11E981F25
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 10:43:05 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 9AF1E40607
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 10:43:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BT3SGpmVcrSe for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 10:43:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C260D81F23
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::333"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id r5xXZpCL-yas for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 10:43:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A6EDB40071
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::330"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com;
  envelope-from=leo.denieul.yoshino@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=OrM87WFi
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
- [IPv6:2a00:1450:4864:20::333])
- by smtp1.osuosl.org (Postfix) with ESMTPS id C260D81F23
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 10:43:02 +0000 (UTC)
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bb64c99d2fso5462445e9.3
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 02:43:02 -0800 (PST)
+ header.s=20260707 header.b=FbX/Ndrz
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com
+ [IPv6:2a00:1450:4864:20::330])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A6EDB40071
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 10:43:15 +0000 (UTC)
+Received: by mail-wm1-x330.google.com with SMTP id
+ 5b1f17b1804b1-4bc1cb35093so3312505e9.0
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 02:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796899381; x=1797504181; darn=buildroot.org;
- h=content-disposition:content-type:mime-version:message-id:subject:cc
- :to:from:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ROPidkfho6zQwFHA5jb3Epq5xwzUTNMnxzj7LL9K9jw=;
- b=OrM87WFiuzhSLvK/R+eL1XPBD2IjSy6Nv6CiTBVugU/sqmOeEpYazBI8w9UmB4xSYP
- cI+zij7MuJwclmstGv9V7ErPmptpvpLICwGJq6H+7WlePzyLw2mRuwRhwHI7ex8X4ibc
- zY350zBIMHRSJ7QRuJlMnEdvImCRULpsBCz4VK4SKaa24ZvNRhoHopZIvuS+ChyHlY1h
- vAvIZs20k6yu1ItByd7yYFEIFYwgEhkXpfkOPk+nZcMHLAux4kPabewVrbypkb7n9fxP
- y1gSikDzoJeSnwKISzpAWLj8jAmr01jEIWqAWOXaD1a4I65ycXTgvGSwqA/7h2zKLKay
- VT3Q==
+ d=gmail.com; s=20260707; t=1796899393; x=1797504193; darn=buildroot.org;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=oWxRGxC4U6XZVzS/YApmLa9L0rGlgI+NSmIXUGjwJks=;
+ b=FbX/NdrzPf6z6/B+0hhMs0uFL6iYAQAHAGBEMRCoyfrf3zqSMaeasHnYefzzSUYAb2
+ tp8h10MyNs6tf9yS417cUWAjlCdSLW5I0F75+QWchEAGGhTZmuQKvjGwwHUl3qE6cMor
+ y7OzNNZnZfQM1G2GjmWx4Oi829HfrJ99+6igNmzuZ2Apl7tZV/El+ihfc4287YJRpAz0
+ Hwp7qNpy0L+mvTLK+2+BokeyTSVdrlYFRPHcFnypoUdwbXKeWFUwVCYcWQwzVZnZj2TD
+ krMxDS/atgMwJudniSGti9ALMPhyz7q4U9720rUxlSSkK3FlG0Ibge3ChzBHLI5jbSeG
+ fbEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796899381; x=1797504181;
- h=content-disposition:content-type:mime-version:message-id:subject:cc
- :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ROPidkfho6zQwFHA5jb3Epq5xwzUTNMnxzj7LL9K9jw=;
- b=AiqTusM390r4pjBNmP9GVrNKvZkLN1LHZEzaWvUOGxeI5hP9ywXT5wCzoIseh6TsE9
- UgPQdmCsk+P0Bv6l3oG4Ztc3cKu4xLLXDDi8rTXZspSHZZkvwho0TueW81ybcDOg50yI
- xoJUuImbfy0XbPbCuHTolanVSB8GI5YkJ/6R2Ios+ZeUO64/tj+nR+KQcEG/L8cnqqPB
- g12qtUtT3rIRdkfFj/+O8ffbah+NrHQdbxBT6Zaw1WoHIDErXiMK1ArmN9E5mLcO4fcu
- qnv9sZtOQ15SjDUfBE3ulpF1lzBtp058McFCHfd9dGOD/GxdVXeASLXE9LyPYpZhKgu+
- DzfQ==
-X-Gm-Message-State: APuU4Z85q5i+/xS9AIkylv1tbLJSh9DCijAosRKaNEM2Cu6boh50ZcEy
- RfoYUSe1m+frXSJ7XkIsVa9DUABTtyuGY+MwTFA3xiHkTkvAaiXuVI6cLW1nW2xt
-X-Gm-Gg: AZFdTZfPxIeujdyFHpv75ouP728bkoJ7hBgEhCrYGq/5nh1Wxo0RBxk59wz14BSKjFG
- /UPF1luNJI0ZiWynnZ+YMoVCZhoojcLprFNaq5vOzdIYg7Ht+FHYdP6zSGsy0rqXZxW8ygJfwXY
- b4bIXbggVG+Z6PKFCtLbp/gTOJ5YQiOFts/ORKGJwl2GBQ9thiCXDTQ5cbvKqE7Ke8Pom2brlDE
- PzUskD6CndNno8Sb51KRninMjRmDKl5tOD5IN+NvkLDy6YPb3eHPP121RFptndhGZg0Eejw3v2I
- c7+iAccAPHEU/GfWZ+TnKVCbWDgAMrqe4h8oufTrhARNkhI0qxBQhpQUXPKoXbNInu2jEMZnXQM
- yK94c9X36kMePPeA7BXeI9zJD2KdPsZ5Ah75BsBcbBvB9JEJni/QsUGG8OuvUjN3sqEUDPdPzUv
- cGRm8qvEoiu1E5niOxk7+Kt+uUpbYixZtHU88Cx3MPvP6uVzjNjidSbtPVc5NNJCXaP/rfnbrQa
- 8HNiY3bks9edjBQA76GUoAIyfuG4zHR0A4g7bBz2jVTlKBnyVH+IauV25a3JKHcDNKkAjt30R4W
- wjgay59lnM8zdLhaHoX5s+iwUI5/0ldgNmBOqsE3Il5PKAM+7XMdOvjQqTRdwj8uHLnLjARTz/C
- xyCU3YdkI9uu5sy7c4b2HSSY7EUJ609sg6Y9FspL/ZkE=
-X-Received: by 2002:a05:600c:4453:b0:4bc:231e:bfa3 with SMTP id
- 5b1f17b1804b1-4bc231ec09cmr9898955e9.21.1796899380420; 
- Thu, 10 Dec 2026 02:43:00 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796899393; x=1797504193;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=oWxRGxC4U6XZVzS/YApmLa9L0rGlgI+NSmIXUGjwJks=;
+ b=ydkREczrxjZSWr0CWIMdCo1UjcQF1Ps7V8IOBYg2fLnohX/+QODBy2Nf0OrBeS1gq3
+ nfnup6fLQyOGnWSB4yFjam/V4NKipJqSL0XOyYhUZlWUc38WpdywjlWhmdETDiaYepdh
+ q+65ZX35tiCqlA2/q8FYJVysp7EkS8WVNpTJKecqZaClOjTyh+SiTHKegW9XHNmIaZFx
+ 1zjVMP9ElxQkOyXXaqEcromwjRWicKwDk8CHsNYSNYpr+9d2BZEoRaWSHmkvmUK3hZLH
+ AfH6g70fM7UQwQIvCXXCBxLIssKMlZRiP9s0K14Rp2914qnehWusV6PlAYKclSoqfKEN
+ XoQA==
+X-Gm-Message-State: APuU4Z9C6gOUzHb8pqlXI26Jj3ASopDAmarVpzFpIR55Nu69uXxfAPsW
+ BTyc/jxx4Fe8ivrzRjJ4ZXBRhnW3lLdY7mNq/xVKqbreYo6mwOVwcrFDRwAlkBbD
+X-Gm-Gg: AZFdTZfwXmVpXz0sl5bnWhIstlB7wD2kAzWE3w0kJmeb3s0J6BYO1lk5E8wAGHEuemL
+ Qc1OxkfG7JwAakAb6l4LqwHBkA3+1ujmPi1NNzNnRS2QOrnCPsn1/uyTLmrXKCyKDXdJ4NIxzHd
+ /DRTNH90thcntAhflie2CkuWzLyA5Rk0GVWX6m3tYfvwp1uNtslhurCg23zh46kdqIg6OzkRvYN
+ gCqJ8HLYgqe+AGd1IvZALXLTLmysTSI5Ne3BG+1mjloIP7R4BQ7bDQVJ3hd15lU+OiSOPTl8P1N
+ 1xRFRspHG7YGvLU+kZjLTCOTKFEarPWkbs4eGG9x8CdKGfelRyB/msLREXcxLe5hCVKIhe8pZ2s
+ Mj1R7yxmJi2uksbX+3g8TPVscfeOStkK7Q5HzPl0LVg/SFUUPXDNAeH7X6hDcBnUhKpsAtsOolE
+ h04Yz2sEy7Qn6LyU0dO3uhyDN4TrDJIu6ds1INMuwaEYeo+/XmCT1PzxHJutL3dkFtknDzym4E/
+ m/9/A6yaBtWsOgweOuO/cILlMkoRSJmINqOCmfs3seg/ZosdcDA7vopwvkjbZoK8qvXFUdh7Hdd
+ oDBF9czqKXFx69+u45ijZZCuQTzl3sUG1reDaCv9dgw5ab9yjf4YnfQEwgMJp/ESxNqIcdBxvW/
+ +iHZgF/ZDpaFUIllZwumGY5rKcx3y+c/bmMz3nUdnMqs=
+X-Received: by 2002:a05:600c:8010:b0:4bc:1dce:fa57 with SMTP id
+ 5b1f17b1804b1-4bc1dcefbe8mr23623405e9.35.1796899393260; 
+ Thu, 10 Dec 2026 02:43:13 -0800 (PST)
 Received: from leo-ThinkPad-P16s-Gen-4-AMD (free-mobile.vlq16.iliad.fr.
  [213.36.7.11]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1b4d6e31sm45939475e9.14.2026.12.10.02.42.59
+ 5b1f17b1804b1-4bc1a975066sm49037855e9.1.2026.12.10.02.43.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 02:43:00 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:42:58 +0100
+ Thu, 10 Dec 2026 02:43:13 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:43:11 +0100
 From: Leo Denieul <leo.denieul.yoshino@gmail.com>
 To: buildroot@buildroot.org
 Cc: Dick Olsson <hi@senzilla.io>, Sergey Matyukevich <geomatsi@gmail.com>,
  Vincent Jardin <vjardin@free.fr>
-Message-ID: <cover.1796899283.git.leo.denieul.yoshino@gmail.com>
+Message-ID: <35c4163ed375fe8b8242c2540d30de92288b3873.1796899283.git.leo.denieul.yoshino@gmail.com>
+References: <cover.1796899283.git.leo.denieul.yoshino@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-Subject: [Buildroot] [PATCH 0/2] NXP Layerscape fuse provisioning support
- for TF-A
+In-Reply-To: <cover.1796899283.git.leo.denieul.yoshino@gmail.com>
+Subject: [Buildroot] [PATCH 1/2] boot/arm-trusted-firmware: add NXP
+ Layerscape fuse provisioning support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,42 +156,112 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds fuse provisioning support to arm-trusted-firmware for
-NXP Layerscape, and uses it on the LX2160A-RDB. BL2 programs the SFP
-fuses from a fuse FIP, built from a CST input_fuse_file.
+NXP Layerscape TF-A can program the SFP fuses (OTPMK, SRKH, OEM UID,
+debug values...) from BL2, with a fuse FIP built with FUSE_PROG=1. The
+fuse FIP embeds a fuse script generated by the CST gen_fusescr tool
+from an input_fuse_file.
 
-It applies on top of:
-- configs/lx2160a-rdb: new defconfig (v8)
-  https://lists.buildroot.org/pipermail/buildroot/2026-November/816061.html
-- package/qoriq-cst: new package (v6)
-  https://lists.buildroot.org/pipermail/buildroot/2026-November/815882.html
+Add an option to build it: a pre-build hook runs gen_fusescr
+(host-qoriq-cst) on the given input_fuse_file, the fip_fuse target is
+built, and fuse_fip.bin is installed to the images directory. The
+fuse script name is set by Buildroot, so OUTPUT_FUSE_FILENAME in the
+input file is ignored.
 
-It is independent of the secure boot series:
-https://lists.buildroot.org/pipermail/buildroot/2026-December/817687.html
+Without the POVDD option, BL2 is built without POVDD_ENABLE and only
+writes the SFP mirror registers, so no fuse is programmed. This allows
+a dry run before the real programming.
 
-The TF-A patch is under review upstream:
-https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/56788
+Signed-off-by: Leo Denieul <leo.denieul.yoshino@gmail.com>
+---
+ boot/arm-trusted-firmware/Config.in           | 29 +++++++++++++++++++
+ .../arm-trusted-firmware.mk                   | 23 ++++++++++++++-
+ 2 files changed, 51 insertions(+), 1 deletion(-)
 
-Leo Denieul (2):
-  boot/arm-trusted-firmware: add NXP Layerscape fuse provisioning
-    support
-  board/freescale/lx2160a-rdb: add fuse provisioning support
-
- ...p-allow-OTPMK-programming-on-LX2160A.patch | 163 ++++++++++++++++++
- board/freescale/lx2160a-rdb/post-build.sh     |  11 ++
- boot/arm-trusted-firmware/Config.in           |  29 ++++
- .../arm-trusted-firmware.mk                   |  23 ++-
- 4 files changed, 225 insertions(+), 1 deletion(-)
- create mode 100644 board/freescale/lx2160a-rdb/patches/arm-trusted-firmware/0001-fix-nxp-sfp-allow-OTPMK-programming-on-LX2160A.patch
-
+diff --git a/boot/arm-trusted-firmware/Config.in b/boot/arm-trusted-firmware/Config.in
+index 70fdec5c2a..5516237986 100644
+--- a/boot/arm-trusted-firmware/Config.in
++++ b/boot/arm-trusted-firmware/Config.in
+@@ -300,4 +300,33 @@ config BR2_TARGET_ARM_TRUSTED_FIRMWARE_SSP_LEVEL
+ 	default "strong"  if BR2_SSP_STRONG
+ 	default "all"     if BR2_SSP_ALL
+ 
++config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROVISIONING_BOOT
++	bool "NXP Layerscape fuse provisioning boot"
++	depends on BR2_TARGET_ARM_TRUSTED_FIRMWARE_RCW
++	select BR2_PACKAGE_HOST_QORIQ_CST
++	help
++	  Boot program in order to fuse the needed keys
++	  for the secure boot.
++
++if BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROVISIONING_BOOT
++
++config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROV_INPUT_FILE
++	string "CST input_fuse_file"
++	help
++	  Path to the input_fuse_file given to the CST gen_fusescr
++	  tool. Fields left empty are not programmed, except
++	  OTPMK_FLAGS: empty means 0000 and BL2 programs the minimal
++	  OTPMK. Use OTPMK_FLAGS=1000 to leave the OTPMK untouched.
++	  On a little endian SFP (LX2160A), the SRKH words printed by
++	  CST must be byte swapped.
++
++config BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROV_POVDD
++	bool "Program the fuses (POVDD enabled)"
++	help
++	  Build BL2 with POVDD_ENABLE=yes. Without this option, BL2
++	  only writes the SFP mirror registers (dry run) and no fuse
++	  is programmed.
++
++endif
++
+ endif
+diff --git a/boot/arm-trusted-firmware/arm-trusted-firmware.mk b/boot/arm-trusted-firmware/arm-trusted-firmware.mk
+index 2aaa7e3d19..1a44c3791b 100644
+--- a/boot/arm-trusted-firmware/arm-trusted-firmware.mk
++++ b/boot/arm-trusted-firmware/arm-trusted-firmware.mk
+@@ -219,7 +219,8 @@ define ARM_TRUSTED_FIRMWARE_BUILD_CMDS
+ endef
+ 
+ define ARM_TRUSTED_FIRMWARE_INSTALL_IMAGES_CMDS
+-	$(foreach f,$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES)), \
++	$(foreach f,$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_IMAGES)) \
++		$(ARM_TRUSTED_FIRMWARE_NXP_FUSE_IMAGES), \
+ 		cp -dpf $(ARM_TRUSTED_FIRMWARE_IMG_DIR)/$(f) $(BINARIES_DIR)/
+ 	)
+ 	$(ARM_TRUSTED_FIRMWARE_BL31_UBOOT_INSTALL)
+@@ -243,4 +244,24 @@ endif
+ 
+ endif
+ 
++ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROVISIONING_BOOT),y)
++ARM_TRUSTED_FIRMWARE_NXP_FUSE_INPUT_FILE = $(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROV_INPUT_FILE))
++ARM_TRUSTED_FIRMWARE_DEPENDENCIES += host-qoriq-cst
++
++define ARM_TRUSTED_FIRMWARE_NXP_GEN_FUSE_SCR
++	sed -e '/^OUTPUT_FUSE_FILENAME=/d' -e '$$a\' $(ARM_TRUSTED_FIRMWARE_NXP_FUSE_INPUT_FILE) > $(@D)/input_fuse_file
++	echo "OUTPUT_FUSE_FILENAME=fuse_scr.bin" >> $(@D)/input_fuse_file
++	cd $(@D) && $(HOST_DIR)/bin/cst/gen_fusescr input_fuse_file
++endef
++ARM_TRUSTED_FIRMWARE_PRE_BUILD_HOOKS += ARM_TRUSTED_FIRMWARE_NXP_GEN_FUSE_SCR
++ARM_TRUSTED_FIRMWARE_MAKE_OPTS += FUSE_PROG=1 LOG_LEVEL=40 FUSE_PROV_FILE=$(@D)/fuse_scr.bin
++ARM_TRUSTED_FIRMWARE_MAKE_TARGETS += fip_fuse
++ARM_TRUSTED_FIRMWARE_NXP_FUSE_IMAGES = fuse_fip.bin
++
++ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_NXP_FUSE_PROV_POVDD),y)
++ARM_TRUSTED_FIRMWARE_MAKE_OPTS += POVDD_ENABLE=yes
++endif
++
++endif
++
+ $(eval $(generic-package))
 -- 
 2.53.0
 
