@@ -2,71 +2,73 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EEE606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 09:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0331606A327
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 09:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HkpwasBG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lBhhyDDX
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=bN06nfK/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ya/8TDRz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C139E60866;
-	Thu, 10 Dec 2026 09:34:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8F77F60884;
+	Thu, 10 Dec 2026 09:35:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EQ2cTK6Wk7PX; Thu, 10 Dec 2026 09:34:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8E50460809
+ id f4ikKPN8JfMQ; Thu, 10 Dec 2026 09:35:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 939D26087E
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796895297;
-	b=EQRCEKiWV1VUtehW2Nh7qygZpTW1Xm3L1w3X41wmdLqRSEO/oSLcOLyaCLDNiPkB+5yW
-	 RdSWXWvjF0zawHLieyTpaoe87Qu4DbwMbXJQzZqaI0uApb9/GhcgrFoTECi3jj89grKkW
-	 Hu8MAo0gS2lDMeXXMPTL2bkzFfVh5AV6TK0mXY+7LHFUK9A0XbjIzY2rher6PA7fK0TcF
-	 TfoLMbJ6ps2As8pHNf2RcdwldpU6ZWJG+WgGJy7XBvy1Ybyhc/kbEehdB36UvU652zwa/
-	 eR2O5y3dNkSB4NgypE3HEp1TUiiMncZKZWAhqm5T1WOq/nIjcMECkTIwhvOL82IIfjQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796895302;
+	b=T7+BvEGjKGMSIlsVt33qsJaIMQt2k1VJH266KYn2cKEDJLVn2t2OMb5jDMwNF2wxIdrL
+	 3PLVF8dYotsCa03qa82gSX1tUXNT28eTS0dT/ruplnCr3zHW2UyPClRjO/vWlX5o3w8LX
+	 m1RXMoIh6YC7sygTl2fngal4CuzL7eCrN0uQioQLPHLpui4pw2W63kAqzmrVvHU8k7bTe
+	 irnV2MrjaiVSd2X7xOf/NHBGp97W3rFe4pPoIMnw1hC5sWrSL7mN8Ky3NCpcqr/2hcUPO
+	 kPAuSu4cwmdKN73JNFOyhAa7+TSWJFGHljx67ivukVzfHvPDnj4lM5vf0z3kPIMt21Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796895297;
+	c=relaxed/relaxed; t=1796895302;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=5PaeWrWZ6CYQo0QXvxm1pK1aRC2w8szHftRQwGjuwew=;
-	b=JWtTsojUI82ZErrfc2TY8UzJV8xt8Lf5lCChph8wseATZpLHatkRGnTRGAzhHml96qqH
-	 radAqU+j2zxSBs8QsDHrBtcl5mC2P+4u8PKE2WYHun07e4Ia23wNAUOUJW2UHeMoYQnN9
-	 6gp7uKFU3p+A/BjRIYIbQ0Sfry+aUIalufVlOvDm2j6l3dDs4OgB68+WbYZd//NHLS/AN
-	 PwHdocBWZWHVRqcSPSlo611sFEEt5ZvqUwKS3+6YsyGqgZk755aTPXVWWLb7HHCP1/E94
-	 9z7DbyJ1TMexDnDb4mjw+61auS0tcAy3xS3skIJhITtRA7RFNOsXFyS5QBuvlATC6Ew==
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=wMezhonDGLUFYzpbxEIoZSichHz7oiYPKBXI+ucVH2M=;
+	b=M3KquRLg5DqEiUXVCd3emOdchv9Na1BVjQAv5Y4/m/Y61S8GKAzfMxi0dvuAr5lJGnkr
+	 A1X+CQ7rj9GtS2DJqNUpkTc58GY8E2CSJQz1nyOjJ2NOQMpVXuakRaZtxBK97Jdm1Q545
+	 m6zCGvLv/uWGyZrgLGOdUm3XnfefNZo1Bg3G5qszemZTfknsT2djAvy6vnRmVwbTA2Sew
+	 RY1p7kZqLri/yHOrrNxHvkZe3bsdrZIgxqZ1KqC6qAt1IEzIwNbg/M09K2ADz00O3Pact
+	 2T8OCqGZo+oEiwFfi3nnd3XTbb9RH7OHGUvfGWO+PluPPr0wcgbYotVpmeme3t5qYmg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796895297;
-	bh=5PaeWrWZ6CYQo0QXvxm1pK1aRC2w8szHftRQwGjuwew=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=HkpwasBGijTknLfsE4gmxVKRdfvxvopHPNQvy59Iukt0+cEfQOhttZ8ZV0jwfd5mK
-	 qE4YGcD91nJOhIE9M8P/IKn/Pn06PkHerCEToTBuwjyEnvqoQdh//Ab3zhrnPi70z/
-	 YqUO8K2dLpKQ9xhsaAp8UbQTkG8CDPTEMKu4JkpX5UYdb3uIBMEVbWuZCFX4+ZFGf3
-	 64TIkBmJGuKbh8JiCU63BiLtUzMxTb1I6/D3E+saBnfj9AicMrKD17H0yzIwCQGkgt
-	 lUhi74nsGupVmaLn6NziIjInc7NC3UqKRc0dxCqddIz6T0E738JC4s9YFP7lm3e/3o
-	 4Tj2dqdFbOnUA==
+	s=default; t=1796895302;
+	bh=wMezhonDGLUFYzpbxEIoZSichHz7oiYPKBXI+ucVH2M=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=bN06nfK/2ezkOSa40wC6n6R3hfD/8s92CMFWC2SqR32vnd7wfaQAvUSF3OzHL94w+
+	 1vmUJGS037R79j8CujtN543KoOmNPTTD3gxWUa0HT7lRFH95BWY1teYsNrx20SGSbE
+	 ObTBlDe8o6Lb1CaHmcVo7ba0uGJRj1oX55Wq8VuoZpl9lmzhRJBH+rze8Qe8ttEtaR
+	 oct5pwqedBaWi4lJjyuPv9gr5kc2OZNLDl643eTIUfl9HAzkZ/WcddSl3Zbn6ijH2z
+	 9ES9zYawY8o91yGTpoaQcjzU3s4BvqjmdwlBqr36gFdaPkuj1UW1vCEOTl9J5wHweh
+	 kofELs3v0ws3Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8E50460809;
-	Thu, 10 Dec 2026 09:34:57 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id DA98236A
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 09:34:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 939D26087E;
+	Thu, 10 Dec 2026 09:35:02 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 08F5236A
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 09:34:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id D7B1481F60
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 09:34:55 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id EF31781F5C
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 09:34:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CM8_KMSCWARI for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 09:34:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BEAB481EF5
+ id 3lBDEx-Ag4R1 for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 09:34:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E03F681EF5
 Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip="2a00:1450:4864:20::329"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -74,68 +76,71 @@ Received-SPF: Pass (mailfrom) identity=mailfrom;
  envelope-from=francois.perrad.86@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=lBhhyDDX
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=ya/8TDRz
 Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
  [IPv6:2a00:1450:4864:20::329])
- by smtp1.osuosl.org (Postfix) with ESMTPS id BEAB481EF5
- for <buildroot@busybox.net>; Thu, 10 Dec 2026 09:34:54 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E03F681EF5
+ for <buildroot@busybox.net>; Thu, 10 Dec 2026 09:34:55 +0000 (UTC)
 Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bc1e2f1123so3921325e9.3
- for <buildroot@busybox.net>; Thu, 10 Dec 2026 01:34:54 -0800 (PST)
+ 5b1f17b1804b1-4bb666304fdso6283575e9.0
+ for <buildroot@busybox.net>; Thu, 10 Dec 2026 01:34:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796895292; x=1797500092; darn=busybox.net;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=f4ATXICirqQ5KZJFnF07c82MUq66/2MN5Ki9+6LQkhc=;
- b=lBhhyDDXlLxXJViHdbSpXo0X6eB7cwgjoincT867xhiVucd7WE+CbCCliVpQlR+OCp
- r7SiJPtTBPy24QpRaAHex/Vymqk/+t7v1TlW6v9poOhT5+Ntti25YamIgZyj9zQaWLRO
- RVDYy0y5iXRovs1z8FsWIzAQplzCiw1fphHdmhyHkkrvtURDDps8PExzaZPwsfVfv8io
- 8MVsbVJDJRvq2qpn4Uyb83wNNR6494B1P0UcTll3KZcbmqXPcHy1y0Zskcxpybu4JIU1
- H+gAEfPPEimb7Yh7PEQqRx81Xzb/5aAGCOvr0ZU2t+G1CWeklwExm/+htADHhp4SsjiM
- fADA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796895292; x=1797500092;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796895294; x=1797500094; darn=busybox.net;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=f4ATXICirqQ5KZJFnF07c82MUq66/2MN5Ki9+6LQkhc=;
- b=DQI8BG2RrBkQEcHRaOJ74k+J0dvgj1w8pme/izw8u1Ujp19yRTe9YR+9lsuGHMJ89t
- RPJ9Lf/s/L9JHxwVF6xisALUwlNZJSPJ4XBL6YIH2Q5ZbA+Gk2bOldV/NVrU6a96H7LE
- e4A2IFUvB5Ie7YU+wlZxTQzq6MnfTq3+b+9EBdd4WkLw42UCejHHuzvIl0wxQOun0sV3
- HYTTO2evN1gxsRjOiMHZWXjVQOVkEd/rocOm7HM1KjLy1Bf/uXbIKG0zC3xO0JEMJ922
- JUsip9ZsrVMGTN+5BAtOyFHN47hvTCbF43l5domIITKYd8MCdd5ML7gFS3ijl/tYm4ik
- 0FlA==
-X-Gm-Message-State: APuU4Z/gw9wh7XkVeNbznRzuwuGALQ3LgJHY0SnGp2V0fr6wNscWEo/Q
- X6hFsYBt3AhioxV0+qf5TD2Q6lLPlkXqL8fUCoOIUtRU0Jxb7G1Zk7trsoqpJQ==
-X-Gm-Gg: AZFdTZfeouXe+p7m9fXRNVhr2hqF1fxeBtuVfe6n+vSddG27j1Ur4RNC71bDw+OZgqK
- yEqw1g6edgvGimrzSOOhzydOLnnE/GtysO2/CtZOKFqcWjJkmgJhCI3hSivd607aSSAxYj69x3i
- RsBDhDD1CCV9JAsYRj/Mg2vBaXxZbPX/TymsMuc1TfypVTt0gAzAfYLT2rZ5+5S6xQYL5nn7XB4
- aq86plQExwOL5BAGPxzNbZPBtq5J4jkfD76xko/Tz0a7wHD74DuJpQ3uPByFM1Z+wxRPx11LAee
- OoRIonC3QeicNTx7A3FqExl/YSR379zVRYnqYN6TY5M4WiLU9rq9ysmgIq0HbiQnj9wxGH1Be1O
- G+FBF2ceHFsbt6gtxRzdl0prFUVQzRUCXuRtWHb8+V2Dv3etFLMsLanSQO++vwRGahre8WMYDqe
- eKRRAws2PpuB3VLaXgA6ZVY+u7fjS5xCkL8WQmlNoOqNMT6eU1VzyUUDNPDJ0c7esHHiowwVSxM
- iwc1+6yvY2UzfCerank3Rojr39wehhKNYUA7bJWpyl9Esh4mMGrlGO3Xd+UtRqtN8Ruw07FYgOM
- UKsu5x1ixDpKkVn5XIfyue5NcUvbTS3J4wvy0jz6ogktjS3Y7DyOkoKwanHwUlkGOn3AKaEHP03
- Gp5ejQBQi
-X-Received: by 2002:a05:600c:83c7:b0:4bc:1ec2:10a3 with SMTP id
- 5b1f17b1804b1-4bc1ec21176mr14606785e9.14.1796895292161; 
- Thu, 10 Dec 2026 01:34:52 -0800 (PST)
+ bh=cc63sjurl23G1a2WRAW9xUfz3HzetR8iLU/K+xnZbcc=;
+ b=ya/8TDRzimKHCXAwQbUIvN8zwh5pJ+0FuJHK0jlnwwC4Et2+U0Ye3A1PWZJP7PFb/C
+ 5grL+GJ+VzWvRnUDBjtEEMrFqQMH69WyyNGZW8q1loHGFAwNJOfoyk6Rb8wtk3ltuLYE
+ gEsg6t1KXtmRV+pCF5Kztipau2atZP8+ajssWVmqEhUy3LveRCkFEH1l7o0m2/JYGVq3
+ p4mMB3gl3sH8VinCp2IduHMxdqDm7u+Kj0nZHh8sWf5VX0ik2Wyv8BFS8Ytado2XSQ/p
+ Y2LbVdETZX61M0h1RuMHjHv0l/z9CaXfOMmc9M3JuWBft54ZbY62A1hLZiYzkcc7JfWX
+ jmFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796895294; x=1797500094;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=cc63sjurl23G1a2WRAW9xUfz3HzetR8iLU/K+xnZbcc=;
+ b=jUIIoQ2p5nY+ygMPFotRMkJTiGWOUoFlVRGcSLReORV4YmWy1hf0XDGeIZw+CWDxZp
+ /SPg3zXyfIYZv7FE596mG+JrDjtwX1PaJrlv4g3k8Aa/3Q8HsW14jqWpCCdsMkQvbXR8
+ fVxsfHyF1I8t8ktWj8xG9eX+wod/vbQVooG3RrreppKcXyvwWanQWG7lAmAxDf7UAseP
+ D9qsFFeDaxF/DtsHWtpU4g1ELzpbJ7xM9UqAzufZXZ+ua0+YZviN68w7zSP/WaOAbhEC
+ xFVvAZH8ROTHbqpxKwMaWMBqDl/UfeLnSikdwQbDSI1s8ilAFAjt4JoDH3WUeky0K3Zc
+ 4/5Q==
+X-Gm-Message-State: APuU4Z9CGmAgKDkHkq2Eh+r/g8CsrySWXeLYbdv1O9lJxQAnIdgAK0Nk
+ DXwPQVEjIsvEBsniJ2fml+ymzmBhHrkCMPOyYq/bYgYQC0Vu6ENoT33eR/gpkQ==
+X-Gm-Gg: AZFdTZeAOdcI6bleeks2egoIRXjEB0XEPLZpDe+HitIF5oeYKrI/qOQxoa0YMlx8Ve2
+ VRj+k9lJ2CNeIGbNYjQDgHiy48ntC7t+bWTj+5ncM1CtBQ+PeChvGHjknMQTtsmY3c9D83KjMDG
+ kvEfxfUCFuHUkPch1PV7bYJs522XHo42ZWFEZ6EckSpwmqU4NIauq1u1eJKgzn0tmj52353J7Xn
+ gwl8urWSfQjR5mqFOroC1Ao3TGw5JKkdV1sQgrDHh6Q7+rP66XjL1vNHreEvqZX4ZwD0s6YKTCK
+ nL+Uk/0IBktBCnMKzPn01FGojChpQxybs1cuJOTs3w1OWqldzOp4UaaLNwlDASmkDjbwHEm7TF0
+ mBJOrKzmIzQUUxo+9JQyzTplbkYt6qkhI6vAICVzAtGKySt08LkyJc9YmsqZrk2WrpvtMMAVfyU
+ tf+E0LwGcQyY8V2dZopdPub5fthalft5vsgnCD+8LVHUCdjOP8Oz6WkT7TIta7FkZztYTLaOJpA
+ Qc9O/eXSl9hf4acZp7d5EpqTKHDBowM2EkccNuTH8PTzxL0nm8wMSzYpO5fs2/vBNQbAnbZANhZ
+ rRw2/esQhjQWKP3yiSohPqqj92Q7oFhryCfA4dfzQ2XJt1QYqlg7yMufOo+88o3mj2ED8nZikqi
+ NJdMvmeQX
+X-Received: by 2002:a05:600c:46d4:b0:4a2:526b:d40f with SMTP id
+ 5b1f17b1804b1-4bc19d0b4fdmr39048095e9.0.1796895293736; 
+ Thu, 10 Dec 2026 01:34:53 -0800 (PST)
 Received: from vm-2404.. (216.186.66.37.rev.sfr.net. [37.66.186.216])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1b4d4c7fsm47315005e9.12.2026.12.10.01.34.51
+ 5b1f17b1804b1-4bc1b4d4c7fsm47315005e9.12.2026.12.10.01.34.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 01:34:51 -0800 (PST)
+ Thu, 10 Dec 2026 01:34:53 -0800 (PST)
 From: Francois Perrad <francois.perrad.86@gmail.com>
 To: buildroot@busybox.net
 Cc: Francois Perrad <francois.perrad.86@gmail.com>
-Date: Thu, 10 Dec 2026 10:34:35 +0100
-Message-ID: <20261210093442.2993-1-francois.perrad.86@gmail.com>
+Date: Thu, 10 Dec 2026 10:34:38 +0100
+Message-ID: <20261210093442.2993-4-francois.perrad.86@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210093442.2993-1-francois.perrad.86@gmail.com>
+References: <20261210093442.2993-1-francois.perrad.86@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 0/6] Lua 5.5
+Subject: [Buildroot] [PATCH 3/6] package/lua-lunix: add support for Lua 5.5
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -148,81 +153,59 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This serie adds the support of Lua 5.5 (with the version 5.5.1),
-and removes Lua 5.3 (2015 - 2020)
-
-Luarocks 3.13.0 is the only version which supports Lua 5.5
-
-At this time, most of softwares designed for 5.3 & 5.4 have been updated with a 5.5 support.
-lua-bit32 & lua-lunix need an additional patch.
-civetweb with 5.5 is mainstream, but not yet released.
-
-note: Lua 5.4 stay the default version
-
-Francois Perrad (6):
-  package/luarocks: bump to version 3.13.0
-  package/lua-bit32: add support for Lua 5.5
-  package/lua-lunix: add support for Lua 5.5
-  package/civetweb: bump to version
-    3309a6cac05335aa4371a0c3750b42fbe05d3cb4
-  package/lua: remove Lua 5.3
-  package/lua: add Lua 5.5
-
- Config.in.legacy                              |  9 +++
- ...kefile.in-lua-fix-build-with-Lua-5.1.patch | 44 ---------------
- ...w-in-directory-URI-slash-redirection.patch | 56 -------------------
- package/civetweb/Config.in                    |  2 +-
- package/civetweb/civetweb.hash                |  4 +-
- package/civetweb/civetweb.mk                  |  9 ++-
- package/domoticz/Config.in                    |  6 +-
- package/haproxy/haproxy.mk                    |  2 +-
- package/libinput/libinput.mk                  |  2 +-
- .../0001-allows-compat53-with-Lua-5.5.patch   | 31 ++++++++++
- .../lua-conciseserialization.mk               |  2 +-
- package/lua-flu/Config.in                     |  6 +-
- package/lua-lgdbm/Config.in                   |  6 +-
- .../0003-fixes-compilation-with-Lua-5.5.patch | 32 +++++++++++
- package/lua-messagepack/lua-messagepack.mk    |  2 +-
- package/lua-mqtt/Config.in                    |  6 +-
- package/lua-sdl2/Config.in                    |  6 +-
- package/lua-sdl2/lua-sdl2.mk                  |  2 -
- package/lua/5.3.6/0003-linenoise.patch        | 23 --------
- package/lua/5.3.6/lua.hash                    |  6 --
- .../lua/{5.3.6 => 5.5.1}/0001-root-path.patch |  8 +--
- .../0002-shared-libs-for-lua.patch            | 16 +++---
- package/lua/5.5.1/0003-linenoise.patch        | 24 ++++++++
- package/lua/5.5.1/lua.hash                    |  5 ++
- package/lua/Config.in                         | 13 +++--
- package/lua/lua.mk                            | 17 +++---
- package/luainterpreter/Config.in              |  6 +-
- package/luarocks/buildroot.lua                |  2 +-
- package/luarocks/luarocks.hash                |  2 +-
- package/luarocks/luarocks.mk                  |  2 +-
- package/pkg-luarocks.mk                       |  8 +--
- package/weston/Config.in                      |  4 +-
- package/wireplumber/Config.in                 |  6 +-
- package/wireshark/wireshark.mk                |  2 +-
- .../testing/tests/package/test_lua_sdl2.py    |  2 +-
- 35 files changed, 170 insertions(+), 203 deletions(-)
- delete mode 100644 package/civetweb/0001-resources-Makefile.in-lua-fix-build-with-Lua-5.1.patch
- delete mode 100644 package/civetweb/0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch
- create mode 100644 package/lua-bit32/0001-allows-compat53-with-Lua-5.5.patch
+Signed-off-by: Francois Perrad <francois.perrad.86@gmail.com>
+---
+ .../0003-fixes-compilation-with-Lua-5.5.patch | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
  create mode 100644 package/lua-lunix/0003-fixes-compilation-with-Lua-5.5.patch
- delete mode 100644 package/lua/5.3.6/0003-linenoise.patch
- delete mode 100644 package/lua/5.3.6/lua.hash
- rename package/lua/{5.3.6 => 5.5.1}/0001-root-path.patch (89%)
- rename package/lua/{5.3.6 => 5.5.1}/0002-shared-libs-for-lua.patch (82%)
- create mode 100644 package/lua/5.5.1/0003-linenoise.patch
- create mode 100644 package/lua/5.5.1/lua.hash
 
+diff --git a/package/lua-lunix/0003-fixes-compilation-with-Lua-5.5.patch b/package/lua-lunix/0003-fixes-compilation-with-Lua-5.5.patch
+new file mode 100644
+index 000000000..fb6a84738
+--- /dev/null
++++ b/package/lua-lunix/0003-fixes-compilation-with-Lua-5.5.patch
+@@ -0,0 +1,32 @@
++From: Francois Perrad <francois.perrad@gadz.org>
++Date: Wed, 9 Sep 2026 19:03:27 +0200
++Subject: [PATCH] fixes compilation with Lua 5.5
++
++luaL_checkint & luaL_optint are unconditionally available in Lua 5.1 & 5.2.
++Starting with Lua 5.3, LUA_COMPAT_APIINTCAST is needed.
++
++LUA_COMPAT_APIINTCAST is implied by LUA_COMPAT_5_2 & LUA_COMPAT_5_3, which become useless.
++
++Upstream: https://github.com/wahern/lunix/pull/24
++Signed-off-by: Francois Perrad <francois.perrad.86@gmail.com>
++---
++ src/unix.c | 3 +--
++ 1 file changed, 1 insertion(+), 2 deletions(-)
++
++diff --git a/lunix-rel-20220331/src/unix.c b/lunix-rel-20220331/src/unix.c
++index 2e0d77a..d5ced29 100644
++--- a/lunix-rel-20220331/src/unix.c
+++++ b/lunix-rel-20220331/src/unix.c
++@@ -54,8 +54,7 @@
++ #include <poll.h>         /* struct pollfd poll(2) */
++ #include <regex.h>        /* REG_* regex_t regcomp(3) regerror(3) regexec(3) regfree(3) */
++ 
++-#define LUA_COMPAT_5_2 1
++-#define LUA_COMPAT_5_3 1
+++#define LUA_COMPAT_APIINTCASTS
++ #include <lua.h>
++ #include <lualib.h>
++ #include <lauxlib.h>
++-- 
++2.43.0
++
 -- 
 2.43.0
 
