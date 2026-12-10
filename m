@@ -2,112 +2,110 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 930B3606A68A
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 18:11:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A42C606A325
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 18:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Isi7NVGu;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=P+2BDZx/
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=U1g5Xhem;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=brTq4gzA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6E88540CAD;
-	Thu, 10 Dec 2026 18:11:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CA65040B40;
+	Thu, 10 Dec 2026 18:33:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2u2dEIydIeLX; Thu, 10 Dec 2026 18:11:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 28B2940CB0
+ id ej5mdbApSS2g; Thu, 10 Dec 2026 18:33:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5AB6140ADB
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796926310;
-	b=L20MAz2Zz5Ms1D8cnZ+60lxVsE/JmYs+hGSwil/UcpyBzjnZ52Bvn0DOsGCXURakxhcv
-	 XHhgKAZtXqhqBp32vwLrFqZZ70a45n+/JoivKWdNjViPvi3CM+sYB1R7PYcwbFcUzF2kQ
-	 WJL2FMxSWJb2QORCHGifa7ytaWCLOqhuDjTZ37MlqPhQo49NdASb05POi3HZbxXkstmtY
-	 QqBJSulv1qeGRATsPIcsZJwQH5kTomIWaGEdsDggoLEFWUOytvllPxRifeuF61NQdlMHq
-	 mnf+JMmX9/sqdnTI4styNmdktnbDy7/WvgAy4SgWwzl7V7SVaScogw6RYhfWLvWn/sw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796927616;
+	b=Aq8pGF3WBokwRRF1WZ13tVuXt3L0/yo9dxds7hAuVP3cP0Y42yWy7dTZJS04eUhSFMr7
+	 RyYKKTd2ECs0NBS0ixh7pYavCR02OhI3JVWXii6fEsZ6rJC4Bq159Uj4e3HBeXyezzwOe
+	 yeddTD0L3jJuALKxU5tneD7gqDiKoESa6/vcovzmTaPrzetGHLO+fk3Wmppq/tYiAJF6q
+	 YMXf5Qlckm56xisz0DreLrwY1xtTDvOnKJva8wyE44l8taMngjwwXzAS7Vgw9HSe9WRza
+	 QlorStLAd7zsxFL5XDougrm3a1ZnQHZSaBFDnFqzBT2PnAaTNNvOdjeLNhWFYTQHKrw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796926310;
+	c=relaxed/relaxed; t=1796927616;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=XznhkNozV767RcGy/Tfi5jfzXkjRZzwzFKOqQzdyezM=;
-	b=Rt1VL8Q5GcB0KmVc5rgmwwDdcq9TBkzjZmO68iJG89fF8lupguSpZZkf0iVFzLgkXqPF
-	 oSmiXgnERncBMEk00ByIa3H+47gU4Ou8/tL5CYsDvouUXjttpA43k69J3FT62AJYtDWFk
-	 66u2929fsp9HmX+iOwhW8bCDpA302aZYdKyTuwYU5wKJmgOu2kL3n0APBNdgwaAwZOXCq
-	 vmFTt4U0e2fse/S67ELwY8JgnwZXvmV5XW3YXf+o/x/73kgRVVRPHfXjWAIY5Ek0GaLWZ
-	 VQJ6VTwH+fWYxjcZ/zK/iPtobHV4e59P2SRCt/MrH8I+BZd8D58ctP4kH9wp8aIAD8w==
+	bh=IXFVOyjlJHIjQott0T5j5+xEfRksRtFc76ISU1gVEhk=;
+	b=g5b/NSiHZY+5ihzhqy2P20Qdc93BBrTQn0MJMMy3CEiQ9rk8cvHZSOrscsboM02Z/KeE
+	 iVcsu/NmFSa0xCuMqapAwop7t+dAsI3sIQv008YcR5o5gJALN4T6He3OToG/RxNZwvwWg
+	 4CwZ4tAbmwdoGEIESnxZp9IOOUT7UcuQlTxPAePN042boJkXJJHhsuZYkYSAQ64m83YPS
+	 QsbgkGKYo9Z6Rwtkp8TRD9bhGD9PbhI+McNezzU9/x/fUv6hk1f8uTy0CrDUGJJikwzmY
+	 O07UAnJXGm49qIOhm9GhZ72twHL/rEFSBdbHFT4XVRQrHKhK+Go4TyyKnS6a9Sv93DA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796926310;
-	bh=XznhkNozV767RcGy/Tfi5jfzXkjRZzwzFKOqQzdyezM=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1796927616;
+	bh=IXFVOyjlJHIjQott0T5j5+xEfRksRtFc76ISU1gVEhk=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Isi7NVGuhRajMT5rAKNQAGOF0DdZfjLJ2Fj5EqCIocwEjV/G15DaSxEPD37xrzKNV
-	 Pm9mcorKnTiJevFPEfTFgH9LxNNIRoc1JOkq7TyDCtKxXmOI+s8MOIEyXykJGOz/Eq
-	 edM99pFQHSCazFNbBxaAbpQ/UmAD8TmqUQc5MLkzHP0XWCXHpWFeDzJmr3JWxazExv
-	 tRmypSLnjfSR9oGZ/1UoKeXYYLnPkNII3vZM74K+vL2YpJojYLlnk8nSzKq5MATtaD
-	 XGVRtgtZS8r6iB2/J8TV2AVoT8qMLKxv9880kTLKSAmyLHhonrES6sPlvaJAgeA9XH
-	 TcghkReVpRTDQ==
+	b=U1g5XhemCCDVHmG81Bx3CVgyKKE+m54f+k2SDailGtS9w6KXuYmLyhw2Q2L8GGi/M
+	 wtbzk0s0FKOsbqxS1ezl0B8RStMUdTAZEotixOcVDTCJEYeS5IJyBqlr0kwu1gG3F6
+	 ru3kSc2ZOBRV4r2kVu1NTHDGLwtuy6XslhzAOg3iJOJdpWAhmZQIvoRaJDgrsKz2zC
+	 jZeWn/SEapwredlC4OQXtCtOtSiU3NZPoLFTxUnUwvd4vksZLjKv3+sAnnubx0CvSi
+	 jEtkwGy89Hz2xRm4Im/WL/cGZptr8FMQZcFQFE+E2z+8aCO8lZs1bCJ3mUHBb9qoEf
+	 3j/hVhgpIVUOA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 28B2940CB0;
-	Thu, 10 Dec 2026 18:11:50 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 240C0426
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 18:11:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5AB6140ADB;
+	Thu, 10 Dec 2026 18:33:36 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 006D536A
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 18:33:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 15CA2820B3
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 18:11:48 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id CD2BC60671
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 18:33:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yQT6Hhcf0xTj for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 18:11:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 649AA820A8
-Authentication-Results: smtp1.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kwlZBK9JxdOQ for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 18:33:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BE1B06066C
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.155.132
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.132;
  helo=smtpdh18-1.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=P+2BDZx/
+ header.s=a1 header.b=brTq4gzA
 Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 649AA820A8
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 18:11:45 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id BE1B06066C
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 18:33:30 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id bicIxCSprFYYXbicIx5VTF; Thu, 10 Dec 2026 19:11:42 +0100
+ id bixLxCdIrFYYXbixLx5aiF; Thu, 10 Dec 2026 19:33:27 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796926302; bh=8fzf3H0E9RGSRlqSpJ67Gl605zXy74LQcJd5BfIDak0=;
+ t=1796927607; bh=QYhruv+L/QPwaxbFAMNOyAbnVWACojLduPyiDfdDXn4=;
  h=From:To:Subject:Date:MIME-Version;
- b=P+2BDZx/Zq9WZIegMOc7vWhG9Q7PfmnLjM4a5P/8/DHdH/NAK1/S5nbRRZiNkokZ8
- Y3T0SaWhbWoW3Q8zUyz27sJD/sqEAUCs3LEJ+RQVCk/uiU+B5fXx9LBQHa338a4kMo
- fMjkTBTikNDO56UV5AA3v5O9hQQvg0JsJqs4kfVFOfHZQguhuHR3QVAVWvNzoMgGAO
- 7cojdH9JSSAsGZHOFG4TKR1V1Fq7E1uY6Gx8OHKTQq37AWx3Sp34LUt/ppQVurQWem
- DwyruKD3B9gZ2O2u3/vhz09spv9YjGfpZk5PIvtNxrkhKpQ4lFjhZUL3RvzErkhOby
- WrwVsr4Lbx2Qg==
+ b=brTq4gzAgDJYRh+WgIn9D0KyRasf8IAXi6x4NkpwUTSQRrPlvwnyH1XXBzr71M7hA
+ 3v1+pSFdeTmGk4MFDqPIoNCgvr0QHFif7QpqsEMCI9q/Pe43GyQ6Cmf3I+C97yNMRl
+ vTRB2C1qSPWNdZh4CAtZ1dCLC6Vae89UJJ/PyJIV5VecY4zPwI9eMoLh7JZ2EmlLap
+ t0fOVkzNgERAwT4ufSrniNd+jZJwlqHql5KRkE89GzZkUF3Pt4Qak/zhIiyKU/+NZf
+ 4jZVYJ6Eyn4X2vUOEQIhcOvxOa8HMnHa9LVZN50fCIWH/87EuRsDMwcud5PrBVrd1L
+ r/uGWA0EWl6qw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Waldemar Brodkorb <wbx@openadk.org>
-Cc: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 19:11:42 +0100
-Message-ID: <20261210181142.2394129-1-giulio.benetti@benettiengineering.com>
+To: buildroot@buildroot.org
+Date: Thu, 10 Dec 2026 19:33:27 +0100
+Message-ID: <20261210183327.3851618-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <aNDd1PYIeu8rK5Yl@waldemar-brodkorb.de>
-References: <aNDd1PYIeu8rK5Yl@waldemar-brodkorb.de>
+In-Reply-To: <20250404095000.2957868-1-br015@umbiko.net>
+References: <20250404095000.2957868-1-br015@umbiko.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfFVpco/uatl34tY0GREYfYouLSP3z2c3HlcLqhRUoBvluLmVTkPE/LdruM8/7mTlh7jvq17rTrWbHjWO4PP6Ds3LPHvtfQ2b5F1POF6x0Db7naSFoQBf
- 4JFn/NQ0rphmnoCisq0KVgsRjW5u3i8R4+DqRMQ6lQkX1n41UTViCCcWSxFZ7bt8eyn81uXDZp1DWwrHQhiSjK9hJWi8ELgRf2q2QkRtemQh5CwnfkB3sx5K
- 2p6LfLDb1cMmOh1U/jny/g==
-Subject: Re: [Buildroot] [PATCH] package/x11r7/xserver_xorg-server: fix
- runtime problem when libgbm is in use
+X-CMAE-Envelope: MS4xfJtsEK9+3xhpqepPflZOaRhmmVSWuN67BDD9ZW67qK6kyOQMQXgbW3LJrptBICML3UyhPhf3R+411aeBAgb1aBVZMFt9xQ4l2wgiwLEVpHvboKw3yoIX
+ wG8haQ5gAKDZgJ4Kg4rJqerqpRpgAvZgGNfEjsvK/xpRuE6DuD0aWQoV3NZ0WV6DiCFXYmkbxepsewAgeFUv2gqVCSlo96f5cPMLg2TaMktrWB1FPKWbaGSy
+Subject: [Buildroot] [PATCH v2] package/libgcrypt: fix static build with
+ LibreSSL
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,61 +118,76 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Waldemar,
+From: Andreas Ziegler <br015@umbiko.net>
 
-On 22/09/25, Waldemar Brodkorb wrote:
-> -modesetting_drv_la_LIBADD = $(UDEV_LIBS) $(DRM_LIBS)
-> +modesetting_drv_la_LIBADD = $(UDEV_LIBS) $(DRM_LIBS) $(GBM_LIBS)
+Since LibreSSL 3.8.x, its libcrypto defines global sha3_update() and
+sha3_final() functions in crypto/sha/sha3.c. libgcrypt has global
+functions with the same names in random/jitterentropy-sha3.c, which it
+builds into rndjent.o for its jitter entropy source. rndjent.c defines
+JENT_PRIVATE_COMPILE to make the jitterentropy functions static, but
+the sha3 ones don't use that marker and still leak into libgcrypt.a.
 
-The fix looks right to me. I checked xorg-server 21.1.24 (current
-master): the autotools Makefile.am is unchanged, while upstream's own
-meson build already has gbm_dep in the modesetting driver's
-dependencies. So only the autotools build, which we use, misses it.
+With BR2_STATIC_LIBS=y, a package linking both libraries, like mpd with
+qobuz support, then fails:
 
-I've build-tested it on current master in the Buildroot CI docker
-image: x86_64 glibc, modular Xorg, mesa3d (softpipe, EGL, GLX, GBM) and
-libepoxy, so xserver is configured with --enable-glamor.
+  rndjent.c:(.text+0x3186): multiple definition of `sha3_update'
+  rndjent.c:(.text+0x32fd): multiple definition of `sha3_final'
 
-- master: modesetting_drv.so references 12 undefined gbm_* symbols,
-  but its NEEDED list is only libm.so.6 and libc.so.6, and Xorg itself
-  does not link libgbm either, hence the undefined symbol at runtime
-- with your patch: autoreconf works, the build passes, and
-  modesetting_drv.so gets NEEDED libgbm.so.1
+Disable libgcrypt's jitter entropy source in that case, so these
+functions are not built at all. libgcrypt's RNG still gets its entropy
+from getrandom(), and LibreSSL stays selectable.
 
-> +Upstream: N/A (closed gitlab)
+Fixes: https://autobuild.buildroot.org/results/ea5621b044c14aad51384cf164695e026dfc2586
+Fixes: 21eca49ed5 ("package/libressl: bump to version 3.8.2")
 
-The xserver gitlab is not closed, and issue #1378 is still open. Please
-submit it as a merge request against the 21.1 branch and point
-Upstream: to it, or at least link the issue:
+Signed-off-by: Andreas Ziegler <br015@umbiko.net>
+[Giulio: changed patch approach by building libgcrypt without the jitter
+ entropy source]
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+I've reworked the patch myself since address br015@umbiko.net keeps
+bouncing.
 
-  Upstream: https://gitlab.freedesktop.org/xorg/xserver/-/issues/1378
+Changes v1 -> v2 (Giulio Benetti):
+- instead of preventing the selection of LibreSSL, build libgcrypt
+  without its jitter entropy source when LibreSSL is used in a static
+  build, as suggested in the v1 review
+- subject changed accordingly (v1 was "package/openssl: static build
+  w/ libgcrypt: prevent selection of libressl"):
+  https://patchwork.buildroot.org/project/buildroot/patch/20250404095000.2957868-1-br015@umbiko.net/
 
-Also please regenerate the patch with a plain "[PATCH]" subject:
-"[PATCH 274/274]" comes from your local branch.
+ package/libgcrypt/libgcrypt.mk | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-> +	select BR2_PACKAGE_XFONT_FONT_UTIL
+diff --git a/package/libgcrypt/libgcrypt.mk b/package/libgcrypt/libgcrypt.mk
+index a49897fd4f..1fe3e0326c 100644
+--- a/package/libgcrypt/libgcrypt.mk
++++ b/package/libgcrypt/libgcrypt.mk
+@@ -32,6 +32,13 @@ ifeq ($(BR2_ARM_INSTRUCTIONS_THUMB),y)
+ LIBGCRYPT_CONF_ENV += CFLAGS="$(TARGET_CFLAGS) -marm"
+ endif
+ 
++# libgcrypt's jitter entropy code and LibreSSL both define global
++# sha3_update() and sha3_final(), which clash when both are linked
++# statically
++ifeq ($(BR2_STATIC_LIBS)$(BR2_PACKAGE_LIBRESSL),yy)
++LIBGCRYPT_CONF_OPTS += --disable-jent-support
++endif
++
+ HOST_LIBGCRYPT_DEPENDENCIES = host-libgpg-error
+ HOST_LIBGCRYPT_CONF_OPTS = \
+ 	--disable-tests \
+-- 
+2.47.3
 
-This is already selected through BR2_PACKAGE_XFONT_FONT_ALIAS, which
-xserver selects. It does no harm, but please add a comment saying it is
-needed for autoreconf (XORG_FONT_MACROS_VERSION in configure.ac).
-Same for the xfont_font-util dependency in the .mk.
-
-Finally, the commit log should say which configuration triggers it:
-glamor enabled together with libgbm, as on qemu_x86_64 with mesa3d.
-
-With the Upstream: tag and commit log fixed:
-
-Tested-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-
-Best regards,
-Giulio
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
