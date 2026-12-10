@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7C8606A32F
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 22:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBD0606A330
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gJCzd9S3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J7R4E2XV
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Kd8tLmiF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ffh3QRpc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 666BA40DDD;
-	Thu, 10 Dec 2026 22:39:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 56C1340E18;
+	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fs4ArMpgDRg2; Thu, 10 Dec 2026 22:39:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6CECE40D8D
+ id 3r8_euiEGKNC; Thu, 10 Dec 2026 22:39:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 362EF40DFC
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796942369;
-	b=W2jJCbTotJ2Mh/eB1EMUmb5lFCTDLXfvFmbcH+UXDoHrspcLq6x4NyqqN8PmxP2y9sLm
-	 T6PiLwTaUOS+mhsLTeWKJn+RoCBz532HEtyRTHJSZTZLllcGkKbvDmHbj7HJ5ujOI2iCp
-	 zXM0lM/MCyrrjt43iYdMBXTxj+7aYoRChgKBHx5feEhMkoJJlf4tMm3G177GOpyH0KPku
-	 iOMC5FOEEh3bsaSRcsiU47fhLvwhbSBcwYJrjjjwmh3gKPtKb5/ShX0B5A49TcKcq5qLm
-	 K3VHnS/q1yiBo2pHK2s/qNB0tB/0zVIjXcVbYJAC2MPLF2Q9dc6x2QnqV4dhobFu79A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796942371;
+	b=fxcFPnIhN9K/8u/aBabgh0mT78/opEHqiim2eQshZVyO4miQsfnVct7+KAyMDoIGm9Vc
+	 KY4cf18vacH00atIMIbBxbuRYU4Iy5w4FqWDuCRatUFHA1BYt/u99WWhIy545W90w2NW7
+	 TXOnke6AlIcFJ8ZOERJylr7QgfD59HERXtgR2jtlAg+ub/D3PDUAy75scqjrtq7CAkBoh
+	 Bv7ufO3Z2t9TYY1GIKM2UqK3VsVcz0ecgEKD06ZYEw8plht0u5BELPeyW1tmJHS3CtYqO
+	 tFzSxV75jjAz+UDLCJhqtZreiCmDEiH578cLUA24xW9Ng7+gLPuEP9gJEN0q5CgsGbw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796942369;
+	c=relaxed/relaxed; t=1796942371;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,111 +32,111 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=LjcFG7+wDNKCLg2gLHN57ZZJrMo1KQfjDgcNm/bcl+c=;
-	b=E7PdVgscl51EHPu9xznCafjNu5mTDq+xPjmDgLGltbgfgd0vy/hhAmRW9P62Mj4AQ9cU
-	 /6GWmQv/YgF8D30JjuBJy8+LCZDJ4UFQAHEwIkWnia9oC87P55SVgsN6IKb9SKQa3BDXa
-	 5fGci27RQMyTOWo7B5dmw4LLEQnufUKKIvovp9nW32W7MZtEYoUkXQS5lvsbKGjJ0zP4t
-	 jOcoX0K+tJ4OCV7uFit+KaQWa8DZ0sYkLUbhT3xtEyOxbEATyAdqIujoK6dg+s8m9mGEy
-	 xny85sKYVyRpdjNWeuLIQsOPuO/FZlWnhtnKfe/fruvLDcI3jPq7Tam9nlzaxp01yEA==
+	bh=WqzkPFwuvoClvqiyn8QD5we3PmtC5lMfNgEV1krzLus=;
+	b=pUkZ8CovyqoI71YfjSAn/FXuJ+n4zvsvnmdbOlCv2TxrLAOkTwdDuLurpolg3YU5OUd0
+	 6NARKvDTX4f9Pxu/BslZTNoUzFt03IfDrxeLso8GhDDW9FsJMwQLcQbydFP0S8bKSsg1a
+	 rV2uMRT6I+Jmht665tdMdONTIshOmWstPKtLTC325jdqU5q5H+mQSofH5ayPE+hyN8Fnt
+	 B4X2TqyugMapV2URx2xkCIT8W758g4iAR9sdodSxKuHJwtfaf2u7yDxLqmsu1b2hyg+Hi
+	 N97o79ClpiAcAya62wGcioBnHngac3P1+Udufda/vDxjeD8C4YzPOI7D8UaeMzrPJaQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796942369;
-	bh=LjcFG7+wDNKCLg2gLHN57ZZJrMo1KQfjDgcNm/bcl+c=;
+	s=default; t=1796942371;
+	bh=WqzkPFwuvoClvqiyn8QD5we3PmtC5lMfNgEV1krzLus=;
 	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=gJCzd9S31TcbVvDRv2h4gLHaPzB4Ajblf0+4a6GVBESNGbi3QSRKw2lqia17Kup/F
-	 IUcf09ZusrgOGYqc17koMt6zb30ej/h01kr/SrBFwC80Rs3GDwfMtdh4UnDqQ9Rj+X
-	 uoYZP87DbIGVQ1ImCBOhPE5EFYIG9b1xnm91UyC3YTKeZE1A3M4rMrOzqymm0Adk/B
-	 Uynx5mH4f4Uz+4MiR/QeCi19gQOYWFTHev3g1KYFzVXLs5psVAPIWJ6dlOWXZoUFN/
-	 ge5qzAmTNJeR4TeO/+re9XLLHttFnCeyhYXXiGLVM/VCzZKAoaNSYaZPUZ++oag9fj
-	 3OQUcOlGOaKeg==
+	b=Kd8tLmiFD8TdzzFJnNVoD/9SC9rfFYnlEj2a9vRvn3ecb8jK390YidO9/IWem1HtW
+	 KHsIwI4TCzPgUBQsOIleqMDG5Re/Nw3k/6mM7SN4QI3zALgVQ4rXe3RBwmKZbc7Zqk
+	 rW09lsnDzu2adtJkhpkl09OlgYE8+qIca4fNyN/2x6pSHooFtuAl7fcYAOTBrKNzg0
+	 zDDg3GGIu90EtAT3U3yZDusNOQO4PcBF/yNCoiBuRLdC1XIqPGNxV6SJfZkQQGpOU4
+	 aJd/2oux+4lsr04k83Z+p8watIkoeTxmShSePg2d7skAeaA8T6UoCWiWs8co5h/MpV
+	 /lwkPJ3wj3fwg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6CECE40D8D;
-	Thu, 10 Dec 2026 22:39:29 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id ECE1AD3
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 22:39:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 362EF40DFC;
+	Thu, 10 Dec 2026 22:39:31 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8B53F778
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 22:39:24 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id DEECD40662
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 22:39:22 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7D7628204B
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 22:39:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Frg6sYkxgCC4 for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 22:39:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org ED80640658
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::330"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XzK2qs6UyHIG for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 22:39:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 391968203C
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::330; helo=mail-ot1-x330.google.com;
+ client-ip=2607:f8b0:4864:20::32e; helo=mail-ot1-x32e.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=J7R4E2XV
-Received: from mail-ot1-x330.google.com (mail-ot1-x330.google.com
- [IPv6:2607:f8b0:4864:20::330])
- by smtp2.osuosl.org (Postfix) with ESMTPS id ED80640658
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 22:39:21 +0000 (UTC)
-Received: by mail-ot1-x330.google.com with SMTP id
- 46e09a7af769-862b98b2e47so186775a34.2
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:39:21 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=ffh3QRpc
+Received: from mail-ot1-x32e.google.com (mail-ot1-x32e.google.com
+ [IPv6:2607:f8b0:4864:20::32e])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 391968203C
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 22:39:23 +0000 (UTC)
+Received: by mail-ot1-x32e.google.com with SMTP id
+ 46e09a7af769-8643d4fae53so180078a34.2
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:39:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796942361; x=1797547161; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1796942362; x=1797547162; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=xZ6X89ZyjVIvQPBrh5X6CWERO2jNH5S51QJy3Rh9jRw=;
- b=J7R4E2XVd69CxFS4J65Zz7iNstiiCwJjfo7KEKCo2/7eDrSRDHf+O+JBpJ9xndH+45
- iQJjVxhIE+HyEfYCp5aNZzo1FEMGXuPvZKXKR8k4UFjxzdKT5l6RWkughsiJ9zvVUeRP
- pI7tsT7HhzlIzGWQxNSilvfm0l0yxlNqIm8Q8jSwmnLmab03Bb8MCnU32tyWQrTUw3s2
- CWg7uS0kWrRGWkRttLiDK7ShLfrz/QT87xT6fBOefcqR4h5dVCyr/VZrOEtEfQYnYw+q
- G9tQ9BA9v5GwuFXeN3Ieqppk01gJBE11GUw1mCkFwKwsKSmYfLDmx9mpmjuscKNzFoDr
- sL/g==
+ bh=nE4TleQr2eMMMRhnhywd04iskpjdVTw/25pFseBDNwg=;
+ b=ffh3QRpcA3qOl1jw/1tKg/ukp3JyrQR6Df5rvsj/aeT8lePEsUErNjGaL2/gneofO8
+ NMGl0lQF8Om5KuI42g0eAb6nMIRein8sjDkur6eRLpnJPlZbNBWlrHuMTdwudAycDL20
+ o4QRV58SAJy84Bw/TBYtLpJ+HUiUi3YP/H8n6R5En0mCnijjymglOiiuI+u1gOC3iBPi
+ na3SeZveuoFu/gve5B/HM5N0utlOGXErIJpV+7lSElmNInr04NNJKOMN92SstViv18IO
+ +/fvyOxizWJgwMa3g4tvNhuyqeU15aXguHLpzIJme5XudxM50KYnOIQQkSGtowyVKiJn
+ aqag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796942361; x=1797547161;
+ d=1e100.net; s=20260707; t=1796942362; x=1797547162;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xZ6X89ZyjVIvQPBrh5X6CWERO2jNH5S51QJy3Rh9jRw=;
- b=mqpFO992F6S3muhCIz7Il2L/wG4RHbe3nRRXI247cAV9hhsLwLFDoJJn0ny3xWExRI
- kSFr1+LsVc/7p9Q6pT2ig9SSwgwnVSwyfeXbgtKgFmliR+M+0zwVD9K2SRYPv/JMIhCv
- J7f1Z9Hpgc+37E9zwUI3tAznrKLfm3XaPTbr3Vh3ejIPyTmt4A5aY00/F2X713GkZjj9
- tJ8AytQewBQXso5YOnxvMeD9XnUHV6739rKfvBAl2w4KVRwud6TI+U4jHTNEjfiYAbPw
- mwDZ73cGYxFzTIRKfEizY0hYWPpX19+QUGmn/jHPqdZgYAfWQfDj4splzuZUBTH98cMS
- MjjQ==
-X-Gm-Message-State: APuU4Z+RZOzu8+TQSECbyCFeKKRiOw8gt6UVVJxN2OKS8DyBbN7JRQQE
- R5y3t4TMYwBvgMEru+1YPdn/BmljXFH/5EYJLwDWjaON5SZYgs8/I8E348CGYa5rj68=
-X-Gm-Gg: AZFdTZe231mYJPYHTJtw0MTohj2WUrHujJBdz6tshbvhAehGTg35pNY9kxZ1qd5UEvr
- ztNA57xZC3hhu1u5zENa4fUCMkpMPcWZxi6lD8yY/u77cjA913VzG+3md4Z0K3hP9eCkpp3p+ai
- ab/DqF2lL9tL7QijhxqzSmBXxITjPgtkNP1DYViti6c+BmFPX+eecYXFpJ25axiCWibQ2ew/LAz
- 6geAnuJ4RFcfJsYDJT8k555oa4FVyFP2NaNh3DxJ24TVNY/qhIo21ps7RKu3gcp6wVu71ll4Bwx
- G/xuN8sQhHDjjOf/NY3Mpxlx5IK0+deIaVutCS81jGBHto50OUFmrLR20PYPBiDw1pq1g6fd2BM
- daJjnhsMqo2GvKEZ93ivgJfEjfXn7uaJvvvNZ3LGe+ZOEaDJ0QEBLmCzRAM/84sWrGoK6SQ+YTn
- IEvOjlx/RfdyiybVewvc11WTlc6rcwZX+BKtLgYHdbrVF1AE2tv7E892Fz7Ax0OlGxsH8wLyshs
- KAsFjNpM6UUW8djk3PuYte+wSyvq3H+UpB/vWnGw+Pog3vzIRHazlcjlLq8Jp7MvMBghRU++zue
- tLOPODuFR/g/bunUD7A/midJzphd2IRDPtZ2KNcOhnYqK6AbiS4UaflIC1ilNAUGrUzgM30K8tr
- lS+PiQ4kOsmjUhUuJanlbMzisdmsg31q7AR83a+L6Ox4uBqDH5rY7aC2z//m+icmINTGSrnCwye
- EycR/o4WnU1mW/k45AOWV7ePJWGjiMUR59kLGFDNL9Ty2YOzHShlwsq8Eady370305ZyJNDnnQ/
- g0PBp38TYQfpIq2+eh2d9tkrg==
-X-Received: by 2002:a05:6830:4ac5:b0:862:a48e:24d2 with SMTP id
- 46e09a7af769-8645bfb7334mr1064582a34.15.1796942360834; 
- Thu, 10 Dec 2026 14:39:20 -0800 (PST)
+ bh=nE4TleQr2eMMMRhnhywd04iskpjdVTw/25pFseBDNwg=;
+ b=0KP+gEwAbYb12VGwLF6rA1kq2YnsipA/TfuP3wwrsi8w6QOAXSTSoN3Ii2JC/fzQde
+ F3MSl0U2O9K1AKd39Q8W7mITW0+BlDus8Qkn894YbqhP9AuuGkHKbAFtiWgzvn5ijfAd
+ Y0KssQxpqZbq5ZXliRDSJyrgqDlAEpW2+sCIoLrUZh/fz/gbGfVe66pe0N9lq6MlPK1X
+ R47BqT1XF+rUlHZOJ6o4fahwPrTLHsE9t4q9cuF3vCafN8sJiyHgm2Pa+bPgcWzV696P
+ rPNuXWbQgYGrpHumTWziq2OTNFKqb4oWGf2mZW2bILbfGbyA9sd29sbj0MPoUxIUm30G
+ ku+A==
+X-Gm-Message-State: APuU4Z8PUb2D7HlGiNVKiffKSHAtun7hE244ObXSvosjBPkdiCRAlQvl
+ P6pXO4KWAKAQgLVuZ/AcAYK2HAf7vzm30SX0SQpNenKE4fdi6obW4cy6llMkHVEKeIs=
+X-Gm-Gg: AZFdTZc0Mh2FcIVgaV/C6rg3asX1F1OFLEWm/KiW8nbInF+nGZrfNp4yWncx+qCXTAz
+ c0GT04Oh5uDJjwecJIN0WgxBpMpTXyHpSa3ICwCN/2epdaZv1P1x3t+wfyVhFiODRCo6T70NVkH
+ KbEg3Dqwmpmk45ZhhARP/lSYVif3i49ISoyHOC9gkXShvRqKZkDg0XHOJeVTKBcWqOC+dFYGA+K
+ pgHUrKTwXQ8m5gXw04v9rRZt+TzAdTnB9H0G+KpY3gNIr80/vRbiKE5u4KU0DwRunSqRAEDWdkh
+ rXPVOQlTeAsgwj6//Nhh7Vh9ke9DyG33zk7M34j4YiiytFD9MzjdmpK675lG3Cz2cilTmVZgBqW
+ QkOObYq7dCq9mCsB1cgQq99LHSFZWnlaS+eFetZhIcpG0sCUx4Ir6WOdsdvyn3/UpuKIv/iyduC
+ EW09HMWYBIvyQE1zogGifkMUuhu7RUaD4P8bYRGq8Col38Y40LTLQVeFYmtR/yWLVtGor5u0dZx
+ DF8M9wvXQh8Ad70hsegnhMGky0C759+i6h6sZDJXOpSwDgYA9/p4FHL5iBBimOUQ/Wu5Ze4Q7fD
+ 8+8CKGPidp3tYw4Y+njRZaf3VamZrG0IxgTQHybSzNM4x042BAw59p/KE8QvYVGMqymVxbqFnCP
+ XDRD8ZN/tGzJM7emQSJ9fnssIUhLka6QsrKo2ENlt9thYte2EQnQMohKlEMATqlWiTMXnpCONOQ
+ fxDwO4K5jC+h31jNLdL29d/dtstzFhJh6fJ8lMrn2tLuZknI+9CijGSWyLHv46HgfIUNVdqb+JL
+ np9C1XHOc1QVInNVrvTowLc
+X-Received: by 2002:a05:6830:2705:b0:7fa:ab72:9e01 with SMTP id
+ 46e09a7af769-8645bf8b08fmr1120033a34.25.1796942362272; 
+ Thu, 10 Dec 2026 14:39:22 -0800 (PST)
 Received: from james-x399.tailafd1a.ts.net (174-29-20-82.hlrn.qwest.net.
  [174.29.20.82]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8645db296basm216157a34.13.2026.12.10.14.39.20
+ 46e09a7af769-8645db296basm216157a34.13.2026.12.10.14.39.21
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 14:39:20 -0800 (PST)
+ Thu, 10 Dec 2026 14:39:22 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
 To: buildroot@buildroot.org
-Date: Thu, 10 Dec 2026 15:37:40 -0700
-Message-ID: <20261210223840.3536640-26-james.hilliard1@gmail.com>
+Date: Thu, 10 Dec 2026 15:37:41 -0700
+Message-ID: <20261210223840.3536640-27-james.hilliard1@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/python-pysnmp: bump to version 7.1.35
+Subject: [Buildroot] [PATCH] package/python-pyspnego: bump to version 0.13.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,45 +153,46 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,TVD_SPACE_RATIO,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- package/python-pysnmp/python-pysnmp.hash | 4 ++--
- package/python-pysnmp/python-pysnmp.mk   | 4 ++--
+ package/python-pyspnego/python-pyspnego.hash | 4 ++--
+ package/python-pyspnego/python-pyspnego.mk   | 4 ++--
  2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/package/python-pysnmp/python-pysnmp.hash b/package/python-pysnmp/python-pysnmp.hash
-index d9adf57b37..dca890c55a 100644
---- a/package/python-pysnmp/python-pysnmp.hash
-+++ b/package/python-pysnmp/python-pysnmp.hash
+diff --git a/package/python-pyspnego/python-pyspnego.hash b/package/python-pyspnego/python-pyspnego.hash
+index 59eefc5d28..a3ea4ab480 100644
+--- a/package/python-pyspnego/python-pyspnego.hash
++++ b/package/python-pyspnego/python-pyspnego.hash
 @@ -1,5 +1,5 @@
- # md5, sha256 from https://pypi.org/pypi/pysnmp/json
--md5  d655bd4fbb19c466cd0cf59fc5bc57ef  pysnmp-7.1.34.tar.gz
--sha256  611396f52c4f38aa13597da57195078a6a09dfd1d86ca776d1fa0ef65c1475a5  pysnmp-7.1.34.tar.gz
-+md5  b7a9b2b3aa4763de27a383ef5244f398  pysnmp-7.1.35.tar.gz
-+sha256  e45beab8c1951ca60863d55cafc7ecb40efbfdbbf196b30d4ac483d20fac490e  pysnmp-7.1.35.tar.gz
+ # md5, sha256 from https://pypi.org/pypi/pyspnego/json
+-md5  119c0aed13eeeeba75debc0e1d54929e  pyspnego-0.12.4.tar.gz
+-sha256  acb314d6ca5c9ce87994b1eebbe2d8b687e0d564f9d650b306afb4c8f9c2ffd5  pyspnego-0.12.4.tar.gz
++md5  7c608e6a19d323768871e61b15434c86  pyspnego-0.13.0.tar.gz
++sha256  3ceefba404f1e861d0bc5b1c4ab650a02d05c74fddcdc260d424eabf2e351ffa  pyspnego-0.13.0.tar.gz
  # Locally computed sha256 checksums
- sha256  aadf5d3f4d90a949f05e2c185b783b877efbf625874992c361f70a536bed83ee  LICENSE.rst
-diff --git a/package/python-pysnmp/python-pysnmp.mk b/package/python-pysnmp/python-pysnmp.mk
-index 8b7f347c79..45d487e07a 100644
---- a/package/python-pysnmp/python-pysnmp.mk
-+++ b/package/python-pysnmp/python-pysnmp.mk
+ sha256  286517c93031c343f809f64b38563a783614b762e1367242af6cdd4107335471  LICENSE
+diff --git a/package/python-pyspnego/python-pyspnego.mk b/package/python-pyspnego/python-pyspnego.mk
+index 3264eb26d9..ab53e1cd37 100644
+--- a/package/python-pyspnego/python-pyspnego.mk
++++ b/package/python-pyspnego/python-pyspnego.mk
 @@ -4,9 +4,9 @@
  #
  ################################################################################
  
--PYTHON_PYSNMP_VERSION = 7.1.34
-+PYTHON_PYSNMP_VERSION = 7.1.35
- PYTHON_PYSNMP_SOURCE = pysnmp-$(PYTHON_PYSNMP_VERSION).tar.gz
--PYTHON_PYSNMP_SITE = https://files.pythonhosted.org/packages/42/03/d9ae0f66fb66080557cd3e49319000c09740c4933bc793f70eed93b4d082
-+PYTHON_PYSNMP_SITE = https://files.pythonhosted.org/packages/b4/6b/67853a484a42210033d7521fb8580c69373efac61d4f7f37cdbfd7f1556c
- PYTHON_PYSNMP_SETUP_TYPE = flit
- PYTHON_PYSNMP_LICENSE = BSD-2-Clause
- PYTHON_PYSNMP_LICENSE_FILES = LICENSE.rst
+-PYTHON_PYSPNEGO_VERSION = 0.12.4
++PYTHON_PYSPNEGO_VERSION = 0.13.0
+ PYTHON_PYSPNEGO_SOURCE = pyspnego-$(PYTHON_PYSPNEGO_VERSION).tar.gz
+-PYTHON_PYSPNEGO_SITE = https://files.pythonhosted.org/packages/4b/58/d7c9cfdf1394a8b4d85ac488888814b28d26c4bd732191bd4169687cbfdd
++PYTHON_PYSPNEGO_SITE = https://files.pythonhosted.org/packages/3c/4c/c4ff977e02029edc19632674b83a0ca34309984a32cb105f3e85847e0dad
+ PYTHON_PYSPNEGO_SETUP_TYPE = setuptools
+ PYTHON_PYSPNEGO_LICENSE = MIT
+ PYTHON_PYSPNEGO_LICENSE_FILES = LICENSE
 -- 
 2.53.0
 
