@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB51C606A32D
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 14:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B042606A682
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 14:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=eNNwehWN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=XOIQ5hnf
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XieyUPMk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=VaQERQGZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id ABC7C608BB;
-	Thu, 10 Dec 2026 14:08:59 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 16E9E81E54;
+	Thu, 10 Dec 2026 14:09:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n8RiG4VyOlSX; Thu, 10 Dec 2026 14:08:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A028A608CB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796911738;
-	b=iJqtE6i0bXxYL66zMcXEkjH8DDK4rO4aN8DPSLI7s40mbZIbhP2T27aO8cqvzPQGpmEn
-	 1itlLK/L/q81agBaow0WzEY8WU/41aRLRbvFjLlGX8xsRGTbXmILiP9oUOYU9tqpJXDrK
-	 Fmwu2uM7Kv/D+d7G6YRuZTb3G/ghYyEZIdoZt8kDFwTInvkTxVJjvQslt5P8IpRT8ZSub
-	 hSHeRbKHo1AGO7bavNaPvns0lHu146GqriQT06SRQ0NbCeQEiSAZC2U7ZO00TA9ejaZoa
-	 4k6TzElIa9Z7r6xWjqX0d1q4o3WCBwOFLcw/78NbvVW+iwMJfMWx5qGJqJcVM/fuusw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JeUjE-onN6vO; Thu, 10 Dec 2026 14:09:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1E89881EC4
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796911750;
+	b=Ra1CVi3TQ2ghkyePYSc9C0hHnwAluTJGnteB6s+hYdwKyLXitq0flXQuNwgXzmDP9gub
+	 7uvvlIFH2szfcpi/uVDryr3yAKcK+RZ9ryPO/MtYXlsm7lraLkcTROPtGEqngXb+sK8Mu
+	 i2ZVrysZv9GDS37EzyFB6lWBLBdU866aU1jj/2q2OXRO8aQlesxqn66EzDRgA94FG5+Ke
+	 xmEcamB79KA7hP3NRInsqO17zIQanag44dcQDGe+HLtbJQ7lT0gn8PBP8w1M4yQYYivPQ
+	 hwDS7XGFAKHbpZbk42aaTlhTH22Og44XyaYJL2f51MMth6nBP1/kBqu4RcJViYkW49g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796911738;
+	c=relaxed/relaxed; t=1796911750;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,41 +32,41 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=xvR/k/iKeDbhtjj2XQu0cRa7MFt4ZF+1eU65u+efRco=;
-	b=F7I/skYFhXCpkF+M60JWpsEI6DmjF+jygWJBU6M7RUFONQPjJnDvj0McW8oDSTQ9dtKJ
-	 RiJ6sNIpqnayWPwhR8krC72KUgnOmO294K+XN0ME8DmFv18HTtg/094oCpfMCsN2Yfkld
-	 0dt6kBa5ZHQyFyfm6cOCLAkTjPlTw9dvV3K1x5pvOpuu26JmSOwSwvNR1713Rcheb8E+w
-	 VRiWO66NU3Zx9QHFAaVHJNun1+Y4vUBfXJ3uLnPoPZSSXv+zAf1uzoDupIGZ3hXIjWjV0
-	 NT6bu7n9cjsFnUujD+p/8uuzLoFYQX1uwyl0FrD0JTEvkQCYo+XO+YhfFdXwaQNKeIg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=vJ+O+sJTDpkZtZ6JoTxjozpW04By9jcnRvNJ+WWLqxA=;
+	b=UOiQXY9BsH1yUq2b8rrotgk/2rPZ2AhC2fnV/TTrEK3cz6YrmWCe3iU8JsaInG/TP2Ad
+	 ga6urdReE0WIhyjE1nu1SagW0G3WZtusnfTrKk57DsC7V2HITzbkpE50M25nxca2c6IMn
+	 RukzBvdq40Nuff6cAg/1AjITIbKRino+qMVmZGHrwkXPGWwC4Heo59dExqY7ZeCsWKdIq
+	 j+3Yu8txEbhNIvhqbj85IU/0W2Zb7Ga/V05P+xy8BLJ7P9BzbC+Rj/w/xmQLDtsY0RnHs
+	 dzfpnXwxfSKRewXKcbfK+3xdnf9ctIRPq9Q1Gwj+ThvpFh85ohInF77t2l2fHN8Iw4w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796911738;
-	bh=xvR/k/iKeDbhtjj2XQu0cRa7MFt4ZF+1eU65u+efRco=;
+	s=default; t=1796911750;
+	bh=vJ+O+sJTDpkZtZ6JoTxjozpW04By9jcnRvNJ+WWLqxA=;
 	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=eNNwehWNaJo7gyet6At+CIg08zi2KnXkEvsgTIMAgT5QqArtb996jihyRe4oPFjR8
-	 Z65YlB9G1VVqzel+iGWEKYck/Y6X1+w/nFR+uDZvZjsr8i/yN9AdVRj0iUyw6vHHSy
-	 yaanQ8yOXVP5pKk+FhQHDt9CKiCpJ/LdPvQnK4KKr9QAl3GUJOsTkH+84B08JDgD1C
-	 t7E3F6kWpGc+3c5tqlQnUVqcgEFRfsWx2Evrm4OO3NGnlnX3V0S5V1Bds1CMao95GJ
-	 kC5XEz+wJ7B3P6S6C0NVOCDkPLlwQ+bRMmN5MBUNVwKoY31IZcLCJTNOP9igR0VjBz
-	 RsakzSJ+OqjuA==
+	b=XieyUPMk7bfla/2DrSfZcZGf74r5AkYtutYFIkhvz00AgtozE/UlXS+L/XMb+CIr1
+	 G92QFwoGh7ka9v4zmrZ6BO6PkZH/T+ryLhLxQ2vW0xg/s8k6zZ9/2LO7H3AkJ4ubIr
+	 WMhfqbWT5p+X0R9XOVsXUVgfFOIyKkYZPi5T9hXV/kYokS6Bchv4TP9Y68fY3whqlj
+	 GW4Fbl246HpT96bHPJsudkU4tEvexF7KrpE1o+Ap73zZx7Mn3hXY7DsOFZcHs2I2UG
+	 sT38q+/w9e/Fq+6ol1pLXbXWDwPRhLA8lxx2fqNlGNazP3sp8cLmrN/bPafEkgzoGD
+	 XBff/3cTQTZEg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A028A608CB;
-	Thu, 10 Dec 2026 14:08:58 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1E89881EC4;
+	Thu, 10 Dec 2026 14:09:10 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 214A8325
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:08:51 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 3DBD02FF
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:09:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 12FE340B38
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:08:51 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 3B54F40B38
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:09:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hAEIYLs-fZAG for <buildroot@buildroot.org>;
- Thu, 10 Dec 2026 14:08:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CD5CF40B06
+ id RH1TaTFGb1aD for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 14:09:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 222BC40B06
 Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.117
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
@@ -74,39 +74,38 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=XOIQ5hnf
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=VaQERQGZ
 Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
- by smtp4.osuosl.org (Postfix) with ESMTPS id CD5CF40B06
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:08:47 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 222BC40B06
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 14:09:06 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id bepBxcoWR6VShbepBxX6ga; Thu, 10 Dec 2026 15:08:45 +0100
+ id bepWxcoo96VShbepWxX6t7; Thu, 10 Dec 2026 15:09:06 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1796911725; bh=cpKdrQW2wYleYiFp8YeHuk+5i1hvt08wIv9LDDDJmvw=;
+ t=1796911746; bh=7P1N+SJDqe/x9rSvMu8nBGclz/vvs9nwVungzKA95yQ=;
  h=From:To:Subject:Date:MIME-Version;
- b=XOIQ5hnf3bILpxiIVyspQZwIg9tPDN+w89IIchvTG7E0EALIFp3FvEy2vom7R8Gwe
- CBqS1BNfRc1YN13Mis447uzjv7xLEMgSrNQOo8I6degcxv/Ip7xTU3p3pkRjqnq4OK
- 2Nu/Ml3UdigsshfcATughCnlRcuHbIREHUOm89ppQYGuTWO7D5kYTYj/h325eSL18K
- lzbZDaTrGpJUjugY9k2af9x5U/DveU5qcd22drdsUrj+Sn31nakG+RDDqYtu3QO5pb
- 3ilpL6Q4rrN/6VX9WkG97hFGOd9JOoQokjp/pCwQ7Uko3lBM9oBoi4oEESDigeovNx
- IOMokAHJpFySQ==
+ b=VaQERQGZe6wiqOtR9SkyofjDzz+70qAM43ZvtWCjTMm13f/LL0Sgyo5yK2K2Zqk3t
+ LtlF147s2gUad9RwEVgrXL/rzGN45lAPQRs15m35LGg/uQmy0sCwGIIN3/MoM+rbb5
+ nFENnK4rwaWb4/venTiuF8/u9/xzUA9e6NdUzcOqy6EIcr5AE0r0cQH/Ae3vfQniYg
+ 69S1yFXSnC7h9DJRqPpT+pKxXD/YGySoaRLiEWAlERLZCoou/yaj3E0JsbbrtF4nqY
+ 8Z/L7szeO+anjzXWGper1dPYpyOfLMgjpfkuoHNQAE9IK0qgqwbmp+JuhkJkCyVpvF
+ PLLqohlxfxb5A==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: paul.elder@ideasonboard.com, buildroot@bubu1.eu,
+Cc: stefan.hager@ginzinger.com,
  Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Thu, 10 Dec 2026 15:08:44 +0100
-Message-ID: <20261210140845.1421817-1-giulio.benetti@benettiengineering.com>
+Date: Thu, 10 Dec 2026 15:09:06 +0100
+Message-ID: <20261210140906.1422235-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfN/lFeQDycdp35Oy9Ll0gnpvq3lJyTj6BE+H5Mz2ofSoA54+u1oLt4n0iG2XKfb69Jz320a2nTff6OhQT92HJiAhym5/B5q3VOgdsGUuRG/f3zN+5XUP
- lYNQS2khsgP6Xxrtf0nC9v9Oc9cNOFw16oZyxW1/7ryznvFQsnku1CQZxmJaRvDnqtzVPjGF4XTUyvvHHmUSwVR3+13kkge21fIX0HTRa/XfkObhxJm4E9B1
- kG6nExUt4FmmtV3gnLGAQiemPtvAfsim5fwnocHYh+q7EWZRswo5ZRRxvpDja661DKaFpgLdj0ZEhZUmguEsonIDCRNbFcmGliiENypqTT2xZT+4fGMz7eke
- uW2MwZ7d
-Subject: [Buildroot] [PATCH v3 1/2] package/raw2rgbpnm: fix build on 32-bit
- architectures
+X-CMAE-Envelope: MS4xfIqYadfXiy+kl0GdwY1hDJjjjp8nftN7+CN/s6MWJ7omvk/zM1UnaiXMDdA4ratj40hm6ducg/RPXVyFTsrCrMowJvL8ekjBa1Htr8FsGi0MIc8B9cmx
+ cyOXB2sFg3dvqWNfVPSuMGFO/RNkqyEz0VRCqVsAXmviygM0NuQeTtHr+6U2v0gzx0LtUZqbWsrgE+vUUiN2YowBiZVlU5LzxfCJIZKggBLVmLcKAh7IyBGK
+ wEmq5Di/wdDGeI9mOTy40JWm7jPCxzNYtVJ96vyBvtM+nxHVp2nyMQIeEds+B/d2J4ClS6LkIiFcPcOt/TpTHA==
+Subject: [Buildroot] [PATCH v2] package/cpuinfo: fix build with uClibc-ng
+ and static libraries
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,108 +118,114 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-raw2rgbpnm enables the werror meson option by default, and on 32-bit
-architectures, where long and unsigned int have the same size, the
-comparisons between the long file_size and unsigned int values trigger
--Wsign-compare:
+uClibc-ng does not install <dlfcn.h> when it is built without shared
+library support, so the build fails on ARM:
 
-../raw2rgbpnm.c:173:36: error: comparison of integer expressions of different signedness: 'unsigned int' and 'long int' [-Werror=sign-compare]
-../raw2rgbpnm.c:185:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
+src/arm/linux/hwcap.c:4:10: fatal error: dlfcn.h: No such file or directory
 
-Add a patch, submitted upstream, that checks the file size against
-UINT_MAX right after ftell() and stores it in an unsigned int, so that
-all the comparisons are between unsigned values.
+This header is only needed on Android, so add a patch only including it
+there, in the library and in the auxv-dump tool.
 
-Fixes: 218a6b7a7440 ("package/raw2rgbpnm: new package")
+The latest upstream commit has the same issue.
+
+Fixes: ea1cc1af55db ("package/cpuinfo: new package")
 Fixes:
-https://autobuild.buildroot.org/results/800/8008fbc421bee58be3e180b118710be2c0fe1f3a/
-https://autobuild.buildroot.org/results/f1f/f1f070bc5ac72d8b0f2ed403273635b7459a9ae5/
+https://autobuild.buildroot.org/results/220/2200863a67b0883589a4ffbdffe6e9f290b894dc
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
-V2->V3:
-* add Fixes: tag pointing to the commit that introduced the issue
-
 V1->V2:
-* fix the sign-compare warnings upstream and backport the patch instead
-  of disabling -Werror, as suggested by Marcus Hoffmann
+* add Fixes: tag pointing to the commit that introduced the issue
 ---
- ...compare-warnings-on-32-bit-platforms.patch | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 package/raw2rgbpnm/0001-Fix-sign-compare-warnings-on-32-bit-platforms.patch
+ .../0001-Only-use-dlfcn.h-on-Android.patch    | 70 +++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 package/cpuinfo/0001-Only-use-dlfcn.h-on-Android.patch
 
-diff --git a/package/raw2rgbpnm/0001-Fix-sign-compare-warnings-on-32-bit-platforms.patch b/package/raw2rgbpnm/0001-Fix-sign-compare-warnings-on-32-bit-platforms.patch
+diff --git a/package/cpuinfo/0001-Only-use-dlfcn.h-on-Android.patch b/package/cpuinfo/0001-Only-use-dlfcn.h-on-Android.patch
 new file mode 100644
-index 0000000000..3cf05456d4
+index 0000000000..e5850cbb6e
 --- /dev/null
-+++ b/package/raw2rgbpnm/0001-Fix-sign-compare-warnings-on-32-bit-platforms.patch
-@@ -0,0 +1,58 @@
-+From 2a0acfeac7df4f0e4d19ef8f852b2bba20f84efb Mon Sep 17 00:00:00 2001
++++ b/package/cpuinfo/0001-Only-use-dlfcn.h-on-Android.patch
+@@ -0,0 +1,70 @@
++From 6a3d2d3f16ddc74a6368bc6175037f7f975e7870 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Sun, 6 Dec 2026 17:42:21 +0100
-+Subject: [PATCH] Fix sign-compare warnings on 32-bit platforms
++Date: Wed, 9 Dec 2026 21:31:37 +0100
++Subject: [PATCH] Only use dlfcn.h on Android
 +
-+On 32-bit platforms long and unsigned int have the same size, so
-+comparing the long file_size with an unsigned int value triggers
-+-Wsign-compare, which breaks the build as werror is enabled by default:
++<dlfcn.h> is only needed for dlopen() and dlsym() on Android, where
++getauxval() may not be available. Some C libraries do not provide it
++when they are built without shared library support, such as uClibc-ng,
++so the build fails with:
 +
-+raw2rgbpnm.c:173:36: error: comparison of integer expressions of different signedness: 'unsigned int' and 'long int' [-Werror=sign-compare]
-+raw2rgbpnm.c:185:23: error: comparison of integer expressions of different signedness: 'long int' and 'unsigned int' [-Werror=sign-compare]
++src/arm/linux/hwcap.c:4:10: fatal error: dlfcn.h: No such file or directory
++tools/auxv-dump.c:4:10: fatal error: dlfcn.h: No such file or directory
 +
-+Check the value returned by ftell() against UINT_MAX right after
-+getting it, and store it in an unsigned int variable, so that the later
-+comparisons are between unsigned values and the casts can be dropped.
++Only include it on Android, and make auxv-dump call getauxval()
++directly elsewhere, as hwcap.c already does.
 +
-+Assisted-By: Claude Opus 5.5
-+Upstream: https://lore.kernel.org/linux-media/20261206164303.1570127-1-giulio.benetti@benettiengineering.com/
++Upstream: https://github.com/pytorch/cpuinfo/pull/470
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ raw2rgbpnm.c | 13 +++++++------
-+ 1 file changed, 7 insertions(+), 6 deletions(-)
++ src/arm/linux/hwcap.c | 2 ++
++ tools/auxv-dump.c     | 6 ++++++
++ 2 files changed, 8 insertions(+)
 +
-+diff --git a/raw2rgbpnm.c b/raw2rgbpnm.c
-+index 0c71be3..fcff6a0 100644
-+--- a/raw2rgbpnm.c
-++++ b/raw2rgbpnm.c
-+@@ -159,8 +159,11 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
-+ 	if (!f) error("fopen failed");
-+ 	int r = fseek(f, 0, SEEK_END);
-+ 	if (r!=0) error("fseek");
-+-	long file_size = ftell(f);
-+-	if (file_size==-1) error("ftell");
-++	long size = ftell(f);
-++	if (size==-1) error("ftell");
-++	if ((unsigned long)size > UINT_MAX)
-++		error("too large file");
-++	unsigned int file_size = size;
-+ 	r = fseek(f, 0, SEEK_SET);
-+ 	if (r!=0) error("fseek");
++diff --git a/src/arm/linux/hwcap.c b/src/arm/linux/hwcap.c
++index 7f7b4df..084b1ef 100644
++--- a/src/arm/linux/hwcap.c
+++++ b/src/arm/linux/hwcap.c
++@@ -1,7 +1,9 @@
++ #include <limits.h>
++ #include <string.h>
 + 
-+@@ -182,11 +185,9 @@ static unsigned char *read_raw_data(char *filename, unsigned int *width,
-+ 	if (!line_length || UINT_MAX / line_length < *height ||
-+ 	    line_length < *width * bpp / 8)
-+ 		error("stride %u is bad", line_length);
-+-	if (file_size > UINT_MAX)
-+-		error("too large file");
-+-	if ((unsigned int)file_size < line_length * *height)
-++	if (file_size < line_length * *height)
-+ 		error("out of input data");
-+-	if ((unsigned int)file_size > line_length * *height)
-++	if (file_size > line_length * *height)
-+ 		printf("warning: too large image file\n");
-+ 	if (file_size % *height == 0) {
-+ 		padding = file_size / *height - line_length;
-+-- 
-+2.47.3
-+
+++#if defined(__ANDROID__)
++ #include <dlfcn.h>
+++#endif
++ #include <elf.h>
++ #include <errno.h>
++ #include <fcntl.h>
++diff --git a/tools/auxv-dump.c b/tools/auxv-dump.c
++index a7773dc..50faaa6 100644
++--- a/tools/auxv-dump.c
+++++ b/tools/auxv-dump.c
++@@ -1,15 +1,20 @@
++ #include <stdio.h>
++ #include <stdlib.h>
++ 
+++#if defined(__ANDROID__)
++ #include <dlfcn.h>
+++#endif
++ #include <errno.h>
++ #include <sys/auxv.h>
++ 
++ #include <cpuinfo.h>
++ 
+++#if defined(__ANDROID__)
++ typedef unsigned long (*getauxval_function_t)(unsigned long);
+++#endif
++ 
++ int main(int argc, char** argv) {
+++#if defined(__ANDROID__)
++ 	void* libc = dlopen("libc.so", RTLD_NOW);
++ 	if (libc == NULL) {
++ 		fprintf(stderr, "Error: failed to load libc.so: %s\n", dlerror());
++@@ -21,6 +26,7 @@ int main(int argc, char** argv) {
++ 		fprintf(stderr, "Error: failed to locate getauxval in libc.so: %s", dlerror());
++ 		exit(EXIT_FAILURE);
++ 	}
+++#endif
++ 
++ 	printf("AT_HWCAP = 0x%08lX\n", getauxval(AT_HWCAP));
++ #if CPUINFO_ARCH_ARM
 -- 
 2.47.3
 
