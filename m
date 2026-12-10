@@ -1,94 +1,98 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C80606A6A8
-	for <buildroot@archiver.kernel.org>; Wed,  9 Dec 2026 23:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11023606A323
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 01:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PTJhGkrk
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IsN8Hnwk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1193E6126E;
-	Wed,  9 Dec 2026 23:51:28 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 21EB940C12;
+	Thu, 10 Dec 2026 01:02:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rU4VxbKVahEA; Wed,  9 Dec 2026 23:51:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 064EC61266
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796860286;
-	b=UV52pSWEURU0tWbSjD+QutI6nvkp1Q1E7G5gPAys9J4BAkcVolxRRjy0RoaeSr6dXvMU
-	 /QlWIasxEy2Kct2LAt+1XDfdPg5Q7Uae0ljN9ak5i3YYdmDql7t5hNHgyU51N2BFprUjq
-	 vB1mZm6R02sp3rzx9L5VVt0QdL/lZbNDfWATr0/AJX8HhdlUCmHD7GyyfC8FrRaBgSm2+
-	 OzxtI+gXz5HzDqm9TXxshneQMf59WPVwizVGIX3PtFFXY/IH8WqJiiZsZEBysH9+iieAm
-	 9EZolkPHeLR7+wBauyNdFVuaIB61DkT+npvlvYp8YzoCtsB6M6tKXplQJ6oEHCgnRwA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wBJoq7i5aBVt; Thu, 10 Dec 2026 01:02:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A120E40C09
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796864548;
+	b=IDA/CKorNArZwxundHwXr1r2y6kJ4SiGdUsGcqGF02GHCG+A3bVV0wotYLD2CG8men0n
+	 HifUdQFViwKuUDSiJ17FALMTHxiykLM/3xkmCRWRFSlBjI28Uc9Wqrtz9ejIRLQ096fp5
+	 GnTDu6ZriJ/PldHNgPvcUWaHljXK60gX6fmHXi9/u8TzacvqwiN/BeZZhwOYJWnyTyUg9
+	 f3l7e8WFBjNXbFPPfn995121G4VmxZXPAcWFk8D9brhgOjWDw5kdZd5AVn2JoH75N8PLX
+	 QM357j83Ynnrc3VPHbk2CnBjIQxdZaAWzZIDW3LhyIyKvbY+BeeY5de8sM3zsYuXoag==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796860286;
+	c=relaxed/relaxed; t=1796864548;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:References:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
 	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
 	 Errors-To:Sender;
-	bh=6WIESMwT+V0HCSbCvOGeEphGLi95vFjxNiihepGbgqY=;
-	b=eROOtndwCLCfBA/RhFndDB8jOIMp8gM4cjCab5H93KnvzimDwp6NNkuDN6ld0m1Br0X+
-	 lYhsbqTE9oeTmpAFfDGVk3sO61f9h/I8VtOHHThU/54oIo9ZfTH+/WF3JmsYISiD3Lmwd
-	 cboM6FP6oWeuAMPj1ZW5EmrIiomFnje1aPJd10LNr6ROBKg/ZSzC2r6HPsMiQ17Jj9rVd
-	 zkVfAolcXPN2Cof17SOYpve0Q0t3/DQaBgjQMjqIgTmrmn9FH6RmMqWOo4JmVx7cDITL4
-	 SnL6Tzn12TtYcnlGQL+D5Pxd6zeXoZvptoe4CnStHWTjpt/UDL6huCSu4J6LzMfzIQQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=JUjU4r6QijBHTXPyGr0ENYHricsTbEd2G4YhqU8Evgc=;
+	b=FMZO4SRO73XFJ3yhYsENt3ZPY4diBDw0mutp306UMoUtT1t3ydbm4v7r9lthWjLAl6hv
+	 hL+fp54rJcgZS1xSJl6QbYk+oq7PeogmITzY1bC2CuH+13U7KII4zgPGdVtlb9+le1E0J
+	 EYZhZ7yVrGfwjXtq2UrtLAAeTthw87F3GWZOUEiOeiPLWsJIDytsp4kZRdsrCpWHqRC5d
+	 chOrY4fj5I8qchNHLPDGbiLaKvEBTn7Ows9+ZRfi9OVSJwuGSNlUSWJRiLJE6/vSj0awN
+	 VuvSA43Bw6CiNWNvqKU/ptPd13skryJZ7LxHV/2GPk9kX3YvnNP+8ehSVK3k9y9rkqg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796860286;
-	bh=6WIESMwT+V0HCSbCvOGeEphGLi95vFjxNiihepGbgqY=;
-	h=Date:To:References:In-Reply-To:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
-	 From;
-	b=PTJhGkrks5odjtvSSVon6xXFxZGE9dn/C9iq1Kv9VfLvpMVXjHH1zbxnTd8HjqPqY
-	 HR/gX6sYBbrRlrQqfvU0j3fxIdh9Y7pTe64qXvBOFioIdnIJqAo+Ywjyu+kTCmEm2m
-	 VvdWY5ZkCzo6UrKqKs0oojaSng2lObLBz4dHtj3GkH1ciB7DcyR9MQ7Pk7CjBCbzjC
-	 8WGGyS769GMpXad0JwzOuhldPTcfHRdRx3CNf8zh+/eestrvUi6p56KPJJcHzzv5su
-	 5B0kdUBYGr5MDW8tw5A5Y0vxTYCwBdQgfYDaUoDICRjVmRPWTlAPgN8lmYNcnTQOQh
-	 gpfzBToV8fObA==
+	s=default; t=1796864548;
+	bh=JUjU4r6QijBHTXPyGr0ENYHricsTbEd2G4YhqU8Evgc=;
+	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From:Reply-To:From;
+	b=IsN8HnwkQAmfQdn2kxWo9+KZ0mRAnMicXWFMqPSCW71x2aZEbRqUstit38iRiG57L
+	 JDnltR+0bCtQtVp9mhWn10z/0/juQk4KCjymI4vEDiLZE3q1LRoih9U/K6UacZiYzd
+	 VAM8UBOuw14767iQIEHx99T4pr9PT3SOWDdr5PG8YF0oWhYTVWvYwkz6Opw/7HspyV
+	 iRaQB+trRYzKK4HcE0c1HipwVx87YULtRXlokRlHTzOTussaQl2+un/jxuut4Pt4Y7
+	 56XWur/gX8wIkTSKtUuk6/ufMdZmdUCm5Ycl+iU0PNPcBaIP3nWmuFgs5jGtPKC33u
+	 fQyZVbZi+8rEg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 064EC61266;
-	Wed,  9 Dec 2026 23:51:26 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id AED8A317
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 23:51:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A120E40C09;
+	Thu, 10 Dec 2026 01:02:28 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4B7E92FF
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 01:02:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id AC68340AFB
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 23:51:24 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 3B4BA80A88
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 01:02:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HEC8quiIrPIc for <buildroot@buildroot.org>;
- Wed,  9 Dec 2026 23:51:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A45AC40AFA
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id R4hLZC8U2jSf for <buildroot@buildroot.org>;
+ Thu, 10 Dec 2026 01:02:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3E25180A87
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
  helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
 Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A45AC40AFA
- for <buildroot@buildroot.org>; Wed,  9 Dec 2026 23:51:21 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3E25180A87
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 01:02:24 +0000 (UTC)
 Received: from [192.168.178.20] (unknown [212.37.174.96])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 4BAA22C8231A;
- Thu, 10 Dec 2026 00:51:19 +0100 (CET)
-Message-ID: <f18a41d1-a0dc-4ebf-8b8d-b50fe8ae3e62@bubu1.eu>
-Date: Thu, 10 Dec 2026 00:51:18 +0100
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id 3F2AF2C81DB4;
+ Thu, 10 Dec 2026 02:02:22 +0100 (CET)
+Message-ID: <39c19513-1525-4cdd-bc42-036e861623ba@bubu1.eu>
+Date: Thu, 10 Dec 2026 02:02:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: Fiona Klute <fiona.klute@gmx.de>, buildroot@buildroot.org
-References: <20261209181131.2983654-1-fiona.klute@gmx.de>
+To: Scott Fan <fancp2007@gmail.com>, buildroot@buildroot.org
+Cc: Daniel Lang <dalang@gmx.at>,
+ Julien Grossholtz <julien.grossholtz@openest.io>,
+ Refik Tuzakli <tuzakli.refik@gmail.com>
+References: <20260310134131.418353-1-fancp2007@gmail.com>
+ <20260310134131.418353-2-fancp2007@gmail.com>
 Content-Language: en-US
-In-Reply-To: <20261209181131.2983654-1-fiona.klute@gmx.de>
-Subject: Re: [Buildroot] [PATCH 1/1] package/tpm2-tss: select
- BR2_PACKAGE_OPENSSL for FAPI
+In-Reply-To: <20260310134131.418353-2-fancp2007@gmail.com>
+Subject: Re: [Buildroot] [PATCH 2/2] package/paho-mqtt-cpp: bump to version
+ 1.6.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -103,72 +107,37 @@ Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
 Content-Transfer-Encoding: 7bit
 Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 19:11, Fiona Klute via buildroot wrote:
-> Commit d817e34fd835b0a228d3bf7e4339bb40f68eb507 ("package/tpm2-{tss,
-> tools}: fix Kconfig logic for OpenSSL and mbedtls") introduced a
-> config warning:
+On 3/10/26 14:41, Scott Fan wrote:
+> This release bumped Paho C submodule to v1.3.16 and updated directory name
+> to externals/paho.mqtt.c
 > 
-> package/libcurl/Config.in:1:error: recursive dependency detected!
-> package/libcurl/Config.in:1:	symbol BR2_PACKAGE_LIBCURL is selected by BR2_PACKAGE_TPM2_TSS_FAPI
-> package/tpm2-tss/Config.in:37:	symbol BR2_PACKAGE_TPM2_TSS_FAPI depends on BR2_PACKAGE_OPENSSL
-> package/openssl/Config.in:15:	symbol BR2_PACKAGE_OPENSSL is selected by BR2_PACKAGE_LIBCURL
+> Release notes:
+> https://github.com/eclipse-paho/paho.mqtt.cpp/releases/tag/v1.6.0
 > 
-> As tpm2-tss can now be selected with BR2_PACKAGE_OPENSSL=y and
-> BR2_PACKAGE_MBEDTLS=y the simple solution is to select
-> BR2_PACKAGE_OPENSSL for BR2_PACKAGE_TPM2_TSS_FAPI instead of "depends
-> on". The "select BR2_PACKAGE_OPENSSL_FORCE_LIBOPENSSL if
-> BR2_PACKAGE_OPENSSL" of the main package option will then apply as
-> well.
+> Changelog:
+> https://github.com/eclipse-paho/paho.mqtt.cpp/blob/v1.6.0/CHANGELOG.md
 > 
-> Fixes: d817e34fd835b0a228d3bf7e4339bb40f68eb507 ("package/tpm2-{tss, tools}: fix Kconfig logic for OpenSSL and mbedtls")
+> As of 1.5.0, a C++17 compiler is required to compile the library.
 > 
-> Signed-off-by: Fiona Klute <fiona.klute@gmx.de>
+> Also add missing LICENSE to the list of license files.
+
+The hash for the LICENSE file was wrong (copied from paho-mqtt-c), I 
+fixed that when applying.
+
+Additionally I dropped the new redundant GCC bug 64735 dependency as 
+that only affects gcc < 7.
+
+> 
+> Signed-off-by: Scott Fan <fancp2007@gmail.com>
 > ---
-> Sorry I missed this problem when applying
-> d817e34fd835b0a228d3bf7e4339bb40f68eb507!
-
-Oops. But also: what the hell? Kconfig cycles are weird... selects are 
-evaluated backwards for this? (I struggle to see this as a dependency 
-cycle ... but I guess this is how kconfig works under the hood.)
-> 
-> There's one thing I don't fully understand here: the "symbol
-> BR2_PACKAGE_OPENSSL is selected by BR2_PACKAGE_LIBCURL" warning. I do
-> not see any "select BR2_PACKAGE_OPENSSL" in package/libcurl, only a
-> "depends on" for BR2_PACKAGE_LIBCURL_OPENSSL.
-
-This is even weirder. Apparently this comes from
-package/netsurf/Config.in
-   select BR2_PACKAGE_OPENSSL if BR2_PACKAGE_LIBCURL
-
-And because of this 'if curl' the curl symbol influences the openssl 
-symbol, so libcurl is in the kconfig reverse dependencies of openssl. 
-And because this isn't confusing enough it gets printed as 
-BR2_PACKAGE_OPENSSL is selected by BR2_PACKAGE_LIBCURL.
-
-If you remove the "if libcurl" part there's another cycle which looks 
-like this:
-    TPM2_TSS_FAPI depends on OPENSSL
-    OPENSSL is selected by LIBPAM_PKCS11
-    LIBPAM_PKCS11 depends on LINUX_PAM
-    LINUX_PAM is selected by UTIL_LINUX_CHFN_CHSH
-    UTIL_LINUX_CHFN_CHSH depends on UTIL_LINUX
-    UTIL_LINUX is selected by TPM2_TSS_FAPI
-
-Which is a bit clearer, except the LIBPAM_PKCS11 depends on LINUX_PAM is 
-actually a "if LINUX_PAM -> source "package/libpam-pkcs11/Config.in" and 
-the same for the util linux suboption.
-
-Anyway, your fix is the only viable option here anyway but I wanted to 
-understand what's going on.
-
-Applied to master, thanks for fixing :).
+Sorry for the long delay. Applied to master, thanks!
 Marcus
 _______________________________________________
 buildroot mailing list
