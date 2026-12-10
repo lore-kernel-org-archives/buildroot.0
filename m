@@ -1,39 +1,38 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8891606A31D
-	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 11:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528B9606A330
+	for <buildroot@archiver.kernel.org>; Thu, 10 Dec 2026 11:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qW/4cUaU;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=PxLWv8Nl
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=pVevu8Yc;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ONKvOqzE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 973BB81E63;
-	Thu, 10 Dec 2026 11:53:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2D721605D1;
+	Thu, 10 Dec 2026 11:53:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KsnfA5YkHSLa; Thu, 10 Dec 2026 11:53:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B227F81E7B
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796903599;
-	b=RDeme0QHdAUKs60c5ltUlL5OworrOprRy711QBgrrg1d95foJ4vdh0VQFCjR0fmpFY6h
-	 0DPOlgNtnhnRuoaIgJfaKlazMe28lgjJU1q53Yvu6Ij2+AN6UMMVx5EL4VjvThnsMYZV8
-	 VBZxzk8H637MXj+p+6Uwp+Ea1PYgcz5bno/mVMtBUo/ZSkZVYyl/qYAfayV9ppNw8VSbT
-	 qQjENO7me9i0pXrVUO0rlHG1kgOYHUiWf36dpxnLTUZtRsfQJ1yjaGNl1BFDNi3nFLboh
-	 Tcgnteox0lYwUwIPY2ozHZyLJ5ZzZS98VJnSlVK0j9JGxfMfjd3fEnLIlsWn5/LZ5ng==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kwvGRkXArNQ9; Thu, 10 Dec 2026 11:53:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 237B7605D5
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796903601;
+	b=YHTcDnxZG3FdtC5hyTBebH4KwJui4cReTtuIueJK5Oeh1qtva10lVxqzjDhOjn0Yw9CX
+	 oQL3mb18FNydYVKOfYLSVqcdNX5ji6JwVvK5xWZLKfv/PmhQQxlvVgCcVySIrZinqIwR6
+	 BAsZep5TfSkUwrzck8l8+9Vp/6os61aUqZkEliaVSaGaUo7mLzBiC3qrDAU7+xbAxTVR0
+	 WtNWGsWEUWtFs/MQThkgWO4NW94avWtAvdOMNKsR8e3vGIqgoqd2UcN02lfl5BpFG3mtF
+	 4Ql/J09+e3xcfNO8Qq87kzIpF1UNAiipnDd7wQxa9ESkeUqeVi8gyVk7g/DTMetG/Dw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903599;
+	c=relaxed/relaxed; t=1796903601;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -46,71 +45,72 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=zS/UxYR++ocg8PxEd2pGc6HYuCVIY1NgTp2dUtBLbrU=;
-	b=I57B5HSk52levEukaA+UlTPdARKFvE4hVaZVBX+Onbcxk1K3hNgic3rAfQ3E+qMaMGme
-	 0qDCsFmqbQZyM6mCU4ZqSLTD4vMvotpwmHH4DLlkk6dgXIMepPgKtKHJ5oUF7fYZ7EQE3
-	 HudEomqLrIV95inFkdyPjb32P1a76Bb1NbTJtOGENo9s7pMrJ4u8PhAJrGomvAOkyEtBk
-	 1YLuaF1+4v1PYQDxQBV5FxCGgiGlKsIAc5LVmW4i+dcp3CQ+AlqvFOWf6Wxofjx36gWGA
-	 977798Ly8oRbAtlbUS3H+5gJXvn9M0yG6JVA16rlxb0JBHHtrMqgcOT6UFIANVgMAfw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=iV4LxGRQhrDOnUtm3odEGdIDfrU+8TmyglDdOJpUy8g=;
+	b=I/cQsJjJoSPoMx62BF5rBK9czzekAHboWDW2cYiGmjHY8VzzZ8HCYHz1PxBcQIexko8/
+	 hRFApywT5CQH4kPXTOhWfjRdhxJ2kCRLnhIFL7Yc9VKeDp8XUvYNBAGvLG8OUGNgPfp+H
+	 mLQ0mniCTFiTFhzVeqBtmHBsI0Ost5b5JUQjayZwOGACXyyMx38B1JqLZlh1aFnMRyoEg
+	 2x2HORoaA2/B90t6k0S+rV9BZsCcOyYHCz/VJti7b9jbVZo3dofkDnuZcXllnVhnm/Vns
+	 fV2SaDrcT32VVR1Q8NWOcIjLMDoUMwX29KEWUXHtZsfPU576cc9szphChx8anZVVVkA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ONKvOqzE;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796903599;
-	bh=zS/UxYR++ocg8PxEd2pGc6HYuCVIY1NgTp2dUtBLbrU=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=qW/4cUaUb7rnT1VRwt9/Jrjz718jHiKal4tCUPOeErhVG0BPJwYpXgH2FLG0k/Dmn
-	 qk5726Z4r99X9jmylfh7lgG40bKIVOlWFLY0N1IwGGUbKAeIzSwm9ZXZYvRFEQXSBT
-	 gN3ADWlnYGknpY6208lOq7lLGz9Ktv8JaoTQtXzXL8yMUk7wu78H2Q8eTcZ9277hJ3
-	 ShAD6i8sL+3XDno+8Esh9oPQvtDvz6LsizYsMPyKtlrklzydH+BlVz/3j1Cchkzf9H
-	 di79FhZmFVsJre7xk8THlTMo04v9yD72LIqrUjxjx2rKcVlBsg1frekaZF23dPYOf0
-	 feuHpBmeRjTDw==
+	s=default; t=1796903601;
+	bh=iV4LxGRQhrDOnUtm3odEGdIDfrU+8TmyglDdOJpUy8g=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=pVevu8YcH1023deb/tgdHO4nggtxOkb3cF4rE8voyW5lARKXxscBCb8nstjsYBusH
+	 22m6ZyYZuxubeMdrYKe4llLnng3nhLCgKAUszeuhpJYPn9Lc17FJzVAR5ww2ofUxbK
+	 E07gX4zXOlDr9o/Oc9fJeZMjb/5pSguPCTCE4nIdt25w02f81+hMEaMFSTvTt6zBBU
+	 XKDtAdmCAbXRRa7CI+G5cc4vfiLwAaD1ByIOVJjU2FJkXkKL5+znUrqafsi3WkPTdk
+	 aQ1WimkNkdgZktP5wfj3wmkncqOoSgtQU7hV0wE0Av7o2uqZd4fse5jSWtv72i7rRI
+	 aC6Rs3icGOSjQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B227F81E7B;
-	Thu, 10 Dec 2026 11:53:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 237B7605D5;
+	Thu, 10 Dec 2026 11:53:21 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 73AD447A
+ by lists1.osuosl.org (Postfix) with ESMTP id B8AE12FF
  for <buildroot@buildroot.org>; Thu, 10 Dec 2026 11:53:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 65BB5605D1
+ by smtp3.osuosl.org (Postfix) with ESMTP id 9EBB8605D1
  for <buildroot@buildroot.org>; Thu, 10 Dec 2026 11:53:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Sn6VZgDlG7Sb for <buildroot@buildroot.org>;
+ id 7Uc8_QzlRoaW for <buildroot@buildroot.org>;
  Thu, 10 Dec 2026 11:53:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B13B8605E5
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D7931605D5
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c200::1"
+ smtp.remote-ip="2a01:111:f403:c20a::7"
 Received-SPF: Permerror (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c200::1;
- helo=db3pr0202cu003.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c20a::7;
+ helo=pa4pr04cu001.outbound.protection.outlook.com;
  envelope-from=radu.pascale@nxp.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256
- header.s=selector1 header.b=PxLWv8Nl
-Received: from DB3PR0202CU003.outbound.protection.outlook.com
- (mail-northeuropeazlp170100001.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c200::1])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B13B8605E5
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 11:53:17 +0000 (UTC)
+ header.s=selector1 header.b=ONKvOqzE
+Received: from PA4PR04CU001.outbound.protection.outlook.com
+ (mail-francecentralazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c20a::7])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id D7931605D5
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 11:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BtI7Q8DfAwE9H/QcPJWUgf+LvBUcSDHD6DS4vqiJVX0=;
- b=PxLWv8NlwK3ALfvnCm1OrFVAxTDRzyKAaoR0FWV196e0WzkF8pb6orE32zH4EVJGI8qcGgzjfR0MsOa7NZguayaqYnA7XDL3urjy/Xcve7NcDFI75tUx9DrBy4cxtLRM8VqGQbiXpm6dkfaXnikVDL4idhiKc9z2dBAPSPYYmpAxg0RXFPU9L9P3O/qk887KNwF+2t+MrNEsF7UX+eoc3jHnRdltUSM4RDJhPgl7CQJa+hTiZx9aoiQ5J9jZhUSVwb1XKOY/PWIv+hAy+ihIgmLsBvT+SmwBPmfjCX+etizL45TwKFY9MCDMwBkibEbXdUNiUhKoVwzFtrlTRifHIA==
+ bh=eEG1TqGrPgs95h9ZQFcuKznBeu73uKrlj2Tspt2O1sM=;
+ b=ONKvOqzEbub1NnO9TNL+EsPa4/+MZ7VxQO+zmzkYjFwGVZSDBy2dQ81HMuabTmJUUbk/cDxf8YFK5URjUk7tJsj3xt54XVOUJqbCmpFvOn9xmkOSJx+vKBBhyqSiGXVYlDsWVWikTFAuUKzs/PM1+FuL0czsxbP8XnSurPCRvwJnnBIXY12Yaf/sJykRJKPt+Y2n2r0w+6mv2I/EkqRoZbu3kZUR8wG+3rt4MvX7tby0hZo22YRyxjXdSysCJ3IsK5MmAfnrH81Is7cn0NK8ksIDEuxEUJVuU+LixeyVqETQ6JLqVGigPpAIl34ZfEzBIAo3ETUcT8Wo8pZTXZjKZw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nxp.com;
 Received: from AS8PR04MB8484.eurprd04.prod.outlook.com (2603:10a6:20b:34c::12)
- by AS8PR04MB8546.eurprd04.prod.outlook.com with HTTP via P2P;
- Thu, 10 Dec 2026 11:53:13 +0000
+ by PA4PR04MB7934.eurprd04.prod.outlook.com with HTTP via P2P;
+ Thu, 10 Dec 2026 11:53:12 +0000
 Received: from AS8PR04MB8484.eurprd04.prod.outlook.com
  ([fe80::1ee2:acde:3104:5a35]) by AS8PR04MB8484.eurprd04.prod.outlook.com
  ([fe80::1ee2:acde:3104:5a35%4]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 11:53:13 +0000
+ 11:53:11 +0000
 From: Radu Pascale <radu.pascale@nxp.com>
 To: buildroot@buildroot.org
 Cc: Gary Bisson <bisson.gary@gmail.com>,
@@ -118,73 +118,70 @@ Cc: Gary Bisson <bisson.gary@gmail.com>,
  Radu Pascale <radu.pascale@nxp.com>,
  Refik Tuzakli <tuzakli.refik@gmail.com>,
  Romain Naour <romain.naour@gmail.com>
-Date: Thu, 10 Dec 2026 13:54:20 +0200
-Message-ID: <20261210115423.1284837-2-radu.pascale@nxp.com>
+Date: Thu, 10 Dec 2026 13:54:19 +0200
+Message-ID: <20261210115423.1284837-1-radu.pascale@nxp.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210115423.1284837-1-radu.pascale@nxp.com>
-References: <20261210115423.1284837-1-radu.pascale@nxp.com>
-X-ClientProxiedBy: AS4P191CA0016.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d9::11) To AS8PR04MB8484.eurprd04.prod.outlook.com
+X-ClientProxiedBy: AS4PR10CA0019.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5d8::19) To AS8PR04MB8484.eurprd04.prod.outlook.com
  (2603:10a6:20b:34c::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|AS8PR04MB8546:EE_
+X-MS-TrafficTypeDiagnostic: AS8PR04MB8484:EE_|PA4PR04MB7934:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ab8c38f0-6971-401a-90a1-71ecd1402aca
-request-id: bc488ed2-61c2-4761-7c73-08df56b42b9b
-X-MS-Office365-Filtering-Correlation-Id: bc488ed2-61c2-4761-7c73-08df56b42b9b
+client-request-id: d56d3432-e1e0-4d21-aba8-6e81d1d4d389
+request-id: ae309920-7228-457d-21ca-08df56b42a97
+X-MS-Office365-Filtering-Correlation-Id: ae309920-7228-457d-21ca-08df56b42a97
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|19092799006|23010399003|366016|1800799024|376014|56012099006|11063799006|261009223027099003|6133799003|10067099003|22082099003|18002099003|261102123227099003|261022075727099003|261022115727099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: qrWzdupiQxKTmM2WNmKxDsR5B4xClVpunsG5YirQKggnWdYCZeqTl2PxcGPi9ZVCw5zFTrz3u6Fj8juvCEukoLkZgyc3Q29DQErFTRmawp9E3j/hRk7Mb+KaUMFurbP1kn3q9KoQAFT/e+9EHTxpio0Sd6wb/Z/nlcuyByU2LvvrWUUU0f07/bZXisAT2j8eUy1ZFfRNq/Di4BMYXxhADgoEhI3ocLFiVg0Jzm2yJ7KC2+0DGX5p4JXMlGblexNSgIBw2fhWDxEYrVQjAylm1sO/UAEkU19DFQzK+OxUmXWOJTl30YiHd4XQqr3dH+U2kGVuHLHJ8tOzC76XzXcYaTGoWs+9DmlJ36wn/+evrxO3cYztmn2Hv48bc03UgyKBN35RPt5A2+PL3HpPuLTWzAwbJMGdMUCrZBgeBSxjYOS4z9L54UyDieVoDw/OkEfpad+qbX9PTdopr/Apas+gona0rxFQR4vOzGNpoT4xCpivVvqUsxKn136i6GJmCjVb4jTi/E3MU4F/zF68D1/J8uTRo35oPsIHRoeSuZ3J9tKaorz/CUVjyJRmlpoyWU3tGFZ7FF8P4OoAaj6qy8imY0Xxnh0OTyCLAUV35x3X3wjUjjCwi/xIID/w8Hy7KCyDEXaPnWYAsI+TpCeyz0FzuaBc+P3dMjJvrT2m0KwyQuI=
+ ARA:13230040|366016|376014|1800799024|23010399003|19092799006|18002099003|10067099003|261022115727099003|261022075727099003|261022105027099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|11063799006|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info: BSGRX8+GDwOAWpfYugG0cc2qHbgAuK39vOwEqJe+xOuPCr4lJb2s8+K4sUrVlrbfN0c2htuOv92z62RcxzKrIjiC8AHNsqEKnrmvmHNjNQHEAhQY+y0eCCYuVq4oB/G42qLt2NedfpZFVsFkFg6nUReDlrmAEXnWM9ESrqX5cAsIkzBAVKWPi3vglL8/M+jg769i9x7efqurDSDvAdWj0fTAe/rfv5d4AKHkLGnvrzNriBNzBCSSU2mr7Q+me6ujksgk148+Hyt0urm09mK9kCQTtsRNM0FXlI1z1f7xjVF9OuB2ZFxYgxD6hlQ0zVPbV28AXAT5TaQ8w/TeIP+k4K+Gy5SEwb4ai/ClU1BWzFm2u/5W+HG/IxT4IRIy8Sa3qRnmBauGjS70gh6KWuP/prNIRDFIf7H4yXm4jh3pBTd1exo4hmaXJsE45X9+xfImH0pZ/WVNqA5nCp0h9S4HdZjCQWFYkiyw8JzI6smMnXAAnMfbHnO9xnfpue1aFPEYxSKFedAE/mempRlfDAdNSVm/bobkkmNaIOK97RUkN1Oo5tM9rfL77o6umC1hZwg0nORodJr5lAG5Ua3aPcyJYkJf2dA7M3cGvLlZZu8HeGbOMrHharRxcWhOp4NLTtzb7J5P2ON4u9AY5pg5+ZMqELnwmnStt71tKcUTgkFk+mo=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(10067099003)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261022115727099003)(261021123027099003)(261021121427099003);
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(19092799006)(18002099003)(10067099003)(261022115727099003)(261022075727099003)(261022105027099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(11063799006)(56012099006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Q031sAYu10vPumeIm86/BOdoKj3o8ZPf2lihz/WN/UFqpcU6FCAK1YxBGmGk?=
- =?us-ascii?Q?/Czd1rBYCgIicvIABIbqlcbd09tGRqIqaQ2fyqqaj7CLpkX83rfOpCvfGf0/?=
- =?us-ascii?Q?0AP3v0ocpMlQxgViDl+4DkuAI0UJoBJp7/PIfrVHpfsXLiNsGti8LvnUen3z?=
- =?us-ascii?Q?1qAeQkdfVsMZdjiNezm3dtGa6ud20zoNqrjxczZsEeNDdWm+3XSY9dOMjmmB?=
- =?us-ascii?Q?dtb7RYVc9YW3GyOHoVqR/yGJUq0sygvz/r3ke3BXJySmXSwDMONTbDSwkxK1?=
- =?us-ascii?Q?QVmegFQvPnhxRAh64f/zN13xkTRrWcVQF4WoBIeErFHKGREVzeDAay+n2/sf?=
- =?us-ascii?Q?VoI8W/hwUi5P7CNsxz+PhcWP/N6+hTRqc9YrpFLVBZg9yGnfNHdo7OA3pGai?=
- =?us-ascii?Q?YhIR9GH8cWBr55fE/HLb5a3KiAX4EsFZ1w07EYCNakcvDv6RpaUnq+6GVvMx?=
- =?us-ascii?Q?ChlTQJ/20VuaiAplvHp1o2eFEtq2U32qmj8PBp0NR1Vz5q2pNLHvTckKSlEV?=
- =?us-ascii?Q?OOKvf2lcxwlH+WkJWlbQj/1CIM35019XC80zO9cNQtzi1P3LF+kkqwgFqWiO?=
- =?us-ascii?Q?lz9qTtaFkL2jTncz+IUYIInmUQz7gQf18US704hDZlcXWOzgR4b7DPUiFEzt?=
- =?us-ascii?Q?PUtREcwFg952wFe2q3sqXUEaE3hFSur6mVBqUqYlloFNX2NgXqYjgr5Umk7l?=
- =?us-ascii?Q?Rq2zVxZltPBGAHYNxKRmTVmFo2gzZqEltL9xieTTGZVDH0OeN3yEIYG0pn6A?=
- =?us-ascii?Q?SrtNi7uBmH73m7S+3HceizfTVyLbt4C5xAPmQlSbTyW7JIO1nKMqIVGD8xWI?=
- =?us-ascii?Q?tmjtPHctZYaCZAx5YbfO2jj7SPIVQF3P9CG49fPYID26OtbEJPBQY3J88Yqn?=
- =?us-ascii?Q?L5XoK/a38TuQAhhE/RWEE4y3ISMU/A+vrSa61AnznMygm1gj6La0iI1vj80r?=
- =?us-ascii?Q?WTyOejcjMD/QAlpyomygeKtbZH40R2/wuUtQ56wB7n65Q5MdPQ3zdJJ3ie4S?=
- =?us-ascii?Q?ZtKaRyVmQ4lYuVhwstsaC92VZMISDLglIEQK3rZ+l4KI4bOTRvTSlyCvmQkO?=
- =?us-ascii?Q?bn8ThLrWb4DDGG49d8RPY88K9iIlIWMZTh7vYWWxkY1v8XdFP0Qu4AexgVOY?=
- =?us-ascii?Q?oJ0Ud/hMp9ZtjAitsdWmUo8EyQXEeI77eBapCWBdwQDMdwH/vo91NvD3vGCg?=
- =?us-ascii?Q?RRjMOJ4ENH9YpP0jFJMVtYZu2c0xYJT3cId7V0F4llmBfQ6u/sBLaLI/mjCN?=
- =?us-ascii?Q?c/VShZhSdbI6W5SPPcEJXmrDgOvjqElpad9ajI1w833bfToxoAMDh8J7nZ+a?=
- =?us-ascii?Q?ulJozP4GRLD/E1yHgqioH7RIf1+boJ/Y67pFmBdvq7Dai1XqYjfeLU/4+AYN?=
- =?us-ascii?Q?kJBHuez5s5QnQcoDgAEXGFkpVJfB5mP/sIfOIQ4lOkYQHYgfiGBJKP4Ei+3R?=
- =?us-ascii?Q?pgGJ6SUYmgGu4xi/DPhMfF/JpU6jwRINKuXSE224eBbyaYqg7NyEvWwTQwYR?=
- =?us-ascii?Q?IX/Zwf1KLa3/JTkbbonw79vgKakqT3UTXh1zbA03LWrcMNo6zeI95+1duSFA?=
- =?us-ascii?Q?LdHiNqB8WAJg+4WPwh/d3PX0AYIbqWThpLHbthBvQll1TDzgX3IEsLvk6UD4?=
- =?us-ascii?Q?oMDotZV15x7iaeF9QodOgLYTYj3Y4EyvTzyWnxAevefg8zdvMPB6n28h0UmF?=
- =?us-ascii?Q?g1y3Hiq5L3qfbFICde1p1HMu5vHi07NVDF+89nQz1B3Zi/J2qEIWEEjRc1Jc?=
- =?us-ascii?Q?Dfl8YCbffA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?kSOTjo+m7luFqfWjW0ikRkFOf0iFgLMI+BDbk68KZ1VXsXD9wNwY5WhIPvIr?=
+ =?us-ascii?Q?kpIfZQQyoUbbG3qNSiXGoA3s+kqaZo6VXK87tSHRfzPR3fhl/h0+5ZIl5nrq?=
+ =?us-ascii?Q?xo5Ds3tZPPJGOXDgg9U181dL5uA4GrlQ24SODpR18zP2djzcw8JQwOk8CKZd?=
+ =?us-ascii?Q?jOONRsf4Ud+ZURhNkZooTMqVBSEkF4+Wt8kaMHITLx01m9X0B4+Rls+Nhm+9?=
+ =?us-ascii?Q?eFJJbP7PAQzz0OMSy5hNVzAtPkJ5ULMx8e4zzXdfKJQdAqSuWYHV+CIPNnEj?=
+ =?us-ascii?Q?hgXZYHkKg8eHia/0o/dyHNNEmBwonrltd9efaa/Gsdtc3vAoMMG7fjfpxvc8?=
+ =?us-ascii?Q?fiGmxCqYvqe4eGfDUoY2MLpr8dkYyfWspH0+wHhlskoB61AFoAQam5hDW+aP?=
+ =?us-ascii?Q?QFbJyekyCNdvl3lDO3J5vDma1vmqo7Gn8mg9McsxmR425WmQx/BwO7fq/ggi?=
+ =?us-ascii?Q?DnlQRLHsa8cmz/+myB0UusBNPTcGhd4BTSwBhG1NZ98UM8y6mp6/Z3XJFQfe?=
+ =?us-ascii?Q?CheAV2L5On1Fr4oj+k56UDb46QtdDjhJWgyKBYvF3TjVvOyfjUAGr98eBk6y?=
+ =?us-ascii?Q?NcqDCEH9+6qufQ74brTsFm4SgMXDqOPcNKovT0jHJUAIiUQOTUzuxdFX9DJy?=
+ =?us-ascii?Q?wDOPFg4SsTw3vOXiM5VhxFGakudj+zJbcmMXoS3XLV+lt7f3FhY1KdOb0RjN?=
+ =?us-ascii?Q?4/HfZ3+GvtVWgB0iNd0ca0GMy+0pl98k0wUfA/Pzfudb8GcvW7A1ufUtetN6?=
+ =?us-ascii?Q?Z4evxEQaj9j0CcRyscM0/zi2Tw4Td2JHnCJ48Cn37lsCzLr8cqEl/JP6ig46?=
+ =?us-ascii?Q?Lperaq7kbsJBeCqNEXphJ/Ls0Lz0ueeLxYJV4PISsrIsZn5W3LwH2BJAidCS?=
+ =?us-ascii?Q?gPNl3DBYC1GBjhvocmHlutG76deBSnZ5qU8Zf6z8OEO38YAVXerbZZtCtBhT?=
+ =?us-ascii?Q?+d6m8Xff6numpSSnvkrkHkPdPu4BXxSx8pFJ9k8cw5pSG+ENmCqUpgraFXBB?=
+ =?us-ascii?Q?aSXBc3QIh/KQhwdrOFcEjKDb6uv1/LHholiCFbfdUWKxnCmhxc+kEZBk9A/G?=
+ =?us-ascii?Q?sxJNKk2UTLCXvQQDuWmyJ3FK8r441hS8PP+Uj2K5FlJiGm5EdK3+8cqhOhDE?=
+ =?us-ascii?Q?XyrfamLydBJJxtUvSl9WT8cPyas7MUQLwNKFCayvNveU+DgOdh3h5mZSSUcg?=
+ =?us-ascii?Q?Ybo7jNSADxciwSZa1aZiT260cssnLI8RjllBbmQJy1oNKpm7L0sZbezCrpaj?=
+ =?us-ascii?Q?oy9PjNT22m3kzL5gSFc/i7MdhrZFFEpXua0X6mrtdeEWL0sBFCVpOzDIyyuM?=
+ =?us-ascii?Q?kx0fgAihv7gEVywMudA5mEM6cCHSm9uUAMxybUGS6pPG+I5URg6mYAoyM5Ba?=
+ =?us-ascii?Q?1z6a24QtxLs6liKknNJRzo6iQCTGfkvfjncKzTozRg9LDsk1TQG50Wj3byKk?=
+ =?us-ascii?Q?gbMhv1R5tn485HhCvIzhH+RF8KsD5ApuXFRnJJed9VyV3Tg0AeySxxVlhjRH?=
+ =?us-ascii?Q?UVWuOOxnav4Wg4gYFumTe7PxYHcCdhmu4ZW5+uX2Dry+akptixKEU2inGjhz?=
+ =?us-ascii?Q?oaE0AZl6fz2yxpZLpevaDVc9ujlqt4nFukJd876EpCCc2PH9oZs8DWzx5AX5?=
+ =?us-ascii?Q?cpTdGPOn4q3e6t75d9DE4Ihw82onjz+JDTlUPZ6zWHW/sQbJHbLuBTrb61Sd?=
+ =?us-ascii?Q?6d9hAhzo4SGPetv1Klw5L9Z2XpsBDqvGEn0dkg8xugqmaDNLckWO7oql46vO?=
+ =?us-ascii?Q?5LUcApdR0Q=3D=3D?=
 X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc488ed2-61c2-4761-7c73-08df56b42b9b
+X-MS-Exchange-CrossTenant-Network-Message-Id: ae309920-7228-457d-21ca-08df56b42a97
 X-MS-Exchange-CrossTenant-AuthSource: AS8PR04MB8484.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:53:13.6705 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:53:11.9288 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rGwlgBeXbqPx5w2HaPXUgewGE7G1vAB58oY95J7DXOsedduxJ/STeuFoA5DyaSU+D1KM0XzwreqmKUOfyXzXiQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8546
-Subject: [Buildroot] [PATCH 1/4] package/freescale-imx/imx-sm: add custom
- version option
+X-MS-Exchange-CrossTenant-UserPrincipalName: GKNfxywBL4Yfi/BptmBA3de5nvAC36A7mSwvhFLAwAvd6lqEWNJTc99IfSYmGZCsYolqYLoBkUJxy7pCgl+98g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB7934
+Subject: [Buildroot] [PATCH 0/4] Add QEMU i.MX95 EVK defconfig
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -197,83 +194,74 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a choice between the default imx-sm version and a custom one
-based on an official release tag so that you can select different
-SM versions inside a defconfig.
+These patches add support for a defconfig that can be used with
+the imx95-evk QEMU machine. The machine is not yet upstreamed in
+QEMU as the usage documentation depends on Buildroot support.
+However, the QEMU patches are ready as well and will be sent once
+Buildroot is validated.
 
-Signed-off-by: Radu Pascale <radu.pascale@nxp.com>
----
- package/freescale-imx/imx-sm/Config.in | 28 ++++++++++++++++++++++++++
- package/freescale-imx/imx-sm/imx-sm.mk |  6 +++++-
- 2 files changed, 33 insertions(+), 1 deletion(-)
+The first three patches extend the imx-sm package to allow
+customization of SM as needed by QEMU. The last one is the defconfig.
 
-diff --git a/package/freescale-imx/imx-sm/Config.in b/package/freescale-imx/imx-sm/Config.in
-index 244b4779f6..95d6d73af7 100644
---- a/package/freescale-imx/imx-sm/Config.in
-+++ b/package/freescale-imx/imx-sm/Config.in
-@@ -9,6 +9,34 @@ config BR2_PACKAGE_IMX_SM
- 
- if BR2_PACKAGE_IMX_SM
- 
-+choice
-+	prompt "imx-sm version"
-+	default BR2_PACKAGE_IMX_SM_LATEST_VERSION
-+	help
-+	  Select the imx-sm version you want to use
-+
-+config BR2_PACKAGE_IMX_SM_LATEST_VERSION
-+	bool "lf-6.18.37-2.1.0"
-+
-+config BR2_PACKAGE_IMX_SM_CUSTOM_VERSION
-+	bool "Custom version"
-+	help
-+	  This option allows to use a specific release of imx-sm.
-+
-+endchoice
-+
-+config BR2_PACKAGE_IMX_SM_CUSTOM_VERSION_VALUE
-+	string "imx-sm version"
-+	depends on BR2_PACKAGE_IMX_SM_CUSTOM_VERSION
-+	help
-+	  imx-sm release tag, e.g. lf-6.18.37-2.1.0.
-+
-+config BR2_PACKAGE_IMX_SM_VERSION
-+	string
-+	default "lf-6.18.37-2.1.0" if BR2_PACKAGE_IMX_SM_LATEST_VERSION
-+	default BR2_PACKAGE_IMX_SM_CUSTOM_VERSION_VALUE \
-+		if BR2_PACKAGE_IMX_SM_CUSTOM_VERSION
-+
- config BR2_PACKAGE_IMX_SM_CFG
- 	string "Target configuration"
- 	default "mx95evk"
-diff --git a/package/freescale-imx/imx-sm/imx-sm.mk b/package/freescale-imx/imx-sm/imx-sm.mk
-index 1bafa28c16..43b54cb038 100644
---- a/package/freescale-imx/imx-sm/imx-sm.mk
-+++ b/package/freescale-imx/imx-sm/imx-sm.mk
-@@ -4,11 +4,15 @@
- #
- ################################################################################
- 
--IMX_SM_VERSION = lf-6.18.37-2.1.0
-+IMX_SM_VERSION = $(call qstrip,$(BR2_PACKAGE_IMX_SM_VERSION))
- IMX_SM_SITE = $(call github,nxp-imx,imx-sm,$(IMX_SM_VERSION))
- IMX_SM_LICENSE = BSD-3-Clause
- IMX_SM_LICENSE_FILES = LICENSE.txt SCR.txt
- 
-+ifeq ($(BR2_PACKAGE_IMX_SM_CUSTOM_VERSION),y)
-+BR_NO_CHECK_HASH_FOR += $(IMX_SM_SOURCE)
-+endif
-+
- IMX_SM_INSTALL_IMAGES = YES
- IMX_SM_INSTALL_TARGET = NO
- 
+The resulting sdcard image was tested with the imx95-evk machine
+and it executes the full i.MX95 bootflow up to Linux.
+
+Radu Pascale (3):
+  package/freescale-imx/imx-sm: add custom version option
+  package/freescale-imx/imx-sm: add custom configuration file option
+  package/freescale-imx/imx-sm: install m33_rom.bin when it is built
+
+Simona Toaca (1):
+  configs/qemu_imx95evk: new defconfig
+
+ DEVELOPERS                                    |    8 +
+ .../linux/freescale/imx95-19x19-evk-qemu.dts  |  170 +++
+ .../dts/uboot/imx95-19x19-evk-qemu.dts        |   82 ++
+ board/freescale/imx95evk-qemu/linux.fragment  |    1 +
+ board/freescale/imx95evk-qemu/mx95stub.cfg    | 1001 +++++++++++++++++
+ .../0001-Remove-ELE-info.patch                |   27 +
+ .../0002-Remove-errata-report.patch           |   27 +
+ ...es-to-be-able-to-run-Hafnium-on-QEMU.patch |  178 +++
+ .../arm-trusted-firmware.hash                 |    2 +
+ ...to-include-necessary-data-for-boot-i.patch |   86 ++
+ ...0002-Remove-V2X-and-ELE-related-code.patch |   29 +
+ ...0003-Abort-ELE-when-the-SoC-has-none.patch |   29 +
+ .../imx95evk-qemu/patches/linux/linux.hash    |    2 +
+ .../patches/uboot/0001-Remove-ELE-info.patch  |   43 +
+ .../imx95evk-qemu/patches/uboot/uboot.hash    |    2 +
+ board/freescale/imx95evk-qemu/post-image.sh   |   20 +
+ board/freescale/imx95evk-qemu/readme.txt      |   45 +
+ board/freescale/imx95evk-qemu/uboot.fragment  |   32 +
+ configs/qemu_imx95evk_defconfig               |   57 +
+ package/freescale-imx/imx-sm/Config.in        |   34 +
+ package/freescale-imx/imx-sm/imx-sm.mk        |   19 +-
+ 21 files changed, 1893 insertions(+), 1 deletion(-)
+ create mode 100644 board/freescale/imx95evk-qemu/dts/linux/freescale/imx95-19x19-evk-qemu.dts
+ create mode 100644 board/freescale/imx95evk-qemu/dts/uboot/imx95-19x19-evk-qemu.dts
+ create mode 100644 board/freescale/imx95evk-qemu/linux.fragment
+ create mode 100644 board/freescale/imx95evk-qemu/mx95stub.cfg
+ create mode 100644 board/freescale/imx95evk-qemu/patches/arm-trusted-firmware/0001-Remove-ELE-info.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/arm-trusted-firmware/0002-Remove-errata-report.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/arm-trusted-firmware/0003-Add-changes-to-be-able-to-run-Hafnium-on-QEMU.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/arm-trusted-firmware/arm-trusted-firmware.hash
+ create mode 100644 board/freescale/imx95evk-qemu/patches/imx-sm/0001-Modify-ROM-stub-to-include-necessary-data-for-boot-i.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/imx-sm/0002-Remove-V2X-and-ELE-related-code.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/imx-sm/0003-Abort-ELE-when-the-SoC-has-none.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/linux/linux.hash
+ create mode 100644 board/freescale/imx95evk-qemu/patches/uboot/0001-Remove-ELE-info.patch
+ create mode 100644 board/freescale/imx95evk-qemu/patches/uboot/uboot.hash
+ create mode 100755 board/freescale/imx95evk-qemu/post-image.sh
+ create mode 100644 board/freescale/imx95evk-qemu/readme.txt
+ create mode 100644 board/freescale/imx95evk-qemu/uboot.fragment
+ create mode 100644 configs/qemu_imx95evk_defconfig
+
 -- 
 2.53.0
 
