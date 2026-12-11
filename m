@@ -2,145 +2,120 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86103606A325
-	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 12:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F3E606A329
+	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 13:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IW6B2liU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhwo1yW9
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZkgTZo7s
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 63E9560AB3;
-	Fri, 11 Dec 2026 12:38:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9857660A87;
+	Fri, 11 Dec 2026 13:01:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9ps0zw-siSXN; Fri, 11 Dec 2026 12:38:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4DACC60ADC
+ id jfU7BKvL_kmT; Fri, 11 Dec 2026 13:01:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AE74C60A9F
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796992696;
-	b=ekwareyKqA7kEAur6ggq2kXViCGK0PwxR9XOa2zwCL1wd7pDUQ5jEBD3BqfNZo3Y3ICZ
-	 2NoHU83o0FOaiT0Pf6L0CXL4/dZSWT6cA5L6E0YRcVcyGPow0pJCf4cAnM/7jvPCRZ6tx
-	 zDAzb0EqJSVNKS7Bq8R/YXBe+jmZVj/QKDpTHIH4bwpIcJyLuD7dUKhg2BhKaYlGpXxB4
-	 FKBKB3UACvVW0KDQC62l9K5eN4woMsbXXvKwoxG+JqTl70XfSmi7Zl4VnSKkCbHW3lIOZ
-	 rTmx07IUQIukqYsNyaIDztoGnz1m5g6El3B4qijMMRbdjCIlDM05dBBjG2eTSPc1U9A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796994066;
+	b=EWbze47T2zRpr6G55O/+OHNg61XXijv4KgDr3GVhXC970IiOu7BfFQhQ5h8EmGlm+3/s
+	 Zil3jt1XxZCUHO5wUD4uiZusLeah/SMuobDy93BDqeEhmJX1Or7C7ZbpWVdN7jzyZ1SH6
+	 WaHrVzafHV0xHjirCfl2q7+wMiHTR3+0NYFcGIpEgles5e6iccZSLaPa0mibT6gkgRMhs
+	 ba7IKTPDR0VCecTHfDMGLeelwx+nU4GrxPEaZXp/geubbtob2Stov4Am10euiOmNmdywb
+	 2aizidwo2OnV9Iz0BidyY+Lkn52vtDNkKxtywE5y7JEp9vG0SZ+op/cCMwAQyOJcAfQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796992696;
+	c=relaxed/relaxed; t=1796994066;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=6hk6malZ2UGhGX4PooYHLnpZ71zvU/1u76LRuOOs30E=;
-	b=rtg6KzWa3hnmM8V3X9Lh0MgarfTZl+Gsz+qDomYLa/IPhRbZ0RcAaQt2c4I7QzbX9uv1
-	 bLhvYDpkmVXSZv5/wp0F90S4NFJb0naUhBEEqPBQfjbclhwMWXsQg0vnLAoulJLWFD+QJ
-	 wfuz7fgIaqMdlkE/MerpNg+hNKJgeTd7hulTavWS5YmYAtXAkVEhlsUlMnRfFR5wk7GP4
-	 4nAKEoOEqXvDQFsjKryIQqSQu3ZuBiHMr85jyjUzy7KZ9g4E+VhAOyBc8cwT6ixULNsF0
-	 E6o3wAn31wkA//yycAK2n/q5zJd+vxS8LXsU7h4hxN0wMI6KJNfdAwVslTGF5Ou11YQ==
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Be7vGij0qC5aBm5jJVXQjShBVHfB3fbVuRTT6IlpQIY=;
+	b=hu/EYc+PPSKshJ3Lz2Xy2MzLOkZ2aQ4cxBEDJIOpSXpSxeoC9aNM4roGifpour5cvWDf
+	 0B4I8zDnC2SEUkqHBigC5URCjlm2JYWeSC0ftJPiTMo9A6ijgFmaM01SVIEqUquUCUhYV
+	 R1Lf2aDSYnfsjD3f8U03BbO1XqzIn3Z5BlnNZT4yCpEohSCiGuNFOsCwi5WQhGX24YGcZ
+	 VWEELv555qMDhvxcyPumpW4asQp2e5be5rwCCK3zqpSm8JPD7RAmpWUwkh/kiC4l3PuqG
+	 wq0yzMCkAZ9DbiM8dsplGBpXIg9o8aZtL5JOYwp2HeSwOqk7ThwTXobozhfhVHgFm7A==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796992696;
-	bh=6hk6malZ2UGhGX4PooYHLnpZ71zvU/1u76LRuOOs30E=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=IW6B2liU7nfW9ItjEF7x4wEtQeDOPaRwMmt7gVzNz2/rCwyg25h4SAN3mSF83R+6A
-	 +fzbM5hj7YtNiRpaW5ItfkHf7wRJwu9NNJGr8wc59wHXe3CDJsPk1Ax4Ekyt0nETY1
-	 WW5zeTx00CZbxXvlRSabBvnd6gHN4C9qgs2OUt5x4zT0eWvGm2lAVlCXuj/T8xU15P
-	 0+ODUYwpktP1cCF1cBvZcg1S4G6KtZgLIrPR78t0VEnP+npIV0toMbHSBupPGDx65+
-	 DQxOd/xFHIcLQl8ytUZrELa/la95VhkLD5z0nS3aN01WENpESAYi0+CF8MvHAKrmJa
-	 +AWhmz69xG9Hg==
+	s=default; t=1796994066;
+	bh=Be7vGij0qC5aBm5jJVXQjShBVHfB3fbVuRTT6IlpQIY=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
+	b=ZkgTZo7sMLinm82rABP8weuF9lj5AKG9G1uLMZa1BBL+wYVnuo5kpxH/vDNG33JTy
+	 cl+ydHTxA+Jcs6HB5u9Mm6GzWSsneH42YSeoHxBG8HCWg0gT/HvTyhJlrXeG3JwchS
+	 HqsHFKoY9DLAF8wmbQC+H4nRN7LO/ougDUqaCbp1uqHEbqniJNsZWhSgVrZQQKmyC7
+	 wUtb9mY60cU8PrqdpDtkQtb0BDSBsgYUOg7kUCacr5rf6E0tPPN+upez49tsY2o7X+
+	 SNsZeX0ZYTrjV5UJmTRLHUYCFswSkdGZ7khbtefInW7sf4fERPvFvUZ2sZBnf9rUuk
+	 PHoN2N0wpB6/g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4DACC60ADC;
-	Fri, 11 Dec 2026 12:38:16 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 18DE4762
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 12:38:10 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AE74C60A9F;
+	Fri, 11 Dec 2026 13:01:06 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9D47D762
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 13:01:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 04D5780C75
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 12:38:10 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9A4A640AE3
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 13:01:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9XkjTM7sQhdP for <buildroot@buildroot.org>;
- Fri, 11 Dec 2026 12:38:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7BAC780E0A
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BIJSwfkoey95 for <buildroot@buildroot.org>;
+ Fri, 11 Dec 2026 13:01:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6C92640ADB
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
- envelope-from=francois.perrad.86@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=Mhwo1yW9
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7BAC780E0A
- for <buildroot@busybox.net>; Fri, 11 Dec 2026 12:38:08 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bc2275e4a0so7090835e9.2
- for <buildroot@busybox.net>; Fri, 11 Dec 2026 04:38:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796992686; x=1797597486; darn=busybox.net;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=dwkqQgwbghmENd5kVDVyovoC9SeGsmoVnd62KH6VuAg=;
- b=Mhwo1yW9yvNVq85Yc0C2NsrsEHM3A1cfWjj3ChFYm4SWl4YV1WOowIMVrX8N2JKxwG
- 08Kw7/fW5yMlqSPCO/aKsg5sjagiAltPLQrA9WUoAc5PEY5FHKqiD3mpksac0fbLuWwT
- 9RFRCZjSiD3NjdKsY413hh1b0shDuBYMXexttDOzE33/1ZsTHeN/325dwkg/yTdMfajw
- +rvDYYUMqVhODo6X8p0NypopdUgdWGW5kKELbNw9wWcjhy2wBm+EKB15GW50nu7UOFAB
- 2HHurIwaus9qeywkAJ8sIV64ykQaW/vkP8wgcIXz+1o73uzAVHWrxDE9fQYcEFF9ak0U
- o8+A==
+ client-ip=2a00:1450:4864:20::635; helo=mail-ej1-x635.google.com;
+ envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
+Received: from mail-ej1-x635.google.com (mail-ej1-x635.google.com
+ [IPv6:2a00:1450:4864:20::635])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 6C92640ADB
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 13:01:03 +0000 (UTC)
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c5588e01920so98605366b.0
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 05:01:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796992686; x=1797597486;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dwkqQgwbghmENd5kVDVyovoC9SeGsmoVnd62KH6VuAg=;
- b=GqoFg3OpdeMhcu+gc6J3fwoLwg8sesGNuU03ZaHQA0hLcTGNfZegtEYpoMb8D8KSpI
- +mErmi5NlWUmcrOLyLSF0PMM5cTgNbBxVGQ6bIO5FCXVZmtpjY3h0hVcSW83QcAEhHzL
- meAT0OAD9Jol0LHf5+cy8jBDyvh01AdxJo6s0BSqasNRsVh8t05/ZmR4vqunsKWx3oGV
- IC87b4YZVTmKOF7F7esa2mYF/yl64huL4C6iTZNgFL8pIkCN/BN/1zBy53338WpoIdyB
- svieBDsFghktARUW5xm7EjomOvcSF9+Km3u1o3/JV/XdUYu1y6Uv1fbYd466onxXfeSq
- ttmg==
-X-Gm-Message-State: APuU4Z9fYXfzzYfrdX/JZ9GJL4T+vabXm1G9IH3dGm5MNtAVK04rGRtJ
- GNtqVvy1NdVrbk+hD55cjON+MlzqA73ZXwO9OrXbswuRzaHTMufN0VaR8zALnw==
-X-Gm-Gg: AZFdTZck36X1sBapkpqGW1i8+EoiCF2GehXNsSL+npnt57riA5eIYfEYHcLOqxt6qP5
- +4ieartvE8SqkyhegNQBo2+P/j9maipXU1yTfuFAjC/77I1OmFG0yX7KPjH4Tblrwv/TCN0q5Wl
- 3LR46G0jF67Gik13SLVDvkkucGL6nYCKC22lFG/cD9FqW11lxf95JB5akKNcE+22KyYKrsYwq0L
- smg/AYwFSMC2c+yY8WvovfaBDQhl1IRHdDBKDWODRvg8yxaHBBPLZrDQD9a8/KpM/EF/aAKoZi6
- hQxfS2z4QtiRjNGVXeWpm1ZCr0tyemQPDHHFE1ktlxHnlxlqe48A80+I/Kqg9nXtI1NSoE41ewx
- l2gHjPtVytgbmJo2YpNAi0oEDZ2dBsRQyQKAlgwWqvkPxYKJsFYsjh0jxkK0TJFnMj3hKs2nNiq
- QoX0uFqJBT43pyhFT+FZltF+auGBbT1Zw9q+Qnv/IcSBNbqn8dfcT2fibQmkcc0l+51JKluFaCG
- enufHVwZb/onvZ+60MGzNDr5MYWe12B4SOC0puapPTGIeVh0HUd/eo3VHy+23XFUk5pQ3eOR57v
- kd5P/T6vBpSqPiPUyCOmCG+4akmca27/OnG4k59pNDSVfUxtiCJF3OZVXN8HdFhc4SLqYbyw9nt
- gj0brFYxk
-X-Received: by 2002:a05:600c:4743:b0:4bc:2f11:a0b0 with SMTP id
- 5b1f17b1804b1-4bc2f11ab12mr15695625e9.5.1796992686303; 
- Fri, 11 Dec 2026 04:38:06 -0800 (PST)
-Received: from vm-2404.. (216.186.66.37.rev.sfr.net. [37.66.186.216])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e3418b3450sm5708863f8f.12.2026.12.11.04.38.05
+ d=1e100.net; s=20260707; t=1796994062; x=1797598862;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=sAzd88RUpeKA/DYXs7OIaiqq+0ynwIRVxjiIhNRXgCM=;
+ b=TaBJp/7ZbHrW7PuFFFqr1QOTjbsNwSJdkjA0I9oQzk9MXCuFz77JZRhaql7zGaF5gq
+ iWQPVNwJxw5ik0rDqXDP3d2CXXOZOXvZeHDctVAg05uj8F2CKn/szWMiDJ1ezG29Uexy
+ wKu6GUXymmbCCfxKmFKkdK/QXje8ux0T2XrPkK5Ck1QGiB7H4gt36HEo3R6CS8XIcQPR
+ O0Nbdx1Xw1SVvk9VU6njo+QxK/gt4d/2a+/ANWRQHf8nTb6Jidp/9Wt/b7pmN8VpshbW
+ /uGdoKTGY2nDynK8ufqgGO1LLZzPZPP8FFJM8Fmzc8EOZWQWXuJrT3W4fRVMqSxOnjlE
+ dI1Q==
+X-Gm-Message-State: APuU4Z9vDo9Xv3lM/KO/dJRBGAVApB9IY/KdmxlWFWk/Djc/nZV+RuLv
+ nHW2vpx/HoM1e+u8BsYdUl9s2kY5QP5GhjuzMNEsYmxJn02WnBBzM3L4LBztJA==
+X-Gm-Gg: AZFdTZfkTmgisQQyEA3m17+XTXrMx6ZjjOYB+etRwwcepM9S50JD0xouHNx31Gg0SFs
+ XB0Dv4BqVabTSrPTKCWwryWFbNnh1EPWGHLDrNTBignMrEM3Tpbs66IJ1CovtNOF+AkThi/wi4w
+ xQzsS9BieAYwwRnLlWnhgES3j8ag2kFhQVN5onlUFKN3JK8/xcUWIdUwOden413RjE5ndeM1Asd
+ 4bdE4dWEpQQ5p7j2X6CzJ1Rp0hkeE6q9o2yOimjwKwO4btMqUso+gGYWQ4sEq7Qn3hzIMej09Yq
+ e8ZAvmRrq5VyYZ2348FC44No33y50CbWDUxeAJ4OryZPa+R1V8FolwZvideyOAC3yt/4ilTDeKp
+ oCpkpGEQpKs3HSrqsGkjHKuppvpamx46A55E7bRBwwOjbxgCtDMyyhgPir6d2Dd1H9humcBHAQ9
+ T70nM+nO6gzGzY+sVen4kTxp0EfCNVPbUJQrX0PoeFycMavZrwb+ol1qnPlFy0Ss0Az/1Ey1M+3
+ U8OgOnqOmi3saWtxztSBXLNLaGYjRg3oV/JCiIy0aW9ryfC4q5zSKknOuCVdoNhtt8KGgqU+zgo
+ KKCMTDVd6aHDxg+MbiGn/Vl/VSEorpeXeJqSe30GEhEC7At8QFU0y4hyC44nVkZD67/axoi/i3w
+ oB7WVdD+cbsXzb1Ci6/xCMc2ep68PEQ==
+X-Received: by 2002:a17:907:7296:b0:c55:7294:38b3 with SMTP id
+ a640c23a62f3a-c55d7b24226mr121670566b.4.1796994061606; 
+ Fri, 11 Dec 2026 05:01:01 -0800 (PST)
+Received: from development2.visionsystems.local (mail.visionsystems.de.
+ [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c55d0972f91sm77315566b.32.2026.12.11.05.01.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 04:38:06 -0800 (PST)
-From: Francois Perrad <francois.perrad.86@gmail.com>
-To: buildroot@busybox.net
-Cc: Francois Perrad <francois.perrad.86@gmail.com>
-Date: Fri, 11 Dec 2026 13:37:59 +0100
-Message-ID: <20261211123759.15815-7-francois.perrad.86@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211123759.15815-1-francois.perrad.86@gmail.com>
-References: <20261211123759.15815-1-francois.perrad.86@gmail.com>
+ Fri, 11 Dec 2026 05:01:01 -0800 (PST)
+To: buildroot@buildroot.org
+Date: Fri, 11 Dec 2026 14:01:00 +0100
+Message-Id: <20261211130100.1049658-1-yegorslists@googlemail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 6/6] package/lua: add Lua 5.5
+Subject: [Buildroot] [PATCH v5] package/which: fix getopt prototype for GCC
+ 15
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,423 +125,117 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
+Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
+Cc: Shubham Chakraborty <chakrabortyshubham66@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Signed-off-by: Francois Perrad <francois.perrad.86@gmail.com>
----
- package/civetweb/civetweb.mk                  |  2 +
- package/libinput/libinput.mk                  |  2 +-
- .../lua-conciseserialization.mk               |  2 +-
- package/lua-lgdbm/Config.in                   |  4 +-
- package/lua-messagepack/lua-messagepack.mk    |  2 +-
- package/lua-mqtt/Config.in                    |  3 +-
- package/lua/5.5.1/0001-root-path.patch        | 18 +++++
- .../lua/5.5.1/0002-shared-libs-for-lua.patch  | 79 +++++++++++++++++++
- package/lua/5.5.1/0003-linenoise.patch        | 24 ++++++
- package/lua/5.5.1/lua.hash                    |  5 ++
- package/lua/Config.in                         |  6 +-
- package/lua/lua.mk                            | 10 ++-
- package/luainterpreter/Config.in              |  4 +
- package/pkg-luarocks.mk                       |  3 +
- package/weston/Config.in                      |  4 +-
- package/wireplumber/Config.in                 |  4 +-
- package/wireshark/wireshark.mk                |  2 +-
- 17 files changed, 159 insertions(+), 15 deletions(-)
- create mode 100644 package/lua/5.5.1/0001-root-path.patch
- create mode 100644 package/lua/5.5.1/0002-shared-libs-for-lua.patch
- create mode 100644 package/lua/5.5.1/0003-linenoise.patch
- create mode 100644 package/lua/5.5.1/lua.hash
+From: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
 
-diff --git a/package/civetweb/civetweb.mk b/package/civetweb/civetweb.mk
-index 85919108a..cceefa6e1 100644
---- a/package/civetweb/civetweb.mk
-+++ b/package/civetweb/civetweb.mk
-@@ -40,6 +40,8 @@ ifeq ($(BR2_PACKAGE_LUA_5_1),y)
- CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=501
- else ifeq ($(BR2_PACKAGE_LUA_5_4),y)
- CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=504
-+else ifeq ($(BR2_PACKAGE_LUA_5_5),y)
-+CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=505
- endif
- endif
- 
-diff --git a/package/libinput/libinput.mk b/package/libinput/libinput.mk
-index bf563a126..2a6d551c2 100644
---- a/package/libinput/libinput.mk
-+++ b/package/libinput/libinput.mk
-@@ -31,7 +31,7 @@ else
- LIBINPUT_CONF_OPTS += -Ddebug-gui=false
- endif
- 
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_4)$(BR2_PACKAGE_LUA_5_5),y)
- LIBINPUT_CONF_OPTS += -Dlua-plugins=enabled
- LIBINPUT_DEPENDENCIES += lua
- else
-diff --git a/package/lua-conciseserialization/lua-conciseserialization.mk b/package/lua-conciseserialization/lua-conciseserialization.mk
-index fb7037104..1400e04ab 100644
---- a/package/lua-conciseserialization/lua-conciseserialization.mk
-+++ b/package/lua-conciseserialization/lua-conciseserialization.mk
-@@ -6,7 +6,7 @@
- 
- LUA_CONCISESERIALIZATION_VERSION_UPSTREAM = 0.2.4
- LUA_CONCISESERIALIZATION_VERSION = $(LUA_CONCISESERIALIZATION_VERSION_UPSTREAM)-1
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_4)$(BR2_PACKAGE_LUA_5_5),y)
- LUA_CONCISESERIALIZATION_NAME_UPSTREAM = lua-ConciseSerialization-lua53
- else
- LUA_CONCISESERIALIZATION_NAME_UPSTREAM = lua-ConciseSerialization
-diff --git a/package/lua-lgdbm/Config.in b/package/lua-lgdbm/Config.in
-index bf43091ca..975e075c8 100644
---- a/package/lua-lgdbm/Config.in
-+++ b/package/lua-lgdbm/Config.in
-@@ -2,7 +2,7 @@ config BR2_PACKAGE_LUA_LGDBM
- 	bool "lua-lgdbm"
- 	depends on BR2_USE_MMU  # gdbm
- 	depends on BR2_USE_WCHAR  #gdbm
--	depends on BR2_PACKAGE_LUA_5_4
-+	depends on BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5
- 	select BR2_PACKAGE_GDBM
- 	help
- 	  A database library for Lua using GDBM.
-@@ -11,5 +11,5 @@ config BR2_PACKAGE_LUA_LGDBM
- 
- comment "lua-lgdbm needs needs a toolchain with wchar, Lua >= 5.4"
- 	depends on !BR2_USE_MMU
--	depends on !BR2_PACKAGE_LUA_5_4 \
-+	depends on !(BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5) \
- 		|| !BR2_USE_WCHAR
-diff --git a/package/lua-messagepack/lua-messagepack.mk b/package/lua-messagepack/lua-messagepack.mk
-index b1682d0d8..dd9198c9a 100644
---- a/package/lua-messagepack/lua-messagepack.mk
-+++ b/package/lua-messagepack/lua-messagepack.mk
-@@ -6,7 +6,7 @@
- 
- LUA_MESSAGEPACK_VERSION_UPSTREAM = 0.5.4
- LUA_MESSAGEPACK_VERSION = $(LUA_MESSAGEPACK_VERSION_UPSTREAM)-1
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_4)$(BR2_PACKAGE_LUA_5_5),y)
- LUA_MESSAGEPACK_NAME_UPSTREAM = lua-MessagePack-lua53
- else
- LUA_MESSAGEPACK_NAME_UPSTREAM = lua-MessagePack
-diff --git a/package/lua-mqtt/Config.in b/package/lua-mqtt/Config.in
-index b8f040958..b46269e5a 100644
---- a/package/lua-mqtt/Config.in
-+++ b/package/lua-mqtt/Config.in
-@@ -1,6 +1,6 @@
- config BR2_PACKAGE_LUA_MQTT
- 	bool "lua-mqtt"
--	depends on BR2_PACKAGE_LUA_5_4
-+	depends on BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5
- 	help
- 	  client library for MQTT 3.1.1 & 5.
- 
-@@ -8,3 +8,4 @@ config BR2_PACKAGE_LUA_MQTT
- 
- comment "lua-mqtt needs a Lua >= 5.4"
- 	depends on !BR2_PACKAGE_LUA_5_4
-+	depends on !BR2_PACKAGE_LUA_5_5
-diff --git a/package/lua/5.5.1/0001-root-path.patch b/package/lua/5.5.1/0001-root-path.patch
+which ships its own getopt.h, which only declares a full getopt()
+prototype for the GNU C library (__GNU_LIBRARY__, defined by glibc and
+uClibc-ng). With other C libraries, i.e. musl, it falls back to the
+K&R-style declaration:
+
+  extern int getopt();
+
+GCC 15 defaults to C23, where empty parentheses mean (void), so this
+now conflicts with the prototype from unistd.h:
+
+getopt.h:105:12: error: conflicting types for 'getopt'; have 'int(void)'
+  105 | extern int getopt();
+      |            ^~~~~~
+unistd.h:127:5: note: previous declaration of 'getopt' with type 'int(int,  char * const*, const char *)'
+
+Add a patch, submitted upstream, that uses the full prototype in the
+non-GNU branch as well. which 2.26, the latest release, still has the
+old declaration.
+
+This issue has been present since commit a75b8623f551 ("package/gcc:
+switch to GCC 15.x as the default"), as GCC 15 is the first version to
+default to C23. It therefore affects 2026.08 and later. Configurations
+using GCC 15 with musl in earlier releases are affected as well.
+
+Fixes:
+https://autobuild.buildroot.org/results/ce5f6d2371132f7044abb37bc86794afcf07c167
+
+Fixes: a75b8623f5515d99bec48f96586115953150558e ("package/gcc: switch to GCC 15.x as the default")
+Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+---
+Changes v4 -> v5 (Yegor Yefremov):
+- the autobuilders now hit it (GCC 15 + musl), reproduced on
+  bootlin-x86-64-musl with utils/test-pkg (Thomas Petazzoni)
+- use the patch as submitted upstream to which-bugs@gnu.org, with an
+  Upstream: tag (Thomas Petazzoni)
+- explain the root cause (__GNU_LIBRARY__ fallback, C23 default in
+  GCC 15) and add the Fixes: trailer
+
+ ...0001-fix-getopt-prototype-for-GCC-15.patch | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 package/which/0001-fix-getopt-prototype-for-GCC-15.patch
+
+diff --git a/package/which/0001-fix-getopt-prototype-for-GCC-15.patch b/package/which/0001-fix-getopt-prototype-for-GCC-15.patch
 new file mode 100644
-index 000000000..1983ab08f
+index 0000000000..ebc7827128
 --- /dev/null
-+++ b/package/lua/5.5.1/0001-root-path.patch
-@@ -0,0 +1,18 @@
-+Adjust installation location to /usr.
++++ b/package/which/0001-fix-getopt-prototype-for-GCC-15.patch
+@@ -0,0 +1,43 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
++Date: Sun, 31 May 2026 22:39:06 +0530
++Subject: [PATCH] fix getopt prototype for GCC 15
 +
-+Upstream: N/A specific for Buildroot build
-+Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
++When building with GCC 15 and musl, the fallback declaration:
 +
-+Index: b/src/luaconf.h
-+===================================================================
-+--- a/src/luaconf.h
-++++ b/src/luaconf.h
-+@@ -241,7 +241,7 @@
-+ 
-+ #else			/* }{ */
-+ 
-+-#define LUA_ROOT	"/usr/local/"
-++#define LUA_ROOT	"/usr/"
-+ #define LUA_LDIR	LUA_ROOT "share/lua/" LUA_VDIR "/"
-+ #define LUA_CDIR	LUA_ROOT "lib/lua/" LUA_VDIR "/"
-+ 
-diff --git a/package/lua/5.5.1/0002-shared-libs-for-lua.patch b/package/lua/5.5.1/0002-shared-libs-for-lua.patch
-new file mode 100644
-index 000000000..611596095
---- /dev/null
-+++ b/package/lua/5.5.1/0002-shared-libs-for-lua.patch
-@@ -0,0 +1,79 @@
-+Add the compilation of a shared library.
-+Compile the lua binary with the shared library.
-+And install the shared library.
-+The variable BUILDMODE allows to switch between static and dynamic mode.
++    extern int getopt();
 +
-+Upstream: N/A specific for Buildroot build
-+Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
++conflicts with the getopt() prototype provided by system headers.
++GCC 15 defaults to C23, which removes support for K&R-style
++unprototyped function declarations, resulting in a build failure such
++as:
 +
-+Index: b/Makefile
-+===================================================================
-+--- a/Makefile
-++++ b/Makefile
-+@@ -42,6 +42,7 @@
-+ TO_BIN= lua luac
-+ TO_INC= lua.h luaconf.h lualib.h lauxlib.h lua.hpp
-+ TO_LIB= liblua.a
-++TO_SOLIB = liblua.so.$(R)
-+ TO_MAN= lua.1 luac.1
-+ 
-+ # Lua version and release.
-+@@ -57,6 +58,8 @@
-+ install: dummy
-+ 	cd src && $(MKDIR) $(INSTALL_BIN) $(INSTALL_INC) $(INSTALL_LIB) $(INSTALL_MAN) $(INSTALL_LMOD) $(INSTALL_CMOD)
-+ 	cd src && $(INSTALL_EXEC) $(TO_BIN) $(INSTALL_BIN)
-++	test -f src/$(TO_SOLIB) && cd src && $(INSTALL_EXEC) $(TO_SOLIB) $(INSTALL_LIB) || :
-++	test -f src/$(TO_SOLIB) && ln -sf $(TO_SOLIB) $(INSTALL_LIB)/liblua.so || :
-+ 	cd src && $(INSTALL_DATA) $(TO_INC) $(INSTALL_INC)
-+ 	cd src && $(INSTALL_DATA) $(TO_LIB) $(INSTALL_LIB)
-+ 	cd doc && $(INSTALL_DATA) $(TO_MAN) $(INSTALL_MAN)
-+Index: b/src/Makefile
-+===================================================================
-+--- a/src/Makefile
-++++ b/src/Makefile
-+@@ -33,6 +33,7 @@
-+ PLATS= guess aix bsd c89 freebsd generic ios linux linux-readline macosx mingw posix solaris
-+ 
-+ LUA_A=	liblua.a
-++LUA_SO=	liblua.so
-+ CORE_O=	lapi.o lcode.o lctype.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o ltm.o lundump.o lvm.o lzio.o
-+ LIB_O=	lauxlib.o lbaselib.o lcorolib.o ldblib.o liolib.o lmathlib.o loadlib.o loslib.o lstrlib.o ltablib.o lutf8lib.o linit.o
-+ BASE_O= $(CORE_O) $(LIB_O) $(MYOBJS)
-+@@ -44,8 +45,13 @@
-+ LUAC_O=	luac.o
-+ 
-+ ALL_O= $(BASE_O) $(LUA_O) $(LUAC_O)
-++ifneq (dynamic,$(BUILDMODE))
-+ ALL_T= $(LUA_A) $(LUA_T) $(LUAC_T)
-++else
-++ALL_T= $(LUA_A) $(LUA_SO) $(LUA_T) $(LUAC_T)
-++endif
-+ ALL_A= $(LUA_A)
-++ALL_SO= $(LUA_SO)
-+ 
-+ # Targets start here.
-+ default: $(PLAT)
-+@@ -56,12 +62,23 @@
-+ 
-+ a:	$(ALL_A)
-+ 
-++so:	$(ALL_SO)
-++
-+ $(LUA_A): $(BASE_O)
-+ 	$(AR) $@ $(BASE_O)
-+ 	$(RANLIB) $@
-+ 
-++$(LUA_SO): $(CORE_O) $(LIB_O)
-++	$(CC) -o $@.$(PKG_VERSION) -shared -Wl,-soname="$@.$(PKG_VERSION)" $?
-++	ln -fs $@.$(PKG_VERSION) $@
-++
-++ifneq (dynamic,$(BUILDMODE))
-+ $(LUA_T): $(LUA_O) $(LUA_A)
-+ 	$(CC) -o $@ $(LDFLAGS) $(LUA_O) $(LUA_A) $(LIBS)
-++else
-++$(LUA_T): $(LUA_O) $(LUA_SO)
-++	$(CC) -o $@ -L. $(LDFLAGS) $(LUA_O) -llua $(LIBS)
-++endif
-+ 
-+ $(LUAC_T): $(LUAC_O) $(LUA_A)
-+ 	$(CC) -o $@ $(LDFLAGS) $(LUAC_O) $(LUA_A) $(LIBS)
-diff --git a/package/lua/5.5.1/0003-linenoise.patch b/package/lua/5.5.1/0003-linenoise.patch
-new file mode 100644
-index 000000000..90bfaa257
---- /dev/null
-+++ b/package/lua/5.5.1/0003-linenoise.patch
-@@ -0,0 +1,24 @@
-+Add support of linenoise (replace readline)
++    getopt.h:105:12: error: conflicting types for 'getopt'
++    unistd.h:127:5: note: previous declaration of 'getopt'
 +
-+Upstream: http://lua-users.org/lists/lua-l/2010-03/msg00879.html
-+Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
++Fix by providing the full prototype in the non-GNU fallback branch,
++matching the declaration provided by libc headers.
 +
-+Index: b/src/lua.c
-+===================================================================
-+--- a/src/lua.c
-++++ b/src/lua.c
-+@@ -470,6 +470,14 @@ static int handle_luainit (lua_State *L) {
-+ #define lua_saveline(line)	add_history(line)
-+ #define lua_freeline(line)	free(line)
-+ 
-++#elif defined(LUA_USE_LINENOISE)
-++
-++#include <linenoise.h>
-++#define lua_initreadline(L)	((void)L)
-++#define lua_readline(buff,prompt)	((void)buff, linenoise(prompt))
-++#define lua_saveline(line)	linenoiseHistoryAdd(line)
-++#define lua_freeline(line)	free(line)
-++
-+ #else		/* }{ */
-+ /* use dynamically loaded readline (or nothing) */
-+ 
-diff --git a/package/lua/5.5.1/lua.hash b/package/lua/5.5.1/lua.hash
-new file mode 100644
-index 000000000..36b945d06
---- /dev/null
-+++ b/package/lua/5.5.1/lua.hash
-@@ -0,0 +1,5 @@
-+# Hashes from: https://www.lua.org/ftp/
-+sha256  1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce  lua-5.5.1.tar.gz
++Upstream: https://lists.gnu.org/archive/html/which-bugs/2026-05/msg00003.html
++Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
++Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
++---
++ getopt.h | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+# Locally computed
-+sha256  f6cb9082089df5bc843e7cf6cf55fac1a100b4d8a46c5272b6cac8f69856cdd6  doc/readme.html
-diff --git a/package/lua/Config.in b/package/lua/Config.in
-index 512109044..051da6ffb 100644
---- a/package/lua/Config.in
-+++ b/package/lua/Config.in
-@@ -30,9 +30,13 @@ config BR2_PACKAGE_LUA_5_4
- 	bool "Lua 5.4.x"
- 	select BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_4
- 
-+config BR2_PACKAGE_LUA_5_5
-+	bool "Lua 5.5.x"
-+	select BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_5
++diff --git a/getopt.h b/getopt.h
++index f080053..081334f 100644
++--- a/getopt.h
+++++ b/getopt.h
++@@ -102,7 +102,7 @@ struct option {
++    errors, only prototype getopt for the GNU C library.  */
++ extern int getopt(int argc, char *const *argv, const char *shortopts);
++ #else  /* not __GNU_LIBRARY__ */
++-extern int getopt();
+++extern int getopt(int argc, char *const *argv, const char *shortopts);
++ #endif /* __GNU_LIBRARY__ */
++ extern int getopt_long(int argc, char *const *argv, const char *shortopts, const struct option *longopts, int *longind);
++ extern int getopt_long_only(int argc, char *const *argv, const char *shortopts, const struct option *longopts,
++-- 
++2.34.1
 +
- endchoice
- 
--if BR2_PACKAGE_LUA_5_4
-+if BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5
- config BR2_PACKAGE_LUA_32BITS
- 	bool "Use 32 bit numbers"
- 	default y if !BR2_ARCH_IS_64
-diff --git a/package/lua/lua.mk b/package/lua/lua.mk
-index 488c70268..89d371ae7 100644
---- a/package/lua/lua.mk
-+++ b/package/lua/lua.mk
-@@ -4,7 +4,9 @@
- #
- ################################################################################
- 
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_5),y)
-+LUA_VERSION = 5.5.1
-+else ifeq ($(BR2_PACKAGE_LUA_5_4),y)
- LUA_VERSION = 5.4.9
- else
- LUA_VERSION = 5.1.5
-@@ -12,7 +14,7 @@ endif
- LUA_SITE = https://www.lua.org/ftp
- LUA_INSTALL_STAGING = YES
- LUA_LICENSE = MIT
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_4)$(BR2_PACKAGE_LUA_5_5),y)
- LUA_LICENSE_FILES = doc/readme.html
- else
- LUA_LICENSE_FILES = COPYRIGHT
-@@ -29,7 +31,9 @@ LUA_PROVIDES = luainterpreter
- 
- LUA_CFLAGS = -Wall -fPIC -DLUA_USE_POSIX
- 
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_5),y)
-+LUA_CFLAGS += -DLUA_COMPAT_MATHLIB
-+else ifeq ($(BR2_PACKAGE_LUA_5_4),y)
- LUA_CFLAGS += -DLUA_COMPAT_5_3
- endif
- 
-diff --git a/package/luainterpreter/Config.in b/package/luainterpreter/Config.in
-index 87fc9cf5a..d8afca30a 100644
---- a/package/luainterpreter/Config.in
-+++ b/package/luainterpreter/Config.in
-@@ -9,6 +9,7 @@ config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION
- 	string
- 	default "5.1" if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_1
- 	default "5.4" if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_4
-+	default "5.5" if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_5
- 
- config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_1
- 	bool
-@@ -16,6 +17,9 @@ config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_1
- config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_4
- 	bool
- 
-+config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_5
-+	bool
-+
- config BR2_PACKAGE_PROVIDES_HOST_LUAINTERPRETER
- 	string
- 	default "host-lua"
-diff --git a/package/pkg-luarocks.mk b/package/pkg-luarocks.mk
-index 47100084b..9092a635a 100644
---- a/package/pkg-luarocks.mk
-+++ b/package/pkg-luarocks.mk
-@@ -23,6 +23,9 @@ HOST_LUAROCKS_CFLAGS = $(HOST_CFLAGS) -fPIC
- ifeq ($(BR2_PACKAGE_LUA_5_4),y)
- LUAROCKS_CFLAGS += -DLUA_COMPAT_5_3
- HOST_LUAROCKS_CFLAGS += -DLUA_COMPAT_5_3
-+else ifeq ($(BR2_PACKAGE_LUA_5_5),y)
-+LUAROCKS_CFLAGS += -DLUA_COMPAT_MATHLIB
-+HOST_LUAROCKS_CFLAGS += -DLUA_COMPAT_MATHLIB
- endif
- 
- ################################################################################
-diff --git a/package/weston/Config.in b/package/weston/Config.in
-index dcb5c7544..1bb9e3167 100644
---- a/package/weston/Config.in
-+++ b/package/weston/Config.in
-@@ -177,11 +177,11 @@ config BR2_PACKAGE_WESTON_SHELL_KIOSK
- config BR2_PACKAGE_WESTON_SHELL_LUA
- 	bool "lua shell"
- 	default y
--	depends on BR2_PACKAGE_LUA_5_4
-+	depends on BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5
- 	select BR2_PACKAGE_WESTON_HAS_SHELL
- 
- comment "lua shell needs a Lua >= 5.4"
--	depends on !BR2_PACKAGE_LUA_5_4
-+	depends on !(BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5)
- 
- config BR2_PACKAGE_WESTON_SIMPLE_CLIENTS
- 	bool "simple clients"
-diff --git a/package/wireplumber/Config.in b/package/wireplumber/Config.in
-index 833bd9ccd..ed3aae487 100644
---- a/package/wireplumber/Config.in
-+++ b/package/wireplumber/Config.in
-@@ -1,7 +1,7 @@
- config BR2_PACKAGE_WIREPLUMBER
- 	bool "wireplumber"
- 	depends on BR2_PACKAGE_PIPEWIRE
--	depends on BR2_PACKAGE_LUA_5_4
-+	depends on BR2_PACKAGE_LUA_5_4 || BR2_PACKAGE_LUA_5_5
- 	depends on BR2_USE_WCHAR # libglib2
- 	depends on BR2_TOOLCHAIN_HAS_THREADS # libglib2
- 	depends on !BR2_TOOLCHAIN_USES_UCLIBC # gettid
-@@ -21,4 +21,4 @@ comment "wireplumber needs a glibc or musl toolchain w/ wchar, threads and Lua >
- 	depends on BR2_USE_MMU
- 	depends on !BR2_USE_WCHAR || !BR2_TOOLCHAIN_HAS_THREADS || \
- 		BR2_TOOLCHAIN_USES_UCLIBC || \
--		!BR2_PACKAGE_LUA_5_4
-+		(!BR2_PACKAGE_LUA_5_4 && !BR2_PACKAGE_LUA_5_5)
-diff --git a/package/wireshark/wireshark.mk b/package/wireshark/wireshark.mk
-index fb99d0cad..41688d377 100644
---- a/package/wireshark/wireshark.mk
-+++ b/package/wireshark/wireshark.mk
-@@ -103,7 +103,7 @@ else
- WIRESHARK_CONF_OPTS += -DENABLE_LIBSSH=OFF
- endif
- 
--ifeq ($(BR2_PACKAGE_LUA_5_4),y)
-+ifeq ($(BR2_PACKAGE_LUA_5_4)$(BR2_PACKAGE_LUA_5_5),y)
- WIRESHARK_CONF_OPTS += -DENABLE_LUA=ON
- WIRESHARK_DEPENDENCIES += lua
- else
 -- 
-2.43.0
+2.34.1
 
 _______________________________________________
 buildroot mailing list
