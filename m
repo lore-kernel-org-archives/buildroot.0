@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39158606A32E
-	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 12:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C7D606A336
+	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 12:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=FrundYZm;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aR6QywyR
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WljUDx+D;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gGj1Xnc8
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F036F60AEC;
-	Fri, 11 Dec 2026 12:38:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0E5DB4051C;
+	Fri, 11 Dec 2026 12:38:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TUtMwIiOmVV6; Fri, 11 Dec 2026 12:38:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CD1FE60AA2
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796992694;
-	b=sgQT7lgQeltoUljVd2HC44o/dvRWEveNwomnFoGUNriCLz0TRCMJFNnXR8Hd+TIjdVPT
-	 n91pFgjC9XpnhVr5gFsqU3abDZV/quX2cSJJnqO/cV+8SAxF68BkjgIqJpBXW6XznuxdI
-	 Mnic1MJlTflfXEWsmLeM1YQ+xg8kI+//+n61KBgZ73qqJHKWMpBiL+u0EiyCt6exHAzC2
-	 Xeg+Wg3RKx8y/NYUB33VSxEgeuScxrxyFfaKaa8k/KK2GxBpENuScN2pwMDJgIE6C9Dqu
-	 NjfugQU84ou9EI3rd3A5+SxhXGkyKRLdr54s3k3WjjW+SwLq7A2bn/t0XhYvgi+p1Ig==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YNvqCc_dY79a; Fri, 11 Dec 2026 12:38:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3BE1D40B41
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796992698;
+	b=kx8ftXptj+3U4rVz8OEyzCy2RZD7yxO2hRo3tpIx6e78UciqKgVgUTR8eK3zawup7CgN
+	 13ZQkv6B0s1Isvcs6BwvsSL7fM5MeYH8tqvk42Pd1Ucvhd4oUzPTx669DiY+SNufcOzPX
+	 D0e6Y1mO/A1QeMpkiD8xxcyG0/mAT36ixCOdFIHH9pKZkqIQQNSGcDi9OyIYO8mVjDTnT
+	 UVrOtbfg5/fEndI1dJgUMRBJkjkYCOQMIRV4AUaGY99nAu9VMMve6JTIfszpTD7UtIOtg
+	 yPfHuagqBZBTF+XbZ5y6utt+msA2aT0DHSWHFte2eqCxH0GrLgFSPST0mr08VYATslw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796992694;
+	c=relaxed/relaxed; t=1796992698;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,115 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=5kvpMHcn2Dw8RmICfpMH3GFupUaoYV3BUexV5JxWOuA=;
-	b=cgryyTNZolUC9EziqWhfF9LxXq3SPgLWGwXEyt+2WIkonA12oPz1mbGSyeFUQfFpk8uW
-	 LrqL8TqrNOxkiq4uhTmi69Hul24FmLbPIeShxdTNXaIEJivKkZQTvjXWjHx9EdoQG2uhC
-	 jYCwBHwOKO67XHo5shbqcIZz1OmvvOc5MwesSldH6rW6KfiOR6Kqnxn+X4JDpCT7xv+oq
-	 jCIJb2DYn9gtBqWRBcQiUVMICWkgsjFBYVEyxs9kwGHyfDoCmF8M4wO7k70K68L1ZZ8Sa
-	 UtOKlFAUyA01ynr2nfP/SioBAPAu9GEcz4BHAR83KX6fqPh1wjju/+5qbh8TSAUjxTQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=/I/pXWwHj2rBh/5qRXa6jlNboulyYJX3EUBPghjXzz4=;
+	b=CS3fyzBT9qygxMzcJwXgfsqT35LvUpIbWTc70izdiotQqYb9f/PSX6IlXidOSm0GphEz
+	 cPBXe0Im0zZ9Mr3WlBg0kqKZgli8HOpaovCaIHy2GadY882t5j2lRv/SxB4uHwMyX38EH
+	 3ddLn9HUS7FTI02wcvnSbaGJpvWXMkDwu1oMH1ola+puwIdqdG1yUCgA3xgwkyAgbyHNj
+	 lz0zDaUpEKVQqeusU+DUtgvlOz9aTUXx7/WFIvDEsm9sei8C7LbzAPbmjXKh+II5lRydu
+	 dzS4pBHQgRvwT1bpB88Er9AHN1aO7OX4nzWZMrh+iTGdGqFv1t37Y4QRpswzXx7Oj1A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796992694;
-	bh=5kvpMHcn2Dw8RmICfpMH3GFupUaoYV3BUexV5JxWOuA=;
+	s=default; t=1796992698;
+	bh=/I/pXWwHj2rBh/5qRXa6jlNboulyYJX3EUBPghjXzz4=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=FrundYZmuKU0EorIr7YXCpZU8EFzcgCeu9lfR22xKwWBHUGv3Y1IdEiFMmhCTToz4
-	 znBdPdzVCrxqx3Z/jVRvXz97ercj80v9GBaqN5dyBbImlLqPzToU/WLrpGIGN9yJGZ
-	 YGBg6H39UKaE3zhN+FWPPo/HJDqLvYeMmFh8BSP8H8INI6YmeyZQOucTXWhbbNl94d
-	 ucThyvQosTHpn4bxcmGfrOQP+ci4IDBQIWBy7+TUs64rWAPK8HrkqUDXXLXfLEFcH5
-	 m5PVQ8FcymJX4enYBTdgUAJB+uhfMN+NnX6m596C3nIAV+tzOHorvXaxgzirnZJQVT
-	 QNDRyVoVde/nw==
+	b=WljUDx+DH4LvzyrV6YUvF/xpraaxwPBwMko1Z7CL5ND/dgCOSkhhmJtcjJ7Aro9/8
+	 24Y5sj1Q2wC0DOfnrH7xt8090hvWg5fbeeHXfImBU7W2HemBSVHnMFdeo3cTO6wySi
+	 0Z72Xas7lhMuXKqkyitW+pO+7cFK++4hjWekgiDphMArJxtHuM/UHaSHP86MGgRT49
+	 iProLEALHi95TADahzdxTKeTgPove1L9j0qIvzfCFoHGDKbCxRuwG5+XhYLUHGUjFr
+	 CgDSPooUEIaLaksMGLrOx5C16QY57F6YIdZXcp1bG5VqKVWT1Hey3LHDUFgtwXokR2
+	 cSqobIwiRNNZw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CD1FE60AA2;
-	Fri, 11 Dec 2026 12:38:14 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 2C8C5111
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 12:38:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3BE1D40B41;
+	Fri, 11 Dec 2026 12:38:18 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 55002762
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 12:38:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 12EFE80F5F
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 12:38:09 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 3B80780C75
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 12:38:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1Ig7aWukBdpx for <buildroot@buildroot.org>;
+ id 0MvV36s7hwAW for <buildroot@buildroot.org>;
  Fri, 11 Dec 2026 12:38:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CF1C180C75
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 22E5380DE9
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::431"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
+ client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
  envelope-from=francois.perrad.86@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=aR6QywyR
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp1.osuosl.org (Postfix) with ESMTPS id CF1C180C75
- for <buildroot@busybox.net>; Fri, 11 Dec 2026 12:38:06 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bc2ca6bc6eso3157195e9.0
- for <buildroot@busybox.net>; Fri, 11 Dec 2026 04:38:06 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=gGj1Xnc8
+Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
+ [IPv6:2a00:1450:4864:20::431])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 22E5380DE9
+ for <buildroot@busybox.net>; Fri, 11 Dec 2026 12:38:07 +0000 (UTC)
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-4a7b8abe209so577591f8f.0
+ for <buildroot@busybox.net>; Fri, 11 Dec 2026 04:38:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796992685; x=1797597485; darn=busybox.net;
+ d=gmail.com; s=20260707; t=1796992686; x=1797597486; darn=busybox.net;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=l2sKgNfXk4zPJK7xaNPFdZvei9x+CVcxMHfRYDoGuuU=;
- b=aR6QywyReyR1qBjmVpsFk0hdDTF+EZvci8QNCeeilEkCwlOT5g+IUqXW04xyGdzBl/
- 0ckkbvw1HwlsV8AzTui+uPNJz6hitUCvH51+ueButTzX4qP6wYTfy2C3wpkdztWH8PRx
- 8mnmwAp6+9k4b2ks4/P4U7pCGlii9JNSbi69tQ63fnvt/536KKOq7RuXXIyjgTHkkjgl
- +uA95xfWlDg4x9vxMmCAVI+iEc+tYGBgvTs1m+9YobaErFGiovdGbsjcxS1QHdGKInSj
- WTR6TaKi37rPBlmxuYdxdkiR2AjG35IusF2cm2oEy1Ovl2o7tnlDGOb6O060Xso03/0N
- vuoQ==
+ bh=yU1dcYGahAayOj5i6+4cO61cSEUt4CbmOjWtE9eBSZA=;
+ b=gGj1Xnc8PzxW8ln/7tY7MiOTWvrz/z0BauD0RNOeanQfSDBcJeCcGdTyEWzv/T9DkY
+ J209xZmnHOPAG4NBWdwK3IIliDrl6rf8UYnEUGjrqxTMUM/jck/bfNol9jSoKabNbDpe
+ zw/OI7WcU91158aWGWd4vBxpdhlLTFfxQMMq3mMPn1GR3JUu5h0p2hEkIMfBQBbi2WzI
+ U9N2/LjWEXBTNFx47wVu9W+dDxlThY7AST7p+pNlZKaIV4eabrcQFX8RN2/7lMx93Nda
+ ci9hYsCmuDcUacg30e+rMQmyzbYET6jlBHtkIWD8gg58xtEkb4IZ2sYdI+FJ0y7ZTQeM
+ 0meg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796992685; x=1797597485;
+ d=1e100.net; s=20260707; t=1796992686; x=1797597486;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=l2sKgNfXk4zPJK7xaNPFdZvei9x+CVcxMHfRYDoGuuU=;
- b=r2t3k43j4VS5lTVLujbDgvA4rCddQ64ohQfTeHFiP+DXQbB6QoH65rfwEL60ctOrR9
- 98aBegVAg5NRO8DM/7vFB2l85Jy6ryBV1XaxDbE8sptBocSNptCO1kinY4Keyk9ttY3d
- UIlXf++vuFWhoiNS/JjS+wkuT1FARpc9eEBCQS8mSIRqsmZaXhNb4h31T08Zzrj307I2
- S9kuf5f6MUK958WjKzpr2pXy1qWcFwStyKqJBW5c2egpsdTqrZCDqAmY31TSt55AXhAu
- DCkX+HLBwOBGpDbhzxyoBJhBMtkwENgA2bcMXkUOF9D8yzQkCagjQ9RkRgCPfNXXm/2k
- tDdg==
-X-Gm-Message-State: APuU4Z9BK5Q/YO5BwWcKpRHGMcejHxYUhhC5qHgF9kh3XyYNjD6UHaaV
- ACFxU+B4s2Dkq/1aK/6w/Vh6wGFJ7ZGreqSopNvSctiEtAdrgV4S9ureGlbs4w==
-X-Gm-Gg: AZFdTZexHk/AfkjUi70k3x5zYDlanK4zmLyx4Zpj8aZ3zPDnjw7zNplTo7DDy2YwtHf
- RwXDm3iBhIGJ8Er1mDv6y/FIf3kVk0Ex7c0woO8O2u5nLU1E7CDUOwHHpsTsugQlBppiCP/v32+
- trjRG6hioPcKjzI3dXsRoS2RHFadrxwbXG0uzLl4zjPFLRr6AstefMVluPRu581YNK64QRp3jLM
- SwQOdUVbSZL29hahXXM0wFzYrGj+GyPITFammB1O0+07l4DVjCOeaCErBGJAQ0C7McwiOgL26nd
- iRwGm2KeVQ5YQY/+wBw4jFQG6X25p4ppQuBHf3mC0J5slm8ZsJit1KvYp280fhRonP3d0q1z3fP
- U9OJc6ucdEGfkNYmz3lyVmFv3q2B+ZFgifNX3ZaNuVcD22xoQMgzt6cQeDErL3ONIbzA+M8VL6m
- 6inrtDwTEd5nMlcpxgQr42j8homJGxXnaxliwBc6g4469rueRJy97snwHDDl1N6tXt3lomgJoZ6
- cwYoCbeTCxWd0fMc4QBVAmYfg0BVNITTdcOXIV9bqvB87HsVXnM0h61eiYmCdRqblj4Zd1E9oHT
- 9PdVGyK3IICziu5mpPThY3ywmAz1EQ0opqLWF6CuglGp+WrjNJL6J0C6mM6i8qg+2uTnKgfHKZ0
- SXAhvIwKR
-X-Received: by 2002:a05:600c:c44c:10b0:4bc:1ab0:3d4f with SMTP id
- 5b1f17b1804b1-4bc2c0632d3mr20299205e9.11.1796992684951; 
- Fri, 11 Dec 2026 04:38:04 -0800 (PST)
+ bh=yU1dcYGahAayOj5i6+4cO61cSEUt4CbmOjWtE9eBSZA=;
+ b=EYtIJwNNHg/rRkjitUg4jo0Nn0aY1+wiiGGL8f9hBzz+JevvAVtIDpTev9zuCt3CdW
+ whjZJd4eni186bqh2h/zAw+shTXGjyY4IyMIOQQkMK9P9rJj02lxigVCcJp6/OqgT89b
+ L6rq56wyRimeoXvcsTOZu9DWnMG/aDEX+xOuO6/5CJg+aD3Np2mX5PMgPeDCUaBS5F2v
+ 0OvoL1DRziXNVjWzbSBdsWQCr9IK6i3Nl/qciq/mNATl02z2lHG1Zexy0bBgmAyAvmXs
+ gGBbmCaIGgCvGZPB+SVTCc3eHi9GkadOM6jb4joDUWavWSu/BLTxWIwn/BsJ98h6q1sh
+ dseQ==
+X-Gm-Message-State: AB4q+uGtcomF7sf+TlXfrg0xL5DrPBVZocFI8Ou5FTCedwu3RqDGQ/st
+ 2LkyrP2VrDa9W1pSsbdzP+JLyI8H8IneDZRDUJvcZiftnYQ9SoVTu1EqsbffbA==
+X-Gm-Gg: AZFdTZdKUu9XQwFoP06Qjyos+BLGQ+MQlsZuZHiDxks0G6xuTzNiNaDyvqf9KFsWztt
+ 3NehgbAD+gHN41t2aMZHC68qK8cNOPylx19L5ArYRrZtUbbHGDHoQi59JsMEgSLc89ATU5VyVQb
+ /Md9gqnXFblEUCT3Q0cxSYHm1nunNSDHoT3pjb+r1iHGFt3ijMLjZrvtBS3MeBfoUzmHT+68I+p
+ d6CiEw+s1CEe2XNIPr6Tfm2m6qSqJbcjgtQSzk3f0foqlm4ZtUBlQ6AngXXQ3LdIj8o9MCYD6hS
+ LsxkBUCfBvlbbsHEP1g2VJ+aKmp3/gKgdazhApu+mgE/dDXeRBCQ/GYTIY++ssqYBiUIk0c7bDR
+ UVNceLzaGV8sYXFYBs9wrcjKbND5bghvX4M5hcr4vMf6CTtqNSuDd5xw+IDyc8bBZv7m2vhTupJ
+ pXHuWSNF79L8kp3LoiuCqokNKvBcx+rC/tSrvSYK7UVgzZTOGzAPlFSTuvySlj1iFzdFOCmpByu
+ KLL2Xk4K7HOdA+B9KQMMwD11AYuHKFUNI+ejw6DQTD87fjcZEEbNPaExiDJlDcJYpknlDY8YjOr
+ c7EbMGZvps4YhhXsqwo+8yVxfVpzWUedNvFVvnqHlHh4If2qTqfly319S7ccgogVvYpujcN2Xpj
+ HPfLF2kPg7z8kdhp6HW6P28ix/a405Q==
+X-Received: by 2002:a5d:5c84:0:b0:4b9:15d1:46c9 with SMTP id
+ ffacd0b85a97d-4e33b77575amr4663648f8f.5.1796992685675; 
+ Fri, 11 Dec 2026 04:38:05 -0800 (PST)
 Received: from vm-2404.. (216.186.66.37.rev.sfr.net. [37.66.186.216])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e3418b3450sm5708863f8f.12.2026.12.11.04.38.04
+ ffacd0b85a97d-4e3418b3450sm5708863f8f.12.2026.12.11.04.38.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 04:38:04 -0800 (PST)
+ Fri, 11 Dec 2026 04:38:05 -0800 (PST)
 From: Francois Perrad <francois.perrad.86@gmail.com>
 To: buildroot@busybox.net
 Cc: Francois Perrad <francois.perrad.86@gmail.com>
-Date: Fri, 11 Dec 2026 13:37:57 +0100
-Message-ID: <20261211123759.15815-5-francois.perrad.86@gmail.com>
+Date: Fri, 11 Dec 2026 13:37:58 +0100
+Message-ID: <20261211123759.15815-6-francois.perrad.86@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211123759.15815-1-francois.perrad.86@gmail.com>
 References: <20261211123759.15815-1-francois.perrad.86@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 4/6] package/civetweb: bump to version
- 3309a6cac05335aa4371a0c3750b42fbe05d3cb4
+Subject: [Buildroot] [PATCH v2 5/6] package/lua: remove Lua 5.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -154,189 +153,553 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-this version includes the support for Lua 5.5
-
-remove upstream patches
-
-update homepage
-
-diff LICENSE.md: update copyright years
-
 Signed-off-by: Francois Perrad <francois.perrad.86@gmail.com>
 ---
- ...kefile.in-lua-fix-build-with-Lua-5.1.patch | 44 ---------------
- ...w-in-directory-URI-slash-redirection.patch | 56 -------------------
- package/civetweb/Config.in                    |  2 +-
- package/civetweb/civetweb.hash                |  4 +-
- package/civetweb/civetweb.mk                  |  5 +-
- 5 files changed, 5 insertions(+), 106 deletions(-)
- delete mode 100644 package/civetweb/0001-resources-Makefile.in-lua-fix-build-with-Lua-5.1.patch
- delete mode 100644 package/civetweb/0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch
+ Config.in.legacy                              |  9 +++
+ package/civetweb/civetweb.mk                  |  2 -
+ package/domoticz/Config.in                    |  6 +-
+ package/haproxy/haproxy.mk                    |  2 +-
+ .../lua-conciseserialization.mk               |  2 +-
+ package/lua-flu/Config.in                     |  6 +-
+ package/lua-lgdbm/Config.in                   |  6 +-
+ package/lua-messagepack/lua-messagepack.mk    |  2 +-
+ package/lua-mqtt/Config.in                    |  5 +-
+ package/lua-sdl2/Config.in                    |  6 +-
+ package/lua-sdl2/lua-sdl2.mk                  |  2 -
+ package/lua/5.3.6/0001-root-path.patch        | 18 -----
+ .../lua/5.3.6/0002-shared-libs-for-lua.patch  | 79 -------------------
+ package/lua/5.3.6/0003-linenoise.patch        | 23 ------
+ package/lua/5.3.6/lua.hash                    |  6 --
+ package/lua/Config.in                         |  9 +--
+ package/lua/lua.mk                            |  9 +--
+ package/luainterpreter/Config.in              |  4 -
+ package/pkg-luarocks.mk                       |  5 +-
+ package/wireplumber/Config.in                 |  6 +-
+ package/wireshark/wireshark.mk                |  2 +-
+ .../testing/tests/package/test_lua_sdl2.py    |  2 +-
+ 22 files changed, 36 insertions(+), 175 deletions(-)
+ delete mode 100644 package/lua/5.3.6/0001-root-path.patch
+ delete mode 100644 package/lua/5.3.6/0002-shared-libs-for-lua.patch
+ delete mode 100644 package/lua/5.3.6/0003-linenoise.patch
+ delete mode 100644 package/lua/5.3.6/lua.hash
 
-diff --git a/package/civetweb/0001-resources-Makefile.in-lua-fix-build-with-Lua-5.1.patch b/package/civetweb/0001-resources-Makefile.in-lua-fix-build-with-Lua-5.1.patch
-deleted file mode 100644
-index ac9655caf..000000000
---- a/package/civetweb/0001-resources-Makefile.in-lua-fix-build-with-Lua-5.1.patch
-+++ /dev/null
-@@ -1,44 +0,0 @@
--From 3afcd237e509a6700c449056dcc5b9092af31e6a Mon Sep 17 00:00:00 2001
--From: Fabrice Fontaine <fontaine.fabrice@gmail.com>
--Date: Mon, 6 Nov 2023 21:38:02 +0100
--Subject: [PATCH] resources/Makefile.in-lua: fix build with Lua 5.1
--
--Fix the following build failure with Lua 5.1 raised since version 1.16
--and
--https://github.com/civetweb/civetweb/commit/82ba5a04c9a1ca980d8dfe00c18e086017e8ab25:
--
--/home/buildroot/autobuild/instance-1/output-1/host/opt/ext-toolchain/bin/../lib/gcc/sh4-buildroot-linux-gnu/13.2.0/../../../../sh4-buildroot-linux-gnu/bin/ld: out/src/third_party/lua_struct.o: in function `luaopen_struct':
--lua_struct.c:(.text+0xce4): undefined reference to `luaL_newlib'
--
--Fixes:
-- - http://autobuild.buildroot.org/results/7459b504e52f473c5830c0f3c7bffd037f6e1770
--
--Signed-off-by: Fabrice Fontaine <fontaine.fabrice@gmail.com>
--Upstream: https://github.com/civetweb/civetweb/pull/1211
-----
-- resources/Makefile.in-lua | 2 ++
-- 1 file changed, 2 insertions(+)
--
--diff --git a/resources/Makefile.in-lua b/resources/Makefile.in-lua
--index d3038f66..45f80181 100644
----- a/resources/Makefile.in-lua
--+++ b/resources/Makefile.in-lua
--@@ -150,6 +150,7 @@ CFLAGS += -DUSE_LUA_FILE_SYSTEM
-- #SOURCE_DIRS = $(LFS_DIR)
-- 
-- 
--+ifneq ($(WITH_LUA_VERSION), 501)
-- LXX_DIR = src/third_party
-- LXX_SOURCE_FILES = lua_struct.c
-- LXX_SOURCES = $(addprefix $(LXX_DIR)/, $(LXX_SOURCE_FILES))
--@@ -159,6 +160,7 @@ OBJECTS += $(LXX_OBJECTS)
-- CFLAGS += $(LXX_CFLAGS)
-- CFLAGS += -DUSE_LUA_STRUCT
-- #SOURCE_DIRS = $(LXX_DIR)
--+endif
-- 
-- 
-- ifneq ($(WITH_LUA_VERSION), 501)
---- 
--2.42.0
--
-diff --git a/package/civetweb/0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch b/package/civetweb/0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch
-deleted file mode 100644
-index 399fafb4b..000000000
---- a/package/civetweb/0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch
-+++ /dev/null
-@@ -1,56 +0,0 @@
--From 76e222bcb77ba8452e5da4e82ae6cecd499c25e0 Mon Sep 17 00:00:00 2001
--From: krispybyte <krispybyte@proton.me>
--Date: Sat, 21 Jun 2025 23:33:50 +0300
--Subject: [PATCH] Fix heap overflow in directory URI slash redirection
--
--CVE: CVE-2025-55763
--Upstream: https://github.com/civetweb/civetweb/commit/76e222bcb77ba8452e5da4e82ae6cecd499c25e0
--[thomas: fix offset]
--Signed-off-by: Thomas Perale <thomas.perale@mind.be>
-----
-- src/civetweb.c | 23 ++++++++++++++++++-----
-- 1 file changed, 18 insertions(+), 5 deletions(-)
--
--diff --git a/src/civetweb.c b/src/civetweb.c
--index bbc9aa8be..e969c939f 100644
----- a/src/civetweb.c
--+++ b/src/civetweb.c
--@@ -15242,7 +15242,6 @@ handle_request(struct mg_connection *conn)
-- 	/* 12. Directory uris should end with a slash */
-- 	if (file.stat.is_directory && ((uri_len = (int)strlen(ri->local_uri)) > 0)
-- 	    && (ri->local_uri[uri_len - 1] != '/')) {
---
-- 		/* Path + server root */
-- 		size_t buflen = UTF8_PATH_MAX * 2 + 2;
-- 		char *new_path;
--@@ -15254,12 +15254,26 @@ handle_request(struct mg_connection *conn)
-- 			mg_send_http_error(conn, 500, "out or memory");
-- 		} else {
-- 			mg_get_request_link(conn, new_path, buflen - 1);
---			strcat(new_path, "/");
--+
--+			size_t len = strlen(new_path);
--+			if (len + 1 < buflen) {
--+				new_path[len] = '/';
--+				new_path[len + 1] = '\0';
--+				len += 1;
--+			}
--+
-- 			if (ri->query_string) {
---				/* Append ? and query string */
---				strcat(new_path, "?");
---				strcat(new_path, ri->query_string);
--+				if (len + 1 < buflen) {
--+					new_path[len] = '?';
--+					new_path[len + 1] = '\0';
--+					len += 1;
--+				}
--+
--+				/* Append with size of space left for query string + null terminator */
--+				size_t max_append = buflen - len - 1;
--+				strncat(new_path, ri->query_string, max_append);
-- 			}
--+
-- 			mg_send_http_redirect(conn, new_path, 301);
-- 			mg_free(new_path);
-- 		}
-diff --git a/package/civetweb/Config.in b/package/civetweb/Config.in
-index 6bca5ed8f..afa6a1efb 100644
---- a/package/civetweb/Config.in
-+++ b/package/civetweb/Config.in
-@@ -6,7 +6,7 @@ config BR2_PACKAGE_CIVETWEB
- 	help
- 	  Full featured embedded web server with Lua support.
+diff --git a/Config.in.legacy b/Config.in.legacy
+index 8efc47688..4f5ae45a9 100644
+--- a/Config.in.legacy
++++ b/Config.in.legacy
+@@ -144,6 +144,15 @@ endif
  
--	  https://sourceforge.net/projects/civetweb
-+	  https://github.com/civetweb/civetweb
+ ###############################################################################
  
- if BR2_PACKAGE_CIVETWEB
++comment "Legacy options removed in 2027.02"
++
++config BR2_PACKAGE_LUA_5_3
++	bool "Lua 5.3.x version removed"
++	select BR2_LEGACY
++	help
++	  The Lua 5.3.x version was removed.
++# Note: BR2_PACKAGE_LUA_5_3 is still referenced from package/lua/Config.in
++
+ comment "Legacy options removed in 2026.11"
  
-diff --git a/package/civetweb/civetweb.hash b/package/civetweb/civetweb.hash
-index 0daa6efee..116066ad2 100644
---- a/package/civetweb/civetweb.hash
-+++ b/package/civetweb/civetweb.hash
-@@ -1,3 +1,3 @@
- # Locally calculated
--sha256  f0e471c1bf4e7804a6cfb41ea9d13e7d623b2bcc7bc1e2a4dd54951a24d60285  civetweb-1.16.tar.gz
--sha256  bc24af9ffb777f4842f8556ac752efd5ea212c55d2eccfae58cc2c2a24ea1f03  LICENSE.md
-+sha256  b99ad9a02783ae92f6cd17a335fbd07547ac80d195876d348fe1c14d4e12533e  civetweb-3309a6cac05335aa4371a0c3750b42fbe05d3cb4.tar.gz
-+sha256  bf567777c38932fe77d76ffe23529e2f415ae7a5cdf8ed6200a2a0236acc8440  LICENSE.md
+ config BR2_PACKAGE_PRBOOM
 diff --git a/package/civetweb/civetweb.mk b/package/civetweb/civetweb.mk
-index af221e913..8bfb95ebf 100644
+index 8bfb95ebf..85919108a 100644
 --- a/package/civetweb/civetweb.mk
 +++ b/package/civetweb/civetweb.mk
-@@ -4,13 +4,12 @@
- #
- ################################################################################
+@@ -38,8 +38,6 @@ CIVETWEB_LIBS += `$(PKG_CONFIG_HOST_BINARY) --libs lua`
+ CIVETWEB_DEPENDENCIES += host-pkgconf lua
+ ifeq ($(BR2_PACKAGE_LUA_5_1),y)
+ CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=501
+-else ifeq ($(BR2_PACKAGE_LUA_5_3),y)
+-CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=503
+ else ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=504
+ endif
+diff --git a/package/domoticz/Config.in b/package/domoticz/Config.in
+index a12f2322c..7b729a126 100644
+--- a/package/domoticz/Config.in
++++ b/package/domoticz/Config.in
+@@ -7,7 +7,7 @@ config BR2_PACKAGE_DOMOTICZ
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # mosquitto
+ 	depends on BR2_INSTALL_LIBSTDCPP
+ 	depends on BR2_USE_WCHAR
+-	depends on BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4
++	depends on BR2_PACKAGE_LUA_5_4
+ 	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS # boost-thread
+ 	depends on !BR2_TOOLCHAIN_HAS_GCC_BUG_64735 # exception_ptr
+ 	select BR2_PACKAGE_BOOST
+@@ -33,14 +33,14 @@ config BR2_PACKAGE_DOMOTICZ
  
--CIVETWEB_VERSION = 1.16
--CIVETWEB_SITE = $(call github,civetweb,civetweb,v$(CIVETWEB_VERSION))
-+CIVETWEB_VERSION = 3309a6cac05335aa4371a0c3750b42fbe05d3cb4
-+CIVETWEB_SITE = $(call github,civetweb,civetweb,$(CIVETWEB_VERSION))
- CIVETWEB_LICENSE = MIT
- CIVETWEB_LICENSE_FILES = LICENSE.md
- CIVETWEB_CPE_ID_VALID = YES
+ 	  http://domoticz.com
  
--# 0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch
- CIVETWEB_IGNORE_CVES += CVE-2025-55763
+-comment "domoticz needs lua >= 5.3 and a toolchain w/ C++, gcc >= 7, NPTL, wchar, dynamic library"
++comment "domoticz needs lua 5.4 and a toolchain w/ C++, gcc >= 7, NPTL, wchar, dynamic library"
+ 	depends on BR2_USE_MMU
+ 	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS
+ 	depends on !BR2_INSTALL_LIBSTDCPP || \
+ 		!BR2_TOOLCHAIN_GCC_AT_LEAST_7 || \
+ 		!BR2_TOOLCHAIN_HAS_THREADS_NPTL || \
+ 		!BR2_USE_WCHAR || BR2_STATIC_LIBS || \
+-		!(BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4)
++		!BR2_PACKAGE_LUA_5_4
  
- CIVETWEB_CONF_OPTS = TARGET_OS=LINUX WITH_IPV6=1 \
+ comment "domoticz needs exception_ptr"
+ 	depends on BR2_TOOLCHAIN_HAS_GCC_BUG_64735
+diff --git a/package/haproxy/haproxy.mk b/package/haproxy/haproxy.mk
+index b572a775c..417d862e0 100644
+--- a/package/haproxy/haproxy.mk
++++ b/package/haproxy/haproxy.mk
+@@ -40,7 +40,7 @@ HAPROXY_MAKE_OPTS += USE_THREAD=1
+ endif
+ endif
+ 
+-ifeq ($(BR2_PACKAGE_LUA_5_3)$(BR2_PACKAGE_LUA_5_4),y)
++ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ HAPROXY_DEPENDENCIES += lua
+ HAPROXY_MAKE_OPTS += \
+ 	LUA_LIB_NAME=lua \
+diff --git a/package/lua-conciseserialization/lua-conciseserialization.mk b/package/lua-conciseserialization/lua-conciseserialization.mk
+index a777a4bae..fb7037104 100644
+--- a/package/lua-conciseserialization/lua-conciseserialization.mk
++++ b/package/lua-conciseserialization/lua-conciseserialization.mk
+@@ -6,7 +6,7 @@
+ 
+ LUA_CONCISESERIALIZATION_VERSION_UPSTREAM = 0.2.4
+ LUA_CONCISESERIALIZATION_VERSION = $(LUA_CONCISESERIALIZATION_VERSION_UPSTREAM)-1
+-ifeq ($(BR2_PACKAGE_LUA_5_3)$(BR2_PACKAGE_LUA_5_4),y)
++ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ LUA_CONCISESERIALIZATION_NAME_UPSTREAM = lua-ConciseSerialization-lua53
+ else
+ LUA_CONCISESERIALIZATION_NAME_UPSTREAM = lua-ConciseSerialization
+diff --git a/package/lua-flu/Config.in b/package/lua-flu/Config.in
+index 9b55ce5ab..97a81e0ab 100644
+--- a/package/lua-flu/Config.in
++++ b/package/lua-flu/Config.in
+@@ -3,7 +3,7 @@ config BR2_PACKAGE_LUA_FLU
+ 	depends on !BR2_STATIC_LIBS # libfuse
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS # libfuse
+ 	depends on BR2_USE_MMU # libfuse
+-	depends on !BR2_PACKAGE_LUA_5_4
++	depends on BR2_PACKAGE_LUA_5_1 || BR2_PACKAGE_LUAJIT
+ 	select BR2_PACKAGE_ATTR
+ 	select BR2_PACKAGE_LIBFUSE
+ 	help
+@@ -14,6 +14,6 @@ config BR2_PACKAGE_LUA_FLU
+ 
+ 	  http://piratery.net/flu/
+ 
+-comment "lua-flu needs a toolchain w/ threads, dynamic library, Lua <= 5.3"
++comment "lua-flu needs a toolchain w/ threads, dynamic library, Lua 5.1 or LuaJIT"
+ 	depends on BR2_USE_MMU
+-	depends on !BR2_TOOLCHAIN_HAS_THREADS || BR2_STATIC_LIBS || BR2_PACKAGE_LUA_5_4
++	depends on !BR2_TOOLCHAIN_HAS_THREADS || BR2_STATIC_LIBS || !(BR2_PACKAGE_LUA_5_1 || BR2_PACKAGE_LUAJIT)
+diff --git a/package/lua-lgdbm/Config.in b/package/lua-lgdbm/Config.in
+index 5d8636aff..bf43091ca 100644
+--- a/package/lua-lgdbm/Config.in
++++ b/package/lua-lgdbm/Config.in
+@@ -2,14 +2,14 @@ config BR2_PACKAGE_LUA_LGDBM
+ 	bool "lua-lgdbm"
+ 	depends on BR2_USE_MMU  # gdbm
+ 	depends on BR2_USE_WCHAR  #gdbm
+-	depends on BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4
++	depends on BR2_PACKAGE_LUA_5_4
+ 	select BR2_PACKAGE_GDBM
+ 	help
+ 	  A database library for Lua using GDBM.
+ 
+ 	  http://www.tecgraf.puc-rio.br/~lhf/ftp/lua/#lgdbm
+ 
+-comment "lua-lgdbm needs needs a toolchain with wchar, Lua >= 5.3"
++comment "lua-lgdbm needs needs a toolchain with wchar, Lua >= 5.4"
+ 	depends on !BR2_USE_MMU
+-	depends on !(BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4) \
++	depends on !BR2_PACKAGE_LUA_5_4 \
+ 		|| !BR2_USE_WCHAR
+diff --git a/package/lua-messagepack/lua-messagepack.mk b/package/lua-messagepack/lua-messagepack.mk
+index 7e5ab006c..b1682d0d8 100644
+--- a/package/lua-messagepack/lua-messagepack.mk
++++ b/package/lua-messagepack/lua-messagepack.mk
+@@ -6,7 +6,7 @@
+ 
+ LUA_MESSAGEPACK_VERSION_UPSTREAM = 0.5.4
+ LUA_MESSAGEPACK_VERSION = $(LUA_MESSAGEPACK_VERSION_UPSTREAM)-1
+-ifeq ($(BR2_PACKAGE_LUA_5_3)$(BR2_PACKAGE_LUA_5_4),y)
++ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ LUA_MESSAGEPACK_NAME_UPSTREAM = lua-MessagePack-lua53
+ else
+ LUA_MESSAGEPACK_NAME_UPSTREAM = lua-MessagePack
+diff --git a/package/lua-mqtt/Config.in b/package/lua-mqtt/Config.in
+index b71331905..b8f040958 100644
+--- a/package/lua-mqtt/Config.in
++++ b/package/lua-mqtt/Config.in
+@@ -1,11 +1,10 @@
+ config BR2_PACKAGE_LUA_MQTT
+ 	bool "lua-mqtt"
+-	depends on BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4
++	depends on BR2_PACKAGE_LUA_5_4
+ 	help
+ 	  client library for MQTT 3.1.1 & 5.
+ 
+ 	  https://fperrad.frama.io/lua-mqtt
+ 
+-comment "lua-mqtt needs a Lua >= 5.3"
+-	depends on !BR2_PACKAGE_LUA_5_3
++comment "lua-mqtt needs a Lua >= 5.4"
+ 	depends on !BR2_PACKAGE_LUA_5_4
+diff --git a/package/lua-sdl2/Config.in b/package/lua-sdl2/Config.in
+index d0c1b91eb..dcf8bb69c 100644
+--- a/package/lua-sdl2/Config.in
++++ b/package/lua-sdl2/Config.in
+@@ -1,7 +1,7 @@
+ config BR2_PACKAGE_LUA_SDL2
+ 	bool "lua-sdl2"
+ 	depends on !BR2_STATIC_LIBS
+-	depends on !BR2_PACKAGE_LUA_5_4
++	depends on BR2_PACKAGE_LUA_5_1 || BR2_PACKAGE_LUAJIT
+ 	select BR2_PACKAGE_SDL2
+ 	help
+ 	  Lua-SDL2 is a pure C binding of SDL2 to Lua 5.1, Lua 5.2,
+@@ -9,5 +9,5 @@ config BR2_PACKAGE_LUA_SDL2
+ 
+ 	  https://github.com/Tangent128/luasdl2
+ 
+-comment "lua-sdl2 needs a toolchain w/ dynamic library, Lua <= 5.3"
+-	depends on BR2_STATIC_LIBS || BR2_PACKAGE_LUA_5_4
++comment "lua-sdl2 needs a toolchain w/ dynamic library, Lua 5.1 or LuaJIT"
++	depends on BR2_STATIC_LIBS || !(BR2_PACKAGE_LUA_5_1 || BR2_PACKAGE_LUAJIT)
+diff --git a/package/lua-sdl2/lua-sdl2.mk b/package/lua-sdl2/lua-sdl2.mk
+index 43fa2668c..e8d9a662b 100644
+--- a/package/lua-sdl2/lua-sdl2.mk
++++ b/package/lua-sdl2/lua-sdl2.mk
+@@ -12,8 +12,6 @@ LUA_SDL2_DEPENDENCIES = luainterpreter sdl2
+ 
+ ifeq ($(BR2_PACKAGE_LUAJIT),y)
+ LUA_SDL2_LUAVER = JIT
+-else ifeq ($(BR2_PACKAGE_LUA_5_3),y)
+-LUA_SDL2_LUAVER = 53
+ else
+ LUA_SDL2_LUAVER = 51
+ endif
+diff --git a/package/lua/5.3.6/0001-root-path.patch b/package/lua/5.3.6/0001-root-path.patch
+deleted file mode 100644
+index b41df3ecb..000000000
+--- a/package/lua/5.3.6/0001-root-path.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-Adjust installation location to /usr.
+-
+-Upstream: N/A specific for Buildroot build
+-Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
+-
+-Index: b/src/luaconf.h
+-===================================================================
+---- a/src/luaconf.h
+-+++ b/src/luaconf.h
+-@@ -200,7 +200,7 @@
+-
+- #else			/* }{ */
+-
+--#define LUA_ROOT	"/usr/local/"
+-+#define LUA_ROOT	"/usr/"
+- #define LUA_LDIR	LUA_ROOT "share/lua/" LUA_VDIR "/"
+- #define LUA_CDIR	LUA_ROOT "lib/lua/" LUA_VDIR "/"
+- #define LUA_PATH_DEFAULT  \
+diff --git a/package/lua/5.3.6/0002-shared-libs-for-lua.patch b/package/lua/5.3.6/0002-shared-libs-for-lua.patch
+deleted file mode 100644
+index 082100747..000000000
+--- a/package/lua/5.3.6/0002-shared-libs-for-lua.patch
++++ /dev/null
+@@ -1,79 +0,0 @@
+-Add the compilation of a shared library.
+-Compile the lua binary with the shared library.
+-And install the shared library.
+-The variable BUILDMODE allows to switch between static and dynamic mode.
+-
+-Upstream: N/A specific for Buildroot build
+-Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
+-
+-Index: b/Makefile
+-===================================================================
+---- a/Makefile
+-+++ b/Makefile
+-@@ -42,6 +42,7 @@
+- TO_BIN= lua luac
+- TO_INC= lua.h luaconf.h lualib.h lauxlib.h lua.hpp
+- TO_LIB= liblua.a
+-+TO_SOLIB = liblua.so.$(R)
+- TO_MAN= lua.1 luac.1
+- 
+- # Lua version and release.
+-@@ -60,6 +61,8 @@
+- install: dummy
+- 	cd src && $(MKDIR) $(INSTALL_BIN) $(INSTALL_INC) $(INSTALL_LIB) $(INSTALL_MAN) $(INSTALL_LMOD) $(INSTALL_CMOD)
+- 	cd src && $(INSTALL_EXEC) $(TO_BIN) $(INSTALL_BIN)
+-+	test -f src/$(TO_SOLIB) && cd src && $(INSTALL_EXEC) $(TO_SOLIB) $(INSTALL_LIB) || :
+-+	test -f src/$(TO_SOLIB) && ln -sf $(TO_SOLIB) $(INSTALL_LIB)/liblua.so || :
+- 	cd src && $(INSTALL_DATA) $(TO_INC) $(INSTALL_INC)
+- 	cd src && $(INSTALL_DATA) $(TO_LIB) $(INSTALL_LIB)
+- 	cd doc && $(INSTALL_DATA) $(TO_MAN) $(INSTALL_MAN)
+-Index: b/src/Makefile
+-===================================================================
+---- a/src/Makefile
+-+++ b/src/Makefile
+-@@ -29,6 +29,7 @@
+- PLATS= aix bsd c89 freebsd generic linux macosx mingw posix solaris
+- 
+- LUA_A=	liblua.a
+-+LUA_SO=	liblua.so
+- CORE_O=	lapi.o lcode.o lctype.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o \
+- 	lmem.o lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o \
+- 	ltm.o lundump.o lvm.o lzio.o
+-@@ -43,8 +44,13 @@
+- LUAC_O=	luac.o
+- 
+- ALL_O= $(BASE_O) $(LUA_O) $(LUAC_O)
+-+ifneq (dynamic,$(BUILDMODE))
+- ALL_T= $(LUA_A) $(LUA_T) $(LUAC_T)
+-+else
+-+ALL_T= $(LUA_A) $(LUA_SO) $(LUA_T) $(LUAC_T)
+-+endif
+- ALL_A= $(LUA_A)
+-+ALL_SO= $(LUA_SO)
+- 
+- # Targets start here.
+- default: $(PLAT)
+-@@ -55,12 +61,23 @@
+- 
+- a:	$(ALL_A)
+- 
+-+so:	$(ALL_SO)
+-+
+- $(LUA_A): $(BASE_O)
+- 	$(AR) $@ $(BASE_O)
+- 	$(RANLIB) $@
+- 
+-+$(LUA_SO): $(CORE_O) $(LIB_O)
+-+	$(CC) -o $@.$(PKG_VERSION) -shared -Wl,-soname="$@.$(PKG_VERSION)" $?
+-+	ln -fs $@.$(PKG_VERSION) $@
+-+
+-+ifneq (dynamic,$(BUILDMODE))
+- $(LUA_T): $(LUA_O) $(LUA_A)
+- 	$(CC) -o $@ $(LDFLAGS) $(LUA_O) $(LUA_A) $(LIBS)
+-+else
+-+$(LUA_T): $(LUA_O) $(LUA_SO)
+-+	$(CC) -o $@ -L. $(LDFLAGS) $(LUA_O) -llua $(LIBS)
+-+endif
+- 
+- $(LUAC_T): $(LUAC_O) $(LUA_A)
+- 	$(CC) -o $@ $(LDFLAGS) $(LUAC_O) $(LUA_A) $(LIBS)
+diff --git a/package/lua/5.3.6/0003-linenoise.patch b/package/lua/5.3.6/0003-linenoise.patch
+deleted file mode 100644
+index 495177c32..000000000
+--- a/package/lua/5.3.6/0003-linenoise.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-Add support of linenoise (replace readline)
+-
+-Upstream: http://lua-users.org/lists/lua-l/2010-03/msg00879.html
+-Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
+-
+-Index: b/src/lua.c
+-===================================================================
+---- a/src/lua.c
+-+++ b/src/lua.c
+-@@ -85,6 +85,13 @@
+- #define lua_saveline(L,line)	((void)L, add_history(line))
+- #define lua_freeline(L,b)	((void)L, free(b))
+- 
+-+#elif defined(LUA_USE_LINENOISE)
+-+
+-+#include <linenoise.h>
+-+#define lua_readline(L,b,p)	((void)L, ((b)=linenoise(p)) != NULL)
+-+#define lua_saveline(L,line)	((void)L, linenoiseHistoryAdd(line))
+-+#define lua_freeline(L,b)	((void)L, free(b))
+-+
+- #else				/* }{ */
+- 
+- #define lua_readline(L,b,p) \
+diff --git a/package/lua/5.3.6/lua.hash b/package/lua/5.3.6/lua.hash
+deleted file mode 100644
+index 74849b310..000000000
+--- a/package/lua/5.3.6/lua.hash
++++ /dev/null
+@@ -1,6 +0,0 @@
+-# Hashes from: http://www.lua.org/ftp/
+-md5  83f23dbd5230140a3770d5f54076948d  lua-5.3.6.tar.gz
+-sha1  f27d20d6c81292149bc4308525a9d6733c224fa5  lua-5.3.6.tar.gz
+-
+-# Locally computed
+-sha256  2ddff2161e0c4487d744943565538743c0721485873092f6809d072a983b06ef  doc/readme.html
+diff --git a/package/lua/Config.in b/package/lua/Config.in
+index 7417670d4..512109044 100644
+--- a/package/lua/Config.in
++++ b/package/lua/Config.in
+@@ -14,7 +14,8 @@ config BR2_PACKAGE_PROVIDES_LUAINTERPRETER
+ 
+ choice
+ 	prompt "Lua Version"
+-	default BR2_PACKAGE_LUA_5_3 if BR2_PACKAGE_LUA_5_2 # legacy
++	default BR2_PACKAGE_LUA_5_4 if BR2_PACKAGE_LUA_5_2 # legacy
++	default BR2_PACKAGE_LUA_5_4 if BR2_PACKAGE_LUA_5_3 # legacy
+ 	default BR2_PACKAGE_LUA_5_4
+ 	help
+ 	  Select the version of Lua API/ABI you wish to use.
+@@ -25,17 +26,13 @@ config BR2_PACKAGE_LUA_5_1
+ 	select BR2_PACKAGE_LUA_CVT_N2S
+ 	select BR2_PACKAGE_LUA_CVT_S2N
+ 
+-config BR2_PACKAGE_LUA_5_3
+-	bool "Lua 5.3.x"
+-	select BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_3
+-
+ config BR2_PACKAGE_LUA_5_4
+ 	bool "Lua 5.4.x"
+ 	select BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_4
+ 
+ endchoice
+ 
+-if BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4
++if BR2_PACKAGE_LUA_5_4
+ config BR2_PACKAGE_LUA_32BITS
+ 	bool "Use 32 bit numbers"
+ 	default y if !BR2_ARCH_IS_64
+diff --git a/package/lua/lua.mk b/package/lua/lua.mk
+index 6dbdc9500..488c70268 100644
+--- a/package/lua/lua.mk
++++ b/package/lua/lua.mk
+@@ -6,15 +6,13 @@
+ 
+ ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ LUA_VERSION = 5.4.9
+-else ifeq ($(BR2_PACKAGE_LUA_5_3),y)
+-LUA_VERSION = 5.3.6
+ else
+ LUA_VERSION = 5.1.5
+ endif
+ LUA_SITE = https://www.lua.org/ftp
+ LUA_INSTALL_STAGING = YES
+ LUA_LICENSE = MIT
+-ifeq ($(BR2_PACKAGE_LUA_5_3)$(BR2_PACKAGE_LUA_5_4),y)
++ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ LUA_LICENSE_FILES = doc/readme.html
+ else
+ LUA_LICENSE_FILES = COPYRIGHT
+@@ -33,8 +31,6 @@ LUA_CFLAGS = -Wall -fPIC -DLUA_USE_POSIX
+ 
+ ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ LUA_CFLAGS += -DLUA_COMPAT_5_3
+-else ifeq ($(BR2_PACKAGE_LUA_5_3),y)
+-LUA_CFLAGS += -DLUA_COMPAT_5_2
+ endif
+ 
+ ifeq ($(BR2_PACKAGE_LUA_CVT_N2S),)
+@@ -79,9 +75,6 @@ endef
+ HOST_LUA_POST_PATCH_HOOKS += HOST_LUA_LUACONF
+ 
+ HOST_LUA_CFLAGS = -Wall -fPIC -DLUA_USE_DLOPEN -DLUA_USE_POSIX
+-ifeq ($(BR2_PACKAGE_LUA_5_3),y)
+-HOST_LUA_CFLAGS += -DLUA_COMPAT_5_2
+-endif
+ HOST_LUA_MYLIBS = -ldl
+ 
+ define LUA_BUILD_CMDS
+diff --git a/package/luainterpreter/Config.in b/package/luainterpreter/Config.in
+index 873fb345b..87fc9cf5a 100644
+--- a/package/luainterpreter/Config.in
++++ b/package/luainterpreter/Config.in
+@@ -8,15 +8,11 @@ config BR2_PACKAGE_PROVIDES_LUAINTERPRETER
+ config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION
+ 	string
+ 	default "5.1" if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_1
+-	default "5.3" if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_3
+ 	default "5.4" if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_4
+ 
+ config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_1
+ 	bool
+ 
+-config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_3
+-	bool
+-
+ config BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_4
+ 	bool
+ 
+diff --git a/package/pkg-luarocks.mk b/package/pkg-luarocks.mk
+index fd7985587..47100084b 100644
+--- a/package/pkg-luarocks.mk
++++ b/package/pkg-luarocks.mk
+@@ -20,10 +20,7 @@
+ LUAROCKS_RUN_CMD = $(HOST_DIR)/bin/luarocks
+ LUAROCKS_CFLAGS = $(TARGET_CFLAGS) -fPIC
+ HOST_LUAROCKS_CFLAGS = $(HOST_CFLAGS) -fPIC
+-ifeq ($(BR2_PACKAGE_LUA_5_3),y)
+-LUAROCKS_CFLAGS += -DLUA_COMPAT_5_2
+-HOST_LUAROCKS_CFLAGS += -DLUA_COMPAT_5_2
+-else ifeq ($(BR2_PACKAGE_LUA_5_4),y)
++ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ LUAROCKS_CFLAGS += -DLUA_COMPAT_5_3
+ HOST_LUAROCKS_CFLAGS += -DLUA_COMPAT_5_3
+ endif
+diff --git a/package/wireplumber/Config.in b/package/wireplumber/Config.in
+index 5f07a7c66..833bd9ccd 100644
+--- a/package/wireplumber/Config.in
++++ b/package/wireplumber/Config.in
+@@ -1,7 +1,7 @@
+ config BR2_PACKAGE_WIREPLUMBER
+ 	bool "wireplumber"
+ 	depends on BR2_PACKAGE_PIPEWIRE
+-	depends on BR2_PACKAGE_LUA_5_3 || BR2_PACKAGE_LUA_5_4
++	depends on BR2_PACKAGE_LUA_5_4
+ 	depends on BR2_USE_WCHAR # libglib2
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS # libglib2
+ 	depends on !BR2_TOOLCHAIN_USES_UCLIBC # gettid
+@@ -16,9 +16,9 @@ config BR2_PACKAGE_WIREPLUMBER
+ 
+ 	  https://pipewire.pages.freedesktop.org/wireplumber/
+ 
+-comment "wireplumber needs a glibc or musl toolchain w/ wchar, threads and Lua >= 5.3"
++comment "wireplumber needs a glibc or musl toolchain w/ wchar, threads and Lua >= 5.4"
+ 	depends on BR2_PACKAGE_PIPEWIRE
+ 	depends on BR2_USE_MMU
+ 	depends on !BR2_USE_WCHAR || !BR2_TOOLCHAIN_HAS_THREADS || \
+ 		BR2_TOOLCHAIN_USES_UCLIBC || \
+-		(!BR2_PACKAGE_LUA_5_3 && !BR2_PACKAGE_LUA_5_4)
++		!BR2_PACKAGE_LUA_5_4
+diff --git a/package/wireshark/wireshark.mk b/package/wireshark/wireshark.mk
+index afbd8d5bb..fb99d0cad 100644
+--- a/package/wireshark/wireshark.mk
++++ b/package/wireshark/wireshark.mk
+@@ -103,7 +103,7 @@ else
+ WIRESHARK_CONF_OPTS += -DENABLE_LIBSSH=OFF
+ endif
+ 
+-ifeq ($(BR2_PACKAGE_LUA_5_3)$(BR2_PACKAGE_LUA_5_4),y)
++ifeq ($(BR2_PACKAGE_LUA_5_4),y)
+ WIRESHARK_CONF_OPTS += -DENABLE_LUA=ON
+ WIRESHARK_DEPENDENCIES += lua
+ else
+diff --git a/support/testing/tests/package/test_lua_sdl2.py b/support/testing/tests/package/test_lua_sdl2.py
+index b9aad15f4..bcb1115c2 100644
+--- a/support/testing/tests/package/test_lua_sdl2.py
++++ b/support/testing/tests/package/test_lua_sdl2.py
+@@ -5,7 +5,7 @@ class TestLuaLuaSDL2(TestLuaBase):
+     config = TestLuaBase.config + \
+         """
+         BR2_PACKAGE_LUA=y
+-        BR2_PACKAGE_LUA_5_3=y
++        BR2_PACKAGE_LUA_5_1=y
+         BR2_PACKAGE_LUA_SDL2=y
+         BR2_PACKAGE_SDL2_IMAGE=y
+         BR2_PACKAGE_SDL2_MIXER=y
 -- 
 2.43.0
 
