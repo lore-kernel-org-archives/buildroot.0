@@ -1,139 +1,144 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40D2606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 04:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EB0606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 05:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=CYDiXDLz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbSiwa4x
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=TUU1uMT5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+XgT9Yt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 72F6F80E71;
-	Fri, 11 Dec 2026 04:23:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D860D607ED;
+	Fri, 11 Dec 2026 05:28:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9fpDMjfgpvYQ; Fri, 11 Dec 2026 04:23:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1B13C810CC
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796963033;
-	b=DEzwjx30N3MZraW66sd7Xtma4JGJY7se/abQjn3AbmkigOULY0+sJzmGI/ce3azFPJSS
-	 XmrkLhFdUOLVWtYz4IuZJxsRnqzlOyvdFTV5qLOukSynNTFml0uNMxlyijfhMGvy8eyTh
-	 ZmktZPdHqLT033Y32m+71wdW/RikvX2Om62Ek02oDGxyAPC1SaXN4AlPzHV4JlqOZ6rBr
-	 AmAitRIeSM7UeYedTxRzWfg5CvkgYx5qfrhb8xqTbYQbPeW5N/0eL2CAlFERO7BsmbXqa
-	 uBPM4vcGJYQ6I9yhzeDnp9y6cFyMogarihDlAE5z554X3D3e2KOomLu5SFGV9ze655A==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bYcZvIZAX8At; Fri, 11 Dec 2026 05:28:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A0E9C60651
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796966893;
+	b=PR+/1r/RpKM4bPzRKA1gaLOu8KlauClBE2+Zl80PONMxYFYDmTcT5ZU2lBJQVr9htZ3R
+	 hOaOPskZkqQhZ/Y5jay+UXu774KGJGtPHJRVfHL57rM6rWKsGJGbD77qw4DxKhFnJ0EfU
+	 sGfgkHlHFNWaFqX5zjT8i+ga4+nQDBESL2x5szErcvN63xRdibRaORt7woyblyMKoPjjh
+	 i1VjF12jhim37a2oOpoQ76vp+g+esyIioRhABzmQ0oI7eOjs86yWgsqo5mksA/Sxctcj6
+	 qQ+i2TCsCYKD/lJvzr82fY0rDcMEecVYsI39cqk3zfyWFRQqi3lUt8AeJxtoa0niNBQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796963033;
+	c=relaxed/relaxed; t=1796966893;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Message-ID:MIME-Version:To:From:Date:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=zuz1cudvwpG4gr6Iom9Vo4/7RXVT2Bok3J5HqowOduo=;
-	b=p1tID9/I6WBFLU+vCiebkT4MPcm0P0EbcZcuMkYreLjB7tfynw+Qr0fhep0y1sOVzNLF
-	 j6jMokoPnwGyUaKi/rXcPWSmTDJFi/qNW8Bwmw37tGifwJ5zCga0EroUefVn+Y2AREkHS
-	 QhUZ0MX4PtNEm9Rbg7uUrGnpdj6RS2uJVsxzUeaeBqkbmsmJggRbuungTocj9m7cOAx+U
-	 xvxLuXreZfvqZoFEnSIyH/1+/5VKPeoD9BIrGPJllGdgMKzW+6R60kX8BOoAvk5LDuG4R
-	 Hj+vh4k+PaSv6Feyly+HkMWjwdYoB9EnlrS9MMe4iu9L1xWXE2ghIVZZ5c1tpR4rLYQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=eq+oXl9kjOlCJerEzSMyzHLI2Xfwam/PcA+wqDCuWqU=;
+	b=a760K7d6lWJDykBTpFxQTkT155NbuIhkZjZ/xJZXjMXuBa9YAkTwgFVCogMPR/a8l4TN
+	 neLga/sv2givC1jTvAIi/ZozozoVGUBTebFQ44cjZKx7kT3Bo2/BnjWgqGiEOtEoI/DDO
+	 RYQ13eZBubXLD+3l+FZplpgCLh7I5iJrqbxe0Am9QbcWYDuhBg237Dr24PvCRGGSqMAVP
+	 xmqKS0g9Z0DezFMyctVT4dgjqUCvVRuv1BYEoK4By2PWbS0UPivfvy+Hkv9f+rqqIdvOB
+	 kSnZ3FU96eWa5Z4304ZbMmv7kqd65Hu5N5wCyNLO/UQHt4REf2ByrVvu9iWD39oM9Cg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+XgT9Yt;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1796963033;
-	bh=zuz1cudvwpG4gr6Iom9Vo4/7RXVT2Bok3J5HqowOduo=;
-	h=To:From:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1796966893;
+	bh=eq+oXl9kjOlCJerEzSMyzHLI2Xfwam/PcA+wqDCuWqU=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=CYDiXDLzKg3jKMJPyCQVjoHWIN8aUIP9h1nbvBNH0CcggnAdxe0CH9QYSm1A5Qe17
-	 gO1HM6yTsxTzW0AZqbDBAcVOlrNiGB5VjIdfxMNmQS/swGnyTy45OJnvAc2LG3RGOj
-	 lyvYbX/Yz8Xv78l4bwaxZ8gqndr0NqTMf6wrdYmWnc971UYCy6xGhj6G1UFTOPkSH8
-	 YCeYsi0LrBMgg4fu6TtNqB2f0d+kdJPFoagrlj78nCiKlEerDlN6vuQGsCBRAcK3ej
-	 JjqFrpkJUB6R5Vc2gZm8GIib4+tgFEtX2qFH61axnd+kH3ewhPTqT30d6YzA28CN7G
-	 hDpRnp1FDi+Jg==
+	b=TUU1uMT5j6Fe9zY9+vbORzDeAbzbWXcIrBmzYeLltGulPyCb9pH4fzAPxtnpuj5bE
+	 hkaM8sls88TubOQ2zWXvsm9AjnlqavyxXM5WoVsiGtVw/lTgDjKwJ2mizfZL3mUM8K
+	 /43s3N8gOo7jNIOYdTZAimNZsL/w5maO6Y2NDXq2yiIU3UUBM5viejssjHHFsSLiRz
+	 29ie+JuNsmfTLBzebb6zwXtX5nrFw5wuqEGLIZ12C4TWhmhChAKO4amTEfHv7GCWiA
+	 ZWaGgM4RdeqiYpAewJSPe2ieUu357ttcEf/B46S28AJvxppMGWp2ji9TfeYydweR7d
+	 WNu3ecaDLBfOQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1B13C810CC;
-	Fri, 11 Dec 2026 04:23:53 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A0E9C60651;
+	Fri, 11 Dec 2026 05:28:13 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id BA966778
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 04:23:51 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id C590C778
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 05:28:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id ACBBC60671
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 04:23:51 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id B822E60651
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 05:28:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id U3ktVBTWZKzE for <buildroot@buildroot.org>;
- Fri, 11 Dec 2026 04:23:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 228D360616
+ id hydjGI0Je0Sh for <buildroot@buildroot.org>;
+ Fri, 11 Dec 2026 05:28:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BF2266064E
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::429"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1031"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
- envelope-from=buildroot.notifications@gmail.com; receiver=<UNKNOWN> 
+ client-ip=2607:f8b0:4864:20::1031; helo=mail-pj1-x1031.google.com;
+ envelope-from=jerrysteve1101@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=dbSiwa4x
-Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
- [IPv6:2a00:1450:4864:20::429])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 228D360616
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 04:23:49 +0000 (UTC)
-Received: by mail-wr1-x429.google.com with SMTP id
- ffacd0b85a97d-4c84abcb7bdso243097f8f.1
- for <buildroot@buildroot.org>; Thu, 10 Dec 2026 20:23:49 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=T+XgT9Yt
+Received: from mail-pj1-x1031.google.com (mail-pj1-x1031.google.com
+ [IPv6:2607:f8b0:4864:20::1031])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id BF2266064E
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 05:28:10 +0000 (UTC)
+Received: by mail-pj1-x1031.google.com with SMTP id
+ 98e67ed59e1d1-3b53db3d0a5so316154a91.0
+ for <buildroot@buildroot.org>; Thu, 10 Dec 2026 21:28:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796963028; x=1797567828; darn=buildroot.org;
- h=date:from:to:subject:content-transfer-encoding:mime-version
- :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=UcZBW38KGZFW56K/zbvCuKTlpa3rpbpn/SJZP27mnx0=;
- b=dbSiwa4xppSQMpVW1hGhDD/03jF8+TzWN0082WfTYDbkUHM0Nr+V+j2Une6azS+aXt
- 3lGDAQps6Q/RcNQwxvBE1Hl8z0I4PlsY+5PSFhvGx6f7R/CByb1Q7kqAqqlaesqr70+D
- cBG4Bv4BMh3VqlefIKMbt6ZzTbQuMPbVq2JQ6XKUInrcZSwHaDN1HYVLaoSwGBsYIFkY
- 406ia1ko2+fXzMUV9DzMIhJHeEBFxoht6IzKt2CeqtYs01O26CoI+xtpF3bumEC6rSCk
- MGn6JNqzy7FQolu714NyaPmV+CpNLYsErmRf9iTHJ7n7bLkRGyiw1xGRET7cCmb/JNpu
- GH7w==
+ d=gmail.com; s=20260707; t=1796966890; x=1797571690; darn=buildroot.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=pLaZWkue0rHXJoku8j+vqLwwi3sUJKpSZeBsYTXhSws=;
+ b=T+XgT9YtVkpAK/Xr9p0LeDng09RSN7llw+RyzxZ3yD/wAgkYrmbaNTMAQOL4H31Uqe
+ JKPOm4j4tAX4SU7l4NKCCo1JKGUdPY2dkgSD3vda+ii2YYmjk2lSkrcZNFu/MRtBSDvn
+ gDy7kguk97Us6twutdy8ZriL5JFJ96/yH1wiwuvxIAn0oTqp4kFkA2AUhMHsMOoIAcMt
+ oEZMeZ0j8OHB7prrPMzBvj0Fgho682yw5RqYdubuDGmJaNpXyW7qDeT4CdyyeSdqU/FF
+ uU3KUw4lDg5l/sDdZKnkjL3N8XGZ9GbHDhO9e9sac+0s1zBpyDa7vxsOajA6fjxS4Bte
+ XA2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796963028; x=1797567828;
- h=date:from:to:subject:content-transfer-encoding:mime-version
- :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=UcZBW38KGZFW56K/zbvCuKTlpa3rpbpn/SJZP27mnx0=;
- b=ZW6Bbebi/7QD4IVhp1Du3MpB/yl0Rkmj1yN+haCV8coKiWe3yPQJZbb2ymKDpEPnpR
- El8Qhyz+vqR5NwlPhC2hg1iZM5++BIjLmE+Y4lZmZBvVu+CcSjeT2Pd5xs//mQVnDOCg
- +GVi8P+Lq123r+i1w8n+KjihxMPzj9dn1LUtgLFDPgSRiyvRlM0EtWK+dJUZl53m+xPj
- 7a0Tss6uNxKBAPbFyvQg3JYGqMkf7WTrL5m8oJQ3VWC3CeoDxaPx9BZS1WTN5hq+Brsq
- 0gRMNAG4E9onz0T76Cv1tjVeiT4MpWVqw7ZcojRcBILiQtC6pvZ46Js2CsyF4FAPkros
- sCMA==
-X-Gm-Message-State: AB4q+uHQIkTPYmMVU/gl9OLRLrM+Oi3VUNe1hpWH7MX7y1IdEQSaNdyC
- BjePYCY8mWrfIzBvbYw96jceCwYnw1t/6pDLktWpcrir79fHzndNZhnnWBHZUJ7R
-X-Gm-Gg: AZFdTZdOgotnwjOiFDMUMJxERaVyD8/nhAmMZvqf5el8JY1Yqxs/7ob+VncAmML07CP
- CD1DRbHqyaugIUHXN0x1pYaMCKy1OvWyK5i1uOpPoSRaditrVzqVTzSmjOP5SvCEfAzS9yV3JWV
- Zp2TBltiKOQ1qQxTeL/qP4lzAQTZsgKeqhYRZTix0wwMK0SIzrjfaCHANojEdnBgZsQu1bJ8U/I
- KdE1UD3BlgVNDGFObh6XEywxCi73c+BB0btSH2ES04ewXwJPYecaDc/FLj3VkkatkxE7QUDcrS0
- iubz1nz2+D4KSnkRS67aoiWKe05Am6GLw9TEtJ+sGMrzxv14EK6zbKfVJXRviqxS8vCPlH6x9uQ
- rej6Tti6a6f6XFEsymyI4+GrqTQUpE88R+vjors05NEqvj4l4x0uklcFguBwmMb2MnPsGk1ZvAi
- 6Twgev7NcisaYt7YK87VCexkK2af35WVv64LJRDEUSaODpz/rJG3uvxuKyXf31QS161HQZoVO2o
- GizwC3ytQSBpMjrRem152ORDioOkqxTYluYzusE+QPoa9wZtfnfSAQWXkE2iioqhlu/XZ6USJ2o
- nEjOcgEIhsaLqiF/cN6dWi0pGVN+bhHY
-X-Received: by 2002:a05:6000:61b:b0:491:8462:20cc with SMTP id
- ffacd0b85a97d-4e33db0cbf9mr1857429f8f.37.1796963027868; 
- Thu, 10 Dec 2026 20:23:47 -0800 (PST)
-Received: from [138.201.205.61] ([2a01:4f8:173:1526::2])
+ d=1e100.net; s=20260707; t=1796966890; x=1797571690;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=pLaZWkue0rHXJoku8j+vqLwwi3sUJKpSZeBsYTXhSws=;
+ b=nwgAAKMBiCxSGDzc8i/fyU5rCNl5vkE1tX1n2yTmr0DcFsWAyxMva9sUhnXw/p2w20
+ Qw16sXwdbtTBMCyal1bdcw7T0bS69CKTWaszecCGMJcL6ONWbuqlqyoBZRGev1ZID0AT
+ WhSnQzKBNQbCz0pHOki8lHok/lekHjsSdDgKvWOGhOuOJ3PajhCOZYrmyeHnC1SCOMx8
+ /zb2hFwcIl+1aVunYZhJmVZYPXm8ctML2S3K3ClkzU/SVr/5ZCv9GqFO10dTKXJjwTdy
+ KZ4Bis6LSMjiXUt8F7n79MPRjJB0hnltoU6WPLeXgRtpX/eSCnjkqYCpSNUzF9kcH0CB
+ 53WA==
+X-Gm-Message-State: AB4q+uGt5U47jvDyOluZeajvgegpdpcKzTaYF9sz3pn91JYfqeHVhdSo
+ V+NLY9TD6011AiWx87eHnZK++zZxfTdH/DQPRItOxa7vjknMixiN7nIYWxx47GzTXrU=
+X-Gm-Gg: AZFdTZfwwQJVVRkGPgg+TL39s+Qcs/qVr+oFt21rjj5ZsQhYKAFQyzV9pyz6g7i3pzN
+ RMkF4RI0GP7ka5ZNxqrNdbFdfpk87pxAjuiXqolg9NGEKIoaE+1D1/DkcJEtXlg5I1IUtm4MT2T
+ a4AEQSlBms2Kxw048KBXy/7TORM4rubUAQ8fQU6dnas49IfmrU2fOAZ26JkoYZbpX6qjo/OdVCP
+ GpBjuKzQqMb2cFo7MD5yVmk642/8FNMieZdjfa3qJByde+rpl/FYwj8sYB/Zi7XFe8CDwjxel36
+ OQ8XrSex+R6v8UpABR2xAjMSdv+utXyndSKw8Fcetr3mPGoUnRTj6mxByVZMXviq1f9cv3KMApK
+ l1y/iOIPem1J/Lefx0svYMkrXKwqZ/xYY3vtx3Nr1pDOVup7L8v+cuoaZl/l7MUiBbKepkHBWFL
+ l9EcjyP3ItKwDxxc3IkVJexK4prT0lOkzT+yrcRi0QLM8fR7B/OhxQPgwgd3Ee/8K1wN/oybPPE
+ 5ipfKnH/CHf5+aw075IyByrkHYlabLAygXQtWiJ8bHaq0YeiH7IYlueRRsa7NYasuyyUOxihkLd
+ Fk8wUNr66t5vh7quqS85k8z+RB6SRDjFPl+G3fIGt0oaAEVAlkzHhY9uMSValj4pNUjAvfSqd5x
+ 9BrV0ev1hfM3rY2iT
+X-Received: by 2002:a17:90b:3909:b0:3a8:a1f6:3b32 with SMTP id
+ 98e67ed59e1d1-3b8ba875246mr1202506a91.38.1796966889493; 
+ Thu, 10 Dec 2026 21:28:09 -0800 (PST)
+Received: from arch.localdomain
+ (ec2-16-106-38-43.ap-east-1.compute.amazonaws.com. [16.106.38.43])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e33f5f9596sm2592861f8f.7.2026.12.10.20.23.47
- for <buildroot@buildroot.org>
+ 98e67ed59e1d1-3b8bc3ba213sm1148174a91.2.2026.12.10.21.28.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 20:23:47 -0800 (PST)
-Message-ID: <6b1b7ad3.5864288d.3633e5.00ca@mx.google.com>
+ Thu, 10 Dec 2026 21:28:08 -0800 (PST)
+From: yjun <jerrysteve1101@gmail.com>
+To: buildroot@buildroot.org
+Cc: Jun Yan <jerrysteve1101@gmail.com>
+Date: Fri, 11 Dec 2026 13:28:03 +0800
+Message-ID: <20261211052803.62722-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-To: buildroot@buildroot.org
-From: Buildroot Notifications <buildroot.notifications@gmail.com>
-Date: Fri, 11 Dec 2026 04:23:47 -0000
-Subject: [Buildroot] [autobuild.buildroot.org] Daily results for 2026-12-10
+Subject: [Buildroot] [PATCH] package/fastfetch: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,189 +151,118 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+From: Jun Yan <jerrysteve1101@gmail.com>
 
-Autobuild statistics for 2026-12-10
-===================================
+Fastfetch is a neofetch-like tool for displaying system information,
+written in C, making it much faster than neofetch, and actively
+maintained, unlike the now-archived neofetch.
 
-      branch |  OK | NOK | TIM | TOT |
-  2025.02.x  | 10  |  8  |  0  | 18  |
-  2026.08.x  |  3  |  4  |  0  |  7  |
-  2026.11.x  |  1  |  3  |  0  |  4  |
-    master   | 40  | 49  |  0  | 89  |
+All feature libraries (Vulkan, Wayland, X11, DBus, sqlite3, ...) are
+optional and dlopen()-ed at runtime, so no additional build or runtime
+dependencies are needed.
 
-Classification of failures by reason for master
------------------------------------------------
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ DEVELOPERS                       |  3 +++
+ package/Config.in                |  1 +
+ package/fastfetch/Config.in      | 16 ++++++++++++++++
+ package/fastfetch/fastfetch.hash |  3 +++
+ package/fastfetch/fastfetch.mk   | 15 +++++++++++++++
+ 5 files changed, 38 insertions(+)
+ create mode 100644 package/fastfetch/Config.in
+ create mode 100644 package/fastfetch/fastfetch.hash
+ create mode 100644 package/fastfetch/fastfetch.mk
 
-                       unknown | 7 
-             host-rust-1.100.1 | 3 
-        edk2-edk2-stable202608 | 2 
-                 glibmm-2.76.0 | 2 
-             host-libbpf-1.6.2 | 2 
-               linux-pam-1.7.4 | 2 
-               madplay-0.15.2b | 2 
-             open62541-v1.5.10 | 2 
-               asterisk-24.0.0 | 1 
-                   bcc-v0.37.0 | 1 
-                  chawan-0.5.2 | 1 
-cpuinfo-8a1772a0c5c447df2d1... | 1 
-             dahdi-linux-3.3.0 | 1 
-              fftw-quad-3.3.10 | 1 
-             glibmm2_66-2.66.8 | 1 
-    host-mender-artifact-4.4.2 | 1 
-host-mxsldr-2793a657ab7a224... | 1 
- ibm-sw-tpm2-rev183-2026-08-26 | 1 
-        linux-headers-5.10.276 | 1 
-                   linux-tools | 1 
-        ltp-testsuite-20260529 | 1 
-                    mraa-2.2.0 | 1 
-                  ndisc6-1.0.7 | 1 
-                   perl-5.44.0 | 1 
-           python-typer-0.28.0 | 1 
-raw2rgbpnm-f28b903ca63b4c22... | 1 
-                rdma-core-62.0 | 1 
-               read-edid-3.0.2 | 1 
-        s6-linux-utils-2.6.2.1 | 1 
-                safeclib-3.9.1 | 1 
-                    sbctl-0.18 | 1 
-              syslog-ng-4.12.0 | 1 
-        udev-gentoo-scripts-33 | 1 
-            vorbis-tools-1.4.3 | 1 
-                    which-2.23 | 1 
-
-
-Detail of failures for master
------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-   x86_64    |        asterisk-24.0.0         | NOK | https://autobuild.buildroot.org/results/98906d9ba481c66010331799e33a06b61ef0fe04 |     
-  aarch64    |          bcc-v0.37.0           | NOK | https://autobuild.buildroot.org/results/33d94c115bbc096976ebb82497c541265845ce3d |     
-  mips64el   |          chawan-0.5.2          | NOK | https://autobuild.buildroot.org/results/e377c6c6c2f8e2658735ce0fdc4da9bed9ff16b4 |     
-    arm      | cpuinfo-8a1772a0c5c447df2d1... | NOK | https://autobuild.buildroot.org/results/8ed4e227ba3e2a2f2612e4ab596ac3d4cce4966b |     
-    i686     |       dahdi-linux-3.3.0        | NOK | https://autobuild.buildroot.org/results/46c9396332efbf6d9f32b92b504688a45a65fdd7 | ORPH
-    i686     |     edk2-edk2-stable202608     | NOK | https://autobuild.buildroot.org/results/e9e843a95711c5fb20169fac1ee238b8e4e49bf3 |     
-   x86_64    |     edk2-edk2-stable202608     | NOK | https://autobuild.buildroot.org/results/18ae7f8df3e99f6158a63c61dc6cb24ff59a9442 |     
-powerpc64le  |        fftw-quad-3.3.10        | NOK | https://autobuild.buildroot.org/results/4016ea73108fec55b0a503d44a90fd40d6766451 | ORPH
-   x86_64    |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/44a2cf8f373d2701f9af77148eb99a5fbf2c4add |     
-powerpc64le  |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/8bc6124554e4a587765d0896c9b029c44d6baf36 |     
-  mips64el   |       glibmm2_66-2.66.8        | NOK | https://autobuild.buildroot.org/results/4f7096b1f9e5996e3defd1c9c84e2d4aef239707 |     
-    i686     |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/4d0b9e1d58403b34f6f0a367750074f3c6513405 |     
-   x86_64    |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/bf89762078d6fda93995f00f4620855db998e7ac |     
-  mips64el   |   host-mender-artifact-4.4.2   | NOK | https://autobuild.buildroot.org/results/181c961d026e8da240ff480cf73a31998557bcab |     
-    arm      | host-mxsldr-2793a657ab7a224... | NOK | https://autobuild.buildroot.org/results/e5f3c881d821e5103530956341ac5b6a6b86ee8c |     
-   x86_64    |       host-rust-1.100.1        | NOK | https://autobuild.buildroot.org/results/383b3f261be3134fb5a35a168fb46d491a785c0a |     
-   x86_64    |       host-rust-1.100.1        | NOK | https://autobuild.buildroot.org/results/082bd2292039203757651750033d34bec7cf3edd |     
-  aarch64    |       host-rust-1.100.1        | NOK | https://autobuild.buildroot.org/results/040b888cc336cc26a5eacfac03c3985158ef4521 |     
-powerpc64le  | ibm-sw-tpm2-rev183-2026-08-26  | NOK | https://autobuild.buildroot.org/results/d360523224feb36eff7e93dc8b93ce441c96d6e2 |     
-   x86_64    |     linux-headers-5.10.276     | NOK | https://autobuild.buildroot.org/results/f11107292498c504d243874a93f0afb3f712d819 | ORPH
-  aarch64    |        linux-pam-1.7.4         | NOK | https://autobuild.buildroot.org/results/9940017413ed28c9a40f9aef925143fafa86e3a8 | ORPH
-    i686     |        linux-pam-1.7.4         | NOK | https://autobuild.buildroot.org/results/ed0f33c6299a220379d99a9271bd194347e989ac | ORPH
-  mips64el   |          linux-tools           | NOK | https://autobuild.buildroot.org/results/52823304830a5d353cd08549eedf22135136b812 | ORPH
-    i686     |     ltp-testsuite-20260529     | NOK | https://autobuild.buildroot.org/results/d3895f8a21d9683a048fa624579ec8bd9faca317 |     
-   x86_64    |        madplay-0.15.2b         | NOK | https://autobuild.buildroot.org/results/cbd9a906c41b58a14f774ff078241979aa14097f | ORPH
-    arm      |        madplay-0.15.2b         | NOK | https://autobuild.buildroot.org/results/7cc7c9c40b3d52342dd2da0e33ffd8e21c56d631 | ORPH
-  aarch64    |           mraa-2.2.0           | NOK | https://autobuild.buildroot.org/results/f4616238cd46f729a312835d68753b5492056019 |     
-  mips64el   |          ndisc6-1.0.7          | NOK | https://autobuild.buildroot.org/results/3a206b9132ad14fbab290a1c8d96772cbaba748a | ORPH
-powerpc64le  |       open62541-v1.5.10        | NOK | https://autobuild.buildroot.org/results/343a2925ce2fc3d9a7c6f116c1a8d407b48ee63d | ORPH
-    i686     |       open62541-v1.5.10        | NOK | https://autobuild.buildroot.org/results/ab4878a2439b39081c386f510190d36d0dadcf65 | ORPH
-    arm      |          perl-5.44.0           | NOK | https://autobuild.buildroot.org/results/3da78619f2d9a966811d8f0213bb52e9cbf30b84 |     
-  riscv64    |      python-typer-0.28.0       | NOK | https://autobuild.buildroot.org/results/ec7608969c9d655d40c205bce315836df683f861 |     
-    arm      | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/6b22dc429bae0e3d3ae3f9c4cdf472cdd148f4d5 |     
-    i686     |         rdma-core-62.0         | NOK | https://autobuild.buildroot.org/results/484bd49486f03cc845dfc9cd4ed879d5771c26b8 |     
-  mips64el   |        read-edid-3.0.2         | NOK | https://autobuild.buildroot.org/results/091c1dbc58bdb0f9f631f8a841a2423197625b72 | ORPH
-    arm      |     s6-linux-utils-2.6.2.1     | NOK | https://autobuild.buildroot.org/results/7bd05ec10364787fccedcabd1d4c8afe6418bc5a |     
-    i686     |         safeclib-3.9.1         | NOK | https://autobuild.buildroot.org/results/7b38cfa66e888cfd890602381416459a958acd80 |     
-  mips64el   |           sbctl-0.18           | NOK | https://autobuild.buildroot.org/results/0e2907f2a4e5deb09aca20e3ff47c6e5892cf261 | ORPH
-    arm      |        syslog-ng-4.12.0        | NOK | https://autobuild.buildroot.org/results/bca9b1cf62b05dc98d5e8aa361ecebecf4278925 |     
-  aarch64    |     udev-gentoo-scripts-33     | NOK | https://autobuild.buildroot.org/results/82207a78759da817a262b20445a2d88ad712413a | ORPH
-powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/15b1d9b44501c97e406e1ff81014f5cc26280020 |     
-powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/a72dc8d268cf8fd3c3b2ac42f54b378a2fe088bc |     
-  mips64el   |            unknown             | NOK | https://autobuild.buildroot.org/results/b473f898565c68c9b8f2d435b8592ad68803ae06 |     
-   x86_64    |            unknown             | NOK | https://autobuild.buildroot.org/results/d424d6c6b5224ad115ff6035c3f208621e8993e5 |     
-   x86_64    |            unknown             | NOK | https://autobuild.buildroot.org/results/93783ed7898d49bb9c470bfcf41067b670bd3c42 |     
-powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/df9eacb83bf56346c2f4a02b47683fb4fa458623 |     
-    i686     |            unknown             | NOK | https://autobuild.buildroot.org/results/6f81147437650651e91627eb80b109f8e9cb3475 |     
-powerpc64le  |       vorbis-tools-1.4.3       | NOK | https://autobuild.buildroot.org/results/1bf244562a3783831410effee3af5d7f895e4aca | ORPH
-  mips64el   |           which-2.23           | NOK | https://autobuild.buildroot.org/results/ce5f6d2371132f7044abb37bc86794afcf07c167 | ORPH
-
-
-Classification of failures by reason for 2026.11.x
---------------------------------------------------
-
-raw2rgbpnm-f28b903ca63b4c22... | 1 
-          refpolicy-2.20250923 | 1 
-                       unknown | 1 
-
-
-Detail of failures for 2026.11.x
---------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-    arm      | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/19ad4290b89de772af33e8797d18d90672f96b2a |     
-    or1k     |      refpolicy-2.20250923      | NOK | https://autobuild.buildroot.org/results/5a00fcd511b8188cb5a981156b2145d172c5dedd |     
-   x86_64    |            unknown             | NOK | https://autobuild.buildroot.org/results/0d8ccea988a4fd05b12f631ce87cc74f4f30e751 |     
-
-
-Classification of failures by reason for 2026.08.x
---------------------------------------------------
-
-             dahdi-linux-3.3.0 | 1 
-         docker-compose-2.40.3 | 1 
-    host-mender-artifact-4.4.1 | 1 
-               tcf-agent-1.8.0 | 1 
-
-
-Detail of failures for 2026.08.x
---------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-  mips64el   |       dahdi-linux-3.3.0        | NOK | https://autobuild.buildroot.org/results/6ada3335ffb92776cfdd295da8bcb1bc6e26a43e | ORPH
-   x86_64    |     docker-compose-2.40.3      | NOK | https://autobuild.buildroot.org/results/0cfcaefd6f27e93cc8db888c245559899545aa95 |     
-   x86_64    |   host-mender-artifact-4.4.1   | NOK | https://autobuild.buildroot.org/results/c79fc4e06b88a9311ad5cf290f44069e02d483bb |     
-   x86_64    |        tcf-agent-1.8.0         | NOK | https://autobuild.buildroot.org/results/609d30dfced86204cfd9e911638bf3cd8171dd2b |     
-
-
-Classification of failures by reason for 2025.02.x
---------------------------------------------------
-
- glslsandbox-player-2023.04.05 | 1 
-        host-python-lxml-5.3.0 | 1 
- host-softether-4.30-9700-beta | 1 
-                  iozone-3.508 | 1 
-                lesstif-0.95.2 | 1 
-        ltp-testsuite-20250130 | 1 
-           oath-toolkit-2.6.12 | 1 
-               procps-ng-4.0.5 | 1 
-
-
-Detail of failures for 2025.02.x
---------------------------------
-
-    arch     |             reason             | OK? |                                       url                                       | orph?
--------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
-  aarch64    | glslsandbox-player-2023.04.05  | NOK | https://autobuild.buildroot.org/results/7b6e448f09eb9026d4b285c0ea630e7305727419 |     
-powerpc64le  |     host-python-lxml-5.3.0     | NOK | https://autobuild.buildroot.org/results/3d9cea673be0890d7cde5366ec9e908ebde25d59 |     
-powerpc64le  | host-softether-4.30-9700-beta  | NOK | https://autobuild.buildroot.org/results/7712478c2442f4e9f6a1b551c59d2e39fad1b26f |     
-   arceb     |          iozone-3.508          | NOK | https://autobuild.buildroot.org/results/3c8ed117f6a7ba0945be0d2f6139cfb7015789b2 |     
-  aarch64    |         lesstif-0.95.2         | NOK | https://autobuild.buildroot.org/results/04cc2781b5fed9f81cd3dbb3b3154748007ad8e9 |     
-    arc      |     ltp-testsuite-20250130     | NOK | https://autobuild.buildroot.org/results/019ad5e7677c04b10bca4ee95fb5a3752c1d72d0 |     
- powerpc64   |      oath-toolkit-2.6.12       | NOK | https://autobuild.buildroot.org/results/7bc7805c94c889e4f7e7da073a6e519150dc628d |     
-  mips64el   |        procps-ng-4.0.5         | NOK | https://autobuild.buildroot.org/results/c65fa96cde29b1e0d0ab27c00b08a823f23a7faf | ORPH
-
-
-
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 569d5e475b..f0d60a2b42 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -2132,6 +2132,9 @@ N:	Julien Viard de Galbert <julien@vdg.name>
+ F:	package/dieharder/
+ F:	package/easy-rsa/
+ 
++N:	Jun Yan <jerrysteve1101@gmail.com>
++F:	package/fastfetch/
++
+ N:	Justin Maggard <jmaggard@netgear.com>
+ F:	package/dtach/
+ 
+diff --git a/package/Config.in b/package/Config.in
+index ba36f00707..8e18938841 100644
+--- a/package/Config.in
++++ b/package/Config.in
+@@ -2780,6 +2780,7 @@ comment "Utilities"
+ 	source "package/dtach/Config.in"
+ 	source "package/easy-rsa/Config.in"
+ 	source "package/eza/Config.in"
++	source "package/fastfetch/Config.in"
+ 	source "package/file/Config.in"
+ 	source "package/gnupg/Config.in"
+ 	source "package/gnupg2/Config.in"
+diff --git a/package/fastfetch/Config.in b/package/fastfetch/Config.in
+new file mode 100644
+index 0000000000..861c530435
+--- /dev/null
++++ b/package/fastfetch/Config.in
+@@ -0,0 +1,16 @@
++config BR2_PACKAGE_FASTFETCH
++	bool "fastfetch"
++	depends on BR2_USE_MMU
++	depends on BR2_TOOLCHAIN_HAS_THREADS
++	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_13
++	help
++	  Fastfetch is a neofetch-like tool for displaying system
++	  information (OS, kernel, CPU, memory, etc...). It is
++	  written in C, making it much faster than neofetch.
++
++	  https://github.com/fastfetch-cli/fastfetch
++
++comment "fastfetch needs a toolchain w/ threads, gcc >= 13"
++	depends on BR2_USE_MMU
++	depends on !BR2_TOOLCHAIN_HAS_THREADS || \
++		!BR2_TOOLCHAIN_GCC_AT_LEAST_13
+diff --git a/package/fastfetch/fastfetch.hash b/package/fastfetch/fastfetch.hash
+new file mode 100644
+index 0000000000..900c8d271d
+--- /dev/null
++++ b/package/fastfetch/fastfetch.hash
+@@ -0,0 +1,3 @@
++# Locally calculated
++sha256  7d5964e7e91a2bc04725cf8fb7f4b0481d528e797dbf2ef60a095cc1b82123e7  fastfetch-2.72.0.tar.gz
++sha256  f30fab2451411172d78522346e91eae63ef1ea11c3487bc9acd0a68acd8c9571  LICENSE
+diff --git a/package/fastfetch/fastfetch.mk b/package/fastfetch/fastfetch.mk
+new file mode 100644
+index 0000000000..ad6f9e1e50
+--- /dev/null
++++ b/package/fastfetch/fastfetch.mk
+@@ -0,0 +1,15 @@
++################################################################################
++#
++# fastfetch
++#
++################################################################################
++
++FASTFETCH_VERSION = 2.72.0
++FASTFETCH_SITE = $(call github,fastfetch-cli,fastfetch,$(FASTFETCH_VERSION))
++FASTFETCH_LICENSE = MIT
++FASTFETCH_LICENSE_FILES = LICENSE
++FASTFETCH_DEPENDENCIES = host-pkgconf
++
++FASTFETCH_CONF_OPTS = -DINSTALL_LICENSE=OFF
++
++$(eval $(cmake-package))
 -- 
-https://autobuild.buildroot.org
+2.56.1
+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
