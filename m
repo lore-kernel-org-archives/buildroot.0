@@ -2,144 +2,139 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B3D606A31D
-	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 21:59:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4B2606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 22:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hcqVb1fA
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WDxXfUQn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9StxOcE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 511FA81E6C;
-	Fri, 11 Dec 2026 21:59:34 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B06E081E58;
+	Fri, 11 Dec 2026 22:26:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XNePh0fUVEba; Fri, 11 Dec 2026 21:59:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5D15A812BC
+ id Xf5oN9-1U6rl; Fri, 11 Dec 2026 22:26:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F308780D84
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797026373;
-	b=itfhEw+Ax3lojXzAZN57N4oqyP1srSe0GdUzKeEso0qMR/+S5YRV7VzSoPHJebdpcJ0V
-	 7jzFUvjKGIP8yRjVL3uA8GDXD81QMOE8ucFlNTJjexIcSSa3S79Jyc7jwCwDQr7PjxnpC
-	 A5vzjbZLItw/u0IBhbdGHycQ1e2HFi2h2TBse2xYWk5KIXrGFJGYIC/P+j4bmI3sufFcv
-	 Z1uA9GTlJpw/F4Bk3beNb3BQ14HC5ugumyME0V6v1eeRL3q2As3gF0vwhkdPn/4KMiJGv
-	 WW0s9ilJa7ZLTa15sZmYnp8xDYk17NhuN6EaxojhTfB9hWhy7QJcmRNPkUuYXLa8kYA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797027989;
+	b=rNjvmSI1aoYCta6B/GZ61ChVutD1oC48A9yr2uu0BtmcDhHP+Ekg8yjv6vNCzY7m+dCw
+	 zh1Sq5+km+U+01qm8Xhme5oNBoxwrI8NzbsqgBhJnwrO0Qf/FRPEVyt13vbKmCjo1VPBQ
+	 q7Sci27t9IEyJJnse5mu8JyfrEt3eMh1BvCl4hWwcWM6aufxO2cOeSYmvo59bPukGwTO9
+	 RJJeMGXoIk7n30j1UmpdcNZWEOtriewIJ3VUK5DAb+rntKB4DirPnAEodMRDk08UKx8Vv
+	 /JwDuicQM7+/Ymyh11tW5CRX5iQi/A7mHIGsm3uTDutC9i8Rl1liSnTnl12IxJjxs8A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797026373;
+	c=relaxed/relaxed; t=1797027989;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:X-Relaying-Domain:X-CFilter-Loop:Received:X-Received:
-	 X-Received:Received:Received:To:Cc:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-DetectorID-Processed:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=47D8lfzjU2i9oreoReaKWwjckpvWEednxRRFW1T6E7Q=;
-	b=QB/yUl5Vi3O81ObKhbkRtjOXthoGj1TtL6iv/IUObAjKtiqE/4UDI+tJFGrY5gbllXkX
-	 cng0eylutN08rjPSu896vxjRr4PTreujwYnJFG4bQUrF9bxwjpHi9Apldj9WNpTHSLVe0
-	 rvVSwOKFen9GdTwiEc6S5eKYsxudQoLT60fmw+7VJv7yCBziADC5szT98k33lCkOqmQo1
-	 vKRWvCZGALVwsilrSG2RHoMWipPpeUXFqRXEkbCzkKpK0DeV2Dw68/eHA2Qj3vdPf+ahf
-	 miLXDMOWS7v60wMALvGMuiOrIZTjlzdu6Xg285OP5cf9kX0U6ewyl9WH7jn2w1Ul3Jg==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=ynEBdVZvzPWcFFM953CC5wn3P0d3ixuKd9uzF/eBdQs=;
+	b=FZvSsKqmRtN9KIV0HxlQfZA9Nh5ln5aj+JWV5CcLs8ud4bgansqpNoSSvO0391fjwj/u
+	 HzciCl82vR1kXQJkO3ZHkCgfF0CB8ZfnXIPRreOQSU8ajBjQVve3R+UkpnuC+cd1NOQqj
+	 HCUeP3CfA0gV3iaIXe+6mWW6hnYHsxEcF1+/a99GQEc5bBB6SajBdRQruirpqC0KbPUl9
+	 vi5UmdDblUYVSmAvA1qMMhDP74DMfPD9/8DTFJof/glCzPOJrZGixGrZ0zcmpwKhQsb6m
+	 tUYBGPkLhM8NUfj1o0AxeeyciqyI+vVfDuuIFrtcJSl7BuYfoQyG1ACQeGfm4p2r3Ag==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797026373;
-	bh=47D8lfzjU2i9oreoReaKWwjckpvWEednxRRFW1T6E7Q=;
-	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=hcqVb1fA7DQBJPTv6AdAwvLRJe2mg3W+qVGJj/xv85HTI52l/Y8DuZ6l5tn5ARkK1
-	 DslONEdeRGPFk2aZvbaysDf3m6mVe0GjiJ9vaBJAB4rKCEd88t5tkc4bpDAZuTwMRO
-	 /3MlXE4lWKoM3di2HAIH0GEP1u3q+Moad7aXsJxoCdfKlWnW1pkQ7vvzYiwMJ8bPUB
-	 5bpL392W9jgtFmuPqvDsWxL+rO7SJTMD5KCeQ0d1jn+a/3CmGiiYC19qcJlzDXxFnC
-	 EM/gOItPTQ6OoXiHcjsgqL3J2UnEj7x8UyFQBBuURAQTIpHLYvwCY2BwWZzwW+cK/N
-	 6QtaCuT6Ciq3Q==
+	s=default; t=1797027989;
+	bh=ynEBdVZvzPWcFFM953CC5wn3P0d3ixuKd9uzF/eBdQs=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:From;
+	b=WDxXfUQnHK2OYfMHYWjeYxKUP7o2woEt/QAAIYijjbpZuZEGti0uyh8KAdk0RKaAh
+	 sOD7ciZ+hNrj5PMWsZq1iWXkStWkLN56slJpEhd9aa3EXImSm41/c/QbWUwt6ZqQrM
+	 MWh0XUxNvRpgyEq6MxfGjTxiuZNyQF2TkZHApN2787Lp0uMyaoc5k1CQlAYfTCNaew
+	 oq+YiP0C2S/2XkHbKjf/YWjVBw8u/cMeFZM/m2VUpjVnGxStO7jHdukVI9LXzhjEBH
+	 RpkY9ansdvIaknIcLOjvxlYnwT+o+o5/iqPwLSrrEqaEyxCSRCrudqcpoQeIjRd6u+
+	 9B8isipVd90zg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5D15A812BC;
-	Fri, 11 Dec 2026 21:59:33 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D6C3D364
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 21:59:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id F308780D84;
+	Fri, 11 Dec 2026 22:26:28 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2BF45F3
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 22:26:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id BB77D812BC
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 21:59:31 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 0F94C60B34
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 22:26:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id z3UXl43Eav2b for <buildroot@buildroot.org>;
- Fri, 11 Dec 2026 21:59:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 80554811DD
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZmaYKD35_hmK for <buildroot@buildroot.org>;
+ Fri, 11 Dec 2026 22:26:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 00E3E60B02
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1063; helo=mail-pj1-x1063.google.com;
- envelope-from=markus.mayer@broadcom.com; receiver=<UNKNOWN> 
-Received: from mail-pj1-x1063.google.com (mail-pj1-x1063.google.com
- [IPv6:2607:f8b0:4864:20::1063])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 80554811DD
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 21:59:29 +0000 (UTC)
-Received: by mail-pj1-x1063.google.com with SMTP id
- 98e67ed59e1d1-3b520f1604fso729617a91.2
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 13:59:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797026369; x=1797631169;
+ client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
+ envelope-from=petr.vorel@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=i9StxOcE
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
+ [IPv6:2a00:1450:4864:20::32e])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 00E3E60B02
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 22:26:25 +0000 (UTC)
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c1fd5bfso12675455e9.1
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 14:26:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797027984; x=1797632784; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=O69TcceatzPEky+Vt7BwP1XRhn1a11GUQtwXzaLQM8M=;
- b=mM5SVvGJrsmvM0bxAJlpOpFKTFfcPzXpdUWAjd2bNwHalX+AHviQfeLvGLvtNPM+1g
- GHWQVg8bVztBcFWKJyX2W4StGsKYZF9PuTBZeklvOMvzhHigg/tO17qM0FbEvvRkfojg
- v3v1OIbnUk2chYykR3/mj4+YfF3GIIsrkY9Ndhi5ktMNDzhvIs9CycLBlWurNVwNItSG
- FM7wdaq6HfeGYmRv+FvPnAyjsanyQ5w7Y+T+jNE38FeFkaFlxSpsGnrQNUop1p/JLkj+
- bYFV7HIck4JNIXOxXzwws9ve5dqcyruAonD2IqDJYowZn9abZV9+e5mbxxEyrYngRHRa
- viiQ==
-X-Gm-Message-State: AB4q+uHRTzyd1mdq1ixVGE96F7Q4AokdHoPpIhM/DrkUPIYX9aoOoe5A
- pJXSwDjy36823DOwxdsPFLUtwXME9Z3uHxq7YEPUtniLna0lYo454/JAE1zHV42ADHUS2rFST6T
- rRBvUY5BHa/8uccfrwV+YtzNLzJYAbKlqfP5px5oaFK5EU8Orx2q3Ja8EtXmSttG3ZrFQQpSPe9
- ey6G6rZ0MeP455HWNOKFLSsIWzpmus4Sze4b8gCMCUakJdIjt64djxARZBiNYkm/5LHn+d0spfC
- 2fwGBRsfxVLTsE=
-X-Gm-Gg: AZFdTZd40KAYiYwYEB8G9V92J+/9Jr3KMbTwN2JLCFBjvwG2CQiQ1a17CoQ/ljG52pP
- 3llyoOKMGwe3yEMjoa1xsjlwmavn5GKhCPDp5ktdZUS+f1xogT5Jg90tpdzFKPKS34xLPWKFg23
- 1Tjas2JGL5jBaPwhouAkgT2gbUiFI6LxKuZ7d+HlzJHl3URvRuZhapNc2YuDal4LkxNd02JFjl4
- vPPyZddSyAvKfevZfyEnYvl7H+YtnKUsWzrJWFD1priuvt0iimbHYLTod3qG2ht22XMLgdjSWLo
- tIZs4BWC6inRfd+vPhHVZsJLYd4kPyoF9l7MyeAzxRS05gm0aSpMAsXNJBllYMNDrXMh5oM03Ou
- 9o7PrIrzef1b1x6UsIn00KwfCxRtOeABzi/mxkqJJvHYYxySOlz49+PhtMv/hZMB5ZehH1wdQlt
- gVUGGYXlhDms4mlOVKYa5MhAcRv9RVX9T7
-X-Received: by 2002:a17:90b:2e51:b0:3aa:f4af:1e16 with SMTP id
- 98e67ed59e1d1-3b8ba1c5e8fmr3098188a91.7.1797026368815; 
- Fri, 11 Dec 2026 13:59:28 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
- by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3b8bedf099esm1524920a91.1.2026.12.11.13.59.27
- for <buildroot@buildroot.org>
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Fri, 11 Dec 2026 13:59:28 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qv1-f69.google.com with SMTP id
- 6a1803df08f44-920fb8b9859so35673776d6.2
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 13:59:26 -0800 (PST)
-X-Received: by 2002:a05:620a:d8e:b0:94a:d3ae:4a38 with SMTP id
- af79cd13be357-94ae6d150edmr639841985a.34.1797026366524; 
- Fri, 11 Dec 2026 13:59:26 -0800 (PST)
-X-Received: by 2002:a05:620a:d8e:b0:94a:d3ae:4a38 with SMTP id
- af79cd13be357-94ae6d150edmr639840085a.34.1797026366080; 
- Fri, 11 Dec 2026 13:59:26 -0800 (PST)
-Received: from lbrmn-mmayer.ric.broadcom.net ([192.19.161.248])
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=u/hz3nNYg/cykiSiZN2NFo9L+FntjzIQBvomX4rr9A0=;
+ b=i9StxOcEiDj6ibKhGK92s4IRdlS4p5ysamqJThBLpRE62Pn2pFbfDne+2+mTxFvD7l
+ AVeRPxIWjtfPbgSjDvSiUWtWlckK9W0E2Xsxx/QMPXt8t6gXA5BFWBFigiMcSi15LGVE
+ HnweLMZSjBEwYUVCtVCxp4/9i5Pmyiq3RREGeUci9pAIpRod074ixXOYau0HaHeMJStk
+ 7RX0g8tO6wLCsRQtsr7/t923MfBlVruDanTNWoyIUJp4dVQ88GGpxhrGCEV3ucJaO5MS
+ wX6dI133/U7cYAhiBKsRvxSiDq8P7HYXzQ8ZyXeKZIAb4kKM66OoHBe9cMhQ3KL1XC+N
+ lzcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797027984; x=1797632784;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=u/hz3nNYg/cykiSiZN2NFo9L+FntjzIQBvomX4rr9A0=;
+ b=eDuzYbY5AIczCUP/My/fuxIwRuKMZ8o646EbFbhAowK6UUwHXQB1/plv27y6G/hn3/
+ JVunTlCLsZWe98sxAnzrkXnhMbH/cBKml0wz/0L1QWnnTeNBbdcpw7m+duh+iI9HN7zh
+ 0PdHx5/YxJnsL2aO/n/IsUF49lRdPqg/w9oOgwHXVjx0uA3IsUA5YLLZkzkxx6pTEpHk
+ DSoLhODbNluVfm9w3mgWCb/IEmd2ByTRj+x92aH7hRDTZKXlhrBgC7cZ8yshVcwZpklb
+ Ih3xg2jDCVC0NRst+PT8bpmeD+VtWxlFn2LFKU2jDr1PSh8IYNcBcdtx3FP+go01sbHu
+ ybgg==
+X-Gm-Message-State: APuU4Z+WvDYhZBKDjtBnDkdEnX51JxfXgQUdXNuvm+kXYMgMXRGK2n+j
+ HwBQLOYO9tuiIsZUOw7j4RUdOHumB3BGYkc70kONThA6kWxKYOJ9Rma1ulvGUw==
+X-Gm-Gg: AZFdTZeh9inxKYWpqfwnVmCGi+RjRrFrn9XizclHTju3bsUoKmM+Sg1QOMJUplKrcMR
+ nkDiVrZ4ebDu3tlqBIEecWLDoeaIfWxVGJDlkHzjqhXUZOfrJ4W9ci5SJL0jyXGzYMlkOVRCbQz
+ OF1RNksMixVpIHakb0IG1wuT9cB2xNTFN107aZJf/glzhs4wv4f/uqk6jxLnKA1SDMuAPmmN5sr
+ 0aoOtQk6QtRHa3dqijfyRNNpiC+ZfxF17yhvNFo86i30yEZpbz+7Zn5bL8e66KFPaNvqqv3mHJ+
+ 09VfOH2A3UFeAFmNL3k0ZliM+ijsOPHjqFKS8sPBOT/Jqaauh8oF4sFzA7OvMnpOtT+iWlG6tGL
+ pRN4YDjjggP0qyiRb59UmAl8148lMrx4X5Znq74LulwS6lHvGFgucMzjL0zwHR6hyEycEZ5qlRD
+ dLB+K6yMXTGm/rQJjaJlxJ4WvzZ8BZS+Erl6Iin8OMf/H6r3qt2G1Wq2u9afql4jYokVN2QDmB5
+ +V3GEK3gYt3CUDGtqC4X0ZV804ZyZaC5xqjR4Yo8ohY0pmHJ/HrK/uxyK/QErklIFuVl/CQNhQJ
+ X9P2w0S3FWhJV56w2RcZNwo42dzYxmOdK4ivOPRoFmQKjvW4mcbl4kTuSeZwl4Nv
+X-Received: by 2002:a05:600c:524f:b0:4bc:2d6f:cea5 with SMTP id
+ 5b1f17b1804b1-4bc2d6fd042mr71120065e9.2.1797027983781; 
+ Fri, 11 Dec 2026 14:26:23 -0800 (PST)
+Received: from x230 (gw1.ms-free.net. [185.243.124.10])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94ae4bfe72csm325859385a.16.2026.12.11.13.59.25
+ 5b1f17b1804b1-4bc2a774a88sm87842625e9.5.2026.12.11.14.26.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 13:59:25 -0800 (PST)
-Received: by lbrmn-mmayer.ric.broadcom.net (Postfix, from userid 1000)
- id 2F2CCA3A; Fri, 11 Dec 2026 14:59:24 -0700 (MST)
-To: Buildroot Mailing List <buildroot@buildroot.org>
-Cc: Markus Mayer <markus.mayer@broadcom.com>
-Date: Fri, 11 Dec 2026 14:59:23 -0700
-Message-ID: <20261211215923.4098428-1-markus.mayer@broadcom.com>
-X-Mailer: git-send-email 2.55.0
+ Fri, 11 Dec 2026 14:26:23 -0800 (PST)
+From: Petr Vorel <petr.vorel@gmail.com>
+To: buildroot@buildroot.org
+Date: Fri, 11 Dec 2026 23:26:17 +0100
+Message-ID: <20261211222617.232171-1-petr.vorel@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Subject: [Buildroot] [PATCH] package/linux-tools: perf: only pass
- BUILD_BPF_SKEL=0 to kernels that honor it
+Subject: [Buildroot] [PATCH 1/1] package/ltp-testsuite: bump version to
+ 20260930
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -149,74 +144,52 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Markus Mayer via buildroot <buildroot@buildroot.org>
-Reply-To: Markus Mayer <markus.mayer@broadcom.com>
+Cc: Petr Vorel <petr.vorel@gmail.com>, Julien Olivain <ju.o@free.fr>,
+ Fabrice Fontaine <fontaine.fabrice@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit d2f3cd8cbe33 ("package/linux-tools: perf: explicitly disable BPF
-skeletons") unconditionally passes BUILD_BPF_SKEL=0 to perf. This only
-works for kernels where tools/perf/Makefile.config has "ifndef
-BUILD_BPF_SKEL" and BUILD_BPF_SKEL defaults to 1 (6.7 and newer). Older
-kernels use "ifdef BUILD_BPF_SKEL", so any value, including 0, enables
-the skeletons instead of disabling them. This means the patch meant to
-disable BPF skeletons has the opposite effect.
-
-With the skeletons enabled and a host clang >= 12.0.1 in the PATH, perf
-builds the bpftool bootstrap, which passes CC=$(HOSTCC) unquoted to
-libbpf's make. Since HOSTCC contains extra flags (-isystem, -L,
--Wl,-rpath,...), these get parsed as make options and the build fails:
-
-  make: invalid option -- 'y'
-  Usage: make [options] [target] ...
-  make[4]: *** [.../bpf_skel/.tmp/bootstrap/libbpf/libbpf.a] Error 2
-
-Without a suitable clang, perf instead stops with "clang too old/not
-installed. Please install recent clang to build with BUILD_BPF_SKEL".
-
-To fix this, only pass BUILD_BPF_SKEL=0 when the kernel's
-Makefile.config contains the "ifndef" form. Kernels using the "ifdef"
-form do not build the skeletons by default, so they need no flag.
-
-Fixes: d2f3cd8cbe33 package/linux-tools: perf: explicitly disable BPF skeletons
-
-Signed-off-by: Markus Mayer <markus.mayer@broadcom.com>
+Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
 ---
- package/linux-tools/linux-tool-perf.mk.in | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ package/ltp-testsuite/ltp-testsuite.hash | 4 ++--
+ package/ltp-testsuite/ltp-testsuite.mk   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/package/linux-tools/linux-tool-perf.mk.in b/package/linux-tools/linux-tool-perf.mk.in
-index 45bb2bd7a379..03dc322474c6 100644
---- a/package/linux-tools/linux-tool-perf.mk.in
-+++ b/package/linux-tools/linux-tool-perf.mk.in
-@@ -30,8 +30,16 @@ PERF_MAKE_FLAGS = \
- 	NO_LIBPYTHON=1 \
- 	NO_LIBBIONIC=1 \
- 	NO_RUST=1 \
--	NO_SHELLCHECK=1 \
--	BUILD_BPF_SKEL=0
-+	NO_SHELLCHECK=1
-+
-+# Always disable perf's BPF skeletons. Newer kernels enable the skeletons by
-+# default unless BUILD_BPF_SKEL=0 is given ("ifndef BUILD_BPF_SKEL"). Older
-+# kernels disable them by default and treat any definition of BUILD_BPF_SKEL,
-+# even 0, as a request to enable them ("ifdef BUILD_BPF_SKEL"). Let's account
-+# for this and only pass BUILD_BPF_SKEL=0 when the kernel treats this as
-+# "disable BPF skeletons" (i.e. when "ifndef BUILD_BPF_SKEL" is present).
-+PERF_MAKE_FLAGS += $(shell grep -qs '^ifndef BUILD_BPF_SKEL' \
-+	$(LINUX_DIR)/tools/perf/Makefile.config && echo BUILD_BPF_SKEL=0)
+diff --git a/package/ltp-testsuite/ltp-testsuite.hash b/package/ltp-testsuite/ltp-testsuite.hash
+index 1284362138..f4d9bc73d3 100644
+--- a/package/ltp-testsuite/ltp-testsuite.hash
++++ b/package/ltp-testsuite/ltp-testsuite.hash
+@@ -1,4 +1,4 @@
+-# From: https://github.com/linux-test-project/ltp/releases/download/20260529/ltp-full-20260529.tar.xz.sha256
+-sha256  685d83c6e370ac09201fb79593412f868fe031ee2890e204b5727fedcf51fb47  ltp-full-20260529.tar.xz
++# From: https://github.com/linux-test-project/ltp/releases/download/20260930/ltp-full-20260930.tar.xz.sha256
++sha256  b9837481134fa6eabce91c2fba57d96695f81360468f83e11e6982584ad4d29d  ltp-full-20260930.tar.xz
+ # Locally computed
+ sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  COPYING
+diff --git a/package/ltp-testsuite/ltp-testsuite.mk b/package/ltp-testsuite/ltp-testsuite.mk
+index d1fb40ed55..9311868978 100644
+--- a/package/ltp-testsuite/ltp-testsuite.mk
++++ b/package/ltp-testsuite/ltp-testsuite.mk
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
  
- # We need to pass an argument to ld for setting the emulation when
- # building for MIPS architecture, otherwise the default one will always
+-LTP_TESTSUITE_VERSION = 20260529
++LTP_TESTSUITE_VERSION = 20260930
+ LTP_TESTSUITE_SOURCE = ltp-full-$(LTP_TESTSUITE_VERSION).tar.xz
+ LTP_TESTSUITE_SITE = https://github.com/linux-test-project/ltp/releases/download/$(LTP_TESTSUITE_VERSION)
+ 
 -- 
-2.56.1
+2.53.0
 
 _______________________________________________
 buildroot mailing list
