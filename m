@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F17E606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 17:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3026606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 11 Dec 2026 17:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WDsDmbb3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wVJbKNh7
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=OmvnoJRU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CsxPUNRW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4DD1D60626;
-	Fri, 11 Dec 2026 17:11:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A025240C3C;
+	Fri, 11 Dec 2026 17:11:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gfITDbj4_I_7; Fri, 11 Dec 2026 17:11:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6018860AC9
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797009100;
-	b=S521UczEp4zrgHgdQbAZtg3vGn7citr8WTFOIwGC6SrDilukokoxxhCwii3WEQQexdDF
-	 2/Dv10fNlrie9oTU8v7mR14HwjWM+gRnnt3x0fyPQ82DRUcsjdAaWQ7r3+ACyB4IEMllD
-	 axgNpmWdQ+2MybcwROgxv7iuZCyldWdkrVJNHIXdfPz/pEbf9CpMAx6mMECpOS+rPIVuA
-	 ljDQ3mGHv0P4XUf9ZjekZT5b8wbRLvYsg9h6vyiLhdU0xnwMnZ8PbdfA0Nz3kE1PH9mgn
-	 feQYVqeooIK0c5gBHflVsgosNPN7bmRlNKQhKrbsibvewyk3gDCdsFbmBPqBmK10iVg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ON63RR8Nql3D; Fri, 11 Dec 2026 17:11:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 981A840C35
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797009101;
+	b=A4iyAqtJJ/lF4pradf7i6jRv4NM0Nqxu3eceWnqut/e1r1W3AnWM8oT6v4Dw6DgtGcRk
+	 mUS0aaL4dXvnC0iJE3eK6PX8UMLLKjAqaIpeGOAYujt2l1eQ5VXSHcIZgygLfC18hOfXN
+	 Wjd5a6s7wktOJWJKOC6dAvYLNnLQVl2h/OFmXGflQ/JU/YLDc7EgVBw+VuoHeFE+uqdLm
+	 sLTKbIHFwaBY09zSfB9VltYtxfFC3a8u9d3uu00rItQMDCbbmCkQH3R1yWnpt6Gag2lAf
+	 n5dEAc2sYgg/DAprb/JJEiupKuqOSjoApLF7T5CMfY13ESVGdjk2rWfaswTFDTKOqTA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797009100;
+	c=relaxed/relaxed; t=1797009101;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,112 +32,111 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=gfPqE3v5XiHViM7TtPsPE83ep13ZlbQYquUZiTf4YeQ=;
-	b=TXByLSpuYtZKTdKtV2CdGPesb51X0W20H0khFbjvcO6V6fxnL+KtXXbXOkBlGDviMWxw
-	 FDI5/hb4KjphNCYMSZAxmNPyb6JLpb+XZ2li0caTwYwMtiLmvQK3DeWPQEDa4yu7iRtEv
-	 gS0qpXgnbMzwqFKi6BjRwCvlxyneX2rOgFS9zzEmkfDomnLIbv/TmMwh+QNL+cSwyGcD4
-	 FcunjmhzQspMhG3d1xYfMJcVxBMIjatrczOmqDCb197kteCAH8wmMkZM5FhS/7QexIIvK
-	 cwwT3rNQ6HHZJXLCJfv6hyY2vithWqMkns+talOb9/oPg4HQoYG8MSSIEilbQZdMRjA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=GbYkFCZ7ES5EwCneO5bL5oYwFrijPNgrYePV5TYH3rY=;
+	b=oYQX7liSVvL9z/hh2zoKzwAqEO6Br0Vl20ujYQiMZxLR5Zdyq3xk+hAdJJSipxKmNftw
+	 aSCZBfpVUUpkEeSxYKNA8PBGAKFfsQNmB4CCxsm124jmk5JdA4BTWckMOvVkXhlwrb0AA
+	 eiZ3AjIAxczZqNElUfGUMU6xcJ4gDdYxxrgEA4oUjSsZRZ7p7uQULDtGoeGIF8NgP9dwA
+	 MphZw9i2Z4V9s8ZywXfB6oJJFnoIJwyXSCnfT84FM0ETuim1yD28EVRPAVxMMA8+bV+BX
+	 C3rjTx9FKIca8dvnDCkgQ4LwtUeyMOOjixgpX9EQ/fWyA9+5G2L/3fvQ6wc9cjBlnpg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797009100;
-	bh=gfPqE3v5XiHViM7TtPsPE83ep13ZlbQYquUZiTf4YeQ=;
+	s=default; t=1797009101;
+	bh=GbYkFCZ7ES5EwCneO5bL5oYwFrijPNgrYePV5TYH3rY=;
 	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=WDsDmbb3760fZgLkprk4iXldo8XXonKumhmzNVuhYOlgU8Z2lfUMvEkOOxwykWol+
-	 hNApEz45XpzSb1y0MlwEvzqsWmbnfowx7GZysP3INCFLzyUugytI3aa2RokvzytNm0
-	 +xsjxqfq4mYsbSBxGDdxmKEcUBJR54XBPOtomfSeztTTSEUD9DWwHZXyDGuAnQx88g
-	 UItGxnnNzgKL3zp079JH36jLj1MYbCgVikpowRxHgE28Bhc7bcCYNhKWVM4GKI0vA/
-	 REKCKwqYqcBLXg1PFcBffpOp+1nUWt8rBbc99eovyoCLNFBEBFUHUe8g2oj8+P4ofn
-	 mGggHnvdyh+sQ==
+	b=OmvnoJRUvSSsuL4ERdNz0EvVP7XDqD1rkI/SQR1lR5VR7hNbXGTv2EfXsQMXS2Jag
+	 OuL6ofA9GgGpvMAxQ+/74boRfJpIu0AQZKmCZuENEcgD3PdukXqaSLduVBGHlpcgHZ
+	 ViUn17dhJloY9f1KyIx5NYP3e6aLZpUgtFCH0mAjzFao5I2G+h8ZFxlKDvSdlWcHCr
+	 Go1TKVsR+v26ie94YCri5bfM2+7bHdQDrv2b4Lo58vZLLSWsSa16HcITL2UeNWHsSW
+	 vJWTfL9a0DyEL6MoZsbJM/2kaQfBI5Mj/bFbTBKPXR9FxDAJUy7ddijFAbM2mrOV81
+	 mt8wCyFnZYElw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6018860AC9;
-	Fri, 11 Dec 2026 17:11:40 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id D2473364
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 17:11:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 981A840C35;
+	Fri, 11 Dec 2026 17:11:41 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1D2732FF
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 17:11:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B86F7400F2
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 17:11:37 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 1B40260626
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 17:11:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bUA3iFgJicf6 for <buildroot@buildroot.org>;
- Fri, 11 Dec 2026 17:11:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D059C4007C
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::330"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0iGGGzzbgUj4 for <buildroot@buildroot.org>;
+ Fri, 11 Dec 2026 17:11:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3F3E960AC9
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::330; helo=mail-ot1-x330.google.com;
+ client-ip=2607:f8b0:4864:20::32c; helo=mail-ot1-x32c.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=wVJbKNh7
-Received: from mail-ot1-x330.google.com (mail-ot1-x330.google.com
- [IPv6:2607:f8b0:4864:20::330])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D059C4007C
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 17:11:36 +0000 (UTC)
-Received: by mail-ot1-x330.google.com with SMTP id
- 46e09a7af769-8629fc8ad64so688099a34.1
- for <buildroot@buildroot.org>; Fri, 11 Dec 2026 09:11:36 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=CsxPUNRW
+Received: from mail-ot1-x32c.google.com (mail-ot1-x32c.google.com
+ [IPv6:2607:f8b0:4864:20::32c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3F3E960AC9
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 17:11:37 +0000 (UTC)
+Received: by mail-ot1-x32c.google.com with SMTP id
+ 46e09a7af769-843b6f8e2c7so1278995a34.1
+ for <buildroot@buildroot.org>; Fri, 11 Dec 2026 09:11:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797009095; x=1797613895; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1797009097; x=1797613897; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=xWc8xuz6r0ZwGABxRQSYHpF1RfaYnVtNXKAG325OHis=;
- b=wVJbKNh73Lqcatg5od2FYtRE6bO98fBSWeaJlpLI1VR4/8P5X4HHhRV8Y1mWbznB4P
- wzhZO1XNkIDXKE5IWRKLBU2RTWnyz3Q8kFfrkEw6K8DeabfS+hv1JGPQlJmdRFPRIwzY
- pxVQg16GnKJrkUFc9CvfAcrIa87W3hc0+I51TDDXQCRToycnPgkjzre76S/IUXYhVEqH
- o+kec3/QXq+TqbR1BdbCiLU0qlrQpFTUGxnxgtqYEK27IsyvrPrlCI7ehW93zORbLhd7
- LDrL7/3dTI8IyrAhdVuTqM/MKj37GomvchjIYe8UQYhedALC+Ft48wzOmTKX4720VIIl
- S4EA==
+ bh=qN18+e9ir9/lIYzll1Ych8z5rddxYD6h4RxLamYizmY=;
+ b=CsxPUNRWuANFRUeVPV7mP2KgumiA2aPSZ/o3GrSgaBnkY5upe+F0ClcrsApFt79fhE
+ +DjQtTwZPLvAgtQ9Kzwai00OJOItHsh1PlsgXnZeZF0Pn5hQpKZW7LDYarlOGAP9dAnz
+ vwlNQHZQu6Q5eC6aaVqcCkkddxmUuY+1c8yZJRuabYy64XW8Wo+TGyx/RPiZ4LsFHj7O
+ RF+SSuJF74PrYMIcJIky3Vv7fqxz/peXwKZhUJtyTIUJw3Xsn30DlAx8ciOCQU/hKpcG
+ lpDr9mVfSknf+ACa1KsjG32AwBcW9/WqViCIPwmERdilWcsKgE1FHFVE5dzEIqRnexoe
+ f5hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797009095; x=1797613895;
+ d=1e100.net; s=20260707; t=1797009097; x=1797613897;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=xWc8xuz6r0ZwGABxRQSYHpF1RfaYnVtNXKAG325OHis=;
- b=S35E4DA+u6rrYgkVXbTCRHuXJEQi6tWC+hEYoksILvbXSwDEFRwSlSiyy9YmJDbpcj
- WDVLpGgQH7WBCtvygQ1Kzui5ELDjxbwWoxrKwvC7XzNmsH2piHhIzEhBPNIGC8EJrkqR
- cO/lvtIAv0FfZJ1+SzsZawv7B60rWF2qfed+cuOA86ZewnJgvNqHl2BBwSyogKEWPbmx
- xlZjVyOwHOcGKY7zmqPGqGwT9Hjiy4M6tXFKm1NbmLXo0L4calHAhsWI1/SbSlaW6zI8
- pnC2V32iwVEguxDw1ol0+M6MOV6iURA+Zt7U468IxiLj2LCRHD+4JtsPFvOzyZNvvO+H
- hBRw==
-X-Gm-Message-State: APuU4Z8rObQQC8xgdxcFrqGCzFvby3iS6g+H1nuncFJSO+dMSKAD91hm
- 7rtuHzfPPPz8J0Pm5dFUZhD5lha9WDf+eu9M2SLNENl7+JgYiTgKnAnPehITzLh8Lo4=
-X-Gm-Gg: AZFdTZdSefsIhCw5YJCGdTKssrzK880zXXYRLsly7YD8o2BWMSvMb9ClGXGXMpHUI2+
- YMNXhWiBLMetAIRpLpz3dPqn9VBBSgYhA/xAyiyco+XyYXYo6m9kmh8f2NMeNdN1VvVCUiCu5t5
- fsSMTkjTefCL0VX/KWrctThYGedqsUGuUnUm+YxI2TBc5T/Il1BA7KwjoR0OXp6TNNbZmicUWGV
- cO/VoVbxh7FHtsZDj6BLmIElu0SQhsCgydwDH0QvWgJRI/gWGv7lj0m2AnEvFS+b6UYQPSKyIRt
- CrjM8uhley5ZJQNI1Cf0/yIdSy3wWC3UjT5gD0wN8HcSLuXVyLDMXezf02GZ99mtPON+7vtz9hQ
- oJmVj1BvzgJvqmD+mdPJeDNQK8aejG4OcWQDD6HZAANCcaEyOClItVrsIh5wS2cpr3Qh/hld1XM
- z7jWVcJHp6zQsARD1lwFuwjFpYjHafJaTHjEgH5M+w4XmI2jtADl+Vc5nVpoL54m5NypstctSgF
- DpLksiV3C0yMHg6c9FYicB9OxCgs7aZjhn/dn8bdCa7M0cFcgkYlUton1zYHcH/yOhFxOMAAoy+
- T9QbNQQ1MvDGs0qo//xcEASsHXYzSPHLmpXGDuB81nuiGTobso4DRi/dPu00rnxCMIQ+eKSoDe/
- EQwgjx7pCT/OogEN58zUcCWJUYGXdpu8Kk09HjUbqTPRR9s+JDKvKwUJhElbtLTWe9NSEeNvxJ0
- gOvMxwQv14tM/b7HhgU0rB0epMpV+9yvqbhEZf80J+E7Oz7Dwjx8NzzNkjFeCaUYlGrJVhieoZe
- Tn+YztO2FHEKOsTwzhlCYQs8g==
-X-Received: by 2002:a05:6830:719e:b0:864:49c0:eaa7 with SMTP id
- 46e09a7af769-8645bf7de4fmr3372463a34.30.1797009095083; 
- Fri, 11 Dec 2026 09:11:35 -0800 (PST)
+ bh=qN18+e9ir9/lIYzll1Ych8z5rddxYD6h4RxLamYizmY=;
+ b=cU68mHyB1l4YeI1xn+TVRk6MNwDdRKzXqDBDQJOvSude2QkUr04i2ZWDdDI1sS0MVk
+ qL4dfex0wptb0F47CwWw81vBxBcq8SV4ZGlFYvMyB5BafXP+t8J4yOm8hx0OiSLQWdYo
+ BeY0so68W3xpHsFmmt++BBQ7x2YHJE+Rbwy56ICB9i9hJSlK3RjqZ/LopX9Z+CFDRU9Q
+ Z8AtWjJM4IrNhjKY+sWa9Aggc21CqNtH/mK3jsXpmR+R9uEjS60Ily1MqY6obtNlz9SU
+ SjVEWjzEWqZzGmke4MIfBqSVT3gsTHKHZAvW9JhQlRPFp3IHzicz9KGU91szgHEIHm5q
+ NHlg==
+X-Gm-Message-State: APuU4Z8X0tYs/kgqDLcGIPY9vlDxPqziLJtjM3gMDPO2yPJeGLgFi0S5
+ B6c1AA3YHKoqocCiPdOU99ME8524UMgh/0bh3DthXIDuFXTr0qAGRpThnDj8ZVitG3k=
+X-Gm-Gg: AZFdTZcRsREa/I6/fNkuv3qIjrK8+oRCOq7Z+6trBK4fY0wQY/kaFXyjidwUCl3l0j3
+ +epZeA4PqZNv8YuEZZ8HXmmVZDUAJxdZjIA57fxIxRZhCGAnuxiYiOWktntV/6f6qpdeqq1t/Gp
+ imxs36n/qpX/f3nF9iRzrZMNea6vF2AKbIVH6u1DiYkZrDHhB2Emx61ooAKZyGLgDlYP+E4Nzj+
+ tKjopC5g1Tm/Bk7cq0qNnIjbe8MCLsmyUOCE6NwAB4+9jveC9YND/FPkb6BPoA7+33YRwQtOSIT
+ +hBqXws7goH3L07Tdrvr+uHMaaYEpgQG7XwKgQRm+9gSSLcP9eSTXRyb/pxo+PKbblA52ZtgSDS
+ DGap4fboxddEP0VIQyAt2TEcRKO7EeXKD9ZFsVANq7fKxkIV+XdT5IY/wRLv1j3Ht/nw25VcOT1
+ uBpMVnqDtDCeUvZwiTSJldOnay3GMdaKaaiQMbbFs9PIzh20NNfopp+C5BHD7k5o1VXdhG6Jf43
+ RQWzuJ8fsF1zrt0erhX7Jql8T/tQDYcI3tjjV1M3WZ2qfK94a8438au9uUN84/z7o9ppeNvP35/
+ kkMKLAhIUFwpuzc6AvmIT9meHswQ2np4i23Q6W0BpWgso6ps9whT7q0MJlDIOKNF0ywhJjS9gKD
+ uD2QEQIcNYxD0I6gA3C2WaWC6ASe+6QcxBUf2uqTX2Q4EUFDLXyqSEqKnYcY7eGwuTW735KYFtZ
+ bnyovTn2DY/Lb0E5hn6zwOpanLbu5g9KyHgTcvpNGx88AbSWp7dLRKoo+3EmZBQrPXCBCrKatBU
+ uKMjs5DXu28cziNOs0ZVLTp0zU/cRVaXRh82bM0AqkPJrQ=
+X-Received: by 2002:a05:6830:314b:b0:864:4c58:7c97 with SMTP id
+ 46e09a7af769-8645bab7666mr3753622a34.0.1797009096674; 
+ Fri, 11 Dec 2026 09:11:36 -0800 (PST)
 Received: from james-x399.tailafd1a.ts.net (174-29-20-82.hlrn.qwest.net.
  [174.29.20.82]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-86460d5778fsm2042827a34.16.2026.12.11.09.11.34
+ 46e09a7af769-86460d5778fsm2042827a34.16.2026.12.11.09.11.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 09:11:34 -0800 (PST)
+ Fri, 11 Dec 2026 09:11:36 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
 To: buildroot@buildroot.org
-Date: Fri, 11 Dec 2026 10:11:19 -0700
-Message-ID: <20261211171130.3630445-3-james.hilliard1@gmail.com>
+Date: Fri, 11 Dec 2026 10:11:20 -0700
+Message-ID: <20261211171130.3630445-4-james.hilliard1@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/python-opcua-asyncio: bump to version
- 2.2.0
+Subject: [Buildroot] [PATCH] package/{python-}protobuf: bump to version 37.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,64 +150,73 @@ Cc: James Hilliard <james.hilliard1@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drop the typing-extensions runtime dependency; asyncua now uses the
-standard library typing module.
+Update python-protobuf to 7.37.0 together with the host and target C++
+packages; the bindings share the native package version.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- package/python-opcua-asyncio/Config.in                 | 1 -
- package/python-opcua-asyncio/python-opcua-asyncio.hash | 4 ++--
- package/python-opcua-asyncio/python-opcua-asyncio.mk   | 4 ++--
- 3 files changed, 4 insertions(+), 5 deletions(-)
+ package/protobuf/protobuf.hash               | 2 +-
+ package/protobuf/protobuf.mk                 | 2 +-
+ package/python-protobuf/python-protobuf.hash | 4 ++--
+ package/python-protobuf/python-protobuf.mk   | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/package/python-opcua-asyncio/Config.in b/package/python-opcua-asyncio/Config.in
-index e51d9c1aae..7ec00207a2 100644
---- a/package/python-opcua-asyncio/Config.in
-+++ b/package/python-opcua-asyncio/Config.in
-@@ -8,7 +8,6 @@ config BR2_PACKAGE_PYTHON_OPCUA_ASYNCIO
- 	select BR2_PACKAGE_PYTHON_PYTZ # runtime
- 	select BR2_PACKAGE_PYTHON_SORTEDCONTAINERS # runtime
- 	select BR2_PACKAGE_PYTHON_PYOPENSSL # runtime
--	select BR2_PACKAGE_PYTHON_TYPING_EXTENSIONS # runtime
- 	help
- 	  opcua-asyncio is an asyncio-based asynchronous
- 	  OPC UA client based on python-opcua, removing
-diff --git a/package/python-opcua-asyncio/python-opcua-asyncio.hash b/package/python-opcua-asyncio/python-opcua-asyncio.hash
-index 2911984494..4720a08aef 100644
---- a/package/python-opcua-asyncio/python-opcua-asyncio.hash
-+++ b/package/python-opcua-asyncio/python-opcua-asyncio.hash
+diff --git a/package/protobuf/protobuf.hash b/package/protobuf/protobuf.hash
+index fa913949d1..2a44d9fd8c 100644
+--- a/package/protobuf/protobuf.hash
++++ b/package/protobuf/protobuf.hash
+@@ -1,3 +1,3 @@
+ # Locally calculated
+ sha256  6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d  LICENSE
+-sha256  3d9642a662d10e68ebae5e53f14dcce5105684212d5078f8e0d47d1ab3ae6b64  protobuf-36.2.tar.gz
++sha256  d754516f16e6b7ebe8a7bb7584e58660732cfff9e26a06d559153d72ed52467d  protobuf-37.0.tar.gz
+diff --git a/package/protobuf/protobuf.mk b/package/protobuf/protobuf.mk
+index 7f42b40f04..03113495f0 100644
+--- a/package/protobuf/protobuf.mk
++++ b/package/protobuf/protobuf.mk
+@@ -7,7 +7,7 @@
+ # When bumping this package, make sure to also verify if the
+ # python-protobuf package still works and to update its hash,
+ # as they share the same version/site variables.
+-PROTOBUF_VERSION = 36.2
++PROTOBUF_VERSION = 37.0
+ PROTOBUF_SITE = https://github.com/protocolbuffers/protobuf/releases/download/v$(PROTOBUF_VERSION)
+ PROTOBUF_LICENSE = BSD-3-Clause
+ PROTOBUF_LICENSE_FILES = LICENSE
+diff --git a/package/python-protobuf/python-protobuf.hash b/package/python-protobuf/python-protobuf.hash
+index c4b333e629..cdbaf20705 100644
+--- a/package/python-protobuf/python-protobuf.hash
++++ b/package/python-protobuf/python-protobuf.hash
 @@ -1,5 +1,5 @@
- # md5, sha256 from https://pypi.org/pypi/asyncua/json
--md5  3bbc7886e7686ba4374ffe2e9560d95e  asyncua-2.1.0.tar.gz
--sha256  d741f5e21f189ac0a45b8dda13539c2d49d8d992b9b62d2758efe1bfd3d1454c  asyncua-2.1.0.tar.gz
-+md5  46ddd3441828fd161816785d885862e2  asyncua-2.2.0.tar.gz
-+sha256  44bd1843ce39cd7bcbcbdf00200560742139a3e411535a5a3cbbe326ea5c43b0  asyncua-2.2.0.tar.gz
+ # md5, sha256 from https://pypi.org/pypi/protobuf/json
+-md5  905e08d5b281bc0255336b03db97f57d  protobuf-7.36.2.tar.gz
+-sha256  497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb  protobuf-7.36.2.tar.gz
++md5  4fabddbc0ee6591982d0a1859dca9c36  protobuf-7.37.0.tar.gz
++sha256  0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68  protobuf-7.37.0.tar.gz
  # Locally computed sha256 checksums
- sha256  da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  COPYING
-diff --git a/package/python-opcua-asyncio/python-opcua-asyncio.mk b/package/python-opcua-asyncio/python-opcua-asyncio.mk
-index 4c81dd8d63..360962c9bf 100644
---- a/package/python-opcua-asyncio/python-opcua-asyncio.mk
-+++ b/package/python-opcua-asyncio/python-opcua-asyncio.mk
-@@ -4,9 +4,9 @@
- #
- ################################################################################
+ sha256  6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d  LICENSE
+diff --git a/package/python-protobuf/python-protobuf.mk b/package/python-protobuf/python-protobuf.mk
+index 8903b4629c..e6e19f3cf8 100644
+--- a/package/python-protobuf/python-protobuf.mk
++++ b/package/python-protobuf/python-protobuf.mk
+@@ -6,7 +6,7 @@
  
--PYTHON_OPCUA_ASYNCIO_VERSION = 2.1.0
-+PYTHON_OPCUA_ASYNCIO_VERSION = 2.2.0
- PYTHON_OPCUA_ASYNCIO_SOURCE = asyncua-$(PYTHON_OPCUA_ASYNCIO_VERSION).tar.gz
--PYTHON_OPCUA_ASYNCIO_SITE = https://files.pythonhosted.org/packages/c6/90/13c47fa62aa83f2ed98a931aa3a7bcc77a3e7163400eb9f2d9e1d3c9df07
-+PYTHON_OPCUA_ASYNCIO_SITE = https://files.pythonhosted.org/packages/1e/53/cc3a5f62988da737a592e2a89f6666d43cacb67f90afd80eea410619d5c2
- PYTHON_OPCUA_ASYNCIO_SETUP_TYPE = hatch
- PYTHON_OPCUA_ASYNCIO_LICENSE = LGPL-3.0+
- PYTHON_OPCUA_ASYNCIO_LICENSE_FILES = COPYING
+ PYTHON_PROTOBUF_VERSION = $(PROTOBUF_VERSION)
+ PYTHON_PROTOBUF_SOURCE = protobuf-7.$(PYTHON_PROTOBUF_VERSION).tar.gz
+-PYTHON_PROTOBUF_SITE = https://files.pythonhosted.org/packages/d9/89/5b8517baa72f84a67b8a307ba953c91057af618bf40bf676f3c03551f8f0
++PYTHON_PROTOBUF_SITE = https://files.pythonhosted.org/packages/27/0a/5c3fb7b817c1ff3be1813a36ffc22cfdd92777109d6e630b7eead6a26eb8
+ 
+ PYTHON_PROTOBUF_LICENSE = BSD-3-Clause
+ PYTHON_PROTOBUF_LICENSE_FILES = LICENSE
 -- 
 2.53.0
 
