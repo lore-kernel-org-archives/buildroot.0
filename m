@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD3C606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 12 Dec 2026 18:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505B2606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 12 Dec 2026 18:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sO+4dLU2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=fkTUxXc0
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=G3C+bTpt;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=oDNbbGtx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7C67C40B2E;
-	Sat, 12 Dec 2026 18:49:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2BCDF812BA;
+	Sat, 12 Dec 2026 18:49:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wyapGjvVKLzs; Sat, 12 Dec 2026 18:49:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 71EA640B1B
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797101387;
-	b=T+ReVK7vTIJHGzjqGVfu3hBTVhI8m3AisO4iQ4peaqb94YK8bMr2f7MDSywtBHRTPmjb
-	 /Mcb5jGPU4jgapPYLT3m2QwQQ/nzoCLHU4l8xi12In0tL5sWduHYnv0g0tp/mZhp49RXR
-	 N/QUCECBFWyKkR4Ini+KcGLHy/81Cng3MHrEOj4+9HiSqvPwpIhreEUlO+kV0EsI2apzW
-	 bOV5QbOOLj1AEy9iBFmf9OUMKgDTXaXdwlS8suUC22IoAqXoS2bHAu/td2+D+iCZsq+DI
-	 XIhel0FzvGOfo1gDW+nmjcgQ8l9ycSoKBpPXyVmDAZ/ep3WwTpNIYz9n41Pwv8WBHGg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2dEj2Fpskt4W; Sat, 12 Dec 2026 18:49:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 31C7281E58
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797101389;
+	b=fuAXnETdEYgrCJ6sb9NErkNVOId7KuYl7OZAYDwzPpGmVIdmHYhKY+tl1LmpP15RLuAa
+	 E6g61hMr5BnhU5H2IQRuOAUiC0XZhkcp6sPfcOtm6bbsNoGadiLw6E/+U1wNScam4y4Gk
+	 cCw7+7oaM21AdA4O91oC1Kyl10RKcX4MxFip5TyTwS/KS6at9OhsR/9QpD7irkp2bFJ18
+	 yJTs6sFskiYqa/mRlaeh8BY7jitaYlyQ3xmUHf5k533F84J+wFTj5o4/2vNBeBVxa9zpP
+	 Ig+K25nRHAP8fB/gW/SkU01w5yQqTLO04BEvBEm1IR7nX0rSOFUUSTQLQNk7N2Vhjgg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797101387;
+	c=relaxed/relaxed; t=1797101389;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Gy5ysu/FN70HcHWcF5rbZGAGLpVKZgGAN0y8toRWZGc=;
-	b=Czj2GAiTj2gHmkl/thhID8lz6A0uSuIjGt+RQkC6Ru4/0fVD93AV6A7kEO/xKFvnxVe4
-	 bjjZcwAhlNcbw1u2iDHkvtPe1vGqk4YzWkUdUYRpOTIoq4+tlEBarMT6w+zp828Mmc0/A
-	 QHtDMhF0TLiSmfQ+QKrboSgfdmHi/CsSgtSJnoatTC+LozhgOyUJFqQkpBFSph/ogmrtx
-	 BcdEfqreRHD/A8wC54El6ftdBK7KdcZt1fGO39LqF+rjmRfpmGsyztTe/5NnZyd8tZs4s
-	 3fAIGjRLJE5gGM42Ly0lUBMVAwp599oZlTo45+/uLWniyE8t5MBfCgy4BxnnWsMlQ5Q==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=mqXlzXW3xvv71a2ogz50TsXszDeLKMPj/4sGSIedBtM=;
+	b=rNrraiPRdR0HoaVvnBBYCDiWBODsdQ5e13EabdydrKrdImYiLQXqtO6ekzyKwrDs5jlX
+	 Uv2JCi3Mw58teL8GL/WMYsUkUF+REzqe84viT9A74ZzyKP2M5uDU8bcWd5K5RDlv2Oe/B
+	 r0AXiXjkP16vIGfE9aMgU1/Ue99YwYXFhj9bQwcHF7eS4SAYqWKzGcNpWjd/N5VWafbmJ
+	 EMQSiy/tNpsdgZsELlNTk+Bg+TqBnvsQTFqSnNgzSyaqqs+kti3H+Q9i1qIxkDqgLqPGf
+	 i6yTChgt6Gt857caCp8et87DtzVfaAmdHiw/s0PnbLNajyT0Y1ugzxEkXDalmW6iR8A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=oDNbbGtx;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797101387;
-	bh=Gy5ysu/FN70HcHWcF5rbZGAGLpVKZgGAN0y8toRWZGc=;
+	s=default; t=1797101389;
+	bh=mqXlzXW3xvv71a2ogz50TsXszDeLKMPj/4sGSIedBtM=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=sO+4dLU25lA7qOXVpfAfb351q0rOTrxmlN+wt+KrDs8Fy/l9GpU1VSvy+XWwt0vZs
-	 QL9ryPMuzMgCh1PAjBsz7U5vZ2fCod1pK73a3BiVXkJnMUOeqq/3VVtHtK8BizuXgL
-	 A7IQUelfmK2OzZgSVcynt1kFA+7oZatQAMGmoSmXy3yp2ipJ1pdRtxSosyY27aVaTC
-	 XXzY828rECwhyr8xJZNvcKKkFAn323j6xafVPhtDSZZSuKwbETI6Ohk9sqUbN9/hiL
-	 HR55ZmvLLUsNJtn/f6jFZ/8i42EFki1IvJS0v6cZkgkx2TJ4gW90RuxgUcnZrKLMiL
-	 WSHda2D6UtAPg==
+	b=G3C+bTptbIlPqD51IjxSYwDjoHiWc1qqqrZnWv/tfdt40n9Ge04+u1/T2vV41dDWY
+	 Uht8fPhDne309sF5Hp+2KfT/dBZsUnnFEi8N7v26S5dn082F7s7+s5it6LVmb059iF
+	 g04glLmiOOxlrQa5oueoP+c+nJK4lJF4BT2WsJ5buA7vTqEGcbVpGP9wfynFLlQPUQ
+	 RL3yZ8UUvNGr8ygCHYKy16mpnqvG77fTKCUrHYW8dkPa7xnf+zVJ1PZwmq68mh35fe
+	 nkxdpRIov6rCCY0ERZ7TrjsIKwIwy8Zn2cNZsc0Am/H3Ms4OxxSrVtPIxNM6CwiBTM
+	 wyZUSZIrtmf/A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 71EA640B1B;
-	Sat, 12 Dec 2026 18:49:47 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 1415225E
+	by smtp1.osuosl.org (Postfix) with ESMTP id 31C7281E58;
+	Sat, 12 Dec 2026 18:49:49 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 42FF825E
  for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id EEAF381237
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:43 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 28EB681237
+ for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BnuSI0gU4GW4 for <buildroot@buildroot.org>;
+ id aPKNLe0wfISm for <buildroot@buildroot.org>;
  Sat, 12 Dec 2026 18:49:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8B5D8812BA
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8B5FF812FA
 Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.155.165
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.165;
@@ -77,26 +79,26 @@ Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=fkTUxXc0
+ header.a=rsa-sha256 header.s=a1 header.b=oDNbbGtx
 Received: from smtpdh20-2.aruba.it (smtpdh20-2.aruba.it [62.149.155.165])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 8B5D8812BA
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 8B5FF812FA
  for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:41 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id cSA6xq0haPJBKcSA7xcLxh; Sat, 12 Dec 2026 19:49:39 +0100
+ id cSA6xq0haPJBKcSA7xcLxk; Sat, 12 Dec 2026 19:49:39 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797101379; bh=tSzrGOb5v6URGNHAp2cat5s+pD7vZX5bPZ/gtQejfis=;
+ t=1797101379; bh=8HHZRgkppPZ0DJmZtY44zmydbJFokrkI2PCpIV0yMXM=;
  h=From:To:Subject:Date:MIME-Version;
- b=fkTUxXc0B3pZFZ7cUfaOA2aPo+ZrHviWg5ERzNyIRr0f2MISUjXQiqsq/lltVzo64
- uskLtBYmFovkGhU+gfD3uul4/uUDKZskVmOjkeUMSgBYi3XIR899bEmdAFee8133vH
- yja3N50GSmZUo85vIPcf3D5Wesnnb0N+1Vy3DwP+5mDxuouoapQGyvwXa9gG9uSzZb
- QXmnIvnoCHoX9bAYSi7aACbYj/jtN55FDnj+YV8MXbFva+khIc2jrE7yktr9jmxxgY
- rj8h/dkXZYngsTgBp4M0Fg9/P8zVIJ+GU7EV1bln59NVWDEwsvDh3Nd/NypzuTi6Eo
- grNcZq0p50S1Q==
+ b=oDNbbGtx2s2Hx5RNsNKEJEDzbtopR6xk3dCEakdPNFF3GVzTyb0qTdPe2L3+W7NPl
+ mkQ1+lg09vzF1rHzcPlXdQlqueVzR8UhJLeOatN6lExQIgxW+2NAJhMZLnQ2KmJQe3
+ RfeEnXaIB1Yho1FooxTS10E2rloDSOoM2AP4drsbQtHeP9ajpyL1/1luHctCuG8BE4
+ 7ve3GVhhbc7nIuemukXdE2qsQs4uzIbGmmkzM0aui7NwFTW4BTAYSxxni4E7kW+SsV
+ QGVBjQ6EtKwBgra1F8RPLeu2Hk6wENR+UyuSTAU74DupHWbg2e7Xz2dJlQ6cLOHp8a
+ +TfBWxBNreolA==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sat, 12 Dec 2026 19:49:35 +0100
-Message-ID: <a28e387a64da1be0216038ca2a366d1d4672cbba.1797096534.git.giulio.benetti@benettiengineering.com>
+Date: Sat, 12 Dec 2026 19:49:38 +0100
+Message-ID: <a84b4a174aee06b6162818f152df82f2ccf1c170.1797096534.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797096534.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797096534.git.giulio.benetti@benettiengineering.com>
@@ -104,7 +106,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfGX1pvqM+I9mLIURi6wJQpI20cfJ0HqPO314GBdvCXW1UbNNpTiF7/eiic4hxAgcLSX/Dje3AEXlZySNNgjgBZu2R5qlSKmrK4y9bY9slUzIX2ki2Ceh
  JKrHnAls47/OjdjknHmTD04Uyu01XqWBxTy1IuGISz5E0REIXCbsH2DcvV7pS9g0D+zy/4sgstCx353zZSY4aMJLLGKGMiZ5hOf9xgZEL70z5enmUBI0nFEk
-Subject: [Buildroot] [PATCH 06/12] support/testing: add libnvme runtime test
+Subject: [Buildroot] [PATCH 09/12] support/testing: add qt5 runtime test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,141 +121,133 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test libnvme through nvme-cli, on an NVMe controller emulated by
-qemu: list the controllers and identify the namespace in JSON format,
-identify the controller, read the SMART log, then write blocks with
-an NVMe write command and read them back with an NVMe read command
-and through the block device.
-
-json-c is enabled for the JSON output of libnvme and nvme-cli.
+Run a QML file with qmlscene from qt5declarative, with the software
+renderer of Qt Quick and the offscreen platform, so no OpenGL and no
+display are needed. It checks JavaScript, JSON, Qt Quick items and
+timers.
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
  DEVELOPERS                                    |  2 +
- support/testing/tests/package/test_libnvme.py | 86 +++++++++++++++++++
- .../package/test_libnvme/linux-nvme.fragment  |  1 +
- 3 files changed, 89 insertions(+)
- create mode 100644 support/testing/tests/package/test_libnvme.py
- create mode 100644 support/testing/tests/package/test_libnvme/linux-nvme.fragment
+ support/testing/tests/package/test_qt5.py     | 40 ++++++++++++++++++
+ .../test_qt5/rootfs-overlay/root/test_qt5.qml | 42 +++++++++++++++++++
+ 3 files changed, 84 insertions(+)
+ create mode 100644 support/testing/tests/package/test_qt5.py
+ create mode 100644 support/testing/tests/package/test_qt5/rootfs-overlay/root/test_qt5.qml
 
 diff --git a/DEVELOPERS b/DEVELOPERS
-index 039afa5ffe..71721355d3 100644
+index c52d3e8f33..ba6b7c9f31 100644
 --- a/DEVELOPERS
 +++ b/DEVELOPERS
-@@ -1400,6 +1400,8 @@ F:	support/testing/tests/package/test_erlang_jiffy.py
- F:	support/testing/tests/package/test_libfuse3.py
- F:	support/testing/tests/package/test_liblo.py
- F:	support/testing/tests/package/test_libnss.py
-+F:	support/testing/tests/package/test_libnvme.py
-+F:	support/testing/tests/package/test_libnvme/
- F:	support/testing/tests/package/test_minicom.py
- F:	support/testing/tests/package/test_minicom/
- F:	support/testing/tests/package/test_nfs_utils.py
-diff --git a/support/testing/tests/package/test_libnvme.py b/support/testing/tests/package/test_libnvme.py
+@@ -1409,6 +1409,8 @@ F:	support/testing/tests/package/test_nfs_utils.py
+ F:	support/testing/tests/package/test_nfs_utils/
+ F:	support/testing/tests/package/test_putty.py
+ F:	support/testing/tests/package/test_python_libconf.py
++F:	support/testing/tests/package/test_qt5.py
++F:	support/testing/tests/package/test_qt5/
+ F:	support/testing/tests/package/test_swugenerator.py
+ F:	support/testing/tests/package/test_swupdate.py
+ F:	support/testing/tests/package/test_swupdate/
+diff --git a/support/testing/tests/package/test_qt5.py b/support/testing/tests/package/test_qt5.py
 new file mode 100644
-index 0000000000..8e429a757d
+index 0000000000..48d69a6ee4
 --- /dev/null
-+++ b/support/testing/tests/package/test_libnvme.py
-@@ -0,0 +1,86 @@
-+import json
++++ b/support/testing/tests/package/test_qt5.py
+@@ -0,0 +1,40 @@
 +import os
 +
 +import infra.basetest
 +
 +
-+class TestLibNvme(infra.basetest.BRTest):
-+    # libnvme is tested through nvme-cli, on an NVMe controller
-+    # emulated by qemu. json-c enables the JSON output of both.
-+    kernel_fragment = \
-+        infra.filepath("tests/package/test_libnvme/linux-nvme.fragment")
-+    config = \
++class TestQt5(infra.basetest.BRTest):
++    # The QML file runs with qmlscene from qt5declarative. It uses the
++    # software renderer of Qt Quick and the offscreen platform, so no
++    # OpenGL and no display are needed.
++    config = infra.basetest.BASIC_TOOLCHAIN_CONFIG + \
 +        f"""
-+        BR2_aarch64=y
-+        BR2_TOOLCHAIN_EXTERNAL=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.2"
-+        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
-+        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
-+        BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="{kernel_fragment}"
-+        BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
-+        BR2_PACKAGE_JSON_C=y
-+        BR2_PACKAGE_NVME=y
-+        BR2_TARGET_ROOTFS_CPIO=y
-+        BR2_TARGET_ROOTFS_CPIO_GZIP=y
++        BR2_PACKAGE_QT5=y
++        BR2_PACKAGE_QT5BASE_GUI=y
++        BR2_PACKAGE_QT5BASE_DEFAULT_QPA="offscreen"
++        BR2_PACKAGE_QT5DECLARATIVE=y
++        BR2_PACKAGE_QT5DECLARATIVE_QUICK=y
++        BR2_ROOTFS_OVERLAY="{infra.filepath("tests/package/test_qt5/rootfs-overlay")}"
++        BR2_TARGET_ROOTFS_EXT2=y
++        BR2_TARGET_ROOTFS_EXT2_4=y
++        BR2_TARGET_ROOTFS_EXT2_SIZE="256M"
 +        # BR2_TARGET_ROOTFS_TAR is not set
 +        """
 +
-+    serial = "BR2NVME0001"
-+
 +    def test_run(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio.gz")
-+        kern = os.path.join(self.builddir, "images", "Image")
-+        nvme_img = os.path.join(self.builddir, "images", "nvme.img")
-+        with open(nvme_img, "wb") as f:
-+            f.truncate(64 * 1024 * 1024)
-+        self.emulator.boot(arch="aarch64",
-+                           kernel=kern,
-+                           kernel_cmdline=["console=ttyAMA0"],
-+                           options=["-M", "virt", "-cpu", "cortex-a57",
-+                                    "-m", "256M", "-initrd", img,
-+                                    "-drive", f"file={nvme_img},if=none,id=nvm,format=raw",
-+                                    "-device", f"nvme,serial={self.serial},drive=nvm"])
++        ext2_file = os.path.join(self.builddir, "images", "rootfs.ext2")
++        self.emulator.boot(arch="armv5",
++                           kernel="builtin",
++                           options=["-drive", f"file={ext2_file},if=scsi,format=raw"],
++                           kernel_cmdline=["rootwait", "root=/dev/sda"])
 +        self.emulator.login()
 +
-+        output, exit_code = self.emulator.run("nvme version")
-+        self.assertEqual(exit_code, 0)
-+        self.assertIn("libnvme version", "\n".join(output))
++        # The libraries and the platform plugin are installed.
++        self.assertRunOk("ls /usr/lib/libQt5Core.so.5 /usr/lib/libQt5Gui.so.5 /usr/lib/libQt5Quick.so.5")
++        self.assertRunOk("ls /usr/lib/qt/plugins/platforms/libqoffscreen.so")
 +
-+        self.assertRunOk("[ -c /dev/nvme0 ] && [ -b /dev/nvme0n1 ]")
-+
-+        # List the controllers, in JSON format.
-+        output, exit_code = self.emulator.run("nvme list -o json", timeout=30)
-+        self.assertEqual(exit_code, 0)
-+        devices = json.loads("\n".join(output))["Devices"]
-+        self.assertEqual(len(devices), 1)
-+        self.assertEqual(devices[0]["SerialNumber"], self.serial)
-+        self.assertTrue(devices[0]["ModelNumber"].startswith("QEMU NVMe"))
-+        self.assertEqual(devices[0]["PhysicalSize"], 64 * 1024 * 1024)
-+
-+        # Identify the controller and the namespace.
-+        output, exit_code = self.emulator.run("nvme id-ctrl /dev/nvme0", timeout=30)
-+        self.assertEqual(exit_code, 0)
-+        self.assertRegex("\n".join(output), rf"sn\s+:\s+{self.serial}")
-+
-+        output, exit_code = self.emulator.run("nvme id-ns /dev/nvme0n1 -o json", timeout=30)
-+        self.assertEqual(exit_code, 0)
-+        ns = json.loads("\n".join(output))
-+        self.assertEqual(ns["nsze"], 64 * 1024 * 1024 // 512)
-+
-+        output, exit_code = self.emulator.run("nvme smart-log /dev/nvme0", timeout=30)
-+        self.assertEqual(exit_code, 0)
-+        self.assertIn("critical_warning", "\n".join(output))
-+
-+        # Write 8 blocks with an NVMe write command, read them back
-+        # with a read command, and through the block device.
-+        self.assertRunOk("dd if=/dev/urandom of=/tmp/in.bin bs=4096 count=1")
-+        cmd = "nvme write /dev/nvme0n1 --start-block=16 --block-count=7 --data-size=4096 --data=/tmp/in.bin"
-+        self.assertRunOk(cmd, timeout=30)
-+        cmd = "nvme read /dev/nvme0n1 --start-block=16 --block-count=7 --data-size=4096 --data=/tmp/out.bin"
-+        self.assertRunOk(cmd, timeout=30)
-+        self.assertRunOk("cmp /tmp/in.bin /tmp/out.bin")
-+        self.assertRunOk("dd if=/dev/nvme0n1 of=/tmp/blk.bin bs=512 skip=16 count=8 iflag=direct")
-+        self.assertRunOk("cmp /tmp/in.bin /tmp/blk.bin")
-diff --git a/support/testing/tests/package/test_libnvme/linux-nvme.fragment b/support/testing/tests/package/test_libnvme/linux-nvme.fragment
++        cmd = "QT_QUICK_BACKEND=software qmlscene /root/test_qt5.qml 2>&1"
++        output, exit_code = self.emulator.run(cmd, timeout=120)
++        for check in ["js", "json", "quick", "timer"]:
++            self.assertIn(f"qml: PASS {check}", output)
++        self.assertEqual(exit_code, 0, output)
+diff --git a/support/testing/tests/package/test_qt5/rootfs-overlay/root/test_qt5.qml b/support/testing/tests/package/test_qt5/rootfs-overlay/root/test_qt5.qml
 new file mode 100644
-index 0000000000..f1fac45826
+index 0000000000..5ff69b6142
 --- /dev/null
-+++ b/support/testing/tests/package/test_libnvme/linux-nvme.fragment
-@@ -0,0 +1 @@
-+CONFIG_BLK_DEV_NVME=y
++++ b/support/testing/tests/package/test_qt5/rootfs-overlay/root/test_qt5.qml
+@@ -0,0 +1,42 @@
++import QtQuick 2.15
++import QtQuick.Window 2.15
++
++// Each check prints "PASS <name>" or "FAIL <name>". qmlscene exits
++// with 1 when a check fails, with 0 when all of them pass.
++Window {
++    id: root
++    width: 64
++    height: 64
++    visible: true
++
++    property bool failed: false
++
++    function check(name, ok) {
++        console.log((ok ? "PASS " : "FAIL ") + name)
++        if (!ok)
++            failed = true
++    }
++
++    Rectangle {
++        id: rect
++        width: 32
++        height: 16
++        color: "red"
++    }
++
++    Timer {
++        id: timer
++        interval: 100
++        onTriggered: {
++            root.check("timer", true)
++            Qt.exit(root.failed ? 1 : 0)
++        }
++    }
++
++    Component.onCompleted: {
++        check("js", [1, 2, 3].map(function(x) { return x * 2 }).join(",") === "2,4,6")
++        check("json", JSON.parse('{"a": 42}').a === 42)
++        check("quick", rect.width * rect.height === 512 && Qt.colorEqual(rect.color, "#ff0000"))
++        timer.start()
++    }
++}
 -- 
 2.47.3
 
