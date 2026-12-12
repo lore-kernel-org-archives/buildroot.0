@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5800B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C89606A325
 	for <buildroot@archiver.kernel.org>; Sat, 12 Dec 2026 18:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sXYdRoQu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=WCRbSni8
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ES34U2To;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=UnK6OJsr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5C8B340B1B;
-	Sat, 12 Dec 2026 18:49:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 489C481240;
+	Sat, 12 Dec 2026 18:49:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lZJynnrUGEBR; Sat, 12 Dec 2026 18:49:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 957D840CC8
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797101357;
-	b=dtf5TsipRnISHvaPBuHra6ZnoEMaVSTx9NRq964lRhcJTywUVm+9TBJk1uV/ig0AphpD
-	 eWJSh0PG3zuXJcMdt/AHqGsUG6CPLVUNLzNFHs+VE08+zWb2mgfe3zBTZdiFnHWvWQNR+
-	 XTQTTC3VQ+DYvoPAb88+wsvM3a2c4zZN/kNfGLggC/NKJXaOmWTlJ+FlCvl9z5R+jYA8H
-	 56NDNSTCRLe7pn5YWM+Y4GYHxyxK2Nu45/cupVGlszk+ltqy5DFTpG26qRZ2G/oUOY1Nf
-	 LsFaBlfXse3CxavysmTMQL90YFSXd5nrVX4O16+d+zTW9hT2EQ1dMqCuoXWbVZFb1VA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id O2SOn69IVO4E; Sat, 12 Dec 2026 18:49:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2872B8124D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797101360;
+	b=nrTWnq1o5Zv/hSgJbKkPN3BUkcezgSjNTvEnF0CR8W2xhDsmH0TX5S9T+p9x+/SP2lOL
+	 GXl8LCfJXS47STk0q297UCQ7XasxFvnOurR8fVsJ5f9SFDDSx+3BxhmZcfLXwB3+LzZ0M
+	 b2C0yuswpa346AlgjJHmFUVwA63C06dnzHDHic027YBMfq7fPn1OO7R6A9Ui79dNFgs9A
+	 QKiRpVfw5Q6CBObF29GRNM/OJxpGEVYS9CWXyQ1uLrHPt0TijsvQjPDHNvRPrm1/Na17G
+	 7ITUn/FJGuJRPRVqFMco7PvLN2/1KOT7YwCnBb04EIhVReJkDDVqnqFP6dpXmt5a2YA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797101357;
+	c=relaxed/relaxed; t=1797101360;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,70 +32,72 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=XFpbW/AIu0JwDEw/4LBIC46UsmYCRN8org0vfKvCIUo=;
-	b=jQVY+bLx73Z5vhR9mp56/7LFin0BIH1BXvmh7Dp1bCMnVJ5niEUpEErULNthkgb0WjdW
-	 Emjkz+m4u2bK9ApaVa8dQO51g1wiWeOo+AQ5n6tA94csWcRka24LXj15htSDr3Fq4x5wX
-	 eUcEy8Mt0XyRw/elpwB2Ueue8/BUmfR0e9U4EMYDchu+Sv67pKLPTTrER2c4JdrH7nkMR
-	 g4RbtWjJZOakEiYxZF5irx7vc8TbVyeqEelhnnJe7iZLETNLMq4SdNSZ2z4qhEwAhRB69
-	 E5r9Mc9aq9tdu+HI1fMIWv/RjTehrJrYfaeuWux3jNhjvv+qnmcxgo7PhBy+Y/lmW8Q==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=TQyAw8PfxxX25SFK+8jbbve1WdkCJpBPeYKcNCC4SE4=;
+	b=TVgjvvAx5VyCxTaDhjpHpZPhl6f+5U+0YorPjn1ylhaQa6T/mBvl0TkrlE22RHmG2Bt9
+	 sH3GZxc8jSAuqFAug+CwNONFU/GimSAjDnjk7psjaqEEQbBbm/5L75RdjIM8EoobhNFLi
+	 GsVFLp6h7V7HZYNR8BACydv4nHIqnsCjbj39uR0cbJXt2Dt3QrrXdaqrvCYC8N4UGuZgC
+	 OikHT20gPFVcQgbLMgKilvxMAwMJr8WP5LLCxMLe2rLTE1gAe+LGfxD05sZMDpPOj38rH
+	 B/SKgOkcf93hccu1zbv8FlkzGvWsRijzPHPeZT78+C/TBv6oksyUj6SX/K9C/ErlIfQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=UnK6OJsr;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797101357;
-	bh=XFpbW/AIu0JwDEw/4LBIC46UsmYCRN8org0vfKvCIUo=;
+	s=default; t=1797101360;
+	bh=TQyAw8PfxxX25SFK+8jbbve1WdkCJpBPeYKcNCC4SE4=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=sXYdRoQuYVQUcec+esh++HeR/uhpD6/SQeullWZ2Zd3aGs96LBgNMm65yLKBvZLbW
-	 VIm7U0XkBmCkkKU8b9UuNIgVaH9vqDpU2GB/qw5v78Q9njhPMdtOruTk+KNinFb3iT
-	 rtiuosF04Zq89QT3dRObYEmOrolhbawr0MTChwJFFGZAm9ilJQ6Ff6l2wwXV33tvpk
-	 EKosQc3GcXe9WjEPGWM7A5JE7ccjvgcPOZQ/R7TfiOpTyVwgkmMjvHW7jbNDnp2Exd
-	 cPnVbUeJQYpajI/lqdNeXLhEh28EqcQ6zvqK6cJGMvKV63fj8KwSXi7DhDFBU9+CRY
-	 yLWsUgHfM673w==
+	b=ES34U2ToDQ7heELwofZb7lj/+V9W9rwqdc69Y2lDR3iW4SEktAhC1E6HQnZgI2Mpj
+	 Qk7YrIv2tjykt5cvqaTlJTeqKq56o6DGOujx+sAwePIDHjD2i2l9vUrGx6mynVqbHZ
+	 ft5NvbKOQsCKzPD+B37D+JcQXxAlvhLWEDN2s6mgJlLFwSzcjDlUZKxk0ByE2RtdQQ
+	 yUky8cm46VWTq38YtFR6ZsRssdIpQtQQKObi8ISvl7pGiVNQLviJXH5XU042BZbkUe
+	 j5aKP2dUPQ2mA/YTUxv7XKrDP+Vgiqwc5SDcZ239SadRFLZcVo0NkyKpkNOlExWgFA
+	 wz5Mkjz+lYYRg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 957D840CC8;
-	Sat, 12 Dec 2026 18:49:17 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 7FC402DF
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2872B8124D;
+	Sat, 12 Dec 2026 18:49:20 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D77212DF
  for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 716164004D
+ by smtp1.osuosl.org (Postfix) with ESMTP id BD3B88122D
  for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Wc9aleKJKYqA for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dFeDQWP8ms2P for <buildroot@buildroot.org>;
  Sat, 12 Dec 2026 18:49:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7B4B84008B
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=62.149.156.57
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7993281223
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=62.149.156.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.57;
  helo=smtpcmd0757.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=WCRbSni8
+ header.s=a1 header.b=UnK6OJsr
 Received: from smtpcmd0757.aruba.it (smtpcmd0757.aruba.it [62.149.156.57])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7B4B84008B
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 7993281223
  for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:09 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id cS9axeZroiOfWcS9bxoV8B; Sat, 12 Dec 2026 19:49:07 +0100
+ id cS9axeZroiOfWcS9bxoV86; Sat, 12 Dec 2026 19:49:07 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797101347; bh=hV3kKSCkW/T1LM4ZqwB/WHLJKxGzJBJRMvs9WBTLe2E=;
+ t=1797101347; bh=OU0wX8aV/vDqc/OPuYND3NztKdrO0OxOI1ZyWvCTdi0=;
  h=From:To:Subject:Date:MIME-Version;
- b=WCRbSni8pOvVscGdpt27TOw8IjgX8G1UAjqQSQ4Br7tshIMnMp1euXeX+8YABPJJk
- cneH+jQgAK7dIZafzFfDe16FDFPHewLw3p63Iu5U3S/I0xsIkfvLHjXBNEi/JTjN9z
- ptsA8LQx9aMcMFyupjUyt1bgCvogzVyemOISPeju7xpCAr2oMGdtR1D6DHdCaieiTs
- YncwpA9Vvb+3gHzDZ9hzuJ64YK42UCuGkWLkhowelNjjHcCEGkAwMDHhqZhB36//4f
- F8STyRCpZVDJ11uMM8oCqJeAwqTt9HdVXfe3W3ZfhboursEyxMTgwhyGuI63XKdYCx
- xa6HoLpkORMoA==
+ b=UnK6OJsrUuS5uPj/DWYsUCzwtJon+FO9q+iTVrn+Sgt/J1YVN57CznANxsDd1PN2N
+ V0RUH0CZ8a1Nu+y4SkvlNKIO5XriVsfo7469mDae8FKmeTzQZORDpOXt6h9CxggBMt
+ yRKnTnsBXXqOPzHLDZfAak7fkqCL4PuyA+BuaQWX+v5RTd3V8DJNzpUarEYN+P2xA4
+ bU3Hl2sz5Pc44msFZ1PLkTvorY4bqZk9icSww0+xECaMQMamuJpR+l5LRmvNyytAga
+ yArnYq52q48+7z3+tB2NwcmwvNfUQEMf5I6mxJqbJHZwALcwMQrU7gwbMxKz2y1XCS
+ amuJ4peINaPlw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sat, 12 Dec 2026 19:49:06 +0100
-Message-ID: <610e62ca6e09eada3fc346a2ea60e424b7e0c889.1797096534.git.giulio.benetti@benettiengineering.com>
+Date: Sat, 12 Dec 2026 19:49:05 +0100
+Message-ID: <c3661caa506caf13f72fa599967e6f897fd37d7f.1797096534.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797096534.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797096534.git.giulio.benetti@benettiengineering.com>
@@ -103,7 +105,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfHh/OqLjpSXKg9I48vZqluz0h4PkVfL+RdOUC/8oVHxK7Dw0P10ofOgUxv9oxWDG19ai67LMObQEEAvhDzFOsVM52CHql7IdQqR9fjIYbj0sbeylSHXP
  W4rutim9JnHual2ZMQ0yzgJwAezPcvbJhS0pZN5fvZ2gbdFRL70Hdpa6CP31kOTsFjAfgEBiPLniEdipJGfFxeQYJU23mHuu8Mp9v1VXkNU4CoeV3grB3MN+
-Subject: [Buildroot] [PATCH 04/12] support/testing: add libfuse3 runtime test
+Subject: [Buildroot] [PATCH 03/12] support/testing: add bind runtime test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,132 +120,165 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test libfuse3 through fuse-overlayfs, a FUSE filesystem using it, on
-the qemu aarch64-virt kernel that enables FUSE: check that
-fusermount3 is setuid root, mount an overlay of two directories,
-check reading, writing, copy-up and deletion through it, and unmount
-it with fusermount3.
+The overlay provides a configuration serving a zone on the loopback
+interface. Check the configuration and the zone with named-checkconf
+and named-checkzone, that the init script generates the control key
+and starts named as the named user, then query the records of the
+zone with dig, host and nslookup, reload a modified zone with rndc,
+and stop named through the init script.
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- DEVELOPERS                                    |  1 +
- .../testing/tests/package/test_libfuse3.py    | 89 +++++++++++++++++++
- 2 files changed, 90 insertions(+)
- create mode 100644 support/testing/tests/package/test_libfuse3.py
+ DEVELOPERS                                    |  2 +
+ support/testing/tests/package/test_bind.py    | 78 +++++++++++++++++++
+ .../rootfs-overlay/etc/bind/db.example.test   | 13 ++++
+ .../rootfs-overlay/etc/bind/named.conf        | 13 ++++
+ 4 files changed, 106 insertions(+)
+ create mode 100644 support/testing/tests/package/test_bind.py
+ create mode 100644 support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test
+ create mode 100644 support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf
 
 diff --git a/DEVELOPERS b/DEVELOPERS
-index 9f6efa768b..9492ad0ed7 100644
+index 024c53e2f5..9f6efa768b 100644
 --- a/DEVELOPERS
 +++ b/DEVELOPERS
-@@ -1397,6 +1397,7 @@ F:	support/testing/tests/package/test_bind/
+@@ -1392,6 +1392,8 @@ F:	package/wireshark/
+ F:	package/zlib-ng/
+ F:	support/testing/tests/package/sample_python_libconf.py
+ F:	support/testing/tests/package/test_at.py
++F:	support/testing/tests/package/test_bind.py
++F:	support/testing/tests/package/test_bind/
  F:	support/testing/tests/package/test_dash.py
  F:	support/testing/tests/package/test_dash/
  F:	support/testing/tests/package/test_erlang_jiffy.py
-+F:	support/testing/tests/package/test_libfuse3.py
- F:	support/testing/tests/package/test_libnss.py
- F:	support/testing/tests/package/test_minicom.py
- F:	support/testing/tests/package/test_minicom/
-diff --git a/support/testing/tests/package/test_libfuse3.py b/support/testing/tests/package/test_libfuse3.py
+diff --git a/support/testing/tests/package/test_bind.py b/support/testing/tests/package/test_bind.py
 new file mode 100644
-index 0000000000..059a131635
+index 0000000000..b48d607c96
 --- /dev/null
-+++ b/support/testing/tests/package/test_libfuse3.py
-@@ -0,0 +1,89 @@
++++ b/support/testing/tests/package/test_bind.py
+@@ -0,0 +1,78 @@
 +import os
 +
 +import infra.basetest
 +
 +
-+class TestLibFuse3(infra.basetest.BRTest):
-+    # libfuse3 is tested through fuse-overlayfs, a FUSE filesystem
-+    # using it. The kernel configuration of the qemu aarch64-virt
-+    # board enables FUSE.
-+    config = \
++class TestBind(infra.basetest.BRTest):
++    # The overlay provides a configuration serving a zone on the
++    # loopback interface, so that the init script starts named.
++    config = infra.basetest.BASIC_TOOLCHAIN_CONFIG + \
 +        """
-+        BR2_aarch64=y
-+        BR2_TOOLCHAIN_EXTERNAL=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.2"
-+        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
-+        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
-+        BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
-+        BR2_PACKAGE_FUSE_OVERLAYFS=y
-+        BR2_PACKAGE_LIBFUSE3=y
++        BR2_PACKAGE_BIND=y
++        BR2_PACKAGE_BIND_SERVER=y
++        BR2_PACKAGE_BIND_TOOLS=y
++        BR2_ROOTFS_OVERLAY="{}"
 +        BR2_TARGET_ROOTFS_CPIO=y
-+        BR2_TARGET_ROOTFS_CPIO_GZIP=y
 +        # BR2_TARGET_ROOTFS_TAR is not set
-+        """
++        """.format(
++            infra.filepath("tests/package/test_bind/rootfs-overlay"))
++
++    def dig(self, args):
++        output, exit_code = self.emulator.run(f"dig @127.0.0.1 +short {args}", timeout=30)
++        self.assertEqual(exit_code, 0)
++        return output
 +
 +    def test_run(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio.gz")
-+        kern = os.path.join(self.builddir, "images", "Image")
-+        self.emulator.boot(arch="aarch64",
-+                           kernel=kern,
-+                           kernel_cmdline=["console=ttyAMA0"],
-+                           options=["-M", "virt", "-cpu", "cortex-a57",
-+                                    "-m", "256M", "-initrd", img])
++        cpio_file = os.path.join(self.builddir, "images", "rootfs.cpio")
++        self.emulator.boot(arch="armv5",
++                           kernel="builtin",
++                           options=["-initrd", cpio_file])
 +        self.emulator.login()
 +
-+        d = "/tmp/ovl"
-+        merged = f"{d}/merged"
++        self.assertRunOk("named-checkconf /etc/bind/named.conf")
++        self.assertRunOk("named-checkzone example.test /etc/bind/db.example.test")
 +
-+        output, exit_code = self.emulator.run("fusermount3 -V")
++        # The init script generated the control key and started named
++        # as the named user. Wait for it to answer.
++        self.assertRunOk("[ -s /etc/rndc.key ]")
++        self.assertRunOk("pidof named")
++        output, exit_code = self.emulator.run("ls -ld /proc/$(pidof named) | awk '{print $3}'")
 +        self.assertEqual(exit_code, 0)
-+        self.assertIn("fusermount3 version", output[0])
-+
-+        # fusermount3 is installed setuid root, with the FUSE device.
-+        output, exit_code = self.emulator.run("ls -l /usr/bin/fusermount3")
++        self.assertEqual(output, ["named"])
++        cmd = "for i in $(seq 60); do rndc status >/dev/null 2>&1 && break; sleep 1; done; rndc status"
++        output, exit_code = self.emulator.run(cmd, timeout=90)
 +        self.assertEqual(exit_code, 0)
-+        self.assertRegex(output[0], r"^-rwsr-xr-x\s+\d+\s+root\s")
-+        self.assertRunOk("[ -c /dev/fuse ]")
++        self.assertIn("server is up and running", "\n".join(output))
 +
-+        # Mount an overlay of a lower and an upper directory.
-+        self.assertRunOk(f"mkdir -p {d}/lower {d}/upper {d}/work {merged}")
-+        self.assertRunOk(f"echo lower-content > {d}/lower/file.txt")
-+        self.assertRunOk(f"echo to-delete > {d}/lower/gone.txt")
-+        cmd = f"fuse-overlayfs -o lowerdir={d}/lower,upperdir={d}/upper,workdir={d}/work {merged}"
-+        self.assertRunOk(cmd)
-+        output, exit_code = self.emulator.run(f"grep ' {merged} ' /proc/mounts")
++        # Query the records of the zone.
++        self.assertEqual(self.dig("www.example.test A"), ["192.0.2.10"])
++        self.assertEqual(self.dig("mail.example.test AAAA"), ["2001:db8::25"])
++        self.assertEqual(self.dig("example.test MX"), ["10 mail.example.test."])
++        self.assertEqual(self.dig("info.example.test TXT"), ["\"Buildroot\""])
++
++        output, exit_code = self.emulator.run("dig @127.0.0.1 nothere.example.test A")
 +        self.assertEqual(exit_code, 0)
-+        self.assertIn("fuse", output[0])
++        self.assertIn("status: NXDOMAIN", "\n".join(output))
 +
-+        # Read through the filesystem.
-+        output, exit_code = self.emulator.run(f"cat {merged}/file.txt")
++        # The other client tools.
++        output, exit_code = self.emulator.run("host www.example.test 127.0.0.1", timeout=30)
 +        self.assertEqual(exit_code, 0)
-+        self.assertEqual(output, ["lower-content"])
++        self.assertIn("www.example.test has address 192.0.2.10", "\n".join(output))
 +
-+        # New files go to the upper directory.
-+        self.assertRunOk(f"echo new-content > {merged}/new.txt")
-+        output, exit_code = self.emulator.run(f"cat {d}/upper/new.txt")
++        output, exit_code = self.emulator.run("nslookup -type=AAAA mail.example.test 127.0.0.1", timeout=30)
 +        self.assertEqual(exit_code, 0)
-+        self.assertEqual(output, ["new-content"])
++        self.assertIn("2001:db8::25", "\n".join(output))
 +
-+        # Modified files are copied up, the lower one is unchanged.
-+        self.assertRunOk(f"echo modified > {merged}/file.txt")
-+        output, exit_code = self.emulator.run(f"cat {merged}/file.txt {d}/upper/file.txt {d}/lower/file.txt")
-+        self.assertEqual(exit_code, 0)
-+        self.assertEqual(output, ["modified", "modified", "lower-content"])
++        # Change the zone, reload it, and check the new record.
++        self.assertRunOk("cp /etc/bind/db.example.test /tmp/db.orig")
++        self.assertRunOk("sed -i 's/2026121201/2026121202/' /etc/bind/db.example.test")
++        self.assertRunOk("echo 'new IN A 192.0.2.20' >> /etc/bind/db.example.test")
++        self.assertRunOk("rndc reload example.test", timeout=30)
++        cmd = "for i in $(seq 30); do dig @127.0.0.1 +short new.example.test A | grep -q . && break; sleep 1; done"
++        self.assertRunOk(cmd, timeout=60)
++        self.assertEqual(self.dig("new.example.test A"), ["192.0.2.20"])
 +
-+        # Deleted files disappear from the merged view only.
-+        self.assertRunOk(f"rm {merged}/gone.txt")
-+        self.assertRunNotOk(f"[ -e {merged}/gone.txt ]")
-+        self.assertRunOk(f"[ -e {d}/lower/gone.txt ]")
-+        output, exit_code = self.emulator.run(f"ls {merged} | sort")
-+        self.assertEqual(exit_code, 0)
-+        self.assertEqual(sorted(" ".join(output).split()), ["file.txt", "new.txt"])
++        # Stop the server through the init script.
++        self.assertRunOk("/etc/init.d/S81named stop", timeout=30)
++        self.assertRunOk("for i in $(seq 30); do pidof named || break; sleep 1; done", timeout=60)
++        self.assertRunNotOk("pidof named")
+diff --git a/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test
+new file mode 100644
+index 0000000000..d3d45a7317
+--- /dev/null
++++ b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test
+@@ -0,0 +1,13 @@
++$TTL 3600
++@	IN	SOA	ns.example.test. admin.example.test. (
++		2026121201	; serial
++		3600		; refresh
++		600		; retry
++		86400		; expire
++		3600 )		; minimum
++@	IN	NS	ns
++@	IN	MX	10 mail
++ns	IN	A	127.0.0.1
++www	IN	A	192.0.2.10
++mail	IN	AAAA	2001:db8::25
++info	IN	TXT	"Buildroot"
+diff --git a/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf
+new file mode 100644
+index 0000000000..a4a06b7b70
+--- /dev/null
++++ b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf
+@@ -0,0 +1,13 @@
++options {
++	directory "/tmp";
++	pid-file none;
++	listen-on port 53 { 127.0.0.1; };
++	listen-on-v6 { none; };
++	recursion no;
++	allow-query { 127.0.0.1; };
++};
 +
-+        # Unmount with fusermount3.
-+        self.assertRunOk(f"fusermount3 -u {merged}")
-+        self.assertRunNotOk(f"grep ' {merged} ' /proc/mounts")
-+        self.assertRunOk(f"[ ! -e {merged}/new.txt ]")
++zone "example.test" {
++	type primary;
++	file "/etc/bind/db.example.test";
++};
 -- 
 2.47.3
 
