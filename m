@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74C89606A325
-	for <buildroot@archiver.kernel.org>; Sat, 12 Dec 2026 18:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C62606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 12 Dec 2026 18:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ES34U2To;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=UnK6OJsr
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ilHSPQHY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=F3uG6GdC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 489C481240;
-	Sat, 12 Dec 2026 18:49:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E69F981237;
+	Sat, 12 Dec 2026 18:49:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O2SOn69IVO4E; Sat, 12 Dec 2026 18:49:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2872B8124D
+ id W9AlJGOVPqPF; Sat, 12 Dec 2026 18:49:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EC5AA81279
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797101360;
-	b=nrTWnq1o5Zv/hSgJbKkPN3BUkcezgSjNTvEnF0CR8W2xhDsmH0TX5S9T+p9x+/SP2lOL
-	 GXl8LCfJXS47STk0q297UCQ7XasxFvnOurR8fVsJ5f9SFDDSx+3BxhmZcfLXwB3+LzZ0M
-	 b2C0yuswpa346AlgjJHmFUVwA63C06dnzHDHic027YBMfq7fPn1OO7R6A9Ui79dNFgs9A
-	 QKiRpVfw5Q6CBObF29GRNM/OJxpGEVYS9CWXyQ1uLrHPt0TijsvQjPDHNvRPrm1/Na17G
-	 7ITUn/FJGuJRPRVqFMco7PvLN2/1KOT7YwCnBb04EIhVReJkDDVqnqFP6dpXmt5a2YA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797101385;
+	b=JaE6AQfeG2qIGvWScgWTsJjassFE9Qfp7fq85/8H2yTtz9o3EPeVX1McLnmVIb0HK7+0
+	 pwOwTPPl3vOoztyK5ysuK0801mj8JQdfkFNIWkiKuG6LChJx0cIMCsAnFbhR5LKa24Dno
+	 HKbRXvWfMgqhUj5Nkh1W/QzefKEDdxZnst5Dly2Z0W1GyZDugMLHkgUqqWuG5yTBRaN4u
+	 vB8YOT8cfKBHqD9+SVQnFc+hKmNY2MaVWJus/NSe3k9m7NwPTunb+bfqvZ7I1un81CvHf
+	 aYNwcL2vu4Wlh8x04Wn9tnySgV0leUTrx+xZodqVz0x67t0TOmmpwZ+TvPD5kbfoxNw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797101360;
+	c=relaxed/relaxed; t=1797101385;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,80 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=TQyAw8PfxxX25SFK+8jbbve1WdkCJpBPeYKcNCC4SE4=;
-	b=TVgjvvAx5VyCxTaDhjpHpZPhl6f+5U+0YorPjn1ylhaQa6T/mBvl0TkrlE22RHmG2Bt9
-	 sH3GZxc8jSAuqFAug+CwNONFU/GimSAjDnjk7psjaqEEQbBbm/5L75RdjIM8EoobhNFLi
-	 GsVFLp6h7V7HZYNR8BACydv4nHIqnsCjbj39uR0cbJXt2Dt3QrrXdaqrvCYC8N4UGuZgC
-	 OikHT20gPFVcQgbLMgKilvxMAwMJr8WP5LLCxMLe2rLTE1gAe+LGfxD05sZMDpPOj38rH
-	 B/SKgOkcf93hccu1zbv8FlkzGvWsRijzPHPeZT78+C/TBv6oksyUj6SX/K9C/ErlIfQ==
+	bh=eoQXu/UozuzpySkEwSYG5hJBsYh+2srZkNDMK/zN7RM=;
+	b=kA3zZcTrBKsOHpTWsDPp5ge1K+uiOEHQuw5gSLoeEBzgG8n6Ah5+EVxrQvSAfALJhwZZ
+	 fiWpFiPim3P99TvnwMewtYFtg5r0N5m9lol6nd9z7ZDyvGYJImcua5cMNBnhX/28PkPJ0
+	 rXiXY+PAX2fAmWuqtf2wzdXMpEq+XLk6JjrIAh/bU0gaEOKqpqP4yLk3CUIxGWK1lfuVq
+	 ZgJ35OiDvAIn/52cD2AWrOXyv0/b1CxjQ/CAIxR08I8MXnGyTPyeYoI2JHsJLkK7/QbQ1
+	 SF+4Mw3F8zNgaNj+bdMFIi8PQKtCJdLaxrhV1SHcnQbhUk+1VtET9icJAQKSrRASrzA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=UnK6OJsr;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797101360;
-	bh=TQyAw8PfxxX25SFK+8jbbve1WdkCJpBPeYKcNCC4SE4=;
+	s=default; t=1797101385;
+	bh=eoQXu/UozuzpySkEwSYG5hJBsYh+2srZkNDMK/zN7RM=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ES34U2ToDQ7heELwofZb7lj/+V9W9rwqdc69Y2lDR3iW4SEktAhC1E6HQnZgI2Mpj
-	 Qk7YrIv2tjykt5cvqaTlJTeqKq56o6DGOujx+sAwePIDHjD2i2l9vUrGx6mynVqbHZ
-	 ft5NvbKOQsCKzPD+B37D+JcQXxAlvhLWEDN2s6mgJlLFwSzcjDlUZKxk0ByE2RtdQQ
-	 yUky8cm46VWTq38YtFR6ZsRssdIpQtQQKObi8ISvl7pGiVNQLviJXH5XU042BZbkUe
-	 j5aKP2dUPQ2mA/YTUxv7XKrDP+Vgiqwc5SDcZ239SadRFLZcVo0NkyKpkNOlExWgFA
-	 wz5Mkjz+lYYRg==
+	b=ilHSPQHYXGN4IJ3OjmY94UgDysC6eOMFllWzDaaHkDDnxXTIrSPRVuIhFcR9LH9kk
+	 YQPAUERPue3yTf/1OzNDbTGwEgCxdar+EY8bxUkrroD1GJmbRcZkFMfiv+mbwSM7rw
+	 lqSnozz3LInw97FFl9VYMSbLduX9T8RmkMdikaqKNYwiSdTCSyS3yQyLhJ1gh8wmc5
+	 Re7WU7A21XEylE+r+NPaI2f8QdyVjGBT+EcpXmRn+AJV7MvSknRhZQJxeBXhlvREUM
+	 VaGeSXsDti0IYlkq5ycXeCiFNtQMDiyuCsh3UVmq++rCR3mG08s/Ds/ZPgMleA5g52
+	 hYJxgSaaXt2dQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2872B8124D;
-	Sat, 12 Dec 2026 18:49:20 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D77212DF
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EC5AA81279;
+	Sat, 12 Dec 2026 18:49:44 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9A8B125E
+ for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id BD3B88122D
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:12 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8C3934016D
+ for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dFeDQWP8ms2P for <buildroot@buildroot.org>;
- Sat, 12 Dec 2026 18:49:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7993281223
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=62.149.156.57
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.57;
- helo=smtpcmd0757.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HofkGIBzvFt2 for <buildroot@buildroot.org>;
+ Sat, 12 Dec 2026 18:49:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6E04D4008B
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=62.149.155.165
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.165;
+ helo=smtpdh20-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=UnK6OJsr
-Received: from smtpcmd0757.aruba.it (smtpcmd0757.aruba.it [62.149.156.57])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7993281223
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:09 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=F3uG6GdC
+Received: from smtpdh20-2.aruba.it (smtpdh20-2.aruba.it [62.149.155.165])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6E04D4008B
+ for <buildroot@buildroot.org>; Sat, 12 Dec 2026 18:49:42 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id cS9axeZroiOfWcS9bxoV86; Sat, 12 Dec 2026 19:49:07 +0100
+ id cSA6xq0haPJBKcSA7xcLxi; Sat, 12 Dec 2026 19:49:39 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797101347; bh=OU0wX8aV/vDqc/OPuYND3NztKdrO0OxOI1ZyWvCTdi0=;
+ t=1797101379; bh=fBhl/5w1nTpkeNmS4/guIhfdCwVBVQkisLMumOPDVgE=;
  h=From:To:Subject:Date:MIME-Version;
- b=UnK6OJsrUuS5uPj/DWYsUCzwtJon+FO9q+iTVrn+Sgt/J1YVN57CznANxsDd1PN2N
- V0RUH0CZ8a1Nu+y4SkvlNKIO5XriVsfo7469mDae8FKmeTzQZORDpOXt6h9CxggBMt
- yRKnTnsBXXqOPzHLDZfAak7fkqCL4PuyA+BuaQWX+v5RTd3V8DJNzpUarEYN+P2xA4
- bU3Hl2sz5Pc44msFZ1PLkTvorY4bqZk9icSww0+xECaMQMamuJpR+l5LRmvNyytAga
- yArnYq52q48+7z3+tB2NwcmwvNfUQEMf5I6mxJqbJHZwALcwMQrU7gwbMxKz2y1XCS
- amuJ4peINaPlw==
+ b=F3uG6GdCCXwteX2bZbjZGcGI39B6NEFUlHAMt5NRS2gywpvRSwya9jG/wT18ALOV9
+ Acs4/+VqFJLcafkJ2VsVIb9XXTthG/wbeuTyDY5YCfuydpfil5doqk+76qf6hnShgZ
+ LKCSUEJLSWLF6wfiC6Rlig3OsamYl2XxCjZXX38MT2Ttzehd7JhGC2NX5UMMgKlx5J
+ 2T07xDGHSAnE9G6WnBr2XjtVDH9SghAMeMBhiRWsycOw5HDwxgDbGQofRgWI3n3NHU
+ Zb4V7cXuUByYmkqia3aFs7ufKyhVJUIv4UtkBXcdSpwfkxOv+LRtU2Sk2/4+R1pONm
+ 7wJNzruzMaglQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sat, 12 Dec 2026 19:49:05 +0100
-Message-ID: <c3661caa506caf13f72fa599967e6f897fd37d7f.1797096534.git.giulio.benetti@benettiengineering.com>
+Date: Sat, 12 Dec 2026 19:49:36 +0100
+Message-ID: <7af72e70efdb2ebb4c803bc4d56631ec6f84e96d.1797096534.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797096534.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797096534.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfHh/OqLjpSXKg9I48vZqluz0h4PkVfL+RdOUC/8oVHxK7Dw0P10ofOgUxv9oxWDG19ai67LMObQEEAvhDzFOsVM52CHql7IdQqR9fjIYbj0sbeylSHXP
- W4rutim9JnHual2ZMQ0yzgJwAezPcvbJhS0pZN5fvZ2gbdFRL70Hdpa6CP31kOTsFjAfgEBiPLniEdipJGfFxeQYJU23mHuu8Mp9v1VXkNU4CoeV3grB3MN+
-Subject: [Buildroot] [PATCH 03/12] support/testing: add bind runtime test
+X-CMAE-Envelope: MS4xfGX1pvqM+I9mLIURi6wJQpI20cfJ0HqPO314GBdvCXW1UbNNpTiF7/eiic4hxAgcLSX/Dje3AEXlZySNNgjgBZu2R5qlSKmrK4y9bY9slUzIX2ki2Ceh
+ JKrHnAls47/OjdjknHmTD04Uyu01XqWBxTy1IuGISz5E0REIXCbsH2DcvV7pS9g0D+zy/4sgstCx353zZSY4aMJLLGKGMiZ5hOf9xgZEL70z5enmUBI0nFEk
+Subject: [Buildroot] [PATCH 07/12] support/testing: add mmc-utils runtime
+ test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,165 +120,95 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The overlay provides a configuration serving a zone on the loopback
-interface. Check the configuration and the zone with named-checkconf
-and named-checkzone, that the init script generates the control key
-and starts named as the named user, then query the records of the
-zone with dig, host and nslookup, reload a modified zone with rndc,
-and stop named through the init script.
+Decode the CID, CSD and SCR registers of the SD card emulated by the
+MMC controller of the qemu vexpress-a9 machine.
+
+The commands sending requests to the card through the MMC ioctl
+interface are not tested, they time out on this emulated controller.
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- DEVELOPERS                                    |  2 +
- support/testing/tests/package/test_bind.py    | 78 +++++++++++++++++++
- .../rootfs-overlay/etc/bind/db.example.test   | 13 ++++
- .../rootfs-overlay/etc/bind/named.conf        | 13 ++++
- 4 files changed, 106 insertions(+)
- create mode 100644 support/testing/tests/package/test_bind.py
- create mode 100644 support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test
- create mode 100644 support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf
+ DEVELOPERS                                    |  1 +
+ .../testing/tests/package/test_mmc_utils.py   | 52 +++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 support/testing/tests/package/test_mmc_utils.py
 
 diff --git a/DEVELOPERS b/DEVELOPERS
-index 024c53e2f5..9f6efa768b 100644
+index 71721355d3..3310be987c 100644
 --- a/DEVELOPERS
 +++ b/DEVELOPERS
-@@ -1392,6 +1392,8 @@ F:	package/wireshark/
- F:	package/zlib-ng/
- F:	support/testing/tests/package/sample_python_libconf.py
- F:	support/testing/tests/package/test_at.py
-+F:	support/testing/tests/package/test_bind.py
-+F:	support/testing/tests/package/test_bind/
- F:	support/testing/tests/package/test_dash.py
- F:	support/testing/tests/package/test_dash/
- F:	support/testing/tests/package/test_erlang_jiffy.py
-diff --git a/support/testing/tests/package/test_bind.py b/support/testing/tests/package/test_bind.py
+@@ -1404,6 +1404,7 @@ F:	support/testing/tests/package/test_libnvme.py
+ F:	support/testing/tests/package/test_libnvme/
+ F:	support/testing/tests/package/test_minicom.py
+ F:	support/testing/tests/package/test_minicom/
++F:	support/testing/tests/package/test_mmc_utils.py
+ F:	support/testing/tests/package/test_nfs_utils.py
+ F:	support/testing/tests/package/test_nfs_utils/
+ F:	support/testing/tests/package/test_python_libconf.py
+diff --git a/support/testing/tests/package/test_mmc_utils.py b/support/testing/tests/package/test_mmc_utils.py
 new file mode 100644
-index 0000000000..b48d607c96
+index 0000000000..cf58f50f59
 --- /dev/null
-+++ b/support/testing/tests/package/test_bind.py
-@@ -0,0 +1,78 @@
++++ b/support/testing/tests/package/test_mmc_utils.py
+@@ -0,0 +1,52 @@
 +import os
 +
 +import infra.basetest
 +
 +
-+class TestBind(infra.basetest.BRTest):
-+    # The overlay provides a configuration serving a zone on the
-+    # loopback interface, so that the init script starts named.
++class TestMmcUtils(infra.basetest.BRTest):
++    # mmc-utils is tested on an SD card emulated by the MMC controller
++    # of the qemu vexpress-a9 machine.
 +    config = infra.basetest.BASIC_TOOLCHAIN_CONFIG + \
 +        """
-+        BR2_PACKAGE_BIND=y
-+        BR2_PACKAGE_BIND_SERVER=y
-+        BR2_PACKAGE_BIND_TOOLS=y
-+        BR2_ROOTFS_OVERLAY="{}"
++        BR2_PACKAGE_MMC_UTILS=y
 +        BR2_TARGET_ROOTFS_CPIO=y
 +        # BR2_TARGET_ROOTFS_TAR is not set
-+        """.format(
-+            infra.filepath("tests/package/test_bind/rootfs-overlay"))
-+
-+    def dig(self, args):
-+        output, exit_code = self.emulator.run(f"dig @127.0.0.1 +short {args}", timeout=30)
-+        self.assertEqual(exit_code, 0)
-+        return output
++        """
 +
 +    def test_run(self):
 +        cpio_file = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        self.emulator.boot(arch="armv5",
++        sd_img = os.path.join(self.builddir, "images", "sd.img")
++        with open(sd_img, "wb") as f:
++            f.truncate(64 * 1024 * 1024)
++        self.emulator.boot(arch="armv7",
 +                           kernel="builtin",
-+                           options=["-initrd", cpio_file])
++                           options=["-initrd", cpio_file,
++                                    "-drive", f"file={sd_img},if=sd,format=raw"])
 +        self.emulator.login()
 +
-+        self.assertRunOk("named-checkconf /etc/bind/named.conf")
-+        self.assertRunOk("named-checkzone example.test /etc/bind/db.example.test")
-+
-+        # The init script generated the control key and started named
-+        # as the named user. Wait for it to answer.
-+        self.assertRunOk("[ -s /etc/rndc.key ]")
-+        self.assertRunOk("pidof named")
-+        output, exit_code = self.emulator.run("ls -ld /proc/$(pidof named) | awk '{print $3}'")
++        self.assertRunOk("[ -b /dev/mmcblk0 ]")
++        output, exit_code = self.emulator.run("echo /sys/class/mmc_host/mmc0/mmc0:*")
 +        self.assertEqual(exit_code, 0)
-+        self.assertEqual(output, ["named"])
-+        cmd = "for i in $(seq 60); do rndc status >/dev/null 2>&1 && break; sleep 1; done; rndc status"
-+        output, exit_code = self.emulator.run(cmd, timeout=90)
++        card = output[0]
++        output, exit_code = self.emulator.run(f"cat {card}/type")
 +        self.assertEqual(exit_code, 0)
-+        self.assertIn("server is up and running", "\n".join(output))
++        self.assertEqual(output, ["SD"])
 +
-+        # Query the records of the zone.
-+        self.assertEqual(self.dig("www.example.test A"), ["192.0.2.10"])
-+        self.assertEqual(self.dig("mail.example.test AAAA"), ["2001:db8::25"])
-+        self.assertEqual(self.dig("example.test MX"), ["10 mail.example.test."])
-+        self.assertEqual(self.dig("info.example.test TXT"), ["\"Buildroot\""])
-+
-+        output, exit_code = self.emulator.run("dig @127.0.0.1 nothere.example.test A")
++        # Decode the card registers exported in sysfs.
++        output, exit_code = self.emulator.run(f"mmc cid read {card}")
 +        self.assertEqual(exit_code, 0)
-+        self.assertIn("status: NXDOMAIN", "\n".join(output))
++        text = "\n".join(output)
++        self.assertIn("product: 'QEMU!'", text)
++        self.assertIn("serial: 0xdeadbeef", text)
 +
-+        # The other client tools.
-+        output, exit_code = self.emulator.run("host www.example.test 127.0.0.1", timeout=30)
++        output, exit_code = self.emulator.run(f"mmc csd read {card}")
 +        self.assertEqual(exit_code, 0)
-+        self.assertIn("www.example.test has address 192.0.2.10", "\n".join(output))
++        self.assertIn("capacity: 64.00Mbyte (67108864 bytes", "\n".join(output))
 +
-+        output, exit_code = self.emulator.run("nslookup -type=AAAA mail.example.test 127.0.0.1", timeout=30)
++        output, exit_code = self.emulator.run(f"mmc scr read {card}")
 +        self.assertEqual(exit_code, 0)
-+        self.assertIn("2001:db8::25", "\n".join(output))
++        self.assertIn("bus widths:", "\n".join(output))
 +
-+        # Change the zone, reload it, and check the new record.
-+        self.assertRunOk("cp /etc/bind/db.example.test /tmp/db.orig")
-+        self.assertRunOk("sed -i 's/2026121201/2026121202/' /etc/bind/db.example.test")
-+        self.assertRunOk("echo 'new IN A 192.0.2.20' >> /etc/bind/db.example.test")
-+        self.assertRunOk("rndc reload example.test", timeout=30)
-+        cmd = "for i in $(seq 30); do dig @127.0.0.1 +short new.example.test A | grep -q . && break; sleep 1; done"
-+        self.assertRunOk(cmd, timeout=60)
-+        self.assertEqual(self.dig("new.example.test A"), ["192.0.2.20"])
-+
-+        # Stop the server through the init script.
-+        self.assertRunOk("/etc/init.d/S81named stop", timeout=30)
-+        self.assertRunOk("for i in $(seq 30); do pidof named || break; sleep 1; done", timeout=60)
-+        self.assertRunNotOk("pidof named")
-diff --git a/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test
-new file mode 100644
-index 0000000000..d3d45a7317
---- /dev/null
-+++ b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/db.example.test
-@@ -0,0 +1,13 @@
-+$TTL 3600
-+@	IN	SOA	ns.example.test. admin.example.test. (
-+		2026121201	; serial
-+		3600		; refresh
-+		600		; retry
-+		86400		; expire
-+		3600 )		; minimum
-+@	IN	NS	ns
-+@	IN	MX	10 mail
-+ns	IN	A	127.0.0.1
-+www	IN	A	192.0.2.10
-+mail	IN	AAAA	2001:db8::25
-+info	IN	TXT	"Buildroot"
-diff --git a/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf
-new file mode 100644
-index 0000000000..a4a06b7b70
---- /dev/null
-+++ b/support/testing/tests/package/test_bind/rootfs-overlay/etc/bind/named.conf
-@@ -0,0 +1,13 @@
-+options {
-+	directory "/tmp";
-+	pid-file none;
-+	listen-on port 53 { 127.0.0.1; };
-+	listen-on-v6 { none; };
-+	recursion no;
-+	allow-query { 127.0.0.1; };
-+};
-+
-+zone "example.test" {
-+	type primary;
-+	file "/etc/bind/db.example.test";
-+};
++        # The commands sending requests to the card through the MMC
++        # ioctl interface are not tested: they time out on the MMC
++        # controller emulated by qemu.
 -- 
 2.47.3
 
