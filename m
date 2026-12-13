@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2962606A338
-	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 22:03:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91E4606A33F
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 22:03:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=EAenfVsA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OQmNBeC0
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PP01ylt4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=AhoCVqcU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B9D0680F3E;
-	Sun, 13 Dec 2026 22:03:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8D46F80F4F;
+	Sun, 13 Dec 2026 22:03:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 18D5yTriqINN; Sun, 13 Dec 2026 22:03:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 85DF980F1F
+ id T3u9LQv6PF1N; Sun, 13 Dec 2026 22:03:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3E28A80EC7
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797199423;
-	b=CMx7wtuLg18wULy7v0il/TZq20lsatDGttLQTeqJQNPHRqV9I3AxyKIxgdOc1Do1eiHF
-	 whCsN/gRdgMbTQ/pxaCJdZ6faPqyLIWIDoEym7G3IOxsuYTlDfkFUO0+T1WPHtGgi/KKR
-	 ohWUfR80rI2Qg/fpsno4EGAkknGFmhsFjU3HyqmBvU6wszj1wTlSK3F7W1kCLbSH2evDM
-	 74nr2tw5CB7MKqJgtv27C7pMQV62Ro5CVbfCGzp53QjiRB6kwtxbTKRCH3IJ+JUY/ZfJV
-	 HoZcBb71Nv/Mer8me1MKk6VVRqh4oRyspSbMoi11OynEwS9iBfgWojPO+MHlOhP0/eA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797199426;
+	b=cKTYYIkn68EnbOzc8S17B7nwJmR6KIh1VNEvrlAzQetEc3mxZDWM+I9Qft1o5A/O2EfA
+	 2I6AZTcou0kZ3n0wFyEaG/SgBBMLxyGecZnUy3KrvnSUJSVfUVmli1fUePjJAgWdQepbQ
+	 OkahqmbW2gVk525MrqU008RgLiebFD8Ejhg8iMw5hpb+9OX7TVlubEDbTpHsngqmveOuE
+	 tYFkMgUdnEioO8NxvNU+sAP4S17CZ2NTDICFTlu6dQSuoI6unqbPVvOlFgPdL2NfmwVcC
+	 xE3F5NsaeyqsCsKO/aY/JxjjIlHJUqEeaWqHc9EFbVztYXkjJhVrYTbFXRhEPXggYuw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797199423;
+	c=relaxed/relaxed; t=1797199426;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=STZF0BWTv4Fe05E0jdUR9HHOw9I7thXZL1kP84dK5Fo=;
-	b=FJLPHAErOiWkepEzTqKFIs+o1wkIP1wQkVvgnDJe1eFMh0Tp1PKKe8aereGHiDr3afAO
-	 g3qNHjqHYwQ+nL/CIIjdzEWvN7HeFO1zad6jn+lezjUidPen9vJL23MnQcM2dpexXnlNW
-	 z0SgoDXOl8BOpb6ZQA97/SzE3KhaNsFVk12CMG6cvvX4Geh4ExNwzTsktqt2Oo003smK5
-	 I1tmOQgfsxXX7u3LgApEfb3wvCl/XYgfwrMa5MS1Nf2h0Aq/VBoNZZSgoqPJg8ZXmznBy
-	 ts5LyIs9pfdHkuHMq/15zqvKbI9s+1SFW+My54yAnuVaSgVtoaT3RhBaTWCtz0GElZw==
+	bh=HciKpP+5lhOhp1REDuSR9va7OUemjIhrJJuQHWfAvGk=;
+	b=efSYFtXgYReJyOAnYU7XMiIwL/Iom61pdWN8rshAl/1dYbkUM2/VRc548nLnsGetZUtY
+	 AOAe5sKgs8P5sqIUhTSdVFWKxsgxfiAL6JzL/MOsYA7MqCePDQnS7rH9FGPSTv1HNg3sC
+	 8gynM5aYfMNKjh3R0KXUu3Nko6SV5g6BF4Tyt2q1U5jH18pcrDCznGGa3Xg+17HFVBKj1
+	 9px267fCCYwhQGUhfDfLE0AqBaf+ofRGVbBT4otImkiUXo66+MlHkrlaJdKbuvYeV7H8I
+	 R9uu6jkPPD3vjEyDw4T/d4Qt+/SVF7fPt/xFOuq0LYlPaL7pOxcnM29hReW3PN+MfHw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797199423;
-	bh=STZF0BWTv4Fe05E0jdUR9HHOw9I7thXZL1kP84dK5Fo=;
+	s=default; t=1797199426;
+	bh=HciKpP+5lhOhp1REDuSR9va7OUemjIhrJJuQHWfAvGk=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EAenfVsAsOUZVZyh8OHzBbtKGB1l+kaNj1VxWLVBHR8K24SXlEWARDGwSuOoKOIzg
-	 NEjRZHE4GTfAdyDIl5oTwBHLVh2cCKlrJqEXhWw+QkcJLO798XBdRTrHh7RLSsR56E
-	 14cVG6oiNtSGpdHkVhDfwsXLiwHr8bsy4myYVB3FhZOcm+CYdEWpG16IXHOX1Kajr4
-	 cYXb7xXKlxDNGIz3WrgbUyzWg1Rq0QQIX3S5SHlaa6ZaF/lL4Fws7EWfYTVKUhST6H
-	 or10pSZyS7dloTU2SEcDpoIST0kH9S0LkfAuG0Q45QuaQ4LVDxKV6agyeISsaSbMBa
-	 F4PGTKZd/bOOg==
+	b=PP01ylt4Uj16B00OQ3L02osCkC3F4Un5Ciqu9Oo5fcxxhB9FrS4v+paHwzrF38cXN
+	 oOa+ewaDFxi6PYAvRBea3EW8aPh/VhTyEq6rMkgFe6/hmO6DfW0dyMcDL5cENPOVLL
+	 xHO1OxQgB1YMqzu56gvqGgOz8mG/rWC414jR419aHUOVDcQ+Y4VZHxwD99SozEBEfX
+	 jGWNAc1sKj3Ar7+rL1+m9HqkUI5mVsRmDVU+8esnspetRg+BWcy2JA8VqNOAsOsleV
+	 S/ihNU4W3/vhGJVan29qULVRtJKZ5hmP3BLSFgu3UMx0gXpWp2tI6dsWuRoteldLHN
+	 HtzhMPO9fH6CA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 85DF980F1F;
-	Sun, 13 Dec 2026 22:03:43 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3E28A80EC7;
+	Sun, 13 Dec 2026 22:03:46 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 8551FF3
+ by lists1.osuosl.org (Postfix) with ESMTP id DF59BF3
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:03:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 76AF6400EF
+ by smtp2.osuosl.org (Postfix) with ESMTP id C53D240087
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:03:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cEGHsCVHfBhG for <buildroot@buildroot.org>;
+ id u8GpqgGdCVeR for <buildroot@buildroot.org>;
  Sun, 13 Dec 2026 22:03:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8D47940087
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 350C2400E6
 Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.147
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.147;
@@ -75,42 +75,42 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.147;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=OQmNBeC0
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=AhoCVqcU
 Received: from smtpweb147.aruba.it (smtpweb147.aruba.it [62.149.158.147])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 8D47940087
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 350C2400E6
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:03:39 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id crfNxqTtSyeI3crfNxOxf0; Sun, 13 Dec 2026 23:03:37 +0100
+ id crfNxqTtSyeI3crfOxOxfF; Sun, 13 Dec 2026 23:03:38 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797199417; bh=c6fdfl3dmUSjLGUQ1f7e3uPrjnKYeDzr2o14DSh2VXw=;
- h=From:To:Subject:Date:MIME-Version:Content-Type;
- b=OQmNBeC0lmxSexlLvkl+RPjd/t9v7TlB1AE0pu99UJxgdECNJr0T3fEngbEqDSyVy
- +Y1b2Ygp9LRAIiUF03HbZDzBtKY4wKFHnQ4XQKbVgv7tgqGkzEte4xavQg7BsYa3jH
- DTUHvIq6Gg/ASKwO6AOQvT+oStjv5vOgyPwn5lT/U4udRSIRbxIYTIxHId0R8nUUt5
- UstIMSh81/ExBtTjPEPfJGrZeYf/PvisNlT7pSYQ9/TYGtj1TObGDoNIjV2hT3IxwS
- n//lBMxw8LMdbs/XlGS2J3mGFQzsm0/4/yl6xaQbZygBMMGiUkw8+S1kjChjamijIz
- bnogS583wCGLA==
+ t=1797199418; bh=vhRXEn/CEBlOJ5+GlkzZSgnQ/H/BbpSWxAvHDWdpLsE=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=AhoCVqcU8HRBH71ACAR31wqL4gdHJBPblDnMi411E0wde9Z27l6rRUcPdOLywDh/i
+ QwfiMP64WKJ/6wW9m0ZXAnFlzZiURbQVNSNP3AZEy/rReYFZUfXxpo2pbGIAnKJ5Ev
+ 2VDJdzshghT6m8hA9ejtKFx6zkWcZpgwHm0e9xiDieVmjdxPDeJ8CjD3kmfPwQdq/h
+ G2cULDbhjpzFOgoX76DrCz5P03M55on28gQCEDbC9jDUTMLisuJ+cfdiY3+CkJTOZj
+ NplOpL5xKETJ1zcp8owdVeSy7eTp71m1vbqt/Zr//C69O1q4hHBmrM9Hix4br33Cp8
+ g7TB4rYIbKpBw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Giulio Benetti <giulio.benetti@benettiengineering.com>,
  Giulio Benetti <giulio.benetti+tekvox@benettiengineering.com>
-Date: Sun, 13 Dec 2026 23:03:33 +0100
-Message-ID: <c65cd329c0f02dc3e4bdb0dc64f3c962afdd71ad.1797197848.git.giulio.benetti@benettiengineering.com>
+Date: Sun, 13 Dec 2026 23:03:36 +0100
+Message-ID: <20cdfd9279f48f9b64329a7d0d4360fa09d2f8e9.1797197848.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797197848.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797197848.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfPgkJgNW7TN5+W4oPE6iPA5WY/IO/crmHihKbtolSVKoerbdJ7ixYP6/RILwp3mABBKttcsNgruriuHgll9nYYIWexlIugD6kzQDcWrCECl25EegrGw/
- fUHgN05j3faS7wZMFHij1moJHwjls1ltMIHGp0c+GTXIrQlWfrpKiLdrMWDtTbOMGmDFW9jFxj4b3bqyzkSXRMx8TvxkKVXOGotnfBj0qg1TyGXLD0PfJZPn
- caBCBXKeGHy23R5mbQvVlx43NmmWJ3S8sTeZJ6rPt8GOuXHgZgJKSyQdZejByaDJikAyEWyhJKlfRktXJb1jFGolFrV0NUe/pVR8Nq8QkMqX1NQeXzK86Vw9
- a9MluQMkMGotNEd02EDCrXUwfFJz9gOi7aySl1VfEicRG3SvY8I=
-Subject: [Buildroot] [PATCH v7 05/17] package/lttng-libust: fix segmentation
- fault with musl
+X-CMAE-Envelope: MS4xfDincbFvq2RXxQqI/a6FUECYp5Uc/gFtiJ1t51YgkRmaby/IoYYlxBCZ0kKNlFfV6epcDuitVkGbOoi9etv1H1dfxzHISZTXoLYCDyQ1dwZu2heTukxa
+ y6JPQyctb4g4//wv/gmsjFGu9jUGXcAOUEziTXhladMJg8A9H9WdjNJ2Vprf4whZPKH7e4EOiLoegBLz2qRiWtf3DBU8x75SeXY2UN1ggXo0MQkrNqlg05+f
+ NbuqK1AtTtmWrZDxhXzCiNO6W41cSEUmogctJnnmk47hHGQc9sab9oDi9z+ZqXyExFtc0EPcG3aJUwCmPcshWNXbuSW5xbHoXjtEBcG3Q4B9lrcu0pJTYBEt
+ ZypIVhEFFkNT6XM6tXdevjy4bAssxUT1/A/+1+ES8MrwBxjbENA=
+Subject: [Buildroot] [PATCH v7 08/17] package/dotnet/aspnetcore-runtime-bin:
+ new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,96 +120,158 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhlIGxpc3RlbmVyIHRocmVhZHMgb2YgbGlibHR0bmctdXN0IG5lZWQgbW9yZSB0aGFuIDEyOCBr
-QiBvZiBzdGFjaywKd2hpY2ggaXMgdGhlIGRlZmF1bHQgdGhyZWFkIHN0YWNrIHNpemUgb2YgbXVz
-bCwgc28gYW55IGFwcGxpY2F0aW9uIHRoYXQKbG9hZHMgbGlibHR0bmctdXN0LnNvIGNyYXNoZXMg
-d2l0aCBhIHNlZ21lbnRhdGlvbiBmYXVsdCBhdCBzdGFydHVwIHdpdGgKYSBtdXNsIHRvb2xjaGFp
-bi4KClRoaXMgaGFwcGVucyB3aXRoIHRoZSAuTkVUIHJ1bnRpbWUgYnVpbHQgZnJvbSBzb3VyY2Us
-IHRoYXQgbG9hZHMKbGliY29yZWNscnRyYWNlcHRwcm92aWRlci5zbywgd2hpY2ggaXMgbGlua2Vk
-IGFnYWluc3QgbGlibHR0bmctdXN0LnNvLgoKQmFja3BvcnQgdGhlIHVwc3RyZWFtIGNvbW1pdCwg
-bm90IHJlbGVhc2VkIHlldCwgdGhhdCByZXF1ZXN0cyBhdCBsZWFzdAo1MTIgS2lCIG9mIHN0YWNr
-IGZvciB0aGVzZSB0aHJlYWRzLgoKQXNzaXN0ZWQtYnk6IENsYXVkZSBGYWJsZSA1LjIKU2lnbmVk
-LW9mZi1ieTogR2l1bGlvIEJlbmV0dGkgPGdpdWxpby5iZW5ldHRpK3Rla3ZveEBiZW5ldHRpZW5n
-aW5lZXJpbmcuY29tPgotLS0KQ2hhbmdlcyB2NSAtPiB2NjoKLSBuZXcgcGF0Y2gKLS0tCiAuLi5h
-LW1pbmltdW0tbGlzdGVuZXItdGhyZWFkLXN0YWNrLXNpemUucGF0Y2ggfCA5MiArKysrKysrKysr
-KysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgOTIgaW5zZXJ0aW9ucygrKQogY3JlYXRlIG1vZGUg
-MTAwNjQ0IHBhY2thZ2UvbHR0bmctbGlidXN0LzAwMDItRml4LWVuc3VyZS1hLW1pbmltdW0tbGlz
-dGVuZXItdGhyZWFkLXN0YWNrLXNpemUucGF0Y2gKCmRpZmYgLS1naXQgYS9wYWNrYWdlL2x0dG5n
-LWxpYnVzdC8wMDAyLUZpeC1lbnN1cmUtYS1taW5pbXVtLWxpc3RlbmVyLXRocmVhZC1zdGFjay1z
-aXplLnBhdGNoIGIvcGFja2FnZS9sdHRuZy1saWJ1c3QvMDAwMi1GaXgtZW5zdXJlLWEtbWluaW11
-bS1saXN0ZW5lci10aHJlYWQtc3RhY2stc2l6ZS5wYXRjaApuZXcgZmlsZSBtb2RlIDEwMDY0NApp
-bmRleCAwMDAwMDAwMDAwLi5lMTQxOTAzODYxCi0tLSAvZGV2L251bGwKKysrIGIvcGFja2FnZS9s
-dHRuZy1saWJ1c3QvMDAwMi1GaXgtZW5zdXJlLWEtbWluaW11bS1saXN0ZW5lci10aHJlYWQtc3Rh
-Y2stc2l6ZS5wYXRjaApAQCAtMCwwICsxLDkyIEBACitGcm9tIDI4ZjdlOWRlYjNjZjIwNzUwNWI5
-MDk3ZTI1ZGY0YzVlZDJkMDQ3NDQgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tOiBPbGl2
-aWVyIERpb24gPG9kaW9uQGVmZmljaW9zLmNvbT4KK0RhdGU6IFRodSwgNSBOb3YgMjAyNiAxMjow
-OTowMiAtMDUwMAorU3ViamVjdDogW1BBVENIXSBGaXg6IGVuc3VyZSBhIG1pbmltdW0gbGlzdGVu
-ZXIgdGhyZWFkIHN0YWNrIHNpemUKK01JTUUtVmVyc2lvbjogMS4wCitDb250ZW50LVR5cGU6IHRl
-eHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKK0NvbnRlbnQtVHJhbnNmZXItRW5jb2Rpbmc6IDhiaXQK
-KworT0JTRVJWRUQgSVNTVUUKK+KUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKU
-geKUgQorCitBcHBsaWNhdGlvbnMgY29uZmlndXJlZCB3aXRoIHNtYWxsIGRlZmF1bHQgdGhyZWFk
-IHN0YWNrcyBjYW4gZXhoYXVzdCBhbiBVU1QKK2xpc3RlbmVyIHRocmVhZCBzdGFjayB3aGlsZSBw
-cm9jZXNzaW5nIGEgY29tbWFuZC4KKworQ0FVU0UKK+KUgeKUgeKUgeKUgeKUgQorCitUaGUgbGlz
-dGVuZXIgdGhyZWFkIGFsbG9jYXRlcyBhIDEyOCBLaUIgcGF5bG9hZCBidWZmZXIgb24gaXRzIHN0
-YWNrLiBUaGUKK2RlZmF1bHQgc3RhY2sgc2l6ZSBmb3IgYSBuZXcgcHRocmVhZCBjYW4gYmUgdG9v
-IHNtYWxsIHRvIGhvbGQgdGhpcyBidWZmZXIsCit0aGUgbGlzdGVuZXIgY2FsbCBjaGFpbiwgYW5k
-IGxpYmMgb3IgcHRocmVhZCBzdGFjayB1c2FnZS4KKworU09MVVRJT04KK+KUgeKUgeKUgeKUgeKU
-geKUgeKUgeKUgQorCitRdWVyeSB0aGUgc3RhY2sgc2l6ZSBpbiB0aGUgc2hhcmVkIHB0aHJlYWQg
-YXR0cmlidXRlcyB1c2VkIGZvciBVU1QgbGlzdGVuZXIKK3RocmVhZHMgd2l0aCBwdGhyZWFkX2F0
-dHJfZ2V0c3RhY2tzaXplKCkuIElmIGl0IGlzIGJlbG93IDUxMiBLaUIsIHJhaXNlIGl0Cit0byA1
-MTIgS2lCIHdpdGggcHRocmVhZF9hdHRyX3NldHN0YWNrc2l6ZSgpLiBQcmVzZXJ2ZSBkZWZhdWx0
-IHN0YWNrIHNpemVzCit0aGF0IGFscmVhZHkgbWVldCBvciBleGNlZWQgdGhpcyBtaW5pbXVtLgor
-CitLTk9XTiBEUkFXQkFDS1MKK+KUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKUgeKU
-geKUgeKUgQorCitBcHBsaWNhdGlvbnMgd2l0aCBhIGRlZmF1bHQgdGhyZWFkIHN0YWNrIHNpemUg
-YmVsb3cgNTEyIEtpQiByZXNlcnZlIG1vcmUKK3N0YWNrIG1lbW9yeSBmb3IgZWFjaCBsaXN0ZW5l
-ciB0aHJlYWQuCisKK0NoYW5nZS1JZDogSTRkNTI1NWYyMzQ5Njg1ZmFiNTgzZGZiOGVkM2Y0Y2Fi
-Yzc3MDgyYzUKK1NpZ25lZC1vZmYtYnk6IE9saXZpZXIgRGlvbiA8b2Rpb25AZWZmaWNpb3MuY29t
-PgorU2lnbmVkLW9mZi1ieTogTWF0aGlldSBEZXNub3llcnMgPG1hdGhpZXUuZGVzbm95ZXJzQGVm
-ZmljaW9zLmNvbT4KK1Vwc3RyZWFtOiBodHRwczovL2dpdGh1Yi5jb20vbHR0bmcvbHR0bmctdXN0
-L2NvbW1pdC8yOGY3ZTlkZWIzY2YyMDc1MDViOTA5N2UyNWRmNGM1ZWQyZDA0NzQ0CitTaWduZWQt
-b2ZmLWJ5OiBHaXVsaW8gQmVuZXR0aSA8Z2l1bGlvLmJlbmV0dGkrdGVrdm94QGJlbmV0dGllbmdp
-bmVlcmluZy5jb20+CistLS0KKyBzcmMvbGliL2x0dG5nLXVzdC9sdHRuZy11c3QtY29tbS5jIHwg
-MjAgKysrKysrKysrKysrKysrKysrKysKKyAxIGZpbGUgY2hhbmdlZCwgMjAgaW5zZXJ0aW9ucygr
-KQorCitkaWZmIC0tZ2l0IGEvc3JjL2xpYi9sdHRuZy11c3QvbHR0bmctdXN0LWNvbW0uYyBiL3Ny
-Yy9saWIvbHR0bmctdXN0L2x0dG5nLXVzdC1jb21tLmMKK2luZGV4IDA0NzBjZWU5Li44MjkxMTNm
-MSAxMDA2NDQKKy0tLSBhL3NyYy9saWIvbHR0bmctdXN0L2x0dG5nLXVzdC1jb21tLmMKKysrKyBi
-L3NyYy9saWIvbHR0bmctdXN0L2x0dG5nLXVzdC1jb21tLmMKK0BAIC04Myw2ICs4MywxNSBAQAor
-ICAqLworIHN0YXRpYyBpbnQgaW5pdGlhbGl6ZWQ7CisgCisrLyoKKysgKiBUaGUgbGlzdGVuZXIg
-dGhyZWFkIGFsbG9jYXRlcyBhIExUVE5HX1VTVF9DT01NX01BWF9QQVlMT0FEX1NJWkUgKDEyOCBL
-aUIpCisrICogcGF5bG9hZCBidWZmZXIgb24gaXRzIHN0YWNrLiBFbnN1cmUgYSBtaW5pbXVtIHN0
-YWNrIHNpemUgb2YgNTEyIEtpQiB0byBsZWF2ZQorKyAqIHJvb20gZm9yIHRoZSBidWZmZXIsIHRo
-ZSBsaXN0ZW5lciBjYWxsIGNoYWluLCBhbmQgbGliYy9wdGhyZWFkIHN0YWNrIHVzYWdlCisrICog
-ZXZlbiB3aGVuIHRoZSBhcHBsaWNhdGlvbiBjb25maWd1cmVzIGEgc21hbGxlciBkZWZhdWx0IHN0
-YWNrIHNpemUuIFByZXNlcnZlCisrICogbGFyZ2VyIGRlZmF1bHQgc3RhY2sgc2l6ZXMuCisrICov
-CisrI2RlZmluZSBMVFROR19VU1RfTElTVEVORVJfTUlOX1NUQUNLX1NJWkUgKDUxMiAqIDEwMjQp
-CisrCisgLyoKKyAgKiBUaGUgdXN0X2xvY2svdXN0X3VubG9jayBsb2NrIGlzIHVzZWQgYXMgYSBj
-b21tdW5pY2F0aW9uIHRocmVhZCBtdXRleC4KKyAgKiBIZWxkIHdoZW4gaGFuZGxpbmcgYSBjb21t
-YW5kLCBhbHNvIGhlbGQgYnkgZm9yaygpIHRvIGRlYWwgd2l0aAorQEAgLTI1MTcsNiArMjUyNiw3
-IEBAIHZvaWQgbHR0bmdfdXN0X2N0b3Iodm9pZCkKKyAJc3RydWN0IHRpbWVzcGVjIGNvbnN0cnVj
-dG9yX3RpbWVvdXQ7CisgCXNpZ3NldF90IHNpZ19hbGxfYmxvY2tlZCwgb3JpZ19wYXJlbnRfbWFz
-azsKKyAJcHRocmVhZF9hdHRyX3QgdGhyZWFkX2F0dHI7CisrCXNpemVfdCBzdGFja19zaXplOwor
-IAlpbnQgdGltZW91dF9tb2RlOworIAlpbnQgcmV0OworIAl2b2lkICpoYW5kbGU7CitAQCAtMjYz
-OCw2ICsyNjQ4LDE2IEBAIHZvaWQgbHR0bmdfdXN0X2N0b3Iodm9pZCkKKyAJaWYgKHJldCkgewor
-IAkJRVJSKCJwdGhyZWFkX2F0dHJfc2V0ZGV0YWNoc3RhdGU6ICVzIiwgc3RyZXJyb3IocmV0KSk7
-CisgCX0KKysJcmV0ID0gcHRocmVhZF9hdHRyX2dldHN0YWNrc2l6ZSgmdGhyZWFkX2F0dHIsICZz
-dGFja19zaXplKTsKKysJaWYgKHJldCkgeworKwkJRVJSKCJwdGhyZWFkX2F0dHJfZ2V0c3RhY2tz
-aXplOiAlcyIsIHN0cmVycm9yKHJldCkpOworKwl9IGVsc2UgaWYgKHN0YWNrX3NpemUgPCBMVFRO
-R19VU1RfTElTVEVORVJfTUlOX1NUQUNLX1NJWkUpIHsKKysJCXJldCA9IHB0aHJlYWRfYXR0cl9z
-ZXRzdGFja3NpemUoJnRocmVhZF9hdHRyLAorKwkJCQlMVFROR19VU1RfTElTVEVORVJfTUlOX1NU
-QUNLX1NJWkUpOworKwkJaWYgKHJldCkgeworKwkJCUVSUigicHRocmVhZF9hdHRyX3NldHN0YWNr
-c2l6ZTogJXMiLCBzdHJlcnJvcihyZXQpKTsKKysJCX0KKysJfQorIAorIAlpZiAodXN0X2FwcC5h
-bGxvd2VkKSB7CisgCQlwdGhyZWFkX211dGV4X2xvY2soJnVzdF9leGl0X211dGV4KTsKKy0tIAor
-Mi40Ny4zCisKLS0gCjIuNDcuMwoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX18KYnVpbGRyb290IG1haWxpbmcgbGlzdApidWlsZHJvb3RAYnVpbGRyb290Lm9y
-ZwpodHRwczovL2xpc3RzLmJ1aWxkcm9vdC5vcmcvbWFpbG1hbi9saXN0aW5mby9idWlsZHJvb3QK
+Add the pre-built ASP.NET Core runtime provided by Microsoft, the
+Microsoft.AspNetCore.App shared framework that is needed to execute
+ASP.NET Core applications.
+
+Its tarball also contains the .NET runtime, that dotnet-runtime already
+installs, so only the ASP.NET Core shared framework is installed, in the
+same /usr/share/dotnet directory. It only contains managed code, but it
+is precompiled (ReadyToRun), so there is a tarball for each architecture
+and C library.
+
+Also add an aspnetcore-runtime virtual package, so that a variant built
+from source can be added later, like for dotnet-runtime.
+
+The packages are added to the package/dotnet/ directory, and use the
+version of dotnet.mk: the ASP.NET Core runtime and the .NET runtime
+must have the same version.
+
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti+tekvox@benettiengineering.com>
+---
+Changes v6 -> v7:
+- bump to 11.0.1: ThirdPartyNotices.txt has a new notice for
+  ICU in 11.0.1
+---
+ package/dotnet/Config.in                      |  1 +
+ .../aspnetcore-runtime-bin.hash               | 10 +++++++
+ .../aspnetcore-runtime-bin.mk                 | 26 +++++++++++++++++
+ package/dotnet/aspnetcore-runtime/Config.in   | 29 +++++++++++++++++++
+ .../aspnetcore-runtime/aspnetcore-runtime.mk  |  7 +++++
+ 5 files changed, 73 insertions(+)
+ create mode 100644 package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.hash
+ create mode 100644 package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.mk
+ create mode 100644 package/dotnet/aspnetcore-runtime/Config.in
+ create mode 100644 package/dotnet/aspnetcore-runtime/aspnetcore-runtime.mk
+
+diff --git a/package/dotnet/Config.in b/package/dotnet/Config.in
+index 5b3e609d43..4e2ac93c9d 100644
+--- a/package/dotnet/Config.in
++++ b/package/dotnet/Config.in
+@@ -1 +1,2 @@
+ source "package/dotnet/dotnet-runtime/Config.in"
++source "package/dotnet/aspnetcore-runtime/Config.in"
+diff --git a/package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.hash b/package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.hash
+new file mode 100644
+index 0000000000..0bcca0019f
+--- /dev/null
++++ b/package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.hash
+@@ -0,0 +1,10 @@
++# From https://builds.dotnet.microsoft.com/dotnet/release-metadata/11.0/releases.json
++sha512  946913f6f080e1a377d6205507b00d26103986e784f4636ddc4cf68b338705ed4377d827a515d3ec747902cc0775b5c9a7bc14db92a2abd30678c9555c0f35da  aspnetcore-runtime-11.0.1-linux-arm.tar.gz
++sha512  6eb30320c2dfeed911f0421bdde6d33b9f6ae1b176f296bde78932316644fb09f3235f8b090910e96f943851a38089ff02beed7fb88f5be0bffaa17341dba54c  aspnetcore-runtime-11.0.1-linux-arm64.tar.gz
++sha512  a8a75680e90c8a390c679ec22973a622644c363d57297bb20300939504e8009c0da7810531fb603517d7d4d46159923285ded063565610d2fc64d2dd7ed41628  aspnetcore-runtime-11.0.1-linux-musl-arm.tar.gz
++sha512  d8f5ad5e863ffdfafa457efb68edec09709575c75340317d3b4c4e38e05243f27cb40edab4f949abc2bc9f2bc3f8f9b3ba6ce3823ac96b13a8a68bc596a2b3ca  aspnetcore-runtime-11.0.1-linux-musl-arm64.tar.gz
++sha512  3d9660cc001f810ab9369cdb8da1b818493846885c18fb70366dc12feffadda468ef8843431ab7123192617591f0bbd240ceb55b22788391afc8c1d6dcb5c06f  aspnetcore-runtime-11.0.1-linux-musl-x64.tar.gz
++sha512  dd0209247d4d0502e72a41a4bee8466eb78e0c2684d9fe247c1cb6403d9f6f01fb289169a66d7cb4ac26f0aca0b88b987204278b5bada62066439d5534b851e9  aspnetcore-runtime-11.0.1-linux-x64.tar.gz
++# Locally computed
++sha256  cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310  LICENSE.txt
++sha256  837cceee3c6c32726edbc08ae9f07c45be7d50191e318b7e2f9a2ec103723c29  ThirdPartyNotices.txt
+diff --git a/package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.mk b/package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.mk
+new file mode 100644
+index 0000000000..8b45f1b8c1
+--- /dev/null
++++ b/package/dotnet/aspnetcore-runtime-bin/aspnetcore-runtime-bin.mk
+@@ -0,0 +1,26 @@
++################################################################################
++#
++# aspnetcore-runtime-bin
++#
++################################################################################
++
++ASPNETCORE_RUNTIME_BIN_VERSION = $(DOTNET_VERSION)
++ASPNETCORE_RUNTIME_BIN_SITE = $(DOTNET_SITE)/aspnetcore/Runtime/$(ASPNETCORE_RUNTIME_BIN_VERSION)
++ASPNETCORE_RUNTIME_BIN_SOURCE = aspnetcore-runtime-$(ASPNETCORE_RUNTIME_BIN_VERSION)-$(DOTNET_RID).tar.gz
++ASPNETCORE_RUNTIME_BIN_STRIP_COMPONENTS = 0
++ASPNETCORE_RUNTIME_BIN_LICENSE = MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, \
++	Zlib, CC0-1.0, Unicode-DFS-2016, Public Domain
++ASPNETCORE_RUNTIME_BIN_LICENSE_FILES = LICENSE.txt ThirdPartyNotices.txt
++ASPNETCORE_RUNTIME_BIN_CPE_ID_VENDOR = microsoft
++ASPNETCORE_RUNTIME_BIN_CPE_ID_PRODUCT = asp.net_core
++ASPNETCORE_RUNTIME_BIN_PROVIDES = aspnetcore-runtime
++
++# The tarball also contains the .NET runtime itself, which is installed
++# by dotnet-runtime: only install the ASP.NET Core shared framework.
++define ASPNETCORE_RUNTIME_BIN_INSTALL_TARGET_CMDS
++	mkdir -p $(TARGET_DIR)/usr/share/dotnet/shared
++	cp -a $(@D)/shared/Microsoft.AspNetCore.App \
++		$(TARGET_DIR)/usr/share/dotnet/shared/
++endef
++
++$(eval $(generic-package))
+diff --git a/package/dotnet/aspnetcore-runtime/Config.in b/package/dotnet/aspnetcore-runtime/Config.in
+new file mode 100644
+index 0000000000..7df4050621
+--- /dev/null
++++ b/package/dotnet/aspnetcore-runtime/Config.in
+@@ -0,0 +1,29 @@
++config BR2_PACKAGE_ASPNETCORE_RUNTIME
++	bool "aspnetcore-runtime"
++	depends on BR2_PACKAGE_DOTNET_RUNTIME
++	depends on BR2_PACKAGE_DOTNET_RUNTIME_BIN_ARCH_SUPPORTS # pre-built
++	help
++	  The ASP.NET Core runtime (the Microsoft.AspNetCore.App shared
++	  framework), needed to execute ASP.NET Core applications.
++
++	  It is installed next to the .NET runtime, and is always the
++	  same version.
++
++	  https://learn.microsoft.com/aspnet/core/
++
++if BR2_PACKAGE_ASPNETCORE_RUNTIME
++
++# The pre-built runtime provided by Microsoft is the only provider
++config BR2_PACKAGE_ASPNETCORE_RUNTIME_BIN
++	bool
++	default y
++	select BR2_PACKAGE_HAS_ASPNETCORE_RUNTIME
++
++config BR2_PACKAGE_HAS_ASPNETCORE_RUNTIME
++	bool
++
++config BR2_PACKAGE_PROVIDES_ASPNETCORE_RUNTIME
++	string
++	default "aspnetcore-runtime-bin" if BR2_PACKAGE_ASPNETCORE_RUNTIME_BIN
++
++endif
+diff --git a/package/dotnet/aspnetcore-runtime/aspnetcore-runtime.mk b/package/dotnet/aspnetcore-runtime/aspnetcore-runtime.mk
+new file mode 100644
+index 0000000000..4ae476e211
+--- /dev/null
++++ b/package/dotnet/aspnetcore-runtime/aspnetcore-runtime.mk
+@@ -0,0 +1,7 @@
++################################################################################
++#
++# aspnetcore-runtime
++#
++################################################################################
++
++$(eval $(virtual-package))
+-- 
+2.47.3
+
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
