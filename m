@@ -1,110 +1,112 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFD7606A31D
-	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 14:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F155606A31D
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 14:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=I+EXP+BX;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=e2BNoQOF
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZpFC5ZcS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=i+YjjXH9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D87904067A;
-	Sun, 13 Dec 2026 14:10:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1B34A6065D;
+	Sun, 13 Dec 2026 14:10:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id C50YGLcNpi5m; Sun, 13 Dec 2026 14:10:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D9CC04062F
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797171056;
-	b=paOkqVq/Uk/O1dQ1SkSsfJzVdMopUhXFJpuKCB3PU3WaOSwja7wgcofS1DUdEBUVfTfA
-	 I21XlOTQGILBiCIMtkXLwkEPPR2SMfN/iZVXL7L8pyDgNpTcvNO4KW1ZeNkgkvnR91RmC
-	 LtGoDp877o+Zsku6mIreQ0z2FgpBgbuvCeKFUNvuK3n+ONH0th1AB1/EQSu05boWKJp5u
-	 JJXu5zMHNz9CvwIPsBgUNA2mTzDMpvnKUqEHv1562BFpZ9GcQ9SwRozahllBfC31rMhjP
-	 RtXl3Ofk8gibe3mrw9k2eBiZHWiagSHBuNL5j+UPdcuPoT9nlVk5TriOAyCKGCU2mcQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JHLScpORFv3E; Sun, 13 Dec 2026 14:10:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8B1136062C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797171054;
+	b=KNZREEV5fsTSByPpOFwTEJ+KgjEby3y+kT5hgkt0hzNkhmEFEadDICn7Q51y+pwv5JEB
+	 X7hRcJvtYVbc/8/1F8zikeDp7mDfr2yMYwC2t0BfcQFDOts1ws/VIVdpgGCu9AZtBzbcZ
+	 1JmldvS9sIlOFjfFTyEZYcSbjdx3+ds6TCGw1xv2EtY6XUikHJ280x9NoDNoZ3+D293KR
+	 33iX3TUyYp85WxA43UtvYjToAsx+pPKVqDcAUw6VLaLG9ZQpLUksZDTuTX9XQvBmSuS/K
+	 zLT+odUQA4K3Hq1SgqWSw1EXFF1HXqmfxaGV+2QPSWClZDcl4qk7H5Zg81NlL7SKWlg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797171056;
+	c=relaxed/relaxed; t=1797171054;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=guSy9dphoM5WKcTN3kWfFGVWna6sHEtOfS1fHQxz+O8=;
-	b=ONnZgtaRcRvvr0KgIQbk41feM3V5sswpIugwxRatm7YY1WCwGIYjslB3+XSi3wdq+mc6
-	 TXk7LgH6KrNS9OoYyW90vOoDVRwBBpofiyo81Cv1+2QUKSEFXaxULyRLjbweQQ+xQwUwy
-	 +nTxtcJLwrMuTKuKS4VMwiznNfO+DrEwNLlXjxxrJj1VQ3uQm408rIt0RHn6fP3h8a5kl
-	 VE4SSEt7eLXetTwD1o2YmwJl8FfvGfWjGfXPCdgDljjXSEdXF5k8+2YAvYouOz2FEYKRm
-	 XRb6s7zukH5/mV3ZCQfXeaU6uoq02e9WuVer8NbIVldP/uQO1ytCeTlyWZNECC5hTbw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=CSzbrhx/0fVy0uG7F2WDrk7V1jcIaw9rym1Yl64I+Wc=;
+	b=tN9+WvGx+OG4gq7RRd5B/PrH+qEN22/Xi65svMzL2vomtKw+c+ML2QMPqPPBB1LDXmoG
+	 s3rQwQwgcBM3019FI3khIMOlQaIzhnPDY8b9w2VUCf2WGCOszJMcpCZoz70QAXnQLwHgj
+	 EOk0Lj7Dh7Sd+g7WNf/DO1TcVVii1umYOKwi+s3ChJ1Vq5NwPruY+MjgQ3HBgkBhlptpx
+	 C6b4auSDMI2NMgxzR1QbWCi6LzJ0kjg4mb5kNGvyJe93dRBrYUQ+Nav72LyJa/Ks4iRTL
+	 ihjDKzPezv96EDVfT1sYbUFrdyqjhpLDl9WrzkIqCzEYVMrc2nuwznb97jZadE7y1XQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797171055;
-	bh=guSy9dphoM5WKcTN3kWfFGVWna6sHEtOfS1fHQxz+O8=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797171054;
+	bh=CSzbrhx/0fVy0uG7F2WDrk7V1jcIaw9rym1Yl64I+Wc=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=I+EXP+BXSedEOnaKKf+b848XPOZRdgvw0UHhAaYduI0KDWTwO0S0J3/MoUHAb97aS
-	 WaQrJ2YTpGw62ZFHKwVK+eoGd3920wS6R5Bt7C+xm4wNvSBFR/lPAHc/+uDYnB9VdK
-	 3ztfVSdKTbcSqMQ/lIl9jokQ0ZrK2eRuGdno4772tglwldxq0toqFQK6WLgtB+mmKK
-	 WToLNkJhtc6p9mkbooiFOssVZML6+gP+DcntZM76kmqBSAwvA9pEN+YbMW41Nb4Jem
-	 nkNSZy6r2W8FO94MtUFe0kLl76M4TBVr3R2mVr4nXm9887hKX9Mff6r+fRNQ70qKqr
-	 rAn5D3JulYqkA==
+	b=ZpFC5ZcS4jFvr6lCf/fN+yb/pZ5tdhQ11vCWFnjqD5JeYGeOOjAgxvXIZ+86YCDnU
+	 PsQ+9WOAJ36q0q0ip1JevLam1h82Zo4N8HYotv5rnMR7h6TebXoKtI2kcQvJjKJVYI
+	 Mm0qlfUecNHkN8ypdOYaednBtVuwbW8gIFCsjgojuIJT6GH1fLNCSz5iNe9i9FM9sk
+	 FKRD8lg5BYdOwGfX5/Or6mawIE8HKyjd9ZjOc5TMse4/r9ymENp5QA4JLIzERiZ7C4
+	 1WJl3TmCk28OfDZZsSqo535rO8uEaCjje/brAXSz541abbRGJX+e5bQd6YyvBhXp4D
+	 jIxTNNZXhMGUw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D9CC04062F;
-	Sun, 13 Dec 2026 14:10:55 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 6870A8F1
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8B1136062C;
+	Sun, 13 Dec 2026 14:10:54 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 61FE9111
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 14:10:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 5A1CB80DB8
+ by smtp4.osuosl.org (Postfix) with ESMTP id 53B3640621
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 14:10:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6rLp-iHJWcyr for <buildroot@buildroot.org>;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jyZvO07dVof6 for <buildroot@buildroot.org>;
  Sun, 13 Dec 2026 14:10:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D219480DB3
-Authentication-Results: smtp1.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D20C64062F
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.131;
  helo=smtpcmd04131.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=e2BNoQOF
+ header.a=rsa-sha256 header.s=a1 header.b=i+YjjXH9
 Received: from smtpcmd04131.aruba.it (smtpcmd04131.aruba.it [62.149.158.131])
- by smtp1.osuosl.org (Postfix) with ESMTPS id D219480DB3
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D20C64062F
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 14:10:50 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id ckHnx7AbKtleFckHoxNIFj; Sun, 13 Dec 2026 15:10:48 +0100
+ id ckHnx7AbKtleFckHnxNIFd; Sun, 13 Dec 2026 15:10:47 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797171048; bh=G+OKi+nV86jDBFtd1EEcZSz3XOSI0BRmgHB0AIBzZ3I=;
+ t=1797171047; bh=BZmqJmfFTOk3Y/EYryE7lPp4W0VaOo8OxjeDBpqDPoo=;
  h=From:To:Subject:Date:MIME-Version;
- b=e2BNoQOFmoaeouaMXL01nu4/3pknYtcUfiVxd2KWDzH5wgkSmOmi7V9eyXV9CYr0a
- U489+ELBdiwTFy4/RbqOS4JpZd4hwakRkipVbADtsxrm9RL428/BuAYNp9b/4J8Py1
- ksdlqcDscFS9gZgHTzSENGPe969A0rKbBPrHqoO632yNDGyB9/0W9SmwbGFsRYsQdp
- YJKH6uV+O12kv5s/du1g/DZB8uBPbLL6tdswLnKnDtmE7iY0/Y5tDs1W5UczHV4iWl
- m/2lRYDRGyWD3Falt4thgKC6sRAXsAYMJABcJVG+oUyW9Ei3Qasb7pOYQhcuDglfjv
- BnCsEL1iN7IcQ==
+ b=i+YjjXH9Yh8JAh5QtFRz0tjtWgbwh+KdUFc5W7hIjEvbV552YxP1P2SwLzEvamQb5
+ i3HB4wWPlRZ4StcLoUAmq0RpVzP9cM7irGjqkf+Tr9yJG7U5Kka/BOiCKuiYGw6lBL
+ B9vAQTSAP9YiGw18p0dXD8K4YvujdstBBkLatfnOrT6Jd4T+RuQYCTSxSQ5/sVFpky
+ PJhkeDmEwgpGW1eHpjK5yIKr+IHNzqkUsV21X2FeWsfomoyglNiudYC4QFgJhlT7K1
+ 9+WUwcv8L4c5B2KdD3FLhV0XN1CDHqx+OF1W+7een5HxLTcRXhBUHCPqpRoZG8fU7m
+ A97C8YY9ZmoWQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sun, 13 Dec 2026 15:10:46 +0100
-Message-ID: <7527b345cf5fe6ab587eaf175a3a2b7a16d1396a.1797161636.git.giulio.benetti@benettiengineering.com>
+Cc: Christian Stewart <christian@aperture.us>
+Date: Sun, 13 Dec 2026 15:10:44 +0100
+Message-ID: <f99405048e2d4b985a64dd91ec02f4c8ad1b0331.1797161636.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797161636.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797161636.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfEBEyw/2V6hP6R8P0cb56NzMTAfdF6RfoJFUvNKP10LVLA3dPzwspQKaH03vAkTiD3qbyOJhiI2UDqJp242htfjLiiRZaaLKOYyi7cE7+FmZbm5ClU61
- 1sEZqQhkZ4nwpokQp9+33m1SqwS5IHoluE5ExoSctq0QOqXhq/rNqwtBrCmraLv97GQWj0KXGndIGJviN/3ojIgSjSewS93nx7cIeN5/8A8YqT01KnREKgwe
-Subject: [Buildroot] [PATCH 3/4] support/testing: add rtla runtime test
+X-CMAE-Envelope: MS4xfAbCgInrNrAZXAaKmEV16+lp5Tw9JnLWPK6T4Fqfv+AOod/vZPL+fedmhIy8U9I/pmKEdA4U8edy94rJS83nV7pbrDMR8TJzRcVHdnAhLFUzYE5iAvu9
+ H6Xbp93VgR4Wtu+5KKvsvBDxsG56zSARblVGW6IQIxesekBwWpWqSS7Xl99fah+LIVSH/BZ09fT2+HURNdlJe0ojr0a9sXawxoE5LvnNT+kG8ZI0+d9Lxwap
+ /sRErEvz2/ioBbeHN83RJqRFGDuGmnWpfzAp2KjIhSs=
+Subject: [Buildroot] [PATCH 1/4] package/rtl8821au: conflict with rtl8812au
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,111 +126,45 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test rtla on the qemu aarch64-virt kernel, with the osnoise and
-timerlat tracers enabled by the kernel configuration fixups of the
-package: check that the tracers are available, measure the operating
-system noise and the timer latency with rtla osnoise top and rtla
-timerlat top, print a timer latency histogram through the timerlat
-symlink, and check that rtla restores the current tracer on exit.
+Since commit 19714b0842 (package/rtl8812au-aircrack-ng: rename to
+rtl8812au and switch upstream), rtl8812au builds a module named
+8812au, like rtl8821au. Both packages install it as
+/lib/modules/<version>/updates/8812au.ko, so when both are enabled,
+the last one installed silently overwrites the other one. Both
+modules also support 27 of the same USB devices.
 
+Make rtl8821au depend on rtl8812au not being enabled. rtl8812au is
+selected by the legacy option of rtl8812au-aircrack-ng, so it can't
+depend on rtl8821au not being enabled.
+
+Fixes: 19714b0842 ("package/rtl8812au-aircrack-ng: rename to rtl8812au and switch upstream")
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- DEVELOPERS                                 |  1 +
- support/testing/tests/package/test_rtla.py | 72 ++++++++++++++++++++++
- 2 files changed, 73 insertions(+)
- create mode 100644 support/testing/tests/package/test_rtla.py
+ package/rtl8821au/Config.in | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/DEVELOPERS b/DEVELOPERS
-index 8b1006f111..b989062b54 100644
---- a/DEVELOPERS
-+++ b/DEVELOPERS
-@@ -1413,6 +1413,7 @@ F:	support/testing/tests/package/test_putty.py
- F:	support/testing/tests/package/test_python_libconf.py
- F:	support/testing/tests/package/test_qt5.py
- F:	support/testing/tests/package/test_qt5/
-+F:	support/testing/tests/package/test_rtla.py
- F:	support/testing/tests/package/test_swugenerator.py
- F:	support/testing/tests/package/test_swupdate.py
- F:	support/testing/tests/package/test_swupdate/
-diff --git a/support/testing/tests/package/test_rtla.py b/support/testing/tests/package/test_rtla.py
-new file mode 100644
-index 0000000000..18a4dc2154
---- /dev/null
-+++ b/support/testing/tests/package/test_rtla.py
-@@ -0,0 +1,72 @@
-+import os
+diff --git a/package/rtl8821au/Config.in b/package/rtl8821au/Config.in
+index 24ea9b8c7d..6496aea1d9 100644
+--- a/package/rtl8821au/Config.in
++++ b/package/rtl8821au/Config.in
+@@ -2,10 +2,16 @@ comment "rtl8821au needs a Linux kernel to be built"
+ 	depends on !BR2_s390x
+ 	depends on !BR2_LINUX_KERNEL
+ 
++comment "rtl8821au conflicts with rtl8812au"
++	depends on !BR2_s390x
++	depends on BR2_LINUX_KERNEL
++	depends on BR2_PACKAGE_RTL8812AU
 +
-+import infra.basetest
-+
-+
-+class TestRtla(infra.basetest.BRTest):
-+    # The rtla package enables the osnoise and timerlat tracers in the
-+    # kernel configuration.
-+    config = \
-+        """
-+        BR2_aarch64=y
-+        BR2_TOOLCHAIN_EXTERNAL=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.2"
-+        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
-+        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
-+        BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
-+        BR2_PACKAGE_LINUX_TOOLS_RTLA=y
-+        BR2_TARGET_ROOTFS_CPIO=y
-+        BR2_TARGET_ROOTFS_CPIO_GZIP=y
-+        # BR2_TARGET_ROOTFS_TAR is not set
-+        """
-+
-+    def test_run(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio.gz")
-+        kern = os.path.join(self.builddir, "images", "Image")
-+        self.emulator.boot(arch="aarch64",
-+                           kernel=kern,
-+                           kernel_cmdline=["console=ttyAMA0"],
-+                           options=["-M", "virt", "-cpu", "cortex-a57",
-+                                    "-m", "256M", "-initrd", img])
-+        self.emulator.login()
-+
-+        tracing = "/sys/kernel/tracing"
-+        self.assertRunOk(f"grep -q ' {tracing} tracefs ' /proc/mounts || "
-+                         f"mount -t tracefs nodev {tracing}")
-+
-+        # Check that the kernel provides the tracers used by rtla.
-+        output, exit_code = self.emulator.run(f"cat {tracing}/available_tracers")
-+        self.assertEqual(exit_code, 0)
-+        tracers = " ".join(output).split()
-+        self.assertIn("osnoise", tracers)
-+        self.assertIn("timerlat", tracers)
-+
-+        # The osnoise and timerlat commands are symlinks to rtla.
-+        self.assertRunOk("[ \"$(readlink /usr/bin/osnoise)\" = rtla ]")
-+        self.assertRunOk("[ \"$(readlink /usr/bin/timerlat)\" = rtla ]")
-+
-+        # Measure the operating system noise and the timer latency
-+        # for a few seconds, and print the summaries.
-+        output, exit_code = self.emulator.run("rtla osnoise top -q -d 5",
-+                                              timeout=60)
-+        self.assertEqual(exit_code, 0)
-+        self.assertIn("Operating System Noise", "\n".join(output))
-+
-+        output, exit_code = self.emulator.run("rtla timerlat top -q -d 5",
-+                                              timeout=60)
-+        self.assertEqual(exit_code, 0)
-+        self.assertIn("Timer Latency", "\n".join(output))
-+
-+        # Same through the symlink, with histograms.
-+        output, exit_code = self.emulator.run("timerlat hist -d 5",
-+                                              timeout=60)
-+        self.assertEqual(exit_code, 0)
-+        self.assertRegex("\n".join(output), r"(?m)^count:\s+\d+")
-+
-+        # rtla restores the tracing setup when it exits.
-+        output, exit_code = self.emulator.run(f"cat {tracing}/current_tracer")
-+        self.assertEqual(exit_code, 0)
-+        self.assertEqual(output, ["nop"])
+ config BR2_PACKAGE_RTL8821AU
+ 	bool "rtl8821au"
+ 	depends on !BR2_s390x
+ 	depends on BR2_LINUX_KERNEL
++	depends on !BR2_PACKAGE_RTL8812AU # both provide 8812au.ko
+ 	help
+ 	  rtl8821au wifi driver
+ 
 -- 
 2.47.3
 
