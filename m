@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BCBD606A31D
-	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 22:04:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A771F606A31D
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 22:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KU9vnjgO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=c4p2QQky
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ATcIRtzW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=PSef5OW9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3A4CD80F5E;
-	Sun, 13 Dec 2026 22:04:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 879C3605DA;
+	Sun, 13 Dec 2026 22:04:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Gnr0HCubmlf7; Sun, 13 Dec 2026 22:04:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 476CF80F36
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797199444;
-	b=q7P/FktgkWBvohPuVLAuu7QRvchXi3e2zVlD/GFyUq+sH13NDKxIuEbP9+sMSijGGNWh
-	 VZfHMlQseWSRd9e5o8oQnglhpCKNRVUuHxPa12HRTn8LkAZ1QRP9tl9sbNtB6bIDrnuTa
-	 CJ9pvqSkOLTcxd4x3gjEC/KHxkShG6jgYd8SXULuyoPX8u+062FXA9m2VGESaN5gKbT8F
-	 45WExQ5yKsRu5uN4+nv51DF9AmNhm7OJM/Ar8z2vGod/WbjC5lPeFLIuLXa+VMQnPk4Fz
-	 NUxa/Etc2Gj4SJedlIbhlPTVgvp+I0aicrjo5Hs5Ghcgyu39Qug1dNinYxPZ7A9S2Uw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id H_BlC7i8a3nF; Sun, 13 Dec 2026 22:04:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 920CB60699
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797199445;
+	b=eUf+9JHlqRy+4ivHiMBsMf/ZpoL6J2BbUgVCXqHoh6m+YRUukCs38UF4eMz6AyBjxafI
+	 AbsnIzcucbw43EWl5ndU358+10ubD0y4BFpldZZDnDd6rvjmFmXI034AxfEXHjtsqi1DZ
+	 vwpPqzhNs10/KDHCDSz4zpgDYhnJMX0LXQh74UGigKdUShZkFXzLcoi90gsZczZNYKgvB
+	 5kMjSO8BXD/EoEPX1GB6H3ba7J40HVxt+N6bnv6bkEDHwdMKb07LYJ2Mi8s/uEzJZHEbg
+	 AKbhrZsvsB95h7QkA2WBiLXQIS3aA49h7SgoOfVjmBkLThrB49FHZt1J4pU8h01Dsng==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797199444;
+	c=relaxed/relaxed; t=1797199445;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,75 +32,75 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=JEs8EhsPA+oMup6TRXQDoade051ihJ2GxtynTYqsehI=;
-	b=QxDz0NfRiBavKoV0NnZsxKih8iL0MmQWGh7ab36JkoStF9OpoEXE312j5lbUmlvyk9Wk
-	 2RznOwUfGBmyw7EpJ9YBsZvI7+ZkI0W+MMZI67UMVE2oWFAj5nocNB0T9KtMRxSSEGUJn
-	 f7aUdNIJGGLSgBjEU1wE02XfGt7G/otIXaYcog7w01Wa3ENQDvBC9EJCoemqCE50b9GuA
-	 H3TaJ3xTSrQx+UM3FseL+FWX+MrjPwaWgkCtR+3+Z+20XNVowRBL+sDWXTZvqVsPpU+wx
-	 wdYV9nyRVFtmoWY10yVije5WItGwEwXlYDnfuwJW4bOji4YdgHM1HuYQxnIKrLKYtCQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=ZSBuhptI2bGq1uvubk1de5Rln4gKcd5EGGaLJDurq+M=;
+	b=bZ+PtE1M63leYFfpeJBel2qPZjN0iM6P8hviY2wPcIam/eFBbwHbFBdiN1trmKimnDVd
+	 UkOFkHqrq4NNn6weSEq45hEFjcE+TbXwQ5hE1oHgRl78CLTqKGf1Wub4C4fzXF5kgVvgQ
+	 Pr0wrIVUe7VGN7L8Q5WgOgx2mTx16i8D5zAol5NlybbWrnRK1sZCoxZqO1OXE3d06Ger0
+	 UlcHZIxsEKuCIN+fW4usSBqhUNgCx/e3JRrH0lxJESHIRYTn2tMjWE4QYLqdRxbwUB5Sb
+	 9WfuUq+OAoFPIht8QVwFyvn0L+EZLcc21GZquzl9IErXvXVYvCAvf3V91/g9mUiNegQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=c4p2QQky;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=PSef5OW9;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797199444;
-	bh=JEs8EhsPA+oMup6TRXQDoade051ihJ2GxtynTYqsehI=;
+	s=default; t=1797199445;
+	bh=ZSBuhptI2bGq1uvubk1de5Rln4gKcd5EGGaLJDurq+M=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KU9vnjgO3HtioX706YHAe+NsOm5zYFmr6eKpGNghoy8yWj3XEVl2BPleYZawnjili
-	 5zhD3jxkRIhxjlX/nfcH37oioNrg3TPfck7fa7/hfD0hO+IvtYaXC4ye6ys/Piykg7
-	 EUrpYvSCTR16B9PiI/iBPjR+K5y0AT3NkgYbG/LfPji+I6cuimbyI2/vNTyXfQYZKS
-	 x5QKYFk0QBX8y2u1PnQl3owLds/Ma7Nuz7DIzfThCnNoSNdJ0EZjOaNyUIdgWUlJeg
-	 7Di0vmUZhR5oBKVQRZU01exOG24ew+toRog8pYVlo3HfZ7JJ6xUkVbfQyekE5E28nZ
-	 e0YgBvkPzuorQ==
+	b=ATcIRtzW8GPnRzbDYavurR5yVwyEcnIvlbf4kAF+sHjtZSvn4fuzw8iF5pviXmbTD
+	 8NxTTfFgZkNtcpW9QTs8wN+B0n3TgAcsveV2lnfPdigVDo98WqXnlvC0Lf0NUdi8rl
+	 V5Vtg+NEyrbgIYwbQfE8w5z1xxC0cCdf2ntMx+3bIackubOGrN3ZMK1s5i27C3uI9h
+	 mudJfyXMEZBLIofu1SLHvqOojXzrbytGcm0ewC2Bx6jwlZeLP2HhKt9GAJpOJ3L4ay
+	 wFWQzVZKnk3nnBDxCmUAu/5z8kIrL0xsrKHnQritCCmTieJNSASDlA7qjl/BBChjsW
+	 3Ria8CWWZrYdQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 476CF80F36;
-	Sun, 13 Dec 2026 22:04:04 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id CCC63F3
+	by smtp3.osuosl.org (Postfix) with ESMTP id 920CB60699;
+	Sun, 13 Dec 2026 22:04:05 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id D5A018F1
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C93C180F36
+ by smtp3.osuosl.org (Postfix) with ESMTP id BBD6D606BD
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YyHLIpySfWBF for <buildroot@buildroot.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cXdqYHszgkxR for <buildroot@buildroot.org>;
  Sun, 13 Dec 2026 22:04:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AC32B80F65
-Authentication-Results: smtp1.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9DBFE605DA
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.102
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.102;
  helo=smtpcmd10102.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=c4p2QQky
+ header.a=rsa-sha256 header.s=a1 header.b=PSef5OW9
 Received: from smtpcmd10102.aruba.it (smtpcmd10102.aruba.it [62.149.156.102])
- by smtp1.osuosl.org (Postfix) with ESMTPS id AC32B80F65
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:01 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 9DBFE605DA
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:00 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id crfixYDUsW41bcrfjxfQgD; Sun, 13 Dec 2026 23:03:59 +0100
+ id crfixYDUsW41bcrfixfQgA; Sun, 13 Dec 2026 23:03:59 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797199439; bh=6rHmD7P0j3kLKR/Dbqj582oQVVM3Vz7qwfTe1FjP07g=;
+ t=1797199439; bh=t55oMbANVo0VMyP4QfMrI0k7R/ePf1ozUKythGxCM2E=;
  h=From:To:Subject:Date:MIME-Version;
- b=c4p2QQkyMnM21chXw9C3/BfjiUweiYeO/h+syVSGhzm/aBGXztTELMTaasnXhsAzf
- GDN7O2sDAe8xCbJ0EzQg0oZ0m4MYy4yeo0K6b3PelcX1jPwyH/XwwixJ0l0Vz1RwSJ
- WVHF0lhS4+4iSma11NAl7/syS8CY2FnOePH6ei81/OuqRW/Mo+D5bkrqv6dKf37f7q
- A0r3ruHkVEKg5nVpP9Ge0mpzBYdD7LDm0aXGpVyPLhtuu38Ec36acvfBXllVHX7UOo
- ZKzCE6q97WAxJXPEXmiADLWRSs60E254BEZS/GXZBxVIx/OUBA/l5/e5++z5INhqNi
- TOy/ciEO/btiA==
+ b=PSef5OW9twy9Q/iiHDnOjtdWqle1HGtPobktfJ45VLTVTjTuuR0FN2HkSg+uwgX7U
+ t2yHjkJ8DcfnLfAjZJB9qO0I96Pz8IYpBZ9tXf+gjgq/cq2k2S8i4GPuxbpyYjgQOy
+ O9a1aj85rXj61Ff57lBWmX9npQtvU34CfvE2nuQN9mXd0cFkoDtVhM5Wq8UOdfWCoq
+ P/9iydiCR2U8ZVW2krqI4Tq39oKsOrLEPVMvpWVDYYjPk0GsMpJXJ+xMb2+wt9JezN
+ luQhUyxORlOYTSgBDbOLmTamFxpMUTjPBthjkUJQmbsVuGuRoEEVaeXzolxQ9F0Spo
+ TtlIfNI4QDLtg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Sun, 13 Dec 2026 23:03:56 +0100
-Message-ID: <49437d67353774fad270c8bfc095cfae3e9927a6.1797197848.git.giulio.benetti@benettiengineering.com>
+Date: Sun, 13 Dec 2026 23:03:55 +0100
+Message-ID: <ae3697fc7e6846bf1adf3b1cb2e04cdbac8557e9.1797197848.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797197848.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797197848.git.giulio.benetti@benettiengineering.com>
@@ -109,8 +109,8 @@ MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfH/q6bIgJtWtflaS0mNOUg4ZVkchpsaSaS3K+wnR9LZz2vyc59C/fVrMcEYAYtWdthA6nxUeM46O4M/UC9Fzu3ajlzulM+nVljoBeyyhYYo0XQZM1uWs
  bxq/XpjQsQt5fM3jQbkOByR0BxhOhkyF76ecFXDZ7j3K+y8wgf+9aOd8MfMm6X4NXmzBRtXifkZYvTX/EmKvUKwhcfW+WB/hVXZoBaQEv2UuoGHKAjiTztc0
  ByHeRYrEY9/WPs8mucyFHstKbuiFaxzCRHRm37KoVOJ8ZB6DW9MDcip+34/cbbC6f61g0KEBM50rT8aH5DfDV7whLVQ9+uSSVCGSCEXKUFU=
-Subject: [Buildroot] [PATCH v7 12/17] support/testing: test_dotnet_runtime:
- allow additional emulator options
+Subject: [Buildroot] [PATCH v7 11/17] support/testing:
+ test_aspnetcore_runtime: add source variants
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -130,79 +130,176 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an emulator_options attribute, appended to the options of the
-emulator of all the architectures, so that the tests based on these
-classes can add devices, like a display.
+Test the ASP.NET Core runtime built from source, on top of the .NET
+runtime also built from source, here without its LTTng tracing
+support, also on riscv64 and loongarch64.
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 Changes v6 -> v7:
-- new patch
+- check for 11.0.1
 ---
- .../testing/tests/package/test_dotnet_runtime.py   | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../tests/package/test_aspnetcore_runtime.py  | 142 ++++++++++++++++++
+ 1 file changed, 142 insertions(+)
 
-diff --git a/support/testing/tests/package/test_dotnet_runtime.py b/support/testing/tests/package/test_dotnet_runtime.py
-index d0382bb521..eacae1bcfc 100644
---- a/support/testing/tests/package/test_dotnet_runtime.py
-+++ b/support/testing/tests/package/test_dotnet_runtime.py
-@@ -17,6 +17,10 @@ class TestDotnetRuntimeBase(infra.basetest.BRTest):
-         # BR2_TARGET_ROOTFS_TAR is not set
-         """
+diff --git a/support/testing/tests/package/test_aspnetcore_runtime.py b/support/testing/tests/package/test_aspnetcore_runtime.py
+index e13c9de8b0..40d35acb06 100644
+--- a/support/testing/tests/package/test_aspnetcore_runtime.py
++++ b/support/testing/tests/package/test_aspnetcore_runtime.py
+@@ -4,6 +4,8 @@ import infra
+ from tests.package.test_dotnet_runtime import (
+     TestDotnetRuntimeAarch64,
+     TestDotnetRuntimeArm,
++    TestDotnetRuntimeLoongarch64,
++    TestDotnetRuntimeRiscv64,
+     TestDotnetRuntimeX8664,
+ )
  
-+    # Additional options for the emulator, for the tests based on
-+    # these classes
-+    emulator_options = []
+@@ -120,3 +122,143 @@ class TestAspnetcoreRuntimeBinX8664Musl(AspnetcoreRuntimeBase, TestDotnetRuntime
+ 
+     def test_run(self):
+         self.check_aspnetcore("11.0.1")
 +
-     bootlin_config = \
-         """
-         BR2_TOOLCHAIN_EXTERNAL=y
-@@ -96,7 +100,7 @@ class TestDotnetRuntimeArm(TestDotnetRuntimeBase):
-         img = os.path.join(self.builddir, "images", "rootfs.cpio")
-         self.emulator.boot(arch="armv7",
-                            kernel="builtin",
--                           options=["-m", "512M", "-initrd", img])
-+                           options=["-m", "512M", "-initrd", img] + self.emulator_options)
-         self.emulator.login()
- 
- 
-@@ -123,7 +127,7 @@ class TestDotnetRuntimeAarch64(TestDotnetRuntimeBase):
-                            kernel=kernel,
-                            kernel_cmdline=["console=ttyAMA0"],
-                            options=["-M", "virt", "-cpu", "cortex-a57",
--                                    "-m", "1G", "-initrd", img])
-+                                    "-m", "1G", "-initrd", img] + self.emulator_options)
-         self.emulator.login()
- 
- 
-@@ -153,7 +157,7 @@ class TestDotnetRuntimeX8664(TestDotnetRuntimeBase):
-                            # A CPU with AVX2 and without AVX-512, like many
-                            # real ones: the runtime has code paths for both.
-                            options=["-cpu", "Haswell",
--                                    "-m", "1G", "-initrd", img])
-+                                    "-m", "1G", "-initrd", img] + self.emulator_options)
-         self.emulator.login()
- 
- 
-@@ -188,7 +192,7 @@ class TestDotnetRuntimeRiscv64(TestDotnetRuntimeBase):
-                            kernel=kernel,
-                            kernel_cmdline=["console=ttyS0"],
-                            options=["-M", "virt", "-bios", bios,
--                                    "-m", "1G", "-initrd", img])
-+                                    "-m", "1G", "-initrd", img] + self.emulator_options)
-         self.emulator.login()
- 
- 
-@@ -230,7 +234,7 @@ class TestDotnetRuntimeLoongarch64(TestDotnetRuntimeBase):
-                            kernel=kernel,
-                            kernel_cmdline=["console=ttyS0"],
-                            options=["-M", "virt", "-m", "1G",
--                                    "-initrd", img])
-+                                    "-initrd", img] + self.emulator_options)
-         self.emulator.login()
- 
- 
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcArmGlibc(AspnetcoreRuntimeBase, TestDotnetRuntimeArm):
++    config = TestDotnetRuntimeArm.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcArmMusl(AspnetcoreRuntimeBase, TestDotnetRuntimeArm):
++    config = TestDotnetRuntimeArm.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcAarch64Glibc(AspnetcoreRuntimeBase, TestDotnetRuntimeAarch64):
++    config = TestDotnetRuntimeAarch64.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcAarch64Musl(AspnetcoreRuntimeBase, TestDotnetRuntimeAarch64):
++    config = TestDotnetRuntimeAarch64.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcX8664Glibc(AspnetcoreRuntimeBase, TestDotnetRuntimeX8664):
++    config = TestDotnetRuntimeX8664.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcX8664Musl(AspnetcoreRuntimeBase, TestDotnetRuntimeX8664):
++    config = TestDotnetRuntimeX8664.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcRiscv64Glibc(AspnetcoreRuntimeBase, TestDotnetRuntimeRiscv64):
++    config = TestDotnetRuntimeRiscv64.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcRiscv64Musl(AspnetcoreRuntimeBase, TestDotnetRuntimeRiscv64):
++    config = TestDotnetRuntimeRiscv64.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcLoongarch64Glibc(AspnetcoreRuntimeBase, TestDotnetRuntimeLoongarch64):
++    config = TestDotnetRuntimeLoongarch64.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
++
++
++# gitlab-runner: large
++class TestAspnetcoreRuntimeSrcLoongarch64Musl(AspnetcoreRuntimeBase, TestDotnetRuntimeLoongarch64):
++    config = TestDotnetRuntimeLoongarch64.config + \
++        AspnetcoreRuntimeBase.config + \
++        """
++        BR2_TOOLCHAIN_BUILDROOT_MUSL=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        BR2_PACKAGE_ASPNETCORE_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_aspnetcore("11.0.1")
 -- 
 2.47.3
 
