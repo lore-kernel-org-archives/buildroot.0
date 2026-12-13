@@ -2,96 +2,94 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6312C606A31D
-	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 15:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC595606A329
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 16:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=bJnqFatE
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=jiaYzHlJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 396E160622;
-	Sun, 13 Dec 2026 15:59:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C16F160639;
+	Sun, 13 Dec 2026 16:57:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MWWiJCR9jeQD; Sun, 13 Dec 2026 15:59:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4871360609
+ id tLOsw1gm0Jzw; Sun, 13 Dec 2026 16:57:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BDDB96063F
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797177598;
-	b=B8qs5gy0a1LS5jcTxmLLbLs4tHBcMua8dhk9iJDqpdQ0nYnOQ4dk5FXUhjpXU5U+pVVc
-	 ohi19XCUBsA+QqmZcbg+WWMLEz7TR0+WvoNrgluGne4xmG/KoGyN3LLAr+UHF3gZnf4uT
-	 9ixDtj8rtpMJBfQjR0UihCGRTnmjhQiFGPFi3HSsbnj9/W+Dzy5F0bMjMA0Hkft9Or/3d
-	 im0srBNl394odE+MjqaErO/1aotA7PpDN3YXsWgdRsWxkbe282QVaapFoeVA8pFokuTtq
-	 K2mlA457fIFd5F8t5zLZveCHugk1omu2RJ9/2SI2l9/m3EYoxbDS0oiHPhcPWzyBZEA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797181075;
+	b=HST9LAU4nANb18O7RhXrGMYhM8V84148k3Dxkdb7oeNNkFwYrSm1SDcbA2C3yvAs9B8w
+	 /4If6+upFY0N461DvXJUbAIHAJWnIxjVaXSZ9CObMAwWICvKxiXZys4uOKvCizXyJIN4Z
+	 goErJupqoEHAacwZNUdBt11GvDifiCV26giGCHDDo1TLXIOvqkNJ9ZvHbMzqIdfXjA0DN
+	 dMQr13rtViCuhui5tt4eFvGaWSSjJb8TQVzR4TcG4XPYq0jNAPwiPyN9s+mDNO9uFuHdg
+	 p8k7Rsdfo7HVdHv/m44bW9HY9MFUm6oFWkVBODXGcDjGrOsF7dH7mgLOC+IN7P9cymA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797177598;
+	c=relaxed/relaxed; t=1797181075;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
-	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 Received:MIME-Version:Date:To:Cc:In-Reply-To:References:User-Agent:
+	 Message-ID:X-Sender:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
 	 Errors-To:Sender;
-	bh=nVKNAOMlc+JQ2+MRdozFQKnbI1zGzqFarUDYqFX1wUU=;
-	b=rg0mOuzC1A5jr7nodxK4xzNySBNVLpWipVJfrsc/68BcKfPlNAiSG7kUvnpDX+zH7uxc
-	 4DRp7GitPcXzBNzmc7MSFZO/c7/+gY7aXO9en2DPYJwN9McLPB8qsn2MpTZVrDd4QtDD8
-	 JbaEogYLX8+PA3HcLykz5kkd96CNtAStqPAmbDCQssqRvO6w4jluyYPMm8kZaT8rIvfeF
-	 oBnEW8XA/mnZZG3O8Ud1Xyle9Zn/nFA4TBC1CBKltOHLYPU9346t94Utk+Gtz+dQEy0yX
-	 vcPcKW+CyW1AnSjpPCPd4vGouY2qouTQ+/6PCI9aYhBI62nwYoag/SEzdA96uqpibnw==
+	bh=tXPhbokMWd3aHfY/WV1j0keqOufFBLtBeFxx9ZAVf2M=;
+	b=Fj5+T7tOSImsD5DXl0ygJXzvRjEv4F6yKJ/AKn545qVvtlxW5jOcGDlo89B2gLUGCURT
+	 tMz3y2lGdYUv3B4ggXB39ohZV3Y4V1/tcH0aqt+Kp6ZWNQELimytvcFJu8FNFN2jBdGGs
+	 2GdUGWz5PBnIjSDmTTrsj2llErsWL4Jr2u9Og/eEM8F6sfRMfJAqJLfOahSp34SEJM0CL
+	 PesO8zjkN5jdawxPSY6MHTpI++01VCk4PZofeLPh8nwzjNP2gWBEiPEzwqX9HI67Nldjx
+	 XOmTprn9Tk+2lCPMHCfKTk0M5vo0KHzcR/v3K3MI6dV4XzYEIOj9QrtgRchVQtJdY5w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797177598;
-	bh=nVKNAOMlc+JQ2+MRdozFQKnbI1zGzqFarUDYqFX1wUU=;
-	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
+	s=default; t=1797181075;
+	bh=tXPhbokMWd3aHfY/WV1j0keqOufFBLtBeFxx9ZAVf2M=;
+	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=bJnqFatEmidVIKixv+7+5p2fbU5ys+eukA0IMrjrEuoWTZ3+ZXwBztj3gPj7ClJUU
-	 zYQrdnXRHQ5r14v2HdMOMW7N05A2KK7quv5tWs1qMR8pdRWm3nnQiXgiM0zpVePjV6
-	 WJlt0+LOe6q3+0tKKq7oQcYbf3nys26AFF4AENDOOqFCIUJahQL2INr9OqTntqswwB
-	 90Ja32C/WnC6KQ9F6LtzEvGBInuwmOnBR4VAKVyq231xzZbP+qPAX71xpNiFXOepTP
-	 NAXRr0zFj8TEOcK2ljHYmow1G2zkgm+rVYsW4Xy58czGzIoMZ2w+n8dtEMmW82Mjls
-	 hEPFKDFxYfw2w==
+	b=jiaYzHlJJnkLknkGLfyLtAPbomwl+9jxjpR6AyPqKcivxclzYoyCSouO7qD3Bn1pp
+	 CRUTGMRfHt7dBRPkJJN+SurmWYDutxSGPT1PZ0P1NNk9kGtCOAeJH2TmQL0kub06SV
+	 Pz/QNNUpvufC8nMZvQZpOptvexzz6BIi+CcBEb9uGJjdmCTv6TPCFVDcm1MB3ewAST
+	 XyogDI6FHpy6IDk5zXSyHSzh1gjg2X9bCrbn+Uw7QXhQxtlYa45vEDs1XgUE9qEiVr
+	 WDxRSaN9ZqWDrRQYaD5R8sqnNueA2XKa0a0Tja9uQK+jVngr2WjIA3r4KA0mYB8rin
+	 rre5L0MWBhyTw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4871360609;
-	Sun, 13 Dec 2026 15:59:58 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 98F80372
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 15:59:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BDDB96063F;
+	Sun, 13 Dec 2026 16:57:55 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A2474364
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 16:57:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 8B39760609
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 15:59:56 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 9421240087
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 16:57:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ian6oq7KgG7O for <buildroot@buildroot.org>;
- Sun, 13 Dec 2026 15:59:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A1E4C605F9
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
- helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
-Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A1E4C605F9
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 15:59:55 +0000 (UTC)
-Received: from [192.168.178.20] (unknown [212.37.174.96])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 9EAAD2C85402;
- Sun, 13 Dec 2026 16:59:53 +0100 (CET)
-Message-ID: <8404609e-09b3-4503-8e0d-79c03a8d9f9a@bubu1.eu>
-Date: Sun, 13 Dec 2026 16:59:53 +0100
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bqpXYr-s1E8u for <buildroot@buildroot.org>;
+ Sun, 13 Dec 2026 16:57:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0301740070
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.27.42.4;
+ helo=smtp4-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
+Received: from smtp4-g21.free.fr (smtp4-g21.free.fr [212.27.42.4])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 0301740070
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 16:57:52 +0000 (UTC)
+Received: from webmail.free.fr (unknown [172.20.246.1])
+ (Authenticated sender: ju.o@free.fr)
+ by smtp4-g21.free.fr (Postfix) with ESMTPA id E352B19F576;
+ Sun, 13 Dec 2026 17:57:48 +0100 (CET)
+Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
+ (HTTP/1.0 POST); Sun, 13 Dec 2026 17:57:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Shubham Chakraborty <chakrabortyshubham66@gmail.com>,
- buildroot@buildroot.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20260810113154.1955756-1-chakrabortyshubham66@gmail.com>
- <20261019093840.104537-1-chakrabortyshubham66@gmail.com>
- <20261019093840.104537-3-chakrabortyshubham66@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261019093840.104537-3-chakrabortyshubham66@gmail.com>
-Subject: Re: [Buildroot] [PATCH v3 2/2] package/tcl: bump to version 9.0.3
+Date: Sun, 13 Dec 2026 17:57:48 +0100
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Cc: buildroot@buildroot.org
+In-Reply-To: <20261211095845.1368242-1-giulio.benetti@benettiengineering.com>
+References: <20261211095845.1368242-1-giulio.benetti@benettiengineering.com>
+User-Agent: Webmail Free/1.6.22
+Message-ID: <b389553061178263fc9d87a845a7695a@free.fr>
+X-Sender: ju.o@free.fr
+Subject: Re: [Buildroot] [PATCH] package/esp-hosted: bump to version
+ 2026-12-09
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -101,96 +99,28 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
-Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
+From: Julien Olivain via buildroot <buildroot@buildroot.org>
+Reply-To: Julien Olivain <ju.o@free.fr>
 Content-Transfer-Encoding: 7bit
 Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shubham,
-
-On 10/19/26 11:38, Shubham Chakraborty wrote:
-> Bump the version of tcl to 9.0.3. This is a major version upgrade
-> from 8.6 to 9.0 series.
-
-I've applied this now, thanks! I have some suggestions here for followups.
-
+On 11/12/2026 10:58, Giulio Benetti wrote:
+> This version adds a unified "hosted" transport driver, ESP32 boot and
+> OTA support, and reworks the SPI, SPI-HD, SDIO and USB transports.
+> The spi and sdio targets used by Buildroot are still available and
+> build the same esp32_spi and esp32_sdio modules.
 > 
-[...]
->   package/tcl/tcl.hash | 2 +-
->   package/tcl/tcl.mk   | 9 +++++++--
->   2 files changed, 8 insertions(+), 3 deletions(-)
-> 
-> diff --git a/package/tcl/tcl.hash b/package/tcl/tcl.hash
-> index d67a7c4e74..b5f401e83d 100644
-> --- a/package/tcl/tcl.hash
-> +++ b/package/tcl/tcl.hash
-> @@ -1,3 +1,3 @@
->   # Locally calculated
-> -sha256  861e159753f2e2fbd6ec1484103715b0be56be3357522b858d3cbb5f893ffef1  tcl8.6.15-src.tar.gz
-> +sha256  2537ba0c86112c8c953f7c09d33f134dd45c0fb3a71f2d7f7691fd301d2c33a6  tcl9.0.3-src.tar.gz
->   sha256  c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16  license.terms
+> Assisted-by: Claude Fable 5.2
+> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
-I noticed that there's more license files of bundled components that we 
-should list in TCL_LICENSE_FILES and hash file here.
-itcl, thread and tdbc each carry another (different) license.terms file 
-and they are all installed into the target.
-
-And libtommath/LICENSE is actually also used currently, but I suggest 
-using the copy packaged in buildroot below.
-
-
-> diff --git a/package/tcl/tcl.mk b/package/tcl/tcl.mk
-> index 0cd242a2e9..bb85f57c13 100644
-> --- a/package/tcl/tcl.mk
-> +++ b/package/tcl/tcl.mk
-> @@ -4,8 +4,8 @@
->   #
->   ################################################################################
->   
-> -TCL_VERSION_MAJOR = 8.6
-> -TCL_VERSION = $(TCL_VERSION_MAJOR).15
-> +TCL_VERSION_MAJOR = 9.0
-> +TCL_VERSION = $(TCL_VERSION_MAJOR).3
->   TCL_SOURCE = tcl$(TCL_VERSION)-src.tar.gz
->   TCL_SITE = http://downloads.sourceforge.net/project/tcl/Tcl/$(TCL_VERSION)
-
-You switched tcllib to https, can you do that here as well?
-
->   TCL_LICENSE = TCL
-> @@ -73,10 +73,15 @@ define TCL_REMOVE_EXTRA
->   endef
->   TCL_POST_INSTALL_TARGET_HOOKS += TCL_REMOVE_EXTRA
->   
-> +TCL_MAKE_OPTS = TCLSH="$(HOST_DIR)/bin/tclsh$(TCL_VERSION_MAJOR)"
-> +
->   TCL_DEPENDENCIES = $(if $(BR2_PACKAGE_SQLITE),sqlite) \
->   	$(if $(BR2_PACKAGE_MARIADB),mariadb) \
->   	$(if $(BR2_PACKAGE_POSTGRESQL),postgresql) \
-> +	host-tcl \
->   	zlib
->   
-> +HOST_TCL_DEPENDENCIES = host-zlib
-
-tcl 9.0 allows using a system libtommath dependency and actually 
-defaults to that if it's available.
-
-I think we should use that for both host and target tcl versions. For 
-the host version the libtommath package would need to gain a host 
-version first.
-
-> +
->   $(eval $(autotools-package))
->   $(eval $(host-autotools-package))
-
-Best,
-Marcus
+Applied to master, thanks.
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
