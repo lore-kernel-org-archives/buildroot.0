@@ -2,123 +2,138 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E7D606A31D
-	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 18:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4BA606A31D
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 18:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=NWD5EYQP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Q1dqY1fS
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=rMJCHQ/k;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DT9lhelJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2EEE94068D;
-	Sun, 13 Dec 2026 18:41:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 007BE4068B;
+	Sun, 13 Dec 2026 18:54:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zc1130XB-cyp; Sun, 13 Dec 2026 18:41:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 229434068F
+ id irQqV0_qNk4b; Sun, 13 Dec 2026 18:54:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 58ACD4062F
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797187291;
-	b=imt7ek+KjHXDCc24APp05Y/tnwrrGueYwVMQMreRePpM1A1xF5OlZpsh9QCMeYb19D6B
-	 nAmOwsWXUWa/0UvMCSMwN+uQF4Sb5JFv1Z2Z9sSAczgElwGJEoOU2xjGvNx8vNU3ujOb+
-	 kSWWxF+4iZqMBVhGkH1+BJjIpVOGBu4atz882tuDk7ruK+zHZ+DD4TEMVLhrhxMD2dQdW
-	 LOUA4NgLsMmJ84CxIzF1dpjkM7Pq3SO6st/tKiooIsqS70L7989jYMgN0SDFgKF2MU5or
-	 58MElJV4eEz3mMkMxjtgW4lOgsd8UO/JoG20Lnrxhmuguo+a3bfgVKG8w+agQbFM9IQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797188084;
+	b=NTbI8aMdv0bD/23dlx8zpfw8OpqOvXUdawqVO/Z3jLQ0oA27McCR9o7Tjcy0wUTdFVHY
+	 7koCi+sG64LdMpYEDSGgyv4oJKpjlrRX03mRuoJAGM+JMdgXANmQ9vW/hKKa74sImYIkK
+	 9Ch9fHn9/w0s6bJDBBOBPDR7MVhswNzpHy0Q2f2RoQwSD0H3PGb2x/XdYmT/STvWHrOZv
+	 68jT7ngs6i5g3bC85S54FezdR/gWKZwERpYXn76l+TnFyZtdzj8C/YjP5bzv6O97gCrpd
+	 +tqc65WxvzGCWjQR3YtwifSIj76R3zoSIvoYZH7fzRdCg2cZo1sFfCnDLQbYC0UAuzA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797187291;
+	c=relaxed/relaxed; t=1797188084;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=mr3WlUCcKKqW62MDaWxg7wR1vJg7EyCzoq/ZCHkD9Dg=;
-	b=kSwlZnAUazUNvyZGEHqC+4j3WLUpdccJgcpGdvu78cVRps7V33AG1PTEjQr1J/tXrL9F
-	 +F0CP0HVzCH3Li+EjRDVO24jqEwmbYzwrOvDAEJM+t00jmaA5kF5hvm+tCTdf5M/gTmxl
-	 V81KzA+l3tmR8ZageDLJhcurX5PiF8XijkkSZ/HYBVpzr8bA5jiJbI9D1y+pr0T9FYJ8H
-	 0y/igcrHEh/OlbYryvZKPIOIffjRz/5xJEWxfXNwLjpa4f1sWWTphWvKkC47jB4zXNOAF
-	 68oV9FGqivPosBqbm6d7cHpZW5M6uzUpFfPDd0LcKjj3uoTg/kjs8UJHyDZSNW5f8BQ==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Sp6h34ivGp1Q8I3JBIC9Bzd0YbuwRj+B9BcBNOmlmKg=;
+	b=dcZq4GcUfOsRwmH+QtmR0HoEt/n0SYfk7Kr4Kp+ROi2PTjn3rn0O2bhpzuTcJ+6bf/cj
+	 VJLrn2K9po80DvueRcjs/g/DKIq31pO782nl3wc45Mu6k9KvhcAX4qgqbuv2OfPX10y59
+	 mLEOBkPB4YmhLo/1e6+juBJRG/7zKtQ0zGwBG0RaUyz8xxI1rMdesWfzcjvsWJmcZXkMF
+	 wWdUrSgloKjQ7uM0QJ2SF0sByLJ3kiNWfqbSfF2sQrvl5BrOsR+1PemRgc1XOyBxqOzRG
+	 n4oqOq8eszUF8/ZcRCr+NY6TTjkUimwNSIYuob4KY+9tLI1BEiD1YnA7QGp6Z89sFsg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797187291;
-	bh=mr3WlUCcKKqW62MDaWxg7wR1vJg7EyCzoq/ZCHkD9Dg=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1797188084;
+	bh=Sp6h34ivGp1Q8I3JBIC9Bzd0YbuwRj+B9BcBNOmlmKg=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=NWD5EYQPH3xNSdxfNe81/gS8Lboj5QdO1Dd1pPsCWM1Igc6HcsW8tt2BvJ9q9SyR/
-	 uPXtL7jhvNJQUiZa/TltuSFPfSO89qMqVHI5tCLBD+iczjtd+T86ZwNPwfGdjrHwqA
-	 tZeZg/cHDFPCuTo2/wCCeG3Bc8BRmGZiox3AnbOxABGOc/2BjpLTRoyCFVScHzt24t
-	 RrKnnKCNma2tGB1OPRT2a67XcMqLv0Tn0bYzvoqyK7Oed1J+ioC8KfCzZhuDG4HeiX
-	 XRK/oBkOL9li619dyXqR01ab6Wz5xc94oZRI4AAWdKQnclkw57g+TQwD3fBWFB5C0e
-	 6AcIyXFI/ng8A==
+	b=rMJCHQ/kh8wOKgfqlKP+4h1vZ5pEC6lRdoptN82+j/7WF3kIjcnCFXZublat21azY
+	 5cMoZMzsMuorACzp6YiHTBCVzDoVrIcArmtHNv7zu/6oECBumwC76V5BtCLxe9SdAx
+	 xjDNRVOOvrZJ3DYeqbBWrmZ1ia8VCyqwYAKHFb3DFrG6l4cg2o6s9hevx0o0CTfKlY
+	 1aJiQRrtzZb3EkDxk3ZvhcQkWrXGh6FLmZta1e71fjqbO1luaFDC8GWWasEsyIfoih
+	 x2xd6rqTpLbZHbez1ko/h37A3XJ9cnfDYKuxACSNCLE1coiqc8OFO85DnNMwTRSeZ+
+	 X2f8vRjn8Vdbw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 229434068F;
-	Sun, 13 Dec 2026 18:41:31 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0274125E
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 18:41:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 58ACD4062F;
+	Sun, 13 Dec 2026 18:54:44 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A27E1364
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 18:54:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id F3B7E400C7
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 18:41:29 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 879E46063F
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 18:54:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u4XNN61ZRBfu for <buildroot@buildroot.org>;
- Sun, 13 Dec 2026 18:41:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org BCAF040087
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
- helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
- header.a=rsa-sha256 header.s=kas202611250045 header.b=Q1dqY1fS
-Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp2.osuosl.org (Postfix) with ESMTPS id BCAF040087
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 18:41:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
- s=kas202611250045; t=1797187286;
- bh=9nRr+3/+3DRzK7l7jJ6CJACpljNFPySW846muFYk/dc=;
- h=From:To:Subject:Date:From;
- b=Q1dqY1fSKjX4G8j7IdbR9RBJ/Vi8sulMcRh1GWsF8tDJwJfsYf0903qgvkpFWdx6B
- vhKykN51IOvjf9v8Rx671S4CDBmb7AbF4Q/YwbBiSgTgdxhVNx/xvOOKNH5fJwX0JO
- vlsX47K4c25yrHbgay/VJOLSLbO6C/fcyuD2hQPQyhlp3bYxffjM85Z1Qnc4/118Gr
- wJuSkUse29Ipam1icwjK2E7CV7DcrAWI4WAwv3ifgghZCvIFHRz/6Bn/6PnoWZ5Dc3
- oQDGjOjLpWFEPcDFJ2fSTi+XJ9oM2c6j9xyI+jGGjmzRqhRe75mbmV0ruRnQHZxMDM
- oj8fgw0SYx+Nw==
-X-KAS-Sym: v3:f51bdf72230551df:BIjV1PK02UsJ16/EaWVcsVgB6ae+yKGRrCcoVAlRZMxUJ
- GbpPfupoxEOidKcOAphjoj/vuaK9QMiRaRSWEkli7c2QyvFzBaMIcDE/N0zQQUhAfdrr8v0XAGY
- Z7y4y/if95zBmfkpgnQ95TQpxVl6qYU+bdQXi87Hh6BVMFnepdb/RcCy79ySQMlfkoS2GipGD8J
- ZVph4dX/zKzDut+FmsmMfIaKRB9CvBwG6Yepe82kMJWar58mH/ILizF69WGyqlSSmzLSFnwcCu2
- WmUSfrbZZ3cUsp6sToQw9+LeaQGoEiU4hSHZYJM8ZOAOuitb7CYqUd4zB5EP+5rvrMZ2tf2g==:
- htlKddxAzjCQphkUIxe+XOdujhFjvtSJDZ07V9KnxaTaZ1D7HfYIwtRrFx5R2v86HprmhfJgjSs
- ckPzzDLbYutbx3wBU7uYGMcjFa9n/Jdg1ATn0JS2YoJk4bGv8rvDaDc5U0EzZ4cjUhPzeFVg0uw
- SMGBjW53n7hy2XMKwQrwVJs/c+PsrY8/5S9keqptAANTsuN5P0OYyFTVXulRlAn/ZmQs5lCuEz0
- DraQHqeuuz6+BjDzmJr1ptZnFxY+cuioMqXpXPrdlMCPuM8hmtj/KekWXJwMxumwIKFsfUGdI1u
- QyoHI5SgQgyj66JM38IHq4Cwjr2YzMyTk3cOHcjr7QOyfL0oRR1qQi/elhG/uWwsPLAd5ymVcuE
- QQusK3cD3Ja8Q0QXWzWPCVmQgkrArmNGmKjdpR5XuiyqvVDueW11+OHh0v6E9s1YF4vTrU8J1Qs
- iFpHDt9EoTL9OqrRPLbtT4fKaO0sEY5NWjqJGa9jM4wasCaW6MSnz1rbpGwQFJNlFtT97XsWnAd
- Z+xrKgwFVe0ZyaAmt4k5NAsioRl4Uew9VY12ziVGEUP1Mw7Hwsi6Xcox3ifotUCPTgVQKztA67Z
- 2GDq3Q==
-Received: from fli4l.lan.fli4l (p5b3a086d.dip0.t-ipconnect.de [91.58.8.109])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id 74556A4C382B
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 19:41:26 +0100 (CET)
-Received: from bruckner.lan.fli4l ([192.168.1.1]:46214)
- by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xcoVi-000000001na-0NLE
- for buildroot@buildroot.org; Sun, 13 Dec 2026 19:41:26 +0100
-From: Bernd Kuhls <bernd@kuhls.net>
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TK3h9IvKy5GP for <buildroot@buildroot.org>;
+ Sun, 13 Dec 2026 18:54:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E62DD605E6
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::836"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::836; helo=mail-qt1-x836.google.com;
+ envelope-from=eagle.alexander923@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=DT9lhelJ
+Received: from mail-qt1-x836.google.com (mail-qt1-x836.google.com
+ [IPv6:2607:f8b0:4864:20::836])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E62DD605E6
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 18:54:40 +0000 (UTC)
+Received: by mail-qt1-x836.google.com with SMTP id
+ d75a77b69052e-55eb0cae896so8741251cf.3
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 10:54:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797188079; x=1797792879; darn=buildroot.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=NsJPOOkY5uLi4snZeZs5VW5whzxj7jAcIy4qSNL2QXc=;
+ b=DT9lhelJGsFL4kloFqpcmpcu6WFl28L5UsIZHlnD6kkEL29t67xx/AuAYJ/hwo+8wZ
+ hNkkL7EDqQNYAgxTU3tmfH207pn3dOky6/j/2scvWN0kTGuVBH/B9/Xb/oPgwUO4lVye
+ VsOleSlrbXx1xO8OEyuNcEvINsdgVYrlrv2OP/riJCSkfTLwvkgh2aGYEnocivFwwlgj
+ fLI+8trbod9sZHUsguiQW86b6xmLElu1s+YDkEQRkSoyO44Eri3VfGea8X24B49JQl0O
+ pjbZAUSRi/Hwm5PcXrWnH1/3vV6Ht7lWBWcxF8Hra0WP+dVDCsCjBsTjLD44novzgbt1
+ TaGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797188079; x=1797792879;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=NsJPOOkY5uLi4snZeZs5VW5whzxj7jAcIy4qSNL2QXc=;
+ b=0g07MqENthmRS9dX2IRUJ5Rf+OmD7ot0aytWFNkEXF6ycu/w76ThuMkfp+r+Z9h8a3
+ BARcBuhBV+ynr0xaKQ20KsGbEpGbRRQMuy5lW5lq53Tcu1A0g4zRSmRGPucXWmU7jUWz
+ /WBsv2aHujNL5NENOlx1WKnARxUvsBwDTF7oNCGRc5B6CcKhZlFQ5XspCz+xCBposXDa
+ 3UxORPREgRLVo1AuThnmvT5nGLleIvYSQOpFmW370ggT9Maqi6NiYQ/d8mqrjylu4xNS
+ B6KXg276jfjUlywT6k5GLKFxHG+d3kwBdu6UT1wv3YgCRdDjoajBZ0C+hMYqm7Yson9w
+ 48VQ==
+X-Gm-Message-State: APuU4Z8lj7DY6IG3qWa/tv4EBAEqGuhTHsS1YUzSttoxI75M5NduZOie
+ JluJ6Unoq+hJHn/c8aiXLPFQzievoSH8MM+mDbOtbNnoBne57iC6AkjUYStzCg==
+X-Gm-Gg: AZFdTZcg7IjbeXUz3kxh0gxA4k3742eghWZR5cJ3CjIfGQgRI17UPkJL2DcavT4gbiy
+ NxBWDJdBSkxJyL6zP2rHRBoAZoJuKaBsdIv67tBMFChNceSWgGZutFitJZ9lbcmVOTExecqAukl
+ 0TegsUa1vBu4qaFuvGcDv8oxrpanZ1cgOHmILC2pGbTQi7A+zfSe8fsLTkbAKueKyBJztzbSwMP
+ nSzo2nZ8jhTfuKq0bGStsKpdSbdBIVx+NNiRa7h/QOIPn1ZaNcWxjIn8n0h2HAf7aOPfyGM3ir4
+ yVGcd98ElqhJzlT5+HnTgrq91VIdZ7Y+aZRw/S0h9BxsTQzlzWYALqVbhwPa8NK/8HIs8leypqL
+ LH9yQGZfVmB8JW3VnDPLAWVKJIEQxiuSFyejymYYqhKQhcp+t4WwAuTqaWbCk0jWt7w3a4KnXPe
+ 2NFNs+rQM8UNiijFfQJ+2doFJmYGEPcYId+fnWqupwd3ULDSluTB6ixc++W/ljqDiMreKn9556Z
+ 5fjAnTEKSG4uctmatrfeE3Cc/FN8MvcbsG0ib2k9/g1qtYsJGylpPzMtCBp+x5SIo5hM+EhM1t3
+ eAPyTvPj0DTIaNs0Z7oMltZ8y4bix150tYE=
+X-Received: by 2002:a05:622a:164f:b0:532:d202:3280 with SMTP id
+ d75a77b69052e-55eab58c3ffmr83154411cf.17.1797188079515; 
+ Sun, 13 Dec 2026 10:54:39 -0800 (PST)
+Received: from gentoo ([95.161.223.236]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-92407c28d97sm18444496d6.29.2026.12.13.10.54.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 13 Dec 2026 10:54:39 -0800 (PST)
+From: Alexander Shiyan <eagle.alexander923@gmail.com>
 To: buildroot@buildroot.org
-Date: Sun, 13 Dec 2026 19:41:26 +0100
-Message-ID: <20261213184126.3652833-1-bernd@kuhls.net>
-X-Mailer: git-send-email 2.53.0
+Cc: Alexander Shiyan <eagle.alexander923@gmail.com>
+Date: Sun, 13 Dec 2026 21:54:27 +0300
+Message-ID: <20261213185427.3241073-1-eagle.alexander923@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: --
-Subject: [Buildroot] [PATCH 1/1] package/tvheadend: bump version to git
- ce500649c6
+Subject: [Buildroot] [PATCH] boot/barebox: bump version to 2026.11.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,156 +146,124 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Removed patch which is included in this release.
+Release announcement:
+https://lists.infradead.org/pipermail/barebox/2026-November/058143.html
 
-Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+Besides the version and its hashes, the way the architecture name is
+passed to barebox is updated. Buildroot still translates two names the
+way barebox expected them years ago:
+
+ - arm64 was mapped to ARCH=arm, because barebox kept both instruction
+   sets in arch/arm. barebox accepts ARCH=arm64 since v2020.05.0, and
+   since v2026.08.0 ARCH=arm for a 64-bit build only produces a
+   deprecation warning, which becomes an error with a clang toolchain.
+
+ - powerpc was mapped to ARCH=ppc, because the directory was once called
+   arch/ppc. It was renamed to arch/powerpc in v2020.06.0 and ppc is
+   kept only as a backwards compatibility alias.
+
+Both translations produce byte-identical images to the names they map to
+(verified by building p2020rdb_defconfig and multi_v8_defconfig with both
+spellings), so pass the canonical names and keep a special case only for
+x86, where the kernel-style i386/x86_64 names need to become x86.
+
+The rest of the integration is unchanged in the new release:
+
+ - barebox-flash-images and barebox-flash-image are still produced, so
+   the default image installation path keeps working;
+ - scripts/bareboxenv is still built unconditionally and
+   CONFIG_BAREBOXENV_TARGET still gates bareboxenv-target;
+ - CONFIG_DEFAULT_ENVIRONMENT and CONFIG_DEFAULT_ENVIRONMENT_PATH are
+   unchanged, so the custom environment support keeps working.
+
+Note that barebox merged socfpga-xload-2_defconfig into
+socfpga-xload_defconfig in 2024, so a configuration pairing
+BR2_TARGET_BAREBOX_AUX with BR2_TARGET_BAREBOX_AUX_BOARD_DEFCONFIG =
+"socfpga-xload-2" has to switch to "socfpga-xload" when using the latest
+version. The only in-tree user of that defconfig,
+terasic_de10nano_cyclone5_defconfig, pins an older release and is
+unaffected.
+
+Custom versions older than v2020.05.0 do not understand ARCH=arm64, but
+they cannot be built with a current toolchain anyway.
+
+Signed-off-by: Alexander Shiyan <eagle.alexander923@gmail.com>
 ---
-Gitlab pipelines passed:
-https://gitlab.com/bkuhls/buildroot/-/commits/094d7a5b0cf0ac37dde79f0562a2f0f8ce98c0da
+ boot/barebox/Config.in    |  4 ++--
+ boot/barebox/barebox.hash |  6 +++---
+ boot/barebox/barebox.mk   | 10 +++-------
+ 3 files changed, 8 insertions(+), 12 deletions(-)
 
- ...se-the-new-lavc-supported-config-API.patch | 99 -------------------
- package/tvheadend/tvheadend.hash              |  2 +-
- package/tvheadend/tvheadend.mk                |  2 +-
- 3 files changed, 2 insertions(+), 101 deletions(-)
- delete mode 100644 package/tvheadend/0002-transcoding-use-the-new-lavc-supported-config-API.patch
-
-diff --git a/package/tvheadend/0002-transcoding-use-the-new-lavc-supported-config-API.patch b/package/tvheadend/0002-transcoding-use-the-new-lavc-supported-config-API.patch
-deleted file mode 100644
-index 41e8c29e07..0000000000
---- a/package/tvheadend/0002-transcoding-use-the-new-lavc-supported-config-API.patch
-+++ /dev/null
-@@ -1,99 +0,0 @@
--From 2f97e414ebb8469183066350e4d39cd52c38a01c Mon Sep 17 00:00:00 2001
--From: Rudi Heitbaum <rudi@heitbaum.com>
--Date: Tue, 18 Aug 2026 13:55:27 +1000
--Subject: [PATCH] transcoding: use the new lavc supported-config API
--
--libavcodec 63 (FFmpeg 9.0) removed the AVCodec configuration arrays
--pix_fmts, sample_fmts, supported_samplerates and ch_layouts, so the
--codec profile defaults no longer compile:
--
--  src/transcoding/codec/codec.c:122:31: error: AVCodec has no member named pix_fmts
--  src/transcoding/codec/codec.c:134:34: error: AVCodec has no member named sample_fmts
--  src/transcoding/codec/codec.c:137:35: error: AVCodec has no member named supported_samplerates
--  src/transcoding/codec/codec.c:143:38: error: AVCodec has no member named ch_layouts
--
--avcodec_get_supported_config(), added in libavcodec 61.13.100 (FFmpeg
--7.1) when those fields were deprecated, is the replacement. It hands
--back the same arrays with the same config-specific terminators, or NULL
--when the codec accepts every value, so the callers that walk them are
--unchanged - including the supported_samplerates NULL case that falls
--back to default_sample_rates.
--
--Use it wherever it is available and keep the direct field access for
--older libavcodec.
--
--Upstream: https://github.com/tvheadend/tvheadend/pull/2224
--
--Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
-----
-- src/transcoding/codec/codec.c | 34 +++++++++++++++++++++++++++++++++-
-- 1 file changed, 33 insertions(+), 1 deletion(-)
--
--diff --git a/src/transcoding/codec/codec.c b/src/transcoding/codec/codec.c
--index 6e5d1e3e7..2706df733 100644
----- a/src/transcoding/codec/codec.c
--+++ b/src/transcoding/codec/codec.c
--@@ -115,11 +115,30 @@ codec_get_title(const AVCodec *self)
-- 
-- /* TVHCodec ================================================================= */
-- 
--+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
--+static const void *
--+tvh_codec_supported_config(const AVCodec *codec, enum AVCodecConfig config)
--+{
--+    const void *configs = NULL;
--+
--+    if (avcodec_get_supported_config(NULL, codec, config, 0, &configs, NULL)) {
--+        return NULL;
--+    }
--+    return configs;
--+}
--+#endif
--+
--+
-- static void
-- tvh_codec_video_init(TVHVideoCodec *self, const AVCodec *codec)
-- {
--     if (!self->pix_fmts) {
--+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
--+        self->pix_fmts =
--+            tvh_codec_supported_config(codec, AV_CODEC_CONFIG_PIX_FORMAT);
--+#else
--         self->pix_fmts = codec->pix_fmts;
--+#endif
--     }
-- }
-- 
--@@ -131,15 +150,28 @@ tvh_codec_audio_init(TVHAudioCodec *self, const AVCodec *codec)
--     };
-- 
--     if (!self->sample_fmts) {
--+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
--+        self->sample_fmts =
--+            tvh_codec_supported_config(codec, AV_CODEC_CONFIG_SAMPLE_FORMAT);
--+#else
--         self->sample_fmts = codec->sample_fmts;
--+#endif
--     }
--     if (!self->sample_rates) {
--+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
--+        self->sample_rates =
--+            tvh_codec_supported_config(codec, AV_CODEC_CONFIG_SAMPLE_RATE);
--+#else
--         self->sample_rates = codec->supported_samplerates;
--+#endif
--         if (!self->sample_rates)
--             self->sample_rates = default_sample_rates;
--     }
--     if (!self->channel_layouts) {
---#if LIBAVCODEC_VERSION_MAJOR > 59
--+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
--+        self->channel_layouts =
--+            tvh_codec_supported_config(codec, AV_CODEC_CONFIG_CHANNEL_LAYOUT);
--+#elif LIBAVCODEC_VERSION_MAJOR > 59
--         self->channel_layouts = codec->ch_layouts;
-- #else
--         self->channel_layouts = codec->channel_layouts;
---- 
--2.47.3
--
-diff --git a/package/tvheadend/tvheadend.hash b/package/tvheadend/tvheadend.hash
-index 6576b4f1d4..d73c478106 100644
---- a/package/tvheadend/tvheadend.hash
-+++ b/package/tvheadend/tvheadend.hash
-@@ -1,3 +1,3 @@
- # Locally computed
--sha256  7d871f5139c9e0394a304ae8e8c118343d99abd26392ccc73b6e0c9e134762b4  tvheadend-51ec612fa22c4c78b4697e4c262c943da9cbd6cc.tar.gz
-+sha256  6158e9e9696aae576d883896689f1b2f09f7587b4b365c9b2b044e37a833f8d5  tvheadend-ce500649c6b57b2e3a17eac0094e7a9723cb2a48.tar.gz
- sha256  bd98338d78a253979b9b3040de83c8a6546de499c9a648b8d2d6dedb891c3605  LICENSE.md
-diff --git a/package/tvheadend/tvheadend.mk b/package/tvheadend/tvheadend.mk
-index a0ffd89f5a..ed6deed128 100644
---- a/package/tvheadend/tvheadend.mk
-+++ b/package/tvheadend/tvheadend.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
+diff --git a/boot/barebox/Config.in b/boot/barebox/Config.in
+index 6ee97ffe02..a843914bcd 100644
+--- a/boot/barebox/Config.in
++++ b/boot/barebox/Config.in
+@@ -12,7 +12,7 @@ choice
+ 	  Select the specific Barebox version you want to use
  
--TVHEADEND_VERSION = 51ec612fa22c4c78b4697e4c262c943da9cbd6cc
-+TVHEADEND_VERSION = ce500649c6b57b2e3a17eac0094e7a9723cb2a48
- TVHEADEND_SITE = $(call github,tvheadend,tvheadend,$(TVHEADEND_VERSION))
- TVHEADEND_LICENSE = GPL-3.0+
- TVHEADEND_LICENSE_FILES = LICENSE.md
+ config BR2_TARGET_BAREBOX_LATEST_VERSION
+-	bool "2022.12.0"
++	bool "2026.11.0"
+ 
+ config BR2_TARGET_BAREBOX_CUSTOM_VERSION
+ 	bool "Custom version"
+@@ -40,7 +40,7 @@ endif
+ 
+ config BR2_TARGET_BAREBOX_VERSION
+ 	string
+-	default "2022.12.0"	if BR2_TARGET_BAREBOX_LATEST_VERSION
++	default "2026.11.0"	if BR2_TARGET_BAREBOX_LATEST_VERSION
+ 	default BR2_TARGET_BAREBOX_CUSTOM_VERSION_VALUE if BR2_TARGET_BAREBOX_CUSTOM_VERSION
+ 	default "custom"	if BR2_TARGET_BAREBOX_CUSTOM_TARBALL
+ 	default BR2_TARGET_BAREBOX_CUSTOM_GIT_VERSION if BR2_TARGET_BAREBOX_CUSTOM_GIT
+diff --git a/boot/barebox/barebox.hash b/boot/barebox/barebox.hash
+index 161fc43d43..dd6de83eb1 100644
+--- a/boot/barebox/barebox.hash
++++ b/boot/barebox/barebox.hash
+@@ -1,8 +1,8 @@
+-# From https://www.barebox.org/download/barebox-2022.12.0.tar.bz2.md5
+-md5  e4bf25cbf1e0b0c9a67ee56214617b9c  barebox-2022.12.0.tar.bz2
++# From https://www.barebox.org/download/barebox-2026.11.0.tar.bz2.md5
++md5  4dc92c940ccc87e92b5b0a1f8af680ed  barebox-2026.11.0.tar.bz2
+ 
+ # Locally calculated
+-sha256  9f570d4ae089560bd6c17b2b7d21cdb6557ecb00612c77ecee72ac47575a6b74  barebox-2022.12.0.tar.bz2
++sha256  81e10862fd4178aa10d8704e98f023c47ed7d1597f15e31d04e369599e1bd160  barebox-2026.11.0.tar.bz2
+ 
+ # License files, locally computed
+ sha256  ab1122aa9f9073ad1ec824edcd970b16a6a7881a34a18fd56c080debb2dca5d4  COPYING
+diff --git a/boot/barebox/barebox.mk b/boot/barebox/barebox.mk
+index cbd6f9313c..d05d4a0c39 100644
+--- a/boot/barebox/barebox.mk
++++ b/boot/barebox/barebox.mk
+@@ -65,14 +65,10 @@ ifneq ($$(BR2_TARGET_$(1)_BAREBOXENV),y)
+ $(1)_INSTALL_TARGET = NO
+ endif
+ 
+-ifeq ($$(NORMALIZED_ARCH),i386)
++# barebox uses the single name x86 for both 32-bit and 64-bit builds;
++# all the other architecture names match NORMALIZED_ARCH as-is.
++ifneq ($$(filter $$(NORMALIZED_ARCH),i386 x86_64),)
+ $(1)_ARCH = x86
+-else ifeq ($$(NORMALIZED_ARCH),x86_64)
+-$(1)_ARCH = x86
+-else ifeq ($$(NORMALIZED_ARCH),powerpc)
+-$(1)_ARCH = ppc
+-else ifeq ($$(NORMALIZED_ARCH),arm64)
+-$(1)_ARCH = arm
+ else
+ $(1)_ARCH = $$(NORMALIZED_ARCH)
+ endif
 -- 
-2.53.0
+2.56.1
 
 _______________________________________________
 buildroot mailing list
