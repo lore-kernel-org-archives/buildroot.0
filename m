@@ -1,261 +1,139 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC52606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 12 Dec 2026 21:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7FB606A31D
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 04:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ebqPgNEA
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=CF/SPxYj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvjjRz9v
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B2A4360634;
-	Sat, 12 Dec 2026 21:05:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 999C040742;
+	Sun, 13 Dec 2026 04:28:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UKswYawSsrEe; Sat, 12 Dec 2026 21:05:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B0F946069F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797109529;
-	b=prNbYRAKDMTCIPOpLi6eR5xBbfHM4uf5d4VJ55KS6k3Mh81Nml82TbsGm+fQed7Ugt54
-	 fdhOlPPte0VGe4Q1oonfmTK8EkhmbXj9pQCfUmi3PELsOVyGU93QpHrCfgh5oIOHqNFye
-	 AinxloYNSEhcxrG8D/P8Dy8UPp6bJeifhcNoiJf8im9B0SUq4Am9cQWm1oBuYxFYr5b8K
-	 ZQkh3TNxPUU44SveHbzWrbvTpVp1IHP+LkBHH1JXiHpnf952adSI4jTghZOCuT7V0Dy05
-	 VLg2VROh8Bxr++UbPSHO3fS2lDjML6mZjKbO2MWcYCLk9dQaHKEm6xSkNctEqECM21w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XhqDA68PKtqq; Sun, 13 Dec 2026 04:28:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5E9EA40631
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797136096;
+	b=IYTyR8VCjVfB77yS1kM+hzw3EmQrEdY/F4H2mlmdzhr2wYsaIipyr2DxL6J25v1DtdT+
+	 hXxsNF8ZFM3jXvw8cpHK2vdUIDtdZWbkStiilBIG+GlMsLbBgCh/n2FVWEmmtTVfFx1h8
+	 r3dLUzgW/Q8EveWfk2lD7zymfcP1N1K5NNfazVHSsDLF7CVm3/irALsWlQ4WLK7a6oncd
+	 KTMC44WGpm4WAG/Eu/RMXF4dyUmvDObD2VQeLfBSJS4U7J3+UZTeCo7BlVm0Q1Vl8Jbbz
+	 s+zkCTCiOjCcQNaoPjXFxpcU6EAg65nalSIMrrrCHl62nvt8aGi+nQCQFY2uNsytlIQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797109529;
+	c=relaxed/relaxed; t=1797136096;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM2-Signature:Message-Instance:X-UI-Sender-Class:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
-	 Content-Language:Autocrypt:In-Reply-To:X-Provags-ID:UI-OutboundReport:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Content-Transfer-Encoding:Content-Type:Errors-To:Sender;
-	bh=YKlhcYcSlE1lYjv81mTCOxrXEsrRk0BEac7KHDwtHCM=;
-	b=E88b+1hsI3fNhkBzlBEiVtcx6dcozZF5lPRZWYLaXtqwwDtpw4hriz4gbPZFijP0yLqG
-	 aBP3HIxEhP0lbYLBAyUcL7FuOhITqZEsjUo+NKTD9F2r/HHkrLda6yFadaqg3HFKDhVWw
-	 ye0n6AnJz4ydlfemN42kFnINBI/wLt7jMd3ARjvRupDNlJhpnFJTJOGtNvTmqOdd6xBUB
-	 PVyKO04QAxY5cvCPoWaZe7FrvzpER5LhFuDahlPWzAwAj7+jNg1DBBI9Ye3aUTL8hshwz
-	 qKQCvl/HsD/sAB3ROPGlmYWYmsYRc546GKH4HnqRzveCKzJPGiT4fCVNyZRFi1lh62A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Message-ID:MIME-Version:To:From:Date:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=o8wVCUH5na+t5LGTEAfwQJKDd1R/Whju6Shi/fiehnY=;
+	b=inKC8tNPyBsrV2bPR5xtKyI6zJNvWiJKLquG535gFRXiaH0Lie8qj0R43vUvWBJXPyYO
+	 MMQtqxnEwnFDnMNsomxZihNRvZ5TSJ5CfeYydqju52ZCElU3D3eY9RFwYKDCIjCjxZ0og
+	 6fYt+8CaYx6GBpJWeYc4PSXlEiF9kkgPZTSjPKvpu0OqQ+gW2PtHg6RFok1f+AQm+sBoG
+	 YtT5IDfaumoBkvOFc6XH+bTa7PkcWR+pJ/XV9cw7Vj3MP8ckg4/mVYAlPcLn2eI+2eDqD
+	 e9IF3LfrIwbYrzmvvxLVdwN+8r8qX2BczEq2e4k5uaLqh+Lj4mKTYeIhgggNqi8mDGw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797109529;
-	bh=YKlhcYcSlE1lYjv81mTCOxrXEsrRk0BEac7KHDwtHCM=;
-	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=ebqPgNEAEm30lImgA7Vl7wfvgrxhzw8IbnyU8l4u77aeXe6VDCSY9m9vU3LdKQbg6
-	 xXEHyBV2fJqOwrJkvpxGNb6tTtoUgD07XPHCyVSka4hq/OK1UtXiVn7K6KBEL//fop
-	 Zee3G6VnDjWM3KfbPo9i84djDcVkl3LGkBF6v372lt+NSlMylwbMjNqNmM6ftVLPFE
-	 p6EXgM3yHU3RIDRcla2LdSFwDijLhcvpDwUqAwMXms61lRLWWQp8kJG9d+TnxvSrvo
-	 yY4RyDd3X8xQGRBCgZxHuJemkEWDGv81keMgJQZGHGUY0hTVE3RTCMPXqe8Qa+tSit
-	 pXnaagT0PH4wg==
+	s=default; t=1797136096;
+	bh=o8wVCUH5na+t5LGTEAfwQJKDd1R/Whju6Shi/fiehnY=;
+	h=To:From:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=CF/SPxYj9oFgkOgpFXorUT4Lh+fAas2VT9ESXvvjFK7H4VR+NE0biIKHXZC5Jg9KF
+	 J/IKxTIEAn0TbdMjLYewm+rxtfg0lTmMGKrKdH3vRvGzlqobJlBq33AYphMb251aHg
+	 pYDmvzOQEx3s9RmsfYKdSHgkf5I3VsnJay3Rgm+qeX1cXsUbqPA/jfPsHRxZnhIokV
+	 qznAtp7XM7y1L/fLlWKYH7CU6fG9RebesS9zXR58LPsyca2aSCwn3dwCMvi4VsiPmK
+	 lLQ5P9zk1fx4Rw27e5ZdziL5TX+tS8vXsfGyXRQp9myqdtLiEnMJi0B2hPKf/Y4b87
+	 xTiGDFLJ+S/vA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B0F946069F;
-	Sat, 12 Dec 2026 21:05:29 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id EE7A625E
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 21:05:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5E9EA40631;
+	Sun, 13 Dec 2026 04:28:16 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9F1492DF
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 04:28:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CF28C8120B
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 21:05:27 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 90BBD80CDF
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 04:28:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iQKlAtj4fHpv for <buildroot@buildroot.org>;
- Sat, 12 Dec 2026 21:05:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 867E5811FE
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.17.22;
- helo=mout.gmx.net; envelope-from=fiona.klute@gmx.de; receiver=<UNKNOWN> 
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 867E5811FE
- for <buildroot@buildroot.org>; Sat, 12 Dec 2026 21:05:24 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1797109522; mf=PGZpb25hLmtsdXRlQGdteC5kZT4=;
- rt=PGJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnPg==; d=gmx.de;
- s=s31663417:rsa-sha256:LeLpiUm5vFS7CnOYoQGYP0BV2bJa
- DhJ82ViwqqgQxCZQr1pXmvLyhZXiDHDPYctv9p60yM6fy1vxGUDmsuLATxyEUqWpzAPbOF/VHLy
- uW2Pqevnvu/1HtvEnNJnHv/GtKMLNj4bSArzGMM5XPmHTGuw5yKbkmNkp7JRFUQPGbo8910sKek
- qtxMN9+STjLQlz6CQ1e4dlAJsicIcpkeRmJuCIkjuqP147YXXT+t9xAIDDvrKkgoG0qMJIw8Pqx
- B2UH2KMWDOxSW7JoSn+323rNLDmPYaUf6W5pEFnNZmcsjJlhWORAU7QtFfyYucc4KEwKu9dBvlk
- 8noM6MvsGeW+HA==;
-Message-Instance: m=1; h=sha256: RZM4mI+809vHpyRZ9lV0N0NBybynAQNvwoxPMmUepPQ=:
- 2cOTOOXVGgp4CwEl1DitCUlHHUxFvjTdDnd7TkCMuSU=, sha512:
- Hl4Hfw/kS5QBYOJowYkfcgvjZXPE378qza6Yr/GDhJSFOSf9d4fLBhMfIs57MDLQWadEzz4gCyRJEEbycZZhWQ==:
- I5rwp43IOGmQ0iuW+ouaih+Ze7gDcpX2zmc6oU4LU5G68mZUtb786Gd3axqO6wE9wvWdUlIyv2w9Mnb5heYdHw==;
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mk0JM-1yI7dQ0iSm-00kOqa; Sat, 12
- Dec 2026 22:05:20 +0100
-Message-ID: <89927f38-f5dc-40cc-a77b-770862785a2d@gmx.de>
-Date: Sat, 12 Dec 2026 22:05:18 +0100
+ id UofzOcqhlz5g for <buildroot@buildroot.org>;
+ Sun, 13 Dec 2026 04:28:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BC8E580C95
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::333"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ envelope-from=buildroot.notifications@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=rvjjRz9v
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id BC8E580C95
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 04:28:12 +0000 (UTC)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bc36889656so5667785e9.0
+ for <buildroot@buildroot.org>; Sat, 12 Dec 2026 20:28:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797136091; x=1797740891; darn=buildroot.org;
+ h=date:from:to:subject:content-transfer-encoding:mime-version
+ :content-type:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=BEfxh2lOaCGeQk8YMKgrI+OtOWQqgqSBru44B1OLRAE=;
+ b=rvjjRz9vEPfhGewJ750dee6UHcbSVeIdMZ/HkTZMrDuUBb/4Y9cMgx3Jd2tsWAA4X4
+ HCSgdXfnUaUy3Fx31yBLoMLINApXeRgUr5NEXkG3JJvxBIgAdn3k3wX2BPGkeh8d8/EJ
+ Vge4TwZ+w+x2a4nlxEVG6pA0j0kcpc0BW8eL+iwNOeEMsN/bzYJqheoX2X0YvP+LiruR
+ q1dL6dhbnuu9qDYW8Uq04GhM+1EQa6o1hrew3d4yxuApR6oYRU9I1CZVWm2lQpJdNdF2
+ VJf+8PSBv22wBu/kEkgsB9WhbWCqRlofQeOKUmBAx+EhdvNhCW9xfyd3B+dLI42LtwZy
+ RW3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797136091; x=1797740891;
+ h=date:from:to:subject:content-transfer-encoding:mime-version
+ :content-type:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=BEfxh2lOaCGeQk8YMKgrI+OtOWQqgqSBru44B1OLRAE=;
+ b=eQ1p3Ch2HocKPNc2IuA3PtbPEAx4dUkfgkhikOunRaagFkybg9/74R268pmKx7hgv8
+ ZkMlynGEAeZMMlWj561ahvKAwWhxU9MW3UqXSNr8hMaI6xBbsc0mD4SNht/hBEXBRZ2P
+ ZYolMPU27TtON1FViRqJ8S75dxLAuUUm5QBrW/aBmite/G1BB4hW7RUU3lz1WF3iHIqZ
+ Pb6rAk8STjDhWB8hGj+dJAi2UM98TiGn6+iQpHL+JAzWRxC2IyXG1xmzUIiCH2SlPnwu
+ wqOPbbM6sFUh9fvX08q+DKNp8zQ3JsIPZjk9Ooy0eVzjTb7UlzrDxv0yDgLbjzhoB2Uf
+ 8rsw==
+X-Gm-Message-State: APuU4Z9JxGYoAEmVjem6R2C4U10mE4PFkkpt8Yv9Lk/1X6jxxfGxZ5OA
+ ljsWoGEVRJjCM6bSRKKHeSIj5jn6PXh9JRL3XPTB0TFX2C3vKyfsFxDJVhMPT4qT
+X-Gm-Gg: AZFdTZedFf7l1JMSM2EXZpBDsp3Dm4/3fV+K+UNyakRJiH8s0CLVe9DZsbcLE5hlOKA
+ YpRWzhZ0R3TC9Re2WaSSkjpc0PM/bFxqQgNH8xPvZRih90rnpM+X8wvUzwF+ntzKk8gTBw02Qqe
+ 0agjQB8WjF1PMDbihCgGL7YMJ5YDfJop0ZDsK/ldyIGg7onh2+IiRzFuptvcEqJOz/yTxaYEr8L
+ kkjg7Ercek1PVENiY83dK0B2xauEyv6S8tePDWmxokMigCcap4rL3DZNfpdD/zW1jemUWhIuE5G
+ HZEy6xCbRJoPtPqHNlqFeC6XDP4qDDV4IYk3ovM8DVjAayrQXLga55nqEIUtoj5lo5Hcyaxck4H
+ Tps7hsBqNuEhMZXct/lS+SMTM9o5mZ9imEH6sVdA8sfVgkELhNRFybppP45XmdfdcaDYTbL0odQ
+ LJsZxn1LpCsNSOmvk+Fm6UYc0PgLs3Qe0uQK5rOFKEi9nUUK55QQ2G7trEKiAWy7Ig1aV/MoRYO
+ IRyx8DRHHn+QS9yNTvp/9v25KBCdUC+Q4qOz1PpvLaT3USRCgyEQafV47cDrRnwqL0VMzjeaboc
+ thL6Ko/sA7xTZEcvVFttWez01FAiATSTnw==
+X-Received: by 2002:a05:600c:46c4:b0:4bb:a5e1:7497 with SMTP id
+ 5b1f17b1804b1-4bc368d7003mr39811435e9.32.1797136090500; 
+ Sat, 12 Dec 2026 20:28:10 -0800 (PST)
+Received: from [138.201.205.61] ([2a01:4f8:173:1526::2])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc906765b3sm30372535e9.3.2026.12.12.20.28.10
+ for <buildroot@buildroot.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 20:28:10 -0800 (PST)
+Message-ID: <6b1e1eda.6e646790.3272a1.d42c@mx.google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Marcus Hoffmann <buildroot@bubu1.eu>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>,
- Bernd Kuhls <bernd@kuhls.net>
-Cc: buildroot@buildroot.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20260204192854.1471862-1-bernd@kuhls.net>
- <20261210161520.1594200-1-giulio.benetti@benettiengineering.com>
- <17135cc0-2a1a-42df-b2c9-e82ca5082689@gmx.de>
- <da55292f-d952-4d3f-b499-a248120a3f94@bubu1.eu>
-Content-Language: en-US, de-DE-1901, de-DE
-Autocrypt: addr=fiona.klute@gmx.de; keydata=
- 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
-In-Reply-To: <da55292f-d952-4d3f-b499-a248120a3f94@bubu1.eu>
-X-Provags-ID: V03:K1:tFNtrNFhZV7WOxCzj46rty5hFzbgDwwAZmzc+M5ZZo9K7kq7IWn
- NAKII20c1383SRvBxs1O5pQ+YwyOOPdXWcMUg8epNDOkq3MsbfcxRVhVOwp547Xzfrn9e35
- RqrmH5MxIUd4LUACNWd/hueaifYnOiI0sAQJVCIHkQp4uNGaglQaU7eju0GTKDehzEM4WI5
- 5tdJC7RrhJ8VyotFxEA9w==
-UI-OutboundReport: notjunk:1;M01:P0:g9HuD1UQLhU=;BEUgIrXzaGSZcEoS8dBfh/k4s+0
- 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
- pmdvffnNxXgszLxGmWm4qu6HCg7k9KUtq4D0A==
-Subject: Re: [Buildroot] [PATCH 1/1] package/ne10: fix cmake 4 compatibility
+To: buildroot@buildroot.org
+From: Buildroot Notifications <buildroot.notifications@gmail.com>
+Date: Sun, 13 Dec 2026 04:28:10 -0000
+Subject: [Buildroot] [autobuild.buildroot.org] Daily results for 2026-12-12
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -265,63 +143,273 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Fiona Klute via buildroot <buildroot@buildroot.org>
-Reply-To: Fiona Klute <fiona.klute@gmx.de>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QW0gMTIuMTIuMjYgdW0gMjA6NTAgc2NocmllYiBNYXJjdXMgSG9mZm1hbm46Cj4gT24gMTIvMTAv
-MjYgMTc6MzgsIEZpb25hIEtsdXRlIHZpYSBidWlsZHJvb3Qgd3JvdGU6Cj4+IEFtIDEwLjEyLjI2
-IHVtIDE3OjE1IHNjaHJpZWIgR2l1bGlvIEJlbmV0dGk6Cj4+PiBIaSBCZXJuZCwKPj4+Cj4+PiBP
-biAwNC8wMi8yNiwgQmVybmQgS3VobHMgd3JvdGU6Cj4+Pj4gKy1jbWFrZV9taW5pbXVtX3JlcXVp
-cmVkKFZFUlNJT04gMi42KQo+Pj4+ICsrY21ha2VfbWluaW11bV9yZXF1aXJlZChWRVJTSU9OIDMu
-MjApCj4+Pgo+Pj4gQnVpbGRyb290IGFjY2VwdHMgYSBob3N0IENNYWtlID49IDMuMTggYnkgZGVm
-YXVsdAo+Pj4gKEJSMl9IT1NUX0NNQUtFX0FUX0xFQVNUIGRlZmF1bHRzIHRvICIzLjE4IiksIHNv
-IHdpdGggYSBzeXN0ZW0gY21ha2UKPj4+IDMuMTggb3IgMy4xOSBob3N0LWNtYWtlIHdvdWxkIG5v
-dCBiZSBidWlsdCBhbmQgY29uZmlndXJlIHdvdWxkIGZhaWwgb24KPj4+IHRoaXMgbGluZS4KPj4+
-Cj4+PiBFaXRoZXI6Cj4+PiAtIGFkZCAic2VsZWN0IEJSMl9IT1NUX0NNQUtFX0FUX0xFQVNUXzNf
-MjAiIHRvIHBhY2thZ2UvbmUxMC8gCj4+PiBDb25maWcuaW4sIG9yCj4+PiAtIHNpbmNlIHRoaXMg
-aXMgYSBwYXJ0aWFsIGJhY2twb3J0IGFueXdheSwgdXNlIGEgbG93ZXIgdmVyc2lvbiAoZS5nLgo+
-Pj4gwqDCoCAzLjEwLCBlbm91Z2ggZm9yIENNYWtlIDQpLCB3aGljaCBhdm9pZHMgZm9yY2luZyBo
-b3N0LWNtYWtlLgo+Pj4KPj4+IEknZCBnbyBmb3IgdGhlIHNlY29uZCBvcHRpb24uCj4+Pgo+Pj4g
-SSd2ZSBidWlsZC10ZXN0ZWQgb24gY3VycmVudCBtYXN0ZXIgaW4gdGhlIEJ1aWxkcm9vdCBDSSBk
-b2NrZXIgaW1hZ2UsCj4+PiBhYXJjaDY0IGdsaWJjLCB3aXRoIHRoZSBzeXN0ZW0gY21ha2UgaGlk
-ZGVuIHNvIEJ1aWxkcm9vdCBidWlsZHMKPj4+IGhvc3QtY21ha2UgNC40LjQ6Cj4+Pgo+Pj4gLSBt
-YXN0ZXI6IGZhaWxzIHdpdGggIkNvbXBhdGliaWxpdHkgd2l0aCBDTWFrZSA8IDMuNSBoYXMgYmVl
-biByZW1vdmVkCj4+PiDCoMKgIGZyb20gQ01ha2UuIgo+Pj4gLSB3aXRoIHlvdXIgcGF0Y2ggKDMu
-MjApOiBidWlsZHMsIGxpYk5FMTAuc28gaXMgaW5zdGFsbGVkCj4+PiAtIHdpdGggeW91ciBwYXRj
-aCBjaGFuZ2VkIHRvIDMuMTA6IGJ1aWxkcyBhcyB3ZWxsCj4+Pgo+Pj4+ICtVcHN0cmVhbTogaHR0
-cHM6Ly9naXRodWIuY29tL3Byb2plY3ROZTEwL05lMTAvcHVsbC8yOTYKPiAKPiAoSSdtIG5vdyBs
-b29raW5nIGF0IHRoaXMgYmVjYXVzZSBzb21lb25lIGp1c3Qgb3BlbmVkIGFuIGlzc3VlIGFib3V0
-IAo+IGV4YWN0bHkgdGhpcy4pCj4gCj4gVGhpcyBpcyBhbiBvZGQgdXBzdHJlYW0gdGFnIHJlZ2Fy
-ZGxlc3MuIEl0J3MgaW4gZHJhZnQgc3RhdGUsIGZvciBzb21lIAo+IHJlYXNvbiwgc2luY2UgMiB5
-ZWFycy4gSXQgYWxzbyBhZGRzIHNvbWUgdW5yZWxhdGVkIGNoYW5nZSB3aXRob3V0IAo+IGV4cGxh
-bmF0aW9uLiBJIGZlZWwgbGlrZSBldmVuIGlmIHVwc3RyZWFtIHdhc24ndCBkZWFkLCB0aGlzIHdv
-dWxkIGhhdmUgCj4gdmVyeSBsaXR0bGUgY2hhbmNlIG9mIGdldHRpbmcgbWVyZ2VkLiBUaGUgcGF0
-Y2ggZm9vdGVyIGNvcnJlY3RseSBjbGFpbXMgCj4gdGhhdCB0aGlzIGlzIGEgcGFydGlhbCBiYWNr
-cG9ydCBidXQgYXQgdGhhdCBwb2ludCBpdCBmZWVscyBhIGJpdCByYW5kb20gCj4gdG8gbGluayB0
-byB0aGF0LiA6c2hydWc6Cj4gCj4+Pgo+Pj4gTm90ZSB0aGF0IHRoZSBQUiBpcyBzdGlsbCBvcGVu
-LCBzbyBpdCB3b3VsZCBiZSBuaWNlIHRvIHNheSAibm90IG1lcmdlZAo+Pj4geWV0IiBoZXJlLgo+
-PiBUaGF0IGlzIG5vdCBzb21ldGhpbmcgd2UgZG8uIEZvciBhbiBvcGVuIFBSIGxpbmtpbmcgdGhl
-IFBSIGlzIGV4YWN0bHkgCj4+IHRoZSByaWdodCB0aGluZyB0byBkbywgaWYgdGhlIFBSIGhhZCBi
-ZWVuIG1lcmdlZCB0aGUgY29tbWl0IG9uIHRoZSAKPj4gZGVmYXVsdCBicmFuY2ggc2hvdWxkIGJl
-IGxpbmtlZCBpbnN0ZWFkIGFuZCAqbm90KiB0aGUgUFIuCj4gCj4gQWdyZWVkLCBidXQgaW4gdGhp
-cyBjYXNlIEknbSBhY3R1YWxseSB0ZW1wdGVkIHRvIGFkZCBhICJzdGFsZSBkcmFmdCBQUiAKPiBp
-bmNsdWRpbmcgdW5yZWxhdGVkIGNoYW5nZWQgb24gYSBkZWFkIHVwc3RyZWFtIHByb2plY3QiIG5v
-dGUgdG8gdGhlIAo+IHRhZy4gOkQgKE9yIG1heWJlIGp1c3QgaW4gdGhlIGNvbW1pdCBtZXNzYWdl
-LikKRmFpciwgSSBqdXN0IHdhbnRlZCB0byBjb3JyZWN0IHRoZSBnZW5lcmFsIHJlY29yZC4gOkQK
-CkJ1dCBhZnRlciByZWFkaW5nIHRoYXQgSSBjaGVja2VkIHRoZSByZXBvLiBDb25zaWRlcmluZyB0
-aGUgbGFzdCB1cHN0cmVhbSAKY29tbWl0IHdhcyAyMDE4LCBsYXN0IHVwc3RyZWFtIHJlbGVhc2Ug
-MjAxNSwgYW5kIGl0J3MgYSBsaWJyYXJ5IG5vIG90aGVyIApwYWNrYWdlcyBkZXBlbmQgb24sIEkn
-bSBpbmNsaW5lZCB0byBzYXk6IEp1c3QgcmVtb3ZlIGl0IGluc3RlYWQgb2YgCndvcnJ5aW5nIGFi
-b3V0IHBhdGNoZXMhCgpCZXN0IHJlZ2FyZHMsCkZpb25hCgpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fXwpidWlsZHJvb3QgbWFpbGluZyBsaXN0CmJ1aWxkcm9v
-dEBidWlsZHJvb3Qub3JnCmh0dHBzOi8vbGlzdHMuYnVpbGRyb290Lm9yZy9tYWlsbWFuL2xpc3Rp
-bmZvL2J1aWxkcm9vdAo=
+Hello,
+
+Autobuild statistics for 2026-12-12
+===================================
+
+      branch |  OK | NOK | TIM | TOT |
+  2025.02.x  | 12  | 18  |  0  | 30  |
+  2026.08.x  |  2  |  8  |  0  | 10  |
+  2026.11.x  |  3  | 14  |  1  | 18  |
+    master   | 29  | 67  |  1  | 97  |
+
+Classification of failures by reason for master
+-----------------------------------------------
+
+                       unknown | 9 
+             parsec-tool-0.7.0 | 3 
+               gocryptfs-2.3.2 | 2 
+                 haproxy-3.4.9 | 2 
+             host-libbpf-1.6.2 | 2 
+    host-mender-artifact-4.4.2 | 2 
+          host-xfsprogs-6.19.0 | 2 
+                 lcdproc-0.5.9 | 2 
+             libxmlsec1-1.3.13 | 2 
+                 xenomai-3.2.5 | 2 
+                     acl-2.4.0 | 1 
+               aircrack-ng-1.7 | 1 
+                    atf-0.27.0 | 1 
+                  chawan-0.5.2 | 1 
+                  delve-1.22.1 | 1 
+        edk2-edk2-stable202608 | 1 
+              fftw-quad-3.3.10 | 1 
+             gtkiostream-1.8.0 | 1 
+                 host-gdb-15.2 | 1 
+       host-nodejs-src-22.23.5 | 1 
+             host-rust-1.100.1 | 1 
+httping-a1c5fdcf289cf7d1d82... | 1 
+ ibm-sw-tpm2-rev183-2026-08-26 | 1 
+             igt-gpu-tools-2.6 | 1 
+libesmtp-v1.1.0-14-g335ee8d... | 1 
+                  libks-2.0.11 | 1 
+             libopenssl-3.5.10 | 1 
+                 libv4l-1.32.0 | 1 
+           libwebsockets-5.1.0 | 1 
+                linux-5.10.276 | 1 
+                   linux-7.3.8 | 1 
+                   linux-tools | 1 
+        ltp-testsuite-20260529 | 1 
+                    lua-ev-1.5 | 1 
+                    ne10-1.2.1 | 1 
+                         pcre2 | 1 
+                   perl-5.44.0 | 1 
+          pkcs11-helper-1.31.0 | 1 
+            python-iwlib-1.7.0 | 1 
+       python-netifaces-0.11.0 | 1 
+raw2rgbpnm-f28b903ca63b4c22... | 1 
+                rdma-core-62.0 | 1 
+                 rtl_433-25.12 | 1 
+                 s6-rc-0.5.5.0 | 1 
+                    sbctl-0.18 | 1 
+             sema-linux-v4.4.5 | 1 
+                 systemd-262.2 | 1 
+                  tllist-1.1.0 | 1 
+                 uclibc-1.0.60 | 1 
+           virglrenderer-1.3.0 | 1 
+
+
+Detail of failures for master
+-----------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+   x86_64    |           acl-2.4.0            | NOK | https://autobuild.buildroot.org/results/141c0421815f3150fc4f332418d60f049f587a2c |     
+  aarch64    |        aircrack-ng-1.7         | NOK | https://autobuild.buildroot.org/results/3bb3d871c61764df9c62425ee33d37154c0da5ee |     
+    i686     |           atf-0.27.0           | NOK | https://autobuild.buildroot.org/results/48359bf936721236de679eee75180007c83ac559 |     
+powerpc64le  |          chawan-0.5.2          | NOK | https://autobuild.buildroot.org/results/d701fcc1ba2d674e3a5d0aacf2b7c84e7410492d |     
+    i686     |          delve-1.22.1          | NOK | https://autobuild.buildroot.org/results/286a9a8f34d150b5d77e87e4698d7b69aedd4d77 |     
+   x86_64    |     edk2-edk2-stable202608     | NOK | https://autobuild.buildroot.org/results/fec733cbdbc3af0d05e49c13987c69aec4a6a1b0 |     
+powerpc64le  |        fftw-quad-3.3.10        | NOK | https://autobuild.buildroot.org/results/c4749674e9b2233e529281243f10083445b7dc8b | ORPH
+   x86_64    |        gocryptfs-2.3.2         | NOK | https://autobuild.buildroot.org/results/7a01be4d05af7abde17bc78eb8f8af271805f133 |     
+   x86_64    |        gocryptfs-2.3.2         | NOK | https://autobuild.buildroot.org/results/b8b194b51fbda9907a00b15900cd483848ad1910 |     
+powerpc64le  |       gtkiostream-1.8.0        | NOK | https://autobuild.buildroot.org/results/237c9251a263525928532ffb161ea12c09a6484e |     
+    i686     |         haproxy-3.4.9          | NOK | https://autobuild.buildroot.org/results/9dfb67013cb4b453a05d36a98181af835a7ecb7c |     
+    i686     |         haproxy-3.4.9          | NOK | https://autobuild.buildroot.org/results/1b95de3ae1ff7ea4347c2220ecdea073f76ed635 |     
+  mips64el   |         host-gdb-15.2          | NOK | https://autobuild.buildroot.org/results/19a7029521e5cd0b3b7801152189b5ef5dfe7527 | ORPH
+  mips64el   |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/45041c17b1a209ff32c7f8fc47a8ccdae7a4028b |     
+  mips64el   |       host-libbpf-1.6.2        | NOK | https://autobuild.buildroot.org/results/e92938e4f3c29ae29574cf290807ab51f9c8a0a1 |     
+  mips64el   |   host-mender-artifact-4.4.2   | NOK | https://autobuild.buildroot.org/results/16499ca72d18826ebc9873f127e09576447abdce |     
+  mips64el   |   host-mender-artifact-4.4.2   | NOK | https://autobuild.buildroot.org/results/3a927e349e9219131df05c4e55c786cda60888ed |     
+    arm      |    host-nodejs-src-22.23.5     | NOK | https://autobuild.buildroot.org/results/43ed86a04ddcc24fe8ba28995fa6ca1d38d42094 |     
+   x86_64    |       host-rust-1.100.1        | NOK | https://autobuild.buildroot.org/results/74c48ebfda56461ed7cf7fc77a14987891cc258f |     
+  mips64el   |      host-xfsprogs-6.19.0      | NOK | https://autobuild.buildroot.org/results/fe92c613ca0653c3c9dd532bb246d45cfa4abe45 | ORPH
+   x86_64    |      host-xfsprogs-6.19.0      | NOK | https://autobuild.buildroot.org/results/5b3e7f551520d68ce9a9a35c066f506d8af6f183 | ORPH
+    arm      | httping-a1c5fdcf289cf7d1d82... | NOK | https://autobuild.buildroot.org/results/c3962dee0a1bdf5bee6b5623ba14494db08d3212 |     
+  mips64el   | ibm-sw-tpm2-rev183-2026-08-26  | NOK | https://autobuild.buildroot.org/results/94e55369a879ea619d1a49d3aa4557cc1cb340bc |     
+powerpc64le  |       igt-gpu-tools-2.6        | NOK | https://autobuild.buildroot.org/results/7d9272728dfe8c38e42f7f6310ae967ca7e6f866 |     
+  mips64el   |         lcdproc-0.5.9          | NOK | https://autobuild.buildroot.org/results/b820ef3067b9c74c62ec50e4c72a52c23c52a44d | ORPH
+   x86_64    |         lcdproc-0.5.9          | NOK | https://autobuild.buildroot.org/results/a2765ea9e0d00cfff7c0cc19d7a5e0e71fde39c4 | ORPH
+   x86_64    | libesmtp-v1.1.0-14-g335ee8d... | NOK | https://autobuild.buildroot.org/results/a2c4c902143c5c51ca2c541d5b86bdf2e53d341f | ORPH
+  mips64el   |          libks-2.0.11          | NOK | https://autobuild.buildroot.org/results/50cf4df5e2022b58c165d60aae66bc3d88682ca7 | ORPH
+powerpc64le  |       libopenssl-3.5.10        | NOK | https://autobuild.buildroot.org/results/8d3d8b59c74c729784a612ea0c36b23e83eb47e7 |     
+    m68k     |         libv4l-1.32.0          | NOK | https://autobuild.buildroot.org/results/57939e78138f0e8968ff435e50daf9e05a3d78d8 |     
+   x86_64    |      libwebsockets-5.1.0       | NOK | https://autobuild.buildroot.org/results/74af1af9b95493a5b36f1efae746c37a793289e8 |     
+   x86_64    |       libxmlsec1-1.3.13        | NOK | https://autobuild.buildroot.org/results/97b271bcc4c86fc1a4b88285d15804e850e5fa7f |     
+    i686     |       libxmlsec1-1.3.13        | NOK | https://autobuild.buildroot.org/results/73fe71918bd2d17cefe2529bf8112fb74343233e |     
+    arm      |         linux-5.10.276         | NOK | https://autobuild.buildroot.org/results/19e8b84002907a988c5c9b19c9ba6e750c5f0e1d | ORPH
+powerpc64le  |          linux-7.3.8           | NOK | https://autobuild.buildroot.org/results/66a77b6f8766b8fab7309f4f064083ab1b8c54bf | ORPH
+  aarch64    |          linux-tools           | NOK | https://autobuild.buildroot.org/results/c52a0f2d9cdc3b0e7e6675b96a7b4dc94c166bd0 | ORPH
+   x86_64    |     ltp-testsuite-20260529     | NOK | https://autobuild.buildroot.org/results/0b5567e49c3acf37a28d7254ab51f492a8b40e33 |     
+   x86_64    |           lua-ev-1.5           | NOK | https://autobuild.buildroot.org/results/4d48f69a052486e1b4fcd8df7c073c0d49b159f9 |     
+  aarch64    |           ne10-1.2.1           | NOK | https://autobuild.buildroot.org/results/0f7b62bda91e6fe45abe1347545dd2f3cb601fc8 |     
+  aarch64    |       parsec-tool-0.7.0        | NOK | https://autobuild.buildroot.org/results/43f5db2da8d1dbcb3bbf7c08c30834f0f5af56f8 |     
+  aarch64    |       parsec-tool-0.7.0        | NOK | https://autobuild.buildroot.org/results/40607077f35e03966e9f3fd164bbfea2e7516c47 |     
+    i686     |       parsec-tool-0.7.0        | NOK | https://autobuild.buildroot.org/results/e26094ab8a666bda36647057716da6928a5081e8 |     
+  mips64el   |             pcre2              | TIM | https://autobuild.buildroot.org/results/92eb28c6da977d1936017732a3b84a09f3c44cf3 |     
+   x86_64    |          perl-5.44.0           | NOK | https://autobuild.buildroot.org/results/d1ab6ef5580611cbb770dc25f2e736281666af67 |     
+powerpc64le  |      pkcs11-helper-1.31.0      | NOK | https://autobuild.buildroot.org/results/dfeda4d24e63696f894a6a9234c42f84ac282f4c | ORPH
+powerpc64le  |       python-iwlib-1.7.0       | NOK | https://autobuild.buildroot.org/results/2d9e6a48fd14e23e1147875b3854c426995f0ac6 |     
+   x86_64    |    python-netifaces-0.11.0     | NOK | https://autobuild.buildroot.org/results/7e2c2fd5c59510553b3c71b64bede2ce3346bb81 |     
+  mips64el   | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/33e91f257f7db2d2e0b5653f5383e42b56fece02 |     
+    i686     |         rdma-core-62.0         | NOK | https://autobuild.buildroot.org/results/a0c7115bd6175ce6d73889d4a42365613fa6d5ce |     
+    i686     |         rtl_433-25.12          | NOK | https://autobuild.buildroot.org/results/d3dfd27201a8cd04ba92ba54dfecbe8da52f5810 |     
+    i686     |         s6-rc-0.5.5.0          | NOK | https://autobuild.buildroot.org/results/b86beea26485610fac63070309b530496e82ebef |     
+  mips64el   |           sbctl-0.18           | NOK | https://autobuild.buildroot.org/results/19435d0b33eae4859ef64398e0ecadf973db2ec9 | ORPH
+powerpc64le  |       sema-linux-v4.4.5        | NOK | https://autobuild.buildroot.org/results/31b500c9bae5c38ea73f2030417d4ce3fe02019d |     
+    i686     |         systemd-262.2          | NOK | https://autobuild.buildroot.org/results/d60629b394f00daa854ac576391db2e9a9094b45 |     
+powerpc64le  |          tllist-1.1.0          | NOK | https://autobuild.buildroot.org/results/fea267b813330ecb5cb46a59f3598b9dd1e58282 | ORPH
+    arc      |         uclibc-1.0.60          | NOK | https://autobuild.buildroot.org/results/3b7b8fe621bec294599e0541ba405dcdd0233fd4 |     
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/0002b89bfa1cc4f35147e8b27d3eebeef12ab125 |     
+    i686     |            unknown             | NOK | https://autobuild.buildroot.org/results/459056da1b98d206163f0d490235578a346685de |     
+ microblaze  |            unknown             | NOK | https://autobuild.buildroot.org/results/60b8b55007df10ac3834c8c46bb72dfe02a29ede |     
+  aarch64    |            unknown             | NOK | https://autobuild.buildroot.org/results/002b227643f21b4cb392190d3a33ced6ffe52d59 |     
+  aarch64    |            unknown             | NOK | https://autobuild.buildroot.org/results/7a426255c8557cc892a2d3b9f6ccba5189bdbf34 |     
+    i686     |            unknown             | NOK | https://autobuild.buildroot.org/results/589f7a595ae9f8c0daa3d16851648d0ef41a1bd7 |     
+  aarch64    |            unknown             | NOK | https://autobuild.buildroot.org/results/1c88d0f9338cf060fc76ac60cfe39179b89a81e8 |     
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/3bde2b3cb6e599bd769dfc93061a345972872c40 |     
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/df2d6ef87c8ecee98ba1d9189e7c796dcb1483c3 |     
+  mips64el   |      virglrenderer-1.3.0       | NOK | https://autobuild.buildroot.org/results/5bd31b96529629cc44b04f09f5082779777ee297 |     
+   x86_64    |         xenomai-3.2.5          | NOK | https://autobuild.buildroot.org/results/453fb56fb3e47a5f165c637d8770d45fe9997b54 |     
+  mips64el   |         xenomai-3.2.5          | NOK | https://autobuild.buildroot.org/results/1dd654822f1d68ec5b4b550ca875806decaf1021 |     
+
+
+Classification of failures by reason for 2026.11.x
+--------------------------------------------------
+
+                 glibmm-2.76.0 | 3 
+                       unknown | 2 
+cpuinfo-8a1772a0c5c447df2d1... | 1 
+                  guile-3.0.11 | 1 
+              host-rust-1.99.1 | 1 
+                 lcdproc-0.5.9 | 1 
+                    nodejs-src | 1 
+raw2rgbpnm-f28b903ca63b4c22... | 1 
+rtl8188eu-3baea5afbb67da607... | 1 
+                 rtl_433-25.12 | 1 
+x264-0480cb05fa188d37ae87e8... | 1 
+                  xvisor-0.3.2 | 1 
+
+
+Detail of failures for 2026.11.x
+--------------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+    arm      | cpuinfo-8a1772a0c5c447df2d1... | NOK | https://autobuild.buildroot.org/results/e006ad72fa1dd9cbd2af521731936d8b83aed359 |     
+powerpc64le  |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/f68d34eec47f297bd753c5e35f8085ee15ab78ae |     
+  aarch64    |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/5cc603766f3c92c96a20bc3ac234301ad8f52f62 |     
+powerpc64le  |         glibmm-2.76.0          | NOK | https://autobuild.buildroot.org/results/49395c34efae88b2dac36e2869e7e1dd25b5486e |     
+  aarch64    |          guile-3.0.11          | NOK | https://autobuild.buildroot.org/results/f2aee65cace3bd9290f328a470f531d44228ebee |     
+   x86_64    |        host-rust-1.99.1        | NOK | https://autobuild.buildroot.org/results/1137d90fbd1537deada75c6907ec020e7a46b7ae |     
+    i686     |         lcdproc-0.5.9          | NOK | https://autobuild.buildroot.org/results/338878e3da6294eb770bba7f42dc7af0ac48a5ec | ORPH
+    i686     |           nodejs-src           | TIM | https://autobuild.buildroot.org/results/cccebfd3776a852365d88a5b1e114ddc07d22e58 |     
+    i686     | raw2rgbpnm-f28b903ca63b4c22... | NOK | https://autobuild.buildroot.org/results/8ad430e96270be1b73194453c901b35db45f0f1b |     
+powerpc64le  | rtl8188eu-3baea5afbb67da607... | NOK | https://autobuild.buildroot.org/results/f4cb0ee15d9b89484d65c637d72d2e9087e997ae |     
+    i686     |         rtl_433-25.12          | NOK | https://autobuild.buildroot.org/results/7546905c6d3c5bb311f6344546dbfe75048841fc |     
+   x86_64    |            unknown             | NOK | https://autobuild.buildroot.org/results/8e2ab236f9d8e4221839ddc83b66590789ad033e |     
+    i686     |            unknown             | NOK | https://autobuild.buildroot.org/results/1a0903751f714c8de444f910acb6be21bba990b9 |     
+    i686     | x264-0480cb05fa188d37ae87e8... | NOK | https://autobuild.buildroot.org/results/4915d1496b897665d80b813361da92d5afb85ac2 |     
+  aarch64    |          xvisor-0.3.2          | NOK | https://autobuild.buildroot.org/results/3f2743fa2d8b35a12223b7938b449fe02681cd5f |     
+
+
+Classification of failures by reason for 2026.08.x
+--------------------------------------------------
+
+libfutils-c326ce0cc2a735438... | 2 
+                  expat-2.11.0 | 1 
+                      gdb-16.3 | 1 
+              host-rust-1.97.1 | 1 
+libesmtp-v1.1.0-14-g335ee8d... | 1 
+python-remi-2022.7.27-37-g1... | 1 
+                       unknown | 1 
+
+
+Detail of failures for 2026.08.x
+--------------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+powerpc64le  |          expat-2.11.0          | NOK | https://autobuild.buildroot.org/results/a73cafb15203d02301d7c7c578832ab05713272a |     
+    arm      |            gdb-16.3            | NOK | https://autobuild.buildroot.org/results/64f4c15bbe125b57b992c55286bd152224bcc5cc | ORPH
+   x86_64    |        host-rust-1.97.1        | NOK | https://autobuild.buildroot.org/results/05b5450d7b07fc62c0b764b7a66b339adf4386c6 |     
+    arm      | libesmtp-v1.1.0-14-g335ee8d... | NOK | https://autobuild.buildroot.org/results/c710b9164095f74599b1b6b59fbb0a6630261f37 | ORPH
+  mips64el   | libfutils-c326ce0cc2a735438... | NOK | https://autobuild.buildroot.org/results/1bffba4e71426610d26f8f9b49ea585e2358cea5 |     
+powerpc64le  | libfutils-c326ce0cc2a735438... | NOK | https://autobuild.buildroot.org/results/467e49dbda1173b82992206c1d622f2dd5f34b59 |     
+    i686     | python-remi-2022.7.27-37-g1... | NOK | https://autobuild.buildroot.org/results/3132bdcb1c448511b8a5924bfc075cc9cde4a786 |     
+powerpc64le  |            unknown             | NOK | https://autobuild.buildroot.org/results/d37b562fe1045bf3710c2898d9db005862186a76 |     
+
+
+Classification of failures by reason for 2025.02.x
+--------------------------------------------------
+
+            gdk-pixbuf-2.42.12 | 2 
+                   perl-5.40.5 | 2 
+                    ccid-1.5.2 | 1 
+          chocolate-doom-3.0.1 | 1 
+                   fwupd-2.0.4 | 1 
+                  iozone-3.508 | 1 
+               libnpupnp-4.2.2 | 1 
+                  mender-3.5.3 | 1 
+   openvmtools-11.3.5-18557794 | 1 
+package/linux-headers/linux... | 1 
+           python-zlmdb-23.1.1 | 1 
+                  scrypt-1.3.2 | 1 
+                    sslh-2.0.1 | 1 
+                       unknown | 1 
+               valgrind-3.24.0 | 1 
+x264-baee400fa9ced6f5481a72... | 1 
+
+
+Detail of failures for 2025.02.x
+--------------------------------
+
+    arch     |             reason             | OK? |                                       url                                       | orph?
+-------------+--------------------------------+-----+---------------------------------------------------------------------------------+-------
+  mips64el   |           ccid-1.5.2           | NOK | https://autobuild.buildroot.org/results/68a99ed32283544934f8e46a5ef483e4d74444eb | ORPH
+  mips64el   |      chocolate-doom-3.0.1      | NOK | https://autobuild.buildroot.org/results/67adedbc462d8a9169a51b85366e5320c8fb6aa3 |     
+  aarch64    |          fwupd-2.0.4           | NOK | https://autobuild.buildroot.org/results/753bc1eca5eeac13d7a5dc63d5fc66170b50e0ed |     
+powerpc64le  |       gdk-pixbuf-2.42.12       | NOK | https://autobuild.buildroot.org/results/d70380ad291ffb22364bdb2364cc5523175dde00 | ORPH
+    arm      |       gdk-pixbuf-2.42.12       | NOK | https://autobuild.buildroot.org/results/405ca6fb93b25783e6c8efae701719675722553c | ORPH
+    i686     |          iozone-3.508          | NOK | https://autobuild.buildroot.org/results/9a7dde631880177dd91c7992eb10acee1bd1ed1a |     
+powerpc64le  |        libnpupnp-4.2.2         | NOK | https://autobuild.buildroot.org/results/6225b92f57b0fff4246e4203198f0ae55a168337 |     
+  aarch64    |          mender-3.5.3          | NOK | https://autobuild.buildroot.org/results/725d3fea77e26ea78deb45f24dafe9858f51997a |     
+   x86_64    |  openvmtools-11.3.5-18557794   | NOK | https://autobuild.buildroot.org/results/1077dcf920f8aee8333b3c206bcaf235bb1d1325 |     
+  aarch64    | package/linux-headers/linux... | NOK | https://autobuild.buildroot.org/results/80a4c1b97d7f180b4a5aae7c54f7b89d523046fe |     
+    arm      |          perl-5.40.5           | NOK | https://autobuild.buildroot.org/results/93187cf24ce8a592116d803c8f1ec4532bbc10b0 |     
+   x86_64    |          perl-5.40.5           | NOK | https://autobuild.buildroot.org/results/b9e7401ba0b983a10541b110b8b69f2de2064ad7 |     
+  aarch64    |      python-zlmdb-23.1.1       | NOK | https://autobuild.buildroot.org/results/681f998479ab03fde05d9e5fb9bce77ec0d65609 |     
+   arceb     |          scrypt-1.3.2          | NOK | https://autobuild.buildroot.org/results/08df675af0244ac58fd321bf64abcfc0f6862549 |     
+  mips64el   |           sslh-2.0.1           | NOK | https://autobuild.buildroot.org/results/9e0f16a643ad432b772c8b665699ba3bfb4cb1f0 | ORPH
+  riscv64    |            unknown             | NOK | https://autobuild.buildroot.org/results/c3dd4d4bc5cb605a9cac466af7855d5479c71554 |     
+  mips64el   |        valgrind-3.24.0         | NOK | https://autobuild.buildroot.org/results/8add7d97b2748a5121101a49e20e90ae4cc392af | ORPH
+    i686     | x264-baee400fa9ced6f5481a72... | NOK | https://autobuild.buildroot.org/results/07fd7935908413725873492a26f4580ea9ec6cb7 |     
+
+
+
+-- 
+https://autobuild.buildroot.org
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
