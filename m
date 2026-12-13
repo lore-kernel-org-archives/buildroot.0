@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DDE606A31D
-	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 22:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8210606A31D
+	for <buildroot@archiver.kernel.org>; Sun, 13 Dec 2026 22:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mRrQY4E3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=D3BK+bTN
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=JeTzKKJA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=hM1g8pT3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5933580F27;
-	Sun, 13 Dec 2026 22:04:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C8B5F80E6F;
+	Sun, 13 Dec 2026 22:04:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LjKI-GOa-gIr; Sun, 13 Dec 2026 22:04:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DD48F80E86
+ id imNwGbl2m3MF; Sun, 13 Dec 2026 22:04:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7DBD180F72
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797199447;
-	b=bsgJ6aXNf9b/cOzLakm2Dh9iR1tYHGnjo+oAcuMYEHJfiaL5xH+4/NRUzE/2aDqTEJ9B
-	 QPoAJY2XhhVvmGBHje3siWFN7Zd+QMdPzAOLzpTMKerQp/lipejMX5s2ousDs5f6OYGkh
-	 NXSi2hUszgpBSupwvpjd9/K4FIGkht4iJk+g4NX1FZAs61SSNjnOJ4xBA5zj5giCqYRDz
-	 m3Nv049j6r0W36R5CpxmueujFqW1BArQ6o6CZHf9v7mU9tmoNQsgIymJn9g8FaLXJyEql
-	 t3cFE3diVvquAn4+QwvI/asYZZwSPVPGxEH3chErwi7sQvQqlLNmNmPd2zIoeKgyhsg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797199448;
+	b=tAyDL/4XXM8RYQpTSmbxv9X4zfBQ79hfGbjSulkZM1+/apY3C0UyFnrsYNSnNGKcodrY
+	 HBHvwNrAhs/DkWk8K8CCY85NN/Tbf1ch4MtxFnL6LaCj4c1YJwck6oYzTDwsfrpOAicA5
+	 lM5zR+I4rp/+bGjHXoaD/6tNVcvjrPZWjxcKSWuG5gABLaGjr6fFAu8a+By3ZGgx29lg3
+	 CHjhbYbbacyGRJGTnqh0obvD3Zvn4bTPe2AzrDfmVXZfxoiwWquDOCuutojIlS3HsmLCN
+	 Lq7Ok/7HtGlrUGScUYvOfrK8Fkf1sg0w9ogjsVh5pVVZF0ursvHZXOCX12oce6JJnYg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797199447;
+	c=relaxed/relaxed; t=1797199448;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,44 +32,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=OwCz+/XKYsKPm96+iZiJ7wl+YMzn9HKsEwckFIj3M9c=;
-	b=tcBKkfCqo+EkOYjJ0l2aIk+eWWtnasvNDQlasww/XuisJbMXiy6p+Vq5GLC8zFrcGYln
-	 vCLlzm/dfyJFn10fYCK7L7ulOsOPM4JePtdutUw51QSm1SPIqvPy2W2Yk4OdCVB0l1IRk
-	 oeJWvIq0yYa/5PXBH2XZP1rvqGl/QornUc0O4r7NjkW9U8qIqcY8abvxf09Omqr0tuv+k
-	 MggfeXuJqDiZ1BA3I8/QfUUjjuTfoxAc+Y3T7395rxcqvx07nSyVTz8Z845xHpZHNoCks
-	 PrkUynEVBNdego4qHkkIf8IQX2ehZNUB2roJGxudy95Z5jfLc9c85krWRkFFMkJKsMg==
+	bh=ZC/1gFpAolPQ7dx6KeILiwS0hB4GmJUk7D0Pd14xYHQ=;
+	b=JYpywcW/qSvijoTGoZEFL0waNvyVqJdOK2qqGgpg6WMwCYmvOs8u0LcN3kzNJGESgIdK
+	 4TWReqJUTkqBnDqjNB2I47Xqsc9mUKX5SbxDXYTHHsI2lCSdLZfX/4l0fliUdz3lr9hFo
+	 GAWFb6ow0DhP4zEl0kvYoZjKuPrMynK0mILE4cAM8lYkC61DtsO4XpiHCWIR3sjo7xyXs
+	 etAllSq73tWgPWspg7me19EsZmCHfdfXstEeRyu/mABung7pvuHOtIWbe9Dm3c95gn4aa
+	 V5eUv3HwzQBsUF3xJNL3zXGq2hHTVtUef76kwNecNa1bKv9rZGkEwEPJNuuK5qyxglw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=D3BK+bTN;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=hM1g8pT3;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797199447;
-	bh=OwCz+/XKYsKPm96+iZiJ7wl+YMzn9HKsEwckFIj3M9c=;
+	s=default; t=1797199448;
+	bh=ZC/1gFpAolPQ7dx6KeILiwS0hB4GmJUk7D0Pd14xYHQ=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=mRrQY4E3B4zClU2SX9SuwDDh92tAg0Hpwd+mt0T6IOk6SSqC9F3ueNEHjYwrBEWWO
-	 2Jpp6RxuiRnCJUA/1EcdB+bijsywPpMp9DC7j19nkToZRYW85pfC0dVFamvMoXk8pQ
-	 N9qpU7Lw/ciBQUokeJpr7/ctM2DGFn+GR+wFMiOYRgFfe5JcP4xwDLaiM32G70alpq
-	 IC4SUpJAv9vqZbb8IyowSBCe8ABLsmlmdYiEKmpPt5UtRy0/ry4CXOa+l+/C96mWGa
-	 tekbVn243gPOzzRQFXwoHrwYHTOQynoevosHpLdqNAtk93rILm/ssVbDI6k1AobFTW
-	 wbM5aKCWtbnGw==
+	b=JeTzKKJA84zPgtKldKy/k/z78CJRGpq18K8sXWlx/KD81j/uYMcpSqk6r8eN41tVt
+	 p5/xsV9OQN32rJIpbfPv2PBSQtv7f1h9HtxQH4N/LMJwO5zQgm5WOJRdFIvY6oM272
+	 9NexHs2KAbi3XdUgIkvS8LCe9nNKM+6yyl/2STJTvtoaJEOnXb/pbiDZpMzmcqo8+m
+	 pxAJHiWx+oaqOnVsVv4uu3E6YE9Lto7yehwrLD3Q9PBGSCpFEqfr2e8zUlRBHBDcnh
+	 FGu3qPJrfQOmtU6+ePzxBEIH+2qi1RcvC7neQY/PW53tTU+xLyau72T1uZW8I3aOb9
+	 1YLN0maGWXwPw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DD48F80E86;
-	Sun, 13 Dec 2026 22:04:06 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 7576D364
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7DBD180F72;
+	Sun, 13 Dec 2026 22:04:08 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id CF4A2F3
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 5B25380F36
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9EFBB80E86
  for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kkzYbXXrFBZ9 for <buildroot@buildroot.org>;
+ id b7sUuG7j2tac for <buildroot@buildroot.org>;
  Sun, 13 Dec 2026 22:04:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9D89B80E86
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EE17080F6F
 Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.102
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.102;
@@ -79,28 +79,28 @@ Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=D3BK+bTN
+ header.a=rsa-sha256 header.s=a1 header.b=hM1g8pT3
 Received: from smtpcmd10102.aruba.it (smtpcmd10102.aruba.it [62.149.156.102])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9D89B80E86
- for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:00 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id EE17080F6F
+ for <buildroot@buildroot.org>; Sun, 13 Dec 2026 22:04:01 +0000 (UTC)
 Received: from localhost.localdomain ([95.249.253.35])
  by Aruba SMTP with ESMTPSA
- id crfixYDUsW41bcrfjxfQgH; Sun, 13 Dec 2026 23:03:59 +0100
+ id crfixYDUsW41bcrfjxfQgL; Sun, 13 Dec 2026 23:03:59 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797199439; bh=5tY0cbw89qGLeHpYHjyEuOrValNsABEbyP8xJo/w12I=;
+ t=1797199439; bh=SDLssfrBqMTFGJT1v/MPtUpbixTdBpCx3pt8cH/rGFU=;
  h=From:To:Subject:Date:MIME-Version;
- b=D3BK+bTNtHYByGh9xvUimNHvYWalXyXpiwW4WJgoa0xDn13sI4P4T8nteuN3P2BV5
- zBUF+ybHZDxE8Vizqu595775140h+qFq5ilXBL6b2LE3vThehMZytoc75yEXK87/gJ
- xQlzoNiIIAK3hwG1b0gSfk4X1mjZO3CVI5PD8VQtPV4qNq2CiPQ65owUJPkMHkCfdw
- dfBSyeGTfRfTQXLzEzcUZBdjDUSTGfTzqa9u68JIUDhTG3RdmW83sxYbiJ5O6Nj9l4
- NoiyFYMsWJg9fHQseWEB/5MKj6C9cmP5DOr2GGMhA5no7IGg4mpRO9W2mmKsfxtpeF
- bNCyQDdT4BwKQ==
+ b=hM1g8pT3vjgtFVYGqP3oNGvDAILWFxZ9KvFOGGgFvGtVkHZZXBJitFdF5s74w8l+E
+ OvJxUpG1fZoYK2uH/4eo4El3XgIIH5RnxgLXPh4GU7Wx45Kay6UJGJKWD39mNtnFKs
+ Jjv6DSghhv5LqzsdFlnj89guz9Zu6L16YEFOHIgrvYPfAY+47bedGuGoRzDPpuinCB
+ ZVBUNCEyeqqeagvUZqLALYOixsDcOZQBidq58UuTBcibwzoF+iKzP9OKsGMTgg6bj0
+ 4FiWuZ3I/5wx6yz8PM7s4IYdsyLaaJa/ik9hc6RK821kbbzJk0h7dkZQmw7A7evGFa
+ Pw7A7KdS2dlpw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Sun, 13 Dec 2026 23:03:57 +0100
-Message-ID: <1bc56dbbff49978d209cb8f68ec8f2e523c9cfbb.1797197848.git.giulio.benetti@benettiengineering.com>
+Date: Sun, 13 Dec 2026 23:03:58 +0100
+Message-ID: <f63dfd1019734f4260bd3dce873c5a9986552df7.1797197848.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797197848.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797197848.git.giulio.benetti@benettiengineering.com>
@@ -109,8 +109,8 @@ MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfH/q6bIgJtWtflaS0mNOUg4ZVkchpsaSaS3K+wnR9LZz2vyc59C/fVrMcEYAYtWdthA6nxUeM46O4M/UC9Fzu3ajlzulM+nVljoBeyyhYYo0XQZM1uWs
  bxq/XpjQsQt5fM3jQbkOByR0BxhOhkyF76ecFXDZ7j3K+y8wgf+9aOd8MfMm6X4NXmzBRtXifkZYvTX/EmKvUKwhcfW+WB/hVXZoBaQEv2UuoGHKAjiTztc0
  ByHeRYrEY9/WPs8mucyFHstKbuiFaxzCRHRm37KoVOJ8ZB6DW9MDcip+34/cbbC6f61g0KEBM50rT8aH5DfDV7whLVQ9+uSSVCGSCEXKUFU=
-Subject: [Buildroot] [PATCH v7 13/17] package/dotnet/avalonia-bin: new
- package
+Subject: [Buildroot] [PATCH v7 14/17] support/testing: add avalonia runtime
+ test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,38 +123,22 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Avalonia is a cross-platform UI framework for .NET. On embedded Linux,
-the applications draw with Skia on the framebuffer.
+Build a small Avalonia application for the framebuffer with the host
+.NET SDK, run it on the target with a display (virtio-gpu, or the PL111
+of the Versatile Express on ARM), and check that it renders: the
+application reports the rendered size, and the background color is
+read back from the framebuffer.
 
-Avalonia is a set of NuGet packages, that the applications include
-when they are built. This package downloads the pre-built NuGet
-packages needed to build an application for the framebuffer, and
-installs them in the staging directory, to be used as offline package
-source with host-dotnet-sdk-bin. The NuGet packages are checked with
-the SHA-512 hashes published by nuget.org.
-
-The pre-built Skia and HarfBuzz libraries for musl are built on Alpine
-Linux, so they need the C library under its Alpine name: add a symlink.
-
-Also add an avalonia virtual package, so that a variant built from
-source can be added later, like for dotnet-runtime. It holds the
-variables shared by the providers: the NuGet packages of Skia and
-HarfBuzz, that are always pre-built, and the environment to build the
-applications.
-
-The pre-built Avalonia is not available on ARM with musl: it calls
-mmap() with an offset of the size of a pointer, while off_t is always
-64 bits wide on musl, so it fails with EINVAL. This is fixed upstream
-by:
-https://github.com/AvaloniaUI/Avalonia/pull/23135
+Test all the combinations of architecture, C library and .NET runtime
+variant (pre-built and built from source), except ARM with musl, on
+which Avalonia is not available.
 
 Assisted-by: Claude Fable 5.2
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
@@ -162,249 +146,536 @@ Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 Changes v6 -> v7:
 - new patch
 ---
- package/dotnet/Config.in                      |  1 +
- package/dotnet/avalonia-bin/avalonia-bin.hash | 26 +++++++
- package/dotnet/avalonia-bin/avalonia-bin.mk   | 51 ++++++++++++++
- package/dotnet/avalonia/Config.in             | 53 ++++++++++++++
- package/dotnet/avalonia/avalonia.mk           | 70 +++++++++++++++++++
- 5 files changed, 201 insertions(+)
- create mode 100644 package/dotnet/avalonia-bin/avalonia-bin.hash
- create mode 100644 package/dotnet/avalonia-bin/avalonia-bin.mk
- create mode 100644 package/dotnet/avalonia/Config.in
- create mode 100644 package/dotnet/avalonia/avalonia.mk
+ DEVELOPERS                                    |   3 +
+ .../package/br2-external/avalonia/Config.in   |   1 +
+ .../br2-external/avalonia/external.desc       |   1 +
+ .../package/br2-external/avalonia/external.mk |   1 +
+ .../avalonia/package/avalonia-hello/Config.in |   5 +
+ .../package/avalonia-hello/NuGet.config       |   6 +
+ .../package/avalonia-hello/Program.cs         |  71 +++++
+ .../avalonia-hello/avalonia-hello.csproj      |  16 +
+ .../package/avalonia-hello/avalonia-hello.mk  |  28 ++
+ .../testing/tests/package/test_avalonia.py    | 296 ++++++++++++++++++
+ .../package/test_avalonia/linux.fragment      |   6 +
+ 11 files changed, 434 insertions(+)
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/Config.in
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/external.desc
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/external.mk
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Config.in
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/NuGet.config
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Program.cs
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.csproj
+ create mode 100644 support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.mk
+ create mode 100644 support/testing/tests/package/test_avalonia.py
+ create mode 100644 support/testing/tests/package/test_avalonia/linux.fragment
 
-diff --git a/package/dotnet/Config.in b/package/dotnet/Config.in
-index 4e2ac93c9d..58ba5cf980 100644
---- a/package/dotnet/Config.in
-+++ b/package/dotnet/Config.in
-@@ -1,2 +1,3 @@
- source "package/dotnet/dotnet-runtime/Config.in"
- source "package/dotnet/aspnetcore-runtime/Config.in"
-+source "package/dotnet/avalonia/Config.in"
-diff --git a/package/dotnet/avalonia-bin/avalonia-bin.hash b/package/dotnet/avalonia-bin/avalonia-bin.hash
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 335a1edb33..d9af85ac7f 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -1392,8 +1392,11 @@ F:	package/wilc-driver/
+ F:	package/wireshark/
+ F:	package/zlib-ng/
+ F:	support/testing/tests/package/br2-external/aspnetcore-runtime/
++F:	support/testing/tests/package/br2-external/avalonia/
+ F:	support/testing/tests/package/br2-external/dotnet-runtime/
+ F:	support/testing/tests/package/test_aspnetcore_runtime.py
++F:	support/testing/tests/package/test_avalonia.py
++F:	support/testing/tests/package/test_avalonia/
+ F:	support/testing/tests/package/test_dotnet_runtime.py
+ F:	support/testing/tests/package/test_dotnet_runtime/
+ F:	support/testing/tests/package/test_swugenerator.py
+diff --git a/support/testing/tests/package/br2-external/avalonia/Config.in b/support/testing/tests/package/br2-external/avalonia/Config.in
 new file mode 100644
-index 0000000000..f58fab2c29
+index 0000000000..724a093d55
 --- /dev/null
-+++ b/package/dotnet/avalonia-bin/avalonia-bin.hash
-@@ -0,0 +1,26 @@
-+# Locally computed
-+sha256  213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b  licence.md
-+sha256  89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938  LICENSE.txt
-+sha256  21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5  THIRD-PARTY-NOTICES.txt
++++ b/support/testing/tests/package/br2-external/avalonia/Config.in
+@@ -0,0 +1 @@
++source "$BR2_EXTERNAL_AVALONIA_PATH/package/avalonia-hello/Config.in"
+diff --git a/support/testing/tests/package/br2-external/avalonia/external.desc b/support/testing/tests/package/br2-external/avalonia/external.desc
+new file mode 100644
+index 0000000000..a627b61ad0
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/avalonia/external.desc
+@@ -0,0 +1 @@
++name: AVALONIA
+diff --git a/support/testing/tests/package/br2-external/avalonia/external.mk b/support/testing/tests/package/br2-external/avalonia/external.mk
+new file mode 100644
+index 0000000000..915f48639e
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/avalonia/external.mk
+@@ -0,0 +1 @@
++include $(sort $(wildcard $(BR2_EXTERNAL_AVALONIA_PATH)/package/*/*.mk))
+diff --git a/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Config.in b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Config.in
+new file mode 100644
+index 0000000000..2a851dd408
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Config.in
+@@ -0,0 +1,5 @@
++config BR2_PACKAGE_AVALONIA_HELLO
++	bool "avalonia hello"
++	depends on BR2_PACKAGE_AVALONIA
++	help
++	  Simple application for testing avalonia
+diff --git a/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/NuGet.config b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/NuGet.config
+new file mode 100644
+index 0000000000..a3f3aea61c
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/NuGet.config
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<configuration>
++  <packageSources>
++    <clear />
++  </packageSources>
++</configuration>
+diff --git a/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Program.cs b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Program.cs
+new file mode 100644
+index 0000000000..9f859461e6
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/Program.cs
+@@ -0,0 +1,71 @@
++using System;
++using System.Runtime.InteropServices;
++using Avalonia;
++using Avalonia.Controls;
++using Avalonia.Controls.ApplicationLifetimes;
++using Avalonia.Layout;
++using Avalonia.Media;
++using Avalonia.Media.Imaging;
++using Avalonia.Themes.Fluent;
++using Avalonia.Threading;
 +
-+# From nuget.org: packageHash of the catalog entry of each package,
-+# https://api.nuget.org/v3/registration5-gz-semver2/<id>/<version>.json
-+sha512  d36e7d5523c337495b409bb0c557cc9f6c376e702d4758ef724cfebb44d5e69bfe79979b1924a09c23599045d7d9709a9fd39a439bea653d03c7ecb5a230d0cc  avalonia.12.2.1.nupkg
-+sha512  4e509cf39b24557e226e181f5823bdecc9a48b927c16c4ae96e670a2f84a79d08a32dbc4e216aa2a2ecd0124e85466b8b5f540a81371356ca6c06dc56d403a50  avalonia.buildservices.12.0.0.nupkg
-+sha512  5da603726aef62f7336170d9c5991d4ca0a8d1dddd04f612bb01acf24e1046a772b2515a3908b5df33e321bce83198be9e1f573f131106d47351237c00db6d6c  avalonia.fonts.inter.12.2.1.nupkg
-+sha512  074e6a688c2a954c13d234ac1a1e97780c7830f73b05af2e96d725bd49676e60298cd4ba2b2b70ab3189f6c425923a64897db5e80e475515e31ed182165985b7  avalonia.harfbuzz.12.2.1.nupkg
-+sha512  6c0b80d397d7aab5c6b44a71e6227fc94915488e4c36c5a22ba9864634d06c64f7cc49bc08d10abfd9072ccf63e8ee935417ce37a660dcb0ca9eb96843ac7a83  avalonia.linuxframebuffer.12.2.1.nupkg
-+sha512  0a8d53892e1403a6bc3dc489922a3d54e6157f4ab6d2a8ca9c2904fef5a131ca25af7a216826f6b0191c08c76a142daacfdf4b3f0e726ec6e881f734632ebf4f  avalonia.remote.protocol.12.2.1.nupkg
-+sha512  1c176ba917076c9f8c25687919666107fe0de2f0a4d00b5b45982196dc45c12fa3687739c428292de60a96fd7795bef570c38ce7ca8ec74dd982aec1c6783664  avalonia.skia.12.2.1.nupkg
-+sha512  d2d55b4f1a58db4566e882d0cb25ce40e5b2661f2df107630be48843b9cd5fec6b1b74b8522b9008833e9bd6c897451a37adfe74debf1279515dae3b72180791  avalonia.themes.fluent.12.2.1.nupkg
-+sha512  8493b36e88beedfc80e12f13e3b986fb1e5560c4c8df86e672c1cad24a623fa36adc9a1a82f566fda3784f7a2d58975d10273ea65b7bcb119afc126b11a452c8  harfbuzzsharp.8.3.1.3.nupkg
-+sha512  c413a4244f1fcf0caddd8e039f7e96324cee45ec0970aae23fc324bf40a8808c5fcf9e2b386be5a920f95e37cc2ee03a68d3dd7092fb9091c155e52a729ac8d7  harfbuzzsharp.nativeassets.linux.8.3.1.3.nupkg
-+sha512  64222e104f945cc284c08fd98feaa4dbb355b92990eb77858d4179ab6ea112d1e6a127198075e9274745044fd41e99f691c4c68a138ddfd438c5ebdbb0571602  harfbuzzsharp.nativeassets.macos.8.3.1.3.nupkg
-+sha512  a7991dc993e42ef2e10785d41193cdd731c03c135e8db4c09cb493a3d364a634a07f47ab035cb63ada41e643ff089cd461f1ab5844402f4cd30eecd3ad68b200  harfbuzzsharp.nativeassets.webassembly.8.3.1.3.nupkg
-+sha512  156ab246a79aeb509672b10c109a1fa29e59b3ad1eb9713ac331e2f11b6bac4b7a96bcb765a8e2da4d3f59bb54d5b648e870aeae4d22543baca28b17cb046fcf  harfbuzzsharp.nativeassets.win32.8.3.1.3.nupkg
-+sha512  9f257d7c1ba02074d9cbbee163f5bdaf8e400ea69c71067be9ea2b128cc6cd1e76655d298038b6219c3a0c9831b4f6fe14e3c704440f42f1b9c7b60acd5318d5  microcom.runtime.0.11.7.nupkg
-+sha512  712925fbacdfbd34c5d7c06bce5b2ae19c5062dcf4000aa57ec2c446b4b6cd6827c58153027e1c6090ec264f0997b347f4459995c88c21db094c4d9240ca95a5  skiasharp.3.119.4.nupkg
-+sha512  f839cc35826b865ad45180427a16e2d7797be838192335aafcf3dcfda8b110ca04d7cf1aebf5f300c4adbf875454638d476fe8c44e9b32b388562bde0d558f72  skiasharp.nativeassets.linux.3.119.4.nupkg
-+sha512  518871337537a3fa204530d70265b8fdcc81be29de8c8871b6a20526982372cc4f56e218e552e0c6cf3778fb8e05f341bbbb7f59e85317ec3810be6c7620640e  skiasharp.nativeassets.macos.3.119.4.nupkg
-+sha512  7290a28edd9634635ad098cf839498d1ad5d437ef3ab66b22b6f4cb2616403d2e3d057bf0dc3d9653bce4133b49a3396f493db4da350ff8b8c1c115dd56e2851  skiasharp.nativeassets.webassembly.3.119.4.nupkg
-+sha512  445bfd7c9305522e385110a672a43f15acbfb36b5c985c5af540db534f99ceb3a7ddf933a20587ee0527b14edf1b19cb9b167e781bea275ca2b3b77d9a0259cf  skiasharp.nativeassets.win32.3.119.4.nupkg
-diff --git a/package/dotnet/avalonia-bin/avalonia-bin.mk b/package/dotnet/avalonia-bin/avalonia-bin.mk
++class App : Application
++{
++    public override void Initialize()
++    {
++        Styles.Add(new FluentTheme());
++    }
++
++    public override void OnFrameworkInitializationCompleted()
++    {
++        var text = new TextBlock
++        {
++            Text = "Hello from Avalonia",
++            FontSize = 32,
++            Foreground = Brushes.White,
++            HorizontalAlignment = HorizontalAlignment.Center,
++            VerticalAlignment = VerticalAlignment.Center,
++        };
++        var view = new Border
++        {
++            // Solid background, checked in the framebuffer by the test
++            Background = new SolidColorBrush(Color.FromRgb(0x20, 0x50, 0xa0)),
++            Child = text,
++        };
++        if (ApplicationLifetime is ISingleViewApplicationLifetime lifetime)
++            lifetime.MainView = view;
++
++        view.Loaded += (_, _) => DispatcherTimer.RunOnce(() =>
++        {
++            // Text layout and shaping with the embedded Inter font
++            Console.WriteLine($"Text: {text.Bounds.Width > 100 && text.Bounds.Height > 20}");
++
++            // Render the view off-screen with Skia, and read a pixel
++            var size = new PixelSize((int)view.Bounds.Width, (int)view.Bounds.Height);
++            using var bmp = new RenderTargetBitmap(size);
++            bmp.Render(view);
++            var buf = Marshal.AllocHGlobal(4);
++            bmp.CopyPixels(new PixelRect(0, 0, 1, 1), buf, 4, 4);
++            var px = Marshal.ReadInt32(buf);
++            Marshal.FreeHGlobal(buf);
++            Console.WriteLine($"Pixel: {px & 0xffffff:x6} {bmp.Format}");
++
++            Console.WriteLine($"Avalonia {typeof(Application).Assembly.GetName().Version} " +
++                $"rendered {size.Width}x{size.Height} on " +
++                RuntimeInformation.RuntimeIdentifier);
++        }, TimeSpan.FromSeconds(1));
++        base.OnFrameworkInitializationCompleted();
++    }
++}
++
++static class Program
++{
++    static int Main(string[] args) =>
++        AppBuilder.Configure<App>()
++            .UseSkia()
++            .WithInterFont()
++            // There are no system fonts: Inter is the default font
++            .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" })
++            .UseHarfBuzz()
++            .StartLinuxFbDev(args, scaling: 1);
++}
+diff --git a/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.csproj b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.csproj
 new file mode 100644
-index 0000000000..a1770fff59
+index 0000000000..0de4972aac
 --- /dev/null
-+++ b/package/dotnet/avalonia-bin/avalonia-bin.mk
-@@ -0,0 +1,51 @@
++++ b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.csproj
+@@ -0,0 +1,16 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <OutputType>Exe</OutputType>
++    <TargetFramework>net11.0</TargetFramework>
++    <Nullable>enable</Nullable>
++    <UseAppHost>false</UseAppHost>
++    <NuGetAudit>false</NuGetAudit>
++  </PropertyGroup>
++  <ItemGroup>
++    <PackageReference Include="Avalonia" Version="12.2.1" />
++    <PackageReference Include="Avalonia.LinuxFramebuffer" Version="12.2.1" />
++    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
++    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
++    <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.1" />
++  </ItemGroup>
++</Project>
+diff --git a/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.mk b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.mk
+new file mode 100644
+index 0000000000..c68b566dc0
+--- /dev/null
++++ b/support/testing/tests/package/br2-external/avalonia/package/avalonia-hello/avalonia-hello.mk
+@@ -0,0 +1,28 @@
 +################################################################################
 +#
-+# avalonia-bin
++# avalonia hello
 +#
 +################################################################################
 +
-+AVALONIA_BIN_VERSION = 12.2.1
-+AVALONIA_BIN_SITE = $(AVALONIA_NUGET_SITE)/avalonia/$(AVALONIA_BIN_VERSION)
-+AVALONIA_BIN_SOURCE = avalonia.$(AVALONIA_BIN_VERSION).nupkg
-+AVALONIA_BIN_LICENSE = MIT, BSD-3-Clause (Skia), Old-MIT (HarfBuzz), \
-+	OFL-1.1 (Inter font), others
-+AVALONIA_BIN_LICENSE_FILES = licence.md LICENSE.txt THIRD-PARTY-NOTICES.txt
-+AVALONIA_BIN_INSTALL_STAGING = YES
-+AVALONIA_BIN_PROVIDES = avalonia
++AVALONIA_HELLO_DEPENDENCIES = host-dotnet-sdk-bin avalonia
 +
-+# The NuGet packages of Avalonia needed to build an application, in
-+# addition to avalonia itself, as name/version
-+AVALONIA_BIN_NUGET_PACKAGES = \
-+	avalonia.fonts.inter/$(AVALONIA_BIN_VERSION) \
-+	avalonia.harfbuzz/$(AVALONIA_BIN_VERSION) \
-+	avalonia.linuxframebuffer/$(AVALONIA_BIN_VERSION) \
-+	avalonia.remote.protocol/$(AVALONIA_BIN_VERSION) \
-+	avalonia.skia/$(AVALONIA_BIN_VERSION) \
-+	avalonia.themes.fluent/$(AVALONIA_BIN_VERSION) \
-+	$(AVALONIA_RUNTIME_NUGET_PACKAGES)
-+
-+AVALONIA_BIN_EXTRA_DOWNLOADS = \
-+	$(call AVALONIA_NUGET_URLS,$(AVALONIA_BIN_NUGET_PACKAGES)) \
-+	https://raw.githubusercontent.com/AvaloniaUI/Avalonia/$(AVALONIA_BIN_VERSION)/licence.md
-+
-+# The NuGet packages are used as they are, only the license files are
-+# extracted.
-+define AVALONIA_BIN_EXTRACT_CMDS
-+	cp $(AVALONIA_BIN_DL_DIR)/licence.md $(@D)/
-+	$(call AVALONIA_EXTRACT_SKIASHARP_LICENSES,AVALONIA_BIN)
++# Published for the RID of the target, to get its libSkiaSharp.so
++define AVALONIA_HELLO_BUILD_CMDS
++	cp $(AVALONIA_HELLO_PKGDIR)/avalonia-hello.csproj \
++		$(AVALONIA_HELLO_PKGDIR)/NuGet.config \
++		$(AVALONIA_HELLO_PKGDIR)/Program.cs $(@D)/
++	cd $(@D) && $(AVALONIA_DOTNET_ENV) \
++		DOTNET_CLI_HOME=$(@D)/.dotnet-home \
++		NUGET_PACKAGES=$(@D)/.nuget \
++		$(HOST_DIR)/bin/dotnet publish -c Release -o $(@D)/publish \
++		-r $(DOTNET_RID) --self-contained false \
++		--source $(STAGING_DIR)/usr/share/dotnet/nuget \
++		-nodeReuse:false
 +endef
 +
-+define AVALONIA_BIN_INSTALL_STAGING_CMDS
-+	mkdir -p $(STAGING_DIR)/usr/share/dotnet/nuget
-+	$(foreach f,$(AVALONIA_BIN_SOURCE) \
-+		$(call AVALONIA_NUGET_FILES,$(AVALONIA_BIN_NUGET_PACKAGES)),\
-+		$(INSTALL) -m 0644 $(AVALONIA_BIN_DL_DIR)/$(f) \
-+			$(STAGING_DIR)/usr/share/dotnet/nuget/$(f)
-+	)
-+endef
-+
-+define AVALONIA_BIN_INSTALL_TARGET_CMDS
-+	$(AVALONIA_INSTALL_MUSL_LIBC_LINK)
++define AVALONIA_HELLO_INSTALL_TARGET_CMDS
++	mkdir -p $(TARGET_DIR)/opt/avalonia-hello
++	cp -a $(@D)/publish/. $(TARGET_DIR)/opt/avalonia-hello/
 +endef
 +
 +$(eval $(generic-package))
-diff --git a/package/dotnet/avalonia/Config.in b/package/dotnet/avalonia/Config.in
+diff --git a/support/testing/tests/package/test_avalonia.py b/support/testing/tests/package/test_avalonia.py
 new file mode 100644
-index 0000000000..39e3d35df9
+index 0000000000..1f5fda763e
 --- /dev/null
-+++ b/package/dotnet/avalonia/Config.in
-@@ -0,0 +1,53 @@
-+config BR2_PACKAGE_AVALONIA
-+	bool "avalonia"
-+	depends on BR2_PACKAGE_DOTNET_RUNTIME
-+	depends on BR2_PACKAGE_HOST_DOTNET_SDK_BIN_HOST_ARCH_SUPPORTS
-+	# mmap() offset of the wrong size on 32-bit musl, fixed by
-+	# https://github.com/AvaloniaUI/Avalonia/pull/23135
-+	depends on !(BR2_arm && BR2_TOOLCHAIN_USES_MUSL)
-+	select BR2_PACKAGE_FONTCONFIG # libSkiaSharp.so
-+	help
-+	  Avalonia is a cross-platform UI framework for .NET. On
-+	  embedded Linux, applications draw with Skia directly on the
-+	  framebuffer (Avalonia.LinuxFramebuffer), without a window
-+	  system.
++++ b/support/testing/tests/package/test_avalonia.py
+@@ -0,0 +1,296 @@
++import time
 +
-+	  Avalonia is a set of NuGet packages, that the applications
-+	  include when they are built. This package provides the NuGet
-+	  packages needed to build an application for the framebuffer
-+	  with the Fluent theme and the Inter font, and installs them in
-+	  $(STAGING_DIR)/usr/share/dotnet/nuget, to be used as offline
-+	  package source by the packages of the applications, built
-+	  with host-dotnet-sdk-bin. They must use
-+	  $(AVALONIA_DOTNET_ENV), that disables the build telemetry of
-+	  Avalonia.
++import infra
++from tests.package.test_dotnet_runtime import (
++    TestDotnetRuntimeAarch64,
++    TestDotnetRuntimeArm,
++    TestDotnetRuntimeLoongarch64,
++    TestDotnetRuntimeRiscv64,
++    TestDotnetRuntimeX8664,
++)
 +
-+	  The applications must be published for the RID of the target
-+	  ($(DOTNET_RID)), so that they include the pre-built Skia and
-+	  HarfBuzz libraries (libSkiaSharp.so, libHarfBuzzSharp.so) for
-+	  the target. As there are no system fonts, they should set the
-+	  Inter font as default font. The default input backend uses
-+	  libinput (BR2_PACKAGE_LIBINPUT), the evdev one libevdev.
 +
-+	  https://avaloniaui.net/
++class AvaloniaBase:
++    br2_external = [
++        infra.filepath("tests/package/br2-external/dotnet-runtime"),
++        infra.filepath("tests/package/br2-external/avalonia"),
++    ]
++    # The default input backend of Avalonia.LinuxFramebuffer uses
++    # libinput, that needs udev.
++    config = \
++        """
++        BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_EUDEV=y
++        BR2_PACKAGE_LIBINPUT=y
++        BR2_PACKAGE_AVALONIA=y
++        BR2_PACKAGE_AVALONIA_HELLO=y
++        """
++    # Framebuffer of the virtio GPU and virtio input devices, for the
++    # kernels built by the tests
++    linux_fragment = infra.filepath("tests/package/test_avalonia/linux.fragment")
++    kernel_config = \
++        f"""
++        BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="{linux_fragment}"
++        """
++    # A display, a keyboard and a pointer, like a real device: libinput
++    # needs input devices.
++    emulator_options = ["-device", "virtio-gpu-pci",
++                        "-device", "virtio-keyboard-pci",
++                        "-device", "virtio-tablet-pci"]
 +
-+if BR2_PACKAGE_AVALONIA
++    def check_avalonia(self):
++        self.login()
++        libc = "musl-" if "_MUSL" in self.config else ""
 +
-+# The pre-built NuGet packages are the only provider
-+config BR2_PACKAGE_AVALONIA_BIN
-+	bool
-+	default y
-+	select BR2_PACKAGE_HAS_AVALONIA
++        out, ret = self.emulator.run("cat /sys/class/graphics/fb0/bits_per_pixel "
++                                     "/sys/class/graphics/fb0/virtual_size")
++        self.assertEqual(ret, 0)
++        bpp = int(out[0])
++        width, height = out[1].split(",")
 +
-+config BR2_PACKAGE_HAS_AVALONIA
-+	bool
++        # The application draws on the framebuffer until it is killed
++        self.assertRunOk("dotnet /opt/avalonia-hello/avalonia-hello.dll "
++                         "> /tmp/avalonia.log 2>&1 &")
++        for attempt in range(60):
++            _, ret = self.emulator.run("grep -q rendered /tmp/avalonia.log")
++            if ret == 0:
++                break
++            time.sleep(2 * self.timeout_multiplier)
++        out, ret = self.emulator.run("cat /tmp/avalonia.log")
++        self.assertEqual(out, [
++            # Text layout and shaping with the Inter font
++            "Text: True",
++            # Background color, rendered off-screen with Skia
++            "Pixel: 2050a0 Bgra8888",
++            f"Avalonia 12.2.1.0 rendered {width}x{height} on "
++            f"linux-{libc}{self.rid_arch}",
++        ])
 +
-+config BR2_PACKAGE_PROVIDES_AVALONIA
-+	string
-+	default "avalonia-bin" if BR2_PACKAGE_AVALONIA_BIN
++        # The background color must be on the framebuffer: XRGB8888 or
++        # RGB565, little endian. The pixel at the top right corner is
++        # read, as the mouse pointer is drawn at the top left one.
++        out, ret = self.emulator.run(f"dd if=/dev/fb0 bs={bpp // 8} "
++                                     f"skip={int(width) - 1} count=1 "
++                                     "2>/dev/null | od -An -tx1")
++        self.assertEqual(ret, 0)
++        pixel = out[0].split()
++        if bpp == 32:
++            self.assertEqual(pixel[:3], ["a0", "50", "20"])
++        else:
++            # Skia rounds 0xa0 to 19 (not 20) on 5 bits
++            self.assertEqual(bpp, 16)
++            self.assertEqual(pixel[:2], ["93", "22"])
 +
-+endif
++        self.assertRunOk("killall dotnet")
 +
-+comment "avalonia needs a glibc toolchain on ARM"
-+	depends on BR2_PACKAGE_DOTNET_RUNTIME
-+	depends on BR2_arm && BR2_TOOLCHAIN_USES_MUSL
-diff --git a/package/dotnet/avalonia/avalonia.mk b/package/dotnet/avalonia/avalonia.mk
++
++class TestAvaloniaArm(AvaloniaBase, TestDotnetRuntimeArm):
++    # The Versatile Express of the builtin kernel has a PL111 display
++    # controller, and PS/2 keyboard and mouse. The root filesystem
++    # doesn't fit in 512 MB: use the maximum of the Versatile Express.
++    emulator_options = ["-m", "1G"]
++
++
++class TestAvaloniaAarch64(AvaloniaBase, TestDotnetRuntimeAarch64):
++    pass
++
++
++class TestAvaloniaX8664(AvaloniaBase, TestDotnetRuntimeX8664):
++    # Only the virtio GPU, without the standard VGA
++    emulator_options = ["-vga", "none"] + AvaloniaBase.emulator_options
++
++
++class TestAvaloniaRiscv64(AvaloniaBase, TestDotnetRuntimeRiscv64):
++    pass
++
++
++class TestAvaloniaLoongarch64(AvaloniaBase, TestDotnetRuntimeLoongarch64):
++    # The kernel also needs the configuration fragment of the .NET
++    # runtime test
++    kernel_config = \
++        f"""
++        BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="{TestDotnetRuntimeLoongarch64.linux_fragment} {AvaloniaBase.linux_fragment}"
++        """
++
++
++class TestAvaloniaBinArmGlibc(TestAvaloniaArm):
++    config = TestDotnetRuntimeArm.config + \
++        AvaloniaBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++class TestAvaloniaBinAarch64Glibc(TestAvaloniaAarch64):
++    config = TestDotnetRuntimeAarch64.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_GLIBC_STABLE=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++class TestAvaloniaBinAarch64Musl(TestAvaloniaAarch64):
++    config = TestDotnetRuntimeAarch64.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_MUSL_STABLE=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++class TestAvaloniaBinX8664Glibc(TestAvaloniaX8664):
++    config = TestDotnetRuntimeX8664.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_STABLE=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++class TestAvaloniaBinX8664Musl(TestAvaloniaX8664):
++    config = TestDotnetRuntimeX8664.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcArmGlibc(TestAvaloniaArm):
++    config = TestDotnetRuntimeArm.config + \
++        AvaloniaBase.config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_ARMV7_EABIHF_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcAarch64Glibc(TestAvaloniaAarch64):
++    config = TestDotnetRuntimeAarch64.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcAarch64Musl(TestAvaloniaAarch64):
++    config = TestDotnetRuntimeAarch64.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_AARCH64_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcX8664Glibc(TestAvaloniaX8664):
++    config = TestDotnetRuntimeX8664.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcX8664Musl(TestAvaloniaX8664):
++    config = TestDotnetRuntimeX8664.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcRiscv64Glibc(TestAvaloniaRiscv64):
++    config = TestDotnetRuntimeRiscv64.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_GLIBC_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcRiscv64Musl(TestAvaloniaRiscv64):
++    config = TestDotnetRuntimeRiscv64.config + \
++        AvaloniaBase.config + \
++        AvaloniaBase.kernel_config + \
++        """
++        BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_RISCV64_LP64D_MUSL_STABLE=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcLoongarch64Glibc(TestAvaloniaLoongarch64):
++    config = TestDotnetRuntimeLoongarch64.base_config + \
++        AvaloniaBase.config + \
++        TestAvaloniaLoongarch64.kernel_config + \
++        """
++        BR2_TOOLCHAIN_BUILDROOT_GLIBC=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
++
++
++# gitlab-runner: large
++class TestAvaloniaSrcLoongarch64Musl(TestAvaloniaLoongarch64):
++    config = TestDotnetRuntimeLoongarch64.base_config + \
++        AvaloniaBase.config + \
++        TestAvaloniaLoongarch64.kernel_config + \
++        """
++        BR2_TOOLCHAIN_BUILDROOT_MUSL=y
++        BR2_PACKAGE_DOTNET_RUNTIME_SRC=y
++        """
++
++    def test_run(self):
++        self.check_avalonia()
+diff --git a/support/testing/tests/package/test_avalonia/linux.fragment b/support/testing/tests/package/test_avalonia/linux.fragment
 new file mode 100644
-index 0000000000..20bde64d41
+index 0000000000..8f22b0c346
 --- /dev/null
-+++ b/package/dotnet/avalonia/avalonia.mk
-@@ -0,0 +1,70 @@
-+################################################################################
-+#
-+# avalonia
-+#
-+################################################################################
-+
-+# The variables below are shared by the providers, and only used in
-+# their recipes and download lists, that are expanded after this file
-+# is parsed.
-+
-+AVALONIA_NUGET_SITE = https://api.nuget.org/v3-flatcontainer
-+
-+AVALONIA_HARFBUZZSHARP_VERSION = 8.3.1.3
-+AVALONIA_SKIASHARP_VERSION = 3.119.4
-+
-+# Pre-built NuGet packages needed to build an application, as
-+# name/version, in addition to the ones of Avalonia itself, for all the
-+# providers. SkiaSharp and HarfBuzzSharp always need the native assets
-+# for macOS, Windows and WebAssembly, even if they are not used.
-+AVALONIA_RUNTIME_NUGET_PACKAGES = \
-+	avalonia.buildservices/12.0.0 \
-+	harfbuzzsharp/$(AVALONIA_HARFBUZZSHARP_VERSION) \
-+	harfbuzzsharp.nativeassets.linux/$(AVALONIA_HARFBUZZSHARP_VERSION) \
-+	harfbuzzsharp.nativeassets.macos/$(AVALONIA_HARFBUZZSHARP_VERSION) \
-+	harfbuzzsharp.nativeassets.webassembly/$(AVALONIA_HARFBUZZSHARP_VERSION) \
-+	harfbuzzsharp.nativeassets.win32/$(AVALONIA_HARFBUZZSHARP_VERSION) \
-+	microcom.runtime/0.11.7 \
-+	skiasharp/$(AVALONIA_SKIASHARP_VERSION) \
-+	skiasharp.nativeassets.linux/$(AVALONIA_SKIASHARP_VERSION) \
-+	skiasharp.nativeassets.macos/$(AVALONIA_SKIASHARP_VERSION) \
-+	skiasharp.nativeassets.webassembly/$(AVALONIA_SKIASHARP_VERSION) \
-+	skiasharp.nativeassets.win32/$(AVALONIA_SKIASHARP_VERSION)
-+
-+# $(1): NuGet packages, as name/version
-+AVALONIA_NUGET_FILES = $(foreach p,$(1),$(subst /,.,$(p)).nupkg)
-+AVALONIA_NUGET_URLS = \
-+	$(foreach p,$(1),$(AVALONIA_NUGET_SITE)/$(p)/$(subst /,.,$(p)).nupkg)
-+
-+# The license files of the pre-built Skia and HarfBuzz libraries, from
-+# the SkiaSharp package. $(1): package prefix
-+define AVALONIA_EXTRACT_SKIASHARP_LICENSES
-+	unzip -q -o -d $(@D) \
-+		$($(1)_DL_DIR)/skiasharp.nativeassets.linux.$(AVALONIA_SKIASHARP_VERSION).nupkg \
-+		LICENSE.txt THIRD-PARTY-NOTICES.txt
-+endef
-+
-+# Environment to build the applications: the build telemetry of
-+# Avalonia (Avalonia.BuildServices) must not try to use the network.
-+AVALONIA_DOTNET_ENV = \
-+	$(HOST_DOTNET_SDK_BIN_ENV) \
-+	AVALONIA_TELEMETRY_OPTOUT=1
-+
-+# The musl variants of libSkiaSharp.so are built on Alpine Linux, and
-+# need the C library under its Alpine name.
-+ifeq ($(BR2_TOOLCHAIN_USES_MUSL),y)
-+ifeq ($(BR2_aarch64),y)
-+AVALONIA_MUSL_ARCH = aarch64
-+else ifeq ($(BR2_arm),y)
-+AVALONIA_MUSL_ARCH = armv7
-+else ifeq ($(BR2_x86_64),y)
-+AVALONIA_MUSL_ARCH = x86_64
-+else
-+AVALONIA_MUSL_ARCH = $(BR2_ARCH)
-+endif
-+define AVALONIA_INSTALL_MUSL_LIBC_LINK
-+	ln -sf libc.so $(TARGET_DIR)/lib/libc.musl-$(AVALONIA_MUSL_ARCH).so.1
-+endef
-+endif
-+
-+$(eval $(virtual-package))
++++ b/support/testing/tests/package/test_avalonia/linux.fragment
+@@ -0,0 +1,6 @@
++CONFIG_DRM=y
++CONFIG_DRM_VIRTIO_GPU=y
++CONFIG_FB=y
++CONFIG_DRM_FBDEV_EMULATION=y
++CONFIG_INPUT_EVDEV=y
++CONFIG_VIRTIO_INPUT=y
 -- 
 2.47.3
 
