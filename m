@@ -1,94 +1,109 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A08606A31D
-	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 00:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795DA606A339
+	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 07:52:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XRsKEo0H
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=kclJsTob;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=pIbTnOnr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E4F3580E1E;
-	Mon, 14 Dec 2026 00:53:24 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 525F360619;
+	Mon, 14 Dec 2026 07:52:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1Yqd8THjYJDW; Mon, 14 Dec 2026 00:53:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 29A7D80DC2
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797209603;
-	b=DvPrSSXGt/IKvP5edf14/qUxhGccACZd5fwHkUn8D0IieNNjW78Dzm3Ojx8NsYoxJzIN
-	 jet/U4GtkY1uOQGdM71MeeNb/c/hvVL7wvFO3Ze7kZuKOVw0X883cKr5dUjh8Lyt2fKoW
-	 yN0+L6OTuzJmTY3lyhpQl8hBe1SbK6URsQ/2Hy605IerNXCO7/ZlOOs5UQwgj77LmbyOA
-	 ZRWt+3yev364NesfZHq6m2xXYSfxKQ6tQi9427FYbUWoRbD7SV2FY+m1+SQQACR2KZBaB
-	 jyx/5qSdFpf3NXkClqQsYNGyg45XtDdzwa2DA3ncVNIxm/C12mPrcdcvJrjYnq1yzBA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZKcHaZE_B0U6; Mon, 14 Dec 2026 07:51:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 288B06060B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797234719;
+	b=lj2sM5c9vYk83MCzBYe6qEhEgo7+sJGJe1jPXxiTDr32KxA3MKTHVCyVjRX7Calvf4qq
+	 MxEOUw2oeJeWJdy5xgcmppNc3Q4rwJsIOuQn/qHu9DqEoCJ947B8dyiqmoSRwfETKt4x9
+	 oUeAIRGXxlQjXGXLaqL44+ayN5gRYLDjJuyXsZiTItFA0CHoCrxEZZ72SXqtoBxbiKx+F
+	 TrioKNyJzA3KTzZpbeUjQbVmpgl7b9wuz5cqJvCShcuaph689yHPT7v7aQEqn3lC7eN9K
+	 IsOnojCcUm52lcYasdpR0D7RnHjLKlv7VIKWESUMxq9pFEzc0V6r4P/UzLHe08a7gBA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797209603;
+	c=relaxed/relaxed; t=1797234719;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:To:References:
-	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
-	 Errors-To:Sender;
-	bh=pIsM3ho6xPwHtvPefX98aYkY8NgDIIakgpl/V8La+6U=;
-	b=OvGqwvhlv+XLNx5WNXNAf8oimgq3qAWqMrcUe6ntvPk5fT0j2wEm67NPvvmwPefaCtN5
-	 2qviEOGEFP9xpZ/iIbWAU93aFDGK7SUENYD21q8zuR1mMfcc9pbS1WfKIc0Zozp2R5isF
-	 S6RO75ApMrnmHh0ihou+UJKDFIE6Rr3LF0wxKgc3yPASU2CU/EOpkmc+xShl+zG57lwV3
-	 /UGZL2vBZR6UlxK2KNnr8Wirmd3bqpcHf9e+s51tCYItd9RHc19obYwMzz4OW6TlPPLGw
-	 qC53sYRq9kFwGA4/fB3z9sxflUNa5s0soUgVGSsXEK1HuIJZuM94PP+xm7CTClLIekA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:Received:From:To:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-MIME-Autoconverted:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Vl6EzOLD16YrV7sX5+LZ00OSkrsokj8uj7+tDe5eaTw=;
+	b=WrrjivfOMpY1dYeiY/TGoSEDqZJEEhjzUpaOg/7NJ4HSeu9JRKyayQfpsuQL+FUb+3G3
+	 zR9XaIfzIN/BuVMxWGKB2TwZ5XZ9eDBcjAAKfDEsjaXR8BPAPrLiH5JM7KW1Cc59NWT9V
+	 PYNXIwQvILYijAHVTelFeB7EVg4uoIhUDm3u8px4xuU+ySch+8y0RpI6r1vxjPG6hYAqI
+	 RSJDvDkOwrHZMv78+vIU2ClqJExjuWTZr2sdQvrTCgw7ImG/FNSZ7ed2c7i8dumdyucG0
+	 GVWrAKIM1xnv/KE7hBCnaZG+8vCYMfvcbAWkwcZSf93py6ddlQoEpXwo8ARJk/t2ekQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797209603;
-	bh=pIsM3ho6xPwHtvPefX98aYkY8NgDIIakgpl/V8La+6U=;
-	h=Date:To:References:In-Reply-To:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
-	 From;
-	b=XRsKEo0HvqJCuK59bbjY6YHRw/v7dmNrA/OiOnO38Apm0XQwcOlYSTzBJo7MifUR8
-	 KlCEg94vjEjcVzOmNlgGbZ7BWfut5l4Cai7eczPJfR82EBm0rIE68GaQPY3dKziYDP
-	 sxMYi4eCgHY28lYEd0PwcYigm7SlBVnl02+8FjFMGSY/hV/Q/28Z47GOjAb0QKU8O/
-	 3p57a53y838MdfELB413v+2sE9nbQtn+trhx+QG2wWIJ5RktJWmWirHBo+LZkltSpl
-	 8ZVA5e2rb2JJfSGbkWLEFp+3rEcYfmAsCkqZCV2hJ+xA+DCuCPVEjB741QBuYPfYTM
-	 QocTQP4SB1wlA==
+	s=default; t=1797234719;
+	bh=Vl6EzOLD16YrV7sX5+LZ00OSkrsokj8uj7+tDe5eaTw=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=kclJsTobgai59vV+JAgAkr2CRRXOXm6LPzU2b/tKE3EUAzVgzXHM+R8qPXH6s+Sbz
+	 hxGtPqhD/iAKlSLLDc22xX7WTdM0IyDTEvYdvsVGezF0S7ay534TU/tMitHYxdaGni
+	 /U4uP0UbEAn7SbmkT88Ly7tZ/Hvl47qduxN8Lfbdw4QfoDIw3JYF8DwmuYKtgcGfiR
+	 NYlvMyyPyXgnakxlmn3YW1/wAMCqYY72ZMjvJpNgBHx4tVY7U+ED3V7mvB4sQ1X8e5
+	 kTIdC1WHbZPS3SmpQspdtTVu3e9CvqFM7RB9HC3E9RMLIyUk+ZlReORqoeiqE1TPrW
+	 vRXB1wqHIgPOg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 29A7D80DC2;
-	Mon, 14 Dec 2026 00:53:23 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1B560762
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 00:53:22 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 288B06060B;
+	Mon, 14 Dec 2026 07:51:59 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A4C2B105
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 07:51:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 0C95E4008D
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 00:53:22 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A1EC180BB9
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 07:51:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rYPbjiGwSv4Y for <buildroot@buildroot.org>;
- Mon, 14 Dec 2026 00:53:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C112840087
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
- helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
-Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C112840087
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 00:53:19 +0000 (UTC)
-Received: from [192.168.178.20] (unknown [212.37.174.96])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 8CCEC2C850EA;
- Mon, 14 Dec 2026 01:53:17 +0100 (CET)
-Message-ID: <3f0996b6-5482-4b10-9ea3-d526478141ec@bubu1.eu>
-Date: Mon, 14 Dec 2026 01:53:16 +0100
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lmdItQZKHsvG for <buildroot@buildroot.org>;
+ Mon, 14 Dec 2026 07:51:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8F1D580AD3
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=34.202.193.197
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=34.202.193.197;
+ helo=sendmail.purelymail.com; envelope-from=peko@korsgaard.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=purelymail.com header.i=@purelymail.com
+ header.a=rsa-sha256 header.s=purelymail2 header.b=pIbTnOnr
+Received: from sendmail.purelymail.com (sendmail.purelymail.com
+ [34.202.193.197])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 8F1D580AD3
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 07:51:55 +0000 (UTC)
+DKIM-Signature: a=rsa-sha256;
+ b=pIbTnOnr3JlzXQLy1O2pL/nwFA/uM0kIAo4RNV9AOY9CUNfDRkl6UepIVEALo04bXxxROdZJ5f9i03fmopzMYk+GEo5QwQRYQHi5rcOg6BRuI5WTqY7NU9bzc9vh3enddTVcR5VLhN85DR/SYF3UJ4xrODqe22w3cPv1fNnsdv5qYs1nu8oGCw2NRn90CAc/rBLRp/M48w8unoJMmMaqYy5gCKcVENITg3yFDNTOQmfrA+4TtXqM6YM7WPwklFoBJUxf+3AvVfRNGUkpJPZ/zQI556z+BFtWDRXZ7LiHyhUzQpaJ0i1CsGrkAujhlM6HLaCNyi3fbY47ripEEWPfLw==;
+ s=purelymail2; d=purelymail.com; v=1;
+ bh=qjoC5M1cUtBf+4X8ObejuTM0Dcky6SBVuJn3bI4Dr48=;
+ h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID; 
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: buildroot@buildroot.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1789842194; 
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 07:51:51 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+ (envelope-from <peko@dell.be.48ers.dk>) id 1xd0qc-00000001VBR-1xfp;
+ Mon, 14 Dec 2026 08:51:50 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: buildroot@buildroot.org
+Date: Mon, 14 Dec 2026 08:51:47 +0100
+Message-ID: <20261214075148.358160-1-peter@korsgaard.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Michael Nosthoff <buildroot@heine.tech>, buildroot@buildroot.org
-References: <20261210153559.3833334-2-buildroot@heine.tech>
-Content-Language: en-US
-In-Reply-To: <20261210153559.3833334-2-buildroot@heine.tech>
-Subject: Re: [Buildroot] [PATCH v3] package/boost: fix building MPI and
- graph-parallel
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Subject: [Buildroot] [PATCH] package/luksmeta: security bump to version 11
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -98,49 +113,58 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
-Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 16:35, Michael Nosthoff via buildroot wrote:
-> Boost skips its MPI and parallel graph libraries when MPI support is not
-> configured, so enabling these options can succeed without installing the
-> requested libraries.
-> 
-> Select Open MPI and Boost.Serialization for Boost.MPI, propagate Open
-> MPI's requirements, and select Boost.MPI for parallel graph.
-> Configure MPIs target headers and library explicitly, since the
-> target compiler wrappers cannot run on the build host.
-> 
-> Extend the BOOST_CHECK_TARGET_LIBRARIES pattern to not match
-> graph_parallel for graph.
-> 
-> Fixes:
->   warning: skipping optional Message Passing Interface (MPI) library.
->   note: to enable MPI support, add "using mpi ;" to user-config.jam.
->   note: to suppress this message, pass "--without-mpi" to bjam.
->   note: otherwise, you can safely ignore this message.
-> 
-> Fixes: f64a740f3604 ("boost: New package added. Version 1.47")
-> Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
-> ---
+Fixes the following security issues:
 
-Applied to master, thanks!
-These were skipped in the boost runtime tests with a comment that 
-they're not working. Could you update the runtime tests to add these now?
+CVE-2026-107565: Incomplete gap-boundary and overlap checks in LUKS1
+metadata allocator allow data corruption
 
-Marcus
+CVE-2026-111555: Missing slot-range validation permits out-of-gap device I/O
 
-(I'm still planning to merge the boost update as well. I want to do 
-another test run on those first though)
+For details, see the release notes:
+https://github.com/latchset/luksmeta/releases/tag/v11
+
+Signed-off-by: Peter Korsgaard <peter@korsgaard.com>
+---
+ package/luksmeta/luksmeta.hash | 2 +-
+ package/luksmeta/luksmeta.mk   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/package/luksmeta/luksmeta.hash b/package/luksmeta/luksmeta.hash
+index 5936fb56f3..eba3b2c783 100644
+--- a/package/luksmeta/luksmeta.hash
++++ b/package/luksmeta/luksmeta.hash
+@@ -1,3 +1,3 @@
+ # Locally calculated
+-sha256  a842538ba39680c8319c41dac0bcc082fe40fb43342561761925c0daa1a48f28  luksmeta-10.tar.bz2
++sha256  0a9649fec5643cdd33329bda01e1826754e653818b9532464c7dff49af47a3cb  luksmeta-11.tar.bz2
+ sha256  4b72eb6b5a336cd3ec837cc2d6347c23bf7574168db6b4802267700b93021abf  COPYING
+diff --git a/package/luksmeta/luksmeta.mk b/package/luksmeta/luksmeta.mk
+index bfbda9fb36..23ff1cb9cb 100644
+--- a/package/luksmeta/luksmeta.mk
++++ b/package/luksmeta/luksmeta.mk
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-LUKSMETA_VERSION = 10
++LUKSMETA_VERSION = 11
+ LUKSMETA_SOURCE = luksmeta-$(LUKSMETA_VERSION).tar.bz2
+ LUKSMETA_SITE = https://github.com/latchset/luksmeta/releases/download/v$(LUKSMETA_VERSION)
+ LUKSMETA_LICENSE = LGPL-2.1+
+-- 
+2.47.3
+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
