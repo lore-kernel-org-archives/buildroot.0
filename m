@@ -1,122 +1,93 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838DD606A692
-	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 11:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584F3606A31D
+	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 11:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hlGCJbqe
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=oweXYcJH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5AA4C60600;
-	Mon, 14 Dec 2026 11:29:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2FCEC4070E;
+	Mon, 14 Dec 2026 11:47:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id g4S43n_vSGby; Mon, 14 Dec 2026 11:29:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 587FD606DB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797247749;
-	b=VMRkemtMlQExM9L+YLOxdg8SJ4aqE7Ey+3WynPqun0ulCdzAGBsvc+91KDuSGxGloITF
-	 hqz4sri13j6PGdoKAwfkyDi14tpL1C1IuWjlKIzyDznFDEqzEDSpBIzMathd9XPN8gvmv
-	 sCMA3U9G4Z2cl6L+Mho2nZVLdgNdLTAlGwgE2WuC1N0Y1CYvFMh9qmkw8TG+irFmfrD8K
-	 9DVhM6rTKQ6qBMSRcCVAvVPc/rnBDSrDv2/z5xO+yFR/pZ1OzL97VQZim5XnkhoHE9U/J
-	 zJtKcBse31IK4TRuxBTjl7vLH8x4qBqqeHzPe4Te3IgK5PDsdB/mDPi/Zn3uH0DqKew==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YesJg1VYwt5y; Mon, 14 Dec 2026 11:47:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 04607406E4
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797248864;
+	b=Z+fSUtySpCwDGy7XlHi4cohNAGNibKbR84f4LjL3QtoOCU3e3pLKRcjE2w9bWXx9o8Uk
+	 NwjoOnvtlbSH6Cys+2RwExKIXnYw6boR9NmiblFvOjUcIDQ+LQE26yyf/MOSKpIOg8JQJ
+	 FjO2moufOqglMI+AMFAGPixK+XG0toBADsCytvvXj1KhFTY9S+I9M+U/J/w76pWZxV7sj
+	 gDE9PTdUJ5zyM3EyW8QqB4+4Y4ncrsuxlUBMMrqGKTu75gGtctCi5hUzZNv58aXSMASQE
+	 0EAUYWkLXfPIssPRhBe1KKn7lYwhDoa3GKFY+EP/l9C5Ml/JbuMxv94jBSBLN5guQjQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797247749;
+	c=relaxed/relaxed; t=1797248864;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=9CPq8IvZZkoWJTAQ6WpBBbtOBYln2mihK23EVMy/v2Q=;
-	b=dJv3/VnsAy9Tj5163geij9jcH3Cu1VkWHoxZRdonwtpJXleiMqsDhhdkAQhdcknQ5fgm
-	 OrjcrhMYx1OjQwmmNlZ3JcLQAkzMTbOA6XwAkaS1iRqhnj5QEJ4WetMnMLyclUhdAUrLs
-	 EnO6rxtC64nW2CKKkpc1Oe33TyRW9uG+BeInlS6rAmnLrwJhH/8F0P74VPVXfwpT44heV
-	 piZQk7UVB4BbvHodVaBjt46kFPyfAYi0S/qYBNgpsy5nj3hGjTevnQoOQtRhVWGviZuKZ
-	 Qdf6gWVvn3B9yf+xZFFPGEL5eg3cNCQzGg6dF68TKF8pALuG/6rmuf53/C2SqKgL+hA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 In-Reply-To:References:Date:To:MIME-Version:Message-ID:User-Agent:
+	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=65Fkvqtr7Pcc7WvctdfrS4W0m1WVB7TZ/mFdzmhNwho=;
+	b=poY0UEH6RsvC0Cc1CcjGVxO6/JTgA1UmsxUsDDiJ1nkJ9g7q45hjIUuxMDbD0CYN72mH
+	 yBAAH+N+4DZcNTylyOUlRDMhjwmf9H34MO+hj7y8nNqdPI1qSc8vJz9iQixblu9Rd/i/r
+	 baN4CzX2ydq3lf0CTWkAeB+/IDYaaEgKz/+CCGYCOuob3msKe5UQs7s/GTVxX971kG30/
+	 ePCTzcTpLILHasfxGJef6LDa0nzGSUZkqO6vMwaBSHPK7ejnXOOAeDIj6e2kb9IHoSzeg
+	 nAemIwTp9RhmmOdGiTeMcsZQxiPztkeb4W6zcpC+0kgoBOP1IllJb8R2Z199J/FyahQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797247749;
-	bh=9CPq8IvZZkoWJTAQ6WpBBbtOBYln2mihK23EVMy/v2Q=;
-	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=hlGCJbqeiNF0ue4+3L0mmVMTXxwJQMRxy753vQYU4jAOD8mHzWyK/6wEterFnds1n
-	 uaJdTR7GO8r0rxVYp3KaWQNOhnyNP1ZDvLqss4Oxaj6VHOTYPMpa/hldBsG9byK5hV
-	 r7D6fUw6Oe5WYbJ+vab7/PzznlGhurog3+vcNBhrkjeDPdfXm6bRkXUPz/skNtDtoo
-	 0g48GXmKO2cw8HSRJnn+Hg/FvNtipYNF5nIeT1V7JS95dfQ7ZB4jLz8hP8PDfD5mY1
-	 VI+bgpjuul8/fshxMZse+BlOF5rsJoZOK1qH/q+XhIFXx4MCjg/aF+a3arXM7A5R3s
-	 UvNwfDSbfRKWQ==
+	s=default; t=1797248864;
+	bh=65Fkvqtr7Pcc7WvctdfrS4W0m1WVB7TZ/mFdzmhNwho=;
+	h=In-Reply-To:References:Date:To:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
+	 From;
+	b=oweXYcJHAz59KMNr54DadBMsK1jICfY8HqSUQR3Bbk3GdUow5RCwSvLwGws13dXSI
+	 A3/TZByB9yPiSNMS87VODlUwlrrioUAbv4Q0vjggHsROIuPhouNRZfyN5X+gDngt3G
+	 tGm4NVsjT4dAYB1Q5P6TQ7Q2lyQEh3AhxCcfh0gmlvnQbYJy0Jx2hULd1rOv0j+/V4
+	 IdZcNAkwEcH933AguZ0LuBFOvI4j5FzwR31lDw5Tdt6b7IktpIkDiSbF65/kWi6aM5
+	 Y1WwZg6ZQ5hR4OwTcx/7dbFf+N7SPTrffpChK+STj/HEwGmmX+VPeJN3F1xqUBuYmf
+	 x8DZKZ/vWkTUA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 587FD606DB;
-	Mon, 14 Dec 2026 11:29:09 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0D917111
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 11:29:08 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 04607406E4;
+	Mon, 14 Dec 2026 11:47:44 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 30E022DF
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 11:47:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 0B813606DB
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 11:29:08 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 21E7980C95
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 11:47:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KxsYTbuYBc5p for <buildroot@buildroot.org>;
- Mon, 14 Dec 2026 11:29:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E548860600
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UVpZle-9EAPz for <buildroot@buildroot.org>;
+ Mon, 14 Dec 2026 11:47:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 473A580C8F
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
- envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp3.osuosl.org (Postfix) with ESMTPS id E548860600
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 11:29:06 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4a32576da88so1953479f8f.3
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 03:29:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797247744; x=1797852544;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=sDfZHwlVR8te/pYlPeF/zdr/GIZlcE6qUmX5AgCidVM=;
- b=kcd7LEeIJJQkh/6UP46d8/s9Ol27vlsXeDfM5mk8aovZOH4HhmXwnfAVJZmJR9IEfe
- LMN+IixDYw62UxRult9We3H2WsUlQNpIEighSxQTCSI/DqOhDFbXdMkzsC3/GkuKt/Gp
- /k/NNXYnDiXJgBlIEYGgNM/enC0/a0kPrF+QbWsXfgd1cn7Hk8MExvR1EoZlHWi387ik
- jbye3YPPBzcMEu+pgKuJG58HIpvhaNsCy8fY8vj8ooSe251MXaihvtj46/nhwmHD8/Bd
- FlkRX8Pe/1wINkoGNPXZr6s2NgOpuNlGwxxTbgdgG+cb0AzEgcFHv6nXjEeIXdx/ZYa2
- w9Kw==
-X-Gm-Message-State: AB4q+uEwsgT7BRoYieNgKmEO3hIpYfmg/+TdLX0JkZi+D5Wcnn75BY5l
- 5QZQdrbU/l8FWymFp2ls1KBwelvlEtkaV3GSdEMabvHY9w/9lCAAuCGXrUtiKdjyf5SD2EUv8t0
- yEuObiBvxna2R
-X-Gm-Gg: AZFdTZetqx/qYPgW3QGNBxAMfi/TmtGv5ddz+XOH/8vBI8wBzSNPomJCsSZ4lJi09Fi
- c/CPvgYS1rTdyeqLmzeHRvVM027p7ElUdW3CD5EGkrtHxVe2Ln9xPuE9fgMk8e3QChd3j7FuaMV
- FgLO8U3cgWjgQLIGhWbx9APUiXM1022L5sOT0S75wpctSjwg47lExzqK4n/z70yo+P6Ttvwxfqk
- qchkfxlx9m1PA3APNHzczAEDreP/ZdXQOn7NMAGOfxoTFhP0JPjP0uE0AHOhWml5m67Kynf5MfU
- x+FLM4qUBC3je9Z2T9wyMZb7UZDUskPQURZepKNAdAZ9xBURBt3mNahOYa4kz0fM8dXoihKRz3c
- GvOtKoLwKdPWskxBA2wZlPFk7ZGakvlVN2iBOEBM3fH5EZ8JrjbtbM+lbPwxzJwcaDr0Fj1BB6m
- PvCCJwc8dIvWjgqC8l5oxaKgrFblOyvYbgg+j/rGdXyHrReuoMzugIfZaSGUTiwn5vf84ciKzxw
- hUFdgIfN13jdQFi0PWFNZfWqjCq3rzDPkTZHdUOoStAoFkALRG58KJ8aYIfISvROcSlUAxWFv+4
- 61U1WUGhMiZduXaMH9rNJryzSWCr3xi4UZpX+a4XVSe3JOEFk5fC
-X-Received: by 2002:a5d:5c05:0:b0:4e7:365e:2819 with SMTP id
- ffacd0b85a97d-4e7365e28ffmr4193155f8f.26.1797247744576; 
- Mon, 14 Dec 2026 03:29:04 -0800 (PST)
-Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64d261266sm10146608f8f.46.2026.12.14.03.29.03
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 03:29:04 -0800 (PST)
-To: buildroot@buildroot.org
-Cc: thomas.perale@mind.be, titouan.christophe@mind.be,
- =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>,
- Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-Date: Mon, 14 Dec 2026 12:29:00 +0100
-Message-ID: <20261214112901.888458-1-raphael.melotte@mind.be>
-X-Mailer: git-send-email 2.54.0
+ client-ip=2a01:4f8:1c0c:5073::1; helo=mail.heine.tech;
+ envelope-from=buildroot@heine.tech; receiver=<UNKNOWN> 
+Received: from mail.heine.tech (mail.heine.tech [IPv6:2a01:4f8:1c0c:5073::1])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 473A580C8F
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 11:47:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPA id 252051814BE; Mon, 14 Dec 2026 12:47:33 +0100 (CET)
+In-Reply-To: <3f0996b6-5482-4b10-9ea3-d526478141ec@bubu1.eu>
+References: <20261210153559.3833334-2-buildroot@heine.tech>
+ <3f0996b6-5482-4b10-9ea3-d526478141ec@bubu1.eu>
+Date: Mon, 14 Dec 2026 12:47:33 +0100
+To: "Marcus Hoffmann" <buildroot@bubu1.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 2025.02.x] package/unrar: fix CVE-2026-14191
+Message-ID: <09a4c57d-71f1-ce0e-4ccd-5d59d0c89e99@heine.tech>
+User-Agent: SOGoMail 5.12.13
+X-Last-TLS-Session-Version: None
+Subject: Re: [Buildroot] 
+ =?utf-8?q?=5BPATCH_v3=5D_package/boost=3A_fix_buildi?=
+ =?utf-8?q?ng_MPI_and_graph-parallel?=
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,74 +97,75 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: =?utf-8?q?Rapha=C3=ABl_M=C3=A9lotte_via_buildroot?=
- <buildroot@buildroot.org>
-Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+From: Michael Nosthoff via buildroot <buildroot@buildroot.org>
+Reply-To: Michael Nosthoff <buildroot@heine.tech>
+Cc: buildroot@buildroot.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dW5yYXIgNi4yLjEyIGlzIGFmZmVjdGVkIGJ5IENWRS0yMDI2LTE0MTkxLCBhbiBvdXQtb2YtYm91
-bmRzIGhlYXAgd3JpdGUKaW4gdGhlIFJBUjUgcmVjb3Zlcnkgdm9sdW1lIGNvZGUgKFJlY1ZvbHVt
-ZXM1OjpSZWFkSGVhZGVyKCkpLgoKVXBzdHJlYW0gZml4ZWQgaXQgaW4gdW5yYXIgNy4yLjcsIGJ1
-dCBkb2VzIG5vdCBtYWludGFpbiB0aGUgNi54IHNlcmllcy4KSW5zdGVhZCBvZiBhIGJ1bXAgdG8g
-YSBuZXcgbWFqb3IgdmVyc2lvbiwgYmFja3BvcnQgdGhlIHJlY3ZvbDUuY3BwCmNoYW5nZSBvZiA3
-LjIuNywgd2hpY2ggYXBwbGllcyB0byA2LjIuMTIgd2l0aCBhbiBvZmZzZXQgb25seS4KCihhbHRl
-cm5hdGl2ZSB0byBjb21taXQgMDY5NDg4NjhiZmJjMThhZDNjMmIyYTJmMTM1ODc4OGRiNjk4MjEz
-ZSkKClNpZ25lZC1vZmYtYnk6IFJhcGhhw6tsIE3DqWxvdHRlIDxyYXBoYWVsLm1lbG90dGVAbWlu
-ZC5iZT4KLS0tCiBwYWNrYWdlL3VucmFyLzAwMDEtRml4LUNWRS0yMDI2LTE0MTkxLnBhdGNoIHwg
-NTAgKysrKysrKysrKysrKysrKysrKysrCiBwYWNrYWdlL3VucmFyL3VucmFyLm1rICAgICAgICAg
-ICAgICAgICAgICAgIHwgIDMgKysKIDIgZmlsZXMgY2hhbmdlZCwgNTMgaW5zZXJ0aW9ucygrKQog
-Y3JlYXRlIG1vZGUgMTAwNjQ0IHBhY2thZ2UvdW5yYXIvMDAwMS1GaXgtQ1ZFLTIwMjYtMTQxOTEu
-cGF0Y2gKCmRpZmYgLS1naXQgYS9wYWNrYWdlL3VucmFyLzAwMDEtRml4LUNWRS0yMDI2LTE0MTkx
-LnBhdGNoIGIvcGFja2FnZS91bnJhci8wMDAxLUZpeC1DVkUtMjAyNi0xNDE5MS5wYXRjaApuZXcg
-ZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMDAwLi40MGFjMmQ0ZGFjCi0tLSAvZGV2L251
-bGwKKysrIGIvcGFja2FnZS91bnJhci8wMDAxLUZpeC1DVkUtMjAyNi0xNDE5MS5wYXRjaApAQCAt
-MCwwICsxLDUwIEBACitGcm9tIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw
-MDAgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tOiA9P1VURi04P3E/UmFwaGE9QzM9QUJs
-PTIwTT1DMz1BOWxvdHRlPz0gPHJhcGhhZWwubWVsb3R0ZUBtaW5kLmJlPgorRGF0ZTogTW9uLCAx
-NCBEZWMgMjAyNiAxMjowMTowNyArMDEwMAorU3ViamVjdDogW1BBVENIXSBGaXggQ1ZFLTIwMjYt
-MTQxOTEKK01JTUUtVmVyc2lvbjogMS4wCitDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJz
-ZXQ9VVRGLTgKK0NvbnRlbnQtVHJhbnNmZXItRW5jb2Rpbmc6IDhiaXQKKworUmVjVm9sdW1lczU6
-OlJlYWRIZWFkZXIoKSByZWFkcyB0aGUgbnVtYmVyIG9mIGRhdGEgYW5kIHJlY292ZXJ5Cit2b2x1
-bWVzIGZyb20gdGhlIGhlYWRlciBvZiBlYWNoIC5yZXYgZmlsZSwgYnV0IGFsbG9jYXRlcyBSZWNJ
-dGVtcworb25seSBmb3IgdGhlIGZpcnN0IC5yZXYgZmlsZS4gQSBzdWJzZXF1ZW50IC5yZXYgZmls
-ZSBjYW4gZGVjbGFyZSBhCitsYXJnZXIgdG90YWwuIFJlY051bSBpcyB0aGVuIGNoZWNrZWQgYWdh
-aW5zdCB0aGUgbmV3IHRvdGFsLCBub3QKK2FnYWluc3QgdGhlIHNpemUgb2YgUmVjSXRlbXMsIHdo
-aWNoIGNhdXNlcyBhbiBvdXQtb2YtYm91bmRzIGhlYXAKK3dyaXRlLgorCitSZWplY3QgYSAucmV2
-IGZpbGUgd2hlbiBpdHMgdm9sdW1lIGNvdW50cyBhcmUgZGlmZmVyZW50IGZyb20gdGhlCitjb3Vu
-dHMgb2YgdGhlIGZpcnN0IC5yZXYgZmlsZS4KKworVGhpcyBpcyB0aGUgcmVjdm9sNS5jcHAgY2hh
-bmdlIG9mIHVucmFyIDcuMi43LCBhcHBsaWVkIHRvIDYuMi4xMi4KKworQ1ZFOiBDVkUtMjAyNi0x
-NDE5MQorVXBzdHJlYW06IGh0dHBzOi8vd3d3LnJhcmxhYi5jb20vcmFyL3VucmFyc3JjLTcuMi43
-LnRhci5negorU2lnbmVkLW9mZi1ieTogUmFwaGHDq2wgTcOpbG90dGUgPHJhcGhhZWwubWVsb3R0
-ZUBtaW5kLmJlPgorLS0tCisgcmVjdm9sNS5jcHAgfCAxMSArKysrKysrKystLQorIDEgZmlsZSBj
-aGFuZ2VkLCA5IGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCisKK2RpZmYgLS1naXQgYS9y
-ZWN2b2w1LmNwcCBiL3JlY3ZvbDUuY3BwCitpbmRleCAyZDljOTQ3Li42ODRkNDIxIDEwMDY0NAor
-LS0tIGEvcmVjdm9sNS5jcHAKKysrKyBiL3JlY3ZvbDUuY3BwCitAQCAtNDY1LDkgKzQ2NSwxNiBA
-QCB1aW50IFJlY1ZvbHVtZXM1OjpSZWFkSGVhZGVyKEZpbGUgKlJlY0ZpbGUsYm9vbCBGaXJzdFJl
-dikKKyAKKyAgIGlmIChSYXcuR2V0MSgpIT0xKSAvLyBWZXJzaW9uIGNoZWNrLgorICAgICByZXR1
-cm4gMDsKKy0gIERhdGFDb3VudD1SYXcuR2V0MigpOworLSAgUmVjQ291bnQ9UmF3LkdldDIoKTsK
-KysKKysgIHVpbnQgQ3VyRGF0YUNvdW50PVJhdy5HZXQyKCk7CisrICB1aW50IEN1clJlY0NvdW50
-PVJhdy5HZXQyKCk7CisrICBpZiAoIUZpcnN0UmV2ICYmIChDdXJEYXRhQ291bnQhPURhdGFDb3Vu
-dCB8fCBDdXJSZWNDb3VudCE9UmVjQ291bnQpKQorKyAgICByZXR1cm4gMDsKKysKKysgIERhdGFD
-b3VudD1DdXJEYXRhQ291bnQ7CisrICBSZWNDb3VudD1DdXJSZWNDb3VudDsKKyAgIFRvdGFsQ291
-bnQ9RGF0YUNvdW50K1JlY0NvdW50OworKworICAgdWludCBSZWNOdW09UmF3LkdldDIoKTsgLy8g
-TnVtYmVyIG9mIHJlY292ZXJ5IHZvbHVtZS4KKyAgIGlmIChSZWNOdW0+PVRvdGFsQ291bnQgfHwg
-VG90YWxDb3VudD5NYXhWb2x1bWVzKQorICAgICByZXR1cm4gMDsKZGlmZiAtLWdpdCBhL3BhY2th
-Z2UvdW5yYXIvdW5yYXIubWsgYi9wYWNrYWdlL3VucmFyL3VucmFyLm1rCmluZGV4IDBhNjFiY2Zj
-YmEuLjhlMjJmMjhkZTcgMTAwNjQ0Ci0tLSBhL3BhY2thZ2UvdW5yYXIvdW5yYXIubWsKKysrIGIv
-cGFja2FnZS91bnJhci91bnJhci5tawpAQCAtMTEsNiArMTEsOSBAQCBVTlJBUl9MSUNFTlNFID0g
-dW5yYXIKIFVOUkFSX0xJQ0VOU0VfRklMRVMgPSBsaWNlbnNlLnR4dAogVU5SQVJfQ1BFX0lEX1ZF
-TkRPUiA9IHJhcmxhYgogCisjIDAwMDEtRml4LUNWRS0yMDI2LTE0MTkxLnBhdGNoCitVTlJBUl9J
-R05PUkVfQ1ZFUyArPSBDVkUtMjAyNi0xNDE5MQorCiBkZWZpbmUgVU5SQVJfQlVJTERfQ01EUwog
-CSQoVEFSR0VUX01BS0VfRU5WKSAkKE1BS0UpIENYWD0iJChUQVJHRVRfQ1hYKSIgU1RSSVA9Ii9i
-aW4vdHJ1ZSIgXAogCQlDWFhGTEFHUz0iJChUQVJHRVRfQ1hYRkxBR1MpIC1wdGhyZWFkIC1zdGQ9
-YysrMTEiIFwKLS0gCjIuNTQuMAoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX18KYnVpbGRyb290IG1haWxpbmcgbGlzdApidWlsZHJvb3RAYnVpbGRyb290Lm9y
-ZwpodHRwczovL2xpc3RzLmJ1aWxkcm9vdC5vcmcvbWFpbG1hbi9saXN0aW5mby9idWlsZHJvb3QK
+Hi Marcus,
+
+On Monday, December 14, 2026 01:53 CET, Marcus Hoffmann <buildroot@bubu1.eu> wrote:
+
+> On 12/10/26 16:35, Michael Nosthoff via buildroot wrote:
+> > Boost skips its MPI and parallel graph libraries when MPI support is not
+> > configured, so enabling these options can succeed without installing the
+> > requested libraries.
+> > 
+> > Select Open MPI and Boost.Serialization for Boost.MPI, propagate Open
+> > MPI's requirements, and select Boost.MPI for parallel graph.
+> > Configure MPIs target headers and library explicitly, since the
+> > target compiler wrappers cannot run on the build host.
+> > 
+> > Extend the BOOST_CHECK_TARGET_LIBRARIES pattern to not match
+> > graph_parallel for graph.
+> > 
+> > Fixes:
+> >   warning: skipping optional Message Passing Interface (MPI) library.
+> >   note: to enable MPI support, add "using mpi ;" to user-config.jam.
+> >   note: to suppress this message, pass "--without-mpi" to bjam.
+> >   note: otherwise, you can safely ignore this message.
+> > 
+> > Fixes: f64a740f3604 ("boost: New package added. Version 1.47")
+> > Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
+> > ---
+> 
+> Applied to master, thanks!
+> These were skipped in the boost runtime tests with a comment that 
+> they're not working. Could you update the runtime tests to add these now?
+
+thanks for applying. mpi has currently the issue that it depends on openmpi.
+The openmpi buildroot build currently fails on arm32. I did a quick research
+and understood that 32-bit is not a valid target for openmpi anymore. 
+The buildroot package is also lacking multiple version behind. For the current
+version it would be fixable but I don't think we want to clean up after the
+upstream project.
+
+So the logical consequence would be to disable openmpi for arm32.
+
+I guess the cleanest for the boost issue would be to just migrate the tests to AArch64.
+What do you think?
+
+> 
+> Marcus
+> 
+> (I'm still planning to merge the boost update as well. I want to do 
+> another test run on those first though)
+
+Boost 1.93.0 came out last friday. I'm currently preparing a version bump which also folds
+in all the dependency changes. So don't invest too much work into the bump to 1.92.0.
+
+Regards,
+Michael
+
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
