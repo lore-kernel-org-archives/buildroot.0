@@ -2,142 +2,140 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F88F606A32C
-	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 18:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EEC606A31D
+	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 18:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sLG8lo/v;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=FrxjrL1s
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RdiI590R;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=GyvqkLUl
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7375C80E9B;
-	Mon, 14 Dec 2026 18:09:11 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 320A880E6F;
+	Mon, 14 Dec 2026 18:10:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id erUQYRFZleuB; Mon, 14 Dec 2026 18:09:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 626B880E01
+ id vRaJMZO7m0Ik; Mon, 14 Dec 2026 18:10:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5B6A880E01
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797271749;
-	b=jbuqsPLZoj1QSrvf7WxKrzwqb2yb2WiLWmWEDaOk7twmz8jTZCOaDsWi02OqMdBfnqGs
-	 LEbW580hbuMoD6LDXFM6wPScOaiZ/TC+54jxoblgG0elScBR34RNek1ZUw4gluroET/w8
-	 ZDqicEKCe7u9herdbCuC5Wr/GxtygiAbtqThylub+pPduAprrqq9ctO9cNYHz4LzcT7k6
-	 EHgVcrGo7srV8aMO9VcHl+XwZuZ6YtBxmlMtzW80Yom7oDRI1topaVuYg1zA0vBWHpO1v
-	 ZdO/T95NHNog9KlJ1zSD9Ca3/kzxGk4vlHR/O3xKulTBvTF4ulJQvPnUdhFpM+Qp9EQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797271847;
+	b=XCQ3Kv+TgP7qu8hSYR2VT+coNc0+PBYKCqpXiaXyjWCB40NsMRcqa5X7wu1hRZRbLrer
+	 jb7rtXTpO1UDjzUu8DZ4oUH6bd4QB5YQQ312cyv+r3UX04kOq22Z9vEdzpLSeqa6dGvLi
+	 YAnpciqxRKDWtPXRH4wcWSoyiKB4YodL7tHWwHPHZjhavz7+P4IO0UG2aLcgzL+Pb+mHa
+	 DTTWkm6oGqUf/zMHqIS9xzSa6IMtTqUWfBQwe+lnBin9wLLEa/AryI7TVEvpkc9TsKIG7
+	 4Y5OuVFE9YHzBr3MQy1mlI2fwmQD61lXeHwZEcDTIlEUOVW96K9eCdPKNJLLQPWrutQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797271749;
+	c=relaxed/relaxed; t=1797271847;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:MIME-Version:
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=UZgE88ytpFopF8eCG1xcsc2K+kL3PcxPr6UAETGRCpg=;
-	b=QBl+GtuERB0Od8IhTI8jtSJZDCeuu6Dgo61Jq7bD+b4Mhq5upy1y2yIy15mnmOKD9O1w
-	 y+Aa5EA4BDL5k+Vprdm2B7CiUOLUdOZlMzMx6wL3b3INibJJ0dh3m9KDi0fu68Ldps0em
-	 TiQkITKiSqasH3WHuiSoZyW+SC9eJ4tvH5Py8qMyvuPKC8x8gB+d3zcqX0YroaHpnGczC
-	 mbzvHxjxEKOzZc6xxaUc7qxxcrVSLcac4I/c0XdPaUm5Zf9s08j/v8oZgNGcdPZ/fAx2e
-	 L6ifTXzyeFRUA8ug7sYYOsQzl3I1HlcecNbu7aasS+k+TUQyJ4nHvJt3MDfLLK8lAig==
+	bh=K50VjOozPNPQUn924YUcrK/5cd6t6u4qNQK051hAWkw=;
+	b=AHz5/MZCGhyj4PbRHKenvKITfJt2LgotXzCJngbINgXFZB9q0/djN9N5w7mEdZJkp0hK
+	 OGSuRS2ZQFY8UvBxzbKnqrRotGmBnu/BOThtaqxMPN4D4qhhk4lOmX2baUZ/w6kjmYOIv
+	 hsi7Lcxdc0pk5f2zuxccGWvVyphI78UJXmP96MaE2WmgHUjW2ASMR/8p+LOtF7QsY742D
+	 miBKvLOY5lMgnub0J/PNDG2nGvdtnasTmVD++Yim7H5LoKMwNdexfd/FdmpoO/okt0z3t
+	 yL1qxbOdk0RGuLSChym9TXXZbxVX19yb8yvKsDcAuN/kqxUsWKUJ5HCFoPqKN/Cnlzw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797271749;
-	bh=UZgE88ytpFopF8eCG1xcsc2K+kL3PcxPr6UAETGRCpg=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=sLG8lo/vVpBZ/bPSo5EzNBRle09G8wjgcYfSjdR6yHUG6VYV0XeZ2vzhE90Ebyugm
-	 8l3pobqwTEjkPVFHVHONkSVaPFSl9XAcOOdsvZjKFLAfUhuLseTeuulnRyLp7+BlTG
-	 A3gll7b0FZyHMcZx9kc9opKciS9IysknhILDRdbJzi2yOvbMdAmELC1Cuke8HguZeh
-	 Qqz6iiy+LuM1JFtEg6vwE8ZlweWhcPACB9KFOZgfrmGVCmKtDbBZ0gY0tav4Nt4atS
-	 O0vgNXnwDTNZPXsW3VpIUm95QA7z0NVu642Q6ZU5X4uQdE9fUFn6vwP80eRd7ef43z
-	 IK/j6FRFEH0jg==
+	s=default; t=1797271847;
+	bh=K50VjOozPNPQUn924YUcrK/5cd6t6u4qNQK051hAWkw=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:From;
+	b=RdiI590R+PPdJgUFt3xWHuuabFZh67Yom+xY3Y5aFdpmLql4KC/H+ICyHxXX+h0Uz
+	 uWON9on9UAQrRayhIUWxNWTyeSso5Wth3bjhuVW4rMb5+l53IdUqcEsKeS09cAXLC1
+	 8mEhBWLAVfyf+sr/fqw4USN1JCb8L+X5wYFlbw2G721WyHLn+T4P3hRJfxwAa1eNb9
+	 AiLCp4ZaojUP65z2g96zL1CJvBcr9w6t6jv8T6giThVRxCtC3VUWug51vRppburRuB
+	 DfVJvvUVvzPWXFqlCFBcZNnGAOsK1HruJxyl0Fs1Hl9v330OaAfbdAcgZOvmnvY40Y
+	 AfwcJfoQdFN0w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 626B880E01;
-	Mon, 14 Dec 2026 18:09:09 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id E7DBC4AB
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 18:09:07 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5B6A880E01;
+	Mon, 14 Dec 2026 18:10:47 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 112E74AB
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 18:10:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id CE09E60678
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 18:09:07 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id EAC4840697
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 18:10:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 84QrXpSimFQB for <buildroot@buildroot.org>;
- Mon, 14 Dec 2026 18:09:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7CB346065C
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tRPkDYvRvKVR for <buildroot@buildroot.org>;
+ Mon, 14 Dec 2026 18:10:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 629EA40685
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
+ client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=FrxjrL1s
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
- [IPv6:2a00:1450:4864:20::32f])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 7CB346065C
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 18:09:06 +0000 (UTC)
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4a35a60499eso29793655e9.0
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 10:09:06 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=GyvqkLUl
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
+ [IPv6:2a00:1450:4864:20::32e])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 629EA40685
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 18:10:43 +0000 (UTC)
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso3073915e9.0
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 10:10:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1797271744; x=1797876544;
+ d=amarulasolutions.com; s=google; t=1797271842; x=1797876642;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZJ5ies0Ak2H8PTXUbyJ6TeAKQS7y1nk7Puk3cvi8pic=;
- b=FrxjrL1sS7OTbOO+nc/QKoViisJFRvvvVJZXiOzlCH1CNBvfoBc6kbWF11zSsfsTNK
- K7bm0umBB4sWqlUqf2N6hTmlM/TdanzwOnn0BCiosseSG2zZkh2+ATnyfWS8j3+oOKZr
- eO9Lp+gQYlbqJzkK0PYFQojgeaScBhCKZI8sc=
+ bh=fMjZGLZew2/ESd6K9PJULpNOoZ7l7LdJOk8x4sic1OU=;
+ b=GyvqkLUligthDmaoPDrPW7mIXWXC8im9KULMaq3R6sjWdbyrszVrAbtMjOWu2FLxB7
+ /99OYnoFpfSfBQbkac5CoeemOzA3pD+epkoq6BgcPWPEvzj5Degs2AaBL2HNiO5UD0qa
+ RAdCOfv4A2fLBj2QQWI6hqwEJsRTtbjr1DMQg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797271744; x=1797876544;
+ d=1e100.net; s=20260707; t=1797271842; x=1797876642;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ZJ5ies0Ak2H8PTXUbyJ6TeAKQS7y1nk7Puk3cvi8pic=;
- b=sDLQswOjyKRPojWGYeakcpmT8DOQyNwfV9Qh3a9xuCE36ATWx/aeajOiFd2gWNlSN2
- xB96i6G820rWo4HTVDovAzCfDhnbfsYa1ifBvDssOAn9HuDlKAP4WkY1+fIGwVxUc7WZ
- xTfmD3jaNQDYTKzxpFy/BdXZ2vGmCefPs/cdVnEQyC8OvI2qR9wm5+VqhFd49yj8S46q
- VOPQOF02lvYmfXFFFKzMcaxMVaMdeKTdfCAawal66vxpWEmVpUve8qteJRQ5g99KnKd5
- PC3T/LuvoiapaJCCgsalBVbtAcwtpx8KKjMYKf+WWebSzbuLFd2DwxAb7PKroRrsxIW/
- uSow==
-X-Gm-Message-State: APuU4Z9irzcSSa8JvIoPPQ2p0MK8yU6Vdxx7ES8jHyQWgJoPfQNqFv0d
- qHIhoC9KWSdNvPBfgOaFIEer5KhCZHhdemerlL70mvE2hvdkwtw10GzxfCf3psl7u13toZ7m3ds
- IhrYi
-X-Gm-Gg: AZFdTZcbqGzRlKCFcFlC6plWRum4FfkybEo2b0EEeV61zST9LD8pVnYtPzEJ90VBaqF
- j8nBzdKDget29XV/xOw4jBmGbUyZBAb8WTjBYH9yvX8zll+jk/eZq9/EUQsJh52GsvjISsRFGYd
- wGTAml0kJXqsEm6BroOXbF7FOnvBda8+J/N+LLzP387FVRk64OnjVRc72p3+8ErWGgf1Jv3PTXN
- VRIhjonyQ8G/5aEe7rpYN2wKUYTWRpqtoWbzgDUh3QyvSMjXCFhH0A1H++hAwGFJUI5WZC1nWq0
- 3MW7nVeX+2ZxP3FjpJU0u9WHAdROTBNAwDbiEBBrh1E7FpNcBI1JDFsWClnnlSjrD0ps1MeIMc6
- c4tM1eT97e0D2cbkzJluPkbbcKqCTGfke89XsFIiA7YcPC5hV6fnk49ANvKobISIYYzvFi6XRFH
- k5MhoF6FIw9c5P2n3ciCIY8ZVm0WymAucdwwqAKeF1cFUoAfGlgnJarALLPvDjJ61YJ9LChOMno
- VmRd1ev972YOmkNfgF2WaOq4TDu5qKIwZCFJe4N0TKHZLjGDH3LdjjF41C7RGC+oug5AWOUt3oQ
- c87N8JzSgBCOuc6p2rKSton65shFRtIUs6I2MkxEMEOL0bPclMq64JqKjz2wk6Wyg6CXYKkPN9p
- solyMBKnLbolhvYyzcWaSAR3TVmWrGAShtOkBN+pPtTLFgpi11TCaX9AbKV/Qp4cYu5NVu7PSyH
- rdoEXjGdBTT0lw2yYTctki64sPf2Us
-X-Received: by 2002:a05:600d:82c7:b0:4bc:8888:bef1 with SMTP id
- 5b1f17b1804b1-4bc88d50af8mr108970415e9.17.1797271744177; 
- Mon, 14 Dec 2026 10:09:04 -0800 (PST)
+ bh=fMjZGLZew2/ESd6K9PJULpNOoZ7l7LdJOk8x4sic1OU=;
+ b=SCmEwBkee1krb8H6qyBV871kJ6bsXT/IJXxxiyobLHC5zcmzx+blLG4a04A6Mf2qoM
+ 8ysTTWGhOpRUVKKkjHHDR3cuEhuu85IgSKmIl6hUZ5MJPJ09TgjmzAF+vn6dq1oJHius
+ 60FBi6EOPQLtIqFwSWo5FDmmaF3WmaDZiZW2n2RsjV/ZRjHvHfey5MXFHBt1dKuahBKU
+ 1X49syKmPgXsVwV0LfJYyftxdYvLylJdAYjFygZZkfBaW2hXvXiipjBy3/hghurVyYF5
+ lrjbpvWOFyecSUe5TdrfdKRwGFKE14SdQ31a3i1Yb/0Bu+8GCMkpp24KqJsFIaeUAsUW
+ XZzA==
+X-Gm-Message-State: APuU4Z+pFkypafGN4aRtfchKAS0TGANaw0BFmpUmYU7CMhXPW5VzCn2u
+ OYsE03YX4nWWSfHLGkHZB4RuGEuF1qL5w6WTaL9e9MDg1NhFT8HoxvykxaYMRJxKqlZHoaHHnbX
+ MHMPG
+X-Gm-Gg: AZFdTZeHDLQOjs97ZULSB6wTQespOU5W8snaesilgCAhb5MZVbPjX/0U3/M5qqswHXV
+ 5kHL4cgDp3PGrNE36K4DbgaytnLBtaztNd6JFVOeAZ3lIV9tkThgAQ/rERpaIMLSoqjJM7QNyUz
+ 1ENRiAzRLudog8SYxaCZI1mKYK9LbxVOw6h1H/LcKgm8+2pfZmKYJMTYCoSWjSVTPZ5ecFh+tAx
+ wS44lOoF8RYeVn1KMtFwV6jp4d9p6BPpY4aB6PGm4cSH6PrrHn6iTZf76Y/A0J1oV5IRYa5c8e9
+ RAjTwb+3c28iQUclZEW2QYXM2/MPYTUQuJ83o8Uw/F7uyoIrUQ148SzI5qn0d4Me+IuQ6wrCbOG
+ 0ne5Rd4d/kAE11IW/VWFH1dzpLRDH2yHRFqKJ8NYJ1Db0sk+2s0lA1jUv6eO504BpYTo0WvAu/D
+ EXcx+kNNtNhKgZ1NM4PLwF0IrI8TgllqRkwfSXLBN43YD5QLPxEmBSlcbsgFfAmFdcHJUSinNCZ
+ LigUKyhN++FtKOd1guki3cELYWVlmjLTtJru4nTutaYqxxDFAO97fePxioYCYPvn8noqb3162uX
+ 2c6C+l1uf60dhdC1Em2ehaj827SLWsKSFtX9VBrWley3+kXXNTOvgfAAm8eFBykWFYDLyWlaYb3
+ fqpIJdbJ8I1ClqFHAUIMmcUyMv5mpSeTxm394pGdMlfqUHcot7I1ViWzED2mdDPTb/Ayd+nEY4D
+ Jm/PE3UilXV5ya0rS6NOQVVtjEhANH
+X-Received: by 2002:a05:600c:859a:b0:4bd:8348:62c1 with SMTP id
+ 5b1f17b1804b1-4bd896af863mr14388735e9.15.1797271841963; 
+ Mon, 14 Dec 2026 10:10:41 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-82-88-50-146.business.telecomitalia.it. [82.88.50.146])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc27beed39sm333971695e9.1.2026.12.14.10.09.03
+ 5b1f17b1804b1-4bd897b559fsm14272785e9.13.2026.12.14.10.10.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 10:09:03 -0800 (PST)
+ Mon, 14 Dec 2026 10:10:41 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: buildroot@buildroot.org
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- linux-amarula@amarulasolutions.com
-Date: Mon, 14 Dec 2026 19:08:58 +0100
-Message-ID: <20261214180858.812011-1-dario.binacchi@amarulasolutions.com>
+Date: Mon, 14 Dec 2026 19:10:38 +0100
+Message-ID: <20261214181038.842161-1-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 1/1] package/atf: bump to version 0.27.1
+Subject: [Buildroot] [PATCH 1/1] package/cmocka: bump to version 2.0.5
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,6 +145,8 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ linux-amarula@amarulasolutions.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
@@ -158,98 +158,39 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drop the patch, since the release tarball now ships the missing
-file [1].
-
-Release notes:
-https://github.com/freebsd/atf/releases/tag/atf-0.27.1
-
-[1] https://github.com/freebsd/atf/commit/bffebd59578e5faafcd111c31ccebdfaef622924
+Changelog:
+https://gitlab.com/cmocka/cmocka/-/blob/cmocka-2.0.5/CHANGELOG.md
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
- ...ubs.subr-missing-from-release-tarbal.patch | 48 -------------------
- package/atf/atf.hash                          |  2 +-
- package/atf/atf.mk                            |  2 +-
- 3 files changed, 2 insertions(+), 50 deletions(-)
- delete mode 100644 package/atf/0001-atf-sh-add-os_stubs.subr-missing-from-release-tarbal.patch
+ package/cmocka/cmocka.hash | 4 ++--
+ package/cmocka/cmocka.mk   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/package/atf/0001-atf-sh-add-os_stubs.subr-missing-from-release-tarbal.patch b/package/atf/0001-atf-sh-add-os_stubs.subr-missing-from-release-tarbal.patch
-deleted file mode 100644
-index d12e6d40c07b..000000000000
---- a/package/atf/0001-atf-sh-add-os_stubs.subr-missing-from-release-tarbal.patch
-+++ /dev/null
-@@ -1,48 +0,0 @@
--From d923218ab43fc1a95799ae7355f9538911ca292e Mon Sep 17 00:00:00 2001
--From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
--Date: Mon, 7 Dec 2026 14:20:25 +0100
--Subject: [PATCH] atf-sh: add os_stubs.subr missing from release tarball
--
--The 0.27.0 release tarball was generated on FreeBSD and ships only
--FreeBSD.subr, so the build fails on any other platform.
--
--  make[3]: *** No rule to make target 'atf-sh/libatf-sh/os_stubs.subr', needed by 'atf-sh/libatf-sh.subr'.  Stop.
--
--Add the file as found in the upstream repository at tag atf-0.27.0.
--Release tarballs will ship it starting from commit [1].
--
--[1] https://github.com/freebsd/atf/commit/bffebd59578e5faafcd111c31ccebdfaef622924
--
--Upstream: N/A, the file is already in the upstream repository
--Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-----
-- atf-sh/libatf-sh/os_stubs.subr | 20 ++++++++++++++++++++
-- 1 file changed, 20 insertions(+)
-- create mode 100644 atf-sh/libatf-sh/os_stubs.subr
--
--diff --git a/atf-sh/libatf-sh/os_stubs.subr b/atf-sh/libatf-sh/os_stubs.subr
--new file mode 100644
--index 000000000000..201aeead6f33
----- /dev/null
--+++ b/atf-sh/libatf-sh/os_stubs.subr
--@@ -0,0 +1,20 @@
--+# BEGIN `os_stubs.subr`.
--+#
--+# Copyright (c) 2026 Enji Cooper <ngie@FreeBSD.org>.
--+# All rights reserved.
--+#
--+# SPDX-License-Identifier: BSD-2-Clause
--+
--+atf_require_kmod_supported()
--+{
--+    false
--+}
--+
--+atf_require_kmod()
--+{
--+    _atf_error 128 "The current OS ($(uname -s)) does not support atf_require_kmod."
--+}
--+
--+# END `os_stubs.subr`.
--+
--+# vim: syntax=sh:expandtab:shiftwidth=4:softtabstop=4
-diff --git a/package/atf/atf.hash b/package/atf/atf.hash
-index 5dff37a81a44..cc65b0a927b9 100644
---- a/package/atf/atf.hash
-+++ b/package/atf/atf.hash
-@@ -1,3 +1,3 @@
- # Locally computed
--sha256  6c3b7f21ed3a21703616c00594ba26ef4376ceccccced8f297776555f5526c92  atf-0.27.0.tar.gz
-+sha256  21b65b788f504eed3b19bcd3f8eefc972d67b274c4a367f2524ffe158f3986ac  atf-0.27.1.tar.gz
- sha256  5e11ace1a775f6a11fa471b87d898712c25a427016ff8f895b734114d1c7f2ce  COPYING
-diff --git a/package/atf/atf.mk b/package/atf/atf.mk
-index 13dbc449dfb7..e25f60a3ca04 100644
---- a/package/atf/atf.mk
-+++ b/package/atf/atf.mk
+diff --git a/package/cmocka/cmocka.hash b/package/cmocka/cmocka.hash
+index 4bd27aebd203..b8a4c2ea2923 100644
+--- a/package/cmocka/cmocka.hash
++++ b/package/cmocka/cmocka.hash
+@@ -1,4 +1,4 @@
+ # Locally computed, after checking pgp signature from:
+-# https://cmocka.org/files/2.0/cmocka-2.0.4.tar.xz.asc
+-sha256  3791c0dbdb3f685a6f199c1f80b75a02b3eb5f43c807163eb7e684f2342a6565  cmocka-2.0.4.tar.xz
++# https://cmocka.org/files/2.0/cmocka-2.0.5.tar.xz.asc
++sha256  84303d93cff31654a52deb500b2593dac188abd4420bafa9cf7ed346670368c1  cmocka-2.0.5.tar.xz
+ sha256  cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+diff --git a/package/cmocka/cmocka.mk b/package/cmocka/cmocka.mk
+index 32f98d2d132e..c83ec1831e65 100644
+--- a/package/cmocka/cmocka.mk
++++ b/package/cmocka/cmocka.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--ATF_VERSION = 0.27.0
-+ATF_VERSION = 0.27.1
- ATF_SITE = https://github.com/freebsd/atf/releases/download/atf-$(ATF_VERSION)
- ATF_INSTALL_STAGING = YES
- ATF_LICENSE = BSD-2-Clause, BSD-3-Clause
+-CMOCKA_VERSION = 2.0.4
++CMOCKA_VERSION = 2.0.5
+ CMOCKA_SOURCE = cmocka-$(CMOCKA_VERSION).tar.xz
+ CMOCKA_SITE = https://cmocka.org/files/2.0
+ CMOCKA_LICENSE = Apache-2.0
 -- 
 2.43.0
 
