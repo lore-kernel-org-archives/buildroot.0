@@ -2,96 +2,119 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB45606A329
-	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 09:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837B0606A329
+	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 10:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=i9lqTB9y
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=fucTGEgM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 37ABD405C5;
-	Mon, 14 Dec 2026 09:24:31 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 49029406AC;
+	Mon, 14 Dec 2026 10:33:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AZq4ORnOXLvd; Mon, 14 Dec 2026 09:24:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2D753405EE
+ id DHeZ4aAyUBX1; Mon, 14 Dec 2026 10:33:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1105040682
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797240270;
-	b=OPeLzRVYBeVAzgX66wMmwYValTM9XtaSvWG+azX/uuDq9R5qp1hjfNmFXxZGiWmjhOqC
-	 2AAa1mDsXN5kOeSqyrR9f02csVEwAPKq7Shqo3osY9hdLnAD+MXsrExOpqFz0d9pC5yZu
-	 4Og6IzYawf1szouN5WHgpuOhug+Mn9MOOSW7nu9ljgHlcMl2Gle7Dj/B1ED8dq07KvPrN
-	 AlZLdRn8uAZA2NW7CEr8rWFsj6N4F8Zbgj/w0r1AYtf2zZb+9eoysJ08v6qtfEPAYTp1m
-	 EB4jJU4pqFew4j4BJ7GYaLeoD0x0LX2/HLVhBpaVCXmqxLM5l7is51snpMA5uH28x9g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797244425;
+	b=OAqHE/Hh9cYnS9hKDNaDM9ahjo/hACoxO9UK2hjrCg7c9rPhf5jiyjwN1jFTvgPJ7af/
+	 cFzE+Pi57hnUrHGOFnaGMShGZXemOTA5vZgw3TzojWU5Npk7Bkj0An1djt966U1kaLQ82
+	 cY7cm861MinzH4LsAPLF6s1fEwh88DwE+LEyDwgLGzlu1urykMNfk57I0lU/AhZyrMPDL
+	 IjaKDA71oJBpETd0YdE31UyrHHT73VCgmeaDGW/9KwD4WmAdjngt6hjgSYEFBk2R62nSd
+	 566FsTl63qmVRyVFXnF904L3wi8vIRBdNffCRffmaL0n199tSaQlOGoOYihEV1hZpxg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797240270;
+	c=relaxed/relaxed; t=1797244425;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:Date:To:Message-ID:References:MIME-Version:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=JBLNgvLAVsa24wK+la1RGG1O7kKoGgWR93/K2sos2UQ=;
-	b=INmibniSlwzZU9/JcW7ALCf1Te1WkTrcydJAFhnqS/WH7CF7nhtvHyxxiPlfxniNg7hB
-	 iQydnejQqVsxdIRA1GEpuvHAPBkWIUnft88wHi/8Y8WCv76obnt7b4RHDc5JrwlDyjBKK
-	 vZ88bgtwOShbuorV7j7GSaaKqeH2AHC+2woHpS3/jo38M9Jn91W/OAQwxf6Vti4G2cIHj
-	 F7I9TZyQ0YMmoRteCbBveVVSKtSKCfbgwZUHyAEMgLtxTIwn/hF/18RoHcl0I9QKUm2sf
-	 VzoymmB0NJptMMJRv7fgIa5HWAjD/IENJLhoA2k6SuOTe2cIaTCrCWSmRJr0QKAt9Eg==
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Date:Message-ID:X-Mailer:MIME-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=mAC+QirHdXRjzRxlXcW0v4gMSxOb+9zgZ91OkJ6fX/I=;
+	b=o2XKRPmwsJG4um7ByvyM9GwlFyLM9o+b91GuCWRloGxzIj5IChnuqVWqDtdGPI+LZF6f
+	 ev9Exa4A4BNJnxzhL/4ZvSfa4wIy5TCSKL+EIf2tfroQ+8Mefn9ZDNvo3ly/9jxA0txn6
+	 NcDsTw57VTOt9roDBCMNPIDegjW6rqzFj/ntnbH0zmS1TC3XfymSrIaJtWZYaSdvjhvJQ
+	 WMQOOERu9rHqGSP9Ss70XhUk5jSEm5n3bj3bcSo+KTDxccA4bWSFTA7IeIteqNzA6pojr
+	 g+RkqI0huDes3ACrUELxgvr2A1gN2aNPx2ut2VbwmVma4yoZFRxEBeK49h8YTaoVr+A==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797240270;
-	bh=JBLNgvLAVsa24wK+la1RGG1O7kKoGgWR93/K2sos2UQ=;
-	h=Date:To:References:In-Reply-To:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
-	 From;
-	b=i9lqTB9y4sVjh0eJ8T7DJ3naTDQWp4/ptSh8nFBzp0RIrFwZWjGK93bve5s2bsorX
-	 KaCxvbP1YqYOOZk7HZtUXCazrPafawgBsQ3AIRkVtn2Lj5LLtT1ZDmylALSiWfox7Q
-	 8lM0x3n+H6C9bnqtIsCJRMHITKd2rzC//zcjLxl3DlALv7rsmTqJ0fHaqhaxDxm95A
-	 7EoJVai+Pv79ljYdDwUGbeygzvxEAUsHm4BfTpj82O6b310MvEdwwaJTD8H605PNcK
-	 AkUreT+hhsY4T75BxeH0YdpFp1aH1FtH3jNXSf826/1FUKl6/20EMswrPrpYjCZwhm
-	 Uyv+/ToziucAA==
+	s=default; t=1797244425;
+	bh=mAC+QirHdXRjzRxlXcW0v4gMSxOb+9zgZ91OkJ6fX/I=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
+	b=fucTGEgMdak4/+c6JvVj4kKmvE/3fmHDuVC5tEpG3yXOA+ZaAnU4gBMIPYWOEpQKW
+	 R5Qksjmk30uPoGarwv+rqlRDkCuiYDlkc3x9jg+bgvni89zn3N7OIvbd0q+urK95Sx
+	 4j8mCPek2raxRFaflw6ho3CwXYtW+uPAJE6A6Ip1cu4Lxtool4S1RMrCk5fVkeJQcC
+	 SX9oyvCVXXlkIkF9G29bLdXrT/EwbhsuXMeeKIeDubEZ/Fk9Xq88/mol/1fSAzVR9r
+	 Cwc1M3cG5s9dTCrINdoCmmS5oYrOapQnG/oewnx0CBpDOCjgZL6z+5G7Q3PAyIynYl
+	 3ZAB+I/RpuDYA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2D753405EE;
-	Mon, 14 Dec 2026 09:24:30 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id AFBCED3
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 09:24:28 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1105040682;
+	Mon, 14 Dec 2026 10:33:45 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5962B4AB
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 10:33:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id A1C9D605DA
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 09:24:28 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 3762940682
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 10:33:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dMkgSKEuURMD for <buildroot@buildroot.org>;
- Mon, 14 Dec 2026 09:24:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1E61160612
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
- helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
- receiver=<UNKNOWN> 
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 1E61160612
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 09:24:26 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id AF3A74E418A4;
- Mon, 14 Dec 2026 09:24:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 7AD4A60223;
- Mon, 14 Dec 2026 09:24:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id E1E9C11ED2B60; Mon, 14 Dec 2026 10:24:21 +0100 (CET)
-Date: Mon, 14 Dec 2026 10:24:20 +0100
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Message-ID: <ax-1L76zGuYldrQc@windsurf>
-References: <20261213181751.3366596-1-angelo.compagnucci@gmail.com>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PRlU4TCiuFHL for <buildroot@buildroot.org>;
+ Mon, 14 Dec 2026 10:33:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 14F0D40608
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 14F0D40608
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 10:33:40 +0000 (UTC)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bc36889656so13412815e9.0
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 02:33:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797244418; x=1797849218;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=SxfEKh7XN8OpJb2kixgldzwSq3TRF62izULQC4vll8k=;
+ b=itRRbYGDKQYxU/FWFcB9HyRIjWIITm+WlUr/ZzumX3lfP8rx2v5kOoaaj7Z52l6wtP
+ XTscG1nQqHKrVBDKcgQf6nAMy9KyxcQ3z7mE40sagTz0HKkz1sOb93CBKnxqQcWiM41n
+ xA8i4YLHY/uR6wUeXzPJXVz34sPQBV/TMr6rQbZ+a4bAD7LPbcwjEhuMM9pC38298lla
+ WPwJXdkgZpNvtQI4s/cngaltAe+ZBxlIydNdAiHb6vqIC11X/OLKKzAkrySGAK4hs2DF
+ o/qTxZg+p7mtZqPiJ46QZrUP+W+qHagViiOqbzET8YuahqY912NRVdAvC5OTNFutcZ9y
+ 5Olg==
+X-Gm-Message-State: APuU4Z/astch//Zd1d4QJCm2J7qonOYnZLH5w3Tv0kSsC+HnHeoC/A5O
+ 8KgddEXj93pY294fA8yYPuot5fezlm3xo+avP3WZM0ucAsBpRdRoGQgr4e5I5hhoLseSo19wU/S
+ OUoBrDiUhz6eE
+X-Gm-Gg: AZFdTZcMqgDrph52vHZoBTAvkYjLi/I+S6+z2r09l+NFVcZQdKlpu/k2H3Eb/r5rv1n
+ rT5rJHI4t3OhNcG5AcMlwg+gNdBgnyfi7RlvtBfWc1CXD39RcYhnyRNi6RdwgB97Y3etAW9X07p
+ xeHWRL4IM8u7lgSQnXzGZWDEPiWiAh/yOhNEzVcMmpJ/MWedG7amT1ij6PZNK33thGVyzmOq3Un
+ I8dxdReCzv+QXgEfvOATZMIepvVToQON5JpRMUr1gzHRr07RdTUB5QnR+ZJ+Js4OijmxUMAY10Z
+ TQCPDT+pFW1LL3MJb3ivkCcIue7oOaP+PdkW/G6Wa8Hg8DmKdLKv14fbODqESSDHRZ1g5m7CtgM
+ sK4YJfyyQLYHgDwTJB7urRPM+0ZclrZY+Wt9rII9UUc0RE9Bzxr8A8Faz0AFc49/OhZevKZ7uWJ
+ enf7GnS9R3/DrrtcPTqxm3+q8OrsCjEhBqJJvDIwR66/9DpNn4atNmoAoJ/NbsCVchOQ0rreBOY
+ vKc6thvcRBcGZbu4JCNbkTYxQfy8q/YFHAe9PckHkbfGP+kujWlx9NZDQkLfffwuQczEWfiTLH1
+ TQnMHZPI2vq2J//zyV5VXg1Vr97NVig=
+X-Received: by 2002:a05:600c:8012:b0:4bc:366c:3a34 with SMTP id
+ 5b1f17b1804b1-4bc3688a284mr94447895e9.14.1797244418510; 
+ Mon, 14 Dec 2026 02:33:38 -0800 (PST)
+Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e64cc9ccf2sm9242780f8f.41.2026.12.14.02.33.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 02:33:36 -0800 (PST)
+To: buildroot@buildroot.org
+Date: Mon, 14 Dec 2026 11:33:23 +0100
+Message-ID: <20261214103326.783941-1-raphael.melotte@mind.be>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261213181751.3366596-1-angelo.compagnucci@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [RFC] Converting the docs to Markdown,
- Sphinx and Read the Docs
+Subject: [Buildroot] [PATCH 2025.02.x] package/python-django: security bump
+ to version 5.2.20
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -101,97 +124,66 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
-Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Cc: buildroot@buildroot.org
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+From: =?utf-8?q?Rapha=C3=ABl_M=C3=A9lotte_via_buildroot?=
+ <buildroot@buildroot.org>
+Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
+Cc: Manuel Diener <manuel.diener@oss.othermo.de>,
+ =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>,
+ Oli Vogt <oli.vogt.pub01@gmail.com>,
+ James Hilliard <james.hilliard1@gmail.com>, titouan.christophe@mind.be,
+ thomas.perale@mind.be, Marcus Hoffmann <bubu@bubu1.eu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello!
-
-Very good that you pick this up, especially the conversion to use Read
-the Docs.
-
-On Sun, Dec 13, 2026 at 07:17:51PM +0100, Angelo Compagnucci wrote:
-
-> I worked on the "board documentation" idea from the ELCE 2024
-> Developer Days [1]:
-> - make the board readme.txt files easy to find, as web pages;
-> - move the manual to Markdown, with a sidebar to move around.
-> 
-> With the help of AI, I wrote a Python script, utils/docs-to-markdown,
-> that converts the documentation:
-> - board readme.txt files become readme.md;
-> - the manual .adoc files become MyST Markdown, built with Sphinx and
->   the Read the Docs theme.
-
-Are the board README files then somehow integrated in the overall
-Buildroot documentation?
-
-> What the result looks like:
-> - The HTML manual has one page per chapter, a sidebar and a search
->   box. It can be hosted on Read the Docs, which only needs a
->   .readthedocs.yaml file.
-> - The make targets stay the same: manual-html, manual-text,
->   manual-pdf and manual-epub.
-> - A Boards section is made from the board readmes: one page per
-
-So this board section is in the manual?
-
->   board, grouped by vendor, with the list of defconfigs using it.
->   A last page lists the defconfigs with no readme. The section is in
->   the HTML manual only, not in the PDF or text manual.
-> - adding-board-support asks for a readme.md in each new board
->   directory, for what goes beyond the minimal defconfig.
-
-> Before sending the series, I would like to know what you think:
-> 
-> 1. How do you want to get it? I suggest a):
->    a) only the tooling (patches 1 to 4) on the list, for review. The
->       conversion commits are made when applying, with the commands
->       given in their commit messages. The hand-made patches (306 and
->       307) follow on the list later;
->    b) the 307 patches on the list;
->    c) a few big patches: the qemu readmes, the other readmes, the
->       manual. The manual one is about 640 KB, which is likely over
->       the list limit;
-
-I would do (c). For the list limit: we can manually approve some
-e-mails that exceed the list limit, so that's not a big problem.
-
-> 2. Can the board readmes be converted first (patches 1, 2 and 5 to
->    231)? They do not need the manual change.
-> 
-> 3. For the hosting of the HTML manual, I suggest Read the Docs:
->    - it is free for open source projects; it shows a small ad;
->    - it rebuilds the manual on each push, with no work on our side;
->    - it can keep one manual per release tag, next to the master one;
->    - it also offers the PDF and ePub, and a search box.
->    The series already has the .readthedocs.yaml it needs. Someone with
->    access to the GitLab project only has to import it once on
->    readthedocs.org. Is that fine for you?
-> 
-> The branch is here:
-> https://github.com/angeloc/buildroot/tree/board-docs
-
-Can you somehow put online the rendered manual, so that we can have a
-look at the result?
-
-Thanks a lot!
-
-Thomas
--- 
-Thomas Petazzoni, co-owner and CEO, Bootlin
-Embedded Linux and Kernel engineering and training
-https://bootlin.com
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+Rml4ZXMgdGhlIGZvbGxvd2luZyBzZWN1cml0eSBpc3N1ZXM6CgotIENWRS0yMDI2LTEyNDgyNzog
+c2VydmVyLXNpZGUgZmlsZSB3cml0ZSB2aWEgUmFzdGVyRmllbGQgYXNzaWdubWVudC4KLSBDVkUt
+MjAyNi0xMzIwOTI6IHBvdGVudGlhbCBTUUwgaW5qZWN0aW9uIGluIHJhbmdlIGFuZCBpbiBsb29r
+dXBzLgotIENWRS0yMDI2LTExNTg2ODogcG90ZW50aWFsIFhTUyBpbiB0cnVuY2F0ZWNoYXJzX2h0
+bWwuCi0gQ1ZFLTIwMjYtMTI1NjczOiBwb3RlbnRpYWwgY2FjaGUgcG9pc29uaW5nIHZpYSBkb3Qg
+c2VnbWVudHMgaW4KICByZXF1ZXN0IHBhdGhzLgotIENWRS0yMDI2LTExOTY0MjogaW5mb3JtYXRp
+b24gbGVha2FnZSBpbiBhZG1pbiBjaGFuZ2VsaXN0IHZpYSAicGsiCiAgYWxpYXMgZm9yIE9uZVRv
+T25lRmllbGQuCi0gQ1ZFLTIwMjYtMTI3OTI5OiBpbmZvcm1hdGlvbiBsZWFrYWdlIGluIGFkbWlu
+IGNoYW5nZWxpc3QgdmlhIHJldmVyc2UKICByZWxhdGlvbnMuCi0gQ1ZFLTIwMjYtMTMyODA5OiBo
+ZWFwIGJ1ZmZlciBvdmVyZmxvdyBpbiBPR1JHZW9tZXRyeS53a2IuCgpodHRwczovL2RvY3MuZGph
+bmdvcHJvamVjdC5jb20vZW4vNS4yL3JlbGVhc2VzLzUuMi4yMC8KaHR0cHM6Ly93d3cuZGphbmdv
+cHJvamVjdC5jb20vd2VibG9nLzIwMjYvZGVjLzAyL3NlY3VyaXR5LXJlbGVhc2VzLwoKKGFsdGVy
+bmF0aXZlIHRvIGNvbW1pdCA4Y2ExYTIzNzUzNzczMmEwOTI3NWZhNDNlMjQ3Yjk3ZjBiNGVkMzQz
+KQpTaWduZWQtb2ZmLWJ5OiBSYXBoYcOrbCBNw6lsb3R0ZSA8cmFwaGFlbC5tZWxvdHRlQG1pbmQu
+YmU+Ci0tLQogcGFja2FnZS9weXRob24tZGphbmdvL3B5dGhvbi1kamFuZ28uaGFzaCB8IDQgKyst
+LQogcGFja2FnZS9weXRob24tZGphbmdvL3B5dGhvbi1kamFuZ28ubWsgICB8IDIgKy0KIDIgZmls
+ZXMgY2hhbmdlZCwgMyBpbnNlcnRpb25zKCspLCAzIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBh
+L3BhY2thZ2UvcHl0aG9uLWRqYW5nby9weXRob24tZGphbmdvLmhhc2ggYi9wYWNrYWdlL3B5dGhv
+bi1kamFuZ28vcHl0aG9uLWRqYW5nby5oYXNoCmluZGV4IDMwNjc2ZGRjNjAuLmMwY2Q1NTUxYmQg
+MTAwNjQ0Ci0tLSBhL3BhY2thZ2UvcHl0aG9uLWRqYW5nby9weXRob24tZGphbmdvLmhhc2gKKysr
+IGIvcGFja2FnZS9weXRob24tZGphbmdvL3B5dGhvbi1kamFuZ28uaGFzaApAQCAtMSw2ICsxLDYg
+QEAKICMgbWQ1LCBzaGEyNTYgZnJvbSBodHRwczovL3B5cGkub3JnL3B5cGkvZGphbmdvL2pzb24K
+LW1kNSAgNDhlODgzNTY2MDhmMDgwZmE0NjAyNTkyMDVlODg0ODcgIGRqYW5nby01LjIuMTkudGFy
+Lmd6Ci1zaGEyNTYgIGFkMDNkOGFiYzUxZGJmZjk1ZWJmMzRiMjcxMjNjZjBjMjZhM2I2MmRiN2Jh
+MGNkNTIwNzgzNjg2MzYyNTMzZDEgIGRqYW5nby01LjIuMTkudGFyLmd6CittZDUgIGU4NjZlZTVi
+NWIzNGFhMjY2MTNhYTEwMjE1ODlhMmZlICBkamFuZ28tNS4yLjIwLnRhci5negorc2hhMjU2ICAz
+N2EyODk1YjQwMzlhZDM4OGZmYzhmYjYyNjAzYWJhNDk3YjBjMmZlODg0ZWI0MGVhZDNlOGFkN2Ez
+Y2NhZDU3ICBkamFuZ28tNS4yLjIwLnRhci5negogIyBMb2NhbGx5IGNvbXB1dGVkIHNoYTI1NiBj
+aGVja3N1bXMKIHNoYTI1NiAgYjg0NjQxNWQxYjUxNGU5YzFkZmYxNGEyMmRlYjkwNmQ3OTRiYzU0
+NmNhNjEyOWY5NTBhMThjZDA5MWUyYTY2OSAgTElDRU5TRQogc2hhMjU2ICBhNmZhNzIwNzRjMzE5
+MjgxMjhhYWExODE2MjIwNDUwNzkzOGI3YTlhOGI4MTliZDgzM2ZhODI0Njc0NDE4MDBkICBkamFu
+Z28vY29udHJpYi9naXMvbWVhc3VyZS5weQpkaWZmIC0tZ2l0IGEvcGFja2FnZS9weXRob24tZGph
+bmdvL3B5dGhvbi1kamFuZ28ubWsgYi9wYWNrYWdlL3B5dGhvbi1kamFuZ28vcHl0aG9uLWRqYW5n
+by5tawppbmRleCBkMzZjNmI4MmNlLi5lYTY4ZmMxNDUzIDEwMDY0NAotLS0gYS9wYWNrYWdlL3B5
+dGhvbi1kamFuZ28vcHl0aG9uLWRqYW5nby5taworKysgYi9wYWNrYWdlL3B5dGhvbi1kamFuZ28v
+cHl0aG9uLWRqYW5nby5tawpAQCAtNCw3ICs0LDcgQEAKICMKICMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjCiAKLVBZVEhPTl9ESkFOR09fVkVSU0lPTiA9IDUuMi4xOQorUFlUSE9OX0RKQU5HT19WRVJT
+SU9OID0gNS4yLjIwCiBQWVRIT05fREpBTkdPX1NPVVJDRSA9IGRqYW5nby0kKFBZVEhPTl9ESkFO
+R09fVkVSU0lPTikudGFyLmd6CiAjIFRoZSBvZmZpY2lhbCBEamFuZ28gc2l0ZSBoYXMgYW4gdW5w
+cmFjdGljYWwgVVJMCiBQWVRIT05fREpBTkdPX1NJVEUgPSBodHRwczovL2ZpbGVzLnB5dGhvbmhv
+c3RlZC5vcmcvcGFja2FnZXMvc291cmNlL2QvZGphbmdvCi0tIAoyLjU0LjAKCl9fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmJ1aWxkcm9vdCBtYWlsaW5nIGxp
+c3QKYnVpbGRyb290QGJ1aWxkcm9vdC5vcmcKaHR0cHM6Ly9saXN0cy5idWlsZHJvb3Qub3JnL21h
+aWxtYW4vbGlzdGluZm8vYnVpbGRyb290Cg==
