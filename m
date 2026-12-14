@@ -1,111 +1,114 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD64606A31D
-	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 17:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A20606A31D
+	for <buildroot@archiver.kernel.org>; Mon, 14 Dec 2026 17:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=grTsdVaL;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=FlyyRxkG
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qgMN+yi4;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Ec9A59Si
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 045E36086F;
-	Mon, 14 Dec 2026 17:35:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 47AA780E05;
+	Mon, 14 Dec 2026 17:51:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CdOmOEAPDpZF; Mon, 14 Dec 2026 17:35:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0824860732
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797269752;
-	b=VY89CgoADg+d5986EG9pmNmWZexxBZoSIwAGPXDCGFEcMXpTJVnIwrDRjHSFpXIM9g9A
-	 DewETvhYumPnsjUKWS4dHsSR3+/lOdq7EZyabbDUErn1i1sRpSz1TWYJbqj2nOYy1Jc60
-	 CzGWnoMJU51rmgbbYEHD3ehryjaVWkiCeT1UZt2RxGqxsMgS704NVkSRCaniOvQ7sP4zj
-	 ou5uBZp244Nvx6DIO5wQUqiw0xFmaE96tbID0xXF9wtOWuZ3iAy9IAdgTx2CjQ3P7juPM
-	 OQ10r/p2Ezj11ogQcRA8e2Nk2c99WFDBkNSFaurZlEqxKvPrfHHVKP4pR6mLYzIumKw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HYOur2O4Zs4f; Mon, 14 Dec 2026 17:51:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5E2C880DCA
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797270683;
+	b=QAjjYUhhwxkydWwPlgzswHOHkG0ekQjWxq5yo110K2lbHBn+dqLWf3SmdCuHkt16gFw9
+	 Vt3c8+7qU4W4527WvYR5qReJyziwIaBsVLhtaNze3SNRYFPmhYSi/o38RFA3sK9rKSs5e
+	 iUsydLMz3qJfNmhmMQUOTcEYr7pczGdXwH4RBhQAUMw1GCp3nIWznLQnK87zkG2LrNDyQ
+	 blI6BZAF8j/Dpx2r8aYJhEHCRrIG7Sn9oJj0aBNMwbpNceFFtrAcYRgfTx7XT0JjhIDYX
+	 eGxVGSWMD3iS3PigjcXT+FM8/4ECm+/aQlE17rtatXf5ffOmZIToN3eR2D+aE2egASw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797269752;
+	c=relaxed/relaxed; t=1797270683;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:Received:From:To:
-	 Date:Message-ID:X-Mailer:MIME-Version:X-MIME-Autoconverted:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Cc:Content-Type:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=52O2Qb/GR2LrULxBU5zr8rRkUMHeMfiQ1FnziTF4zA4=;
-	b=Govyk7FKj7gZF4V2l0Vln4ZW+riWh+MmiXIJNs7pT6E7ExAJENyhMuFKnSZfJsXOJGOd
-	 6AE3wPEEziRJ6gUIQDUO0edxNoj9EY3sqd2/6Q+64FFM/uvyq3aQPV3Genhc0l4ZRNrS0
-	 MRF7yYRY3jbrRfg6Ftl91GkSWbeI2C5ZPVDupIO4s/8x4WW2pTeTyYGRaoBInaROrr3f7
-	 cmHyydCEJHYmT4hftyFC6TZpQYQZ+3Hwrx/CeDub74zmizB984rjthiYquReCrVftORRC
-	 CheKefqFdNGBqdPJrhJGgVhQ8PMGA0hwpzBxYbvswZIGStMMQA1eKqQED6Ang8b4cYw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=none header.from=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=FlyyRxkG;
+	bh=H7ist3R3lREeF/RN0tGMz8hLwptI+hQFz881XpCjagk=;
+	b=MhxMyrueBU2ZW0pgPCT3k3aJ1qW9M0mMnW0dTxX9DQEd22AIexuq7b/E4TxE3KQQdC1k
+	 WCaup6fydTY6WiHZ9mLVHvw3qqstR7ZPmpOyD1A2iYyhM7W93WHeVBaLvnajEChHc4BvK
+	 OocNYcM11n8/VMgza7S+2w03TJpY+e2ABcVYnI6UAjvhqpiKt7aS35lE1Fl8Fflq3o/J7
+	 6+pK62JJMblbjyJP1PMlbsXdsWTAFgEkmaRM5CW1OtjzqAU9hXlfpbL7vMiHtN85oTEHh
+	 MyEc3ZDFADLzEqyaB1COL3HmBciYpsUwckOYWZNrc3Kr0600b9nKNg4wpu9I2z3n1qw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Ec9A59Si;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797269752;
-	bh=52O2Qb/GR2LrULxBU5zr8rRkUMHeMfiQ1FnziTF4zA4=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=grTsdVaLFn9jzZJl3r75yL0atvK1hR4KJiIIaW1Clba/+y5v4s2VQ+NCc3end74WJ
-	 e/LauJ2BjGLN7fVRAnX3RYtX10mFbQKyrGHuScwcBhlqvJy/XxI0oLsSQTqiAmiB65
-	 hFBWd8ukpjj2+qmHjaJwIK2W6S4Q+YQM/UEscmDU5GcNz7ayUcf41oKU6T53Uswo/X
-	 BOngyXmabSbTIoH7+/8DZm3kFgfhRzHdgouZ2b6xQXuhMj19v87RV6MbR8ysHQryvC
-	 ErMZScfE5C4HHHS9B7QQOYT4jSwFhfR2a9ub0XNAv+NmGGQfrJW9PFXfufvPMUJUY8
-	 ifLwQcjrya3Wg==
+	s=default; t=1797270683;
+	bh=H7ist3R3lREeF/RN0tGMz8hLwptI+hQFz881XpCjagk=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=qgMN+yi4apaN+qyD2SBO9FlPG6GD/MKMdlWPid/cY6H637dGE8kUcaz6qhtDgJ7+v
+	 Wq/4csQLRoP3PR3mg8T0QP7ZMdcNIHhFxsHX0+etJx0BxRHkT7YDupFHwCtfD5FV/R
+	 1tRRRxtaJk+mm7e6g2n8eZCNnwPAUgKxhodAFss8TWJXcCrfOgKc3X2g1ehrRKheJJ
+	 WWwiSUPpcfAEb/FmUV2DqCJEmlW2zLk/U8INy9tNjTxJ31uiw7wcMb5ZAFhFc4mh9D
+	 r4s2dAeq+NtjHe2/L/y5KWlihlp4NVoOxQkxdw+jb2io4w72vXVw8GM78Fzv4AWUWC
+	 ABZ6oTptoFp7A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0824860732;
-	Mon, 14 Dec 2026 17:35:52 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id EA616D3
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 17:35:50 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5E2C880DCA;
+	Mon, 14 Dec 2026 17:51:23 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3D298D3
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 17:51:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D126D606D9
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 17:35:50 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2ED4680DCA
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 17:51:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wecFmk6IdkJj for <buildroot@buildroot.org>;
- Mon, 14 Dec 2026 17:35:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5091E60732
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=34.202.193.197
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=34.202.193.197;
- helo=sendmail.purelymail.com; envelope-from=peko@korsgaard.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bVRVe-YAdQW8 for <buildroot@buildroot.org>;
+ Mon, 14 Dec 2026 17:51:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D598F80DC9
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=62.149.156.56
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.56;
+ helo=smtpcmd0756.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=purelymail.com header.i=@purelymail.com
- header.a=rsa-sha256 header.s=purelymail2 header.b=FlyyRxkG
-Received: from sendmail.purelymail.com (sendmail.purelymail.com
- [34.202.193.197])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5091E60732
- for <buildroot@buildroot.org>; Mon, 14 Dec 2026 17:35:48 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=FlyyRxkG4+7thMaHB5FxVp9Thvdu3GBn2zfHUGuqR7O3IoE9Ns03jTNqXubjpz05+HW65EQHb+Is1ZW0uRDw7RkogDGguM3p+bhDUrWhdojC9OTpksLrVr0fCqFfyboRlX97OXO6KfU1SRhzhsPZdntjXmoh5bwyrd3/nodxekl8nqg14TITc5syhmvk0eNXYSX5xf72TdviE/4tXNWtZQBR6+ZR3ZwEhJZYFp/wrL52osn4eQ6AoEz6BDKhDvwdMPog5OLbQomiSgnGM4+gdBLrAGwurc6Ik6GGymixpl/tmV6EZBsytBKAcG9P3d1qXO5MWlF7zmvnoVkI8aiA4Q==;
- s=purelymail2; d=purelymail.com; v=1;
- bh=cHZNHcNE3mB556hdQ64KiJaUtCEiUmd7uHFs+1Q2HDg=;
- h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID; 
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: buildroot@buildroot.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1356501883; 
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 14 Dec 2026 17:35:44 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
- (envelope-from <peko@dell.be.48ers.dk>) id 1xd9xf-00000003moN-1vqX;
- Mon, 14 Dec 2026 18:35:43 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=Ec9A59Si
+Received: from smtpcmd0756.aruba.it (smtpcmd0756.aruba.it [62.149.156.56])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D598F80DC9
+ for <buildroot@buildroot.org>; Mon, 14 Dec 2026 17:51:17 +0000 (UTC)
+Received: from localhost.localdomain ([95.249.253.35])
+ by Aruba SMTP with ESMTPSA
+ id dAChxFdpCiOfWdAChxA9E9; Mon, 14 Dec 2026 18:51:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1797270675; bh=WxQ1EEH/NqfINe9nhYtFCAuNbuoOfXLyfeux7xDbkgY=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=Ec9A59Si+iQfp0YOkEajCJlU5iY1H6uvn7ysCGYTIF7sGiCSWVd4eFyrWrNlr0h5O
+ pcRL5ZPPV1V2zR+3JN6y5+4hd2WQbLl6O66gi5dmbtPvr04BFxDNjhAgQ5QzFHZ46G
+ wC5CNqeeOtluwtRYEF4iwjNLb82RLrAED8frDzxlv58lpJbXmQIPSytkQ+vuXNkviN
+ RQn6JJwB+ctlXh161vsfNiAJ5Yull+u7qDrUUfMczy3i5t/VIEnkoE+nYg6Er9xzFJ
+ YhJ881yWNYmIVbXHdEwKPwJe/4v26P3aintHWq8szwGfJfzPs7yqilWnhQR3oTAH5n
+ IM9JCujmDS7aw==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Mon, 14 Dec 2026 18:35:41 +0100
-Message-ID: <20261214173542.902600-1-peter@korsgaard.com>
+Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Mon, 14 Dec 2026 18:51:15 +0100
+Message-ID: <20261214175115.3407021-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214171527.2324116-1-giulio.benetti@benettiengineering.com>
+References: <20261214171527.2324116-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Subject: [Buildroot] [PATCH] package/git: security bump to version 2.54.1
+X-CMAE-Envelope: MS4xfLvBNqcB1nO5yqwaUZJ7JvxSq11wT1yDmxdBZgA24U635+B2bmmnvedpdTFmtMiVQo4dodEJCVLO9rnOMxPvEQg8T4ESrAvUzgFDBn/cofE6hgKySUsh
+ RSIVSyOp3jeDJmBqeLTgEqMZGoVQbbVPX5krGUO2iTEJwjpnEUQtKuZ/fsb8Ox7rg3yKErAov+/fhKE4enHerzNgz/+aNpMZWDlpRzmlpJs7jUnc21GPZnHp
+ ObHcSwoHXXx4etgoqXHQL1oPgIGLTyHfWVF8qYcCkoNyIt8Sp3kutX/bEyHkv5K7
+Subject: [Buildroot] [PATCH v3] package/mali-driver: bump to version
+ 2026-12-14
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,78 +118,70 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Bagas Sanjaya <bagasdotme@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fixes the following security issues:
+Changes since version 2026-04-03:
+- fix build failure with Linux >= 5.10.266 and < 5.11
+- fix shrinkers registration with Linux >= 6.7: they were refused by
+  the kernel ("Must use shrinker_alloc() to dynamically allocate the
+  shrinker") and freed with a pointer that was never allocated
+- fix workqueue warning with Linux >= 7.2: alloc_workqueue() warns
+  with a backtrace if a workqueue is neither WQ_PERCPU nor WQ_UNBOUND
+- fix workqueue name longer than WQ_NAME_LEN
+- fix mmap() failure with EOVERFLOW on 32-bit kernels, that made
+  eglInitialize() of the Mali libraries fail on 32-bit ARM
 
-CVE-2026-111760: Recursive clones are susceptible to Remote Code Execution
-https://github.com/git/git/security/advisories/GHSA-vp2w-7xxj-jvxr
+https://github.com/bootlin/mali-driver/compare/fd0865346db356f08295df49f96ce0df47ccdd2f...168c4d1078ceabc27d7663b10a63cd83ffdd2ee8
 
-CVE-2026-113408: Path traversal in Git allows writing to arbitrary file via
-cloning and committing to bad repository
-https://gitlab.com/gitlab-org/git/-/work_items/809
+Tested on an Asus Tinker Board (RK3288, Mali-T760) with Linux 7.3.8
+and glmark2-es2-drm.
 
-CVE-2026-114467: Out-of-bounds write possible in Git when git-merge(1) used
-on tag with more than two GPG signatures
-https://gitlab.com/gitlab-org/git/-/work_items/810
-
-CVE-2026-114469: Out-of-bounds read can crash git-apply(1) when binary patch
-inflates to very large size
-https://gitlab.com/gitlab-org/git/-/work_items/811
-
-CVE-2026-105437: Heap corruption during large merges
-https://gitlab.com/gitlab-org/git/-/work_items/814
-
-CVE-2026-114466: Arbitrary data can be read or written through
-git-fast-import(1) and git-fast-export(1) features not marked unsafe
-https://gitlab.com/gitlab-org/git/-/work_items/812
-
-For details, see the Github writeup:
-https://blog.github.com/open-source/git/git-security-vulnerabilities-announced-7/
-
-Release notes:
-https://lore.kernel.org/git/xmqqh5hosgw5.fsf@gitster.g/
-
-Signed-off-by: Peter Korsgaard <peter@korsgaard.com>
+Assisted-by: Claude Fable 5.2
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/git/git.hash | 2 +-
- package/git/git.mk   | 2 +-
+V2->V3:
+* bump to the commit that also fixes mmap() on 32-bit kernels, which
+  the image tested on the Tinker Board already had
+V1->V2:
+* bump to version 2026-12-14 instead of 2026-10-27, to also get the
+  shrinkers and workqueue fixes, so the subject changed from
+  "package/mali-driver: fix build failure with Linux >= 5.10.266 and < 5.11"
+---
+ package/mali-driver/mali-driver.hash | 2 +-
+ package/mali-driver/mali-driver.mk   | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/package/git/git.hash b/package/git/git.hash
-index 0b927e5989..5bb03a8aad 100644
---- a/package/git/git.hash
-+++ b/package/git/git.hash
-@@ -1,5 +1,5 @@
- # From: https://www.kernel.org/pub/software/scm/git/sha256sums.asc
--sha256  f689162364c10de79ef89aa8dbf48731eb057e34edbbd20aca510ce0154681a3  git-2.54.0.tar.xz
-+sha256  ca988eb9af7d8770339df7cdc38106fec8244664ff886840767cb9be3ef0e16c  git-2.54.1.tar.xz
+diff --git a/package/mali-driver/mali-driver.hash b/package/mali-driver/mali-driver.hash
+index 38fe03f459..0f350ac714 100644
+--- a/package/mali-driver/mali-driver.hash
++++ b/package/mali-driver/mali-driver.hash
+@@ -1,3 +1,3 @@
  # Locally calculated
- sha256  5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e  COPYING
- sha256  1922f45d2c49e390032c9c0ba6d7cac904087f7cec51af30c2b2ad022ce0e76a  LGPL-2.1
-diff --git a/package/git/git.mk b/package/git/git.mk
-index 10ef081223..e027fd017e 100644
---- a/package/git/git.mk
-+++ b/package/git/git.mk
+-sha256  12623376da6c8a92c5bbbf5e71d8a61f5b88a0c68a17a0dfda26fb64af2fe00e  mali-driver-fd0865346db356f08295df49f96ce0df47ccdd2f.tar.gz
++sha256  bea031c306f6debc853242fbe008792f81564cdd24e951a9132e11d74c0814ec  mali-driver-168c4d1078ceabc27d7663b10a63cd83ffdd2ee8.tar.gz
+ sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  LICENSE
+diff --git a/package/mali-driver/mali-driver.mk b/package/mali-driver/mali-driver.mk
+index 9fde901bbd..845303bcb3 100644
+--- a/package/mali-driver/mali-driver.mk
++++ b/package/mali-driver/mali-driver.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--GIT_VERSION = 2.54.0
-+GIT_VERSION = 2.54.1
- GIT_SOURCE = git-$(GIT_VERSION).tar.xz
- GIT_SITE = $(BR2_KERNEL_MIRROR)/software/scm/git
- GIT_LICENSE = GPL-2.0, LGPL-2.1+
+-MALI_DRIVER_VERSION = fd0865346db356f08295df49f96ce0df47ccdd2f
++MALI_DRIVER_VERSION = 168c4d1078ceabc27d7663b10a63cd83ffdd2ee8
+ MALI_DRIVER_SITE = $(call github,bootlin,mali-driver,$(MALI_DRIVER_VERSION))
+ MALI_DRIVER_DEPENDENCIES = linux
+ MALI_DRIVER_LICENSE = GPL-2.0
 -- 
 2.47.3
 
