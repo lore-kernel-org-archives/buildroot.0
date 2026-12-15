@@ -1,110 +1,146 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CC5606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 12:15:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F753606A321
+	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 13:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Qnq4ffPz;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Yzcojd4O
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sUuW2c/+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=O8cLxq4q
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3845D60B5A;
-	Tue, 15 Dec 2026 12:15:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4EF3080F4E;
+	Tue, 15 Dec 2026 13:21:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id So-k6VV-Ab-u; Tue, 15 Dec 2026 12:15:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 66B9660B09
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797336954;
-	b=IKMaV1RerHvTG3ka6krlL6qt2RJ/m60b+H9B+j2NU0Z16aQ2uI3siu+kzaQf1tXBB325
-	 f8MGxcEde0rtssrxV/JRz2cO553ui/d71Hax6RHXMWDzu6Ug/ACARsmsI3rkWCChLRgd2
-	 Pv2/fBBGEz8IU8JRkQoUkjeybqLbVwfm64sFq5odSeVVtkXu4kFT4EYkwtM4DEseL3Dk7
-	 +TFAP3K8NRj9Kkk8uspldoqgDdp6KYAMFw7kv3g4Ab56S1NweggPq0QD/DBrltgGVtl3P
-	 vi2ZRZAOj90kn5izCD9c0jwArqCzdIr73JtmMdjDHLkXdwCuR3Npva/hKlWQkICKrlg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id f24YP4YKYA4L; Tue, 15 Dec 2026 13:21:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4057680F9F
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340889;
+	b=YfTDVPwdLRsnqmkZderWCjWZefmJpW4n0Ji2nLizR/msuJ8M76QOnMufFGIxrlGZuSn3
+	 nVkC8ZN8bd9anuifNnJyorLsSz8jNkAre/Hy1luEo+uVxcRlVfq/cf3mWNhHpaYLik84n
+	 R2Un+WPfvyKpuIg6xpPVOMLkpk417sm7r9uf2AUTSYG11tQcVtcuaagECJl4YVVq72G0L
+	 ctfVtP6B/QZdHR54DItt7SoyT1Y1V1VDf186nPl0YFcY7cpMkgWbaPL76L7CjdjqhGIXv
+	 apW+xSga4rFobwZfGs6zakhigVL/h8RQFIpakyZ5Tj/RuYcyUL2snYVcOSwnx58phxA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797336954;
+	c=relaxed/relaxed; t=1797340889;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=PEG9hkKlD5mIQoUbrqPNrx5pExJo9t/0/FThvnfEwRo=;
-	b=Eu+4yGWu5Iq+dorYgzePAD4UG5CCu39M102lD8/k0U/R8X8VlRh1OCrb0A6nA1rS6Tbr
-	 qRJUgOrgeU8PltGPU2zDQOJJ8vXJpFgJCl1QahhiMeoA2Ni25EXyAdzEWTdzzTifhtkO3
-	 F+atswECtNY2U261APxvLpyK+iXhxbvORgUQCH2wb6QwdsCRPQPW6zB9IDClvl8dSqYBP
-	 mnpG6/pExSOa0PVzTjlAuqRa4jxfKnMu+779DLhVo0oKZZPem8PrHN2Tz3PRfIowy3NZz
-	 eHs23F7lRPzgFlL8W8o/4ujNc8jkuSp0YjVcs/5SVWQAEQfFpGBav1M3W1l9YDJqomw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Yzcojd4O;
+	bh=AsCwBiHL+XlheHn85wAdVE3/GG0F5TNp6q7re7f+TYw=;
+	b=gM4A6EHOyI53U8aXJouPgbrgNvdK+5WrwXy2snrA6obPj0nXL45Zx5kowuRdh5zPMm0t
+	 VulhXl5bDrQbiSuidNxcoNIm9EjZxTangXZnYvKL0nOINOOTQKOLk7yUQx8nak7lMDee7
+	 lr/qsWP+LAwQDso6BZlS5TH8z+k4W418hqMPPneE6INMj9K34+3djdiLRrxm96tWhaUjv
+	 VcLTjIDGFuh17TsIokyyzINRl3amEDyxqN5weUmJwlNzlHKPEcaS7oRKt24emh6D+Jtlu
+	 AZkgpUiula4yTeClPJC5gPp8ZECfrfkUSRGE+RY1XxXjHCc/wyCPs4cRMtOdTIaprng==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797336954;
-	bh=PEG9hkKlD5mIQoUbrqPNrx5pExJo9t/0/FThvnfEwRo=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=Qnq4ffPz8WJJFdmXEaToLm9f8rvoHaeIZ4bAztmTEIiFarTNmPOKfSjvweshXsFYR
-	 eAGRlkibxX0i7+lJkdL+KzLzqfcfjD5/0WYgE6xOjoMgvwyuQ4i8f9gNpmPzGM4TWN
-	 Xujgs3N7C1vGv6h6/FVuqlRhZcuxVW//swc2HP1R3Z01m3KdGbee71WG/GV5suwkLN
-	 QlDKDHZyHE5pUWs8kcxmaq2komVSlnH3VcFEgDTj/TMXny4i8MmDCdlmE9fb/Uj3ga
-	 mDvlfMRIN6++A0Q8vNrZDDWZNLHV8wyvVmzyzGXCOXqH1grfrOgySYRePzalidgDmL
-	 zjLmtuFqVoCJg==
+	s=default; t=1797340889;
+	bh=AsCwBiHL+XlheHn85wAdVE3/GG0F5TNp6q7re7f+TYw=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=sUuW2c/+zzEvwJF7WvBY4fwbgzLNeRib4wLqoN5NkLTw9Lv6dHjlcqQeUyywPAF4t
+	 rq0JbpvJ4C4lP+noak25c61x3voa+jEDbjqxcLD6ToSlOPJjGJdHS0YEiYhyHRnixE
+	 SPQUaxVmo1E1vzddNSYy7OvvrNrl1+6iAdN3l3rRtoLgMOottv1YrQ/X7PJL4PO8jI
+	 AsHilnuh1xGg1hJD6x9QxjiHc6iT+H3gvA60fN3QkMXJuG2GFne04i/cFv2N97b3d4
+	 5VdPCdkyxvC0lE4toGOUvcaDkOYPD9WYgvXBNWn1p9qUwe/5uD9zCIXH6Go5lhPSQF
+	 CQzE66UYeo12A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 66B9660B09;
-	Tue, 15 Dec 2026 12:15:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4057680F9F;
+	Tue, 15 Dec 2026 13:21:29 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0D328105
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 12:15:53 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 5875F13C
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 13:21:28 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E7BD260B09
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 12:15:52 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 3E75660ACF
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 13:21:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id t2N57wummGLg for <buildroot@buildroot.org>;
- Tue, 15 Dec 2026 12:15:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A738F608D6
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=62.149.156.86
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.86;
- helo=smtpcmd0986.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=Yzcojd4O
-Received: from smtpcmd0986.aruba.it (smtpcmd0986.aruba.it [62.149.156.86])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A738F608D6
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 12:15:49 +0000 (UTC)
-Received: from localhost.localdomain ([87.1.52.11]) by Aruba SMTP with ESMTPSA
- id dRRaxqk3n2DgZdRRbxkKa9; Tue, 15 Dec 2026 13:15:47 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797336947; bh=FO0QJJdDYglBEE6pK+MIisYAOZinIEYCToWKWpKE/w8=;
- h=From:To:Subject:Date:MIME-Version;
- b=Yzcojd4OyIkZAJu8625WbakMkhojnZYG9gSr+cxCwvPWSE6HyrNTvelPYx7dT0g4E
- 7b9BzzveF5OBC7VD5qVsfdJgnrXu05AaDwmoc9o/bjuIRDfaJH+6gdAE/wjQY9Ouzj
- j8VUhfJzTYjpV51uMyYkuxbmu8yi+z7j0Xq5LdT7iuXF+q6Qc6l1mRYRElX7rYZuqk
- 72mb6z2QZvNaw089qzsn7FqVYYUZGiVoW+Mi2m1X87GcA6jqPIfgeni+IaXP5tt8jf
- oqFYLDOGHEXNLyLVT7c4/DhZ1AH5PUb7o8f9IHaKNFzXzYXqQFapmrM4szXCZkJdxo
- BMEKaFJXT2YPA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: buildroot@buildroot.org
-Cc: Kris Bahnsen <kris@embeddedTS.com>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Tue, 15 Dec 2026 13:15:46 +0100
-Message-ID: <20261215121546.3033960-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+ id uIEtVbX9dt2H for <buildroot@buildroot.org>;
+ Tue, 15 Dec 2026 13:21:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4D63A608AE
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::52f"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::52f; helo=mail-ed1-x52f.google.com;
+ envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=googlemail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=O8cLxq4q
+Received: from mail-ed1-x52f.google.com (mail-ed1-x52f.google.com
+ [IPv6:2a00:1450:4864:20::52f])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 4D63A608AE
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 13:21:26 +0000 (UTC)
+Received: by mail-ed1-x52f.google.com with SMTP id
+ 4fb4d7f45d1cf-6c2a323e1f1so778298a12.1
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 05:21:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20260707; t=1797340885; x=1797945685; darn=buildroot.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=moZeb9UGVJEerf8c65t1QRFl7RvAiBlywhb1hWnGDig=;
+ b=O8cLxq4qV4Cimuk+9d8ufZ/RxqEvuu0ZGAO8temHGKzQl2z1hGErNlEjePvxeEZIRd
+ tHao9pWeroJbBiEzzbD4yzIlYDxDJ8WpKNejxK59Dv9K3BqGZP0l05kzmzel5dhC/RxM
+ h6S0Dv4saus0APjSHo4PwiqLQiaLytW4K7xexmYU26MnceZcSZL3O9xj4ivv+SRQdnql
+ If7nujY/8PtIeBIJvrObfLZXP3C9Gk2lXOgl5UvNI39w8N4GURbvPcD7CVP3i96nTpZU
+ qAh+j/oOZ49IpH3z9AcKD28TH/54vgJXsLILY/weLCSGM1AwMpthhL73YxQfqLSsrV4w
+ /mZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797340885; x=1797945685;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=moZeb9UGVJEerf8c65t1QRFl7RvAiBlywhb1hWnGDig=;
+ b=xny501V1bnuIp0dlCDCd2i1dMKnqZS7mPQxHHswfqyaI43MGq+SrjHhWiGNQeceCkL
+ g17L27BMP++2+92FPl7ZciuvWkhs8XWOiYK7+CL1Bmd7CqMt+qcDr9TDzXSkD3yxwujv
+ Ky02v2sJJmj85HyYdY0BJmcjRaIWfyH88ZAK4xssZXz+plH3GuavtEx+Xu/wNfeUY7oR
+ jMpg7eNAPSP9aCS5rcSOCU+YfgbJHavNBtbECzG28DgL0ce79xVBrr9CU1W9siNAKIeD
+ taEo/OdUboGYA8TltN26gobW+QnSnEvkD8jF7KI+E4O49Bga8wtyVcz4fMl0COJB/mnc
+ V/5w==
+X-Gm-Message-State: AB4q+uHpkK7O+3ZeOVKgt9Ztl6hLNr+kss93hPy9XUqmy2LhwoFSKSxy
+ zZJssHKhEzVDXVHEfwCRF5/IkHo/vdh+7+ebZlm3sCylytc+LFarp5cMh2rJsg==
+X-Gm-Gg: AZFdTZcmfth9yif1dW4LvWhypSMOYskHLnInRvojUE5R0tDg5T40NXGY0Nn4ZQTpXXD
+ kn0hhSYXlaRiWyTeVrVd4Kb7M3T5KXY3TZnWi+aXelO8MPh9cl9aonJS1mAGYE7OrklEm1x22Mq
+ SfOjtz4XF7Uc4+OAY46q+KzdsEqDJ/fSqEMW5St1IsFa3e7h5lyCKg5G9r1dYWHtPIOIfXO0IeV
+ /1VbTap+iW5Wi2gHRYGrpndPmHdzxB0+BVrWozqN2+glCvmDVmQWm6rJFi+ERGDZGLuQ0QinvW8
+ UzAc6ibAExa1O/H6Hi/zZ9XEtAffEq3UqxvRAFL8B5DbZR+Vn0xmYYj2fL3/jPfXD2k7PmoM0EN
+ it4P9oOXVJARRuMQfe/dVvEF0sl8NDsHK3mCVTEZobA55nEkWUB8/Ly/axvcDrQPVDsuKSxrqGz
+ SB9mLG1zplf0II64pqAaj8786EKxZZ/bNA6jE3ZOYMVsDgjyTbF3V/CsBgf8qHpnGMA7KG19if0
+ 0OYP1XK4uQim1UyZBtKXq44jbrOGxp2lElamT2yk3oNDryElUxYwjkM2lMjpLBBSECiC4RI1S6a
+ EARXwPl0MNHTHpvckcgRZX4Q0TfAfhJIHoYM4aGdZuVAIsbJ5TEzJedCTZSF4ClmyfrD1wggerl
+ FVM03qX4qeWtKNE0pC5yM6ZzM4soOmg==
+X-Received: by 2002:a05:6402:42ce:b0:6c6:fc88:7613 with SMTP id
+ 4fb4d7f45d1cf-6c6fc8878b2mr3093732a12.42.1797340884867; 
+ Tue, 15 Dec 2026 05:21:24 -0800 (PST)
+Received: from development2.visionsystems.local (mail.visionsystems.de.
+ [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
+ 4fb4d7f45d1cf-6c8036260e9sm666308a12.4.2026.12.15.05.21.24
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 05:21:24 -0800 (PST)
+From: Yegor Yefremov <yegorslists@googlemail.com>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: buildroot@buildroot.org
+Date: Tue, 15 Dec 2026 14:21:24 +0100
+Message-Id: <20261215132124.3660889-1-yegorslists@googlemail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214133352.420489-1-jerrysteve1101@gmail.com>
+References: <20261214133352.420489-1-jerrysteve1101@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfOzS79wNMtYPKW92ZOQmAF4BdQZYiiUT2zW8xSzOlRB+Z/s0CUuEdyZFTOPUwupzTXAOCUuABuVjkQkR1kcVs2TF6En+1zvwh7qSBB7FbxXnRpWWEqT9
- 7YEuf3iZqhibx4P2DFohGfCyaYjHqLfVn+DANi7Xsnj/3yBPJLG4kKA4VOy5lcc4rHKOeUKnDneAZ/zKdcMYq8pVsPqiPqnYk+VkioQY4iiwYmPpUATjh8IA
- fdUvGKZyFni/iCpZ+Q2cyPM1xtDa4gV9KvQf5rFotm3RxNYy+MrRItLA8b14TNNy3I+lHFWBMKYoqKNPwL3P4Q==
-Subject: [Buildroot] [PATCH] package/wilc-driver: bump to version 2026-12-15
+Subject: Re: [Buildroot] [PATCH] package/fastfetch: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,51 +153,74 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Bump to version 2026-12-15 to fix build failure with Linux 7.1, 7.2 and
-7.3.
+Hi Jun,
 
-Fixes:
-https://autobuild.buildroot.org/results/3fa6f79b20053cb7a86094b819918ece9bd92a93
+On Mon, Dec 14, 2026 at 2:34 PM Jun Yan <jerrysteve1101@gmail.com> wrote:
+>
+> Fastfetch is a neofetch-like tool for displaying system information,
+> written in C, making it much faster than neofetch.
 
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- package/wilc-driver/wilc-driver.hash | 2 +-
- package/wilc-driver/wilc-driver.mk   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Thanks for addressing the v1 comments. For the next version, please
+use -v3 in the subject and add the changelog after the "---".
 
-diff --git a/package/wilc-driver/wilc-driver.hash b/package/wilc-driver/wilc-driver.hash
-index ff2f282eec..089467ac11 100644
---- a/package/wilc-driver/wilc-driver.hash
-+++ b/package/wilc-driver/wilc-driver.hash
-@@ -1,3 +1,3 @@
- # Locally calculated
--sha256  3baad326c84b212e7ee960e6afc3e0f4c2f4a770a35c0990f040bd9d845ace8a  wilc-driver-2fe5db970acc0c0df1cfd6a49087ee87dfdd01f8.tar.gz
-+sha256  f88e57610ea98ccee651c0d19cf4e222b9bd00da8a8707067f1c727815d8526e  wilc-driver-100206bb76ad8e40f7c46d3ed6e11f5fe1c54cbf.tar.gz
- sha256  f6b78c087c3ebdf0f3c13415070dd480a3f35d8fc76f3d02180a407c1c812f79  LICENSE
-diff --git a/package/wilc-driver/wilc-driver.mk b/package/wilc-driver/wilc-driver.mk
-index f33cd49f02..99eb01a924 100644
---- a/package/wilc-driver/wilc-driver.mk
-+++ b/package/wilc-driver/wilc-driver.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--WILC_DRIVER_VERSION = 2fe5db970acc0c0df1cfd6a49087ee87dfdd01f8
-+WILC_DRIVER_VERSION = 100206bb76ad8e40f7c46d3ed6e11f5fe1c54cbf
- WILC_DRIVER_SITE = $(call github,benetti-engineering,wilc3000-external-module,$(WILC_DRIVER_VERSION))
- 
- WILC_DRIVER_LICENSE = GPL-2.0
--- 
-2.47.3
+I ran utils/test-pkg with the default toolchains: armv5-uclibc,
+armv7-glibc and x86-64-musl build fine now (the first and last have
+5.10 headers, so the nouveau patch works). The backported patch
+matches upstream commit 2f14d371d9a6 apart from the CHANGELOG hunk.
 
+I also built it for x86_64 glibc with dbus, sqlite, zlib, libdrm,
+elfutils, lua, libglib2, freetype, wayland, libxcb, libXrandr and
+libva enabled. All of them are detected ("Library: found ..."), so the
+explicit enable/disable approach works. A few remarks on the details:
+
+> +ifeq ($(BR2_PACKAGE_FREETYPE),y)
+> +FASTFETCH_DEPENDENCIES += freetype
+> +FASTFETCH_CONF_OPTS += -DENABLE_FREETYPE=ON
+
+ENABLE_FREETYPE is a cmake_dependent_option() that is only available
+on Android:
+
+cmake_dependent_option(ENABLE_FREETYPE "Enable freetype" ON "ANDROID" OFF)
+
+so on Linux it is forced to OFF whatever we pass, and freetype was not
+used in my build. Please drop this block and just add
+-DENABLE_FREETYPE=OFF to the list at the end (or leave it out).
+
+> +ifeq ($(BR2_PACKAGE_LUA),y)
+> +FASTFETCH_DEPENDENCIES += lua
+> +FASTFETCH_CONF_OPTS += -DENABLE_LUA=ON
+
+fastfetch only accepts Lua 5.3 - 5.5. With BR2_PACKAGE_LUA_5_1=y, lua
+is built first but then rejected:
+
+-- Library: Lua version 5.1.5 is not supported, requires 5.3-5.5
+
+So I'd make this:
+
+ifeq ($(BR2_PACKAGE_LUA_5_4)$(BR2_PACKAGE_LUA_5_5),y)
+
+> +ifeq ($(BR2_PACKAGE_ZFS),y)
+> +FASTFETCH_DEPENDENCIES += zfs
+> +FASTFETCH_CONF_OPTS += -DENABLE_LIBZFS=ON
+
+ENABLE_LIBZFS doesn't look for anything at build time. On Linux,
+zpool.c uses the bundled libzfs_simplified.h and dlopen()s libzfs at
+runtime. So the zfs build dependency isn't needed. You can drop the
+block and keep the default (ON), or pass -DENABLE_LIBZFS=OFF
+unconditionally if you'd rather not have it.
+
+Regards,
+Yegor
+
+(Review drafted with help from Claude.)
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
