@@ -2,33 +2,33 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1E2606A31D
-	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 09:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156E1606A322
+	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 09:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=lZs/v5xR
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=h/xem35T
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AE68F606B0;
-	Tue, 15 Dec 2026 09:21:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CFCE66089A;
+	Tue, 15 Dec 2026 09:21:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eSiohAECZPao; Tue, 15 Dec 2026 09:21:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A6604606EA
+ id 8nT6vFwWmgh6; Tue, 15 Dec 2026 09:21:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F18EA607F2
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797326480;
-	b=eLpvSD1cMburvfZmqGDepuWdcwoNl/wxwcynIDw8w3BLoL731zg5yeDlbJXqGKGg8p9i
-	 ZQAoL0ELh2Vs9ftAAzatKhmpLSdVbxglsARCp8Y+R5vgkgXJJN9LHBBciAhtsI7exxRYU
-	 dFR6L4W4DWXJOA1s6BcHqokqaTQiBkM45HpIw2j+6EuZ5eJjxJWJQN+i0qxaRIj+jSgiI
-	 KKZFWuzRGVySB8IFt05EHeFV3tiP7Dxu1XB2iqBGFc2vimD903fad7EXgcVpCj74TmHSq
-	 bhaUC1jI6FWJ1YEBxn++lRLMOnDJqCruvqoOZuqAUFaZ67euWWwODcckCuLjjoMaVCQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797326484;
+	b=SMSgHkRyMSKHwkK+6O7uhYRDhh32LmMy34gyg/Wr3B8cWURiaNO+rFb1YhwapYh06RdS
+	 NByv2ZqHFfAGvuCJmStZsZl3XWPnxhth7nXnr8UANLXA0njOrzaJ3+9+ALRPsGQerL+z1
+	 gwVuQu6UhCJ/c39N43ziBSnSugNPC1QCrebhQZ4Lq0arXlXinJUd5Vd8RDe3f/bqX09u9
+	 Mcvrz3wxpUwZtKLROnZ4MhSiaBcAQ1LbLrxr+QDtApr5TBwAxrHC8ZN/4nZbYYL8aq/L2
+	 ZbE2Cz3pZFDPd9IATVmDn6cSWIN856c5VK9TISmp/oGvGPbpr2iX/5Fbz3I+s//DXiQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797326480;
+	c=relaxed/relaxed; t=1797326484;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 Received:X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 Received:Received:To:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:Received:To:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -45,60 +45,61 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=v/usRyyk11TgzWE1CUQtdNSZf2CXphGJDp3cStcwFWw=;
-	b=bMSumPokHqvXfzOBuL/unGGwLJnLVC1SmP0MdSlZ0uoUDuaslH7VoAVdadiK7zVA4mNW
-	 yvDvRVuL5+6EakCPvbjKChFah3wGHl3KGhh6CKp/kHMr2fmfahbOuvNBDisbW2Z16y0so
-	 NUBxy4xzIgNvouEJzV2c+rBvl6K880QcweSwMQw8Is9iBo19/z+lM4O9I5+L9nCeI9GDU
-	 i5PpQXP/vF2vMqJwfiynWD4vTqlaRBZdU1PAgiIO4zFuN0/ClrJQOQGYKH5+FecSuRT7k
-	 /gPQIQO12Eyk+YOwY0g8YY+V3MbYg2U7N65S8Mo1+64rdoa6z0dBLmTz/P6bvIGOzPA==
+	bh=21u2dseK6s2iY5CLZ3x8awnOqi78kyHzfdUwdI5+6I8=;
+	b=nh7j0awJWqyN5h/5jptKYCuIJ6q9C0E+xGicGZultTzW/oK14VGnuoaiWKaPImcOzN1G
+	 eytW58HdmaPYcKjyDDk0DDocv5mYXSwYtPqOLkZbMF8WvKmb0P6w0+R/fRz1JIWTRUoa0
+	 rf0fQeCYuO5P7S3ImgH5xZTAkoOObCqpxh9M42WUXQzupJ3/kfR8YyphOOSloEf4P7vDd
+	 ofvtcoORFjAEMRIrfKQkp7AmINr2jqaPh8EwIUhVTiYAVRfh2frBCYgDu78IOjC79fIqE
+	 ekgYA57p96LCatxwGMqZjQ9tlvoIKeGLcNu5lGC/TsY/ly53nNs4Wd+UbpEZezRse+A==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797326480;
-	bh=v/usRyyk11TgzWE1CUQtdNSZf2CXphGJDp3cStcwFWw=;
-	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
-	b=lZs/v5xRhQGe4H0HVFOS9e2TyZ4isvmu3a9LYUxCrE8bDffTzM+elhuIZcU1tBaIz
-	 0gDPd8M55gPrzons1zsVoHOdTNLflul3+NqhMqxfEudV0YeF1ds00c+WwdcW/5oBsp
-	 83WHVYGqdx7UKJ6ay5FncORkS0UTnm3CDGjpqMptTk1aMMAgJKKu9cBA0oTKAkdbB8
-	 qKguXUYrvSerIZjQlYiwDN5tieWy0aqg+X1E6YbAUCzZRh0D1G2nFd1kHXC4dTHgod
-	 E8NZ0twOySm0GcciD2jsFJBk+MFBNZN3M8+/IwptU0UQ1ovQQYCovtNXbKoTwXdnO7
-	 YsUQcjX3REifQ==
+	s=default; t=1797326484;
+	bh=21u2dseK6s2iY5CLZ3x8awnOqi78kyHzfdUwdI5+6I8=;
+	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
+	 From;
+	b=h/xem35TWhnq2CDZ6nfBs3UK+2Dnubt/g4p3ZizRL4HS+CtnKxnLeMiw7IzWl5KjG
+	 RZR2jCvao55j956qadXsCDmyLlQ/DKJWKqI9Btrw3Y4eqdvC+Z0HW0FGnGmtjcRDhd
+	 t4k8zkgiEeCyOkCu/9Kkqyk2HY0KrrmLSjIAQkHV5AArpbpBZh+J6Mt826yJJxnBos
+	 DuFN7cSzLFmApbPZKnUxvcvbnIr92ASbgSqKF/DNMfRABbvBVOMWmaEiO4WsY59flV
+	 a9unUWNtRNCDp0Is9+UT+i3DL+J3ddXFeDQLbaSDB196NOZ3eqtjLCBjijcQyTwvWj
+	 +PPITj2RJ0ZZQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A6604606EA;
-	Tue, 15 Dec 2026 09:21:20 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id E403B364
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 09:21:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id F18EA607F2;
+	Tue, 15 Dec 2026 09:21:23 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id CC8A425C
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 09:21:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D34C040652
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 09:21:18 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id BE0F740652
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 09:21:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6a-O36jIhfCP for <buildroot@buildroot.org>;
- Tue, 15 Dec 2026 09:21:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D8A4D40586
+ id F5xmWOr2cKUj for <buildroot@buildroot.org>;
+ Tue, 15 Dec 2026 09:21:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B822A40586
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c001::5;
- helo=byapr05cu005.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c107::9;
+ helo=ph7pr06cu001.outbound.protection.outlook.com;
  envelope-from=neal.frager@amd.com; receiver=<UNKNOWN> 
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazlp170100005.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c001::5])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D8A4D40586
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 09:21:16 +0000 (UTC)
-Received: from MN2PR13CA0036.namprd13.prod.outlook.com (2603:10b6:208:160::48)
- by EAYPR12MB183417.namprd12.prod.outlook.com (2603:10b6:303:2f8::13)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azlp170100009.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c107::9])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B822A40586
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 09:21:19 +0000 (UTC)
+Received: from MN2PR13CA0011.namprd13.prod.outlook.com (2603:10b6:208:160::43)
+ by SN7PR12MB6815.namprd12.prod.outlook.com (2603:10b6:806:265::13)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 09:21:11 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Tue, 15 Dec
+ 2026 09:21:15 +0000
 Received: from IA0PEPF0000003C.namprd03.prod.outlook.com
- (2603:10b6:208:160:cafe::15) by MN2PR13CA0036.outlook.office365.com
- (2603:10b6:208:160::48) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Tue, 15
- Dec 2026 09:21:11 +0000
+ (2603:10b6:208:160:cafe::94) by MN2PR13CA0011.outlook.office365.com
+ (2603:10b6:208:160::43) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Tue, 15
+ Dec 2026 09:21:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -109,46 +110,49 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  IA0PEPF0000003C.mail.protection.outlook.com (10.167.249.73) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 09:21:10 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 09:21:14 +0000
 Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 03:21:10 -0600
+ 2026 03:21:14 -0600
 Received: from xirengwts09.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 15 Dec 2026 03:21:08 -0600
+ Transport; Tue, 15 Dec 2026 03:21:13 -0600
 To: <buildroot@buildroot.org>
-Date: Tue, 15 Dec 2026 09:21:05 +0000
-Message-ID: <20261215092107.1194159-1-neal.frager@amd.com>
+Date: Tue, 15 Dec 2026 09:21:07 +0000
+Message-ID: <20261215092107.1194159-3-neal.frager@amd.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261215092107.1194159-1-neal.frager@amd.com>
+References: <20261215092107.1194159-1-neal.frager@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF0000003C:EE_|EAYPR12MB183417:EE_
-X-MS-Office365-Filtering-Correlation-Id: 708b2bae-e087-46af-e5c8-08df5a8cc208
+X-MS-TrafficTypeDiagnostic: IA0PEPF0000003C:EE_|SN7PR12MB6815:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5ef9e0b3-832c-4c55-d9cf-08df5a8cc484
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|36860700016|376014|1800799024|82310400026|18002099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261009223027099003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261022075727099003|261022105027099003|11063799006|56012099006|13003099007|41080700001;
-X-Microsoft-Antispam-Message-Info: WnvGHjavqgIISX7Icyvj9FygLBxT7AunllG5xubFAOv1MdBXXzkECC2hkQeTlRT2r5kgR62g9K15e50kxxXxIz898AiIM6oUwhME/sLqf7TOihNJ1Eq6vOY+2kDgnwcOVosIejeryjKYjz8qoBpKDCGRvD3VS1hJLNdE0b9NfYVhCgh8wUqWJFgjlTzjXCTp/iz9KgsomFThq7R64ZtXqSYJhTp2gQdoyWE+phKFeH6vQV0MfznDGDozBFSKH39AtyLGLSX8E5GdaNaxYjLHfDs3mYseuMvpuWI2EfCqPPsOz74LvPzW/kUctVARTF6Bntmyn0hyhg+L/e/KSMskDzbOFLWPdvHgLBSI3din0yaBIT2i9bFE/1NKtOAR9QLhnSqONGxDYl+7OdUPMzjWLmayLYJtmaTd0/GnXrF4KoK+x7J/3jucgS4gOQ8mj2nyJpJlRjAEmeutMAxjHmkoA10jS/jtJoEs1DmQCv1luaIRPYjidYduSAmPurxKni0184PV+/0lxGtd17FHBghP9aP/XWVbZnxWTwY/6GcbIwtgeqW58e4Pq9b2z8M70bOMg2Ee0bzxSrY89PoPGdngFSEwPTKJhlfX7BI1bjZxG4jizYlCCDcmqRbHWa7asRrA3vVqHEIXlnIIt2qpOY4W9h3GPLW1QKQ6X9b3FO4HeYgOhYXPQiEcwupmYn+OVtCKHhkRnBi19v90n2YOLA1Wj/pfk6fuXQtObcQGyq2bsIOw9ztHei8lNSfxZ/o+4ErWWe2xQ0bTi5GoriQS+JsDCg==
+ ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|11063799006|261021121427099003|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|10067099003|41080700001;
+X-Microsoft-Antispam-Message-Info: 0bxX4Rs9MBXH4X3/Up+fpj5CiF2PRt93pgC2cNdURMfadUDs62GjKkptGwog9arlN93qtbevWqObKFh9sOchfNx5+3KKdvw4vL22OJhui8zmQkSQImCGQb8P0HQQqlIEbYhBROAQcpbHx5aAXxuo+MgAReFMW8zakMEQkHTqhf6UhlKOqzvg40WFfLGNg1FJ+qmO+XgV4yPqDUdhcO5LE2vOsGabYCk+vNxtMdIyPC/19pcMuZIei4NJpb54XIPrSjFQFqWhzmSg1Y2mecg+LIXbu693Iv044ZqN4NOGnfjCP8x7FdnJ6M723+8z7ps+PZZf66V+bqr6z5SVwijw09gWCzQiImBoTKnl49ZahLNj4kaAahDzQtJEsQDdz8XgOrC2RzoM0OTrnhk+dtgAGvIfDM+NnuC2dWKQxtmSTrICrunWl6wTK9aGeRCdtnPw4wxpOD9h9P4sro5J8v3kuObDj5o5RyBIThSqQ6INKRFUBfvcXx2Pwxpe57k25fcvepwx2jCGfxLC+ZScKf22qluJQ/g369oWtIsyBZTbLbL5nN5JEhXuOTQflWNHQwe2l9iuNWAJaaK53lOIdd6uLlXI6B8Em8LgcYYMcgH4WF6Y1D8zmPrdJdKNLl1tN1D9dOmO/IZyrwESqENG1S2Vhu1O8/Nn/ZWEkSRiIPn8H5y+CdMr/1fGBW3zgkB5HyM8ZDFqJ8b35Qj4Zfb1P2xT0LwDwIppqINfPFLWQU4jvfM7JQ5MqtKeDJ1fTSB0yflxBwX94FXPOMhML1XLq/o82g==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(36860700016)(376014)(1800799024)(82310400026)(18002099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261009223027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022075727099003)(261022105027099003)(11063799006)(56012099006)(13003099007)(41080700001);
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(11063799006)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(10067099003)(41080700001);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: aqHLfM3eNHTyRt25jGa9QqZpN7KKShwWnR636NHlxryB9ZKFzNgm8Qyp+6OfOcJKxQBAaQnD2Tg2yC1iMYD+aWiWoroa7PJwI2ocov6s8PFntH5AqZ0BOlLFD3rU3+n+xkjTw+8b+Oc3N6iFqYB0i4J2s0FstT8bCEtOJeQxtmXe08qZAusxY31oOXwwxPphcBct0ySKNzqSALCN2n6paARGDmLh+xJF/8UBwVxDVX0qCfeNK/eGkoZOOjsJH0SeZs9nedqHTRejOLw1SQA6E51K1r5szReOGI8/kpVM40sQPfTThui4b35quFAz2Dbh1xXvaA//GXW8fy9+uus6dZ8EW3mf5sPtvajGsp4ze99zfbOvlpHcsI2ix4wSRapNFwAzmdFG3NZOcync5g9K7EYa7AgJS/XkARNKFAaxIgKVrWUhnYoTgO9Uz0PKFzuz
+X-MS-Exchange-AntiSpam-MessageData-0: jE5tPqb8il73aOOEyvmcj46jLWNzgfLse2I2XyXSNeZVLHwNPH+CdWl7kR6zjOOzP2PC534BQNSCS4HopGDyzvfm/52hRG2kMHkb1LIIfGNDtWHTLmqW3Q6uVDi6Bv/AFnMyAGHQxRbkq0pf7grc4cq4H1PM4YTKqKHfTxqC99yQq8p4oLaerYbA8OmEgU/Xm8WnexB59tp8HbOSY8Odt7l/zinTM9AaXkoFOKZqLd1sp9Ln2JgUAoj9SHpX6LQr5TptfKbWWDBr2mNKM2C4TsXsdZedPxaOzOcpou3U0vfG5/Trc77VI61lorlWb6qHXT6ikTprZoF1Ci2XxvsjBd771xpweoRNMRbCdbsTvYftQ/eDb+xleBtlsiz99C3aOuW9Hbq2FaChMG0PzNEFDaNU4vlOj2UMfChkPwE8k0UrEbzQSW1HqXjhvg880RPo
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:21:10.6745 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 708b2bae-e087-46af-e5c8-08df5a8cc208
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:21:14.8514 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5ef9e0b3-832c-4c55-d9cf-08df5a8cc484
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF0000003C.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR12MB183417
-Subject: [Buildroot] [PATCH v2 1/3] boot/xilinx-scmi-server: new package
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6815
+Subject: [Buildroot] [PATCH v2 3/3] boot/arm-trusted-firmware: wire up
+ xilinx-scmi-server package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -167,104 +171,40 @@ Cc: ibai.erkiaga-elorza@amd.com, luca.ceresoli@bootlin.com,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Xilinx Versal2 devices add a new SCMI server feature to the
-arm-trusted-firmware. Add a package to download and extract the
-Xilinx scmi-server sources to be built with the arm-trusted-firmware when
-building for a Xilinx Versal2 device. Starting with release version
-xilinx_v2026.2, u-boot will use this SCMI server by default, so it needs
-to be included in the build.
-
-More information about the scmi-server can be found here:
-https://github.com/Xilinx/scmi-server/blob/main/README.md
+Wire up the xilinx-scmi-server package so that it is included in the
+arm-trusted-firmware build when the selected platform is a versal2 device.
 
 Signed-off-by: Neal Frager <neal.frager@amd.com>
 ---
 V1->V2:
-- "XILINX_SCMI_SERVER_INSTALL_IMAGES = NO" is already default, so remove this
+- no changes
 ---
- boot/Config.in                                |  1 +
- boot/xilinx-scmi-server/Config.in             | 19 +++++++++++++++++++
- boot/xilinx-scmi-server/xilinx-scmi-server.mk | 13 +++++++++++++
- .../xilinx_v2026.2/xilinx-scmi-server.hash    |  5 +++++
- 4 files changed, 38 insertions(+)
- create mode 100644 boot/xilinx-scmi-server/Config.in
- create mode 100644 boot/xilinx-scmi-server/xilinx-scmi-server.mk
- create mode 100644 boot/xilinx-scmi-server/xilinx_v2026.2/xilinx-scmi-server.hash
+ boot/arm-trusted-firmware/arm-trusted-firmware.mk | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/boot/Config.in b/boot/Config.in
-index d73d221431..8de57276dd 100644
---- a/boot/Config.in
-+++ b/boot/Config.in
-@@ -31,6 +31,7 @@ source "boot/vexpress-firmware/Config.in"
- if BR2_TARGET_XILINX_FIRMWARE_ARCH_SUPPORTS
- source "boot/xilinx-embeddedsw/Config.in"
- source "boot/xilinx-prebuilt/Config.in"
-+source "boot/xilinx-scmi-server/Config.in"
- endif
+diff --git a/boot/arm-trusted-firmware/arm-trusted-firmware.mk b/boot/arm-trusted-firmware/arm-trusted-firmware.mk
+index 2aaa7e3d19..e3384ffde3 100644
+--- a/boot/arm-trusted-firmware/arm-trusted-firmware.mk
++++ b/boot/arm-trusted-firmware/arm-trusted-firmware.mk
+@@ -71,6 +71,11 @@ ARM_TRUSTED_FIRMWARE_MAKE_OPTS += \
+ 	HOSTLD="$(HOSTCC)" \
+ 	HOSTLDFLAGS="$(HOST_LDFLAGS)"
  
- endmenu
-diff --git a/boot/xilinx-scmi-server/Config.in b/boot/xilinx-scmi-server/Config.in
-new file mode 100644
-index 0000000000..0d808c7ce0
---- /dev/null
-+++ b/boot/xilinx-scmi-server/Config.in
-@@ -0,0 +1,19 @@
-+menuconfig BR2_TARGET_XILINX_SCMI_SERVER
-+	bool "xilinx-scmi-server"
-+	depends on BR2_cortex_a78
-+	help
-+	  Download and extract xilinx-scmi-server package for use
-+	  with arm-trusted-firmware when building for the xilinx
-+	  versal2 platform.
++ifeq ($(ARM_TRUSTED_FIRMWARE_PLATFORM),versal2)
++ARM_TRUSTED_FIRMWARE_DEPENDENCIES += xilinx-scmi-server
++ARM_TRUSTED_FIRMWARE_MAKE_OPTS += CUSTOM_PKG_PATH="$(XILINX_SCMI_SERVER_DIR)"
++endif
 +
-+if BR2_TARGET_XILINX_SCMI_SERVER
-+
-+config BR2_TARGET_XILINX_SCMI_SERVER_VERSION
-+	string "scmi-server version"
-+	default "xilinx_v2026.2"
-+	help
-+	  Release version of Xilinx scmi-server.
-+	  Must be xilinx_v2026.2 or newer.
-+	  Should match arm-trusted-firmware version.
-+
-+endif # BR2_TARGET_XILINX_SCMI_SERVER
-diff --git a/boot/xilinx-scmi-server/xilinx-scmi-server.mk b/boot/xilinx-scmi-server/xilinx-scmi-server.mk
-new file mode 100644
-index 0000000000..66f6b3b3e4
---- /dev/null
-+++ b/boot/xilinx-scmi-server/xilinx-scmi-server.mk
-@@ -0,0 +1,13 @@
-+################################################################################
-+#
-+# xilinx-scmi-server
-+#
-+################################################################################
-+
-+XILINX_SCMI_SERVER_VERSION = $(call qstrip,$(BR2_TARGET_XILINX_SCMI_SERVER_VERSION))
-+XILINX_SCMI_SERVER_SITE = $(call github,Xilinx,scmi-server,$(XILINX_SCMI_SERVER_VERSION))
-+XILINX_SCMI_SERVER_LICENSE = BSD-3-Clause
-+XILINX_SCMI_SERVER_LICENSE_FILES = LICENSE
-+XILINX_SCMI_SERVER_INSTALL_TARGET = NO
-+
-+$(eval $(generic-package))
-diff --git a/boot/xilinx-scmi-server/xilinx_v2026.2/xilinx-scmi-server.hash b/boot/xilinx-scmi-server/xilinx_v2026.2/xilinx-scmi-server.hash
-new file mode 100644
-index 0000000000..4a55bb6379
---- /dev/null
-+++ b/boot/xilinx-scmi-server/xilinx_v2026.2/xilinx-scmi-server.hash
-@@ -0,0 +1,5 @@
-+# Locally calculated
-+sha256  139553eea3e8814c6be6f0d753538574b2970f85de2fa798b678a289666b66c4  xilinx-scmi-server-xilinx_v2026.2.tar.gz
-+
-+# Locally calculated
-+sha256  918aaacd288043dc2a7672594734c93af21646d11d94caa2607c6d2b8bea17e5  LICENSE
+ ifeq ($(BR2_TARGET_ARM_TRUSTED_FIRMWARE_SSP),y)
+ ARM_TRUSTED_FIRMWARE_MAKE_OPTS += \
+ 	ENABLE_STACK_PROTECTOR=$(call qstrip,$(BR2_TARGET_ARM_TRUSTED_FIRMWARE_SSP_LEVEL))
 -- 
 2.25.1
 
