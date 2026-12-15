@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AFC606A32D
-	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 15:58:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C66606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 15:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=g9cNL+Zd
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=loz0U+iY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ED0C2810A4;
-	Tue, 15 Dec 2026 15:58:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6D7CE40576;
+	Tue, 15 Dec 2026 15:58:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wQgGQUtkPqI3; Tue, 15 Dec 2026 15:58:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 63EF481046
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797350292;
-	b=NhKo1Ofrz7IUXWqkzHx4bysTHnUPVRfQmbPJ2eQ1oW2lLwTZzX9qm8kblLxGCajNYugg
-	 DQH/+Qqj5ioTobqhP7vdejDxqb7qpiul+RTBfgujCaIw3TeeWjE8/hH9P0PmKE7tOOlTz
-	 SCZjmUTeKOTXZHq+3IVEDhQhTCMw+PNkdvI150Fba4eoXz6PmGX0vnAPgUIpZzT7aGeRf
-	 Pu5AL4HgSOi9YS7UvXU6EYWnphEBE+bjNu/sHWGZSXz3lJUIxPtww4GBbcNcQbm1IuHT6
-	 GKVVjKDneeJlIChkFh0K13eGPMLXWp/IsroA1z8YBk81K2w2JfsSQcZo59Bz+mKl2NA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AmZZHZQfmqq4; Tue, 15 Dec 2026 15:58:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C90204043E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797350293;
+	b=gloSvQJ5qEqlzmncsRv4/M5ooHcuNigqtpSW1UXjjGO8x8WNya/+ZbUHaM2a4AY92lWY
+	 Hzu+h4/IWkMssMpbtOTJAZKwhjut/rmLyXnzjtukq5GHQJS+qVVcyYDxrdZYrpi91Dl4b
+	 KKYF1s53QlPXGFCm42EOuM/Tl60YvZslfdheQjxCDUaCIKXu9EVAWFt8Xl5vjynG05jDJ
+	 4sa+vpf/7bXqfryxe9H+PKcWatI/+9AKpHYv5WX9w8SvMiu0Qj1uRi/05aiQ5TQWJIasm
+	 PGGiiiboRQNMDOCbnUILfJj1H79vOTzJiI14OvsrnYZQ5qriJh2dePjqWJuSuVIKJFA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797350292;
+	c=relaxed/relaxed; t=1797350293;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
@@ -31,60 +31,61 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
 	 Errors-To:Sender;
-	bh=D+NBUgYh843y1UgSDvlarLEOY5K/B39Kqv40dWB2TB0=;
-	b=mZltWCbn9LjrgIdxosRUMDq/EIwEdeJGxXg+UPpceOASuUpK04G2OD0r8zreNF77O4cV
-	 CdJCf1ZU+6ZvtNRTvgB67KbSUgI25vY0Ck4BhY0FWVllYdV6uvfmkIbTTwiuuh68epU6m
-	 0xAI2/noPM7x2K7qFsD+KInsB0nvOL7L61Plbi+CAL2hY0X63T/MVPruLyv4GVHc1n4Nh
-	 Lf3criCP22CePUCD1q5R3NDtj9ySWaL9BUY/5jPPpenpDDfPXZkaP8mL3SyiNMondM4eu
-	 L8t3rk4tgwCfei/sEAT1pDdEFADt/XNnlhbLAZKwOy54JMlP0y/D1mc2PIcXL4qUNLw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=xYHZgdAmMCwTD+LEaqSUddzRVtZC3A3PaXQOXd2XfKM=;
+	b=LOsGZ3JZDqyg8x4nzmNsr5XK2l4ttXGxAD2MV/9KU8CNrTY33Y+YFiNwyXzNGWkB3rly
+	 yPQ4n65xpf5ydYDpejfgf2I2GdiXOtaOU+hJ6cg9pyLxSoIy+7jSN61NrSQuQz1SgLzRF
+	 ngh3G1MjdTF1ruH6tAkk6q4QMISGrokUcOH+4Rk8WhNcYFxoScs67O9/LgyuH/IxSA/EQ
+	 ui1WJnz7sbzHJ45BD6uoCVYeWnWGLahoWS2gNflEdTAaO2+Xb98lh+vpWIuQpdCeS/Pc8
+	 rebyiPF++qrmL18JkyTkld7cv9+2bPzuMD1V6JxwL/GYTWHylnTaUHgUfV88MLw9z5w==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797350292;
-	bh=D+NBUgYh843y1UgSDvlarLEOY5K/B39Kqv40dWB2TB0=;
+	s=default; t=1797350293;
+	bh=xYHZgdAmMCwTD+LEaqSUddzRVtZC3A3PaXQOXd2XfKM=;
 	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 From;
-	b=g9cNL+ZdikW7tljJVv/VvsqhRFuIMT1SYJpNCyqlsqr0rmXN1f9MEwp9M1pgftAN0
-	 /+lRc7xqABeKSZvvoICGIDmCqvxiWAsxkJg8D3rBbaejKSbfawmKDf+A65rzarfEot
-	 lP5hzpWjTAQ8CzC8Lat6qkYhXFEDRMh54kg4DoQqTE60zc1j6p+gksC+NOFjVEJ1cE
-	 jBm3rjkRHNuZa+6IwWqfEalF/J5/T3uMXdnm8KfYh4tR/TzmlYedJASltsXEZ+KTKQ
-	 ycXN84/ZoiUEClBwhVhbceQaXgcKVD2IbJSy+EiAw05RkT1hWUBJHM1os5Ba5ZLujp
-	 oSHVMxG7sJRlg==
+	b=loz0U+iYF87L5l1BiLr+zW8aZFKV/wuVjkCeavfZQGwwyADnuh3I6v4ffBup3rI34
+	 heFKA2IqwMX9PDJ50efe+caXzyDtwIrHfY/eCPrDFAMT1o4H3FBfCG3r1sz3R6+fiD
+	 XYWn87qAgjeqYzbaz5/CJu26a3mFkQVXg6jzTtzVq4FqlPzH6Wh+Quq4mmTVBf+s+I
+	 KeKF2F2rCepflPNUQXQy31sWhqOCFsfPJfn5+00NX4WZ11RtuTNUXan7/0J1Q9DFTu
+	 5UGF35PRYtsmsIrwCBXHfUmSiwdZbvc0KC9B2bmit/+K1ZYmbCpJbrVijFIEiLdFZK
+	 myJrDu6IOtFhw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 63EF481046;
-	Tue, 15 Dec 2026 15:58:12 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id EB942372
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:58:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C90204043E;
+	Tue, 15 Dec 2026 15:58:13 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3BA39364
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:58:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id DB81781046
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:58:10 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 35981404EC
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:58:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0R8n769Y574u for <buildroot@buildroot.org>;
- Tue, 15 Dec 2026 15:58:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 109A58103B
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1UCQ-LJgbOXF for <buildroot@buildroot.org>;
+ Tue, 15 Dec 2026 15:58:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DFBAB4043E
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2a01:4f8:1c0c:5073::1; helo=mail.heine.tech;
  envelope-from=buildroot@heine.tech; receiver=<UNKNOWN> 
 Received: from mail.heine.tech (mail.heine.tech [IPv6:2a01:4f8:1c0c:5073::1])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 109A58103B
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:58:08 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id DFBAB4043E
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:58:10 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 178391814C1; Tue, 15 Dec 2026 16:58:06 +0100 (CET)
+ with ESMTPSA id 96CCE1814C0; Tue, 15 Dec 2026 16:58:08 +0100 (CET)
 To: buildroot@buildroot.org
-Date: Tue, 15 Dec 2026 16:57:50 +0100
-Message-ID: <20261215155757.737658-3-buildroot@heine.tech>
+Date: Tue, 15 Dec 2026 16:57:52 +0100
+Message-ID: <20261215155757.737658-5-buildroot@heine.tech>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215155757.737658-1-buildroot@heine.tech>
 References: <20261215155757.737658-1-buildroot@heine.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH 3/6] package/boost: enforce GCC requirements
+Subject: [Buildroot] [PATCH 5/6] support/testing: add tests for new Boost
+ libraries
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -101,144 +102,124 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-in Config.in:
-Add missing compiler version guards for packages using C++11/14
-GCC 4.8 for JSON and URL
-GCC 4.9 for Wave (needs <regex>)
-GCC 5 for Locale and Nowide (needs libstdc++ features)
-
-in boost.mk:
-GCC before 6 defaults to C++03, so version guards alone do not enable
-the required features. For these compilers, use GNU C++14 when Math is
-selected, or GNU C++11 when a selected library requires it. Preserve
-compiler defaults for C++03-only selections and GCC 6 or newer.
+Exercise Charconv, Cobalt and Process using upstream tests to verify
+that the libraries added in Boost 1.93 build and run on the target.
+Build the Cobalt test as C++20 and enable Boost.Test for the Process
+test.
 
 Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
 Assisted-by: Github Copilot
 ---
- package/boost/Config.in | 22 ++++++++++++++++++++++
- package/boost/boost.mk  | 18 ++++++++++++++++++
- 2 files changed, 40 insertions(+)
+ .../package/boost-runtime-test/CMakeLists.txt  | 12 ++++++++++++
+ .../boost-runtime-test/boost-runtime-test.mk   |  8 ++++----
+ support/testing/tests/package/test_boost.py    | 18 ++++++++++++++++++
+ 3 files changed, 34 insertions(+), 4 deletions(-)
 
-diff --git a/package/boost/Config.in b/package/boost/Config.in
-index 455fef4e5b..cc284fa857 100644
---- a/package/boost/Config.in
-+++ b/package/boost/Config.in
-@@ -183,6 +183,7 @@ config BR2_PACKAGE_BOOST_IOSTREAMS
+diff --git a/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/CMakeLists.txt b/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/CMakeLists.txt
+index 69edd6e7b9..cbcef21e33 100644
+--- a/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/CMakeLists.txt
++++ b/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/CMakeLists.txt
+@@ -17,8 +17,13 @@ set(BOOST_RUNTIME_TEST_PYTHON_SITE_DIR "" CACHE STRING "Python module install di
+ # Libraries without an entry are built from src/boost-<lib>-test.cpp.
+ set(upstream_atomic libs/atomic/test/atomic_api.cpp)
  
- config BR2_PACKAGE_BOOST_JSON
- 	bool "boost-json"
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_8 # C++11
- 	select BR2_PACKAGE_BOOST_CONTAINER
- 	help
- 	  Boost.JSON is a portable C++ library which provides containers
-@@ -191,8 +192,12 @@ config BR2_PACKAGE_BOOST_JSON
- 
- 	  To use the library "header-only" this option is not needed.
- 
-+comment "boost-json needs a toolchain w/ gcc >= 4.8"
-+	depends on !BR2_TOOLCHAIN_GCC_AT_LEAST_4_8
++set(upstream_charconv libs/charconv/test/limits.cpp)
 +
- config BR2_PACKAGE_BOOST_LOCALE
- 	bool "boost-locale"
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_5 # C++11 <type_traits>
- 	# When boost-locale is enabled with icu support, Boost no
- 	# longer supports building the libboost_* libraries as static
- 	# libraries, causing build failures when other boost features
-@@ -210,6 +215,9 @@ config BR2_PACKAGE_BOOST_LOCALE
- 	help
- 	  Provide localization and Unicode handling tools for C++.
+ set(upstream_chrono libs/chrono/test/test_11012.cpp)
  
-+comment "boost-locale needs a toolchain w/ gcc >= 5"
-+	depends on !BR2_TOOLCHAIN_GCC_AT_LEAST_5
++set(upstream_cobalt libs/cobalt/test/main.cpp)
++set(standard_cobalt 20)
 +
- comment "boost-locale needs a toolchain w/ dynamic library"
- 	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS
- 	depends on BR2_PACKAGE_ICU
-@@ -289,9 +297,13 @@ comment "boost-mpi needs a toolchain w/ dynamic library, NPTL"
+ set(upstream_container libs/container/test/synchronized_pool_resource_test.cpp)
  
- config BR2_PACKAGE_BOOST_NOWIDE
- 	bool "boost-nowide"
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_5 # C++11, libstdc++
- 	help
- 	  Library for cross-platform, unicode aware programming.
+ set(upstream_context libs/context/test/test_fcontext.cpp)
+@@ -50,6 +55,10 @@ set(definitions_math BOOST_TEST_DYN_LINK)
  
-+comment "boost-nowide needs a toolchain w/ gcc >= 5"
-+	depends on !BR2_TOOLCHAIN_GCC_AT_LEAST_5
+ set(upstream_nowide libs/nowide/test/test_convert.cpp)
+ 
++set(upstream_process libs/process/test/v2/environment.cpp libs/process/test/v2/test_impl.cpp)
++set(components_process unit_test_framework)
++set(definitions_process BOOST_TEST_DYN_LINK)
 +
- config BR2_PACKAGE_BOOST_PROGRAM_OPTIONS
- 	bool "boost-program_options"
- 	help
-@@ -380,6 +392,7 @@ comment "boost-type_erasure needs a toolchain not affected by GCC bug 64735"
+ set(upstream_program_options libs/program_options/test/variable_map_test.cpp)
  
- config BR2_PACKAGE_BOOST_URL
- 	bool "boost-url"
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_8 # C++11
- 	help
- 	  Boost.URL is a portable C++ library which provides containers
- 	  and algorithms which model a "URL," more formally described
-@@ -391,11 +404,15 @@ config BR2_PACKAGE_BOOST_URL
+ set(upstream_random libs/random/test/test_ranlux24.cpp)
+@@ -122,6 +131,9 @@ foreach(lib IN LISTS BOOST_RUNTIME_TEST_LIBS)
+   target_link_libraries(${target} Boost::headers ${boost_targets}
+                         Threads::Threads ${CMAKE_DL_LIBS})
+   target_compile_definitions(${target} PRIVATE ${definitions_${lib}})
++  if(DEFINED standard_${lib})
++    set_target_properties(${target} PROPERTIES CXX_STANDARD ${standard_${lib}})
++  endif()
+   foreach(include IN LISTS includes_${lib})
+     target_include_directories(${target} PRIVATE ${BOOST_SOURCE_DIR}/${include})
+   endforeach()
+diff --git a/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/boost-runtime-test.mk b/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/boost-runtime-test.mk
+index f2489339c5..c493114682 100644
+--- a/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/boost-runtime-test.mk
++++ b/support/testing/tests/package/br2-external/boost/package/boost-runtime-test/boost-runtime-test.mk
+@@ -9,10 +9,10 @@ BOOST_RUNTIME_TEST_SITE_METHOD = local
+ BOOST_RUNTIME_TEST_DEPENDENCIES = boost
  
- 	  To use the library "header-only" this option is not needed.
+ BOOST_RUNTIME_TEST_ALL_LIBS = \
+-	atomic chrono container context contract coroutine date_time \
+-	exception fiber filesystem graph iostreams json locale log math \
+-	nowide program_options random regex serialization stacktrace \
+-	system test thread timer type_erasure url wave
++	atomic charconv chrono cobalt container context contract coroutine \
++	date_time exception fiber filesystem graph iostreams json locale \
++	log math nowide process program_options random regex serialization \
++	stacktrace system test thread timer type_erasure url wave
  
-+comment "boost-url needs a toolchain w/ gcc >= 4.8"
-+	depends on !BR2_TOOLCHAIN_GCC_AT_LEAST_4_8
+ BOOST_RUNTIME_TEST_LIBS = \
+ 	$(foreach lib,$(BOOST_RUNTIME_TEST_ALL_LIBS), \
+diff --git a/support/testing/tests/package/test_boost.py b/support/testing/tests/package/test_boost.py
+index 3954aa5dec..b739a20a05 100644
+--- a/support/testing/tests/package/test_boost.py
++++ b/support/testing/tests/package/test_boost.py
+@@ -63,12 +63,24 @@ class TestBoostAtomic(TestBoostBase):
+     config = boost_config(lib)
+ 
+ 
++class TestBoostCharconv(TestBoostBase):
++    __test__ = True
++    lib = "charconv"
++    config = boost_config(lib)
 +
- config BR2_PACKAGE_BOOST_WAVE
- 	bool "boost-wave"
- 	# limitation of assembler for coldfire
- 	# error: Tried to convert PC relative branch to absolute jump
- 	depends on !BR2_m68k_cf
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_9 # C++11 <regex>
- 	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS # boost-thread
- 	depends on !BR2_TOOLCHAIN_HAS_GCC_BUG_64735 # boost-thread
- 	select BR2_PACKAGE_BOOST_FILESYSTEM
-@@ -406,6 +423,11 @@ config BR2_PACKAGE_BOOST_WAVE
- 	  preprocessor functionality packed behind an easy to use
- 	  iterator interface.
- 
-+comment "boost-wave needs a toolchain w/ gcc >= 4.9"
-+	depends on !BR2_m68k_cf
-+	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS
-+	depends on !BR2_TOOLCHAIN_GCC_AT_LEAST_4_9
 +
- comment "boost-wave needs a toolchain not affected by GCC bug 64735"
- 	depends on !BR2_m68k_cf
- 	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS
-diff --git a/package/boost/boost.mk b/package/boost/boost.mk
-index b0db2146ab..25c4cb63f6 100644
---- a/package/boost/boost.mk
-+++ b/package/boost/boost.mk
-@@ -105,6 +105,24 @@ BOOST_OPTS += toolset=gcc \
- 	--layout=system \
- 	--user-config=$(@D)/user-config.jam
+ class TestBoostChrono(TestBoostBase):
+     __test__ = True
+     lib = "chrono"
+     config = boost_config(lib)
  
-+# GCC before 6 defaults to C++03. Only raise the language standard when
-+# a selected library requires it.
-+ifeq ($(BR2_TOOLCHAIN_GCC_AT_LEAST_6),)
-+ifeq ($(BR2_PACKAGE_BOOST_MATH),y)
-+BOOST_OPTS += cxxstd=14
-+else ifneq ($(filter y,\
-+	$(BR2_PACKAGE_BOOST_CONTEXT) \
-+	$(BR2_PACKAGE_BOOST_COROUTINE) \
-+	$(BR2_PACKAGE_BOOST_FIBER) \
-+	$(BR2_PACKAGE_BOOST_JSON) \
-+	$(BR2_PACKAGE_BOOST_LOCALE) \
-+	$(BR2_PACKAGE_BOOST_NOWIDE) \
-+	$(BR2_PACKAGE_BOOST_URL) \
-+	$(BR2_PACKAGE_BOOST_WAVE)),)
-+BOOST_OPTS += cxxstd=11
-+endif
-+endif
+ 
++class TestBoostCobalt(TestBoostBase):
++    __test__ = True
++    lib = "cobalt"
++    config = boost_config(lib)
 +
- ifeq ($(BR2_sparc64),y)
- BOOST_OPTS += architecture=sparc instruction-set=ultrasparc
- endif
++
+ class TestBoostContainer(TestBoostBase):
+     __test__ = True
+     lib = "container"
+@@ -164,6 +176,12 @@ class TestBoostNowide(TestBoostBase):
+     config = boost_config(lib)
+ 
+ 
++class TestBoostProcess(TestBoostBase):
++    __test__ = True
++    lib = "process"
++    config = boost_config(lib, "BR2_PACKAGE_BOOST_TEST=y\n")
++
++
+ class TestBoostProgramOptions(TestBoostBase):
+     __test__ = True
+     lib = "program_options"
 -- 
 2.53.0
 
