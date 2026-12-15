@@ -1,149 +1,147 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65987606A32E
-	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE01606A31D
+	for <buildroot@archiver.kernel.org>; Tue, 15 Dec 2026 16:28:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XIq5TjUG;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=hVi/FGAY
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=kgsO71GM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AK5S3aQo
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 43202810FD;
-	Tue, 15 Dec 2026 16:00:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4185A4043F;
+	Tue, 15 Dec 2026 16:28:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id H-UOiF_8KLj9; Tue, 15 Dec 2026 16:00:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 71F908110E
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797350403;
-	b=DJMxyCozxxHwVgKwjAWr5I0qlL0uXHT3z0MkeafO3WzFEGiBrp2AzWcaYAXk3z7J8oNT
-	 ZMZGJzgidslUfg46eFVzUkMF/t6kAr2Eyi3n0y2R2A4iD87WJswiQD2JtOBd9kvRjj6Vo
-	 i4mJWMCtoOdPwGHxCSBEhJNOZtvUnWOuqHOn0QH4aV+Xb3BQrCpFysrKRHJzDbcED3hOj
-	 +T5Y/hW931A59k8PETLRZAyRQ682/IV+6KJhTI1oXQ/K+Kcwkn7Vft/wx5IqNOlV8UOhF
-	 iJRRr0XjIjAVC35Q9OAh1AFkj1Hsl1xJSm30XH8tbpxJ08/O3IDD8OASM6qnOyUTC6Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id apuxAsD7g3e8; Tue, 15 Dec 2026 16:28:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 404E640450
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352115;
+	b=fSYdo72SPAnQ4xDy/CHbPiGGC2/JXd+JvJ4OCaiBKHsBo60w9JSiP4X6WsD9AJdloD5Q
+	 vDDB9qNK23lHOdX9VXy3LXBVNLTb/OjVdj4CdwmcwgHV2tCKiBYTYOJLpW187Ee8oCltD
+	 wk1HjskKgagBVm6VBcdl6clvYMTbxscusROei5aG8W4C3A0+iL4NbgiYzxRbhVKjHn1c4
+	 NtZjRp69ZARnmdv7gAua+aZA5xmdmSUfqT8KerV3XmKFHacyu4+hSLhg3NQbSKsXT7xRV
+	 7r/syJgKMu2NTngg6QJ2e34Y/7lT29ZAAKO17M+ZjoHXoKh4RnJ67FbI5oCK6CJozkw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797350403;
+	c=relaxed/relaxed; t=1797352115;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=TfEzfvhcwUwfu+OzGcmcTLFn+qj8fpO1hK78zs65rKc=;
-	b=oGzgBwzpnOSZ9OrFIl5RcdFlfKSU9OXS1Kbm9+0QKm1oY8wSif9fzbRsZaUJNobFvke9
-	 UBt7rZ3KsvToPO1xgd0K2hY0tyuB9YJogkStYnKKEAhOCCR9hyoPe/UCub6hbtYcD6hRl
-	 R60XYxenbt6YvoG6GXqyWOxhoIcP47bpOUziQDEVlsKS9zCWdpiEPo+QW9KrDvGiD4D4c
-	 vEO8c1/zKCDbUXg5Ywvy7OiHurVdoegOem1O9Aj9q7ZyLY7mMiGtaiY6tVc2q8VeNqVeZ
-	 JthhDq2hyNQaByWwmBJEcLWH78f16RXS2HKMoCk8GxMrgvXIpC8TnoDgeSDKkfWDMug==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b="hVi/FGAY";
+	bh=CAHjAnuz/veH0av/8Zfz06VkJXJg7iWVGd8qxUtGOkM=;
+	b=H/oAacv+xqsPT6JT5g9Qn+ZynA/kqWhEq4HrcgmoZtZYE6pYPqwUI0ik85zMgivqEWlq
+	 zwY6HgFcc9IdzFzDKcS9UPY+pcMC8/KgyZ9j0uG7uFN2E6RhitLELSE5HDP0u3F4nSLRk
+	 B55VevuT5t+Mgf2VkZKbu0NFG8ADa1VR7vt5Mq/CZQB+7p+hOkOrRj1/IRdF19pU5+At4
+	 Wmiy79rrH0+YhpV2oBWu89nEanXvYp6paFFpxfDDIfpqGu5Fb+UNIjRm9XcenF76bXqM1
+	 f3Fw+c6aGAJvE8X2Wztmce3ygYrlnzzqM4krmllBXYGHLRaAf97mFnqSnuMa7sNspMw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797350403;
-	bh=TfEzfvhcwUwfu+OzGcmcTLFn+qj8fpO1hK78zs65rKc=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797352115;
+	bh=CAHjAnuz/veH0av/8Zfz06VkJXJg7iWVGd8qxUtGOkM=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Cc:From;
-	b=XIq5TjUGds8j4lu8Qp2Mes4U1mw6ssgkbNs8/fFuWMjgZjLYlctxrXHaFeT2WN2zg
-	 uPaDh30VEVpAZ2CoSHUPCvVoGrAqmp/KeoMmlRiPODCaD6OExSfkKHVivCh19vrA1N
-	 FPGPba+cK/57ldacrOTur16KkVotNNnOq4zBd4wLyJrsFceLf4SqrzCg5Fr1ukEh31
-	 cfoYBCx0j3P/TaAXjp0KefLrTEkW2+uI/3telZwh7pmNtP+ex3apF75VFEINixSa1J
-	 sv90sL92R5Xzi0Kjb3J6Ew5gDMM3cuiHi8oQzZEZndrO9XOfQ2j7YKrJTCqeKMl1rD
-	 pqxw2/Qqh5bpA==
+	 From;
+	b=kgsO71GMY7L4ts9gCeHlezm0TvW4526J+N4mZGGAWxUEReNcc8Q1tQzsvwNAyLvpb
+	 nTLXpLe0vlWcGHVQ/u2vDompAfsJqDR8O7+s258zW6bdOJ/nIaV2SYA6kdeBUPNasm
+	 15daFakTMyh9xveSvFe02wzbOuVeh6ZU5RtFkgpp78tfmVgy3t7xplUwvoRc5KP/wH
+	 3s+UvV8O6+iBhacnRYR6YH5b23LLAc2ceUoBmhyE13XQTu+hTwhto0JdrcFB27pOTp
+	 sDNhZPrjMvcPGhPmW4M40SM0beeW79DkbZj6q+0ocWCdW6RLO9fExYThTgj/SxUnHo
+	 Hj35OPdx6SCyQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 71F908110E;
-	Tue, 15 Dec 2026 16:00:03 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id A7284364
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 16:00:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 404E640450;
+	Tue, 15 Dec 2026 16:28:35 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 27C8E364
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 16:28:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 8D0118110C
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 16:00:01 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0D55F40128
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 16:28:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ulq2CS8S2FOz for <buildroot@buildroot.org>;
- Tue, 15 Dec 2026 16:00:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6912D8110E
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::335"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zsKcHRMv8Kgp for <buildroot@buildroot.org>;
+ Tue, 15 Dec 2026 16:28:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 046B64005B
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com;
- envelope-from=andrea.ricchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=amarulasolutions.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=hVi/FGAY
-Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com
- [IPv6:2a00:1450:4864:20::335])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6912D8110E
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 15:59:59 +0000 (UTC)
-Received: by mail-wm1-x335.google.com with SMTP id
- 5b1f17b1804b1-4bc37c1b6deso9283085e9.3
- for <buildroot@buildroot.org>; Tue, 15 Dec 2026 07:59:59 -0800 (PST)
+ client-ip=2a00:1450:4864:20::42d; helo=mail-wr1-x42d.google.com;
+ envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=AK5S3aQo
+Received: from mail-wr1-x42d.google.com (mail-wr1-x42d.google.com
+ [IPv6:2a00:1450:4864:20::42d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 046B64005B
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 16:28:32 +0000 (UTC)
+Received: by mail-wr1-x42d.google.com with SMTP id
+ ffacd0b85a97d-49412eb1474so613946f8f.3
+ for <buildroot@buildroot.org>; Tue, 15 Dec 2026 08:28:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1797350398; x=1797955198;
- darn=buildroot.org; 
+ d=gmail.com; s=20260707; t=1797352111; x=1797956911; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jMhxWvsapu4T65KcF0H5EEAUNwgOjWCX7DXqrYtN1WE=;
- b=hVi/FGAYfisF7huUhk6+cZtmP9x8QP8VPFvXy+oCTYM7Yfx1uZDTF4dgrKSVmO2ZpP
- TTHkUiMuwxEx5Kkr10tlMHuLB9EBO75hO7SmBvpgFiOrboMFnJ/1HOSf2IRwDPAWuWSd
- MenG56skA4/TVEt/36whuvCVRjeV3oAbvwaKw=
+ bh=JJ/Q7UU5puvCIlLwIynQRuVTNRoWYTTJCaEWFBRVaIU=;
+ b=AK5S3aQoYowRHrTPdhiqcWY2m7YYflba6yzlbam21/+Edw7LKzaVqG1muhZ1ToPqaI
+ 7tvPa5rr5Nz/BcYGSWUTaIU0ivddsWnxe1a5OCLDOgJy3VnpD8ifuJ5/pRbBFGUIDiR9
+ CsMgg/aDZyqCAtw6l7xyByqXMZUnuK1qD9E7AEYalsZXiD7KFqERz16vwEjAXKmrhKM5
+ u42KjREkve9pUalYlKeDuepW053GkWkzRYBl7eF9RfJAsHfoN6/Jmm17pUnw0FxpsmQ3
+ INBSWhPxBcPMqOCdOPDpN9IattAqgY8QhbucwbYwcjCHYnm0n8Dv5enXSTrTjOUCTz0/
+ hnoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797350398; x=1797955198;
+ d=1e100.net; s=20260707; t=1797352111; x=1797956911;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jMhxWvsapu4T65KcF0H5EEAUNwgOjWCX7DXqrYtN1WE=;
- b=naXkuUK2sKVuMQwZ5I8Qo099J3TN2GwohFuDXLsIACTyKh/77zEuQPenoyk6SLQaBn
- UlxyHOBEUR8Ra9Yx29cOKXLZ7tT62Y6JHHY8pr1Pd3UTprH/8KUU3/eOF185/UH2IVo8
- xlxbK3XlIFQhLShlhsBou17OlAFHE7LVr0S53M2f8hHxcr/NYlcPvCMt8Pw0CnkbspkB
- n54t+41LVV+8qhN7QqD/AVXnpSPozO9fKEaOwCSMKK9hJxnwkB2xmTvpa00+gjfaTYXj
- qvbmO1j/v5A/m0kRwwdvNqvEWkiXolAOsaTrTFgoSE05nP0WjTTNF3r0tve/v9ltgkyu
- gOVw==
-X-Gm-Message-State: AB4q+uEn9AG0ykfWHPJ+u/eTDLDRExzrMhV9WewHs5RnG/J4RRKDf7dN
- u0W1729RSDmblaoatiXJfgV1hr9NPISHxWHTFljgcpf1Cyh8+9Y/iURyTMAMBl+Dd1MLn4AkYN+
- WDMO+i4yvuA==
-X-Gm-Gg: AZFdTZfobBFKzsr5skL2MU+oL3ceTzL/OkSWyspGlPCHzT1XMIfkOTQlB9R+AKyID91
- +uZXcZZLv2V/980pVjJ69T/5sLN+AD8JoQCzWNFeRdXCfLF2RdDHbRhfDisnV6qSOHUpfjXMlxm
- mxQOfsfmpYUyHymI5ueFVkTI+1ifW0NXp9bhOihFxUgUbHVGAxX1tyHJp4urJ11cjq84ovhGsWk
- 2qKU0+AyOrmhU+cgawlprcOsfwrrgoBDBpSBJe1ewP8YOvymCcwS3Ix9bt881ImsHoVGGcZfr0x
- rBKlx2I7dZJxYcYS5dPv6FhzpfKO8diD0miVOEr/BTHozmH5u/5XOBS5SE1pY4WWDrjm685FslN
- n9pALQrYZIk1v3rJwuoHmoUji8zss9VhCiVMxXdbMeStSAPM2cA7rJL99EtCIAPcowTru5/O7Mz
- Xv0Qzq7fyeV2wN2xtTtcEq+gzUWDkudkQZhcsJFgtJwgMJuMVpr0vMWRV45Ge1L2tBZSsTfGhFY
- R9sRLZC5ayVEJCmwuAc3WOokcalUf413NGoFZy5T+gyM0AP976/Pz9tHManVNMbX45YsuLczDVH
- ZPkz36ZjRvVoXoT7oH3/XeQJMENDGeCa5gWBtOeFENZQ/t/N1GLpZuVeAOBBJn0xv26lO8bM+vT
- ONZ+7aygMdszXyLuIROpeT4NSN4hwdGtIxIWBnSAFs/6teWax+PoHMCCPSnoIY6PXSYbitVPxEM
- eU/LE7K/2m4DpaDw4OfGJbH49A4orqcS3ghao63fcG+kzv3sBj2BM6Q7mnZA==
-X-Received: by 2002:a05:600c:3488:b0:4bd:8d8c:26c5 with SMTP id
- 5b1f17b1804b1-4bd8d8c281bmr40793965e9.0.1797350398067; 
- Tue, 15 Dec 2026 07:59:58 -0800 (PST)
-Received: from rcc-ThinkPad-P14s-Gen-5.amarulasolutions.com
- ([2001:b07:6474:ebbf:b022:970d:8460:bb8b])
+ bh=JJ/Q7UU5puvCIlLwIynQRuVTNRoWYTTJCaEWFBRVaIU=;
+ b=S7QV9PJOnmc4H2R3mdr7HHOOoo9BhZNDchGtCvvqYTvlQ4A3xhVltHHa1lCY7fiTHc
+ dceJ7qlCAW+l3KzmGySkkGeBBLkvOAMzcP+B5cvuZzAiIGqsUWoLHR/cXL+uw+W9Zuji
+ scJlV/roILnNGCGU8o4LfNLg8MrArUhQqBgcTngTIo6dH/5Pvdo7eOUyylOmgMSmCQs9
+ BRgLF9LSPPak+hNKY0lFWhDYiGbvPzPkPvxNh2nhF/mbNqaqyh91CYSfT+s/LnWva4pY
+ 7Uvn/3GW38FDRMtp7KhafKNNKCtM2ijFNTwqFVgwUtY0kMwsx148N0+ECsGl0sz0b7sj
+ rSGA==
+X-Gm-Message-State: AB4q+uHe/vveGm5uyLutJbVrbh5E+x5zwHbqiw6I+fq9Y9SqmX4yAiWL
+ 8tstJ+jgK8/ZqfBdNbRGtwy1P9avglU2maykZ76siWybut90jmzY1ctJHkySTw==
+X-Gm-Gg: AZFdTZeLKEUMKvkoexDD5hDIKTOVV6lhZlcpCRu3jgRA92dymjeB+nX+V21Ac8kZ6sL
+ KJCC0iZ4U1de2vB95+HLyvm+X3o0zjZgXqmu0wolDOhyt401iqUrzn0daiZxV1rHbMAehBUs0if
+ f9f9aUeoe2VF2W/far4OgmCsfeayaoK1vTu5YVledu0WVf1jQR6iKFigxdXSPxLBG/94UbLFdMJ
+ x94orizPj0Cq6NTfNM+m2lVQ9/CsrmHCfEwMSPxgBW7wSMKxQxsfCmbz3WxBof5AW6Wa3/X29GP
+ rir8CAfQNBQdJRmR09/qpw44d658RGkigyLmMEUNnnIirmZF8QXk1YCahEa3sqcVmXOu5qry/Vi
+ MewLSclw7L+PMoVosV7bzKTTBr0mw544Ewp89e35SeQRjsd9ssHG/Q6TnSlYUF5e52GS8LqKIsg
+ OWWOUlkHbyOmyM7oR9WjvOxLFOrZExJSQoI8G0Poxpi37zBk9W4S2MeCM0y71liXEC5HwJ+2lvg
+ JFLcQGuzJkMUlUkTK4Qyhinwc6ZFqgJJaYYS/n2kJj8JOHjVWOzW0ikRiLZ3MERDPyaApTy1GCv
+ 9JKmZexoXVbJN/RDYS/szy+gtgPSxQTXUFtd+0vV1J6rYowFT4FWHldSMnkOgGHE6oZ2fxbEUe4
+ =
+X-Received: by 2002:a05:600c:4f0e:b0:4bd:8f9a:9654 with SMTP id
+ 5b1f17b1804b1-4bd8f9a9750mr35961865e9.5.1797352110695; 
+ Tue, 15 Dec 2026 08:28:30 -0800 (PST)
+Received: from angelo-Precision-7550 ([45.139.101.255])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfe1070sm71520345e9.15.2026.12.15.07.59.57
+ 5b1f17b1804b1-4bd8bfb8911sm56153555e9.4.2026.12.15.08.28.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 07:59:57 -0800 (PST)
-From: Andrea Ricchi <andrea.ricchi@amarulasolutions.com>
+ Tue, 15 Dec 2026 08:28:30 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Tue, 15 Dec 2026 16:59:55 +0100
-Message-ID: <20261215155955.120438-1-andrea.ricchi@amarulasolutions.com>
+Cc: Fiona Klute <fiona.klute@gmx.de>
+Date: Tue, 15 Dec 2026 17:28:28 +0100
+Message-ID: <20261215162828.2411511-1-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215154930.113166-1-andrea.ricchi@amarulasolutions.com>
-References: <20261215154930.113166-1-andrea.ricchi@amarulasolutions.com>
+In-Reply-To: <20261215102454.119390-1-angelo.compagnucci@gmail.com>
+References: <20261215102454.119390-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 1/1] package/python-shellingham: add
- dependency on host-python-wheel
+Subject: [Buildroot] [PATCH v3] package/optee-client: fix the
+ S30tee-supplicant stop
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,59 +151,88 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
- Andrea Ricchi <andrea.ricchi@amarulasolutions.com>,
- Marcus Hoffmann <buildroot@bubu1.eu>, Fiona Klute <fiona.klute@gmx.de>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Until commit 13b242fdaf777fb85fc3bf10ee77007816954705
-("package/python-setuptools: remove obsolete wheel dependency")
-host-python-wheel was pulled in by host-python-setuptools.
+tee-supplicant is started with -d, so it forks by itself and nobody
+writes the PID file. Stop always fails:
 
-shellingham still lists wheel in the build-system requirements of its
-pyproject.toml, so it now fails to build when nothing else has
-installed host-python-wheel beforehand:
+  Stopping tee-supplicant: FAIL
 
-  ERROR Unmet dependencies (checked against .../output/host/bin/python3):
-          wheel
-                  wanted: any
-                  found: not installed
+Run it in the foreground and let start-stop-daemon create the PID
+file. On stop, wait for the daemon to exit before removing the PID
+file, like S01syslogd, so that restart does not start a new instance
+while the old one is still running.
 
-Fix this by declaring the dependency. Both the target and the host
-variant need it, since both are built with the host Python interpreter.
+-d also made start wait until the TEE device was open. This is not
+needed: the kernel holds the requests of user space clients until
+tee-supplicant runs.
 
-Fixes: 13b242fdaf777fb85fc3bf10ee77007816954705 ("package/python-setuptools: remove obsolete wheel dependency")
-Signed-off-by: Andrea Ricchi <andrea.ricchi@amarulasolutions.com>
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
+Changes v2 -> v3:
+- stop: restore the wait loop, start-stop-daemon -K returns as soon
+  as the signal is sent (Fiona)
+
 Changes v1 -> v2:
-  - add Fixes tag
+- stop: drop the wait loop, remove the PID file like the other
+  scripts do
 
- package/python-shellingham/python-shellingham.mk | 2 ++
- 1 file changed, 2 insertions(+)
+ package/optee-client/S30tee-supplicant | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/package/python-shellingham/python-shellingham.mk b/package/python-shellingham/python-shellingham.mk
-index 7253774d..6617f4f4 100644
---- a/package/python-shellingham/python-shellingham.mk
-+++ b/package/python-shellingham/python-shellingham.mk
-@@ -10,6 +10,8 @@ PYTHON_SHELLINGHAM_SITE = https://files.pythonhosted.org/packages/58/15/8b3609fd
- PYTHON_SHELLINGHAM_SETUP_TYPE = setuptools
- PYTHON_SHELLINGHAM_LICENSE = ISC
- PYTHON_SHELLINGHAM_LICENSE_FILES = LICENSE
-+PYTHON_SHELLINGHAM_DEPENDENCIES = host-python-wheel
-+HOST_PYTHON_SHELLINGHAM_DEPENDENCIES = host-python-wheel
+diff --git a/package/optee-client/S30tee-supplicant b/package/optee-client/S30tee-supplicant
+index 8a605dbe5f..135476a10d 100644
+--- a/package/optee-client/S30tee-supplicant
++++ b/package/optee-client/S30tee-supplicant
+@@ -3,12 +3,14 @@
+ DAEMON="tee-supplicant"
+ PIDFILE="/var/run/$DAEMON.pid"
  
- $(eval $(python-package))
- $(eval $(host-python-package))
+-DAEMON_ARGS="-d /dev/teepriv0"
++DAEMON_ARGS="/dev/teepriv0"
+ 
++# tee-supplicant does not create a pidfile, so run it in the foreground
++# and use "--make-pidfile" to instruct start-stop-daemon to create one.
+ start() {
+ 	printf 'Starting %s: ' "$DAEMON"
+ 	# shellcheck disable=SC2086 # we need the word splitting
+-	start-stop-daemon -S -q -p "$PIDFILE" -x "/usr/sbin/$DAEMON" \
++	start-stop-daemon -S -q -b -m -p "$PIDFILE" -x "/usr/sbin/$DAEMON" \
+ 		-- $DAEMON_ARGS
+ 	status=$?
+ 	if [ "$status" -eq 0 ]; then
+@@ -21,13 +23,19 @@ start() {
+ 
+ stop() {
+ 	printf 'Stopping %s: ' "$DAEMON"
+-	start-stop-daemon -K -q -p "$PIDFILE"
++	start-stop-daemon -K -q -p "$PIDFILE" -x "/usr/sbin/$DAEMON"
+ 	status=$?
+ 	if [ "$status" -eq 0 ]; then
+ 		echo "OK"
+ 	else
+ 		echo "FAIL"
++		return "$status"
+ 	fi
++	while start-stop-daemon -K -t -q -p "$PIDFILE" \
++		-x "/usr/sbin/$DAEMON"; do
++		sleep 0.1
++	done
++	rm -f "$PIDFILE"
+ 	return "$status"
+ }
+ 
 -- 
-2.43.0
+2.53.0
 
 _______________________________________________
 buildroot mailing list
