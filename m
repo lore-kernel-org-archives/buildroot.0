@@ -1,129 +1,126 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873AA606A320
-	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 17:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BD7606A31D
+	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 17:04:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=d4lzkS7i;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Wd91ZF6s
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=INpMe3Tn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=aemwGHj9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3688B60B0E;
-	Wed, 16 Dec 2026 17:04:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B063B40E0B;
+	Wed, 16 Dec 2026 17:04:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PT_cx-aDsuML; Wed, 16 Dec 2026 17:04:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 315B560AD8
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797440676;
-	b=MgRtf2moCkH0iT7K1DskqGhFmavwrCkzgObcLQJG6ZAAWEn3tCg+SikCdy/gnTQHuLZ7
-	 wQQSeoQlI6Sa2TGt28HzeSjtRAITzDbXgvNkSMGBuGgpRMckJU9evFUl89Psx2LNNyEAk
-	 rSLK7HQeCxUya9Ho1S8LTh0UC4fAOaqCYdi2j5Jtr8IIjmIlCwco5ylDn4Xhu6yyC/Eyn
-	 V/3r9iYHDLQ0ZimWAasJD6Nc5DOtqURk5TVEkuQ7SgiU+jClbgbW3VK14yL7+0pGF0RpZ
-	 1vORaPA29x1E4Vsm1xUAg+GRkW7SZ4bLkQehAlfJf9p9WzXB/J4oS7FVZPWZhmrlNfA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id z8VUvIA_0ocY; Wed, 16 Dec 2026 17:04:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 70EDE40C29
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797440688;
+	b=h5HfMBq+r5skvztKXd5EQVywYQrAkqrgvJz3tL4gHAzXfcYu0KxJ04JVyxb5QeIyyabt
+	 5jKbn/JTb6tl9rGjW4NVnFCq6ZO3f8LtWjLSiia+JclwbJvxWof/6eWUKUQKW6hqvuNsD
+	 8oeTRa5tUadiSpza4GC1EihwxLPQEc1+nycsMZQhmNnAR/OkwavyQUqbWD5m/eZMp+Gpn
+	 4+fzS6HFTkxnCuZA++mNP8xqgHAfbb0P/Z5EqQRM1Ctud7PNZUCdupLVkz+OkLQhGTDYz
+	 qyIFEwps9xF9ojwSRGmZ8VDPv87GUke2kRMT8qO60o43oVMfKHzwEt6TpVJtR0XnQdQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797440676;
+	c=relaxed/relaxed; t=1797440688;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:X-Spamd-Bar:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
+	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=7thjikc1R2KQ4xJhw8vbalZ4u1dWq7Lmr05n9lS7JcA=;
-	b=HFkJ6vk0+TFpgmXZWx3Yug3fd77whZfpEd5nfutioz+nz35OZtFolgfsDyzJYXBlQt33
-	 5z/8LKh2UbDn0FYLOYZJeup2d44sxW9++eFM//loKl6M+tBRK9UCUZiyIZrrZ0iyXQfSG
-	 Du9k4WaaC9PN2wTccLkXRF3ZkGjKgsNalQNMDwweeUgLMNPtaGH/btmrDQ/T6k96A/vCE
-	 QNOU7p3O1CJxrWolwuhoYJiGcshc0Qn+tdw7mZ/AvTBUpsy6JcTFfJnLitJ67XgKz6cZb
-	 rV+dlPRDcgdVlY8He85L8r28AwAurVNXDQSAA0ycqDHSe5Ztcx/4GUYU1OBDGCqJzlg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=eY//CiYzQAYePWqXkSoL67nZvgsZj21QJ/3tZgYAAOo=;
+	b=O21XiLgTppxBwTxVQoSlAkuKiFSCiJwxdVbKR414ek+8rbwEA5jb5vj4Lc9g6EFUuwqv
+	 WksebRQpVIyDi9rqbFnDJXNpz0yTBn8i0citFMwPLcFiQzFG2LecSbg6GaujfBYTeJElR
+	 c2y2NP5ygCmUwIsfWNQ/Z2Y/szzJZ8M4oXPNfO9vhuYhEDI0V4raijL/QJhQbiaLnbHhP
+	 r68yGzZ+M40s42bp6v/J1U+habW2o7UFkalcRKuumnCTUXyNpKZL1lzTZJawxj9WjAybL
+	 i1KhPIkFPIM6qAzB3vEZ2sergLo+QctXZOpHYWhYljSueNtuD2Pf0/+dfo4InlmlkBw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	dmarc=pass header.from=kuhls.net;
-	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Wd91ZF6s;
+	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=aemwGHj9;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797440676;
-	bh=7thjikc1R2KQ4xJhw8vbalZ4u1dWq7Lmr05n9lS7JcA=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=d4lzkS7i7DjaavcIIvEZgrV3NgzVOzL9B13zTS+2IwmCit/2PAwv9f+QiBlP3gWqN
-	 JHAPvd98t3d4Y4AHNDtQJNW6ft3Md9A5J6Lz0TVzKUr4OV4IEYfh1XagVvCPRqBQ9a
-	 S89HGoFUaAE4k9zqWbrRgVs1Bl1VUL9URbXFSeuopVocB/K7OL1bUR60IONJO195AY
-	 CWry8HKqhxz4lHmmf2/JcJmI9T1ajo/xe7cC09TDLAMn6lxT2kJCW2QgWkFdlyRyI+
-	 qAOV3iwIm00tariDS6/q5RLyRaGdoNeoLuXGUH5w95+AfioPz/tBM9yFx2IUPefu3r
-	 MjoJx8y1WNjRQ==
+	s=default; t=1797440688;
+	bh=eY//CiYzQAYePWqXkSoL67nZvgsZj21QJ/3tZgYAAOo=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=INpMe3TnYCuREHtK/L3lc7j3uq7TdGrYe8Cv3rgCUC2+tztiFd4qJIRxyMJrKvVqu
+	 +pACamma72FjWGotCbCeJ6EjkOTZ6vx3yroCPBQKIvuCQLquXLFBdFgnmD+GCAKuot
+	 xOG2s0C+MkYvuHeeEYHSpEwwz4hxxN5kqFp7J66tzK2BBZj/pU8kGoFlBZTgA2BGQd
+	 wvoL4Ai320IDgDEp4pJBO/zaUKWEndOLZuli9gmOXEfoWT/z0JqU+WkChJ4CqxAhFb
+	 vtbP5fquunlGsJbqjE5Q+H4tbqnbofO1il2cvS2VNpVdKgERcQNco8kCHSTtpl7+C3
+	 9n6fmy38UpxVg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 315B560AD8;
-	Wed, 16 Dec 2026 17:04:36 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2C51B25C
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 17:04:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 70EDE40C29;
+	Wed, 16 Dec 2026 17:04:48 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D550425C
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 17:04:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 12B8E60AD8
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 17:04:34 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id C76F640B3E
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 17:04:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4j4nqnTFq82T for <buildroot@buildroot.org>;
- Wed, 16 Dec 2026 17:04:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C97BD605FA
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jKmeyYxTSyyG for <buildroot@buildroot.org>;
+ Wed, 16 Dec 2026 17:04:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 73A0340954
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
- header.s=kas202611250045 header.b=Wd91ZF6s
+ header.s=kas202611250045 header.b=aemwGHj9
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C97BD605FA
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 17:04:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 73A0340954
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 17:04:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
  s=kas202611250045; t=1797440667;
- bh=LwtxKLE6Jmk0QqAnMN/XESzvuhFeQ8LH5WhyYnenpXQ=;
- h=From:To:Subject:Date:In-Reply-To:From;
- b=Wd91ZF6sR72AoSW2K/QZfI8R4U6qT9OD+0Ew/4vFAaB9D8YKw55IFJHpVAbF5WnNH
- +ACBPFxHIlI1SZ2vHuzmikHPz2yIXjJ4t6UlkvbggfPJeZXFsZVkgHn5s8Ke7R4dMV
- jHvOnuKLgI/InEDeqru1Z9cxud3kUkgnl/FzOLuYzMLZHHtAUMB9tk1plR89IEVjnW
- f5F1eWYIcCT3wvFfABMHRbDq9vDZaLpLlTxyADAXx28M+OnehtA9WjnPRkhV+P4DGG
- F53XqiNINZdJz48Kp+4dk4LHxEkwBKG5UH+hoKE3WbmIlfwoc3wxjnWKDOzoBdyfsQ
- m9nA3reXVGFKA==
+ bh=6ztbHkrTgPgdUn8kzhoTuTwXLuDn8TM02TgXiTZvRsM=;
+ h=From:To:Subject:Date:From;
+ b=aemwGHj9fJUd09Gy8v2XK5iJTSb6rT4ZKyfWaZpokroeCs854X5g1FCJcxUqaq+YE
+ Qa44X2nGmyY09OolHiup9YxGzijF5ljXheiZnIjSC2qUN8N+O/Zd3Iqc9gerKSqckl
+ sCxU8RfEdlIxDbJFq8JSe39fkPPpCZGG0XcWnCWKoYIDrf5urUGqQnG5z/v4XcTJPo
+ L/PuVPxptDHVxqnOPQp6YsKYtbc/ezsORITGQJk7rcT9HggptO35rf618/vyvx61nQ
+ BVvYAL/ifbBczahzuEsbiZcPCSxg60c/UJqYs4ytgf+DnX/sESx6wS46R3sn4os7Iz
+ fYqrDZxmoe9tw==
 X-KAS-Sym: v3:f51bdf72230551df:FdxBzZFCY+YFLgNSKva+AExbxPKPFu6UMX0NjhX8j7TDx
  7jxQ01aK7z49mfHMkeTJW/caL2OLeXAHm610YSlHuhSbewm2baQSbzoL7gmGuyJdH5FRUnpqbo2
  QlLkYfiGf0/Hn5Cx9eaAfgY2HRfqMMlGappQlCEAwLO4dxrUTHjnZL74Razn5+5ZNs+sstOGl40
  BTY1Lt7d6F4KL1oS3G5Ga2WbhD23hp0cDmGly78pc68jy9CEeRthZgdWWqw9/2MRjhDI+UL8JhO
  XSSlfGDksPrhnweNHITakO+9/ITbvmxGiksJmbsCvGQjXpX4qirNtQcN4PafshgpaXAP1c6g==:
- fOlctGW9PUBY3TZPznX8k22UIfzEno7sY2Jw6FPmkJjv1BdoFQBnR7fArSBfbDLyd/VHRc1UUfJ
- k3MTvhx6LkNwkfnqCbYKpP2h+YuC4mRh+cg/uE0/6lyoMMMvLAS3OMSESR6VDlRgUuO5PrOZ0J7
- 1AjSd2esL+6d9oAC5JdSeYgV92NJcKwE0w7XYkwjgmcCoXVtJCu7dAHsn5pbgMXoqqxIHDKDPs/
- idnXXAsDhrDFcEcyRV4PVPe7ydwVOqqcsmn+rlnLfA/CF72YAWylxg/FHAsF0PwO04GBEwaMfru
- S/q536LiZJRSVb6pnQBxJkRJ9hxnDAKA6dIO7ZezuzCwEA5XmGzj+ygwEjJxETY0sFVDtD3fwA8
- zCRQyR8Ga60o2XRB3Ersk4VcXlk9okqGjvJbKdgd0JS4DZT6b6Y3aGq3f30+UsnHuCoV+ljmLZI
- BtpFI7WDtk5ZGyfhIDQUa0AvyCa0hR0AOBjSB9XC5ILmxjw0cBPkVJeDm6zqrkCkE+5tL9J63k6
- 4q/pSYZiQguNqvQK24zs8eJb/mrw8ZhhKRcIebP9fakHLArm0kMGVwn5Zlg3wjS0SkDa8Y9wSNy
- EVix
+ vt3hj7BPKBInk9q7vEPJJRelqdOVOri6lv/la8h11hbJwc+TxP6p3S/dsJU5C0080AooH5hLyy/
+ kffptMF19jtY520NAHQDXgBNHZq5wzarX73F8WVyERJ5YJf2gkC/3uLxR3zM84GImI9gNdmC1UC
+ epIC0UEYSEuNnP/HgPDHdUG5/MZc6okylim60qhHY1vnPMGasacqdhFLF90zvAjw6w8pPIZx/Wj
+ BZ/cTiC3j6t4yif+i0tqaA3xOqpE3XLZnhOpZL219SXz1l8py7vlIWWvogMI9HgyqP20JPdAeUo
+ LiU9LNXaV43e2GCaQJyKFOfidH2OUChFChOvaWnQCQyxuzJE0RjJDnMUlYyBnESRNylZJ482b4Y
+ rBJRdedYjirVquFeIElsPOlNYbKa87LOuTDkiaXoWy9eaeja90qk7RbNBKvw1X2ZKy8IpMW77WV
+ vRo4Sz2njSwHGP8T3tRloIDgNCTafDiJDb6Uyn4e0pWNW+52Csyv65Dn9/2G1PlBqVjfMSJOWHi
+ /NipskCamF6jtv8cQJGfgMTP3PoQpkWEHwHaCKODmXtEmjyonbpt0koAtbjSOXIMkM6iy8VDTP1
+ HuAd
 Received: from fli4l.lan.fli4l (p5b3a0457.dip0.t-ipconnect.de [91.58.4.87])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id DF4AFA4C42D7
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id D7735A4C2499
  for <buildroot@buildroot.org>; Wed, 16 Dec 2026 18:04:27 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:56774)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xdsQV-000000006Pk-21Je
+ (envelope-from <bernd@kuhls.net>) id 1xdsQV-000000006Pk-1lnf
  for buildroot@buildroot.org; Wed, 16 Dec 2026 18:04:27 +0100
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Wed, 16 Dec 2026 18:04:27 +0100
-Message-ID: <20261216170427.105229-2-bernd@kuhls.net>
+Date: Wed, 16 Dec 2026 18:04:26 +0100
+Message-ID: <20261216170427.105229-1-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216170427.105229-1-bernd@kuhls.net>
-References: <20261216170427.105229-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spamd-Bar: -
-Subject: [Buildroot] [PATCH 2/2] package/kodi-pvr-waipu: bump version to
- 22.11.0-Piers
+Subject: [Buildroot] [PATCH 1/2] package/kodi-pvr-vuplus: bump version to
+ 22.3.8-Piers
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,36 +141,36 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://github.com/flubshi/pvr.waipu/releases/tag/22.11.0-Piers
+https://github.com/kodi-pvr/pvr.vuplus/releases/tag/22.3.8-Piers
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- package/kodi-pvr-waipu/kodi-pvr-waipu.hash | 2 +-
- package/kodi-pvr-waipu/kodi-pvr-waipu.mk   | 2 +-
+ package/kodi-pvr-vuplus/kodi-pvr-vuplus.hash | 2 +-
+ package/kodi-pvr-vuplus/kodi-pvr-vuplus.mk   | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/package/kodi-pvr-waipu/kodi-pvr-waipu.hash b/package/kodi-pvr-waipu/kodi-pvr-waipu.hash
-index d0f7c79110..24d714d566 100644
---- a/package/kodi-pvr-waipu/kodi-pvr-waipu.hash
-+++ b/package/kodi-pvr-waipu/kodi-pvr-waipu.hash
+diff --git a/package/kodi-pvr-vuplus/kodi-pvr-vuplus.hash b/package/kodi-pvr-vuplus/kodi-pvr-vuplus.hash
+index 6cd687574d..9af576ae04 100644
+--- a/package/kodi-pvr-vuplus/kodi-pvr-vuplus.hash
++++ b/package/kodi-pvr-vuplus/kodi-pvr-vuplus.hash
 @@ -1,3 +1,3 @@
  # Locally computed
--sha256  569b2d77603427ea1d24c2f7689be0e33ddfb908ced7369b420fdea2c8213c59  kodi-pvr-waipu-22.10.5-Piers.tar.gz
-+sha256  c19dfc78d26b9255b4650f6e705d4af46a4c5f4cb6fc0c0a1961ea5609f8285a  kodi-pvr-waipu-22.11.0-Piers.tar.gz
- sha256  4202d4fb329f58c83ba921b56d7071e37f7df3f15b3820a3a04ef8eee49f54d2  pvr.waipu/LICENSE.txt
-diff --git a/package/kodi-pvr-waipu/kodi-pvr-waipu.mk b/package/kodi-pvr-waipu/kodi-pvr-waipu.mk
-index 84ca4e0fa9..0c6583073a 100644
---- a/package/kodi-pvr-waipu/kodi-pvr-waipu.mk
-+++ b/package/kodi-pvr-waipu/kodi-pvr-waipu.mk
+-sha256  2c677b914be2262fe3114a01066efabb3d3450d4bbc76eeaf942b77f31cdc3c7  kodi-pvr-vuplus-22.3.7-Piers.tar.gz
++sha256  f7180d49874eff1ac2ee3a21c18e606041e81a578c81430862277389a73495ee  kodi-pvr-vuplus-22.3.8-Piers.tar.gz
+ sha256  310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af  LICENSE.md
+diff --git a/package/kodi-pvr-vuplus/kodi-pvr-vuplus.mk b/package/kodi-pvr-vuplus/kodi-pvr-vuplus.mk
+index 32e74a4f0e..52ea564e52 100644
+--- a/package/kodi-pvr-vuplus/kodi-pvr-vuplus.mk
++++ b/package/kodi-pvr-vuplus/kodi-pvr-vuplus.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--KODI_PVR_WAIPU_VERSION = 22.10.5-Piers
-+KODI_PVR_WAIPU_VERSION = 22.11.0-Piers
- KODI_PVR_WAIPU_SITE = $(call github,flubshi,pvr.waipu,$(KODI_PVR_WAIPU_VERSION))
- KODI_PVR_WAIPU_LICENSE = GPL-2.0+
- KODI_PVR_WAIPU_LICENSE_FILES = pvr.waipu/LICENSE.txt
+-KODI_PVR_VUPLUS_VERSION = 22.3.7-Piers
++KODI_PVR_VUPLUS_VERSION = 22.3.8-Piers
+ KODI_PVR_VUPLUS_SITE = $(call github,kodi-pvr,pvr.vuplus,$(KODI_PVR_VUPLUS_VERSION))
+ KODI_PVR_VUPLUS_LICENSE = GPL-2.0+
+ KODI_PVR_VUPLUS_LICENSE_FILES = LICENSE.md
 -- 
 2.53.0
 
