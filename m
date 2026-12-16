@@ -1,111 +1,185 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EE1606A320
-	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 10:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E9B606A6BB
+	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 10:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=N0qiOxlR;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ddgqX5Q9
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YGr8fREO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C67A44055E;
-	Wed, 16 Dec 2026 10:08:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6A39882120;
+	Wed, 16 Dec 2026 10:26:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mwQXRK4cFnIq; Wed, 16 Dec 2026 10:08:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 63C5A4056A
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797415698;
-	b=bc0EdDmFnh3tc0kL2ddVysLi978ZH+0zsof0SylnLMNaQlHc7+Hzjm8RHQFiLtiPo1rj
-	 f+LPlHStQUFEZc6k4hTSgDTZkbCB1CfNxeyVeY0toCIU0vsRJtguPPGqYzme/CTjgqIQx
-	 z+kEIbsuEjz/z8wHWwWi/ODjIWa7FMsISIpK7zB8gcITeYJ3h+vskN9cjczMBLPCz+LNj
-	 8MCjRKDz470x6i2ZqRoTGHcJB6XJnzxKlAD6DYxlD8TUbc69/PpPL1j4KzUqEyOyGeiND
-	 5DcsaWX9CMCefjmi5AqOChEJvlW2+IwrX7LKu9dOnqBTN8ffwnEA7gjt4urfhfxenAA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QxaloqR9yAd2; Wed, 16 Dec 2026 10:26:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 42C0482094
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797416763;
+	b=kPvz9Vx7XGesR4wODNdCnwZKZmRMFEALrUXgz+KkWPzXLIHs0o9LARRePxqxF13Q4pvq
+	 mXi2c7C8yitpAtyIiDFqQTB6b0awkSnrx+QIdnKabqJVbVlbsHNgO74Q48dTX+JkolH2y
+	 vlJEXqZsIbMQVIFYz0hlKewzgxQFW98IWV7Rr5pTxNnT5/QOYjYGimU+tp+SsllFUN+di
+	 0v7TXX1AWMmh3rCZPtJpdj+AnCiyvvtcda5Nl6znNJyQevQ6pAiWTrmczKipkcQzfF3iJ
+	 Pv8u2PUNjSqdzgLeMGdRPoP8QTZzmeQGJzf88csSiaKmGGqKD8cTgrXlXSPw39YPfbQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797415698;
+	c=relaxed/relaxed; t=1797416763;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=SmAsRO00xX6D9vRgYTTi2WrLVnThrD1x9W5e/HG4zBE=;
-	b=KYO8Ba8dpwH02fx/k99RtSmnMznEFwfKEcTvnXoCVjBeVkumKvHOHzWHd41sCoR936qH
-	 C9yfevu04YlSBqARxtcc0Uq67yN4oBgkUK172cc+8TVWDBK2+C2jGHh6DWR7f5l/1iKmN
-	 hL0FWH/IG9xtbiHWxvNbVaexv2CQodqZheMAsNSl0gTEqIZSGgJ5MV7WZey7OcaYIDrYN
-	 rJKnSQGHmpJtTAIkrcQrdiPBOCTM5sFe3D0q8Xd27kmuLjP2xNC69n9ui1JQN5qm3ZGlM
-	 sf0fAx5q9q6eTRzaQj+jecrY1gDqyXykQ3lqRiuakT60FVDeWs6utRDIJc3xm0UCyGA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ddgqX5Q9;
+	 Received:To:CC:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:msip_labels:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=9JRpObpEWohJTYReJUKYYTu+f+Sp/m0yMV+EjUkzelA=;
+	b=PR9DHCoxrEt/cDQs50Txauji1cNbYf9rNHxODx0JApffuuiYiP8hNGMAqkdtc5vFcSl+
+	 biO5R3So/e94NL5XEH6F94lfcdcCnd8d+DIFuwiFLckvWu0qmx7JSG1oW7Sd7CLaWmz8E
+	 tSJ1sWyOG2GlDLm/Q5Q8a6WTo0/AkA+d5ijjZlMv3IQsFcnhh0rzG/vh9bnJNP97EloH4
+	 B4boK+gegaKU1Jc2HGWG2QnArbv/y5UfV9GBZ0hGYcpohHpXTJTR8hextcgdFXFJJM/PC
+	 6SPX10YhkWB6smpbFRmwKoq/GWr7KHZ1fw/R9VPuD2kSBbsaiPugv94jLU9iCZqpE3g==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797415698;
-	bh=SmAsRO00xX6D9vRgYTTi2WrLVnThrD1x9W5e/HG4zBE=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=N0qiOxlRtv4IW+zSDYfWzQfOKiK08vGsPEm8nUkGdnx94yBsd0CGLHZNguj0Ywl3q
-	 3D0zTp11GRu5VTOhfz90kGlbaDyGt+uEmILrq7xfYjtm3JfYrihg36W0vbhsS+fLwn
-	 9fuVgofiyMmSqnxkzZWamcx9X9a58XbQPUhei2h4tE7ZT+fIro+JiqJdS4TxMTfn90
-	 WJKictcRmRQFpYqAJwrSkYC1k9P6CssYvg4f2ndQFe4f+1w/xHkzFLDPVoW2GrAFuP
-	 +8GpdKE6qjPJd8vFQXlnPKuQqZgisjpxkMineqVHBqSLKfZZU3NMCSeXHEoz/dbsxX
-	 yRwgU4nDozFdg==
+	s=default; t=1797416763;
+	bh=9JRpObpEWohJTYReJUKYYTu+f+Sp/m0yMV+EjUkzelA=;
+	h=To:CC:Date:References:In-Reply-To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From:Reply-To:From;
+	b=YGr8fREOjgYdzLqXJSeXFpgmJiVZ0QbDz2SGrrc8kgNBJSROR0O1KsC06lkD+L9Im
+	 p2++I/8vTxErunklGAmsrxskM34+iH5SJh40rkqimLI81xHk0jWtoPBzr5ecfMnbZZ
+	 p/Z4VrKbe/Ig0wX4ihqIb5c5xWO9WisEtpRPN5rWY50F4ETnehIMNh+jbNeV8RpwbK
+	 Vriae7AyPobvAGQZ1VTdgxwQGzsDX/g+DXnPi+W8g5ADyAgUCecOG93CfUQ8t1A6t1
+	 21iIArgN4Tky61+isSQdyh+j8ijPcXdr4/QihtM1OLYWBMvEdOPfnPZjhXaPfEZ6zB
+	 kggeW/SI357mA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 63C5A4056A;
-	Wed, 16 Dec 2026 10:08:18 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 5C6CE1BF
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:08:17 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 42C0482094;
+	Wed, 16 Dec 2026 10:26:03 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id DAE781BF
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:26:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 4E3A940586
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:08:17 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id CCEB360DE0
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:26:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mECXzmXc6Ylo for <buildroot@buildroot.org>;
- Wed, 16 Dec 2026 10:08:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 479984055E
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=62.149.155.117
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.117;
- helo=smtpdh17-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=ddgqX5Q9
-Received: from smtpdh17-2.aruba.it (smtpdh17-2.aruba.it [62.149.155.117])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 479984055E
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:08:13 +0000 (UTC)
-Received: from localhost.localdomain ([87.6.138.161])
- by Aruba SMTP with ESMTPSA
- id dlvexGPY1keHhdlvexYoQE; Wed, 16 Dec 2026 11:08:10 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797415690; bh=93moqJ0kbtYPp4z20UTRb6ZeEwUW5xCDlG9EF6L5LE8=;
- h=From:To:Subject:Date:MIME-Version;
- b=ddgqX5Q9ErflooUjYUEF2plyUY5A4ugb5YcR7zReu8GTZlkA0a6yFYZM5A8UeTVsX
- XA8GZG2OlCW/1cOQHMsjs396FLrnELCsBUdsmbrF0iUenMTMMoMEjX2g4J8XbKgwxS
- fXLdkLhXfOAAgBJK2bf2GnlCQBmjSR0VgYH/4Zsr4zC6j9N/+p0uf4tbDDgDSXiE73
- SHuTTpUWVoUPVRhkHk8MEWT56wUXZ3rFGNVapDZJVdEcu5oh1U+TWjq7lrz3rNMz4d
- Htl4exapovjrQToTlA5RtA/WTH+zEBzCTMAxoKLDszPco4Z0PrtT/zKFPSa/PRpUrG
- oxk0FvGB8SBjA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: buildroot@buildroot.org
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Wed, 16 Dec 2026 11:08:10 +0100
-Message-ID: <20261216100810.3883934-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id K0pzNjg4rHPh for <buildroot@buildroot.org>;
+ Wed, 16 Dec 2026 10:26:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BA2086064E
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c007::2;
+ helo=mw6pr02cu001.outbound.protection.outlook.com;
+ envelope-from=neal.frager@amd.com; receiver=<UNKNOWN> 
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azlp170120002.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c007::2])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id BA2086064E
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:25:59 +0000 (UTC)
+Received: from BL1PR12MB5032.namprd12.prod.outlook.com (2603:10b6:208:30a::12)
+ by CY3PR12MB9631.namprd12.prod.outlook.com (2603:10b6:930:ff::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 10:25:55 +0000
+Received: from BL1PR12MB5032.namprd12.prod.outlook.com
+ ([fe80::3c13:eeb6:d9ef:c95d]) by BL1PR12MB5032.namprd12.prod.outlook.com
+ ([fe80::3c13:eeb6:d9ef:c95d%3]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 10:25:55 +0000
+To: Peter Korsgaard <peter@korsgaard.com>, "Simek, Michal"
+ <michal.simek@amd.com>
+CC: "buildroot@buildroot.org" <buildroot@buildroot.org>, "arnout@rnout.be"
+ <arnout@rnout.be>, "luca.ceresoli@bootlin.com" <luca.ceresoli@bootlin.com>,
+ "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>, "ju.o@free.fr"
+ <ju.o@free.fr>, "brandon.maier@collins.com" <brandon.maier@collins.com>,
+ "romain.naour@smile.fr" <romain.naour@smile.fr>, "romain.naour@gmail.com"
+ <romain.naour@gmail.com>, "Erkiaga Elorza, Ibai"
+ <ibai.erkiaga-elorza@amd.com>
+Thread-Topic: [PATCH v2 1/3] boot/xilinx-scmi-server: new package
+Thread-Index: AQHdjHWiLonzXjSVE0GNX/DmSkDBmrdfcAXMgAAGYvA=
+Date: Wed, 16 Dec 2026 10:25:55 +0000
+Message-ID: <BL1PR12MB5032F46FF044F82750A6F3E2F05E2@BL1PR12MB5032.namprd12.prod.outlook.com>
+References: <20261215092107.1194159-1-neal.frager@amd.com>
+ <87pkv1pms9.fsf@dell.be.48ers.dk>
+In-Reply-To: <87pkv1pms9.fsf@dell.be.48ers.dk>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T10:24:41.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL1PR12MB5032:EE_|CY3PR12MB9631:EE_
+x-ms-office365-filtering-correlation-id: 170f7a84-0550-47eb-295b-08df5b5ef804
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|376014|1800799024|23010399003|11063799006|56012099006|4143699003|38070700021|18002099003|22082099003|261026140227099003|261026121527099003|261009223027099003|261021121427099003|261102123227099003|261022105027099003|261028144727099003|10067099003|41080700001;
+x-microsoft-antispam-message-info: vTxG11KY4BarUg21w+ljz/iFV4n/uZM0e/oEV9NIKkcByNk4yC3jRzwB025gkDRn19x5sNn93Ip6zWGcpUQhSREAtuhbq6fKn5OE7/ZbCTWeZPF2L/+QYEbYDa1FDckWntZ8/Wa3HuVytN5/n30nMPn75Ckv7AaEx8r18edgaTqRgviJ5H3kJfQP7hFaRGuIkrZqCOQDZt8jROD1vaBZrWfPYnzJdKNDcPNSsmoEIIeQoKihQh2cS8EClz8dZpNmpv5o5gl3bJMprZ+WKO5YDUIg/nPcsmkYyGsmdBzx1NVKmbuW/njoSm6faPBcLvI79RlcNPmgi86TxcRJYPZAjCoLyUlUhUO1lyfBa22AbQ9ORcUk81honkX7uritqi/5CYKUR/UggHW9DmtWfUiHtewoE3TkzW513MQajpIDn41eBRlz8HHrlPesEFVL6v19IOMtIGZRnapmWTlFl3g9oa2o7svC8dbyl4zlgijKGuWC8v3wy1XGvFMSEJYtLfq0yrTT5XJQ+z2l2POVt0/q6qsOLnQPmN0Vjqn+qRhLW1zp/593oDybQnOBtLOMFfgC9wh0tvAossXblOEpyVoeEFRHx54CRb5/TSxyqOB9EcsmsNTIY3KdBJkP88n1FH2ZcCqZBfQDP45pZC/osH2aWGUZsFe4Wg1qtaUDmbaPFmEI0rz6ZzhiVbTjLcLXtACIPMVGPQMAc6YNGVEAwQFtQxpKgtYALkKnecKFMp13iSDFWL2V+Pcx9uetRDL8xj9qxpXjQ4uGn6jJ3IV9YzQUNw==
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BL1PR12MB5032.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(11063799006)(56012099006)(4143699003)(38070700021)(18002099003)(22082099003)(261026140227099003)(261026121527099003)(261009223027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(10067099003)(41080700001);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?Cl8OuZru8l2Vzr2e//S+snWNvsa4WJy8F7Bb3T3OPFLVQMnc+Q0d4TvVdGYU?=
+ =?us-ascii?Q?itBEspJu+7oPEiPE973Fe2wOD+FNlGK+uiDWXP3prHXq54R1Aw/TQK/iHJZG?=
+ =?us-ascii?Q?EQkw/U/PJzmB92cu17RF/YV5edVn3OtsIN9si7wAIoo1l4ZdKXrJaanSnueE?=
+ =?us-ascii?Q?grvwMYFF7Rrd189Z+VsLiouvCOcwiSLo1NSqfNMpG1g2AUlGdcQDmceaw3ao?=
+ =?us-ascii?Q?1W2u87YpVDIE1X/1eU88qYZQXbrk9VaG0CMuRdL66pegM11Ri4xpKwOcdj0O?=
+ =?us-ascii?Q?fRsR2le/KRon5qKZgYor9wgwzmmsFb49O4ZaVx8Jy8kprNFY3lGNDCntHla2?=
+ =?us-ascii?Q?StO9Wd8tuqnxsUbCRsEWrI05ZXXwGJYAT4vppxAXhtKQFzQ+0YGokfnBdbXS?=
+ =?us-ascii?Q?nGBFF45y1MWf/FI/FE5Ili2hC2+YOCXpupm2smEl8vq/azGifUE9RdGDyPE4?=
+ =?us-ascii?Q?zHVuL5sDYA4wcy/Vma5zzkilwVTSv9eQT4CBg1jsWtH0DLyELKbCNhNKht8D?=
+ =?us-ascii?Q?HJ74Gcqcv7upXdqp15WlyJOHkvjVYImHmmgfqmkLFALc/Q97y4hRBETPrRs5?=
+ =?us-ascii?Q?w6oKWXdjkPAJI6HOBEakqRuEd8eZM2smBBfhBuQ9dMYNYu5wKfD+Lv43g1jY?=
+ =?us-ascii?Q?w2pOYlhAV2Gqfi5bEqu6Ri9GDEkI/yIYeAyB04w9h0jGzbLU34GOJF53qlRs?=
+ =?us-ascii?Q?V6RssY8MG7FFztcc4YTM2ez3UOse5c2cC+ihMgT+18jbd+MelrVJNWmCIU4Z?=
+ =?us-ascii?Q?xgvzh+AyXkanN0DIEPrQdNf81dk59d6na1kyNOxvyI9R/zUcur6Iu0SYQ4ig?=
+ =?us-ascii?Q?dN9LWLeamMDd6Vz08q2Jc81UQF7O/QL5luThFel6YpLaTRsSk4OJN/ziu1nW?=
+ =?us-ascii?Q?ly8vtb6JDe2dkf4zNytdlqNzosKJ6LGlilDfcEzsffwLQAOKewl2rCe54tCr?=
+ =?us-ascii?Q?8sAalsANGRWpub/Ic4fPQUR0JqoaZxbilz8ypr8i3LexsOOVei8sTUpvfn9t?=
+ =?us-ascii?Q?HSxGpC8+MwLldRwFmTMEq13OFNhYJiJoH8Xo59eDwoIIsAcYsbK7lNBsrew/?=
+ =?us-ascii?Q?f99XEF+xWCFfH8IqrBo0ttGtfqMeN2jgD9jgaAOXhnkuslcV/mK54YZB2NKX?=
+ =?us-ascii?Q?LN9LDAmu1S7PwyIPDyefoLw12VP96oZIIjnsBTa3UB2s+Y0frQxVNuEKYojv?=
+ =?us-ascii?Q?dZ/c24csnwzKg24i0FMT0rkN6UlZwMYztezVeXEpSL9vjOUe3m0krHJ15FYi?=
+ =?us-ascii?Q?gXDpAAqmIyX1PVFrm5Gx3rRJpy1gKzv2UFOLyOWxzQTqw/gHs4NhL6NtGhaP?=
+ =?us-ascii?Q?JSwjTau0haR5uzuTdawFRT08aA1EAt/Tt80OZo0mDb6n9TYhLMNhM+kJOpxI?=
+ =?us-ascii?Q?6azX5GO4TunucQSpIyNNduDp/xxdMy64NeNxD3GUheFUB7zsa4GixeKkvpeM?=
+ =?us-ascii?Q?F51SKYUx3XOnGTAY6GfFFajL5eVU66TF3Gs+9bYtJcYOesyVKA27/7CTWJ42?=
+ =?us-ascii?Q?gLuudc3+F5Iy3DiKQWcxTBbbPGihHnkMONVfFTKO2vKGqveT0yFvRDXDry5g?=
+ =?us-ascii?Q?+FICWVI/NnwNLYpW9/C3SBTYLH6dBDdtPgZvsnv17ZDSwvjR7nVOqZZva4Hq?=
+ =?us-ascii?Q?H9UEOGLJxSoCm395pJ6IPrRaymNTS/+bBFNqF/Z/WHEN1f3w952akbe0bUKa?=
+ =?us-ascii?Q?hfmpzpRc5CAcWVuisaFXF7l99b9ihp+svWlSkuuDrNLWDNry?=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfAN/aNX17RPeg0WdYMSvcUTeI0A3BhfftHYsPgs3l14Itl4WIRlnE3bOpvw/cSmlYmryiZTQmd8Fu8xPSe/vb4WZiza36eKX8i/1I+eEAMuwpDztE3nU
- QEL0Y0J5esh+kCxaXgAi5kFnrG6msA00DVQdGp5Xn6ba1WBh1kIQJqXTZAvqyiILZ0eQUOUBBsFZ90e8zZI5tzovI91P0jUw7CyRqsvx6msW18x84Rvb04VW
- ixxM1+Q/9J7lhYYdDQjuBMo/q5TQryyEdG5H+YMohBw=
-Subject: [Buildroot] [PATCH v2] package/wireshark: bump to version 5.0.0
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5032.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 170f7a84-0550-47eb-295b-08df5b5ef804
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 10:25:55.5662 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KNP3EX0MfQqidGpE+HsKJX3AN3ZgPgKA8OZDWmrPl71glbzgk8jle+ZMi2YmEPTB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9631
+Subject: Re: [Buildroot] [PATCH v2 1/3] boot/xilinx-scmi-server: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,292 +189,51 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: "Frager, Neal via buildroot" <buildroot@buildroot.org>
+Reply-To: "Frager, Neal" <neal.frager@amd.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Release notes:
-https://www.wireshark.org/docs/relnotes/wireshark-5.0.0.html
+AMD General
 
-Wireshark 5.0 dropped Qt5 support: the GUI now requires Qt6 >= 6.2 and
-the USE_qt6 option is gone. So switch BR2_PACKAGE_WIRESHARK_GUI to
-Qt6, depending on BR2_PACKAGE_QT6 and selecting the Qt6 modules
-required by find_package(Qt6) (Core, Concurrent, Gui, Network,
-PrintSupport, Svg, Widgets, Multimedia) plus host linguist tools for
-LinguistTools.
+Hi Michal,
 
-Also handle the options added with this release:
-- ENABLE_AMRWB: AMR-WB codec support through opencore-amr
-- ENABLE_CPUINFO: CPU detection through cpuinfo
-- ENABLE_SOFTWARE_UPDATE: disable it, it would query PackageKit over
-  D-Bus for updates, which makes no sense on Buildroot systems
+>>>>> "Neal" == Neal Frager <neal.frager@amd.com> writes:
 
-This version includes <fenv.h> unconditionally in epan/asn1.c, that is
-not provided by uClibc-ng on ARM, so add a local patch pending upstream
-to check the ldexp() result instead of using <fenv.h>.
+ > Xilinx Versal2 devices add a new SCMI server feature to the
+ > arm-trusted-firmware. Add a package to download and extract the
+ > Xilinx scmi-server sources to be built with the arm-trusted-firmware when
+ > building for a Xilinx Versal2 device. Starting with release version
+ > xilinx_v2026.2, u-boot will use this SCMI server by default, so it needs
+ > to be included in the build.
 
-README.md hash changed due to a typo fix ("Pipline" -> "Pipeline").
+ > More information about the scmi-server can be found here:
+ > https://github.com/Xilinx/scmi-server/blob/main/README.md
 
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-v1 -> v2:
-- update the local patch to the version now in the upstream merge
-  request, that checks the ldexp() result instead of making <fenv.h>
-  optional, as suggested by Guy Harris
----
- ...ldexp-result-instead-of-using-fenv.h.patch | 103 ++++++++++++++++++
- package/wireshark/Config.in                   |  36 +++---
- package/wireshark/wireshark.hash              |   8 +-
- package/wireshark/wireshark.mk                |  21 +++-
- 4 files changed, 142 insertions(+), 26 deletions(-)
- create mode 100644 package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch
+> So SCMI gets handled in TF-A on Versal2? How are requests from the
+> R-cores handled?
 
-diff --git a/package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch b/package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch
-new file mode 100644
-index 0000000000..e004471c36
---- /dev/null
-+++ b/package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch
-@@ -0,0 +1,103 @@
-+From 8e09b2ae46c75a43578be85cbf18535e50562ec8 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Thu, 10 Dec 2026 19:03:40 +0100
-+Subject: [PATCH] asn1: Check the ldexp() result instead of using <fenv.h>
-+
-+Commit 05940086 ("asn1: Use errno and expert items instead of
-+DISSECTOR_ASSERT for get real") added an unconditional include of
-+<fenv.h> to check for overflow and underflow in asn1_get_real().
-+<fenv.h> is not available on every C library: for example uClibc-ng
-+doesn't provide it on ARM, so the build fails with:
-+
-+  epan/asn1.c:20:10: fatal error: fenv.h: No such file or directory
-+
-+S * N is always finite, so ldexp() overflows to +/-HUGE_VAL and
-+underflows completely to (signed) zero. Checking the result therefore
-+detects the same overflows and complete underflows as the floating
-+point exception flags, is cheaper, and doesn't depend on errno, which
-+ldexp() sets on some C libraries and not on others.
-+
-+The only behaviour change is partial underflow: a non-zero subnormal
-+result that is inexact used to be reported as ERANGE and is now
-+accepted as a valid REAL, since the value is representable, just with
-+reduced precision.
-+
-+So drop <fenv.h>, the STDC FENV_ACCESS pragma, the MSVC float_control
-+and fenv_access pragmas and the errno check, and check the ldexp()
-+result only.
-+
-+Suggested-by: Guy Harris <gharris@sonic.net>
-+Assisted-by: Claude Fable 5.2
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Upstream: https://gitlab.com/wireshark/wireshark/-/merge_requests/28797
-+---
-+ epan/asn1.c | 32 +++++---------------------------
-+ 1 file changed, 5 insertions(+), 27 deletions(-)
-+
-+diff --git a/epan/asn1.c b/epan/asn1.c
-+index a24b803..10e0610 100644
-+--- a/epan/asn1.c
-++++ b/epan/asn1.c
-+@@ -17,7 +17,6 @@
-+ #include <stdlib.h>
-+ #include <math.h>
-+ #include <errno.h>
-+-#include <fenv.h>
-+ 
-+ #include <epan/packet.h>
-+ #include <wsutil/pint.h>
-+@@ -198,13 +197,6 @@ asn1_get_overflow(uint8_t first_octet, int S) {
-+   }
-+ }
-+ 
-+-#ifdef _MSC_VER
-+-/* MSVC way of turning on floating point exceptions. */
-+-#pragma float_control(precise, on, push)
-+-#pragma float_control(except, on)
-+-#pragma fenv_access(on)
-+-#endif
-+-
-+ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
-+   uint8_t octet;
-+   const uint8_t *p;
-+@@ -348,24 +340,14 @@ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
-+       val = S * HUGE_VAL;
-+       *err = ERANGE;
-+     } else {
-+-#ifndef _MSC_VER
-+-      /* According to the C standard (7.6.1), #pragma STDC FENV_ACCESS ON can
-+-       * appear at the start of a compound statement (i.e., here), and then
-+-       * it is restored to its previous state. GCC doesn't support the pragma
-+-       * and will warn about an unknown pragma. Luckily it doesn't need it
-+-       * either, but some compilers might. */
-+-      DIAG_OFF(unknown-pragmas)
-+-      #pragma STDC FENV_ACCESS ON
-+-#endif
-+-      errno = 0;
-+-      feclearexcept(FE_ALL_EXCEPT);
-++      /* S * N is always finite, so ldexp() overflows to +/-HUGE_VAL and
-++       * underflows completely to (signed) zero. Check the result rather
-++       * than errno or the floating point exception flags: ldexp() may or
-++       * may not set errno, and <fenv.h> isn't available everywhere. */
-+       val = ldexp((double) S * N, exp);
-+-      if (errno || fetestexcept(FE_OVERFLOW | FE_UNDERFLOW)) {
-++      if (isinf(val) || (N != 0 && val == 0)) {
-+         *err = ERANGE;
-+       }
-+-#ifndef _MSC_VER
-+-      DIAG_ON(unknown-pragmas)
-+-#endif
-+     }
-+   } else if (octet & 0x40) {  /* SpecialRealValue */
-+     switch (octet & 0x3F) {
-+@@ -398,10 +380,6 @@ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
-+   return val;
-+ }
-+ 
-+-#ifdef _MSC_VER
-+-#pragma float_control(pop)
-+-#endif
-+-
-+ /*
-+  * Editor modelines  -  https://www.wireshark.org/tools/modelines.html
-+  *
-diff --git a/package/wireshark/Config.in b/package/wireshark/Config.in
-index 894e629b1a..305c14c16c 100644
---- a/package/wireshark/Config.in
-+++ b/package/wireshark/Config.in
-@@ -21,28 +21,26 @@ config BR2_PACKAGE_WIRESHARK
- if BR2_PACKAGE_WIRESHARK
- 
- config BR2_PACKAGE_WIRESHARK_GUI
--	bool "Qt5 GUI"
-+	bool "Qt6 GUI"
- 	default y
--	depends on BR2_INSTALL_LIBSTDCPP # qt5
--	depends on BR2_HOST_GCC_AT_LEAST_5 # qt5
--	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # qt5
--	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_5 # qt5
--	depends on BR2_PACKAGE_HAS_UDEV # qt5 input
--	select BR2_PACKAGE_QT5
--	select BR2_PACKAGE_QT5BASE_FONTCONFIG # runtime
--	select BR2_PACKAGE_QT5BASE_PNG # runtime
--	select BR2_PACKAGE_QT5BASE_WIDGETS
--	select BR2_PACKAGE_QT5MULTIMEDIA
--	select BR2_PACKAGE_QT5SVG
--	select BR2_PACKAGE_QT5TOOLS
--	select BR2_PACKAGE_QT5TOOLS_LINGUIST_TOOLS
-+	depends on BR2_PACKAGE_QT6
-+	select BR2_PACKAGE_HOST_QT6TOOLS
-+	select BR2_PACKAGE_HOST_QT6TOOLS_LINGUIST_TOOLS
-+	select BR2_PACKAGE_QT6BASE
-+	select BR2_PACKAGE_QT6BASE_CONCURRENT
-+	select BR2_PACKAGE_QT6BASE_FONTCONFIG # runtime
-+	select BR2_PACKAGE_QT6BASE_GUI
-+	select BR2_PACKAGE_QT6BASE_NETWORK
-+	select BR2_PACKAGE_QT6BASE_PNG # runtime
-+	select BR2_PACKAGE_QT6BASE_PRINTSUPPORT
-+	select BR2_PACKAGE_QT6BASE_WIDGETS
-+	select BR2_PACKAGE_QT6MULTIMEDIA
-+	select BR2_PACKAGE_QT6SVG
- 	help
--	  Enable Qt5 GUI
-+	  Enable Qt6 GUI
- 
--comment "Qt5 GUI needs a udev /dev management and a toolchain w/ C++, NPTL, host gcc >= 5.0, gcc >= 5.0"
--	depends on !BR2_PACKAGE_HAS_UDEV || !BR2_INSTALL_LIBSTDCPP || \
--		!BR2_TOOLCHAIN_HAS_THREADS_NPTL || !BR2_TOOLCHAIN_GCC_AT_LEAST_5 || \
--		!BR2_HOST_GCC_AT_LEAST_5
-+comment "Qt6 GUI needs Qt6"
-+	depends on !BR2_PACKAGE_QT6
- 
- endif # BR2_PACKAGE_WIRESHARK
- 
-diff --git a/package/wireshark/wireshark.hash b/package/wireshark/wireshark.hash
-index ee16b33273..129942f3d5 100644
---- a/package/wireshark/wireshark.hash
-+++ b/package/wireshark/wireshark.hash
-@@ -1,7 +1,7 @@
--# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.6.10.txt
--sha1  526f19be64b6d19676d0cbad5ecb03a1f5a43a7d  wireshark-4.6.10.tar.xz
--sha256  268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd  wireshark-4.6.10.tar.xz
-+# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-5.0.0.txt
-+sha1  276bd93e58f3a06eebb52bb0737985d4894a269d  wireshark-5.0.0.tar.xz
-+sha256  59d896be406d75f1d2e43d461f9804ffcba6218242a8a1fd4bb2cfda3f1e2b8a  wireshark-5.0.0.tar.xz
- 
- # Locally calculated
- sha256  edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  COPYING
--sha256  39887d884b6473f5897c915ae8e9497e5bc2c1f6decec2ce820d5fd716d763cc  README.md
-+sha256  4fa734571eb7e326f7bdacb527ccf269f63021f94afd9aa67b16d7ca2f454075  README.md
-diff --git a/package/wireshark/wireshark.mk b/package/wireshark/wireshark.mk
-index 41688d3771..2aba07e42b 100644
---- a/package/wireshark/wireshark.mk
-+++ b/package/wireshark/wireshark.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--WIRESHARK_VERSION = 4.6.10
-+WIRESHARK_VERSION = 5.0.0
- WIRESHARK_SOURCE = wireshark-$(WIRESHARK_VERSION).tar.xz
- WIRESHARK_SITE = https://www.wireshark.org/download/src/all-versions
- WIRESHARK_LICENSE = wireshark license
-@@ -26,6 +26,7 @@ WIRESHARK_CONF_OPTS = \
- 	-DENABLE_ILBC=OFF \
- 	-DENABLE_PCAP=ON \
- 	-DENABLE_SMI=OFF \
-+	-DENABLE_SOFTWARE_UPDATE=OFF \
- 	-DENABLE_WERROR=OFF \
- 	-DHAVE_C99_VSNPRINTF=ON \
- 	-DLEMON_C_COMPILER=$(HOSTCC_NOCCACHE)
-@@ -41,8 +42,8 @@ WIRESHARK_CONF_OPTS += -DENABLE_LTO=OFF
- endif
- 
- ifeq ($(BR2_PACKAGE_WIRESHARK_GUI),y)
--WIRESHARK_CONF_OPTS += -DBUILD_wireshark=ON -DUSE_qt6=OFF
--WIRESHARK_DEPENDENCIES += qt5base qt5multimedia qt5svg qt5tools
-+WIRESHARK_CONF_OPTS += -DBUILD_wireshark=ON
-+WIRESHARK_DEPENDENCIES += host-qt6tools qt6base qt6multimedia qt6svg
- else
- WIRESHARK_CONF_OPTS += -DBUILD_wireshark=OFF
- endif
-@@ -54,6 +55,13 @@ else
- WIRESHARK_CONF_OPTS += -DENABLE_BCG729=OFF
- endif
- 
-+ifeq ($(BR2_PACKAGE_OPENCORE_AMR),y)
-+WIRESHARK_CONF_OPTS += -DENABLE_AMRWB=ON
-+WIRESHARK_DEPENDENCIES += opencore-amr
-+else
-+WIRESHARK_CONF_OPTS += -DENABLE_AMRWB=OFF
-+endif
-+
- ifeq ($(BR2_PACKAGE_BROTLI),y)
- WIRESHARK_CONF_OPTS += -DENABLE_BROTLI=ON
- WIRESHARK_DEPENDENCIES += brotli
-@@ -61,6 +69,13 @@ else
- WIRESHARK_CONF_OPTS += -DENABLE_BROTLI=OFF
- endif
- 
-+ifeq ($(BR2_PACKAGE_CPUINFO),y)
-+WIRESHARK_CONF_OPTS += -DENABLE_CPUINFO=ON
-+WIRESHARK_DEPENDENCIES += cpuinfo
-+else
-+WIRESHARK_CONF_OPTS += -DENABLE_CPUINFO=OFF
-+endif
-+
- ifeq ($(BR2_PACKAGE_GNUTLS),y)
- WIRESHARK_CONF_OPTS += -DENABLE_GNUTLS=ON
- WIRESHARK_DEPENDENCIES += gnutls
--- 
-2.47.3
+Could you answer this question?
 
+ > Signed-off-by: Neal Frager <neal.frager@amd.com>
+
+> Committed after adding a DEVELOPERS entry, thanks.
+
+Thank you!
+
+> --
+> Bye, Peter Korsgaard
+
+Best regards,
+Neal Frager
+AMD
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
