@@ -1,114 +1,147 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C49F606A31D
-	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 15:32:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D8B606A324
+	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 16:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HrQ2x4qA;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=B11wsPcq
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=F/p1dYOn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=qKSJSMON
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2704441008;
-	Wed, 16 Dec 2026 15:32:45 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3zcKRX0yKKcm; Wed, 16 Dec 2026 15:32:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 855EB41011
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797435163;
-	b=WYMIppveltg+KzM3KnhqesQEEDuNmi73/I6wTT3qYTWKLLTNeNpnnO2Ad4cv2Myq5mF3
-	 SIzxbkDCMzQ30RS2fRHuUU00OEpiEEa4deB+gIiEcRECaUNc9QOY7+9V9sfPOgdjM6Pa6
-	 w/AXWQJaF1whdQse7snr2GsQ7YbpxXZY0aNo+vgp7M2wUqOWTwnExq4gNs6mzklY/Uiak
-	 GmsXttn59leAnxxiBOl3JWgpr5bkLeyldgvPihWbvhh4xY2uYYw0TQwU4mbvVPn9yKNyk
-	 uzGsgLV0eseFmlcmbrOVwuHBL7+Y6RYJoy9LYHTZKXSTVp79rPsxwykTUXkoZZplkpQ==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797435163;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=Oytd2bma9s5AENe3Zhj8NskAKONVDIAaJohZq3t9/tg=;
-	b=qMbEuhlCmJ0pDc0OEcQHdFARSttCJEpUntXs133D7pGTfX3Ze7IFQ0YQJWFL9AAUUfEB
-	 PlL530XB1gfov7nMbaKgTp5CFwKxr5FJbjELUd/CvWdXJpBy169od5NrgoCyBs81/jzGV
-	 tWJiCMAebHUIvwcbR7QaUZceXLXU3vieAFSUH0kK1+gYuOF3vRV1HNPfw3hhi+AJ+3NKi
-	 J7EeE35ay9+W12zjDLqzR6Ocq64y4CTOuAj/YC+nuSJOCoGLGfUNCj24WQ5oH1DWwRv6y
-	 vK205OdA0b7Xb75ic/PNLwg+PQLQ6kSXXlMhPxzzrslFbi0rBqaBdABkciyb4WpNfiw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797435163;
-	bh=Oytd2bma9s5AENe3Zhj8NskAKONVDIAaJohZq3t9/tg=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=HrQ2x4qAC5FbdVU9QYenXo4k5BXy8SCS+s96F3k4W49ZDWp7Iu+v1tj5R4zs79icd
-	 pKuuhmubPQPr/pqER2saZVCFs/JaLFqnKiUtU3uo69NMzUXgLCKp63yIvSwdkgrBzy
-	 4q3I054LrEbe9iMH85M4SgO5X6379qfTjFr5/lgRtcMMZA3vZPDTISRr5s3xDrEyJn
-	 0RmQOXk9nXHpX6OmLKUH6PQgyEpDJ7LyzhCd5RH0zLgznsechMqfdpYE21pLeJwXFB
-	 /XEWcjWvKenhbHFcHdVHhtFOEtSy0N1kDSTCrOuZWZA6r9iEwHbODhaSZm6CyIgA40
-	 c2CwNuOQ3a9bg==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 855EB41011;
-	Wed, 16 Dec 2026 15:32:43 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2F19A372
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 15:32:42 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2C8FA60AC8
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 15:32:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3DDA26087E;
+	Wed, 16 Dec 2026 16:12:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dIeo8xtmg1Oe for <buildroot@buildroot.org>;
- Wed, 16 Dec 2026 15:32:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9623960665
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=62.149.156.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.131;
- helo=smtpcmd12131.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=B11wsPcq
-Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9623960665
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 15:32:38 +0000 (UTC)
-Received: from localhost.localdomain ([87.6.138.161])
- by Aruba SMTP with ESMTPSA
- id dqzbx2LICV5J9dqzbxlCAg; Wed, 16 Dec 2026 16:32:35 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797435155; bh=0gz8b79f2eudcp8oo2f0HfcYwL0SZw6IHmQcFYV8k5M=;
- h=From:To:Subject:Date:MIME-Version;
- b=B11wsPcqfvm0iWhMb2HNgLAjy5jNL/FyoucMYDILBckaF12jdpE/1vHKqqaPa9U9S
- 1N5rPm1QsNe4h4kKs4Pwyeu1NGxhH8X67jYhd0yeQPZ7mfUpjHMqS7Cn3Oi8fUxMeq
- R/y4aqqUORgjyQjvNbMbgXhPbw4BBmbSzUgr9HNoluZQTPH0+kXBSDONZQqUkoxvyl
- O1kdQGUsdbP1sQEXMSOCV7CWdw1tKryx4f7TPUp9Wm5ipvAn2YX77pAjkFoZst569V
- GxO6JwVQdUJ+JWPBBMb9qMs9yv2XPqfguwXlSHFZHBceOMym4lGfc9WdtcvXMYmtMR
- D1BkbV4/KrE7A==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: buildroot@buildroot.org
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- "Yann E . MORIN" <yann.morin.1998@free.fr>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Wed, 16 Dec 2026 16:32:35 +0100
-Message-ID: <20261216153235.3468475-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+ id V8pUmbAMExRi; Wed, 16 Dec 2026 16:12:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E7CE060884
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797437554;
+	b=nShEXWHVW61yv9bucK/xWnWdsk6XTVRZ2KfW4Crbxm78qSpIq0tF7j4xJkyne5X4/OAr
+	 vWNB1582jmjFmI5wPIRF4gtQJo8io4MVMp06OO0l0GhE2eMfs1kOt1kWPv5y6s/kRmq04
+	 uWUFzVxIq3PdU+p1SKa29uJPk2gmdkknJng8DCu8txRL6tHpjV5UBFPE3TpbrdSG19oZC
+	 emNduhx5zBafnZK3/3c9ClU67rswW7Wdefl6yLyK8CxOQEBTaQ49k7a4NdELQ875GrIOu
+	 CVgCnDlWTPyHXB68MzwAKSrpEF7i/3/XjLFuo7DQgvQ4D0Bl1VDTNjD3fysRqWVmmQg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797437554;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=+zZXFsz3X61a2/MCVbQCkAZ7I83w5hq/PTjTcEsO+U4=;
+	b=pq+2geTLqtizrhgnYS/QPe5lGUDeUhhqn+A0xfoXpw9ObMG/OFVoikXOY57hYLeeBrH+
+	 njrb0ry9Ro1Fz1Kzj1M8l2vlkPwCMr7n1/AWgee4VEPOrkmiw9r4f3Dkftj1bdqYktb1v
+	 fIx7CyNZ1QKMVvBGM8G1RoDq4mAL+5W8lfKEMaI7/2GgqoDYg4DD5+mDmxr17HbkeKy6Q
+	 YMWItpZuMn3t8Oqi0LVWJ5iMHglczbpLbTWpo+Pd/Vsxt/PwOS8IV9atYM5HAWNfUdzTT
+	 0cjdQEJMhOqiNNfGeng4ozvpLU6AzyV3P1XGnVPiHcE8B5S/7Be0UWwX4t0S7JaVWUQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1797437554;
+	bh=+zZXFsz3X61a2/MCVbQCkAZ7I83w5hq/PTjTcEsO+U4=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Cc:From;
+	b=F/p1dYOnlcOPAMc32pwiAXGMEIBbN6DV7owgaGJfGQdBA8BplqguUMvJQKI39Vs70
+	 ZoDf5EtlQFR+XD2rHXQiN7/XuZzDacn6dTrmwZfDk9iHyjyHtDcNePtNUIzAEK4blm
+	 vR62k89Zu1xd/SOnRFljiPjEyTmXJNVSN/jX3xHjxMXOWlOwz8h6ULPwlrBQr0ydPb
+	 CAvuIH5dFASXm9dE5YIkErAo1oIM8UuRXajp9LnI7+LDHpf65WkuvoQy1wzC6qyTWl
+	 2sdaeusx5uBxqsCgqTCKjJG2pZwnUzXD3HDWdPjqey/+6mFxXnKELBR0cuZ8MKG1PL
+	 KEA1+n8BU5c0w==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id E7CE060884;
+	Wed, 16 Dec 2026 16:12:33 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6F6D31BF
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 16:12:32 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 60AE381E59
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 16:12:32 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fdB8P_GZL-dm for <buildroot@buildroot.org>;
+ Wed, 16 Dec 2026 16:12:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5C33281E57
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::635"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::635; helo=mail-ej1-x635.google.com;
+ envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=googlemail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=googlemail.com header.i=@googlemail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=qKSJSMON
+Received: from mail-ej1-x635.google.com (mail-ej1-x635.google.com
+ [IPv6:2a00:1450:4864:20::635])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5C33281E57
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 16:12:29 +0000 (UTC)
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c525b413cceso387404066b.1
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 08:12:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20260707; t=1797437548; x=1798042348; darn=buildroot.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Y+SwPvlFSicUSCpL/Ys5OWy0NotmWKBU8NebeTeondI=;
+ b=qKSJSMONeDKxQ3d5cbDyjpiZQuF0Bd5oDN/7tfDsCTV8PCHGnKQEJoiGXCZKIq5qdz
+ k4pgrr5WvBEmpVTQNdm8s9mJT4mFQ3JIfqK1ZPx8qjc013GI9uyZ5fqTqTblcxEL9JCE
+ J+0FskqCE6zXz76MTRxS4bfyXpoYIOlHKwsM3I/uJG3vSFyKuTu4xm4QiqcKvK0PP9Lm
+ zw4GNIgBuuOy8BtKjVqUD5KjBtz2j/adbMFqUPsjOLPAyVFSShW/IsseYwRwZHmR7GZz
+ uGXZBU3wIQHpKorjWkAoD0Hho2eaGESolhXKpNKhbLEKTZAKqjDJjkyjAb0COd3cIWVh
+ 0QuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797437548; x=1798042348;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Y+SwPvlFSicUSCpL/Ys5OWy0NotmWKBU8NebeTeondI=;
+ b=eBn5/SRGBbGqGEs1yQ6/IN1ocyliq0c56zgd48F02hkl3rgXJb3x2KgulXLd9LnVQ7
+ vk5P6oGcyKKDtmoMgKxVXcp0pEhWgCX5QyDmLbhRHJ8RpXE4cAeHDg4Dw9pzmqXr1xu9
+ 7QNil7H8qBouleRRDM5YEyaqzIKKyGbWmqq0kuc8mnUMOBgr5TQBqLD6CTtFFuj7pMdt
+ smNHQ9pKlVsevxBWjCXB82lNZFa4Utz3fqs1ZWgkgHAhuDPkRf2YNx7rrLoBRJkAGclh
+ w6Xtrbklc3Iou00pmTwqhFfYtagAfpX3EONPJV6XXdLHYHP2NMB9KqizsYN/1WpuR6Or
+ H5Pg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFq06zvGBnl9P5p4+8P/tWORy7BME/zaZAap9JH7pUFGdZrgVuRVR4EuO1VTWkESyTJFzfAp7KCgFU=@buildroot.org
+X-Gm-Message-State: AB4q+uFeOSA0ggG6f5GoEYTRCOiOQbLG7T3K7ixKCrjIhsKx8LDVKKw/
+ YFzBHsuiM+HwCOse/+5x4XuHUb/jcs2dj1JfgWaqLVuUf5CFzG2F6/LSbY3VqQ==
+X-Gm-Gg: AZFdTZe/KYDoFJbdteHNj7gGLk/akEZtoCDWwvhOMEL7/xO0ofH5V0ZWPWDT8K2nwXH
+ DXf28pd1JhTWDOvs+IP1+dtGo/WAHW48GNkYRj4fb7T75ySPH+nPzEr36urxI2rZpPKtT6Wa6/P
+ hQ/2CzbizAsja3teLs+y8wbZQRU4O6NOe96GN/jjYYoh94iOhqc2aCHBFA+iEx1zteKrRdOZdZ/
+ 8S+awM7oQUYhHcNJfdYFgG+gwk1yizUss+pOPrxzjdR7JLjd0ZZ5Rlgp2+PG4hC2tvvfGMTfLLA
+ h75kkTzbofh/s57oggOQnAeyTxWWsIOoJOtfki7xwErnhcvxgSe97qtSgmE+hiEsCpEiG/8QCOK
+ Cef+xwWXLS3upPUIt4e7+Njphnt5WUge9bfjEpJHdwxp1NbXhQR80VxIkLhFaRiY0rS4kaN7gMB
+ aYMweXlkR4JsTQyymN2l19wvBWFhf9nJayEha2AnKPz3mu69Fsmbt3QWrGxq0ASVbfZ1eR1M5de
+ aQnkO2M4iYtCFTDUSQn0KQ4n9OLDsgGO+EoHQ+YRwpwRPQnrKxgaqxDItCYBbyh0X+WTVoJMVVS
+ NaaVMoZivRI0gNUJRURha4U0ifYIkCtsa4jZuTcprRiJprLiaZGlbKgTBgMWX2MfUA/i+BBDQLh
+ PvdbsGJpRGquSDhexe9Z7YeOSXu66aQ==
+X-Received: by 2002:a17:907:86aa:b0:c51:37ec:380f with SMTP id
+ a640c23a62f3a-c566e0417a3mr294357166b.0.1797437547722; 
+ Wed, 16 Dec 2026 08:12:27 -0800 (PST)
+Received: from development2.visionsystems.local (mail.visionsystems.de.
+ [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c567078191fsm95931866b.0.2026.12.16.08.12.27
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 08:12:27 -0800 (PST)
+From: Yegor Yefremov <yegorslists@googlemail.com>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Date: Wed, 16 Dec 2026 17:12:26 +0100
+Message-Id: <20261216161226.4019135-1-yegorslists@googlemail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261216150803.14432-1-jerrysteve1101@gmail.com>
+References: <20261216150803.14432-1-jerrysteve1101@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfOlUel1vRaA1sVlobph5XRU/jAAYPZ88tpKTuhPB5TdTG3+dxYuKiNso7Kv8OPVUc7uO3PIfL7lTR44mtN2d1ht5e4DRfgZbxtoYocMUSTAyQ1ffET8w
- fG0cKuJzxddGkqW5NBx1OGo7kcg3DBuEh6eX12w/1dIFeYaqdkyx5t6mvOqDFr/ZxNkgcecv7s1pTWmEUDcA7uvEjkYhwNa7M9+++4zeVXzRlYeIVKuBjuDo
- MnWEj3M1AH6PVvlwWARCqRZcRspFw9M+xNuGubJGaThfL6UMjG6nh8d0JZeudVyIaAVNILgbXO0Rq+uJjBs5u80UqvnNDP+7RksZPpUcBu8KmvSqDCeOBfW6
- iAtOA/4ne7kxga6dpWTaqJM4A5GhSlsHwSHH3Yf4uGBBD12NB/A=
-Subject: [Buildroot] [PATCH v2] package/mono: allow to select which folders
- to install to target
+Subject: Re: [Buildroot] [PATCH v3] package/fastfetch: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,138 +151,59 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+Cc: buildroot@buildroot.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The managed libraries built by host-mono are copied as a whole from
-$(HOST_DIR)/lib/mono to the target, and they take ~200MB. They are
-split in three sets of directories:
+Hi Jun,
 
-- gac and 4.5 (~96MB): the Global Assembly Cache and the 4.5 runtime
-  profile, that holds mscorlib.dll and the links to the assemblies of
-  the GAC. These are the only assemblies loaded at runtime and both
-  are mandatory: without 4.5 nothing can be run:
+On Wed, Dec 16, 2026 at 4:08 PM Jun Yan <jerrysteve1101@gmail.com> wrote:
+>
+> Fastfetch is a neofetch-like tool for displaying system information,
+> written in C, making it much faster than neofetch.
+>
+> Fastfetch detects its optional libraries at build time through
+> pkg-config and find_package(), which would make the resulting binary
+> depend on the build order. Therefore, each optional library is
+> explicitly enabled when the corresponding Buildroot package is
+> selected, and explicitly disabled otherwise.
+>
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+> ---
+> Changes v2 -> v3:
+>   - Drop BR2_PACKAGE_FREETYPE (ENABLE_FREETYPE is Android-only).
+>   - Restrict Lua support to 5.4/5.5.
+>   - Drop BR2_PACKAGE_ZFS (libzfs is dlopen()ed at runtime).
 
-  The assembly mscorlib.dll was not found or could not be loaded.
-  It should have been installed in the `/usr/lib/mono/4.5/mscorlib.dll' directory.
+Thanks, all my v2 comments are addressed.
 
-- 2.0-api up to 4.8-api, plus 4.0 that only links to 4.0-api
-  (~103MB): the reference assemblies of each .NET Framework version.
-  They only describe the API of that version and are used by the
-  compiler to build an application targeting it; they are never
-  loaded to run an application, whatever framework version it has
-  been built for.
+I ran utils/test-pkg with the default toolchains and zlib, sqlite and
+Lua 5.1 enabled: armv5-uclibc, armv7-glibc and x86-64-musl build fine,
+check-package is clean. With Lua 5.1 the CMake cache now has
+ENABLE_LUA=OFF, while sqlite and zlib are enabled.
 
-- lldb, mono-configuration-crypto, monodoc, msbuild, xbuild and
-  xbuild-frameworks (~3MB): debugging, documentation and build tools.
+I also checked the remaining Linux options that are not set
+explicitly: ENABLE_WORDEXP checks for wordexp.h and falls back to
+glob(), and ENABLE_WCWIDTH uses a bundled table, so neither depends on
+the build order or on toolchain options. The backported commit is on
+upstream's dev branch and not in a release yet, so the patch is still
+needed.
 
-So a target that only runs applications built elsewhere, which is the
-usual case on an embedded system, only needs gac and 4.5, while the
-other directories are only useful when building on the target.
-Halving the size of the rootfs matters on size constrained systems
-and also shortens the time needed to flash every board in production.
+Reviewed-by: Yegor Yefremov <yegorslists@googlemail.com>
+Tested-by: Yegor Yefremov <yegorslists@googlemail.com>
 
-Add the BR2_PACKAGE_MONO_API_DIRS string option to list the
-directories to install. gac and 4.5 are always installed since
-nothing works without them, so they don't have to be listed. When the
-option is empty all the directories are installed as before, so the
-default behavior doesn't change.
+Regards,
+Yegor
 
-Tested in QEMU on ARM Cortex-A9 by running a C# application using
-System.Linq and System.Xml.Linq:
-- option empty: all the directories installed, /usr/lib/mono is 198MB
-- option set to "4.5": only gac and 4.5 installed, /usr/lib/mono is
-  94MB
-
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-
----
-V1->V2:
-* replace the bool and string options with the single string option
-  BR2_PACKAGE_MONO_API_DIRS, empty means install all as suggested by
-  Thomas and Yann
-* always install gac as suggested by Yann and Angelo, and 4.5 too
-  since mono can't start without it
-* use a make foreach instead of a shell loop as suggested by Yann
-* add the rationale to the commit log as requested by Yann
-* fix the size saved: ~100MB and not ~190MB
-* runtime test with all and with only the mandatory directories as
-  requested by Angelo
----
- package/mono/Config.in | 18 ++++++++++++++++++
- package/mono/mono.mk   | 15 +++++++++++++++
- 2 files changed, 33 insertions(+)
-
-diff --git a/package/mono/Config.in b/package/mono/Config.in
-index 0152df8268..2ef3fc9329 100644
---- a/package/mono/Config.in
-+++ b/package/mono/Config.in
-@@ -23,6 +23,24 @@ config BR2_PACKAGE_MONO
- 
- 	  http://download.mono-project.com/sources/mono/
- 
-+config BR2_PACKAGE_MONO_API_DIRS
-+	string "API directories to install"
-+	depends on BR2_PACKAGE_MONO
-+	help
-+	  Space-separated list of the directories of /usr/lib/mono/
-+	  to install to the target, for example "4.5 4.8-api".
-+
-+	  The gac and 4.5 directories hold the assemblies needed to
-+	  run any application, so they are always installed. The
-+	  X.Y-api directories hold the reference assemblies of the
-+	  .NET Framework X.Y, which are only needed to compile for
-+	  that framework version on the target.
-+
-+	  Set it to "4.5" to install only what is needed to run
-+	  applications.
-+
-+	  Keep empty to install all the directories.
-+
- comment "mono needs a toolchain w/ C++, NPTL, dynamic library"
- 	depends on BR2_PACKAGE_MONO_ARCH_SUPPORTS
- 	depends on !BR2_INSTALL_LIBSTDCPP || \
-diff --git a/package/mono/mono.mk b/package/mono/mono.mk
-index aead85bac0..400d30134e 100644
---- a/package/mono/mono.mk
-+++ b/package/mono/mono.mk
-@@ -31,10 +31,25 @@ MONO_CONF_OPTS = $(MONO_COMMON_CONF_OPTS) --disable-mcs-build
- 
- # The libraries have been built by the host-mono build. Since they are
- # architecture-independent, we simply copy them to the target.
-+MONO_API_DIRS = $(call qstrip,$(BR2_PACKAGE_MONO_API_DIRS))
-+
-+ifeq ($(MONO_API_DIRS),)
-+# Copy all directories
- define MONO_INSTALL_LIBS
- 	rsync -av --exclude=*.so --exclude=*.mdb \
- 		$(HOST_DIR)/lib/mono $(TARGET_DIR)/usr/lib/
- endef
-+else
-+# Copy only the selected directories. The GAC and the 4.5 runtime
-+# profile (it holds mscorlib.dll) are always needed to run anything.
-+MONO_INSTALL_DIRS = gac 4.5 $(filter-out gac 4.5,$(MONO_API_DIRS))
-+define MONO_INSTALL_LIBS
-+	mkdir -p $(TARGET_DIR)/usr/lib/mono
-+	$(foreach d,$(MONO_INSTALL_DIRS),\
-+		rsync -av --exclude=*.so --exclude=*.mdb \
-+			$(HOST_DIR)/lib/mono/$(d) $(TARGET_DIR)/usr/lib/mono/$(sep))
-+endef
-+endif
- 
- MONO_POST_INSTALL_TARGET_HOOKS += MONO_INSTALL_LIBS
- 
--- 
-2.47.3
-
+(Review drafted with help from Claude.)
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
