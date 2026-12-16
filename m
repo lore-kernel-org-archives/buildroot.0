@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA46606A321
-	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 11:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9924606A324
+	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 11:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HPTWiljn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sH6ChruH
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=J5+mxYip;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGtoYvP/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EB32A60AC8;
-	Wed, 16 Dec 2026 11:25:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6A64D40F56;
+	Wed, 16 Dec 2026 11:25:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VgMPQK86hi0t; Wed, 16 Dec 2026 11:25:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E59FD60AEA
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420313;
-	b=WuIFuiYHbZYjpih2tGendjkvtaFOxHczto/tMkwfgnbarNsFJgnuMVulPkV8yKOTQRsf
-	 nITU7KgDK2dIX2+57eZCAaV3v6mx9D6cr3lplLhb9objKz0ztfWHQLobgdTnEX0Gj/+3s
-	 97KU/E8589Myx2746HC5eh6MFh+Zq7TvFySi/cY+cViq6O4P2imxTJVs05VCe9AdWLH+V
-	 3DZIJr9RuOe8+U/MPVAsnfdCvroG2EPylKH2WKU8SEOIYYMRCV4pX3SjJmS81gSS5SZ+a
-	 bGqnsGrPMwkgY8VA7qjLSWCJ5s9L3Hps3hKONIA7tM0zH1dqXIDoMZRdhekhFApuk0w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hp7lQLyEvQDu; Wed, 16 Dec 2026 11:25:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A6AA340F38
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420314;
+	b=o67HpMtvRkras0imdFRvQK+rE7vcJquwAdA0ngX3LQf5Jrn+szRh8gkaWoCXKk8QfUcC
+	 FGzGGK7XfTGRvAExHhVyk4xD0ML4CXPsXjaAy0vlsgY7xhVEVMe3uHllL9db+ySdvqB4k
+	 R7nY8Z5tOoGaw7T/s/9NVhpbK76LcUUOyE7L6GUN9Nie8WXUYp0aylfRhJdLQWF7sTjGA
+	 C6vOV83+A8ymR6qrkTt68Qeb4SQc1Wf/nJVAID6fxB0jzuGBjEerfgvNfoIAdsl3UJpfy
+	 Mh4MrVgCRaduoM8d8rmSi6wv5aBYg2TaHY+ljChms9izO6KCm1N4rKJjNzJlPARHzkA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420313;
+	c=relaxed/relaxed; t=1797420314;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,120 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=tCN8kNlMLMZ4Dd43QyWr7kzAKlvPfk3WrjSBii5A+fQ=;
-	b=A1FxS/28MorOqr2biWANDK8R1OZYfvBviz0pfCQezn2KlDgCEZmQwwuedvOXOl8lSpdg
-	 MJw1FVSwInQDHamDrgtOVMS1YW1KM+VRhuAMcY/rVkkSjKdk5kRWvnGXMreZ3cGTtatsv
-	 1izlJn4njt+whAZQT91g4QQmsLqh1Z0z4UzUAUYWm0PhlreArZVDvhgxiVwAiLfP+gaof
-	 SLMFeA/5bO+Gswu++yGS2Pmu7Cf90KK8hWELTSGJIMBVtgRZyP6NL5Euy1vc8sSU13TQh
-	 +Ota0WPbV4stV+oES8OdVKduCThI7g8y3XHiXKNW03Md1Kpil5AXdiqJkz3m1igRy+A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=lmsApE9jBeUsXmWsxKqtEXqByRm1VErwu9dGnPmcxWo=;
+	b=auA1o4FT4e3ECNHkRpNUgiNIm3OvsBn6niYHjZvIqU10MBX7u4cxqpgBA8WEqW4M1vT2
+	 BVdBevjUu58hX/1y4w75IwpWUDVfTxaFJXkn35IS8xn68NTK4H4tNyX9rCr31L3lHR+Tf
+	 7RAmizaJ/ksjOb1vwjzgniJQTKHwgLHWwDnHSZq5doXhyp++60d9XKchrLa7N8A5eWe01
+	 J5iQlA6fBm6aIYbqWlMTYymFaN8mMKhvTT7s1vX/WMmf+5xn8PIM15uonV91dkvwuQ+mO
+	 a8ZkdA0yykcIvWdxECPG2nFSROd9dIKLrE5rn4QM3E27I+04V8+JgaRNKxFXtxmcbmA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CGtoYvP/";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797420313;
-	bh=tCN8kNlMLMZ4Dd43QyWr7kzAKlvPfk3WrjSBii5A+fQ=;
+	s=default; t=1797420314;
+	bh=lmsApE9jBeUsXmWsxKqtEXqByRm1VErwu9dGnPmcxWo=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=HPTWiljnLatLnNWzSfDLc10oPV4NyqPMkkPWKutulH/WdFfU5hj+SdhMuK1Ez6WG5
-	 Ceqtyt50LNKJBVOQ8tA1FydIz4mpK9N10/xSxgNtBI8TaCiiBiNNweL9jy2EVq2hlH
-	 Lc2exqEmjP2PIT+edm8fm2X6N7iYGF2sQl8GtCgltbiJoMcFoj/So90KKN/cS6q+EI
-	 W2EpqkkvtaXPwLiXqgh8ASanSqozIsK8mu85E9Q6ytrt7t4oBcOXYZLWP4PjoSwUTb
-	 nq1yHNCvo3BqftPnNbvRPskqmZnyD63lar837obrluPd/1voXi9PV+6lJX8NfPNVvu
-	 XlJQWDinKBpuA==
+	b=J5+mxYipgdDPLORivE9MmVnxzRKAniZa3avcb46zLkGOV4glj3K7nHsP4/WGScNv1
+	 2W6beh1gQ+DXT4PaQ/FbvjErFpVnnCFghLYkIEkNa6qKgKTQw3/oV0yv2cyNFC6naN
+	 KUszpntkvAOMf+8J61JQcK23FaXHRN4hBRegS1/XVKw7Ff2PubFL1+POyWPyhkG+dQ
+	 L+AxnlLHvPs5a9HV0J7QS022DxzkI3Glvw5Echt7XNkQXXCTQf2HH6DKs95JA0EcCn
+	 cfbZxdDpFG0TnPbtjkBU9L6G112J+oCI966zDv7SQd8+DPywNZ4JJC+q3PeiDg88Z4
+	 BfkP/3uXNA3uw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E59FD60AEA;
-	Wed, 16 Dec 2026 11:25:12 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id B51442FB
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 11:25:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A6AA340F38;
+	Wed, 16 Dec 2026 11:25:14 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 23A9A2FB
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 11:25:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9B100401AE
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 11:25:10 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 1539540F4E
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 11:25:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dhQsYcrUXVB8 for <buildroot@buildroot.org>;
- Wed, 16 Dec 2026 11:25:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 86C1940103
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8VvHd2H1XTwX for <buildroot@buildroot.org>;
+ Wed, 16 Dec 2026 11:25:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 27CB240F41
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::434"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
+ client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=sH6ChruH
-Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
- [IPv6:2a00:1450:4864:20::42b])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 86C1940103
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 11:25:09 +0000 (UTC)
-Received: by mail-wr1-x42b.google.com with SMTP id
- ffacd0b85a97d-4a68190a2a7so1527479f8f.1
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 03:25:09 -0800 (PST)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=CGtoYvP/
+Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com
+ [IPv6:2a00:1450:4864:20::434])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 27CB240F41
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 11:25:10 +0000 (UTC)
+Received: by mail-wr1-x434.google.com with SMTP id
+ ffacd0b85a97d-4eb2bb4c578so203912f8f.0
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 03:25:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797420307; x=1798025107; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1797420309; x=1798025109; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ipFY0STZ4tuddxUHZYVENwparbpvLABVGhe7WWbjrGw=;
- b=sH6ChruHENm/+PAlwGfNqvubDUsC1/0+M3brVx2U7NSGyt3e75sJjLAwJHlR763a+1
- s0N3tXxSgsWBbMIuhMyiXMzHissg6l9aHHyb9tv4b1zxOdhPnGog/QjrE7yGXbDpfsfe
- 07SGGLSImGe/KS+QbfnaSXdYUB+hXFz4yVrorje2xC29GA72lokk6REnBC4Ng0SvyDg5
- TBv2MygP7yYDhdVd8TjaKfyNikXO55GtHf47zmGcXUV1UyK5r4ysdixN/79nz6TKCoCC
- qn6ZE9Z9uzXAiD+9wjue+XwCsU4MrH/pGGFBsdB7/7MLVXILTo0MwLNceqPPvkUisABC
- akSQ==
+ bh=A72oZcU4ZiI2m6GkRxeppqYOz2Y2DjDD4p+sgRi041g=;
+ b=CGtoYvP/LQBMFE2+02TippyVjvL1HrdacCferHNRwrm3VXLX33bPmEd21+NmV+LScJ
+ kVV13bn7dyfRSGtyy5xW+F5TY434sSOWP+ATuKthZwUIP8y6uifmeS45jb7eINTkMWvT
+ q0GQt0KcyG9nB9114o9vYXgBW7nLamqSkg+1mAym7tF/e87OH5UNUXBueAmWlUlzP1VE
+ O7psSAQEZ86F0s4RGk88fw/UZX2Oa2CdMe2ccV1s9wpcSCqQDM+Pj47nzlkyfYE49G+J
+ 1bfxjN1Bgm6UCmxOSDqUGk5SjxGX7He0kb+lQ/3Fndx4DQcSNuNPPb/u4XQq3/fRdV/u
+ OevA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797420307; x=1798025107;
+ d=1e100.net; s=20260707; t=1797420309; x=1798025109;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ipFY0STZ4tuddxUHZYVENwparbpvLABVGhe7WWbjrGw=;
- b=PGfMM4F60h6gtHkZICq+HFNot7+CPxdEniZXD40cFdFgx7lHtPIstC2wbQaGcYMaha
- mwkwwjmax060wcoxAViCOP3MQl+RwJ67rHamDQedQGRvF2TSl9hVBZagneLKF6YD8RFS
- eUmUU5BhRt3879WiyjXychVCJPjPwZ1dYE/iXWaR/80ggwgnpHml3hiduTLXbKL/P6kT
- FP57aYvoDTF+llGjjWQZFbjacVeND+/KESQPLCR3Gl34fO8Icenw/+VPwV4UDyW7853O
- DyebpReCa9zVzzd8b6wpesusTsofsCR9P4v7+Nct4jyk7K0t4onoqz4DVtJKx55GEiGw
- h04Q==
-X-Gm-Message-State: AB4q+uGu4ZtuPby6hhv4qb9bs1E3cSyvXsOlqelfSf8bST4d52mK/Y5H
- 24Ka9NSVSwLO0nK7GVBcXy9vTVJWE+7/8/jKaBVpHIao59wWv6iNi7TOOw2h4oSo
-X-Gm-Gg: AZFdTZde8I6GBUIryrLD4yh34jdMNQpsRcTCcwCgDxZvmZkZ1JkkeotF09/pW9KlkmF
- wq6+bwtXtFZsbjjrqoQiuAIHXL+CQz98QL87GEPyuw8Pm/PJJ6JG2f38u5KD7oA2yhcbwB0cOMu
- t6wQq/TaWsrw0V0C+c9Zfob3/64V3Rjh6UTC8W7MOfbi4/SueHAvPgmgUEVPYRYqaQbfpbUZj1W
- xWUNDoNdZ5W2o0rASajVYm/n95b7R5i6XbmgGv/x1SEhuOZf02JK1cWnL+wDHDJ8fsy/FI9MfiE
- vRnCAIAZja2Jh1Ne2utq7pWBdgt5Bt3SiribqHh8vQhVgh5aWXGmvl+ffLIXv9qgmI9leWqEmTi
- zr+wNitd3AdSjL/hwGOpVBvdw6o0NeZZqeZ9bONTSOHdbBYuaZjT91nuubm4v59YtOyJrucm0YO
- 59tYfBEKbGmz1emNUBDb35JlWjTGhAG8bZQoSP76GhawWaxoveulIF6NYgEC3ABJVZDQZQrS+o/
- SlGpjtkCUgQRXxOEJfWccHbw1148c/F7E1zdbgYRm1R8bn0eP+IPxWutGXq3leTVCCwYr1uEGWS
- dsD+87NW0NdCFNodZM7sfcphPpQ9ZWZIQJk0y1fI0bF6W0aiLwQSPPdUXzuK8VDD9mPdcBvxFKV
- jQb2tlWVEmfRoQ2WSei2kja50eOak3Or85w==
-X-Received: by 2002:a05:6000:1885:b0:4c6:e973:cf27 with SMTP id
- ffacd0b85a97d-4ea7f66b576mr3633250f8f.35.1797420307196; 
- Wed, 16 Dec 2026 03:25:07 -0800 (PST)
+ bh=A72oZcU4ZiI2m6GkRxeppqYOz2Y2DjDD4p+sgRi041g=;
+ b=r2UhcLFDoyobVFY4AL86dI/WVayLk7xZ9MsrqUdsybJc3jLaNzLxcKo7HkM3punjNW
+ ksWY0ko6uqXmpEONEkQZim5OhY099U26/jigZ+uo7DfsSbpO4/kDRldKQIa854gtd3am
+ W0wfHroV/8hrKSp81SanFv8pBGlwfqTEFUvQpjXiI/+dm4gFjTbYoIN5SRSlvNnzDmm8
+ TEigMCc7EOgQf3gyPQGwu0lXJ20ucm2OFsUzQRTC10EY/iO0TnSWsrfEVmQpBxPt/URO
+ 3xyi6OCDIK2hcUR04dPuD5ylyQDeDkgFLp8mKzTkSdYTehpH7xGjzJPwAFKzQ5CU97nW
+ iOBw==
+X-Gm-Message-State: AB4q+uGuY9G51/XwzJCvmrRMD6WutVrOCnlMdfDkE/uoKpYDRGD9umkr
+ sylu9bqOV4txNfEL3r5jf2FXo2+4s6SFRgC9R4Djk7rve1xRr/3DsrT6KEf8mjWq
+X-Gm-Gg: AZFdTZeFYVoFU11zW9XbK2BvvJTNho7m81n4wNeUlE5EPV/znje3ZcrxVx3WbO1vMxw
+ jeLzwe/j0bPjogjZyLDOd7tNatd547suX4wzWQE0Rwx8ojC8r+C+1EFrkbSMBZUAm019QLe07kj
+ CXtzHOXiiaUsVlsz+ra95KWtzk2rWaAZUTSptjqBaE6c0bDYDUU9Fq8qtXFBHbeL58zepIXnK1h
+ Hnd8l/yyhbmwG1sGk0Mx77xfB0biYlWiQBpKjmzxeR9ADGqoAvoiki6Gx9GjljMheDcWUGH6FJ1
+ /o0du4gdsSO15gUn342iG79vd20qkZoOKDqOEvCaFt1MAMANjvrY7FDgIuIgXIPwihfZ29LjcKc
+ tXDmLra4wgtKchgqQ011oeUXAKBuUvMH9EZFWazrciiLR8WHQ3qjORDSCT/+hfMCtdQ6phbLoli
+ 8ggRGFf0nWJTuiSBM7/inrDND1YnSEN/0wbux3SWtaJ8nhUG80jn7msH28uXGz9sEn/BFs/jgJi
+ +1LcY1g1dXT1uBJTS0xKHKMxfHY2YPzkuy9CDZtLYSfoVhTGLGSdSXLT5qBS6WP1ZIdPR+sCN1P
+ F/KBrXT+dUcS9pIIPAKKf/HqEPx8Hw4zXd3i11gqVOZMVpqbm+yk5YnpMoeSvryAEEtWwj/1hag
+ awYskx4svLyADM1XPLO3tMPy4iY7qfZjbZw==
+X-Received: by 2002:a05:6000:3c9:b0:48e:6264:c373 with SMTP id
+ ffacd0b85a97d-4ea7f47f0bfmr3775264f8f.14.1797420308839; 
+ Wed, 16 Dec 2026 03:25:08 -0800 (PST)
 Received: from angelo-Precision-7550 (mob-37-181-195-86.net.vodafone.it.
  [37.181.195.86]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c41cf49sm4532049f8f.43.2026.12.16.03.25.05
+ ffacd0b85a97d-4ea5c41cf49sm4532049f8f.43.2026.12.16.03.25.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 03:25:06 -0800 (PST)
+ Wed, 16 Dec 2026 03:25:08 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
 Cc: Etienne Carriere <etienne.carriere@foss.st.com>,
  Giulio Benetti <giulio.benetti@benettiengineering.com>,
  Fiona Klute <fiona.klute@gmx.de>,
  Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Date: Wed, 16 Dec 2026 12:24:55 +0100
-Message-ID: <20261216112456.1333587-5-angelo.compagnucci@gmail.com>
+Date: Wed, 16 Dec 2026 12:24:56 +0100
+Message-ID: <20261216112456.1333587-6-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216112456.1333587-1-angelo.compagnucci@gmail.com>
 References: <20261216112456.1333587-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 4/5] support/testing: add ext4 dm-verity test
+Subject: [Buildroot] [PATCH 5/5] package/cryptsetup: enable the kernel
+ options it needs
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -164,158 +167,52 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Build an ext4 root filesystem with its verity hash tree, check it with
-veritysetup and boot it through dm-verity, like TestSquashfsVerity.
+cryptsetup needs dm-crypt. With the kernel crypto backend, used when no
+crypto library is enabled, it also needs the kernel crypto API from user
+space (AF_ALG): it runs all hashes and ciphers there.
 
-The filesystem uses 4096-byte blocks: mke2fs picks 1024 bytes on small
-filesystems, and dm-verity then refuses to mount it.
+A Buildroot kernel can miss them. cryptsetup then fails with:
+
+  Cannot initialize crypto backend.
+
+Enable them, like lvm2 does for device-mapper.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- support/testing/tests/fs/test_ext.py          | 93 +++++++++++++++++++
- .../tests/fs/test_ext/genimage-verity.cfg     | 14 +++
- .../tests/fs/test_ext/linux-verity.fragment   |  5 +
- 3 files changed, 112 insertions(+)
- create mode 100644 support/testing/tests/fs/test_ext/genimage-verity.cfg
- create mode 100644 support/testing/tests/fs/test_ext/linux-verity.fragment
+ package/cryptsetup/cryptsetup.mk | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/support/testing/tests/fs/test_ext.py b/support/testing/tests/fs/test_ext.py
-index 7612ad2b30..ea6d296fd6 100644
---- a/support/testing/tests/fs/test_ext.py
-+++ b/support/testing/tests/fs/test_ext.py
-@@ -1,4 +1,5 @@
- import os
-+import re
+diff --git a/package/cryptsetup/cryptsetup.mk b/package/cryptsetup/cryptsetup.mk
+index 11657bf557..2afbe52564 100644
+--- a/package/cryptsetup/cryptsetup.mk
++++ b/package/cryptsetup/cryptsetup.mk
+@@ -45,6 +45,12 @@ CRYPTSETUP_DEPENDENCIES += mbedtls
+ CRYPTSETUP_CONF_OPTS += --with-crypto_backend=mbedtls
+ else
+ CRYPTSETUP_CONF_OPTS += --with-crypto_backend=kernel
++# The kernel crypto backend runs hashes and ciphers through the kernel
++# crypto API from user space.
++define CRYPTSETUP_KERNEL_CRYPTO_LINUX_CONFIG_FIXUPS
++	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_USER_API_HASH)
++	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_USER_API_SKCIPHER)
++endef
+ endif
  
- import infra.basetest
+ ifeq ($(BR2_PACKAGE_LIBSSH),y)
+@@ -64,6 +70,13 @@ ifeq ($(BR2_STATIC_LIBS),y)
+ CRYPTSETUP_CONF_OPTS += --disable-external-tokens
+ endif
  
-@@ -102,3 +103,95 @@ class TestExt4(infra.basetest.BRTest):
-         exit_code = boot_img_and_check_fs_type(self.emulator,
-                                                self.builddir, "ext4")
-         self.assertEqual(exit_code, 0)
++define CRYPTSETUP_LINUX_CONFIG_FIXUPS
++	$(call KCONFIG_ENABLE_OPT,CONFIG_MD)
++	$(call KCONFIG_ENABLE_OPT,CONFIG_BLK_DEV_DM)
++	$(call KCONFIG_ENABLE_OPT,CONFIG_DM_CRYPT)
++	$(CRYPTSETUP_KERNEL_CRYPTO_LINUX_CONFIG_FIXUPS)
++endef
 +
-+
-+class TestExt4Verity(infra.basetest.BRTest):
-+    kernel_fragment = \
-+        infra.filepath("tests/fs/test_ext/linux-verity.fragment")
-+    genimage_config = \
-+        infra.filepath("tests/fs/test_ext/genimage-verity.cfg")
-+    hash_algo = "sha384"
-+    # dm-verity needs a filesystem block size of at least 4096 bytes
-+    config = \
-+        f"""
-+        BR2_aarch64=y
-+        BR2_TOOLCHAIN_EXTERNAL=y
-+        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
-+        BR2_LINUX_KERNEL=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
-+        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.52"
-+        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
-+        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
-+        BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="{kernel_fragment}"
-+        BR2_TARGET_ROOTFS_EXT2=y
-+        BR2_TARGET_ROOTFS_EXT2_4=y
-+        BR2_TARGET_ROOTFS_EXT2_MKFS_OPTIONS="-O ^64bit -b 4096"
-+        BR2_TARGET_ROOTFS_EXT2_VERITY=y
-+        BR2_TARGET_ROOTFS_EXT2_VERITY_EXTRA_ARGS="--hash {hash_algo}"
-+        BR2_ROOTFS_POST_IMAGE_SCRIPT="support/scripts/genimage.sh"
-+        BR2_ROOTFS_POST_SCRIPT_ARGS="-c {genimage_config}"
-+        BR2_PACKAGE_CRYPTSETUP=y
-+        BR2_PACKAGE_HOST_GENIMAGE=y
-+        # BR2_TARGET_ROOTFS_TAR is not set
-+        """
-+
-+    def test_run(self) -> None:
-+        img = os.path.join(self.builddir, "images", "rootfs.ext2")
-+        hash_img = f"{img}.verity"
-+        root_hash_file = f"{hash_img}.root-hash"
-+        verify_cmd = [
-+            "host/sbin/veritysetup", "verify",
-+            "--root-hash-file", root_hash_file, img, hash_img
-+        ]
-+        infra.run_cmd_on_host(self.builddir, verify_cmd)
-+
-+        dump_cmd = ["host/sbin/veritysetup", "dump", hash_img]
-+        out = infra.run_cmd_on_host(self.builddir, dump_cmd)
-+        params = dict()
-+        for line in out.splitlines():
-+            m = re.match(r"^(.*):\s+(\S+)", line)
-+            if m is None:
-+                continue
-+            params[m.group(1)] = m.group(2)
-+
-+        data_block_size = int(params["Data block size"])
-+        data_blocks = int(params["Data blocks"])
-+        sector_size = 512  # default
-+        data_sectors = data_blocks * data_block_size // sector_size
-+        hash_algorithm = params["Hash algorithm"]
-+        hash_start_block = 1  # skip header
-+        hash_block_size = int(params["Hash block size"])
-+        salt = params["Salt"]
-+        with open(root_hash_file) as fh:
-+            root_hash = fh.read()
-+
-+        # check if setting --hash in
-+        # BR2_TARGET_ROOTFS_EXT2_VERITY_EXTRA_ARGS worked
-+        self.assertEqual(hash_algorithm, self.hash_algo)
-+
-+        disk_img = os.path.join(self.builddir, "images", "disk.img")
-+        kern = os.path.join(self.builddir, "images", "Image")
-+        self.emulator.boot(
-+            arch="aarch64",
-+            kernel=kern,
-+            kernel_cmdline=[
-+                "console=ttyAMA0",
-+                "root=/dev/dm-0",
-+                "rootfstype=ext4",
-+                "ro",
-+                f'dm-mod.create="verity,,,ro,0 {data_sectors} verity 1 '
-+                f'/dev/vda1 /dev/vda2 {data_block_size} {hash_block_size} '
-+                f'{data_blocks} {hash_start_block} {hash_algorithm} '
-+                f'{root_hash} {salt}"',
-+            ],
-+            options=[
-+                "-M", "virt", "-cpu", "cortex-a57", "-m", "256M",
-+                "-drive", f"file={disk_img},if=virtio,format=raw",
-+            ])
-+        self.emulator.login()
-+
-+        self.assertRunOk("mount | grep '/dev/root on / type ext4 (ro'")
-+        out, ret = self.emulator.run("dmsetup info verity", 5)
-+        self.assertEqual(ret, 0)
-+        state = next(filter(lambda s: s.startswith("State:"), out))
-+        self.assertRegex(state, r"^State:\s+ACTIVE \(READ-ONLY\)$")
-diff --git a/support/testing/tests/fs/test_ext/genimage-verity.cfg b/support/testing/tests/fs/test_ext/genimage-verity.cfg
-new file mode 100644
-index 0000000000..fd76e9bd15
---- /dev/null
-+++ b/support/testing/tests/fs/test_ext/genimage-verity.cfg
-@@ -0,0 +1,14 @@
-+image disk.img {
-+	hdimage {
-+	}
-+
-+	partition root {
-+		partition-type = 0x83
-+		image = "rootfs.ext4"
-+	}
-+
-+	partition verity {
-+		partition-type = 0x83
-+		image = "rootfs.ext2.verity"
-+	}
-+}
-diff --git a/support/testing/tests/fs/test_ext/linux-verity.fragment b/support/testing/tests/fs/test_ext/linux-verity.fragment
-new file mode 100644
-index 0000000000..289a013911
---- /dev/null
-+++ b/support/testing/tests/fs/test_ext/linux-verity.fragment
-@@ -0,0 +1,5 @@
-+CONFIG_MD=y
-+CONFIG_BLK_DEV_DM=y
-+CONFIG_DM_VERITY=y
-+CONFIG_DM_INIT=y
-+CONFIG_CRYPTO_SHA512=y
+ HOST_CRYPTSETUP_DEPENDENCIES = \
+ 	host-pkgconf \
+ 	host-lvm2 \
 -- 
 2.53.0
 
