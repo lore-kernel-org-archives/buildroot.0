@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A23606A32C
-	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 10:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201E460A3803
+	for <buildroot@archiver.kernel.org>; Wed, 16 Dec 2026 10:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gLwEKwp3;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=io8RriLY
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=P8NEqV0D;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=U+w9Wh4b
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 324AE40EF4;
-	Wed, 16 Dec 2026 10:04:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EDF5740F4A;
+	Wed, 16 Dec 2026 10:05:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zIcDWtzdjXHT; Wed, 16 Dec 2026 10:04:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4539F40EA1
+ id nLd6jGhBGZtv; Wed, 16 Dec 2026 10:05:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B913D40EA1
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797415458;
-	b=Qa/blstMLe5DxzbCDOkIQjIAv/+DEoXQcJasxhadAbdAacFb/9qVk1TeY7sCIRSy1L89
-	 /vaulGwKaGh1PxNhgBxDoaIYx6NH+7psKl/5TbOfuZswxLeSCiNNw0IiG4TMnj6lk3i01
-	 I3KpZTqipSFtANueFM2PM7yTuxeBjdsUIbEsYlLKuZPrjRPu1GhrzkLkcZOrZz2EeZnpy
-	 rpK0935aadT3fPXD2KakHv4RM10PkBhS+b2xWZX9gPYZt2h23OYdFR417sJ1VRoGM6/gy
-	 Dia5I7U2qGLqoXD5k1zyN3h62GyQB9fq92pI6XRuTRGa2gAwy+tbKATWGdr8RH3zZmw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797415506;
+	b=EPWzxnfU9N+QB8MfcF6kU5XlmrJwjrjYetXEB5MCooRkfwrlPDGnvxb/4bFGgRi1zBuk
+	 VJBMZ4ehHZaG96dU9kfVE7ENY46jxA4pwmzlv/SF+Ni9K0EwFlrI54sUCWsff4EuFTXfD
+	 NFsMvoymHWpvmlkzNOwzyslMYLlsFP4fyNsEpSLJY9F9mAzSKaUly1syZKEDFRJYCRBhw
+	 VZRmR+JUyPouDtracwAtgay9HqbYuAVKwr+L5fYZkC1xW8dZKX3OpbWPA70XMzbSlGwOt
+	 DRMQOREQqbwXgE3WI7cS9lWwAJonRA6R+NjawtuvvPe8dPx4+/HSMMBbvu9H+5Y6trw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797415458;
+	c=relaxed/relaxed; t=1797415506;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,90 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=ov1rxuZjhDSWT6dMs3vfPiTZvTbxjeo3QMLco2wpYqs=;
-	b=LNBrGI0CQbzhEubDdwZbPx7vn/cM/NerOw7rBYtyEKE4Uiy79EbgHeFzYuYF1VX5bLEB
-	 rMMqbMx2UTLKa+NWITZqu92gJRtYTHZXuQccGqBAAQqx29Bf9a/Urvui5uWuwx5Cwh2Lb
-	 8cb3m5V/4sje73uWcCtnPTyeOwfLCHoRRcBWZ6lVc9gO3asG2m4Frr/RsKXY9eETELCHK
-	 1Ed4sC9yd7PWpEb8vUVsfCJ8v5hSBzBlYXmi/B1XZ5ctvzViMcy6JY6+NNyu3BHi9ue8x
-	 U8eOfpfPaaJhRunXNN3sbITaPBCy50K8O9mWYmZ0fZ0KvfPmnJISVfpretzAxEeF4QA==
+	bh=fBAYD3w/M8xHcngLCPdsxZoXgsOsyu6qqUU9seZivNU=;
+	b=lgmJ9sU97mjNo/JzAKK/JoOGLuh1gI6xTMhGNHBn3L++qM5zWnGBvTfrPpObDV5rBpAl
+	 T46fMbAfG7Er5oQSNAoqPQZUG7wq7Y6RbeCdnKvZw2fz7f2ekvE/uXfL4qZzlRYftbIP2
+	 ML/lqJ4BOpTWz+iqZ2T3bldwKAWdPm7YNsL/HzhKo8KRipCqh+j4SQ4Lmbsx9QmE0jy7V
+	 8TQe/hzroPw1HeUfNd1dsMowLFxpN4oLb2MIkYDTIfM8CIu3ZacBspgQuURdgSPIr0/ta
+	 jLbRGsYyfbVyljDjQIcaKUWPFvgiYJEGKK+Yk5gRmtWdaWGulZCX9OtIa05ktSxb+Zw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=none header.from=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=io8RriLY;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797415458;
-	bh=ov1rxuZjhDSWT6dMs3vfPiTZvTbxjeo3QMLco2wpYqs=;
+	s=default; t=1797415506;
+	bh=fBAYD3w/M8xHcngLCPdsxZoXgsOsyu6qqUU9seZivNU=;
 	h=From:To:Cc:In-Reply-To:References:Date:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gLwEKwp3R2Y9pB2jRIfbjrH4GgyILlK6TcT8apZzwo1S8EFWJg/XjgnmvRO72c8wJ
-	 Ncw1oHUTUHZ/slkFe4Fy28r0TChTrDXragtdZqBy5IWmMzeY37e0bBgUL0+6foPQ5T
-	 X9zoyrMJu0xcGqs95peJLlz4yzAUZmDVie7A75owEsn2igDnhzo1O9kax4YqJBUkHt
-	 ++CtIeGMY6jtbwSIjnf15HmmP7I7hdsJQTzQOa8hXIE1wTpamMGkko3GAlOlcqH7wD
-	 rVHCyKaYGxslDTHXaKlOUCR3jKnZGVeAGeZmsD/NdDigU7fKjutaJH+ellnsRXplxA
-	 GUcWNT87IUJ+w==
+	b=P8NEqV0DJm3LPR9b/OQ1rSEWbYLuUWC37M8riHBjTkV5zsjULCw9OwqrdU+xNvO9q
+	 ++MKPjUY0HlKqqV6j3sRfbsbd10GA64Xs4Y0RgxrLo9a4LwOVu2tAC0EjDnyg9tTSJ
+	 sGAtILhkrGpCX0n5XSAxLKOxwYTex0AvJR+rIKQ6aGvLsG9B5kRc1d246jW5hu8NPy
+	 k2F7N+1dLd4kG65kHac22A3PNxehNORWdoOnTTe3uaSmuykYeEMHgVdvgTZLxNg+++
+	 fVqTWccZ2fkqseAYOxsz90ZVRpgzt4SH73E6uOGWFMc6lSz/vwqhX4DAe8iqw/exGI
+	 5sdj6m31d1KIA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4539F40EA1;
-	Wed, 16 Dec 2026 10:04:18 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 6598A2FB
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:04:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B913D40EA1;
+	Wed, 16 Dec 2026 10:05:06 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9A9B3762
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:05:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6314140EA1
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:04:16 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 80FDD82103
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:05:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XY9jkdxuVv9O for <buildroot@buildroot.org>;
- Wed, 16 Dec 2026 10:04:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9F4F740C71
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XG-CPL3V8WNc for <buildroot@buildroot.org>;
+ Wed, 16 Dec 2026 10:05:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EF3FA81201
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=34.202.193.197
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=34.202.193.197;
  helo=sendmail.purelymail.com; envelope-from=peter@korsgaard.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=purelymail.com header.i=@purelymail.com
- header.a=rsa-sha256 header.s=purelymail2 header.b=io8RriLY
+ header.a=rsa-sha256 header.s=purelymail2 header.b=U+w9Wh4b
 Received: from sendmail.purelymail.com (sendmail.purelymail.com
  [34.202.193.197])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 9F4F740C71
- for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:04:15 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id EF3FA81201
+ for <buildroot@buildroot.org>; Wed, 16 Dec 2026 10:05:02 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=io8RriLYNzN18asD41Pz26oegODb9K5XvJ5/D0OXyJuFZvdc5WSy38J+BGr3hHE/yHtMfaAI6A46UgJCoXpfOJ7SraGUGRtw3EehMOLilrZGZa7X3DReOB5eYFVULDibSZo6u9vP2amF2f7OSzen/XDNPVy29q+DFMSzFAsCX5QcHZoRUlaxjJxhjyWblWcCnfFKBy+1SO6B/YUFaBptlmW09W4+xZBd3y6SO7qmtcepLMZqdJFHyIQ4UjRMj7+41ak9fvPBdvu4MfyrzNPjnfeYNFdlWoZVAKMmi/6Lu7MZkvPWumJgyDjgF4+Z5w8aJIZ+9EALJC+xzRvQhpzO/g==;
+ b=U+w9Wh4bJLxLUKVysyzP+0xA9pJ702O6ahiE87mvHH4CUyq98EEuFEuAS+wy5xZfVgwEm1n8eqQ4pI+NoTSN/e4JIwinvq7rxncV5iwz0ZTWBRB5I6VRlXgYBIh3jwtjNM5WVtDl1m8k69VtQxo4XTvLOlzwuURFas/IfqhXGhPq/nc2Di33hnBefv8pj07za493AFamJ6wLid/DLkAoij7dKeYTtX5QKffW3nXWUXs9lruG0Lw3Q3nDBF/A2EIw0sIRWaJwJ6PVJ1jVZhHiaMUZL3XZoTRoFpxVtr6gr98setvJYXzoV7QIGZZlXQ/ozBZSWctDarrN7sP2awds4A==;
  s=purelymail2; d=purelymail.com; v=1;
- bh=sHlxeDmmICz3dDLMkT9eqvijF5XOHKB9Ggt59rU7R20=;
+ bh=xf5oq3sabgeRWvPV4Mp8DrCkweYKvshRsfTY8OYAm3o=;
  h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID; 
 Feedback-ID: 21632:4007:null:purelymail
 X-Pm-Original-To: buildroot@buildroot.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1699020321; 
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1261245161; 
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Wed, 16 Dec 2026 10:04:09 +0000 (UTC)
+ Wed, 16 Dec 2026 10:04:51 +0000 (UTC)
 Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
- (envelope-from <peter@korsgaard.com>) id 1xdlrj-00000008aWd-38Rm;
- Wed, 16 Dec 2026 11:04:07 +0100
+ (envelope-from <peter@korsgaard.com>) id 1xdlsQ-00000008aXp-3mzf;
+ Wed, 16 Dec 2026 11:04:50 +0100
 From: Peter Korsgaard <peter@korsgaard.com>
-To: Neal Frager <neal.frager@amd.com>
-Cc: <buildroot@buildroot.org>,  <arnout@rnout.be>,
- <luca.ceresoli@bootlin.com>,  <thomas.petazzoni@bootlin.com>,
- <michal.simek@amd.com>,  <ju.o@free.fr>,  <brandon.maier@collins.com>,
- <romain.naour@smile.fr>,  <romain.naour@gmail.com>,
- <ibai.erkiaga-elorza@amd.com>
-In-Reply-To: <20261215092107.1194159-2-neal.frager@amd.com> (Neal Frager's
- message of "Tue, 15 Dec 2026 09:21:06 +0000")
-References: <20261215092107.1194159-1-neal.frager@amd.com>
- <20261215092107.1194159-2-neal.frager@amd.com>
-Date: Wed, 16 Dec 2026 11:04:07 +0100
-Message-ID: <87h5gdpmnc.fsf@dell.be.48ers.dk>
+To: Andreas Ziegler <br025@umbiko.net>
+Cc: buildroot@buildroot.org
+In-Reply-To: <20261216035653.1619-1-br025@umbiko.net> (Andreas Ziegler's
+ message of "Wed, 16 Dec 2026 04:56:51 +0100")
+References: <20261216035653.1619-1-br025@umbiko.net>
+Date: Wed, 16 Dec 2026 11:04:50 +0100
+Message-ID: <87cxr1pmm5.fsf@dell.be.48ers.dk>
 User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH v2 2/3] configs/versal2_vek385_defconfig:
- add xilinx-scmi-server package
+Subject: Re: [Buildroot] [PATCH 1/1] package/mpd: update to version 0.25.2
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,19 +120,34 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->>>>> "Neal" == Neal Frager <neal.frager@amd.com> writes:
+>>>>> "Andreas" == Andreas Ziegler <br025@umbiko.net> writes:
 
- > Add xilinx-scmi-server package to the versal2_vek385_defconfig.
+ > Contains a major version change plus two bugfix releases. With the major
+ > version update, a few API changes were introduced:
 
-I have extended the commit message to explain a bit why this is done and
-committed, thanks.
+ >   switch to C++23 standard -> required compiler version unchanged
+ >   require Meson 1.2 -> available from 07/2023,
+ > 	commit d06e610 ("package/meson: bump to version 1.2.0")
+
+ >   changes in protocol -> this is backwards compatible
+ >   mms[ht] streaming support (libmms) removed
+ >   DSD1024 support added
+ >   changes in configuration (max_command_list_size)
+ >   changes in database -> requires rescan
+
+ > Change log:
+ >   https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.25.2/NEWS
+
+ > Signed-off-by: Andreas Ziegler <br025@umbiko.net>
+
+Committed, thanks.
 
 -- 
 Bye, Peter Korsgaard
