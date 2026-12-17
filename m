@@ -1,141 +1,147 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF157606A323
-	for <buildroot@archiver.kernel.org>; Thu, 17 Dec 2026 13:21:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F43606A323
+	for <buildroot@archiver.kernel.org>; Thu, 17 Dec 2026 13:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Tjvg7lpS;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bU7Amzim
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=osmo26/o;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WcuSb8kb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E42FC821F3;
-	Thu, 17 Dec 2026 13:21:28 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7EFF641071;
+	Thu, 17 Dec 2026 13:21:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BAOLRzrCzrpG; Thu, 17 Dec 2026 13:21:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E21C68214E
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797513687;
-	b=F8MmKcM9BCBYUCjY8poW/aZd01L5gReTwSDB6ae+MN55WYj0Te0uYohIH3earAsP8nJd
-	 eG0AyUK3LQRvpq/VRhNbJYlEJYi0ux9PZI+rILYK664g/1pxGQYoZG5TsdZcLdCoSLRRL
-	 3q3mTGz117X7XXlbqTGGX6hXdlKoOuBUrnT1boVPi5oge7Ca+ft6czqsbngSqBRhRi0NH
-	 k0RuPBs6qJ89dlDkRhAG1P9sBqjXbaEpT6UBvuifOKhvGNDnOPl9PuIm0nQzdxyg3faHY
-	 xcgqQV6ELMrtxKbx8gulivBf3rpZVVvz4dybcyzuUUhA21promgx6EHA/40y6MbUqUg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JbYNpz94anca; Thu, 17 Dec 2026 13:21:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 43F33410A2
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797513688;
+	b=gsUj1rgrwO8ZS02ZURVja0tT5ktrngoAliRBBKlczcgWesol08tdNPYW/zG77TNB+plO
+	 XYpmr1eJCcxVIf2pRxOuhup5Q6R5x2RxRkWIiWjnFyLQbNExc64Ku5XRd7mqozsnGUa2z
+	 S9iLVLllkqfX5zuW1dSsi6tycnaKpMEuqtLXzfvdqHYLTMc3m6LHRXOiN+0WFqBUpOGxf
+	 5ByWGIWmgML0Rssb9n06wSoRcsKgH3/J6SSVDOgdpYO2aSGa6lxrsieBLneAkXempW0ZL
+	 haMceOwgmyQG94wr+igcKJo3C0yWbJyVhnRdLuhX77p/XzClLLTQ9rLzAh5RbyF/iCQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797513687;
+	c=relaxed/relaxed; t=1797513688;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=mMmJE/x8N/ffldY/06iM1ji7Eq984gWqO5wTBAOUPXg=;
-	b=DA6KOB9c59TRdO10yP0j+A9DClR13VwIaDwP4nsc02f1z3S+79cpGUn7xLmzV8IbGbWm
-	 X14Ifflcs+FWJF45DTmwtJGX5eFiVyifc8eJME9F1cxJsg4auZIsP7D/PCPc+EtDWgYtX
-	 wqf1ymOv0cKJGlJMjaNm7/QA9g9+qAA6sbU74ZMBLJFVizyhmcI6xJEaT7hqFrXqvM/qD
-	 euFCIWmQ+vHodHynb8skQG8yJgOBrUr9HtUjwYrdQ50+Hcxkw0R11e+dmytVMavwQCOJS
-	 +zSnjLtoWkYI4zXtFL7yhOYSwU3WfraYLTyE3fPmU3wU9IzTbKKjYOuhSSouE/0De2A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=NlPKOjKTJHMceBawlR5vbogsxtZJ/YbKF6nzONGbmDY=;
+	b=WQTCQ28jVfsJikQPfb2P4FoKrcVoKFS+EuF96Qm0RTMAxY2jE3U9srOwk5bPNyeehZnW
+	 qsLBJD4bAlGxuJxAGWtUUaL+yZ0MmiZdX5swcN8FXd+SaHJ/uFlZVTaXav3qc6IfQv8Ms
+	 tpDqBQK+v/s1t6PCmBMY+nh1CzvzXrSCHqChMwghm0KqJ/fqaE9zz8zAZwu2ACLTgAvD3
+	 czGeovQiJze4ghZqRgiQO6b3/MuUA6su6irGsD8iCg9YrbWVxRixA3UnXH6WY8BmgAbjv
+	 IZilUXl8S5ywyloGk5hfCuSL8HHDA/xmjoR/20Zv2lMIPLpKfTodlc5rJJCdHNASw+g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797513687;
-	bh=mMmJE/x8N/ffldY/06iM1ji7Eq984gWqO5wTBAOUPXg=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=Tjvg7lpSShM8Ngq2g1QNh0MeJ/9I3cVDTnkCEdchKq/QTDpqtj0G5K3n54Dw6GqdG
-	 ELjoFKXEoAlrXYgFWsmMv4b4h30E9kuVfGmmNRtZdNcbSN4dcC7APTNu1T6kOc20G4
-	 /xPivvDil4xJMqC9ujBqG5WabOggYd5kn1KLgysIOWpfor2RubmkPMIVTox+ii1cyT
-	 CDxHQp34LqnHIHSs1BQnRZNfLL3SrldyHwr3nTFTGOZkV+i0ltnLPtWwMmAaA4/N2k
-	 OBJ3k4wmHQiHCabCrch8/s16gULVGMHEGJpYrhcLLph7m0//WvFxxKVZyCdObHhr8b
-	 bM7mbiYXoeXhw==
+	s=default; t=1797513688;
+	bh=NlPKOjKTJHMceBawlR5vbogsxtZJ/YbKF6nzONGbmDY=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=osmo26/odn/azBmCn2YRqE10n3lg7onAxYQo5NakxNYRTI49XdQdErs5BOYsGUTYO
+	 sn1g/+zmuXHN9VM/CpZF8qrewYMEJ9FylOvB6l+nTXS6z0sbTL3Dx/6ZL9gmrbi+vY
+	 wGMLzJtiStMlVLy8rZpMYGmuGTtOB54paZAOQbJC5+nPdveT2OIkv/d3HvMAZf+aFt
+	 c4S5VaA5KFY3OnTcmHldyzvnISzpGs6p1U/ECVSByyQvnKg2s9PHtcAUoCA/Mb+nmI
+	 D5rE9aAFAMljySgtH+Ox97maoPhZqWGek27/LfZJusiPf7NmlYXi+i2S+68A+Q0i/L
+	 9uPze4rw5qVhw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E21C68214E;
-	Thu, 17 Dec 2026 13:21:26 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 18F0E105
+	by smtp4.osuosl.org (Postfix) with ESMTP id 43F33410A2;
+	Thu, 17 Dec 2026 13:21:28 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A080C105
  for <buildroot@buildroot.org>; Thu, 17 Dec 2026 13:21:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0794E4106A
+ by smtp3.osuosl.org (Postfix) with ESMTP id 926F760F33
  for <buildroot@buildroot.org>; Thu, 17 Dec 2026 13:21:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yXAxeWFbsaHM for <buildroot@buildroot.org>;
- Thu, 17 Dec 2026 13:21:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BB4FD41056
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::436"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nQ59Z7SMCKza for <buildroot@buildroot.org>;
+ Thu, 17 Dec 2026 13:21:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7EF4260AE3
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::334"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com;
+ client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=bU7Amzim
-Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com
- [IPv6:2a00:1450:4864:20::436])
- by smtp4.osuosl.org (Postfix) with ESMTPS id BB4FD41056
- for <buildroot@buildroot.org>; Thu, 17 Dec 2026 13:21:22 +0000 (UTC)
-Received: by mail-wr1-x436.google.com with SMTP id
- ffacd0b85a97d-4acb44dcd7bso562293f8f.0
- for <buildroot@buildroot.org>; Thu, 17 Dec 2026 05:21:22 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=WcuSb8kb
+Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
+ [IPv6:2a00:1450:4864:20::334])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 7EF4260AE3
+ for <buildroot@buildroot.org>; Thu, 17 Dec 2026 13:21:23 +0000 (UTC)
+Received: by mail-wm1-x334.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so7337215e9.2
+ for <buildroot@buildroot.org>; Thu, 17 Dec 2026 05:21:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797513680; x=1798118480; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=fADB6hBDbxt+A/JVAP0ovaZJzDG/lXTAPOD+Z7Chz6M=;
- b=bU7Amzim7MtCCr0G7V53bagKEmMIu0W6vN44vawEaDFEPxrkiEWobaHVnF8ocadXB8
- vlRma6TWftRNaMNgaixPXGJx71Q5RdA/JWrwHGid2PvDYWtUasRyxVoJsZrcu+1DC5LO
- SNq7nKzGWtNnZ2RMLiNtpDfBLv5KfylKr/re5J0jEGONkKXapIpFPnec6ah1W2nPbLGB
- Wu8MNsVsvOQrBBO3O5Obe4SSFhYQOGl1JU3LZWxE8mymEdU/oQ4IO+Rvq+pwgnueP88h
- ygwJ6EgXCmvDgoO59rdXWUfxphu6P1D2kb8fFsI1bxg/EVTqZBw2JaCKqcSy9o7NkjBe
- S4Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797513680; x=1798118480;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797513682; x=1798118482; darn=buildroot.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=fADB6hBDbxt+A/JVAP0ovaZJzDG/lXTAPOD+Z7Chz6M=;
- b=he4GcEmRJr152Zgfdj+uXMTPjYhGFSPJW52bT+/idkASF89HUqMPMa9CBPyejjxSHX
- reXi+KIAIkF2MGdXx1reVLXVv3wCRzAh5xdngo+kmou2v74pwrX1acyFaivgolZdvN5/
- dzwWpxiAvdUU/Wi7YSiFxWdFlNDikHyY2jK+bLawuLEuEt7DhPPXD8cQ6Wg8SLD86sgY
- ZHUWmC99feM/WAgHxQOKCF3b5lrD24IgnIumh6p8qI26EiTQ/cdr4dwEuUSGyF6pUZjy
- BHVIFSdGe5w+umvcLmD+fJRl9JKHN6vKBoQIXwHHA5xvchsqublU6Am6Uc8bxj7hJ0jd
- J4pw==
-X-Gm-Message-State: AB4q+uGnS5VF6v/A4rd2XKHRsusAI4YaEMbeph+ByHxZkMaD965XJVMw
- hdOZOIUs6l1Ur4/JPQfwhc5um88ECDZzvabffQP/NoYBzEMxFuHH11SOO//Shi1L
-X-Gm-Gg: AZFdTZeec5Irmf0BBNEL+YxDiFsRWiV70awaSOmAfOkkAM3wfisav7saZFZ2qX9kEQV
- LSmdckg+QqPAu6erTsS7FL8h1FAlrhfeBNM0FUC+nrCPCyJS+P8Cs9Lb3GUQtadUZdFlrUGZ42h
- HhhcRqVkbb3oIm9aMSG3p3cKM5w3Mehta58BFMx+N/SV7Tmti6kSq46zCHlS12+XoDtV2fuCyY1
- H4pBZRORN5kgXhSscsETi0Us/kXj2d4sS1xVOf4ceesqBKwrboxpIOkWUFciOFITGT7AoYPztNQ
- 9IyZgkHRWdrQBRdDAfxE0QkCtlpA5CJoLH7B1IQTpas2KINlv5jhjJEFu2sF/TUU2PdkSNUUySa
- sd/rIV5+v3qdY2B5iKdxXug6Ay/niObQfDiryE0xYa0SPKmEygT7nRh46pyYZRpuSfTQnphSd8J
- gTUmGyNmsrHmzq70QPMJANzx3iGkMz6ZJXKaUI5f/7W1MAzaaA4KGfIzlVSCsjB5BrxMcOj9DBb
- ij53msfA14T82kOMbVOJkfcYC5nVHOy4/Sd1xdhmnonpGGRIijc4JZ5bTSupVixwuICY8i68HoT
- DNPzgZewGBII1UhmrRhYELwpkZWqkBvBJOFGkh/FlLWGarpu6RQ7UgAmolLtuH9FOn/1dJ18
-X-Received: by 2002:a05:6000:4a05:b0:4ec:a2b6:3615 with SMTP id
- ffacd0b85a97d-4eca2b636c3mr1864113f8f.54.1797513680000; 
- Thu, 17 Dec 2026 05:21:20 -0800 (PST)
+ bh=zRjpLrz84LOO7CHBlplvANHVpGHeGbF9yBTl23uPXfA=;
+ b=WcuSb8kbCFBFHjeRQyTNgGzWiXC1yLSfx/rENAnu7xNCu54KyBdMFWX0PPljIiqMuJ
+ 7Glv/h383pY83cLKhsfryaddpsdljhN3DQ5Zqo+KbxslmyJM4RsoTFAmff15JW1gpqTB
+ k2ozF1f/V49hSJSBWy6eL/EW+7godq+xsUyetKeGw3paJ+lVMntoRdojwgduio8tkUUA
+ 8i9fAX0WRYAUL9FFRxTSYCkgyPdASNzxVojyny2tZdOGWxH/X89MwnIhJXCYxUf2J3AD
+ QpF/Blx5RauQIFuHSmlKe/qU+/hB7YTATXqBslbpyicIkeJm1PDj+ndvGAVqIlGRm16d
+ 9PCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797513682; x=1798118482;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=zRjpLrz84LOO7CHBlplvANHVpGHeGbF9yBTl23uPXfA=;
+ b=A2IElQjRdm0QgBhaLLaacm1xAF0C98r5ej0qneVF1i42nih/5lU+1h2U5hPzb1H0oM
+ oeV0lv+4R3wA+50E5cAOodrAsc+UfRJcEmNOYAFKzq2PiVnF+ICiLoFevRqtg8/DXnsN
+ ReRfqaYunbDDdjQXEbhZmk4FeOQG8qurdDAoJXAysozYzQEho5V7G4B+fqVbVvHPcZnT
+ 8t74PSTXP17NtglldzZJshnsHCALvKh+DokVwj7gIbUcrXJ75ofzfO9Jg6dTAdQww14q
+ QSQiq8yTmXK1HDmrsqlhCw4BqAuiScdD7WRLlA2D/0tpSFEGb10+Xxj4S2jPHu8a+sXA
+ ShgQ==
+X-Gm-Message-State: AB4q+uERa7hNlDbN8U9TKbxMt7HtukIBM1zhIH6+L0Y2c+EN430NfdhC
+ 9jk9QCOckJJBFRM/KrRfPGNEjoHQc0lmvRJBEkNybSjQOBiB2OTmLU1jrIwB7BDc
+X-Gm-Gg: AZFdTZfbrFyusoiLoKVNZszGSkfUZvjyNxka4/YXhjHBPpBqPAh5NfF3Hl8PwY1aSGO
+ f0Khc0AQVc8gwcchh1Gj97MwUhOE45dh6MQjVdGjQNkOyRUwwybryiKfQyiFCwfuhBSSlpO84QJ
+ izpfteEfETApKSafyzSn/AU0Yrc88wyQP3Q9pro6+OWGSyr6KYJxN39pr893OUb+fIepjl3nUUc
+ BtqPouj6AESjGL5nbMI4RkxgzkqV0z5JX9Nx/Vexa1iDTqvWFAloqrmob0Iat/heI5VqC8/f1XQ
+ 2rz5tFxp+0dR1zAG+gOq1Er8v9ni7OhBWMftedxG1ipVXDkjs3HbKwdAM8KKyDqOeCOdK+OL3yA
+ MG40p2iZL2Ol6fMsmBBKR6LxmIvG6vEi5Z+XUVDxC/DTm617TtCQjfBpU54G/7cP8Mf1nS2ZS11
+ 6nqkt0SNiHTnKi3IZYuebAm0647YhQxt0lnUC9rnXiY3glMPd+8HtWUavGUHo85NVpbd69kzMZs
+ JWU/YIhl164AI0UjZfS9r99zFeoKOAyRbSgl9blCk6aghPoxKH4epqMQppktnDVhF8h0EkUvBHb
+ Jyf9C++bmi6fLHme6+AQxkzbAJ6YLG7IpMAPJUgB+ncZjlI1gexPsvEV7mGHg8rQnMVpRDjTgvJ
+ PwQRsD9Uv1sw4zMGIMw==
+X-Received: by 2002:a05:600c:5544:b0:4bd:a21f:745b with SMTP id
+ 5b1f17b1804b1-4bda21f7565mr8003605e9.15.1797513681679; 
+ Thu, 17 Dec 2026 05:21:21 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c3283edsm11846446f8f.42.2026.12.17.05.21.19
+ ffacd0b85a97d-4ea5c3283edsm11846446f8f.42.2026.12.17.05.21.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 05:21:19 -0800 (PST)
+ Thu, 17 Dec 2026 05:21:21 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
 Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Date: Thu, 17 Dec 2026 14:21:16 +0100
-Message-ID: <20261217132118.3887587-1-angelo.compagnucci@gmail.com>
+Date: Thu, 17 Dec 2026 14:21:18 +0100
+Message-ID: <20261217132118.3887587-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217132118.3887587-1-angelo.compagnucci@gmail.com>
+References: <20261217132118.3887587-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 1/3] package/skeleton-init-common: add option
- to mount an overlayfs on /etc
+Subject: [Buildroot] [PATCH v2 3/3] support/testing: add runtime tests for
+ the /etc overlayfs
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,223 +157,188 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a read-only root filesystem, only /var can be made writable, and
-only with systemd. /etc cannot be mounted from /etc/fstab or from a
-systemd unit, as the init system already needs it when it starts.
+Test the /etc overlayfs with the busybox, sysvinit and systemd init
+systems, with a read-only ext4 root filesystem and a second ext4 disk
+as the persistent device: the original init runs as PID 1, /etc is an
+overlay whose changes are stored on the persistent device and survive
+a reboot, and the original /etc is exposed read-only. Also check that
+the system still boots, with a read-only /etc, without the persistent
+device.
 
-Add an option to mount an overlayfs on /etc, with its upper layer on a
-persistent device, for the busybox, sysvinit and systemd init systems,
-as done by the overlayfs-etc image feature of openembedded-core: the
-init program is moved to /usr/libexec/overlayfs-etc/init, keeping its
-name as busybox selects its applet from it, and a pre-init script,
-adapted from openembedded-core, is installed as /sbin/init. It mounts
-the persistent device, mounts the overlayfs on /etc, optionally exposes
-the original /etc read-only, and then starts the original init.
-
-This is done in skeleton-init-common, as the pre-init does not depend
-on the init system, and overlayfs support is enabled in the kernel with
-a package kernel config fixup, as done for the /var overlayfs.
-
-The persistent device must exist and be formatted, which is left to
-the integration. If it cannot be mounted, the system boots with the
-read-only /etc.
+The kernel configuration disables overlayfs, to check that the option
+enables it.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
 Changes v1 -> v2:
-- shorten the Config.in help: the details are in the manual
+- rebased on master (DEVELOPERS conflict)
 
- .../overlayfs-etc-preinit.sh                  | 39 ++++++++++++
- .../skeleton-init-common.mk                   | 63 +++++++++++++++++++
- system/Config.in                              | 52 +++++++++++++++
- 3 files changed, 154 insertions(+)
- create mode 100644 package/skeleton-init-common/overlayfs-etc-preinit.sh
+ DEVELOPERS                                    |   1 +
+ .../testing/tests/init/test_overlayfs_etc.py  | 128 ++++++++++++++++++
+ .../linux-no-overlayfs.fragment               |   2 +
+ 3 files changed, 131 insertions(+)
+ create mode 100644 support/testing/tests/init/test_overlayfs_etc.py
+ create mode 100644 support/testing/tests/init/test_overlayfs_etc/linux-no-overlayfs.fragment
 
-diff --git a/package/skeleton-init-common/overlayfs-etc-preinit.sh b/package/skeleton-init-common/overlayfs-etc-preinit.sh
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 26544d7bce..ff29b77f70 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -270,6 +270,7 @@ F:	package/sshguard/
+ F:	package/sunwait/
+ F:	package/sysdig/
+ F:	package/uthash/
++F:	support/testing/tests/init/test_overlayfs_etc.py
+ F:	support/testing/tests/package/test_qt6.py
+ F:	support/testing/tests/package/test_qt6/
+ 
+diff --git a/support/testing/tests/init/test_overlayfs_etc.py b/support/testing/tests/init/test_overlayfs_etc.py
 new file mode 100644
-index 0000000000..c97a2b5c14
+index 0000000000..7b258c8793
 --- /dev/null
-+++ b/package/skeleton-init-common/overlayfs-etc-preinit.sh
-@@ -0,0 +1,39 @@
-+#!/bin/sh
-+# BR2_ROOTFS_OVERLAYFS_ETC pre-init
-+#
-+# Mount an overlayfs on /etc, with its upper layer on a persistent
-+# device, before starting the init system, which already needs /etc.
-+#
-+# Adapted from overlayfs-etc-preinit.sh.in from openembedded-core.
++++ b/support/testing/tests/init/test_overlayfs_etc.py
+@@ -0,0 +1,128 @@
++import os
++import subprocess
 +
-+PATH=/sbin:/bin:/usr/sbin:/usr/bin
++import infra.basetest
 +
-+MOUNT_POINT="@MOUNT_POINT@"
-+OVERLAY_DIR="${MOUNT_POINT}/overlay-etc"
 +
-+echo "overlayfs-etc: mounting @DEVICE@ on ${MOUNT_POINT}"
++class InitSystemOverlayfsEtcBase(infra.basetest.BRTest):
++    # The kernel fragment disables overlayfs, to check that
++    # BR2_ROOTFS_OVERLAYFS_ETC enables it.
++    kern_frag = infra.filepath(
++        "tests/init/test_overlayfs_etc/linux-no-overlayfs.fragment")
++    config = \
++        f"""
++        BR2_aarch64=y
++        BR2_TOOLCHAIN_EXTERNAL=y
++        BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
++        # BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW is not set
++        BR2_ROOTFS_OVERLAYFS_ETC=y
++        BR2_ROOTFS_OVERLAYFS_ETC_DEVICE="/dev/vdb"
++        BR2_ROOTFS_OVERLAYFS_ETC_EXPOSE_LOWER=y
++        BR2_LINUX_KERNEL=y
++        BR2_LINUX_KERNEL_CUSTOM_VERSION=y
++        BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="6.18.60"
++        BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
++        BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="board/qemu/aarch64-virt/linux.config"
++        BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="{kern_frag}"
++        BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL=y
++        BR2_TARGET_ROOTFS_EXT2=y
++        BR2_TARGET_ROOTFS_EXT2_4=y
++        # BR2_TARGET_ROOTFS_TAR is not set
++        """
 +
-+mount -t proc proc /proc
-+mount -t sysfs sysfs /sys
++    def create_data_disk(self):
++        disk = os.path.join(self.builddir, "images", "data.ext4")
++        subprocess.check_call(
++            ["dd", "if=/dev/zero", f"of={disk}", "bs=1M", "count=32"],
++            stdout=self.emulator.logfile, stderr=self.emulator.logfile)
++        mkfs = os.path.join(self.builddir, "host", "sbin", "mkfs.ext4")
++        subprocess.check_call(
++            [mkfs, "-F", "-q", disk],
++            stdout=self.emulator.logfile, stderr=self.emulator.logfile)
++        return disk
 +
-+if mount -n -t "@FSTYPE@" -o "@MOUNT_OPTIONS@" "@DEVICE@" "${MOUNT_POINT}"; then
-+	mkdir -p "${OVERLAY_DIR}/upper" "${OVERLAY_DIR}/work"
++    def boot(self, data_disk):
++        rootfs = os.path.join(self.builddir, "images", "rootfs.ext2")
++        kernel = os.path.join(self.builddir, "images", "Image")
++        options = ["-M", "virt", "-cpu", "cortex-a57", "-m", "256M",
++                   "-drive", f"file={rootfs},if=virtio,format=raw"]
++        if data_disk:
++            options += ["-drive", f"file={data_disk},if=virtio,format=raw"]
++        self.emulator.boot(arch="aarch64",
++                           kernel=kernel,
++                           kernel_cmdline=["root=/dev/vda", "ro", "rootwait",
++                                           "console=ttyAMA0"],
++                           options=options)
++        self.emulator.login()
 +
-+	if @EXPOSE_LOWER@; then
-+		# Read-only access to the original /etc content
-+		mkdir -p "${OVERLAY_DIR}/lower"
-+		mount -n -o bind,ro /etc "${OVERLAY_DIR}/lower"
-+	fi
++    def check_common(self):
++        # The original init runs as PID 1, after the pre-init
++        self.assertRunOk("cmp /proc/1/exe /usr/libexec/overlayfs-etc/init")
++        # The root filesystem stays read-only
++        self.assertRunOk("grep -q '^/dev/root / ext4 ro' /proc/mounts")
++        self.assertRunNotOk("touch /usr/foo")
 +
-+	mount -n -t overlay \
-+		-o "lowerdir=/etc,upperdir=${OVERLAY_DIR}/upper,workdir=${OVERLAY_DIR}/work,index=off,xino=off,redirect_dir=off,metacopy=off" \
-+		overlay-etc /etc ||
-+		echo "overlayfs-etc: mounting the /etc overlay failed"
-+else
-+	echo "overlayfs-etc: mounting @DEVICE@ failed, /etc is not writable"
-+fi
++    def check_overlay(self):
++        disk = self.create_data_disk()
 +
-+umount /sys
-+umount /proc
++        self.boot(disk)
++        self.check_common()
 +
-+exec @INIT@ "$@"
-diff --git a/package/skeleton-init-common/skeleton-init-common.mk b/package/skeleton-init-common/skeleton-init-common.mk
-index 299f2643b4..ce9d7a8c1f 100644
---- a/package/skeleton-init-common/skeleton-init-common.mk
-+++ b/package/skeleton-init-common/skeleton-init-common.mk
-@@ -104,4 +104,67 @@ endif
- endif
- SKELETON_INIT_COMMON_TARGET_FINALIZE_HOOKS += SKELETON_INIT_COMMON_SET_BIN_SH
- 
-+ifeq ($(BR2_ROOTFS_OVERLAYFS_ETC),y)
-+SKELETON_INIT_COMMON_OVERLAYFS_ETC_DEVICE = $(call qstrip,$(BR2_ROOTFS_OVERLAYFS_ETC_DEVICE))
-+SKELETON_INIT_COMMON_OVERLAYFS_ETC_FSTYPE = $(call qstrip,$(BR2_ROOTFS_OVERLAYFS_ETC_FSTYPE))
-+SKELETON_INIT_COMMON_OVERLAYFS_ETC_MOUNT_OPTIONS = $(call qstrip,$(BR2_ROOTFS_OVERLAYFS_ETC_MOUNT_OPTIONS))
-+SKELETON_INIT_COMMON_OVERLAYFS_ETC_MOUNT_POINT = $(call qstrip,$(BR2_ROOTFS_OVERLAYFS_ETC_MOUNT_POINT))
++        # /etc is an overlay with its upper on the persistent device
++        self.assertRunOk("grep -q '^overlay-etc /etc overlay ' /proc/mounts")
++        self.assertRunOk("grep -q '^/dev/vdb /data ext4 ' /proc/mounts")
 +
-+ifeq ($(BR_BUILDING)$(BR2_ROOTFS_OVERLAYFS_ETC_DEVICE),y"")
-+$(error BR2_ROOTFS_OVERLAYFS_ETC_DEVICE can't be empty)
-+endif
++        self.assertRunOk("echo foobar >/etc/br-test")
++        self.assertRunOk("test -e /data/overlay-etc/upper/br-test")
 +
-+ifeq ($(BR_BUILDING)$(BR2_ROOTFS_OVERLAYFS_ETC_FSTYPE),y"")
-+$(error BR2_ROOTFS_OVERLAYFS_ETC_FSTYPE can't be empty)
-+endif
++        # The original /etc is exposed read-only
++        self.assertRunOk("cmp /data/overlay-etc/lower/passwd /etc/passwd")
++        self.assertRunNotOk("test -e /data/overlay-etc/lower/br-test")
++        self.assertRunNotOk("touch /data/overlay-etc/lower/foo")
 +
-+ifeq ($(BR_BUILDING)$(BR2_ROOTFS_OVERLAYFS_ETC_MOUNT_POINT),y"")
-+$(error BR2_ROOTFS_OVERLAYFS_ETC_MOUNT_POINT can't be empty)
-+endif
++        # The changes persist across boots
++        self.assertRunOk("sync")
++        self.emulator.stop()
++        self.boot(disk)
++        out, exit_code = self.emulator.run("cat /etc/br-test")
++        self.assertEqual(exit_code, 0)
++        self.assertEqual(out[0], "foobar")
 +
-+define SKELETON_INIT_COMMON_LINUX_CONFIG_FIXUPS
-+	$(call KCONFIG_ENABLE_OPT,CONFIG_OVERLAY_FS)
-+endef
 +
-+# /sbin/init is replaced by a pre-init mounting the /etc overlay, which
-+# then starts the original init, moved to $(SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT).
-+# The original init keeps the "init" name, as busybox selects its applet
-+# from it. A relative symlink is turned into an absolute one, so that it
-+# still points to the same file from its new location. The original
-+# init is only moved when /sbin/init is not the pre-init yet, so that
-+# this hook can run again on rebuilds.
-+SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT = /usr/libexec/overlayfs-etc/init
++class TestInitSystemOverlayfsEtcBusybox(InitSystemOverlayfsEtcBase):
++    config = InitSystemOverlayfsEtcBase.config
 +
-+define SKELETON_INIT_COMMON_OVERLAYFS_ETC
-+	mkdir -p $(TARGET_DIR)$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_MOUNT_POINT)
-+	if ! grep -qs '^# BR2_ROOTFS_OVERLAYFS_ETC pre-init$$' $(TARGET_DIR)/sbin/init; then \
-+		mkdir -p $(dir $(TARGET_DIR)$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT)); \
-+		rm -f $(TARGET_DIR)$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT); \
-+		if [ -L $(TARGET_DIR)/sbin/init ]; then \
-+			target="$$(readlink $(TARGET_DIR)/sbin/init)"; \
-+			case "$${target}" in \
-+			/*) ;; \
-+			../*) target="/$${target#../}" ;; \
-+			*) target="/sbin/$${target}" ;; \
-+			esac; \
-+			ln -s "$${target}" $(TARGET_DIR)$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT); \
-+			rm -f $(TARGET_DIR)/sbin/init; \
-+		else \
-+			mv $(TARGET_DIR)/sbin/init $(TARGET_DIR)$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT); \
-+		fi; \
-+	fi
-+	rm -f $(TARGET_DIR)/sbin/init
-+	sed -e 's|@DEVICE@|$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_DEVICE)|g' \
-+		-e 's|@FSTYPE@|$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_FSTYPE)|g' \
-+		-e 's|@MOUNT_OPTIONS@|$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_MOUNT_OPTIONS)|g' \
-+		-e 's|@MOUNT_POINT@|$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_MOUNT_POINT)|g' \
-+		-e 's|@INIT@|$(SKELETON_INIT_COMMON_OVERLAYFS_ETC_INIT)|g' \
-+		-e 's|@EXPOSE_LOWER@|$(if $(BR2_ROOTFS_OVERLAYFS_ETC_EXPOSE_LOWER),true,false)|g' \
-+		$(SKELETON_INIT_COMMON_PKGDIR)/overlayfs-etc-preinit.sh \
-+		> $(TARGET_DIR)/sbin/init
-+	chmod 0755 $(TARGET_DIR)/sbin/init
-+endef
-+SKELETON_INIT_COMMON_TARGET_FINALIZE_HOOKS += SKELETON_INIT_COMMON_OVERLAYFS_ETC
-+endif
++    def test_run(self):
++        self.check_overlay()
 +
- $(eval $(generic-package))
-diff --git a/system/Config.in b/system/Config.in
-index 05095cd3f9..fd7638a431 100644
---- a/system/Config.in
-+++ b/system/Config.in
-@@ -514,6 +514,58 @@ config BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW
- 	  remain read-only.
- 	  If unsure, say Y.
- 
-+config BR2_ROOTFS_OVERLAYFS_ETC
-+	bool "mount an overlayfs on /etc"
-+	depends on !BR2_TARGET_GENERIC_REMOUNT_ROOTFS_RW
-+	depends on BR2_ROOTFS_SKELETON_DEFAULT
-+	depends on BR2_INIT_BUSYBOX || BR2_INIT_SYSV || BR2_INIT_SYSTEMD
-+	help
-+	  Make /etc writable on a read-only root filesystem, with an
-+	  overlayfs whose upper layer is on a persistent device.
 +
-+	  /sbin/init is replaced by a script which mounts the overlay,
-+	  then starts the original init. The persistent device must
-+	  exist and be formatted.
++class TestInitSystemOverlayfsEtcSysv(InitSystemOverlayfsEtcBase):
++    config = InitSystemOverlayfsEtcBase.config + \
++        """
++        BR2_INIT_SYSV=y
++        """
 +
-+	  See "Writable /etc on a read-only root filesystem" in the
-+	  manual.
++    def test_run(self):
++        self.check_overlay()
 +
-+if BR2_ROOTFS_OVERLAYFS_ETC
 +
-+config BR2_ROOTFS_OVERLAYFS_ETC_DEVICE
-+	string "persistent device"
-+	help
-+	  The device holding the upper layer of the /etc overlay, for
-+	  example /dev/mmcblk0p3 or ubi0:data.
++class TestInitSystemOverlayfsEtcSystemd(InitSystemOverlayfsEtcBase):
++    config = InitSystemOverlayfsEtcBase.config + \
++        """
++        BR2_INIT_SYSTEMD=y
++        """
 +
-+config BR2_ROOTFS_OVERLAYFS_ETC_FSTYPE
-+	string "persistent device filesystem type"
-+	default "ext4"
-+	help
-+	  The filesystem type of the persistent device, for example
-+	  ext4 or ubifs.
++    def test_run(self):
++        self.check_overlay()
 +
-+config BR2_ROOTFS_OVERLAYFS_ETC_MOUNT_OPTIONS
-+	string "persistent device mount options"
-+	default "defaults"
-+	help
-+	  The options used to mount the persistent device.
 +
-+config BR2_ROOTFS_OVERLAYFS_ETC_MOUNT_POINT
-+	string "persistent device mount point"
-+	default "/data"
-+	help
-+	  Where the persistent device is mounted. The directory is
-+	  created in the root filesystem.
++class TestInitSystemOverlayfsEtcNoDevice(InitSystemOverlayfsEtcBase):
++    config = InitSystemOverlayfsEtcBase.config
 +
-+config BR2_ROOTFS_OVERLAYFS_ETC_EXPOSE_LOWER
-+	bool "expose the original /etc"
-+	help
-+	  Bind mount the original /etc content read-only on
-+	  <mount point>/overlay-etc/lower.
-+
-+endif
-+
- config BR2_SYSTEM_DHCP
- 	string "Network interface to configure through DHCP"
- 	default ""
++    def test_run(self):
++        # Without the persistent device, the system still boots, with
++        # the read-only /etc
++        self.boot(None)
++        self.check_common()
++        self.assertRunNotOk("grep -q ' /etc overlay ' /proc/mounts")
++        self.assertRunNotOk("touch /etc/foo")
+diff --git a/support/testing/tests/init/test_overlayfs_etc/linux-no-overlayfs.fragment b/support/testing/tests/init/test_overlayfs_etc/linux-no-overlayfs.fragment
+new file mode 100644
+index 0000000000..f59e353141
+--- /dev/null
++++ b/support/testing/tests/init/test_overlayfs_etc/linux-no-overlayfs.fragment
+@@ -0,0 +1,2 @@
++# Disabled here, to check that BR2_ROOTFS_OVERLAYFS_ETC enables it
++# CONFIG_OVERLAY_FS is not set
 -- 
 2.53.0
 
