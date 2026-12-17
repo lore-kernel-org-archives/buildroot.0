@@ -1,110 +1,95 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C631606A31D
-	for <buildroot@archiver.kernel.org>; Thu, 17 Dec 2026 15:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B855606A31D
+	for <buildroot@archiver.kernel.org>; Thu, 17 Dec 2026 15:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=igyi4A/S;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=TgWcRfCs
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dZmut0cS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1189241138;
-	Thu, 17 Dec 2026 15:33:07 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8jptsBCpIAn3; Thu, 17 Dec 2026 15:33:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C8C0441100
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797521584;
-	b=tTWJYW3J+QFqZ9gyEhdQErPqayhJA8c5XuMvTTsjSjZSLtxqMxxSfbF6KL/4pCVwCPI8
-	 dXtZya3KY4JbNLyFf0634x+Vjn4iNC06yMenwKzy6obSULnp/PHiIVhUzTKi+5VN7V/pu
-	 hZyrQrL2U0W2KZYOMdw6v9S3hfvIAbvzVElEAGrLzJ+YAbkD33qMhFEwdj9C7r7sLYeio
-	 LaP7oAwQBTxRnManA2n0enQx9Dave/mR/yISh06Fi0Z9D31Lrku5sqiITsZZ55tLDWoTm
-	 TqiKACf/193EOCRQ//4cA3hnRE8M1P4sc9K52r2piGZbhCP6wqvoGnpyOvXaPr5/XNw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797521584;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=VllC9N9e1B39+E4sm+UXb1J5BJmt7455sEM7cNRT5HI=;
-	b=lmyntvIkbdvWJOwLyR6/70wExOs62w7geIvvJy3pFeldcIPGXid2AsGMB/d2MRr1sWX/
-	 oi3d7kpc3/TZFvW8cVsmvbVoKOHy83B4xo945CkUp2Zt1CWTfBWrheOVnjy6+xRuykAfq
-	 rPKM/OesoVFzUfvUIMxzXv+2PkoBBIsqGCjIPshtZlZrbNjiWYMMIDUiWAhLK8MtcYkUe
-	 LtlGHSlCIsp4OA5XUkP/K8U76SJpLpiUON5KxM1ReOin7LEGIv9GT5rdRXFEVZVEdTLRj
-	 be8/Aeq6o42b+d5pGJwgaz3Tl2kP/Kv62SGKvIgKJz+/Z17FwzYqfAHNjodrcgV5qng==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797521584;
-	bh=VllC9N9e1B39+E4sm+UXb1J5BJmt7455sEM7cNRT5HI=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=igyi4A/S97f99x8I/x6n7TVsObs6UUWhJAbYanEI+DCFUrnKnpat07mL7xjfpl/Tu
-	 iOfftXPQW4gRhFqGOC1/k9dgWWFF8kpQXtgQQ+8qCxMCJgulJWx0ZBgEDXxof/CU1i
-	 nsTk3A+lmCO7rIrkzq2lxp92qr/JWjuMwQmtOt0WJVUWvO1RVYcAlbDgJZ4MVUEag0
-	 oDi/HJd3aGtxgj5erGgBwbRqYBSICVktIwpnyqgl74Bc/L0wFYm6ZoXi7F1MtvTKjz
-	 NaSpH1Tp5JLNgihMCzDrB2egQ8Iy13AqY+GWiKB5tcIcI6Ju+oDsOLGRS4t0xqPi4c
-	 6cCh3KKpTnSeQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C8C0441100;
-	Thu, 17 Dec 2026 15:33:04 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 3D4B2D3
- for <buildroot@buildroot.org>; Thu, 17 Dec 2026 15:33:01 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 2F09681F1D
- for <buildroot@buildroot.org>; Thu, 17 Dec 2026 15:33:01 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4462F8219A;
+	Thu, 17 Dec 2026 15:54:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TmgOeiTGg7Ql for <buildroot@buildroot.org>;
- Thu, 17 Dec 2026 15:32:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3F5FD81F03
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.101
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
- helo=smtpcmd02101.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=TgWcRfCs
-Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 3F5FD81F03
- for <buildroot@buildroot.org>; Thu, 17 Dec 2026 15:32:56 +0000 (UTC)
-Received: from localhost.localdomain ([87.6.138.161])
- by Aruba SMTP with ESMTPSA
- id eDTSxZygd7fl5eDTSxoFwE; Thu, 17 Dec 2026 16:32:54 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797521574; bh=YbYqiUs51j791WIIa9s8r7eeMQ3BzJoiypAKS+bYa1I=;
- h=From:To:Subject:Date:MIME-Version;
- b=TgWcRfCsmBMC0GMYvG+aC1un9+MTdoXOGdQcJgRJ08tFRVv8p7nEYFp36nFCUZWzL
- DQIikufxAMY+SWL651SSMVo9M2UaWEDjGcHFjrn3hGLJnaiiD63ZJ8neVr9fCyTOZR
- mNpYLsP3gmQwf2LrevAeHWcEm02c34Fhjqu4n3DGRYMN9bTNzPvjsaTtgwyXKIld4D
- pIvAwp33D6wmJUGvhBrdupNKY5p/Udp7YxhaYIO30EzAL0RFmaNhfYDdNSeKGbN/ED
- MJuk7M2M7pLZDNnnKgqEj6eMOvOb2vYF0QBD+OPVGk8YtOLXsnIkDGUMQC9RqtIcSa
- MmxmfoxLtLeTw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: buildroot@buildroot.org
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Thu, 17 Dec 2026 16:32:53 +0100
-Message-ID: <20261217153253.1868125-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+ id 2VK0IJtTOhAV; Thu, 17 Dec 2026 15:54:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5E6CB82154
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797522887;
+	b=nXqWdFUMIDfT2q4miP+Qy7OmLFwJ7/QKWs3ALRujWfAy/P10TvrtXMsRdmp92lwi7w3b
+	 oHH60Va/zZ4TRNE+2TKN+WjWEaa1aXYn9zZW7jhWRUopcz+dORxGu2ivZLZYLZeklKPfG
+	 IHEZF1C6U6xiKqhn9+r9s+MISDaT4u+ffAxuhtMe5HB3EiuaVNEW9DnL4qeGgP4cq9FK/
+	 JsZRmTVjA2UUMI5PW9REyv7w8SznkaeX3tigekBkbmuFb7GySQt8eQU8gaWypVETpWBBL
+	 ts/XqjW7k6YM/nO2ieIV9JRP0CqdkpI9tllQeuPXEI28qOil6UcR9KYobH1NarCVVhw==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797522887;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:To:References:
+	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=pIufyXHPVmCzoY0kTfB9dVjdgdzfLxTV1lkRaKZqQ4w=;
+	b=kOq8prjrEl8VEmCkvXH1xS9+vNGwm+Tj7UiGtnPdwSQ+7o0AZuRMTnY+6vu7SYGxSqLz
+	 oqz2AhbNCvE0FUEw/7af77ld/qdOqKNXVDAPbwNiHe7lxL7upUQ1EhOUVuhCgZ5HcKa4x
+	 pxIonQive4sqC/nNOG4ryB6iQSAk71JfhdXgQShmzSl3tmgfbTJpCg4stG76ZQJI03Y9i
+	 Sbn7aMc2DZrhzkFEVhPaiAlHllRDbkb481B4km8hLERkQQm7iMmGPkDGkWArgpy789NL+
+	 OlvpV831gbaIgMnIDh0dhD2Aherz57C5hwUsug8Kyj+GW1am99zJLOGUCZg7oBk4LRg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1797522887;
+	bh=pIufyXHPVmCzoY0kTfB9dVjdgdzfLxTV1lkRaKZqQ4w=;
+	h=Date:To:References:In-Reply-To:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
+	 From;
+	b=dZmut0cS93t9AI5lS9xJCqoIqQmPolHBlfdsNIqj1BhtjLxcnpuLqsh2d/gxV0elz
+	 LSarjfl1L7nGZR5V6+Xy+4utPwSu5ii9pwJW8wdR0TsLvb/TD1/xaMd5santtSAJfn
+	 PraTR77A5I+dwty99U7dMhFSdNtFkuV2qZ9EO2YFquV6XHnlW+ukGXoHVfJ3cb4hDf
+	 H6cchEhubcCvNi5EoLvEyK1m40+kxMx8A/AwP7grhjlNys1yMhGbX5Seg1VwWQhtD1
+	 ILL0FvpObRdLeneVDueHNf01YTvy5YUhGjjrngQoc4AfrUhE9ETY5uMxHIwp4oLX2+
+	 TdTO4llNXrPig==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5E6CB82154;
+	Thu, 17 Dec 2026 15:54:47 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1EA49D3
+ for <buildroot@buildroot.org>; Thu, 17 Dec 2026 15:54:45 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 108B982154
+ for <buildroot@buildroot.org>; Thu, 17 Dec 2026 15:54:45 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 73WQbHVmRJ5C for <buildroot@buildroot.org>;
+ Thu, 17 Dec 2026 15:54:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 307118214E
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=ehristev@kernel.org; receiver=<UNKNOWN> 
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 307118214E
+ for <buildroot@buildroot.org>; Thu, 17 Dec 2026 15:54:41 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A8928414BE;
+ Thu, 17 Dec 2026 15:54:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8651F000D9;
+ Thu, 17 Dec 2026 15:54:39 +0000 (UTC)
+Message-ID: <23a1fd3c-f176-46e3-a6f7-1e10ccffaa41@kernel.org>
+Date: Thu, 17 Dec 2026 17:54:29 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfMCim4Zn0WyriW5shVq+BGdB4Q13+Ge8d3bR8pptK60kkruIcbjVSTdWrmiuE21raSg2iamONCov8oiC04B9W9+S1tu9/ANz160bHziXY46op4qmEwNO
- kJCYi3r4YG+cD2rTl7x1Blm1oafNNGJHPHkEhJC6WudetVdYbDfRrVCZesqxoQQgp7uDz+G9+62DpTFwHQIboMxCumXnS54GXION7KhkRymM3bSGCASWV9Kz
- yqRi0S/n4zorN8wKghbBBdzJhmWuMGZqHpxgNb9uuu4=
-Subject: [Buildroot] [PATCH v3] package/wireshark: security bump to version
- 5.0.1
+User-Agent: Mozilla Thunderbird
+To: buildroot@buildroot.org
+References: <20261103-b4-wpa-supp-driver-v1-1-3a9ba4cfc5ea@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261103-b4-wpa-supp-driver-v1-1-3a9ba4cfc5ea@kernel.org>
+Subject: Re: [Buildroot] [PATCH] package/wpa_supplicant: add wpa-driver
+ support in ifupdown.sh
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -114,345 +99,87 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Eugen Hristev via buildroot <buildroot@buildroot.org>
+Reply-To: Eugen Hristev <ehristev@kernel.org>
+Cc: Sergey Matyukevich <geomatsi@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Release notes:
-https://www.wireshark.org/docs/relnotes/wireshark-5.0.0.html
-https://www.wireshark.org/docs/relnotes/wireshark-5.0.1.html
+On 11/3/26 22:14, Eugen Hristev wrote:
+> For configuration files like :
+> 
+> auto intf
+> 	wpa-conf /etc/wpa_supplicant.conf
+> 	wpa-driver macsec_linux
+> 
+> the -D option that selects the wpa_supplicant driver is ignored
+> by the ifupdown script.
+> 
+> Implement the possibility to have the wpa_supplicant driver selected
+> by the script.
+> 
+> `wpa-driver` is documented in README.Debian, which is the original
+> source for the ifupdown.sh in Buildroot :
+> [ eed183e67e02 ("package/wpa_supplicant: adding ifupdown support") ]
+> 
+> Snippet from the README:
+> 
+> Choosing driver backend
+> =======================
+> 
+> Set the driver type in the interfaces(5) stanza for your device with the
+> 'wpa-driver' option. For example:
+> 
+> iface eth0 inet dhcp
+>         wpa-driver wext
+>         . . . . . more options
+> 
+> If no wpa-driver configuration is supplied, the wext backend is used.
+> 
+> Assisted-by: Github Copilot
+> Signed-off-by: Eugen Hristev <ehristev@kernel.org>
+> ---
+>  package/wpa_supplicant/ifupdown.sh | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/package/wpa_supplicant/ifupdown.sh b/package/wpa_supplicant/ifupdown.sh
+> index 569344b683d7..21b29188bc70 100755
+> --- a/package/wpa_supplicant/ifupdown.sh
+> +++ b/package/wpa_supplicant/ifupdown.sh
+> @@ -24,6 +24,10 @@ do_start () {
+>  		exit 1
+>  	fi
+>  	WPA_SUP_CONF="-c $IF_WPA_CONF"
+> +
+> +	if [ -n "$IF_WPA_DRIVER" ]; then
+> +		WPA_SUP_CONF="$WPA_SUP_CONF -D $IF_WPA_DRIVER"
+> +	fi
+>  }
+>  
+>  case "$MODE" in
+> 
+> ---
+> base-commit: f03de2f6565bee2d53442d1a5358ec0fc400cf38
+> change-id: 20261103-b4-wpa-supp-driver-91103fad8ca6
+> 
+> Best regards,
+> --  
+> Eugen Hristev <ehristev@kernel.org>
+> 
 
-5.0.1 fixes the following vulnerabilities:
-- wnpa-sec-2026-150 / CVE-2026-152845: XMPP dissector memory leak
-- wnpa-sec-2026-151 / CVE-2026-152844: TCPCL dissector crash
-- wnpa-sec-2026-152 / CVE-2026-152843: multiple dissector crashes
-- wnpa-sec-2026-153 / CVE-2026-152842: multiple dissector hangs and
-  memory leaks
-- wnpa-sec-2026-154 / CVE-2026-152841: TTL file parser memory
-  exhaustion
-- wnpa-sec-2026-155 / CVE-2026-152840: multiple dissector crashes
-- wnpa-sec-2026-156 / CVE-2026-152839: multiple dissector crashes
-- wnpa-sec-2026-157 / CVE-2026-152838: multiple dissector crashes and
-  infinite loops
-- wnpa-sec-2026-158 / CVE-2026-152836: multiple dissector memory leaks
-  and exhaustion
-- wnpa-sec-2026-159 / CVE-2026-152837: multiple dissector crashes
-- wnpa-sec-2026-160 / CVE-2026-152830: multiple dissector crashes
-- wnpa-sec-2026-161 / CVE-2026-152834: ESP dissector crash
-- wnpa-sec-2026-162 / CVE-2026-152835: multiple dissector infinite
-  loops
-- wnpa-sec-2026-163 / CVE-2026-152833: SPDY and IMF dissector crashes
-- wnpa-sec-2026-164 / CVE-2026-152832: SMPP dissector infinite loop
-- wnpa-sec-2026-165 / CVE-2026-152831: Export Objects dialog "Preview"
-  could execute code
-- wnpa-sec-2026-166 / CVE-2026-153957: Capture File Properties dialog
-  could leak NTLM credentials on Windows
 
-Wireshark 5.0 dropped Qt5 support: the GUI now requires Qt6 >= 6.2 and
-the USE_qt6 option is gone. So switch BR2_PACKAGE_WIRESHARK_GUI to
-Qt6, depending on BR2_PACKAGE_QT6 and selecting the Qt6 modules
-required by find_package(Qt6) (Core, Concurrent, Gui, Network,
-PrintSupport, Svg, Widgets, Multimedia) plus host linguist tools for
-LinguistTools.
+Hi,
 
-Wireshark 5.0 also requires C17 and C++17 (it was C11 before), so it
-now needs gcc >= 8 for the target and for the host, that builds the
-lemon parser generator with the same C standard.
+Anything missing for this to be merged ?
 
-Also handle the options added with 5.0.0:
-- ENABLE_AMRWB: AMR-WB codec support through opencore-amr
-- ENABLE_CPUINFO: CPU detection through cpuinfo
-- ENABLE_SOFTWARE_UPDATE: disable it, it would query PackageKit over
-  D-Bus for updates, which makes no sense on Buildroot systems
-
-This version includes <fenv.h> unconditionally in epan/asn1.c, that is
-not provided by uClibc-ng on ARM, so add a local patch pending upstream
-to check the ldexp() result instead of using <fenv.h>.
-
-README.md hash changed due to a typo fix ("Pipline" -> "Pipeline").
-
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-v2 -> v3:
-- bump to version 5.0.1 (security fixes)
-- add gcc >= 8 and host gcc >= 8 dependencies, since 5.0 requires
-  C17/C++17 (found with test-pkg on bootlin-aarch64-glibc-old, gcc 6)
-
-v1 -> v2:
-- update the local patch to the version now in the upstream merge
-  request, that checks the ldexp() result instead of making <fenv.h>
-  optional, as suggested by Guy Harris
----
- ...ldexp-result-instead-of-using-fenv.h.patch | 103 ++++++++++++++++++
- package/wireshark/Config.in                   |  43 ++++----
- package/wireshark/wireshark.hash              |   8 +-
- package/wireshark/wireshark.mk                |  21 +++-
- 4 files changed, 147 insertions(+), 28 deletions(-)
- create mode 100644 package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch
-
-diff --git a/package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch b/package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch
-new file mode 100644
-index 0000000000..e004471c36
---- /dev/null
-+++ b/package/wireshark/0001-asn1-Check-the-ldexp-result-instead-of-using-fenv.h.patch
-@@ -0,0 +1,103 @@
-+From 8e09b2ae46c75a43578be85cbf18535e50562ec8 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Thu, 10 Dec 2026 19:03:40 +0100
-+Subject: [PATCH] asn1: Check the ldexp() result instead of using <fenv.h>
-+
-+Commit 05940086 ("asn1: Use errno and expert items instead of
-+DISSECTOR_ASSERT for get real") added an unconditional include of
-+<fenv.h> to check for overflow and underflow in asn1_get_real().
-+<fenv.h> is not available on every C library: for example uClibc-ng
-+doesn't provide it on ARM, so the build fails with:
-+
-+  epan/asn1.c:20:10: fatal error: fenv.h: No such file or directory
-+
-+S * N is always finite, so ldexp() overflows to +/-HUGE_VAL and
-+underflows completely to (signed) zero. Checking the result therefore
-+detects the same overflows and complete underflows as the floating
-+point exception flags, is cheaper, and doesn't depend on errno, which
-+ldexp() sets on some C libraries and not on others.
-+
-+The only behaviour change is partial underflow: a non-zero subnormal
-+result that is inexact used to be reported as ERANGE and is now
-+accepted as a valid REAL, since the value is representable, just with
-+reduced precision.
-+
-+So drop <fenv.h>, the STDC FENV_ACCESS pragma, the MSVC float_control
-+and fenv_access pragmas and the errno check, and check the ldexp()
-+result only.
-+
-+Suggested-by: Guy Harris <gharris@sonic.net>
-+Assisted-by: Claude Fable 5.2
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Upstream: https://gitlab.com/wireshark/wireshark/-/merge_requests/28797
-+---
-+ epan/asn1.c | 32 +++++---------------------------
-+ 1 file changed, 5 insertions(+), 27 deletions(-)
-+
-+diff --git a/epan/asn1.c b/epan/asn1.c
-+index a24b803..10e0610 100644
-+--- a/epan/asn1.c
-++++ b/epan/asn1.c
-+@@ -17,7 +17,6 @@
-+ #include <stdlib.h>
-+ #include <math.h>
-+ #include <errno.h>
-+-#include <fenv.h>
-+ 
-+ #include <epan/packet.h>
-+ #include <wsutil/pint.h>
-+@@ -198,13 +197,6 @@ asn1_get_overflow(uint8_t first_octet, int S) {
-+   }
-+ }
-+ 
-+-#ifdef _MSC_VER
-+-/* MSVC way of turning on floating point exceptions. */
-+-#pragma float_control(precise, on, push)
-+-#pragma float_control(except, on)
-+-#pragma fenv_access(on)
-+-#endif
-+-
-+ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
-+   uint8_t octet;
-+   const uint8_t *p;
-+@@ -348,24 +340,14 @@ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
-+       val = S * HUGE_VAL;
-+       *err = ERANGE;
-+     } else {
-+-#ifndef _MSC_VER
-+-      /* According to the C standard (7.6.1), #pragma STDC FENV_ACCESS ON can
-+-       * appear at the start of a compound statement (i.e., here), and then
-+-       * it is restored to its previous state. GCC doesn't support the pragma
-+-       * and will warn about an unknown pragma. Luckily it doesn't need it
-+-       * either, but some compilers might. */
-+-      DIAG_OFF(unknown-pragmas)
-+-      #pragma STDC FENV_ACCESS ON
-+-#endif
-+-      errno = 0;
-+-      feclearexcept(FE_ALL_EXCEPT);
-++      /* S * N is always finite, so ldexp() overflows to +/-HUGE_VAL and
-++       * underflows completely to (signed) zero. Check the result rather
-++       * than errno or the floating point exception flags: ldexp() may or
-++       * may not set errno, and <fenv.h> isn't available everywhere. */
-+       val = ldexp((double) S * N, exp);
-+-      if (errno || fetestexcept(FE_OVERFLOW | FE_UNDERFLOW)) {
-++      if (isinf(val) || (N != 0 && val == 0)) {
-+         *err = ERANGE;
-+       }
-+-#ifndef _MSC_VER
-+-      DIAG_ON(unknown-pragmas)
-+-#endif
-+     }
-+   } else if (octet & 0x40) {  /* SpecialRealValue */
-+     switch (octet & 0x3F) {
-+@@ -398,10 +380,6 @@ double asn1_get_real(const uint8_t *real_ptr, int len, int *err) {
-+   return val;
-+ }
-+ 
-+-#ifdef _MSC_VER
-+-#pragma float_control(pop)
-+-#endif
-+-
-+ /*
-+  * Editor modelines  -  https://www.wireshark.org/tools/modelines.html
-+  *
-diff --git a/package/wireshark/Config.in b/package/wireshark/Config.in
-index 894e629b1a..16c1336653 100644
---- a/package/wireshark/Config.in
-+++ b/package/wireshark/Config.in
-@@ -6,6 +6,8 @@ config BR2_PACKAGE_WIRESHARK
- 	depends on BR2_USE_WCHAR # glib2
- 	depends on BR2_TOOLCHAIN_HAS_THREADS # glib2
- 	depends on BR2_INSTALL_LIBSTDCPP
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_8 # C17, C++17
-+	depends on BR2_HOST_GCC_AT_LEAST_8 # C17 (lemon)
- 	select BR2_PACKAGE_C_ARES
- 	select BR2_PACKAGE_LIBPCAP
- 	select BR2_PACKAGE_LIBGCRYPT
-@@ -21,33 +23,32 @@ config BR2_PACKAGE_WIRESHARK
- if BR2_PACKAGE_WIRESHARK
- 
- config BR2_PACKAGE_WIRESHARK_GUI
--	bool "Qt5 GUI"
-+	bool "Qt6 GUI"
- 	default y
--	depends on BR2_INSTALL_LIBSTDCPP # qt5
--	depends on BR2_HOST_GCC_AT_LEAST_5 # qt5
--	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # qt5
--	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_5 # qt5
--	depends on BR2_PACKAGE_HAS_UDEV # qt5 input
--	select BR2_PACKAGE_QT5
--	select BR2_PACKAGE_QT5BASE_FONTCONFIG # runtime
--	select BR2_PACKAGE_QT5BASE_PNG # runtime
--	select BR2_PACKAGE_QT5BASE_WIDGETS
--	select BR2_PACKAGE_QT5MULTIMEDIA
--	select BR2_PACKAGE_QT5SVG
--	select BR2_PACKAGE_QT5TOOLS
--	select BR2_PACKAGE_QT5TOOLS_LINGUIST_TOOLS
-+	depends on BR2_PACKAGE_QT6
-+	select BR2_PACKAGE_HOST_QT6TOOLS
-+	select BR2_PACKAGE_HOST_QT6TOOLS_LINGUIST_TOOLS
-+	select BR2_PACKAGE_QT6BASE
-+	select BR2_PACKAGE_QT6BASE_CONCURRENT
-+	select BR2_PACKAGE_QT6BASE_FONTCONFIG # runtime
-+	select BR2_PACKAGE_QT6BASE_GUI
-+	select BR2_PACKAGE_QT6BASE_NETWORK
-+	select BR2_PACKAGE_QT6BASE_PNG # runtime
-+	select BR2_PACKAGE_QT6BASE_PRINTSUPPORT
-+	select BR2_PACKAGE_QT6BASE_WIDGETS
-+	select BR2_PACKAGE_QT6MULTIMEDIA
-+	select BR2_PACKAGE_QT6SVG
- 	help
--	  Enable Qt5 GUI
-+	  Enable Qt6 GUI
- 
--comment "Qt5 GUI needs a udev /dev management and a toolchain w/ C++, NPTL, host gcc >= 5.0, gcc >= 5.0"
--	depends on !BR2_PACKAGE_HAS_UDEV || !BR2_INSTALL_LIBSTDCPP || \
--		!BR2_TOOLCHAIN_HAS_THREADS_NPTL || !BR2_TOOLCHAIN_GCC_AT_LEAST_5 || \
--		!BR2_HOST_GCC_AT_LEAST_5
-+comment "Qt6 GUI needs Qt6"
-+	depends on !BR2_PACKAGE_QT6
- 
- endif # BR2_PACKAGE_WIRESHARK
- 
--comment "wireshark needs a toolchain w/ wchar, threads, dynamic library, C++"
-+comment "wireshark needs a toolchain w/ wchar, threads, dynamic library, C++, gcc >= 8, host gcc >= 8"
- 	depends on BR2_PACKAGE_LIBGPG_ERROR_ARCH_SUPPORTS
- 	depends on BR2_USE_MMU
- 	depends on !BR2_USE_WCHAR || !BR2_TOOLCHAIN_HAS_THREADS || \
--		BR2_STATIC_LIBS || !BR2_INSTALL_LIBSTDCPP
-+		BR2_STATIC_LIBS || !BR2_INSTALL_LIBSTDCPP || \
-+		!BR2_TOOLCHAIN_GCC_AT_LEAST_8 || !BR2_HOST_GCC_AT_LEAST_8
-diff --git a/package/wireshark/wireshark.hash b/package/wireshark/wireshark.hash
-index ee16b33273..8a197b9101 100644
---- a/package/wireshark/wireshark.hash
-+++ b/package/wireshark/wireshark.hash
-@@ -1,7 +1,7 @@
--# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.6.10.txt
--sha1  526f19be64b6d19676d0cbad5ecb03a1f5a43a7d  wireshark-4.6.10.tar.xz
--sha256  268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd  wireshark-4.6.10.tar.xz
-+# From https://www.wireshark.org/download/src/all-versions/SIGNATURES-5.0.1.txt
-+sha1  b3c52faa9082459e91e119844fe94cd04e32411a  wireshark-5.0.1.tar.xz
-+sha256  5be0b0432a0d9db9a178d71ac3f58b7fc6b53471bfcbdd18be93d4caf79aa251  wireshark-5.0.1.tar.xz
- 
- # Locally calculated
- sha256  edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  COPYING
--sha256  39887d884b6473f5897c915ae8e9497e5bc2c1f6decec2ce820d5fd716d763cc  README.md
-+sha256  4fa734571eb7e326f7bdacb527ccf269f63021f94afd9aa67b16d7ca2f454075  README.md
-diff --git a/package/wireshark/wireshark.mk b/package/wireshark/wireshark.mk
-index 41688d3771..2c2b3613e3 100644
---- a/package/wireshark/wireshark.mk
-+++ b/package/wireshark/wireshark.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--WIRESHARK_VERSION = 4.6.10
-+WIRESHARK_VERSION = 5.0.1
- WIRESHARK_SOURCE = wireshark-$(WIRESHARK_VERSION).tar.xz
- WIRESHARK_SITE = https://www.wireshark.org/download/src/all-versions
- WIRESHARK_LICENSE = wireshark license
-@@ -26,6 +26,7 @@ WIRESHARK_CONF_OPTS = \
- 	-DENABLE_ILBC=OFF \
- 	-DENABLE_PCAP=ON \
- 	-DENABLE_SMI=OFF \
-+	-DENABLE_SOFTWARE_UPDATE=OFF \
- 	-DENABLE_WERROR=OFF \
- 	-DHAVE_C99_VSNPRINTF=ON \
- 	-DLEMON_C_COMPILER=$(HOSTCC_NOCCACHE)
-@@ -41,8 +42,8 @@ WIRESHARK_CONF_OPTS += -DENABLE_LTO=OFF
- endif
- 
- ifeq ($(BR2_PACKAGE_WIRESHARK_GUI),y)
--WIRESHARK_CONF_OPTS += -DBUILD_wireshark=ON -DUSE_qt6=OFF
--WIRESHARK_DEPENDENCIES += qt5base qt5multimedia qt5svg qt5tools
-+WIRESHARK_CONF_OPTS += -DBUILD_wireshark=ON
-+WIRESHARK_DEPENDENCIES += host-qt6tools qt6base qt6multimedia qt6svg
- else
- WIRESHARK_CONF_OPTS += -DBUILD_wireshark=OFF
- endif
-@@ -54,6 +55,13 @@ else
- WIRESHARK_CONF_OPTS += -DENABLE_BCG729=OFF
- endif
- 
-+ifeq ($(BR2_PACKAGE_OPENCORE_AMR),y)
-+WIRESHARK_CONF_OPTS += -DENABLE_AMRWB=ON
-+WIRESHARK_DEPENDENCIES += opencore-amr
-+else
-+WIRESHARK_CONF_OPTS += -DENABLE_AMRWB=OFF
-+endif
-+
- ifeq ($(BR2_PACKAGE_BROTLI),y)
- WIRESHARK_CONF_OPTS += -DENABLE_BROTLI=ON
- WIRESHARK_DEPENDENCIES += brotli
-@@ -61,6 +69,13 @@ else
- WIRESHARK_CONF_OPTS += -DENABLE_BROTLI=OFF
- endif
- 
-+ifeq ($(BR2_PACKAGE_CPUINFO),y)
-+WIRESHARK_CONF_OPTS += -DENABLE_CPUINFO=ON
-+WIRESHARK_DEPENDENCIES += cpuinfo
-+else
-+WIRESHARK_CONF_OPTS += -DENABLE_CPUINFO=OFF
-+endif
-+
- ifeq ($(BR2_PACKAGE_GNUTLS),y)
- WIRESHARK_CONF_OPTS += -DENABLE_GNUTLS=ON
- WIRESHARK_DEPENDENCIES += gnutls
--- 
-2.47.3
-
+Thanks
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
