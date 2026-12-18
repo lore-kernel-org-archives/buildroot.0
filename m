@@ -2,120 +2,139 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4C0606A32D
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 08:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C12606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 08:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=eA1YYfdk
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hPD2Hp68;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=N3fV2on8
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 16944822E1;
-	Fri, 18 Dec 2026 08:25:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2215180D1A;
+	Fri, 18 Dec 2026 08:51:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EGpFJrXUoTsa; Fri, 18 Dec 2026 08:25:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ABE79822CF
+ id a8GjxFoZOX3U; Fri, 18 Dec 2026 08:51:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2D5AD80E65
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797582309;
-	b=jDtBSJiuMh/uggh133XfLdmbAISIi4lYiLFX4tlAtmA8EfGw/awO+cCkC78srsT1FsMh
-	 VI5jat+jK74mk4+dET8aRQqrjKudscRiObD8Gf8iBld3g1qePJa7BUQoNEeCF24xVUnOO
-	 3nhsMIci0sp10dFhbYRQ/R0zvFcn0ncSYeI8rbyZIkse1LXLT1F2nSdXO1+84jeTaYW4+
-	 2QoeumHc33zYX8tLmo4ihDkuuqId+GtGj1cjWTGrWxh3nFtp15pbURmqGaBVAuOAch5v6
-	 9DvukjPZuaTXv2g6tTrGwZxOq4IMC7YKzBVeuZjekijU+/cF8Jf5pAjypqlOcgUa/yQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797583901;
+	b=ZyR+43aDCV3SzsDHFH2TmWY4d26SMMrZuVYF4phcblGW9wx7+B+8SBHY7rMHDqyJY33m
+	 dInbipIqG+NkF6yA2vx2/BgQhPAMDlh31nl4QBzIVMV0kTiku4xbQYfGnIfnaRjLWzYh4
+	 PQ+1VArBLI/gvKMYG/HEdYXCp830bW76CXj6IWCNL5IlBGqB1Z1/s/7R21Q34YOX8Xayt
+	 6Tv7E6bupjEFsS8P6CrzJ7Q02Rm8v2NAtpEnvYLdt2Hc8MkgKj0YKkEnbj7/EEWrCy9x4
+	 Bm77k6WOvCmXZ+qZ9Sy7naPxXEz5TRoz49BCfuPbfDKf1faqP6pCBo5x1KyiEG3K6vg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797582309;
+	c=relaxed/relaxed; t=1797583901;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=HvK+CgIspF390wv8FLoMdVCEgXd+llf0oBPvRdw1gG4=;
-	b=f+0LzfzpHKXUAzKRzBG6EaBmnnUXSjYRvGcf0123L4YPXNXHAjzJuai5RJinkcwYo0Iz
-	 LVRZUl8IH7NPqqzYYJMsP8065w/Cwu8iCZ6NsHvE9fUgL2L2CcdXBJjD2HJzlFsekBPh0
-	 aH9kwYIG040aB4TyCob4ArmAVzqtBaOmDZs/J3UJexeJlHl9/HQAo3pzQU4+uvAZ6b78g
-	 ywRJXshiRQsjBodi37KyJafqZj+Q5K+qyxLmFVBjAsMwy5pU4PLVWeVcXHN7rGt9aVfX8
-	 /7DAdvEbYeBe6eEVW9ht2zMu9w8eQc8h9ZfUSrrEjf8W2X5QtwmRdNUpNqu/5efK4sA==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=DtVVYjxHyp1eiD57bhp6HhgfQvjjLnkcGQQDwH5fvbA=;
+	b=UGgEQH//VSHb9D0P2blzCn3CK4WqIDDQPrV7wDnrm4LDTXTKT6yaCk7c8uidux99++/f
+	 gLySAHmvnabOc8p+aipa2RqEUsaVxbXRGA5qVOyWfEDzkJxE+cGorm1KyQxen+XNbYNcR
+	 keC7poc8TI+lOSkVum03ioEYpodjF2LyeG7heyhHlXsLjb3Ls6ay38TI1TYGfDoIgn15I
+	 SzJmfxkQkdhp0DrMB/g76Y86mDzRs9s7RhCOwWElluhbZlyq9vQk5FwendfFtkXcxMLtc
+	 RXApcCSnL3s2UClr5cyw2xyMbuYjT+NV2hk7urlUl9zUNIoQCRmIlJYo+0fdSeFz8XQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797582309;
-	bh=HvK+CgIspF390wv8FLoMdVCEgXd+llf0oBPvRdw1gG4=;
-	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
-	b=eA1YYfdkFUHkOjOyQ03t3iU65Px/qgi2zlnzyXJd25RrT1qHgZ3Kf+PN7DMYKdKM6
-	 MjDydsjOHBpg05XL6Ltq1+av0Qlb+IS2MZneBZlR+v+hDH+Uh5XQ5dlzn5NSz8qnb/
-	 sfYm7tsumJViirUiR9x42qg1mCxJoFw/nszBkOY3QD0bmNhLTALMyax0CwRL+kn8SS
-	 2s0n9JoSdKg3IIgYcghX+RRyyKPOPNheDZATuLxlLgGnb3X/FB2prgN0itVHPf2sfU
-	 kbY4B7HWQt2Wa1gdCYg7a/zzn2gMyGmez9VFaRurk9HqAa9IW4SKwfJEakj/7k0y+f
-	 O+0TSbIIzKKgA==
+	s=default; t=1797583901;
+	bh=DtVVYjxHyp1eiD57bhp6HhgfQvjjLnkcGQQDwH5fvbA=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:From;
+	b=hPD2Hp68/rvJekXDArQPdOGORY0mQGphbSDhTZ0czr3QOzAfL/NBOZADMXfUkZCUw
+	 vZWdCC+YB0ot9hakmVW0OntIZdbBX+foofH2FFLMb8W4eCSq7CWr/ocv6KX02Q3hYL
+	 i0NKjW1cFWfo/8fUuC/6AWMgH2kV1AwyOn5KlVOa8rqKUqqVJLDc6utoaWrIVfLaHp
+	 UVbyG8fhRCQh2hN3pe77n85x0eTIhobZQHgQLE7hbX9bDPoz6qLsXCkNz6QKRTroAD
+	 RYi3vIcEQd7AbosQStS30Wlg5aB4yXn+pkeEFrvOgu0IWpCg11Ok+8N8GmX23DSrDW
+	 wLyqjWvZ2KC9g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ABE79822CF;
-	Fri, 18 Dec 2026 08:25:09 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 090792A8
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:25:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2D5AD80E65;
+	Fri, 18 Dec 2026 08:51:41 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 93660111
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:51:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id EE877822CF
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:25:08 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 79D8F60FA4
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:51:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nm0iL61Fgyyn for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 08:25:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ECBA581EB7
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eG5Dy5I67du7 for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 08:51:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6B1A160A6F
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::630"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::631; helo=mail-ej1-x631.google.com;
+ client-ip=2a00:1450:4864:20::630; helo=mail-ej1-x630.google.com;
  envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Received: from mail-ej1-x631.google.com (mail-ej1-x631.google.com
- [IPv6:2a00:1450:4864:20::631])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ECBA581EB7
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:25:07 +0000 (UTC)
-Received: by mail-ej1-x631.google.com with SMTP id
- a640c23a62f3a-c525b413cceso296313766b.1
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 00:25:07 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=googlemail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=N3fV2on8
+Received: from mail-ej1-x630.google.com (mail-ej1-x630.google.com
+ [IPv6:2a00:1450:4864:20::630])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6B1A160A6F
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:51:36 +0000 (UTC)
+Received: by mail-ej1-x630.google.com with SMTP id
+ a640c23a62f3a-c5678b92ac1so250270466b.0
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 00:51:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20260707; t=1797583895; x=1798188695; darn=buildroot.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=TnghGZXPlzw8xhRda/+y2wcRk26qN/uhgpiBKJ1qvXg=;
+ b=N3fV2on8rGs216Zpd8GsXxZZXpr5lPTxQxxJ31YRMYwskQXMBk5so+t04U79hd4L7e
+ JDqeU6j8CMQDz6w1PxYSAkLWLXIX2U1swb1X2IJfPisaU82xivR9lh+Wj0RU3tfixyar
+ /4gki4SfuKMypRvEtMtISNdRWkcd9Le2lSmv42fYqUm1oGoWqixG85APCvh2PVezZrIp
+ 8+E4KS0v6rJ/iqZGsoyCLTtgQF63DFAhGnbY5J6CTld9TyWw2rrzKnhJlsLmpdkOS0jV
+ SBoVor1NHU0pNGnrxSLY2Jobr8+7I6tu7r/7XM8tScmBVGTLW9QyfGgO4e4HcSpQc7XD
+ 78Lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797582305; x=1798187105;
+ d=1e100.net; s=20260707; t=1797583895; x=1798188695;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=cLtvHoXJgnECRbjhp8D9YXFSG39b2D/OcpQhTvWOMOs=;
- b=RcyFeycTL0JoytKZR7yqy4OCz0q58FOfBgU3YDIsjaAQDmhaLSw3EVmL0PPnwwWtPU
- xgyjmztAEqURtTj/cpl6q2XjNgfVAvc0TcRCZelRL/aVuMYBJ1zmw/+AkYPZL01p5gVM
- 1nIG8hWuXU9aL0iGoJX0tYhIRNepdjcQvxqlhv5IBo82BVik3ll8M+deqY8tETXwanoe
- YkMQC2sq22d+DBuE/kX63nOtP4NaGb+zyp4xdaotolEmTZtv7Y0APp78VudkwzSWhMH2
- 9Z0NLkV1VeoGNDm+ZSFVdXf9VWh5tsnH4AU20bl4f+RIe86HvrULDZO949yF8CFoTnL3
- upCw==
-X-Gm-Message-State: AB4q+uHngDEnx6WmFzx9GeVV4UoJYXkMUwP63/JRYx9s1N21uYT07fOu
- TpPe9RgVOheKLXEmH08OPohRt2ebN45PKpGU85W7hhl56Y3Frg1XwBtxwMvPWQ==
-X-Gm-Gg: AZFdTZfwg5LouReRZ+eMalzCRha6lWikIbsRjL83E7HL7jnFN2KcvoAlRklYpwz+BSa
- Cw0lxPVX40alPH/ua+I2IXL7N5vyql66FNJs3U7oounnpWdA4RIV4AMfvPIFOLvdDzl6QnkeT6W
- LHZn+iT6/VlO1wrlDceciTAvq5EYziNh52zKJDMhoIoAFUl09JkC8/xEFVBLyQt9qZkytt/ugZ3
- 5hXunNoZxyuh1FZI9OEskTB8TY+wquLib404QYeOnQUYODrcJrm+SZOqk4fjEIcnXqV5saxiVTL
- lAz/JiGLkjPXYIyhvH4iPmbBFnKGr4KMTbX0sfTnaaUo8kUsjOKAznv2nmh+GV4wCfBmEDcpmfl
- JS8X0bhUNKTChxpSnF1KCox2gMzttwZofku3S1k4nawubCz1PKOvzuTkeoAhQt0c4R8hp/cdRxZ
- FhdKqQujo+GOtx3GVP5qRdvhk6hepxJ6V0gekDIQvtwJsWFX94C0579I/7IVay4Ozd2PJbX69bV
- poVslV7Q+cjD7zYkqe+umTv+mKSc6jNyt1mm9Zan07w7zKGAeOFlLD2VSZJUse5sPLlDHoQShwF
- ElHhTlIS9/bfLusje27BhbVEJcNp3/96AA8mhCh+n3vOEMrZOeWvVYynigqFEq07+DBGT41jXsQ
- DJe5fPPZ79/NBDh6JCbuSIzzMpNjByB8=
-X-Received: by 2002:a17:907:3d4a:b0:c52:4214:1de with SMTP id
- a640c23a62f3a-c56a3785b6dmr305610066b.45.1797582305455; 
- Fri, 18 Dec 2026 00:25:05 -0800 (PST)
+ bh=TnghGZXPlzw8xhRda/+y2wcRk26qN/uhgpiBKJ1qvXg=;
+ b=dOmVFCBiAASqt8zArK9A2j7PqraBR493kTKQ75UMkRJgYsJax6GFnwyGp7i/CeIqWR
+ g03AJJFdNUIji45HUADIu+Z8OaDLzPOSYzFrmeEO3HvrFfm167YIW9nKjvblSrgt+hW7
+ 4f4V2kXNU9DnaL/bTfPyS+5TazPcw0cWhAiBlPDdnjshFoAVmYH/giuegkqzEdRNDC9K
+ UTGIYLp5clUGcBcD8qSRGv00vtmudcOik/ABKjl07GxTEE53+Av8bD7LuBHmxo7MdAsn
+ tw61A9NfkKg7rnYj76BbQhWFPLmKUaYkKaXU5ZeViOGxtN0XOYmVxfNCn8F1o/XwfH/h
+ /7Pw==
+X-Gm-Message-State: AB4q+uHWa0GdPPwOjJ/SLl5LW1WJFb85F4ot/jjr8vcfx5xT8B8Txo3b
+ zpvPNLIoFXiz9xLAMcqqhlSliyaNxA2ojJM+cIdH604+/NTMkroYosrwuKp6mA==
+X-Gm-Gg: AZFdTZeD1H2NPwFyaigNlqnEE02d46yjuG97lo/WgL8occpTIrX5S60kJtPXLAcQBgp
+ JFmd5/+8VPL3S3bAHgsuuZLCUUpWcPCjsVpybwjPJ/T9oozJ+/bRB3VAOw9HzeKKGUAo3GIztjz
+ 0nvoDIYEClMD7BIivxyCcwZorhnGJ8dsAypNRcp21PfGACiNaVBw+gCNi494MDb4MSs5oPPC2O7
+ i9spUSyrxOPcEp1h1xjWpeAiF0/29btJyJpAJMOagVBtCigQlltRGZb3YJ4cjU7PyWjMWW7Vcbl
+ 4vKsvj63BvOXpsZQkThup9/lKzb+KTPiRK01NqF15WI03bPNNA9u+baevrfaUy/U4WPtT7D9h9q
+ r0xHBpGCVtGCA/n/09e1U0OlCSSXEdOff2I2iUFNMjk42LdQBhb5M3sd6sqZm1Y/zVGAk/WlrDf
+ gVFTLcGbkqLPzeuTAmyLvsT1dv2+pmVcJIWVJUGOibI5JgA2oL7+D2TUhKi6nrZ79PtHbcfWaFU
+ VNYWHuAOMotdi+Xk8I00yw1ZGdTwP5lCVqKUtYkcM9CPtxxqPQidlQLV3er+cEupXHyPa5c8hLA
+ q0rkVj+WugVku0tj6N2ipXGGA/YvvYXGvhxj6ncgcAbQmd6CrJ1Vo0iCkZvoYILaDdcS+arMpKy
+ ItX+oGJjiHZ1b3Do/espdBaNmKo2sAA==
+X-Received: by 2002:a17:907:da5:b0:c59:8939:43e4 with SMTP id
+ a640c23a62f3a-c59893945dfmr16417466b.19.1797583894808; 
+ Fri, 18 Dec 2026 00:51:34 -0800 (PST)
 Received: from development2.visionsystems.local (mail.visionsystems.de.
  [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5677578c04sm221409066b.79.2026.12.18.00.25.04
+ a640c23a62f3a-c5670cae328sm247827366b.11.2026.12.18.00.51.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 00:25:04 -0800 (PST)
+ Fri, 18 Dec 2026 00:51:34 -0800 (PST)
+From: Yegor Yefremov <yegorslists@googlemail.com>
 To: buildroot@buildroot.org
-Date: Fri, 18 Dec 2026 09:25:04 +0100
-Message-Id: <20261218082504.1908756-1-yegorslists@googlemail.com>
+Date: Fri, 18 Dec 2026 09:51:33 +0100
+Message-Id: <20261218085133.1995587-1-yegorslists@googlemail.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/python-uswid: fix build without
- host-python-wheel
+Subject: [Buildroot] [PATCH] package/python-automat: fix setup type
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,88 +144,57 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
-Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
-Cc: James Hilliard <james.hilliard1@gmail.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>, Bernd Kuhls <bernd@kuhls.net>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-uswid lists wheel in setup_requires in its setup.py, which setuptools
-reports as a build requirement, so the build fails when nothing else
-has installed host-python-wheel beforehand:
+automat is built with setuptools: its pyproject.toml sets
+build-backend = "setuptools.build_meta" and requires setuptools and
+setuptools-scm. Upstream commit 643f7ce4ff0d ("allow 'hatch version' to
+work") only added hatch-vcs and a [tool.hatch] section so that the
+"hatch version" command works, it didn't switch the build backend.
 
-  ERROR Unmet dependencies (checked against .../output/host/bin/python3):
-          wheel
-                  wanted: any
-                  found: not installed
+So switch the setup type back to setuptools, and add the missing
+dependency on host-python-setuptools-scm. host-python-hatch-vcs is
+kept, as hatch-vcs is still listed in the build requirements.
 
-Add a patch, submitted upstream, that drops it, as setuptools >= 70.1
-doesn't need wheel.
+This has been wrong since commit 884626ede203 ("package/python-automat:
+bump version to 25.4.16"), which switched the setup type to hatch. It
+went unnoticed because host-python-hatch-vcs pulls in
+host-python-setuptools-scm, which in turn pulls in
+host-python-setuptools. It therefore affects 2025.11 and later.
 
-This issue has been present since commit 13b242fdaf77
-("package/python-setuptools: remove obsolete wheel dependency"), as
-host-python-wheel was pulled in by host-python-setuptools until then.
-That commit is not part of any release yet.
-
-Fixes:
-https://autobuild.buildroot.org/results/d30155c91b8e45718212261f5cbf09c85fa9a951
-
-Fixes: 13b242fdaf777fb85fc3bf10ee77007816954705 ("package/python-setuptools: remove obsolete wheel dependency")
+Fixes: 884626ede203c6a055fbbdab0cc0219fc5ae2cbf ("package/python-automat: bump version to 25.4.16")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
- ...-not-require-wheel-in-setup_requires.patch | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 package/python-uswid/0001-Do-not-require-wheel-in-setup_requires.patch
+ package/python-automat/python-automat.mk | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/package/python-uswid/0001-Do-not-require-wheel-in-setup_requires.patch b/package/python-uswid/0001-Do-not-require-wheel-in-setup_requires.patch
-new file mode 100644
-index 0000000000..e64f747857
---- /dev/null
-+++ b/package/python-uswid/0001-Do-not-require-wheel-in-setup_requires.patch
-@@ -0,0 +1,35 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Yegor Yefremov <yegorslists@googlemail.com>
-+Date: Fri, 18 Dec 2026 08:37:08 +0100
-+Subject: [PATCH] Do not require wheel in setup_requires
-+
-+setuptools >= 70.1 builds wheels without the wheel package, and
-+pyproject.toml already requires setuptools >= 77, so listing wheel in
-+setup_requires is not needed.
-+
-+With it, PEP 517 builds without build isolation, e.g. in Buildroot,
-+fail unless wheel happens to be installed, as setuptools reports it
-+through get_requires_for_build_wheel():
-+
-+  ERROR Unmet dependencies (checked against .../host/bin/python3):
-+          wheel
-+                  wanted: any
-+                  found: not installed
-+
-+Assisted-by: Claude:claude-opus-5-5
-+Upstream: https://github.com/hughsie/python-uswid/pull/110
-+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
-+---
-+ setup.py | 1 -
-+ 1 file changed, 1 deletion(-)
-+
-+diff --git a/setup.py b/setup.py
-+index 0c40551..8c0b3fc 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -77,5 +77,4 @@ setup(
-+             "__init__.pyi",
-+         ]
-+     },
-+-    setup_requires=["wheel"],
-+ )
+diff --git a/package/python-automat/python-automat.mk b/package/python-automat/python-automat.mk
+index 807846b4af..dacfc205ce 100644
+--- a/package/python-automat/python-automat.mk
++++ b/package/python-automat/python-automat.mk
+@@ -7,9 +7,9 @@
+ PYTHON_AUTOMAT_VERSION = 25.4.16
+ PYTHON_AUTOMAT_SOURCE = automat-$(PYTHON_AUTOMAT_VERSION).tar.gz
+ PYTHON_AUTOMAT_SITE = https://files.pythonhosted.org/packages/e3/0f/d40bbe294bbf004d436a8bcbcfaadca8b5140d39ad0ad3d73d1a8ba15f14
+-PYTHON_AUTOMAT_SETUP_TYPE = hatch
++PYTHON_AUTOMAT_SETUP_TYPE = setuptools
+ PYTHON_AUTOMAT_LICENSE = MIT
+ PYTHON_AUTOMAT_LICENSE_FILES = LICENSE
+-PYTHON_AUTOMAT_DEPENDENCIES = host-python-hatch-vcs
++PYTHON_AUTOMAT_DEPENDENCIES = host-python-hatch-vcs host-python-setuptools-scm
+ 
+ $(eval $(python-package))
 -- 
 2.34.1
 
