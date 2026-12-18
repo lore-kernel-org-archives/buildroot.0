@@ -1,140 +1,120 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C12606A32D
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 08:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B24606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 09:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hPD2Hp68;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=N3fV2on8
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=NwBeaF3x
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2215180D1A;
-	Fri, 18 Dec 2026 08:51:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7EBF340FC4;
+	Fri, 18 Dec 2026 09:45:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id a8GjxFoZOX3U; Fri, 18 Dec 2026 08:51:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2D5AD80E65
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797583901;
-	b=ZyR+43aDCV3SzsDHFH2TmWY4d26SMMrZuVYF4phcblGW9wx7+B+8SBHY7rMHDqyJY33m
-	 dInbipIqG+NkF6yA2vx2/BgQhPAMDlh31nl4QBzIVMV0kTiku4xbQYfGnIfnaRjLWzYh4
-	 PQ+1VArBLI/gvKMYG/HEdYXCp830bW76CXj6IWCNL5IlBGqB1Z1/s/7R21Q34YOX8Xayt
-	 6Tv7E6bupjEFsS8P6CrzJ7Q02Rm8v2NAtpEnvYLdt2Hc8MkgKj0YKkEnbj7/EEWrCy9x4
-	 Bm77k6WOvCmXZ+qZ9Sy7naPxXEz5TRoz49BCfuPbfDKf1faqP6pCBo5x1KyiEG3K6vg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MSHTr_552eBp; Fri, 18 Dec 2026 09:45:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2BC7840D4C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797587147;
+	b=iwwaRQ3qhBNIMptbyWqvvtgSyoObyGNcp/qHWHR03MCTF/vN+yFO/v1ACQn+jHQ0Mjsz
+	 i4iqYbkYUPzR3SsTW4hFYK30WosL6IWMyWfuHvFlsUoJci47rg8BogTnnUK6sZMmTMQlG
+	 AG+0wZUffdPAx+0XLdJ9f15c2EEFdhYmJAm4wdk+fifTzdOdktzXAG/ju0SPcIFMn9/t5
+	 taC9pHnVC369am1U1ztpoUACMiu4WDb9MBMMOebvHHOA0XlNI1v/VYBdbJBNPmLRd2DW1
+	 Qt0ane5t0f6i9TIOk+dgfQpUVxG5Ktc8lfYLX7ZZgGFWY4FW/9ihDx9j5IDdaMJtycg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797583901;
+	c=relaxed/relaxed; t=1797587147;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=DtVVYjxHyp1eiD57bhp6HhgfQvjjLnkcGQQDwH5fvbA=;
-	b=UGgEQH//VSHb9D0P2blzCn3CK4WqIDDQPrV7wDnrm4LDTXTKT6yaCk7c8uidux99++/f
-	 gLySAHmvnabOc8p+aipa2RqEUsaVxbXRGA5qVOyWfEDzkJxE+cGorm1KyQxen+XNbYNcR
-	 keC7poc8TI+lOSkVum03ioEYpodjF2LyeG7heyhHlXsLjb3Ls6ay38TI1TYGfDoIgn15I
-	 SzJmfxkQkdhp0DrMB/g76Y86mDzRs9s7RhCOwWElluhbZlyq9vQk5FwendfFtkXcxMLtc
-	 RXApcCSnL3s2UClr5cyw2xyMbuYjT+NV2hk7urlUl9zUNIoQCRmIlJYo+0fdSeFz8XQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=GvMIWawEiGx6XO2+zGuB5OyDdMzF9ChiYJe9BSK2nOU=;
+	b=MBfhYwRp/Zbm7uNb7yIlqEvDrfAjePQwJoYit1KlpfOIs3O4NE1SeqXly1STmTNWFlaq
+	 CJkC7jMXoJGgOjRR9aRupPPtRTg6iJ+qTJRcjmuv42jlKGgjNMntdl4Uv8o7p2AzkXGT6
+	 kDPhLHGy8kmJjVkQIdiAjsGMRkbIQ2T9q3KnXGI3w54S6yQpGlg3CNLKwn3hK+44NyfU6
+	 vCCud9EzTdAojTbXkWvHxc5fFKkB1s1rDY7JmE45ZJTpzxvKWi3Q4xEN04biGeZVAHT9P
+	 QJ1pBZiXVBT39IJT/IW0vtOKXGrA43R1bhRz/4QIu4ynNzPihSuIMek0iUuCydacgzw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797583901;
-	bh=DtVVYjxHyp1eiD57bhp6HhgfQvjjLnkcGQQDwH5fvbA=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=hPD2Hp68/rvJekXDArQPdOGORY0mQGphbSDhTZ0czr3QOzAfL/NBOZADMXfUkZCUw
-	 vZWdCC+YB0ot9hakmVW0OntIZdbBX+foofH2FFLMb8W4eCSq7CWr/ocv6KX02Q3hYL
-	 i0NKjW1cFWfo/8fUuC/6AWMgH2kV1AwyOn5KlVOa8rqKUqqVJLDc6utoaWrIVfLaHp
-	 UVbyG8fhRCQh2hN3pe77n85x0eTIhobZQHgQLE7hbX9bDPoz6qLsXCkNz6QKRTroAD
-	 RYi3vIcEQd7AbosQStS30Wlg5aB4yXn+pkeEFrvOgu0IWpCg11Ok+8N8GmX23DSrDW
-	 wLyqjWvZ2KC9g==
+	s=default; t=1797587147;
+	bh=GvMIWawEiGx6XO2+zGuB5OyDdMzF9ChiYJe9BSK2nOU=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
+	b=NwBeaF3xr42E84pVJnxxH7hv6IQ46QCZFSKgCdCpGudU7vDfWVjLBeJVK//TPR287
+	 gUsJUimP4txmWoo3SuH9Ywi1LKfTPbmHpDW3V02Ia2gKkFVPMLvOJFEUkQqWDl1Wxt
+	 W/luI950xS1KlLPVblBcNBiENcccrnWM1H0hOstFNcaJKyRplnoK9rGf0kTzY4KSTP
+	 rjTXltB2lbzKCqwAdPAqDMiW45/I6Uq4abSnevJfEovM57IbKbBkctMJ1hY+Gd4icw
+	 YmEpPw2mPU8g6IK42/1E7gG8on5UUu4h3mQ2pHMnDnKMtZkNQTxBON+POTGNbg3hCQ
+	 3sKvl1jt43coA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2D5AD80E65;
-	Fri, 18 Dec 2026 08:51:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2BC7840D4C;
+	Fri, 18 Dec 2026 09:45:47 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 93660111
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:51:39 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 7CA4F169
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 09:45:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 79D8F60FA4
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:51:39 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6E58C606E9
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 09:45:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eG5Dy5I67du7 for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 08:51:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6B1A160A6F
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::630"
+ id Bw5ctczfAJ2a for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 09:45:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F06BC606B3
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::630; helo=mail-ej1-x630.google.com;
+ client-ip=2a00:1450:4864:20::62e; helo=mail-ej1-x62e.google.com;
  envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=googlemail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
- header.a=rsa-sha256 header.s=20260707 header.b=N3fV2on8
-Received: from mail-ej1-x630.google.com (mail-ej1-x630.google.com
- [IPv6:2a00:1450:4864:20::630])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 6B1A160A6F
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 08:51:36 +0000 (UTC)
-Received: by mail-ej1-x630.google.com with SMTP id
- a640c23a62f3a-c5678b92ac1so250270466b.0
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 00:51:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20260707; t=1797583895; x=1798188695; darn=buildroot.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=TnghGZXPlzw8xhRda/+y2wcRk26qN/uhgpiBKJ1qvXg=;
- b=N3fV2on8rGs216Zpd8GsXxZZXpr5lPTxQxxJ31YRMYwskQXMBk5so+t04U79hd4L7e
- JDqeU6j8CMQDz6w1PxYSAkLWLXIX2U1swb1X2IJfPisaU82xivR9lh+Wj0RU3tfixyar
- /4gki4SfuKMypRvEtMtISNdRWkcd9Le2lSmv42fYqUm1oGoWqixG85APCvh2PVezZrIp
- 8+E4KS0v6rJ/iqZGsoyCLTtgQF63DFAhGnbY5J6CTld9TyWw2rrzKnhJlsLmpdkOS0jV
- SBoVor1NHU0pNGnrxSLY2Jobr8+7I6tu7r/7XM8tScmBVGTLW9QyfGgO4e4HcSpQc7XD
- 78Lw==
+Received: from mail-ej1-x62e.google.com (mail-ej1-x62e.google.com
+ [IPv6:2a00:1450:4864:20::62e])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id F06BC606B3
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 09:45:43 +0000 (UTC)
+Received: by mail-ej1-x62e.google.com with SMTP id
+ a640c23a62f3a-c598afac7ebso1730966b.1
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 01:45:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797583895; x=1798188695;
+ d=1e100.net; s=20260707; t=1797587141; x=1798191941;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=TnghGZXPlzw8xhRda/+y2wcRk26qN/uhgpiBKJ1qvXg=;
- b=dOmVFCBiAASqt8zArK9A2j7PqraBR493kTKQ75UMkRJgYsJax6GFnwyGp7i/CeIqWR
- g03AJJFdNUIji45HUADIu+Z8OaDLzPOSYzFrmeEO3HvrFfm167YIW9nKjvblSrgt+hW7
- 4f4V2kXNU9DnaL/bTfPyS+5TazPcw0cWhAiBlPDdnjshFoAVmYH/giuegkqzEdRNDC9K
- UTGIYLp5clUGcBcD8qSRGv00vtmudcOik/ABKjl07GxTEE53+Av8bD7LuBHmxo7MdAsn
- tw61A9NfkKg7rnYj76BbQhWFPLmKUaYkKaXU5ZeViOGxtN0XOYmVxfNCn8F1o/XwfH/h
- /7Pw==
-X-Gm-Message-State: AB4q+uHWa0GdPPwOjJ/SLl5LW1WJFb85F4ot/jjr8vcfx5xT8B8Txo3b
- zpvPNLIoFXiz9xLAMcqqhlSliyaNxA2ojJM+cIdH604+/NTMkroYosrwuKp6mA==
-X-Gm-Gg: AZFdTZeD1H2NPwFyaigNlqnEE02d46yjuG97lo/WgL8occpTIrX5S60kJtPXLAcQBgp
- JFmd5/+8VPL3S3bAHgsuuZLCUUpWcPCjsVpybwjPJ/T9oozJ+/bRB3VAOw9HzeKKGUAo3GIztjz
- 0nvoDIYEClMD7BIivxyCcwZorhnGJ8dsAypNRcp21PfGACiNaVBw+gCNi494MDb4MSs5oPPC2O7
- i9spUSyrxOPcEp1h1xjWpeAiF0/29btJyJpAJMOagVBtCigQlltRGZb3YJ4cjU7PyWjMWW7Vcbl
- 4vKsvj63BvOXpsZQkThup9/lKzb+KTPiRK01NqF15WI03bPNNA9u+baevrfaUy/U4WPtT7D9h9q
- r0xHBpGCVtGCA/n/09e1U0OlCSSXEdOff2I2iUFNMjk42LdQBhb5M3sd6sqZm1Y/zVGAk/WlrDf
- gVFTLcGbkqLPzeuTAmyLvsT1dv2+pmVcJIWVJUGOibI5JgA2oL7+D2TUhKi6nrZ79PtHbcfWaFU
- VNYWHuAOMotdi+Xk8I00yw1ZGdTwP5lCVqKUtYkcM9CPtxxqPQidlQLV3er+cEupXHyPa5c8hLA
- q0rkVj+WugVku0tj6N2ipXGGA/YvvYXGvhxj6ncgcAbQmd6CrJ1Vo0iCkZvoYILaDdcS+arMpKy
- ItX+oGJjiHZ1b3Do/espdBaNmKo2sAA==
-X-Received: by 2002:a17:907:da5:b0:c59:8939:43e4 with SMTP id
- a640c23a62f3a-c59893945dfmr16417466b.19.1797583894808; 
- Fri, 18 Dec 2026 00:51:34 -0800 (PST)
+ bh=g2lK/nfIAszz5DgT+tlV5cKqQtmNxlTQYbWIq2lfA/o=;
+ b=iz3xVs8LPUNCpAViIvU8dF9jHMSDz0gdfzYU2QzLE2lCRItN7DWM6aV/6yXlWweJ6M
+ 8eecRBA3a7iEaeitUrqRY4UwDtBkMHYiPJx25w7kB2LLR0wN/nRcLdV9vIKf1XaizA/q
+ 8vjNYrFfQQvBgOuKSsHtoaRFyMSrDckonsr3RSPNXVfyD7Lr8hJVTpIVHShcxfddeZg6
+ kCdzc3t/w0ty4jMj6QAVYPr2rpjDk8Uny61nddgVxg2gGUnGoA4agWRwRBPvj1i22nA6
+ bMfb8qK46NWkbyBZ9YFC+vqmZVWnACcL/rQsU25l3yTxxIPlQ/AI38buNSWBaZqG3RCl
+ Fsig==
+X-Gm-Message-State: AB4q+uGZy4Tzfc58jER3UW/peh2ez419998JR9IddT1mkKpiTn6HGJ7E
+ UhgFzURmvZTkD+g+lZ7J5DfJz4pgRovNgF+AHvArI6t9tOcfbFJEm7fHKasJWg==
+X-Gm-Gg: AZFdTZew8vMJwVYU5u2KecG/6osiuZnq0XYHCWlm+DA+BgT/Fuix3fKyj19LWm/fD+o
+ ST/YBaPtU2HzWnIogPJ8cYfynsbs/5YDKubG4qSEDtWeKXlcgagjs0U5kxnfXCz/POK0VB9glt0
+ F+pLtCUNr7C79Ipr9jCwQcOs0JZaGsX2cYH+uLmwObWcYzy+sSMyvddxJVDgwAG5tp1HKm/9y3f
+ AFTyA+7Gl2bdk/cA0YXawgkBJkbe869Jo6WC6jQjzC3Zr1WvNP+oVwItL+6o/PQc83+Ya/GshSR
+ AtIiJ4ywNEY7Kh/sfyysQtb7q1SiUNB+768gWYaTcXSPifBfxTlrl1q4/ikWYyyE0j9F1sXbInU
+ ZzYuFeDLdZkKJkyCtKM0nUBnRVElnpFEAtBHAXYHnSaxL63gicIaPhx8zrhw8+qP5+rh0DGKXIl
+ ShnZi0cAPaSxmH6h1IRu/umn0inFNffD5K6Pz9CE2qM5CCy59cH8sXZ4BMVA46pQXBFCFv/M/Yn
+ +yFoTZz+syyHU8cL7egaeBp9r+8VJnX6qBSMNUsF77CrRDBKCYRQeBsPKmMeudps6hyZi3nATma
+ 4OifonXKqs98fu1aGT6Vp4au3cfRT6UAMl52adwVWoMjkN4HO0o4eLTObfZhRT8Zt3CQbuJdF7B
+ 1tK5tIUm81QqZeHR4NUt013KIQgoAW9FG8CxmHgyFouNlQN99kXU=
+X-Received: by 2002:a17:907:9612:b0:c55:6402:4565 with SMTP id
+ a640c23a62f3a-c56a3781e82mr332509366b.42.1797587141307; 
+ Fri, 18 Dec 2026 01:45:41 -0800 (PST)
 Received: from development2.visionsystems.local (mail.visionsystems.de.
  [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670cae328sm247827366b.11.2026.12.18.00.51.34
+ a640c23a62f3a-c56c6e710desm31508766b.81.2026.12.18.01.45.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 00:51:34 -0800 (PST)
-From: Yegor Yefremov <yegorslists@googlemail.com>
+ Fri, 18 Dec 2026 01:45:40 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Fri, 18 Dec 2026 09:51:33 +0100
-Message-Id: <20261218085133.1995587-1-yegorslists@googlemail.com>
+Date: Fri, 18 Dec 2026 10:45:40 +0100
+Message-Id: <20261218094540.2220024-1-yegorslists@googlemail.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/python-automat: fix setup type
+Subject: [Buildroot] [PATCH] package/python-pymupdf: fix build with SWIG 4.5
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,57 +124,212 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: James Hilliard <james.hilliard1@gmail.com>, Bernd Kuhls <bernd@kuhls.net>
+From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
+Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+ =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-automat is built with setuptools: its pyproject.toml sets
-build-backend = "setuptools.build_meta" and requires setuptools and
-setuptools-scm. Upstream commit 643f7ce4ff0d ("allow 'hatch version' to
-work") only added hatch-vcs and a [tool.hatch] section so that the
-"hatch version" command works, it didn't switch the build backend.
+The classic implementation of PyMuPDF, which is the one we build, uses
+Python 2 C API functions in its SWIG interface files, which only
+worked thanks to compatibility macros in the SWIG generated code. SWIG
+4.5.0 removed them, so the build fails:
 
-So switch the setup type back to setuptools, and add the missing
-dependency on host-python-setuptools-scm. host-python-hatch-vcs is
-kept, as hatch-vcs is still listed in the build requirements.
+  fitz_old.i.c:7315:16: error: implicit declaration of function 'PyString_FromString'; did you mean 'PyLong_FromString'? [-Wimplicit-function-declaration]
+  fitz_old.i.c:7601:28: error: implicit declaration of function 'PyInt_AsLong'; did you mean 'PyLong_AsLong'? [-Wimplicit-function-declaration]
+  fitz_old.i.c:9531:30: error: implicit declaration of function 'PyString_AsString' [-Wimplicit-function-declaration]
 
-This has been wrong since commit 884626ede203 ("package/python-automat:
-bump version to 25.4.16"), which switched the setup type to hatch. It
-went unnoticed because host-python-hatch-vcs pulls in
-host-python-setuptools-scm, which in turn pulls in
-host-python-setuptools. It therefore affects 2025.11 and later.
+In addition, since SWIG 4.4.0 the %init code ends up in the int
+returning exec function of the multi-phase module initialization,
+where "return NULL" fails:
 
-Fixes: 884626ede203c6a055fbbdab0cc0219fc5ae2cbf ("package/python-automat: bump version to 25.4.16")
+  fitz_old.i.c:36486:12: error: returning 'void *' from a function with return type 'int' makes integer from pointer without a cast [-Wint-conversion]
+
+Add a patch that uses the Python 3 functions these macros mapped to,
+and returns -1 from the %init code with SWIG >= 4.4.0. It is not
+upstreamable, as the classic implementation is no longer part of
+upstream releases since 1.24.2.
+
+This issue has been present since commit f8a1acdb6c30 ("package/swig:
+bump version to 4.5.1"), which updated SWIG from 4.1.1. It therefore
+affects 2026.11 and later.
+
+Fixes:
+https://autobuild.buildroot.org/results/912d36a26374de494646c86caa3f3cf54f473d7b
+
+Fixes: f8a1acdb6c300b32c4b29a9b41e9cafbd1389962 ("package/swig: bump version to 4.5.1")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
- package/python-automat/python-automat.mk | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ...rc_classic-fix-build-with-SWIG-4.5.0.patch | 151 ++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+ create mode 100644 package/python-pymupdf/0002-src_classic-fix-build-with-SWIG-4.5.0.patch
 
-diff --git a/package/python-automat/python-automat.mk b/package/python-automat/python-automat.mk
-index 807846b4af..dacfc205ce 100644
---- a/package/python-automat/python-automat.mk
-+++ b/package/python-automat/python-automat.mk
-@@ -7,9 +7,9 @@
- PYTHON_AUTOMAT_VERSION = 25.4.16
- PYTHON_AUTOMAT_SOURCE = automat-$(PYTHON_AUTOMAT_VERSION).tar.gz
- PYTHON_AUTOMAT_SITE = https://files.pythonhosted.org/packages/e3/0f/d40bbe294bbf004d436a8bcbcfaadca8b5140d39ad0ad3d73d1a8ba15f14
--PYTHON_AUTOMAT_SETUP_TYPE = hatch
-+PYTHON_AUTOMAT_SETUP_TYPE = setuptools
- PYTHON_AUTOMAT_LICENSE = MIT
- PYTHON_AUTOMAT_LICENSE_FILES = LICENSE
--PYTHON_AUTOMAT_DEPENDENCIES = host-python-hatch-vcs
-+PYTHON_AUTOMAT_DEPENDENCIES = host-python-hatch-vcs host-python-setuptools-scm
- 
- $(eval $(python-package))
+diff --git a/package/python-pymupdf/0002-src_classic-fix-build-with-SWIG-4.5.0.patch b/package/python-pymupdf/0002-src_classic-fix-build-with-SWIG-4.5.0.patch
+new file mode 100644
+index 0000000000..4c2297676d
+--- /dev/null
++++ b/package/python-pymupdf/0002-src_classic-fix-build-with-SWIG-4.5.0.patch
+@@ -0,0 +1,151 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Yegor Yefremov <yegorslists@googlemail.com>
++Date: Fri, 18 Dec 2026 10:28:49 +0100
++Subject: [PATCH] src_classic: fix build with SWIG >= 4.5.0
++
++SWIG 4.5.0 removed the Python 2 compatibility macros from the generated
++code, so the build fails:
++
++  fitz_old.i.c:7315:16: error: implicit declaration of function 'PyString_FromString'; did you mean 'PyLong_FromString'? [-Wimplicit-function-declaration]
++  fitz_old.i.c:7601:28: error: implicit declaration of function 'PyInt_AsLong'; did you mean 'PyLong_AsLong'? [-Wimplicit-function-declaration]
++  fitz_old.i.c:9531:30: error: implicit declaration of function 'PyString_AsString' [-Wimplicit-function-declaration]
++
++Use the Python 3 functions these macros mapped to instead.
++
++Also, since SWIG 4.4.0, the %init code is placed in the module exec
++function of the multi-phase initialization, which returns an int, so
++returning NULL on error fails:
++
++  fitz_old.i.c:36486:12: error: returning 'void *' from a function with return type 'int' makes integer from pointer without a cast [-Wint-conversion]
++
++Return -1 there with SWIG >= 4.4.0.
++
++Upstream: N/A, the classic implementation is no longer part of releases since 1.24.2
++Assisted-by: Claude:claude-opus-5-5
++Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
++---
++ src_classic/fitz_old.i       |  8 +++++++-
++ src_classic/helper-fields.i  | 14 +++++++-------
++ src_classic/helper-select.i  |  2 +-
++ src_classic/helper-xobject.i |  2 +-
++ 4 files changed, 16 insertions(+), 10 deletions(-)
++
++diff --git a/src_classic/fitz_old.i b/src_classic/fitz_old.i
++index 34f46f0..e0d49b0 100644
++--- a/src_classic/fitz_old.i
+++++ b/src_classic/fitz_old.i
++@@ -203,7 +203,13 @@ static PyObject *JM_Exc_CurrentException;
++     if(!gctx)
++     {
++         PyErr_SetString(PyExc_RuntimeError, "Fatal error: cannot create global context.");
+++        /* Since SWIG 4.4.0, %init code is part of the int-returning
+++        Py_mod_exec slot function (multi-phase initialization). */
+++        #if SWIG_VERSION >= 0x040400
+++        return -1;
+++        #else
++         return NULL;
+++        #endif
++     }
++     fz_register_document_handlers(gctx);
++ 
++@@ -6790,7 +6796,7 @@ def get_oc_items(self) -> list:
++             fz_try(gctx) {
++                 pdf_page *page = pdf_page_from_fz_page(gctx, (fz_page *) $self);
++                 if (!page) goto finished;  // have no PDF
++-                int xref = (int) PyInt_AsLong(PyDict_GetItem(linkdict, dictkey_xref));
+++                int xref = (int) PyLong_AsLong(PyDict_GetItem(linkdict, dictkey_xref));
++                 if (xref < 1) goto finished;  // invalid xref
++                 pdf_obj *annots = pdf_dict_get(gctx, page->obj, PDF_NAME(Annots));
++                 if (!annots) goto finished;  // have no annotations
++diff --git a/src_classic/helper-fields.i b/src_classic/helper-fields.i
++index 721dc34..e173acc 100644
++--- a/src_classic/helper-fields.i
+++++ b/src_classic/helper-fields.i
++@@ -323,7 +323,7 @@ PyObject *JM_listbox_value(fz_context *ctx, pdf_annot *annot)
++     pdf_obj *annot_obj = pdf_annot_obj(ctx, annot);
++     pdf_obj *optarr = pdf_dict_get(ctx, annot_obj, PDF_NAME(V));
++     if (pdf_is_string(ctx, optarr))         // a single string
++-        return PyString_FromString(pdf_to_text_string(ctx, optarr));
+++        return PyUnicode_FromString(pdf_to_text_string(ctx, optarr));
++ 
++     // value is an array (may have len 0)
++     n = pdf_array_len(ctx, optarr);
++@@ -609,7 +609,7 @@ void JM_set_widget_properties(fz_context *ctx, pdf_annot *annot, PyObject *Widge
++     Py_ssize_t i, n = 0;
++     int d;
++     PyObject *value = GETATTR("field_type");
++-    int field_type = (int) PyInt_AsLong(value);
+++    int field_type = (int) PyLong_AsLong(value);
++     Py_DECREF(value);
++ 
++     // rectangle --------------------------------------------------------------
++@@ -642,7 +642,7 @@ void JM_set_widget_properties(fz_context *ctx, pdf_annot *annot, PyObject *Widge
++         dashes = pdf_new_array(ctx, pdf, n);
++         for (i = 0; i < n; i++) {
++             pdf_array_push_int(ctx, dashes,
++-                               (int64_t) PyInt_AsLong(PySequence_ITEM(value, i)));
+++                               (int64_t) PyLong_AsLong(PySequence_ITEM(value, i)));
++         }
++         pdf_dict_putl_drop(ctx, annot_obj, dashes,
++                                 PDF_NAME(BS),
++@@ -670,7 +670,7 @@ void JM_set_widget_properties(fz_context *ctx, pdf_annot *annot, PyObject *Widge
++ 
++     // entry ignored - may be used later
++     /*
++-    int text_format = (int) PyInt_AsLong(GETATTR("text_format"));
+++    int text_format = (int) PyLong_AsLong(GETATTR("text_format"));
++     */
++ 
++     // field label -----------------------------------------------------------
++@@ -701,14 +701,14 @@ void JM_set_widget_properties(fz_context *ctx, pdf_annot *annot, PyObject *Widge
++     if (field_type == PDF_WIDGET_TYPE_TEXT)
++     {
++         value = GETATTR("text_maxlen");
++-        int text_maxlen = (int) PyInt_AsLong(value);
+++        int text_maxlen = (int) PyLong_AsLong(value);
++         if (text_maxlen) {
++             pdf_dict_put_int(ctx, annot_obj, PDF_NAME(MaxLen), text_maxlen);
++         }
++         Py_XDECREF(value);
++     }
++     value = GETATTR("field_display");
++-    d = (int) PyInt_AsLong(value);
+++    d = (int) PyLong_AsLong(value);
++     Py_XDECREF(value);
++     pdf_field_set_display(ctx, annot_obj, d);
++ 
++@@ -748,7 +748,7 @@ void JM_set_widget_properties(fz_context *ctx, pdf_annot *annot, PyObject *Widge
++ 
++     // field flags ------------------------------------------------------------
++     value = GETATTR("field_flags");
++-    int field_flags = (int) PyInt_AsLong(value);
+++    int field_flags = (int) PyLong_AsLong(value);
++     Py_XDECREF(value);
++     if (!PyErr_Occurred()) {
++         if (field_type == PDF_WIDGET_TYPE_COMBOBOX) {
++diff --git a/src_classic/helper-select.i b/src_classic/helper-select.i
++index 33400df..9fe52f0 100644
++--- a/src_classic/helper-select.i
+++++ b/src_classic/helper-select.i
++@@ -232,7 +232,7 @@ void retainpages(fz_context *ctx, globals *glo, PyObject *liste)
++     Py_ssize_t page;
++     fz_try(ctx) {
++         for (page = 0; page < argc; page++) {
++-            i = (int) PyInt_AsLong(PySequence_ITEM(liste, page));
+++            i = (int) PyLong_AsLong(PySequence_ITEM(liste, page));
++             if (i < 0 || i >= pagecount) {
++                 RAISEPY(ctx, MSG_BAD_PAGENO, PyExc_ValueError);
++             }
++diff --git a/src_classic/helper-xobject.i b/src_classic/helper-xobject.i
++index 7f9c9c9..be09f3d 100644
++--- a/src_classic/helper-xobject.i
+++++ b/src_classic/helper-xobject.i
++@@ -137,7 +137,7 @@ static void show(const char* prefix, PyObject* obj)
++     }
++     PyObject* obj_repr = PyObject_Repr( obj);
++     PyObject* obj_repr_u = PyUnicode_AsEncodedString( obj_repr, "utf-8", "~E~");
++-    const char* obj_repr_s = PyString_AsString( obj_repr_u);
+++    const char* obj_repr_s = PyBytes_AsString( obj_repr_u);
++     printf( "%s%s\n", prefix, obj_repr_s);
++     fflush(stdout);
++ }
 -- 
 2.34.1
 
