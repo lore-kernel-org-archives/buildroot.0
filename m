@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32BF606A32D
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 11:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2AA5606A336
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 11:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KBNrbEG3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VDRSbfG4
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K9V9BZ5D;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JPJTnWEp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AF367410C1;
-	Fri, 18 Dec 2026 11:10:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 14A93410EE;
+	Fri, 18 Dec 2026 11:10:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8J4Ws-3H9EIN; Fri, 18 Dec 2026 11:10:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 99BA3410C6
+ id 5APENsLGQtgF; Fri, 18 Dec 2026 11:10:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 04995410F2
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797592254;
-	b=nfVAzYJBFYBcyEXjcrCIEL1Uard31Moq83E8iKIoRBgW0jHzhkmZ75/9sJtHOym8wV28
-	 C6WbtX0lKmTjAhTxBT2FfPVh/02hqLi7We22rxn2CbvYu/abjXiPJOIT4ZqyGamcVy6EQ
-	 K0YTwPFhVxDw7K6rXT1NZtkAHjDMUqkJ6V7k/dsp+pYI0N+hsWYaxroW7YeZgUjLr0r+r
-	 8q50mdh/qhuH6oLiouaLMJ5jUpsdTUqGRc0AjBFYHXMJt2laAH/dDU+dUrMZJ5S+BX+CB
-	 LXFW7OyuNcSn9kL3oo5fOlP7X2qCLbiefxFFjHxTLpVO+Ceohs1igbC+5kqIFQT5MEw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797592257;
+	b=m+KoCWh+VeWvBdo+/KCgXaDMoDrOkmJUI+pKSdYCGegavGpBqcoB98FRyhYwGDXtbOQt
+	 wsb5GZtoMBRLpQIZxDEfKG/D9WUzAmbNLRxF70yOkwlVlMrK0YFSPCMtyn64UtL5ovhNp
+	 jULTE4c8ChqtJvZP1ff8zciGCwJMVxsJ+F6a8TeoVYT53g6lZXqx8TzjR63dQLwyMKqNc
+	 IVdXe7YV8vXNwbRh1bI3CCW7jQUQlxKCHR+ZWpO9QG5fQwsSwKalec37alUXP6B5MK7cF
+	 LOLaNcFaq1tj5X9WDgeMndkw3ENZbo+/5e+4ktAmX//ZX7GkkhrP2uRXZhYIvWZDigQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797592254;
+	c=relaxed/relaxed; t=1797592257;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,112 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=bs0AvyYb8wzVvtD6uUwU6cMTSNcuu5i8LYe+89G1eNY=;
-	b=ZlpK1Xwd2stFnFGPVMU8GuRYU1nfQ2EfcTG3DaQQ8x/Jnof58IwjdxS4c6J7+V4BCYKe
-	 zpVQWdGJxvXEPRLyavjbGNmmoBH9G4Cjlkm6xNMf0bvMgpf2ROE/SN+JLj/6riw50ASKF
-	 Wpf4dQ4/Wuzy/cLTNY4V9mEAZimZO9Xz+mjdafb9nS4N19iiSvrHtmT10U8cSwBSFJ/C8
-	 UuDyBYj8S/dNg1gz1BcDK1rO7tvXS1hzd1wHFvjzgDbHjLFReTPWVViqpsdsAJRQM5wIP
-	 M7D8l58bzN+CxXwuwnK8+Zd8ekUUgTn07ePExEzPaEoDWERAW/YC2zIrMOYP0uiuISw==
+	bh=eI70ESt8SaWHz8ULmXXDyGFxDgOMl8u+IO4Dtzgr69s=;
+	b=LaZ89G4mavaamDHUzLb3PdRb+3bl8607bBuEfklBtofoQud6MsVefDP5ZaMp16t79Upm
+	 6tBe18BGZ41AJrIo3gti866VjgTwwwRkeeSIExLuUlr+aANkEdz5s5TtWAW+vlaS+k2Rn
+	 JcVmCfIuLzDcKKh/EEhwACKhANrU3T8WI4jCe/ofjyBsRykoNbJ7ebekmPI8Uwl3ebkMP
+	 DWZVsZhecFhMBnrtllG4KVHlyk5xRROU/lyFShPMTED7w5VrmYHcWjJ80kz9lA5v0RlZ+
+	 TCFCjSCfL3vwJ4ykGhI/AMw/grM02HMbJazCIOy5v4yHZ8yBcGka3S5PeWRSOdHfnpg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797592254;
-	bh=bs0AvyYb8wzVvtD6uUwU6cMTSNcuu5i8LYe+89G1eNY=;
+	s=default; t=1797592257;
+	bh=eI70ESt8SaWHz8ULmXXDyGFxDgOMl8u+IO4Dtzgr69s=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=KBNrbEG3l9vikDIFMDckzzeuDeqV4XhyKmcLIYODw13c8POmX+AD1NsKND3SPxpd9
-	 P7lk4S21N7JYyqE5sgCmuXiZVhrnMmAAAlyDVBuIX8Klq4ARGz+wR0tQVXXujH0GLO
-	 urYQriDTs/D0as4NYRbE/EzI0g8dAsRyjmef/1ASCl7m4susN2qX/ag709PUVXSVHo
-	 g23eNtYZCKYEdOh5p6Iw0sJrKfTThTntyTAkMTdTLqHmVuz4wFhXoM2ClqnF1Sucmi
-	 +d83pEs+6u26YAdehcT/K41SgtqEqFuzXEtUhYMwQ42HQNSyUbZTYybMZ0aHCBf3WW
-	 bebtYZZJpGNdg==
+	b=K9V9BZ5D6QAavCyNW512/sH2WvXftXCwcu1FCr0mBwBEbIEo9W22V0eTBcJMFbUx9
+	 TCFUAzfvdiZAx2joy98sosVstdJpedRSLPZaxhL7VA0Un9bdOdy2701sGBvkKoV5Fr
+	 tb0N89gnpRk29joVA1MQtoOZeBNdPqRoy9qhgd+H7e/fb8UkqhznA9RT/tmJ3IKRGj
+	 pBQFA7CuyzQqvXjkK34I16CxLxAObPAbRlnct1MlIjjQkTElxulACO+C1xw7JccxRA
+	 ZJIOu1uNHZ93JriabCeW4FSzuMD3hFque9IA80dPoXFem5LtugyWEl3NZp0dmazDiq
+	 aHqtrqnIisczA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 99BA3410C6;
-	Fri, 18 Dec 2026 11:10:54 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id E08CBD7
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 04995410F2;
+	Fri, 18 Dec 2026 11:10:57 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 793DED7
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id D1E3440286
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:52 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 5F85740286
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eDWTQuNP4NW9 for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 11:10:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org DA8F440128
+ id OQjOGEnSmam3 for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 11:10:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 605CE40128
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::336"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::329"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com;
+ client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=VDRSbfG4
-Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com
- [IPv6:2a00:1450:4864:20::336])
- by smtp2.osuosl.org (Postfix) with ESMTPS id DA8F440128
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:51 +0000 (UTC)
-Received: by mail-wm1-x336.google.com with SMTP id
- 5b1f17b1804b1-4bd8159a322so13726455e9.1
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 03:10:51 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=JPJTnWEp
+Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
+ [IPv6:2a00:1450:4864:20::329])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 605CE40128
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:53 +0000 (UTC)
+Received: by mail-wm1-x329.google.com with SMTP id
+ 5b1f17b1804b1-4bd97590eb2so15377095e9.2
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 03:10:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797592249; x=1798197049; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1797592252; x=1798197052; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=nSXM5K67talnfjISTWA38Eqm2UUH47EDfTAV5lENof0=;
- b=VDRSbfG4CcOhKnxDPvNLLmrsggI2sRfekL/I2Yi1HpNlFEFhB7/m5QEpToNPCupYYs
- h8Vzjn2bzOUYYAbAY2bfrw7lC47/70skq892VXIQkE5i7fC4SE3fzaD4MiQ71m4K8GJB
- UZghQ4P4NaPxui+ZfOhRhom06X95K30j+H63HKa8tFDjX9eCLBENNNwbGYAEPdzncL/u
- y7JtWGbbzunOmvQ4K0RiqN1wDlRB9g5tnKMOEv9M9hryHJSJsU1Elq87QgHWOnhzsUpn
- t/tJmR9ubMi41nAKyQAtQ/7gGlqO1mE4PAVJrc3X0iHpxmTwkccoCx2/XYZvqIsEibMo
- GmGw==
+ bh=muY3pmX8b92bPXV5Fli0qrGHrtCMVuojObhKsjU+XZs=;
+ b=JPJTnWEp/H73oVZWFs362vkGpFQbwMxH+vLTFKYH5dSxXo4XceD+lmnPNDMROtVjeW
+ 6bCWh8GFgxMgRikERVDTFD251GlGLdK09eFSZc7M4cY28D1yIaRAZ2FwMnndoAszooX9
+ MsxN0A0D+jLUlZA5Y1QIU6GJ9DpYM9MEkCH25Hb8InI5VrPL6tbHru1/sO1qSTjrV1of
+ ozVbu8gV0VKDyP3jv7Eis+dWymXrEahN7vWTtu3oczzuNxUNaVc4nxz5DbYMxPDe7Fw5
+ iFh8IQrTY6OUIkYI+rZ0dnppaq7WIXK7GG3xHNbmAiNYZuPoA5L2Q4LEjVCzqxc7zr00
+ /IKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797592249; x=1798197049;
+ d=1e100.net; s=20260707; t=1797592252; x=1798197052;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=nSXM5K67talnfjISTWA38Eqm2UUH47EDfTAV5lENof0=;
- b=IQd1jlcUK6urK7Wt08sAfsrCD8+jNnTGBAtaHiYJxRoBdH5FIv7vBtvbo8TzCnTLZM
- 1XbYAtHUCk4TDW6sX8xp5sXTY25ryH6FgjNhnFHKA5MN5DOdcyPANHpiDKWVFZiEglne
- kGrXtZ9Xx5K4eRaUHTw5CVaIl79BzEzzu9hYEQk0Tp9rAUwL7sfm1IHkB7x8OKajGWDn
- BaOnrQZFe0KqPsNjoUrC4H0aEwUqQK04JH+tGXzq3AVTPZcihPJ9hfkrpcMCHTOWLTgn
- PMDzXRcs/9EdNcR7q/NT09CzDpMhDdTTIKCw65hAwAfub5gNPkBrSPNUzUvLKEa2oKW4
- 2Nqw==
-X-Gm-Message-State: AB4q+uFLA/sx86eLmanIVUeM/cpPRzZWCI+hFAYSpRy3SUU16fWZKiwu
- 7sN7Hx9cMBTEoK+rxidQp44VqjjHFWL3bxD25PpWKNrK5F8CsoRmqHPq5lrqRdeo
-X-Gm-Gg: AZFdTZcjlPONW3ASleu0KI5bxfYKzLv7VxhEmvJiNtUbpyF4o4u5vLuuPl9RpmcWXgo
- EEgJ73pTOH02A0gGOSQ2SQscFhN/puHYhqYUDooasKfIj9C2vaRv5JZ9+8WnNWomnNpIYBBPQcG
- rFPN/KxwfC91uj06huIUcEhmSJYAPvxWXg/v9AdZc9SxlrrNqs/R/rwEeVxFx8smIfkEXNRdexE
- R4uRdExfHzxQ7ihl/3dpg3VnWUPsnxeFTsQY2MPlyXFnEQM2Awrbzx0PxUzXqKUuTAf1hRXvrz8
- pl9gc/IVRRBSKKYtSsrpiEsIEqgU6xpP7g0LZeypwxH5nfBp91WTjNt+6xaMoS+rDemy2vNlZIa
- dYdOBhKXcUpuWZafZAgmXfJX3pOeAOmooYdA6DuK3VnW+j3H1XwKv06MvW5SAPIPcQ5tgh9Np/Z
- ab38JyC31SlDwNK1nsU7cDbMABlAsh+5MQOcaVnP6QeAIDgWcqu4MXj0b3wSfKTuKrTbXbijsz9
- w9Qtq1LH0Mjz8KYZJXPOA+SVfYOcn+g7G9VS+LpdawTPGztbcYPLux7fyfDmdjJNOXS3VoHVTRY
- 4PH4pRb9le8hkxWjyOibKqgPbLpA73OxmimWoyiqEkYkon6mcD2DcBbn6ZhWI8CM0aEyRhr+SA=
- =
-X-Received: by 2002:a05:600c:e544:b0:4bc:13e7:f9f with SMTP id
- 5b1f17b1804b1-4bd9e0cc965mr69759625e9.23.1797592249350; 
- Fri, 18 Dec 2026 03:10:49 -0800 (PST)
+ bh=muY3pmX8b92bPXV5Fli0qrGHrtCMVuojObhKsjU+XZs=;
+ b=zEGHNCfzCxmF9U3z66yvBRSn3ikoxEGCTz9HfSTtVc6JNmIckYMjdhzKkg9CdiA/MR
+ 5v+w9ibHcJ6cN+mBqEK6VYj46tP0NWBAkvkJ9X9qQitvLQWnvesGUKRZE8MYCqeAgpJo
+ YR262UHv6ejNvDAMxBLasnEhz1jMB8i0YQs0I5+Zmq/uke4ZK7ySHYr4o3IxJHTSVDAo
+ dM8Sorkkt3hSTLU6bOpBjHSQ/47E+e6R/pLPw9w0JEsS6XAIWujgto0IdQUPnP156GdN
+ /XN3wlUlXITD0WRIDiDtvPnmMEaAG0JNFfHzgHVN+b4szRBcRhTPkEPi7XI8Tp4UeUGS
+ 2XUA==
+X-Gm-Message-State: AB4q+uFc6YaIvcTqpGdrZduPmpN5jPPxgNQblUktN2CaflQLzXuYgJQS
+ qqWJHOuQOJj3AB+Afe7Md11oru6BpUmRWrfiOQoFZvAbL3mLWvbzdYzEF31RxmHW
+X-Gm-Gg: AZFdTZcU9e0KRB1xz2zc5tv6Axwvh2uJszviQ8vCh/rKM0dQoaWFWYn6/tp+MsvujaT
+ CQ84IY7XBCgF9TkEIGMwag2mUrcoBPgssdE64JPg5r4g9/bLW4mLvBFJ9yY9WJ7oPjuErktDsyt
+ Lr92IC0ZQYLKTqnAPCNe09p6j1Wy3ScnvkjK9vIx53YrUcZu0WuATuCUh8PDgvQABjhLw2HpKDZ
+ bu46eHE80YLv3cKa9Hj6tU7w9sW7G0qcHcPRnPS/vaLiBFM6bffMjfsgEufKYEw5j1YDWytreyZ
+ KS0nxv2f4zMex9WvGDqT8DsQ+6zbqBp44KE3o6fWDix/x0h2QVQQym/jz19tIichhGM4ceQmRQ/
+ JiIbgFVY86lAZTubGMfGPsOpnfmybqgsyHzqgNyo8LKrsr93pph3fEj7MWrHk1qXJaU9qT8s4nl
+ jRwBGubbnpr/4wzno7hQ6oJQiXevHldeCQBUlmfPRhxvtS7zcjoTntH8vBL+6PWxrhDUzsGfLMA
+ zVKwQr46guxgGHs+UkP3Qm0Ts9142xWDPHsYKawPq59OtYFNGges8vP/HpQNIRudByG98gAaVgh
+ DLCaP1qjgNmQmQ7UpIL0ZwjtJMc4DOxJx/O+8v9tff0Cg7dKp2/gCiAZ7OfbC+NPjv94mn1C
+X-Received: by 2002:a05:600c:4ecd:b0:4bd:97b3:51e6 with SMTP id
+ 5b1f17b1804b1-4bda5f74e1bmr25895125e9.35.1797592251934; 
+ Fri, 18 Dec 2026 03:10:51 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd89790912sm313846565e9.7.2026.12.18.03.10.47
+ 5b1f17b1804b1-4bd89790912sm313846565e9.7.2026.12.18.03.10.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 03:10:48 -0800 (PST)
+ Fri, 18 Dec 2026 03:10:51 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Fri, 18 Dec 2026 12:10:41 +0100
-Message-ID: <20261218111044.2029305-2-angelo.compagnucci@gmail.com>
+Date: Fri, 18 Dec 2026 12:10:42 +0100
+Message-ID: <20261218111044.2029305-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218111044.2029305-1-angelo.compagnucci@gmail.com>
 References: <20261218111044.2029305-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v3 2/5] boot/optee-os: add a TA signing key
- option
+Subject: [Buildroot] [PATCH v3 3/5] fs/ext2: add options to build verity tree
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -160,104 +158,88 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-OP-TEE OS signs its Trusted Applications with TA_SIGN_KEY, and only
-loads TAs signed with it. Buildroot always used the default key,
-keys/default_ta.pem, which is public: anyone can sign a TA that OP-TEE
-loads. Recent OP-TEE refuses to build with it unless CFG_INSECURE=y.
+Like squashfs, build a verity hash tree for the ext2/3/4 root
+filesystem. fs/common.mk already has the hook: add the options that
+enable it.
 
-Add BR2_TARGET_OPTEE_OS_TA_SIGN_KEY, passed as TA_SIGN_KEY to OP-TEE OS.
-The optee-examples and optee-test packages build their TAs with the
-exported TA dev kit, which still defaults to keys/default_ta.pem: pass
-the key to them too. It goes in the environment, so a TA Makefile that
-sets its own key (the optee-test subkey TAs) keeps it.
-
-With a key other than the default one, xtest 1039 fails: optee-test
-ships subkeys signed with keys/default_ta.pem.
+This allows a read-only ext4 root filesystem checked by dm-verity, for
+systems that want ext4 rather than squashfs.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
 Changes v2 -> v3:
-- none
+- help: the filesystem block size must be a multiple of the verity
+  data block size, which veritysetup --data-block-size can change
+  [Fiona Klute]
 
 Changes v1 -> v2:
 - none
 
- boot/optee-os/Config.in                  | 12 ++++++++++++
- boot/optee-os/optee-os.mk                |  7 +++++++
- package/optee-examples/optee-examples.mk |  1 +
- package/optee-test/optee-test.mk         |  1 +
- 4 files changed, 21 insertions(+)
+ fs/ext2/Config.in | 30 ++++++++++++++++++++++++++++++
+ fs/ext2/ext2.mk   |  4 ++++
+ 2 files changed, 34 insertions(+)
 
-diff --git a/boot/optee-os/Config.in b/boot/optee-os/Config.in
-index af08375b9a..e504a7deec 100644
---- a/boot/optee-os/Config.in
-+++ b/boot/optee-os/Config.in
-@@ -167,6 +167,18 @@ config BR2_TARGET_OPTEE_OS_CUSTOM_DTS_PATH
- 	  CFG_EMBED_DTB_SOURCE_FILE option and no platform flavor
- 	  needs to be specified.
+diff --git a/fs/ext2/Config.in b/fs/ext2/Config.in
+index c50f22626a..2c5cd57a75 100644
+--- a/fs/ext2/Config.in
++++ b/fs/ext2/Config.in
+@@ -92,6 +92,36 @@ config BR2_TARGET_ROOTFS_EXT2_MKFS_OPTIONS
+ 	  option: using it may make the filesystem unreadable by
+ 	  U-Boot.
  
-+config BR2_TARGET_OPTEE_OS_TA_SIGN_KEY
-+	string "TA signing key"
++config BR2_TARGET_ROOTFS_EXT2_VERITY
++	bool "create verity hash data for root filesystem"
++	select BR2_PACKAGE_HOST_CRYPTSETUP
 +	help
-+	  Absolute path to the private key, in PEM format, that signs
-+	  the Trusted Applications. OP-TEE OS only loads TAs signed with
-+	  this key. The TAs of the optee-examples and optee-test
-+	  packages are signed with it too.
++	  Create verity hash tree for the root filesystem. This allows
++	  setting up a dm-verity device for the root filesystem, to
++	  ensure data integrity. The root hash must be provided from a
++	  trusted source, or with a kernel-verifiable signature.
 +
-+	  Leave empty to use the OP-TEE development key,
-+	  keys/default_ta.pem: it is public, so anyone can sign TAs
-+	  with it.
++	  The dm-verity device is read-only, so the filesystem must be
++	  mounted read-only. The filesystem block size must be a
++	  multiple of the verity data block size, 4096 bytes by
++	  default. mke2fs uses 1024 bytes on small filesystems: add
++	  "-b 4096" to the mke2fs options, or "--data-block-size 1024"
++	  to the veritysetup arguments.
 +
- config BR2_TARGET_OPTEE_OS_ADDITIONAL_VARIABLES
- 	string "Additional build variables"
- 	help
-diff --git a/boot/optee-os/optee-os.mk b/boot/optee-os/optee-os.mk
-index 38faf8bff7..c8367cf858 100644
---- a/boot/optee-os/optee-os.mk
-+++ b/boot/optee-os/optee-os.mk
-@@ -83,6 +83,13 @@ OPTEE_OS_MAKE_OPTS += PLATFORM=$(call qstrip,$(BR2_TARGET_OPTEE_OS_PLATFORM))
- ifneq ($(call qstrip,$(BR2_TARGET_OPTEE_OS_PLATFORM_FLAVOR)),)
- OPTEE_OS_MAKE_OPTS += PLATFORM_FLAVOR=$(call qstrip,$(BR2_TARGET_OPTEE_OS_PLATFORM_FLAVOR))
- endif
++	  The verity hash image will be called rootfs.ext2.verity,
++	  with the root hash in rootfs.ext2.verity.root-hash.
 +
-+# The TA signing key, also used by the packages that build TAs
-+OPTEE_OS_TA_SIGN_KEY = $(call qstrip,$(BR2_TARGET_OPTEE_OS_TA_SIGN_KEY))
-+ifneq ($(OPTEE_OS_TA_SIGN_KEY),)
-+OPTEE_OS_MAKE_OPTS += TA_SIGN_KEY=$(OPTEE_OS_TA_SIGN_KEY)
++if BR2_TARGET_ROOTFS_EXT2_VERITY
++
++config BR2_TARGET_ROOTFS_EXT2_VERITY_EXTRA_ARGS
++	string "Additional arguments for veritysetup"
++	help
++	  Additional arguments for the "veritysetup format" call. Use
++	  this if you want to set options, e.g. the hash algorithm,
++	  instead of using defaults.
++
++endif # BR2_TARGET_ROOTFS_EXT2_VERITY
++
+ choice
+ 	prompt "Compression method"
+ 	default BR2_TARGET_ROOTFS_EXT2_NONE
+diff --git a/fs/ext2/ext2.mk b/fs/ext2/ext2.mk
+index 89e0e7b9b3..da30218278 100644
+--- a/fs/ext2/ext2.mk
++++ b/fs/ext2/ext2.mk
+@@ -26,6 +26,10 @@ ROOTFS_EXT2_OPTS = \
+ 
+ ROOTFS_EXT2_DEPENDENCIES = host-e2fsprogs
+ 
++ifeq ($(BR2_TARGET_ROOTFS_EXT2_VERITY),y)
++ROOTFS_EXT2_VERITY_EXTRA_ARGS = $(call qstrip,$(BR2_TARGET_ROOTFS_EXT2_VERITY_EXTRA_ARGS))
 +endif
 +
- OPTEE_OS_MAKE_OPTS += $(call qstrip,$(BR2_TARGET_OPTEE_OS_ADDITIONAL_VARIABLES))
- 
- # Requests OP-TEE OS to build from subdirectory out/ of its sourcetree
-diff --git a/package/optee-examples/optee-examples.mk b/package/optee-examples/optee-examples.mk
-index fc90cfcff6..2f249bbbbf 100644
---- a/package/optee-examples/optee-examples.mk
-+++ b/package/optee-examples/optee-examples.mk
-@@ -27,6 +27,7 @@ OPTEE_EXAMPLES_DEPENDENCIES = optee-client optee-os
- define OPTEE_EXAMPLES_BUILD_TAS
- 	$(foreach f,$(wildcard $(@D)/*/ta/Makefile), \
- 		$(TARGET_CONFIGURE_OPTS) \
-+		$(if $(OPTEE_OS_TA_SIGN_KEY),TA_SIGN_KEY=$(OPTEE_OS_TA_SIGN_KEY)) \
- 		$(MAKE) CROSS_COMPILE=$(TARGET_CROSS) \
- 			TA_DEV_KIT_DIR=$(OPTEE_OS_SDK) \
- 			O=out -C $(dir $f) all
-diff --git a/package/optee-test/optee-test.mk b/package/optee-test/optee-test.mk
-index 23874b51b9..6493b2fa5d 100644
---- a/package/optee-test/optee-test.mk
-+++ b/package/optee-test/optee-test.mk
-@@ -33,6 +33,7 @@ OPTEE_TEST_CONF_OPTS = -DOPTEE_TEST_SDK=$(OPTEE_OS_SDK)
- define OPTEE_TEST_BUILD_TAS
- 	$(foreach f,$(wildcard $(@D)/ta/*_lib/Makefile) $(wildcard $(@D)/ta/*/Makefile), \
- 		$(TARGET_CONFIGURE_OPTS) \
-+		$(if $(OPTEE_OS_TA_SIGN_KEY),TA_SIGN_KEY=$(OPTEE_OS_TA_SIGN_KEY)) \
- 		$(MAKE) CROSS_COMPILE=$(TARGET_CROSS) \
- 			TA_DEV_KIT_DIR=$(OPTEE_OS_SDK) \
- 			-C $(dir $f) all
+ define ROOTFS_EXT2_CMD
+ 	rm -f $@
+ 	$(HOST_DIR)/sbin/mkfs.ext$(BR2_TARGET_ROOTFS_EXT2_GEN) $(ROOTFS_EXT2_OPTS) $@ \
 -- 
 2.53.0
 
