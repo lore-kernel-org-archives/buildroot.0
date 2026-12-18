@@ -1,112 +1,125 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AAE606A32D
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 20:48:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D4C0606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 20:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qbpAjcUK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=G3XhXkxy
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=fOxPBLS/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=C8FoYWDx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BBE6D61022;
-	Fri, 18 Dec 2026 20:48:38 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7915A82351;
+	Fri, 18 Dec 2026 20:50:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id x_uJ2p_9wO-w; Fri, 18 Dec 2026 20:48:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8CFB16103A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797626917;
-	b=BbxuSEwAEVk5/LV6zAU5qri1aeRSvLXy/lz0BZi4i+giIksZKIdJnuv1QCRfhaAXcKUC
-	 PyKzqij/rEXAeYlkJVcrl9R3Jdyo2OEgvmPWfLIOdPhOUSEDxkKdusLBAxnyAZCmN+b5r
-	 R902wL7tFp9eKl/xcVCtJXMkGPG5sta9VsQILn2hRNhC2z3vQi+fIGefKo8YvGqvhmRD2
-	 Omv9wadiummo8rQuyaOITf/dg28skiQkgELDTW885AHICBcYS+ziVCq5ERps5COWysCio
-	 FPDTgzshcSGz1SSiim8gIrf8pKYwOcjabnDZT3ckl1+QLaPUuE5TRTeg2d+y07wtzUA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bpa0LJjzoO4i; Fri, 18 Dec 2026 20:50:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CA59E82358
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797627010;
+	b=O/TDmktR179qTG/kW5/8Ky1kh03bjxAudeBuG3f+bXaS6h2LEbPUTy9E3GLwp/ItnXnr
+	 kYSbG1NTfMBHIM/ZIu3l0TdlC9NG0qH6YczBk15nIGR4AP/kIf5PcirMTL79+HAp7Eeqf
+	 +jZ8vXDq/07iXVa5dkRv26GMUPr/+cQFNafn+KTUFk0bKusn3eTVOkcma9bo4MoljxW7S
+	 RPfYbv5ZrQrvICvTzRWmaoACo5pDqynIcdO1XFzXbv44fJzz/pUjapfFiWBJknfNwkkLN
+	 HAWwKArpAF/g+kfLt3nFzQiB13dVLJUmXn3cE2zhmtvBPlVIqzl3/3jVOcxDv3HA/qQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797626917;
+	c=relaxed/relaxed; t=1797627010;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
+	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=4Yv9m5z/OX7ZSYZzOLPYAgWpZ5iS7+FbE69xIccH42A=;
-	b=ZOWTdr4N9aUA09cBIGEuq+Mc1l1hIZU9Qwk+AlS1186fJoNk9N3kLJW98Tv3RNft188V
-	 XF/mr3JVbb7p50QrDmkMoT5Co1fojYM4lEyL51iyD2KIa+5xTGBy3Ztyko4JBWGvALJdE
-	 Ru129X3NWAcSkbHZ3ZQJx1FrcpsFYgglV+7Hwgn2PCUQgtRWoZcmK40LVrCHx5rcc4W96
-	 Sf/5zidgMcsgoWF7shlkKZFm3t4tX36ffewZ9wGRnNqf/5Am4MerQSf+G0SWkSiUxz6RQ
-	 wG7VnmYO35blA0CJYRi3U2lWBk7S4yQPvsv0w27w4MJ1FK/6eEjeq5CzTl6OMHV0Lng==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=SvPZ90XwENWcAOD2pUXRlrdkO2u3oYH02iElzKIJkPk=;
+	b=TzyJdf+fCjXWYduzZKSwBWSSIyfyxJbwyIRDDRNaHF27UhApZpU1MfI+7lp+a/nn4pTK
+	 hgHGilo1LJz3R1lGIJmrtDAZHG5+fuiHDwQCQUNUHrF/71iyeML4L/oZ9lqBaSamFfTD+
+	 b6altplJbO8T+TEdzG6ZeucUcU9JVhp0ckqIiMvVLlKF8UcriP+/wNlF0hMqZMEJ41Jno
+	 d69ymAdobyUT5GwLNELJCaBIIwe4mpqRM1FdVTMNZ+TMhtTVINYIgVOkBrnbIEU+p508T
+	 dGIhT8OzNuxz5qPkfO1eXquUj+9oBUex9MVEk5dXmORKfrpVsHEY+Geq7BRwOWqHxVw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797626917;
-	bh=4Yv9m5z/OX7ZSYZzOLPYAgWpZ5iS7+FbE69xIccH42A=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=qbpAjcUKJIdK8b+BVaiyIpCj1BrHSOwstjYC9U52H5DZoPPzlD/wKAEfI/bB/Cc4d
-	 efCxasT9iwnWYeVHTpNc4nBBYV0NStmilmONj5vevYPMAOjnwz7nQqaL2Rr/BVkqFq
-	 u2cyY494jzBXPL7iByTzvBCZ6OzDGijl1BGiERElDt3IAntCOyrhHeG/vfTWWcpi56
-	 QIGNvd8Qsl54tJuuMoQuOPuW88BDnfAU/vedULUF48CvhVYSNkuuk9zX3zTmDAGPnY
-	 wzi8Zfrtygiy89WQ2RE/s2BouLKU+/muM8xNdV6y/hAWy5xPqd4izHGa9kZ0G4arWt
-	 R/ZgkF22GY19w==
+	s=default; t=1797627010;
+	bh=SvPZ90XwENWcAOD2pUXRlrdkO2u3oYH02iElzKIJkPk=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=fOxPBLS/2UCY9LekqOBYnrv2bv7/XejpxWgzQpbR9pa9XC//okJ++ZpPGgWfqE1Qc
+	 WTV2XWqBty0YZNw9WnObqmEOfrLBEGWKVjycvkFAXLmImG7Hi47pVijsy1ZOqMzd6R
+	 el/MCKoRC+R+PB0E6ky9/Q/s1iF0HAbfokB7VoUU1VgOGH+dgeybAwKmrX77WbMl1t
+	 DlYTv9BBIWwHesY/3HjKigXmp/WSCax87NLzEYcR0h7ju2QgztcJiA8uqPCwTGDsM2
+	 wbV40/yJBVc8L7RXWrTzSRbb/bgTRf/+qf30ScQ3/31kJgjdY7EtwU/FRCK//6bHea
+	 yeQ+zq+TfdWWg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8CFB16103A;
-	Fri, 18 Dec 2026 20:48:37 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 0F0DC311
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:48:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CA59E82358;
+	Fri, 18 Dec 2026 20:50:10 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3C3791A6
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:50:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E9FB640B4C
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:48:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 39C4141026
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:50:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wEDae75MojnQ for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 20:48:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5928240B59
+ id WZlGy6JSHUV8 for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 20:50:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AB8B140D41
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
+ helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=62.149.156.177
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.177;
- helo=smtpcmd15177.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
+ dmarc=pass (p=none dis=none) header.from=kuhls.net
 Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=G3XhXkxy
-Received: from smtpcmd15177.aruba.it (smtpcmd15177.aruba.it [62.149.156.177])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 5928240B59
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:48:27 +0000 (UTC)
-Received: from localhost.localdomain ([87.2.175.133])
- by Aruba SMTP with ESMTPSA
- id eesKxje3r75O9eesLxeKNr; Fri, 18 Dec 2026 21:48:25 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797626905; bh=L6oi21iDO27wPO0eLPLsXlDbj6biDpDGkD3sbD8Lyhw=;
- h=From:To:Subject:Date:MIME-Version;
- b=G3XhXkxyB5lrrjWdIzFPnq5cMvMJchZqd1Ocof2Xph+dKCMZcsJn9yy6mz7Azp5Si
- e7fc9Jzyt2kUgeySvoumPgDNk9eFxqqjXW1IyHxc2QGrHjpkPM3nM3AfBYR6TIkXKs
- BD0zUk6sjkYd72jiFQNkuk1rsZuLWi0FW8Y6WDLGhhOgePmsMor6KEoE+xJs3LSiIX
- 7mX/KEPy5pJ/odOqipKx2ZEecndHQovVUGROyxU4yFMHd+lUWeZKbB+DuxceD5zyhX
- 3gnPbQEvkFL5WWSftCuzhvbD14Dff+q1OE3XV4S04CsysyhOGrwzuoK1z3XHrTFPuF
- pa2ii7sPLfZ2w==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+ unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
+ header.s=kas202611250045 header.b=C8FoYWDx
+Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id AB8B140D41
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
+ s=kas202611250045; t=1797627005;
+ bh=DGHuKYPTTnD/YlBUfxTaulvFRVoNaH1QnQcGlYOOqcs=;
+ h=From:To:Subject:Date:From;
+ b=C8FoYWDxkfnpFsEmbM8MCc3fIb0jlww3tsgeuvyYd0oQbdDusjCY7LlZzjEbw5ynk
+ 6vUJW5taBC7wr4qT1/K3wzMTeobgkNL8xpvekb2zZBGr6kl1nZNG/m+Bb83uVhw9JT
+ KxoxaWtjvOe3R87qmji9XHh3nhmAmkB2v9HwiUlc5VhN+M8Uf09gs4r06or8/3gZLS
+ oxCMUrU/EvquofHF4A0vZ8afVwwAjSFlSwTQSAyhtPBdwImDvKY2MGF7KPzqT52gJk
+ ulfJ9nx7hvrzj4Wr3ObHVck0zbTvNE8BsWslIZzK1JBvwTrRRBEYPQbCPzNFxnom/w
+ RRBsEHGo15xBA==
+X-KAS-Sym: v3:f51bdf72230551df:bHJRQL5qsW4YZOW1iJAOB79FsfWHru+crSCNIc6ou8O+V
+ OBU5282rJhaqEnIuPPhjDV1GaVh1hlFqSi3Uj1cLt/DP5g6Ce3hCa3uZzWP+9E80jkhsR9jX9eC
+ 5jHFm9ejokWZ1Y4Sq9yUn9AHs4jZZVBHnHBZNx9IDvNi22oMWntgZpAxmr0eH40vPWYlTKeiHQs
+ x88jfpI2y0oPkM8Sl+r0Azf1gpusC2LwRiHJUeNh87Tt78sC8BkyXGZT4HyNpMo73ebzEooq2rg
+ 7DpL33m5cW7Oz5xeBKmjwjqZ4ZXRwZGg+QKctakk6ZSmFlhOTHu2ubJHpREStfvqHkNQv67Q==:
+ JcwjiCBqQ87D35CCLzqkz7xadBKxdRhpe+/C2lAG98J4XTBDniHcrHImLISUX5/43sDEHJEdmOY
+ H21QmF+mnG549U+n8lq+4DREWsD2YhNV1BnBqLZsA4Nxiqhj5KLVLIYp6KHNs5iwNLAHLSMvVKM
+ PD2uqY7bGi0h1dECMBlrJTQaf4J0LAMpXy1ZXI2EQsh0POMGOYyacguzibl5+ePY0fPD3e5Nhsc
+ 7M5YX/S27v3wNUWgng6NEF5nTP4k6LQgv0NuSnAKcszEKwGj2N51LCe90fwEEnCanlttrGOR0pf
+ 3Mjie8+G0XmAmOR+sf8qXzwWhZD/6dVBD0J6eUQUVFLrYvseQCTDd+G38naKBWOiv7D3Y5EMZ10
+ d3Rm58MIbWYYhs8lXp6q0HhGFkDa0IDsV2RrDE8qu0H0aUbFfRl+tuIkgknzNT1eV7JFBC/blEL
+ PnD91/HDm4+ULTnpzfejC45sPfQlUiHw0g8nb2Z5/IN6nlAIRyJgYJG2yKFQaSRFfYaoVUrGx9i
+ DTPsdcycP56GjS8ks+CnAAiw78G7J30F05sEmPNGC4cXc57BhZNj0JYg9BPF5OpT1HHiUwtNmMV
+ D4KXSbQMBvcaZ1G612GSoNdXTs1UhIcUlq2KqKnScmaoR1zbLrV+TyP+eQ2ldZoDpdzEzWruMD2
+ t2gRggw65nc2rNw==
+Received: from fli4l.lan.fli4l (p5b3a0bfb.dip0.t-ipconnect.de [91.58.11.251])
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id 92B58A4C07BA
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 21:50:05 +0100 (CET)
+Received: from bruckner.lan.fli4l ([192.168.1.1]:57340)
+ by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
+ (envelope-from <bernd@kuhls.net>) id 1xeetx-000000002ja-0Ijc
+ for buildroot@buildroot.org; Fri, 18 Dec 2026 21:50:05 +0100
+From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Fri, 18 Dec 2026 21:48:22 +0100
-Message-ID: <20261218204824.1256579-3-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218204824.1256579-1-giulio.benetti@benettiengineering.com>
-References: <20261218204824.1256579-1-giulio.benetti@benettiengineering.com>
+Date: Fri, 18 Dec 2026 21:50:05 +0100
+Message-ID: <20261218205005.1264098-1-bernd@kuhls.net>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfAoyES5p1i98t84DdkODRQWVRABlxRgRoGXilc72MU0p8DDTUbVImFAwwXkjaXZW3QBl4IDUqPVwn1jv/UrcR3KQRaIiU9F65jtGJvoq1yAJt0e1fa8f
- oDN3sfSouMLYc+E69TdI2dH78vtsLBpGPeZJIRry8MUebm46xa9HmNaEVeovhcCUop9vo2QzzMzz62bg/YauVVPKGYz+uT1VYpYuIHMURn2cEc6QvWrNZeqD
- MIihHOCnTKpFQY5TJUkUXv2ggrTBWRwX7I6GCP22Ra0=
-Subject: [Buildroot] [PATCH 2/4] package/nvme: bump to version 2.17
+X-Spamd-Bar: -
+Subject: [Buildroot] [PATCH 1/1] package/samba4: security bump version to
+ 4.25.4
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,137 +135,109 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-nvme-cli 2.17 requires libnvme >= 1.17.
+https://www.samba.org/samba/history/samba-4.25.4.html
 
-The 2.x series is now in maintenance mode (bug fixes only), while
-development continues on 3.x.
+This is a security release in order to address the following defects:
 
-Since 2.16, util/table.c uses reallocarray(), which is only available
-since glibc 2.26, so linking fails with older glibc versions. Add a
-backport of the upstream fallback implementation.
+CVE-2026-151236:
+talloc array functions truncate large element counts to 32 bits
 
-Release notes:
-https://github.com/linux-nvme/nvme-cli/releases/tag/v2.16
-https://github.com/linux-nvme/nvme-cli/releases/tag/v2.17
+CVE-2026-135115:
+Local privilege escalation via ncalrpc_as_system
 
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+CVE-2026-125632:
+Unauthenticated heap disclosure in the svcctl RPC service
+
+CVE-2026-125636:
+Samba AD DC checks userAccountControl as a decimal value but stores it
+as octal or hexadecimal, allowing a domain takeover
+
+CVE-2026-135112:
+Samba AD DC checks only the first of several primaryGroupID values in a
+modify request, allowing a domain takeover
+
+CVE-2026-142144:
+Samba AD DC numeric attribute OIDs allow duplicate objectClass elements
+in an LDAP add request, allowing a domain takeover
+
+CVE-2026-142146:
+Samba AD DC paged LDAP searches with numeric attribute OIDs use freed
+memory
+
+CVE-2026-142145:
+Samba AD DC frees a running search while it replaces extended DNs in a
+modify request
+
+CVE-2026-142149:
+Anonymous LDAP search request causes a double free in the AD DC LDAP
+server
+
+CVE-2026-120375:
+Unauthenticated clients can make AD DC services allocate up to 256 MB
+per connection
+
+CVE-2026-135113:
+Pre-authentication heap overflow in the AD DC LDAP server
+
+CVE-2026-142147:
+Heap overflow in the Heimdal KDC while decoding the transited field of a
+ticket
+
+CVE-2026-154253:
+Heap overflow in the Heimdal Unicode string preparation, reachable
+through PKINIT
+
+CVE-2026-154254:
+Heimdal interprets Kerberos addresses from the network as internal
+structures with pointers
+
+CVE-2026-154252:
+Legacy PKINIT requests of the Heimdal KDC can be redirected to another
+service
+
+Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- ...fallback-reallocarray-implementation.patch | 74 +++++++++++++++++++
- package/nvme/nvme.hash                        |  2 +-
- package/nvme/nvme.mk                          |  2 +-
- 3 files changed, 76 insertions(+), 2 deletions(-)
- create mode 100644 package/nvme/0001-table-add-fallback-reallocarray-implementation.patch
+Gitlab pipelines passed:
+https://gitlab.com/bkuhls/buildroot/-/commits/89f5a3a33e2e17ec434808313f87f95fae341cba
 
-diff --git a/package/nvme/0001-table-add-fallback-reallocarray-implementation.patch b/package/nvme/0001-table-add-fallback-reallocarray-implementation.patch
-new file mode 100644
-index 0000000000..4aef9f9cda
---- /dev/null
-+++ b/package/nvme/0001-table-add-fallback-reallocarray-implementation.patch
-@@ -0,0 +1,74 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Fri, 18 Dec 2026 20:28:47 +0100
-+Subject: [PATCH] table: add fallback reallocarray implementation
-+
-+reallocarray() is only available since glibc 2.26, so with older
-+glibc versions linking nvme fails with:
-+
-+  table.c:(.text+0x5b0): undefined reference to `reallocarray'
-+
-+In case reallocarray is not available provide an open-coded version.
-+
-+The detection is done with -D_GNU_SOURCE, as the actual build, so
-+that the fallback is not built when <stdlib.h> already declares
-+reallocarray().
-+
-+This is a backport of upstream commits 8799bcfb99 ("table: add fallback
-+reallocarray implemenation") and 820cf2ee09 ("meson: pass -D_GNU_SOURCE
-+to reallocarray detection"), squashed and adapted to nvme-cli 2.17,
-+where the config.h macros use the HAVE_ prefix.
-+
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Upstream: https://github.com/linux-nvme/nvme-cli/commit/8799bcfb999456aefa063163dc2323ef191d9be1
-+Upstream: https://github.com/linux-nvme/nvme-cli/commit/820cf2ee09bb223dae5bb62646a20d8cf286da6a
-+---
-+ meson.build  |  9 +++++++++
-+ util/table.c | 14 ++++++++++++++
-+ 2 files changed, 23 insertions(+)
-+
-+diff --git a/meson.build b/meson.build
-+index be6fc43..5789cc7 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -191,6 +191,15 @@ conf.set(
-+     description: 'Does struct tm have a tm_gmtoff field?'
-+ )
-+ 
-++conf.set10(
-++    'HAVE_REALLOCARRAY',
-++    cc.has_function(
-++       'reallocarray',
-++       prefix : '#include <stdlib.h>',
-++       args : '-D_GNU_SOURCE'),
-++    description: 'Is reallocarray available',
-++)
-++
-+ if cc.has_function_attribute('fallthrough')
-+   conf.set('fallthrough', '__attribute__((__fallthrough__))')
-+ else
-+diff --git a/util/table.c b/util/table.c
-+index 76366b9..9ca4221 100644
-+--- a/util/table.c
-++++ b/util/table.c
-+@@ -22,6 +22,20 @@
-+ 
-+ #include "table.h"
-+ 
-++#if !HAVE_REALLOCARRAY
-++#include <stdint.h>
-++
-++static void *reallocarray(void *ptr, size_t nmemb, size_t size)
-++{
-++	if (nmemb != 0 && size > SIZE_MAX / nmemb) {
-++		errno = ENOMEM;
-++		return NULL;
-++	}
-++
-++	return realloc(ptr, nmemb * size);
-++}
-++#endif
-++
-+ static int table_get_value_width(struct value *v)
-+ {
-+ 	char buf[64];
-diff --git a/package/nvme/nvme.hash b/package/nvme/nvme.hash
-index c6fb9c9aa8..308197c26f 100644
---- a/package/nvme/nvme.hash
-+++ b/package/nvme/nvme.hash
-@@ -1,3 +1,3 @@
- # Locally computed:
--sha256  93282c426f22dd1ea6d172dec8af043c4e9ff80189becfbbb5378fe1ca0a74ad  nvme-2.15.tar.gz
-+sha256  694d186fb8519d19d5e793843f896c7dad8ea019a13cf9b9c19a977ccdfad94b  nvme-2.17.tar.gz
- sha256  a45d0bb572ed792ed34627a72621834b3ba92aab6e2cc4e04301dee7a728d753  LICENSE
-diff --git a/package/nvme/nvme.mk b/package/nvme/nvme.mk
-index 9f2b086d2a..0d02dfc07c 100644
---- a/package/nvme/nvme.mk
-+++ b/package/nvme/nvme.mk
+with the same exceptions as seen with the bump to 4.24.7:
+https://patchwork.buildroot.org/project/buildroot/patch/20260910203818.2550925-1-bernd@kuhls.net/
+
+ package/samba4/samba4.hash | 4 ++--
+ package/samba4/samba4.mk   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/package/samba4/samba4.hash b/package/samba4/samba4.hash
+index 5b75a89a16..69e1ac1c54 100644
+--- a/package/samba4/samba4.hash
++++ b/package/samba4/samba4.hash
+@@ -1,4 +1,4 @@
+ # Locally calculated after checking pgp signature
+-# https://download.samba.org/pub/samba/stable/samba-4.25.3.tar.asc
+-sha256  c16093f019b82c36b18e261d7719e6ccb3a9cbe4c86da3c94f2474f7629f0f34  samba-4.25.3.tar.gz
++# https://download.samba.org/pub/samba/stable/samba-4.25.4.tar.asc
++sha256  1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355  samba-4.25.4.tar.gz
+ sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  COPYING
+diff --git a/package/samba4/samba4.mk b/package/samba4/samba4.mk
+index 16fb477766..88f7bdd56c 100644
+--- a/package/samba4/samba4.mk
++++ b/package/samba4/samba4.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--NVME_VERSION = 2.15
-+NVME_VERSION = 2.17
- NVME_SITE = $(call github,linux-nvme,nvme-cli,v$(NVME_VERSION))
- NVME_LICENSE = GPL-2.0+
- NVME_LICENSE_FILES = LICENSE
+-SAMBA4_VERSION = 4.25.3
++SAMBA4_VERSION = 4.25.4
+ SAMBA4_SITE = https://download.samba.org/pub/samba/stable
+ SAMBA4_SOURCE = samba-$(SAMBA4_VERSION).tar.gz
+ SAMBA4_INSTALL_STAGING = YES
 -- 
-2.47.3
+2.53.0
 
 _______________________________________________
 buildroot mailing list
