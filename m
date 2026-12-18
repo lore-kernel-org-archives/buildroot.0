@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8EA606A32D
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 14:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49591606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 17:10:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=iYWBkucb
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=OZ2gliFD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BADD04104C;
-	Fri, 18 Dec 2026 14:05:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1D99E606EB;
+	Fri, 18 Dec 2026 17:10:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XMlO6T0gnJhO; Fri, 18 Dec 2026 14:05:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D56B141048
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797602721;
-	b=qpGBag4Se8MPL0k+qNW79H1t68u+MlaK/IuiSziVEEyP2iUS/rqFjtS2uaNkOOPdeGz5
-	 QxQj/HS3ohF+/JHNGZnlnTaElXEwjl5e80cM9WY2DwqnoHf4m+xoQpjph1PFx6+e0b0CT
-	 4GqLwpZakZ7s5iGzFIrneDdVomJWLftZYCUhy1H6K6qXuVYqBmxuTVCsZMDu+iGD/aViZ
-	 1iZlIWVcnLZDKi8tH56hZwvkJsy52bOFTxYzURCHdWGqwug7W2C6fNFfFEVNczKjuXinY
-	 0ZlvDbc61gyxGEa2oNDJvHMw4pDUKzkNvcht0CpT5LLYngi50CqIB6E3+a5ikxlBd8g==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aqm9ewBVq9JS; Fri, 18 Dec 2026 17:10:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 43CB8606B3
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797613836;
+	b=bCjJ0o1fuoClv4my555i+x0FnMSiHrCHvUcVeL1qtRHwgZuS+e8TPwEQZo3VKXkZeyFC
+	 TB6mLdyQOU7d1rMJZ9bLOMEnzWLTiW3UwEKTShNMmDm9J2LdlIAGQP+Sax7ffYtDTNNr1
+	 Dwu2MztdqA0PFH/ZdsagIL4tvs1nMS6P1Am2GQ5tpCfJfoSovMxLurd5rY26RZ4lhDZaj
+	 tvDCa+oIdMRmlMum2mv/Xep2Kc2v9HdaELHdqePHCd2RXUTCnlv/im0XKlZvebD3e31ma
+	 Tvn/3jsvnqAT04ccRjBOfV1B1TrzEp6TSocwpVy3qruJkOmK/vFZKi+ITi5ln1CCCaA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797602721;
+	c=relaxed/relaxed; t=1797613836;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
@@ -30,66 +30,64 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Zc7tU/O45jzsAQDNC1j1byzCuywi8KwqiIOWiREAlXs=;
-	b=N4cygv2BsQxa8p+FGwux+GmNXpbUFMFeN+uiNNGvCUrUusDQIczmLCMxC4XQNpkU2pG7
-	 WmuiekZPWm3RufH/x7QJERtjh0KcVyWSd6ccovvoRlPjBND/4hLWLI62jA10ZR9bpRklD
-	 kfE4GHtFN5dKSjyuZvg4gIMhn7HYViUqsD8sueHjO73nO2EIW4ggTb2gct11T1Fdsg+Xs
-	 V8rTFxn8sOjElo8554meq9CJNV7QVkwRbf8db8ZMznnn+XslQoIPfTN4PTTye63OXQ3uk
-	 QAVWaP7gAmgwKKwE7wBx2xLqY/dNXd3uXnAdeYtRPC3mF5QgxcmkOkCWVYwYfhtfhQg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=BtQ6R36QRWqJjHHdvDSBUX5XgH544VFNhWJ2NvXUp/I=;
+	b=kANqbEMJPpVGvOge2aJJWWC94gmICL356x3e9mEWLPxzMtPh/BEI5xVuDDp915eUjRQF
+	 ihNyrHk30CcejWTXw9+SpLQuOX2Q9VdDSmH+3Cb0oJTdIGpWkJxPdD5ClNiEl2o2woaGK
+	 9TUtcALoj3SuU3kDpdaL4WSEtIEnXzG33c5kzJUb3h7CquQsKJmwanHCxo3yCSwtx1dbX
+	 u/U+Bk0Mzwx0bEescy+yiWNtoHNmH9cteNHkV2FMGQJzW2V2zF/AZxpkbeNQfTgNoGD62
+	 UzmJrKzFfvw2JYIJkT+xljGo9Sjd7UhC93ondS1TO7uP+GCAGTetZdAof+17ixNkGUw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797602720;
-	bh=Zc7tU/O45jzsAQDNC1j1byzCuywi8KwqiIOWiREAlXs=;
+	s=default; t=1797613836;
+	bh=BtQ6R36QRWqJjHHdvDSBUX5XgH544VFNhWJ2NvXUp/I=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=iYWBkucbFsdxW2xFRoZ6bLroTBQbzth1e579h1l11PwLg8hm3zthbJ8dEeOQ6FvxJ
-	 z5A/iV+LrPOZF5Fm2e7hya4n+gmwPSG5aRNI5OnB95ZxM5Ly0kZSE3j1p44Krp0otF
-	 0xc5I3WnF9m8AIcpoFm/VwIneVp9a8xm/QwZu65dVj6nFWXAWQA362iRKWLvkzePcF
-	 SyjAr5HwGKiLyynBeX7mu/4+PkXacbz2gPibJsnWms5dnM2SzG6+dphyZK35SzCUbk
-	 NhC3RYxSuJujpneWWrsTTcqMBYsCfrnrvpE2q10rZw4QYRhvcVcF0zMVF2v0Yd5hkW
-	 1Rlk2MOREUIpA==
+	b=OZ2gliFDIuO3OdOSNGuiErPbSU+s5gqhiPfg6leTQ8LmHjHDy1caS1LXEolV4XyDM
+	 6U2UzwTVRnc3lpf29GfE8w5NCdPT1+7I4eSA7yqf+jEfi6uC2YeuK5SuqmRG3sKtsy
+	 4/0E0sohFLtfzFYyXI0x0vRsR4ib8q6rK6pNz58T9cI09NwWFlNFTt2j2j2IWmQhQk
+	 Dq1DrNB1oBnTAYeqXUSXtceZ7Tbs/M3gMYOgNmD4zlfnbaRC/d4q0/+x49+xR9057o
+	 Aq/ij/bt+QunmLw4X2r/Q4AaTNISIFlULRvNYonTkzj9tuIO3vIHBWKfo77ZK82E24
+	 9Pl4F+C/ksxTg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D56B141048;
-	Fri, 18 Dec 2026 14:05:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 43CB8606B3;
+	Fri, 18 Dec 2026 17:10:36 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id DE318364
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 14:05:18 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 1682825C
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 17:10:35 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CFEB7822CB
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 14:05:18 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0807682325
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 17:10:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YB96yeGjWIBA for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 14:05:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 174CD8224C
+ id u1eQbpBHRLIM for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 17:10:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5A793822C9
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
  helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
 Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 174CD8224C
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 14:05:17 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5A793822C9
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 17:10:32 +0000 (UTC)
 Received: from bubutux.fritz.box (unknown [212.37.174.96])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 40A9C2C84F68;
- Fri, 18 Dec 2026 15:05:15 +0100 (CET)
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id E0A7D2C85397;
+ Fri, 18 Dec 2026 18:10:30 +0100 (CET)
 To: buildroot@buildroot.org,
-	Yegor Yefremov <yegorslists@googlemail.com>
-Cc: Peter Seiderer <ps.report@gmx.net>, Fiona Klute <fiona.klute@gmx.de>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Fri, 18 Dec 2026 15:05:05 +0100
-Message-ID: <20261218140506.1610569-1-buildroot@bubu1.eu>
+	Michael Nosthoff <buildroot@heine.tech>
+Cc: Gwenhael Goavec-Merou <gwenhael.goavec-merou@trabucayre.com>
+Date: Fri, 18 Dec 2026 18:10:17 +0100
+Message-ID: <20261218171020.110189-1-buildroot@bubu1.eu>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209205515.3025811-1-yegorslists@googlemail.com>
-References: <20261209205515.3025811-1-yegorslists@googlemail.com>
+In-Reply-To: <20260204123024.1942659-2-buildroot@heine.tech>
+References: <20260204123024.1942659-2-buildroot@heine.tech>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/libffi: fix linking with glibc <
- 2.34
+Subject: Re: [Buildroot] [PATCH] package/uhd: drop dependency on Boost.System
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -104,41 +102,21 @@ Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/09/26 21:55, Yegor Yefremov wrote:
-> Since libffi 3.8.3, closures.c calls pthread_atfork(). Before glibc
-> 2.34, this function is only provided by libpthread_nonshared.a, which
-> is pulled in by -lpthread. libffi isn't linked with it, so libffi.so
-> ends up with an undefined reference, and every program linking
-> against it fails, e.g. libglib2:
+On 02/04/26 13:30, Michael Nosthoff wrote:
+> When bumping to 4.9.0.1 in 7dd31d302133dd8fc5d6f44a42209fdb3573c51f
+> it was missed that uhd dropped the dependency on the
+> Boost.System stub library.
 >
->   [...]/sysroot/usr/lib64/libffi.so.8: undefined reference to `pthread_atfork'
->   collect2: error: ld returned 1 exit status
+> See https://github.com/EttusResearch/uhd/commit/d8ae7867ab452eaecc28f06dcafae83f941be579
 >
-> Add a patch, submitted upstream, that searches for pthread_atfork()
-> in configure and adds -lpthread when libc doesn't provide it.
-> LIBFFI_AUTORECONF is already set.
->
-> This issue has been present since commit 07c0bc3755d7 ("package/libffi:
-> security bump version to 3.8.3"), which brought in the upstream
-> pthread_atfork() change. It only affects master, but should be
-> backported along with that commit.
->
-> Fixes: 07c0bc3755d7468380262401c2602ab65579355b ("package/libffi: security bump version to 3.8.3")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
-
-I rewrote the commit message to focus on the buildroot impact this has
-and the problem this fixes. The libffi internals weren't really helping
-here for reviewing this, at least not after this was merged upstream.
-
-Also replaced the upstream tag with the merged commit reference.
+> Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
 
 Applied to master, thanks!
 
