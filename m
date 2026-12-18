@@ -2,147 +2,123 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5731A606A332
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 11:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91369606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 11:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HwYx8dia;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RG8xS92n
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VDWz+0Fz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 674C441120;
-	Fri, 18 Dec 2026 11:11:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 666A740BF3;
+	Fri, 18 Dec 2026 11:24:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DZ56DOlmKo-m; Fri, 18 Dec 2026 11:11:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 544AC41117
+ id Y1U-CM8iVw3C; Fri, 18 Dec 2026 11:24:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 695E440BF9
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797592260;
-	b=R0ZpJjx2TTZoVl52iQokBiFTJO9y2q9uyW9C4MUY++GmMwy5zVpO+Oa8HxkUF9BqGPs5
-	 x9WTVxeXWV3114S75TiaelGhB9QdjLVo59DNSgdtXfmrJB6yPpgEHz/UkR8OkpvkpEjlf
-	 /MirLdeIfQyJDNOdCLQzHvSCZr50pxEibCXmw1zbVY+3cCdj6nazK7QzXkpOH4Zopy33y
-	 TCghWZqb4+6yVDwT13PyW7SCIpTqBu9ptwEWbFpkkN8F2Z25en5Sbt+tVNTho98g6gpDp
-	 z6hBZCWpOZNVQxzx/Jv45bgjU/XDghwAULzU4kLrHE3izF8al7IbPmb4IYrQ0eWz5TA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797593092;
+	b=Vu9gjGre28xFuM4xH5VOBRchB3uW14aynx1tXJVDJBexvskp4jIiGpNeojKeYntUkpx4
+	 5ssZuV9yF/GMs3vO2lArCs87eZMXhJBYDhL34wLJ8L/Lk5vS2ZCTDGo9NsnqZJNJOG9DX
+	 ME4zkfviZKfJ8FwoUQyuqCi0wduu17rZFmzwG43pimTi22bVcH62jJhUt4iqEh+GbMiVB
+	 HtD5RHI3o6tKDqdjjuKMsIWvImYCVf8tDEP53zjoJzyw/sIPQ7l04V2843lG35lEq+JBS
+	 jA34WcSpKpDsE7STQbwiuGhiTCQ9H0aSagch8pD1ZG3uT3+964dIpZLjm3X/7gDTxJA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797592260;
+	c=relaxed/relaxed; t=1797593092;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=aCSiDUlJyHNGJfZhpuE9qzK4EDGX/Oy0qv6cFGpxzGQ=;
-	b=VdhbSNObXkyXZcQ+EssFRila9IC5bAloBMMnLGbDOjnef9Lp2s9mMJeX6U8jjQ3N1w6J
-	 2ajrdsPWdGVjcf4GrHqTLOwyml1WcRFj1jQGM0ffTqBGvHbj0Wz3hVIaxNha3AtQf4WMa
-	 Hwck3Kfy7azZ6SLGkN9sEchPgT0Nmhmq486cerQHc33NlhYAgtu70Eb1KzuBYDu7ZRI5x
-	 ZoBOelfDTMdBYHUiNGbv5OwFrbRh/ZHAgUaYf/IYNb5oVojcYZ+hlEyNDyuni8foxNcdh
-	 z2g5abbynBw8Z+zJ4bIW4T5Hk9CwbNfSVVPyiB3XdcFRGg1tRWorsr9sGfzGt4NZ46A==
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=BzxUulH4R1XaBsKddYZK+DAp1wek0PXrvuCVHEd5tUE=;
+	b=cN8t7A1Gghk9QSamyXW+oIRf1TGtQZylHLko6ZQ31O/ttu+RpgtZsec9JvD4GuBNew31
+	 lZ80MyG69SCR4qNmXF5sh2tF7cq8VQmT0mwJYIPmL5LlFJOoKewSsPSJgHINrsN/NMGOe
+	 j1N2bUz+Q8lWaCn0qhQ2IID7rkUtL750vy555PVbRDDkVDRHoR/6mtpF7zGn7BkL257Ly
+	 0x3zbknfoVd0SX2k225lkaIFSHEIQBUT2pLbqaibbIGYFSwPWRMoMQuCn6EuFQWjqQkgm
+	 QUM92B0OvHblSnZOAlVcEzMHGPaz67b9JbkkqcVyzcTSeRIhr8DKuamEJMKOI39vjog==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RG8xS92n;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797592260;
-	bh=aCSiDUlJyHNGJfZhpuE9qzK4EDGX/Oy0qv6cFGpxzGQ=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Cc:From;
-	b=HwYx8diaqkYFh9COgjB1x+GvH+lFQEhOqoIfZP2DqjzLaPnOWlJNz1eY12mBNDf5K
-	 IpRyytWjkH2cApCKqg2yDsaGwwFUnC7UT5k2SKXClfJ860gDPShquwjk6a0BPQxSDx
-	 3JXhw+k/1/m/afYHU+CedcofNqEnCPpzdX43Bq0ciQhSpsADgrnwg4lALzIwfpuByb
-	 TIYHnirgEgOMkLVQLdKkatQHpdjUy92N0vY1UTaaIAQbtRViNtgXS5Qb4GLOjINpAl
-	 VytehoQBh09UOWJx7fpk68fuBIKIqMscIKbWnlkjdg40Q+t5rFK6poLHx6hNnGiXAe
-	 ENO9cxMESt2FQ==
+	s=default; t=1797593092;
+	bh=BzxUulH4R1XaBsKddYZK+DAp1wek0PXrvuCVHEd5tUE=;
+	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
+	b=VDWz+0FzOwhUORij+mzux14Vz8wue6o+7bd3a9dPm4zWFpbOn6pHPuUE+XUuoMV+r
+	 fYtKhQRszld1/vzclN/lNuqXjjYTA408TQBky1nkEc7b6bv4dnfSZMp4yxc8Cs8R3z
+	 oItIEHrQYoH0hmyWX2PPyR+4S37Bcb4rgFIcPxuBYB/Hbv0/LznCjxOG0yGcTaxVf0
+	 Qk18136CG8Wq6+VvA9D2vk2Pk36nl0NFNcgvbVfkboLWkeQDzxQ7yib9g1Eh/ksHRw
+	 cJSUUjJHBUFB5KMnhQVd2uxc0zEYSr2vim/hAotnGfyA//T2wpcDb8aQjvyN/sDzBw
+	 lwBmbzIpZA61w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 544AC41117;
-	Fri, 18 Dec 2026 11:11:00 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8E8B5D7
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:59 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 695E440BF9;
+	Fri, 18 Dec 2026 11:24:52 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 78217D7
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 893994110B
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:59 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 5DA4C40286
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TliWQ7C6fhcs for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 11:10:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 342C4410FE
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 7xfl9jWou8o2 for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 11:24:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 49B3B40128
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com;
- envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=RG8xS92n
-Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com
- [IPv6:2a00:1450:4864:20::32a])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 342C4410FE
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:10:57 +0000 (UTC)
-Received: by mail-wm1-x32a.google.com with SMTP id
- 5b1f17b1804b1-4bbd2c5931bso11904945e9.2
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 03:10:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797592256; x=1798197056; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9qfTyW0vYGuNj25JG4WkGMHZEPgs4ReMiNTnTY5Udso=;
- b=RG8xS92n2pJSD15fNdeUSsi+p7SzSpNS02rLyJwg0sr1+FtfXXCOpK8e1Lrq9kxkPy
- OwIM2BVD2KeKsiM/q04+PY6q5WPBzwV2V0adQkYjqeqJji71Td4giAVKT2nC/hilgiGy
- YDgrSEPXyj0rxA5X7Cjewoe8DGeUm8fUsak2TEK4Ws8Cz/ozt1nSa92hoGaI662c8alF
- 8+pylECU5gLu0N53sbHZcoln7nC39UAgKOkSZW4sHyIhoWBI717C08Dd3QBgIqmorljz
- fzOyIksM03JqgzsDEL/KUdHDH1P0I93qJtOUDH7rgNFzOZ3s3prV3KRZxPkkVzPAJcG1
- c1Ng==
+ client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com;
+ envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com
+ [IPv6:2a00:1450:4864:20::330])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 49B3B40128
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:47 +0000 (UTC)
+Received: by mail-wm1-x330.google.com with SMTP id
+ 5b1f17b1804b1-4bd92ae9808so14467075e9.0
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 03:24:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797592256; x=1798197056;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9qfTyW0vYGuNj25JG4WkGMHZEPgs4ReMiNTnTY5Udso=;
- b=iXYcXbzyPWQC7EHwIVNTunIEGUpLwCjE69ixYbCqCqEhx6fqcLbSf8JBb4wUk2ZHCW
- /wEKB8fN/cuBvUWqJnqWD8/e1y5cPQ6D6Ey8+LhyfPapsgAdQwYw+6b0u3HQIXv4CzWn
- wJr1p1zNOJ6FiyUol4wNLXBboD6eHNKpIL+6cGUH1LERMudyFER4QADMon57r3gLgJCE
- kJz8cKmy99uNpCzH0oZM9jjLbCxohZ4RmoJY+bc97IfCFzG4xAd8Wc+y3M4+x/kB+tsP
- cGpTcy3Qis63RcnBaJnUC4dXlsWi+zte2zaFFeFygldiT1zUgEpkcq2vwPdgQ72D38wI
- gJnQ==
-X-Gm-Message-State: AB4q+uHIy4t4iJoxVMfIbIi9W3TsDUBfttA/1cYga4a5LPQVkyvqPsPb
- zzIsF8qIT4nGtuAewPttCyaIUXEZ/oleghKdAOleubtsX8YwUdqSczKrpz4dNp9C
-X-Gm-Gg: AZFdTZeUt6PYf36tx2vxjWn6zWu8y00S9Q8UbEOiRxpHt67N4lCgBLpbQu/B3OBFfy3
- rCDsiHi9XZ9ctIatVmnqKGTUaMF6XGDPEIrnieo+PdfKq3gqNI+Ns5/ipmPdWtcC5XKdCVrwGE+
- n9JZ89oh/er3fKbUFoX5r6gU8nFnSkX3qMybkSkTrzCYe2IQP7T/uN5rzNtcl75SxVlbVEnLac7
- Slu2s/RXRpHG0t+1G8pJB99QdFSR1QJiCYpjrheXZJdCz8Hrl0KjXv6TC1S3aiomk784tjEScqH
- yDknyn0omvs4TGqPHR5BFduYAT4/iPJq7Z8zEMuBaaMrUbDlYlIa7NFzgwPmrwZ5PuBNWryXKAY
- mQ/DFDq+Dm7MAs1XlQiUG7ouGcN8A2/skM2UHsYM5g3TF8pv9mQ+qOO53dzpxdHitpotjesaBHh
- PJtVrIX7LjK20qUas9CsY9DH6j5TMfKF3SZC/tMCGPifUJD/myH/9vTOpRVFMhQ6wPJlSWoxtc/
- CZIJ4VKgozjLENdeV5Q40eSU++vCowvZtNA1LFahv0v9gLpEvKukiC+6iyyB3I4sn4PFCsFHE+m
- kkq9Czp7CVeSIwppEj19+1RAQzraPXeUo0F3V6HL0Drtoxjdy4RmON1SaQTcO7h5PKudeRkdrvO
- jyFpk3N7dnhXHvs1m8g==
-X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id
- 5b1f17b1804b1-4bd9e116e16mr86407925e9.25.1797592255540; 
- Fri, 18 Dec 2026 03:10:55 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd89790912sm313846565e9.7.2026.12.18.03.10.53
+ d=1e100.net; s=20260707; t=1797593086; x=1798197886;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=iz2/fdMLbEi+3xFeyZ1IsR6/ITKEO2V5gJ4D2+w+/5w=;
+ b=iJE+kHMlQB1B8SFOSWNfpB4TyqHfq2XfAlOEEOl2GmC5zM8yBeZHz7XxoObPmS1JS+
+ HqTaUSDyckxXWTjiWbI8nUzmaS1psYf7Xh6KQnkupSkIs5RKqy4+GS7RFnCvsIe+hdsu
+ +S8NLvUqXloyI9tHWSv8aLjA6rInochU8yTEzMnnoJKnThVl4bLBNGU7DN6+vXDWeYj4
+ uzETp4V/RT9JXo7mHpJjBrzb7sabNkflIAuK/4nxq7L+shVwnwaRjfMfQFJf81/fsNjf
+ TtXaTzkIAYPBZFETfIhMOm3zSK1HnsCmltzVT2VR86Cviv+flB5XOhhL6xDbY+t+bEMZ
+ RMBQ==
+X-Gm-Message-State: AB4q+uGT0moX4VwKa7M9/LpuUAoQeI8Pr4ibCFpIzIeLuIiAKvoWmGGy
+ 9wX5P6i7M69rnYIlGC9hiZO9uQPvCnlQHoJKNuf+gnWZ6nlNoLml/C3A8RqM+0ikHBcaG0WX0Qt
+ kvnEkyc4=
+X-Gm-Gg: AZFdTZc9L4hyU9ialOfLoReY5QIiKp1Y5+4eEzvLHYWgeBoIFkJAlYODoT5fkla0VHc
+ ASLHC374n0FeZz77lUXUlVSqXy1++imV43dQN2xK8xWDPAMUO/fqNxZAH2RK5HqeNWe7+ctsZLq
+ lE4fbCuBPcT9Qwm1fv93X401DpDS4foL9Aern4mMD1oW4OGjanrddeGNxhio0UecdaUhXjcRAm8
+ tLhYDB0CnfXuZ31CFF6481/UBrmZ1rt2a6kAvvzy8iq7mJbejPDKFiMIuuoICcSfQufqL1ihYcN
+ +h/0OrFG/xPdIQZOlBIgo4AAE7Q4Xz4sQqMUE+7eZF1lgOsUh2nNOk62RYD51abk9Emfy6l5cO3
+ zvZUt9RDJHMlW8rGzkTfO1qBkOGroylApfwEePaxfU6Ra/xwrFRr1cno2tXtdtUNBCn7JOVKdRA
+ Xl9w0wfsI1daBo+t4lczr/l2BSHr6vfriioyZBHqogtMEWzNKp5XkOALVE+GP2At6rkDKxoeTZ/
+ UEGTNZsow2RliL2H3I0mTd8aQIKKaIQFY0LsaaS2/AwlFHSJtlKvUkDBXutM4FqNnGdk8YZbo7b
+ rpKLWDZpXLYYKp0egY0NaydFyFW3OYEG2gtRTcHCcaIXixMZK314HeTTxp/InRrVTqNWd5xEJLy
+ j4U3h/GytwUSvpTbTOQ==
+X-Received: by 2002:a05:600c:46cc:b0:4bc:3ac9:31f1 with SMTP id
+ 5b1f17b1804b1-4bd9e139c9amr92074445e9.33.1797593085613; 
+ Fri, 18 Dec 2026 03:24:45 -0800 (PST)
+Received: from debian-hp-1 (ip-94-140-185-241.reverse.destiny.be.
+ [94.140.185.241]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897b5d08sm279746575e9.14.2026.12.18.03.24.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 03:10:54 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+ Fri, 18 Dec 2026 03:24:45 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Fri, 18 Dec 2026 12:10:44 +0100
-Message-ID: <20261218111044.2029305-5-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218111044.2029305-1-angelo.compagnucci@gmail.com>
-References: <20261218111044.2029305-1-angelo.compagnucci@gmail.com>
+Cc: thomas.perale@mind.be, titouan.christophe@mind.be,
+ =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
+Date: Fri, 18 Dec 2026 12:24:12 +0100
+Message-ID: <20261218112427.2019985-1-raphael.melotte@mind.be>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v3 5/5] package/cryptsetup: drop the kernel
- crypto backend
+Subject: [Buildroot] [PATCH 2025.02.x 0/6] package/libffi: security bump to
+ version 3.8.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -152,96 +128,93 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>,
- Fiona Klute <fiona.klute@gmx.de>,
- Etienne Carriere <etienne.carriere@foss.st.com>
+From: =?utf-8?q?Rapha=C3=ABl_M=C3=A9lotte_via_buildroot?=
+ <buildroot@buildroot.org>
+Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When no crypto library is enabled, cryptsetup uses its kernel crypto
-backend. This backend runs all hashes and ciphers through the kernel
-crypto API from user space (AF_ALG), and has no fallback. On a kernel
-without AF_ALG, cryptsetup fails with:
+This series depends on a patch that is not applied to master yet:
+https://patchwork.buildroot.org/project/buildroot/patch/20261209205515.3025811-1-yegorslists@googlemail.com/
 
-  Cannot initialize crypto backend.
+Patch 6 is a copy of this patch. If the maintainer applies the patch
+to master first, use the master commit for patch 6 instead.
 
-The kernel crypto maintainers consider AF_ALG insecure and deprecated.
-Since Linux 7.3 it offers only a limited set of algorithms by default,
-and the kernel documentation says to disable it where no program uses
-it [1]. Since 2.8.7, cryptsetup works without AF_ALG when it uses a user
-space crypto library [2].
+This series updates libffi on 2025.02.x from 3.4.6 to 3.8.3.
 
-So select OpenSSL when no other supported crypto library is enabled,
-and drop the kernel crypto backend.
+libffi 3.8.1, 3.8.2 and 3.8.3 fix approximately 100 GitHub security
+advisories. Their severity is medium or low, and none has a CVE ID.
+Most of them are ABI errors in the architecture ports: a call or a
+closure with a specific signature (for example a struct by value,
+long double or many floating-point arguments) reads or writes the
+wrong memory. Some of these errors are on ports that Buildroot uses
+(ARM, AArch64, x86-64, MIPS, RISC-V, PowerPC), and some are also in
+3.4.6. The advisories for static trampolines do not apply, because
+Buildroot builds libffi with --disable-exec-static-tramp.
 
-[1] https://docs.kernel.org/crypto/userspace-if.html
-[2] https://gitlab.com/cryptsetup/cryptsetup/-/blob/main/docs/v2.8.7-ReleaseNotes
+The fixes apply to the 3.8.x code, which is very different from 3.4.6.
+Thus a backport of each fix to 3.4.6 is not practical. This series
+takes the version bumps from master (patches 1 to 5) instead.
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
-Changes v2 -> v3:
-- drop "package/cryptsetup: enable dm-crypt in the kernel": lvm2
-  already enables device-mapper, and dm-crypt is only one of the
-  device-mapper targets cryptsetup handles [Fiona Klute]
+The soname does not change (libffi.so.8). The 3.8.3 library only adds
+symbols, thus the binaries that are already built continue to work.
+The four ARC and OpenRISC patches are in upstream since 3.4.8 and the
+series removes them. The MIPS patch continues to apply.
 
-Changes v1 -> v2:
-- new patch, replaces "package/cryptsetup: enable the kernel options
-  it needs": do not enable AF_ALG, which is deprecated, drop the
-  kernel crypto backend instead [Baruch Siach]
+Patch 6 fixes a regression that 3.8.3 causes. libffi 3.8.3 uses
+pthread_atfork(), but it does not link with -lpthread. With
+glibc < 2.34, the link of programs that use libffi fails:
 
- package/cryptsetup/Config.in     | 4 ++++
- package/cryptsetup/cryptsetup.mk | 4 +---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+  libffi.so.8: undefined reference to `pthread_atfork'
 
-diff --git a/package/cryptsetup/Config.in b/package/cryptsetup/Config.in
-index 50fa2540ad..9f067fd7fe 100644
---- a/package/cryptsetup/Config.in
-+++ b/package/cryptsetup/Config.in
-@@ -11,6 +11,10 @@ config BR2_PACKAGE_CRYPTSETUP
- 	select BR2_PACKAGE_UTIL_LINUX_LIBBLKID
- 	select BR2_PACKAGE_JSON_C
- 	select BR2_PACKAGE_LIBARGON2
-+	# The kernel crypto backend needs AF_ALG, which is deprecated
-+	select BR2_PACKAGE_OPENSSL if !BR2_PACKAGE_LIBGCRYPT && \
-+		!BR2_PACKAGE_NETTLE && !BR2_PACKAGE_LIBNSS && \
-+		!BR2_PACKAGE_MBEDTLS
- 	help
- 	  This tool helps manipulate dm-crypt and luks partitions for
- 	  on-disk encryption.
-diff --git a/package/cryptsetup/cryptsetup.mk b/package/cryptsetup/cryptsetup.mk
-index 11657bf557..23395aac40 100644
---- a/package/cryptsetup/cryptsetup.mk
-+++ b/package/cryptsetup/cryptsetup.mk
-@@ -26,7 +26,7 @@ CRYPTSETUP_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) $(TARGET_NLS_LIBS)"
- CRYPTSETUP_CONF_OPTS += --enable-blkid --enable-libargon2 --disable-asciidoc
- 
- # cryptsetup uses OpenSSL by default, but can be configured to use libgcrypt,
--# nettle, libnss or kernel crypto modules instead
-+# nettle, libnss or mbedtls instead
- ifeq ($(BR2_PACKAGE_OPENSSL),y)
- CRYPTSETUP_DEPENDENCIES += openssl
- CRYPTSETUP_CONF_OPTS += --with-crypto_backend=openssl
-@@ -43,8 +43,6 @@ CRYPTSETUP_CONF_OPTS += --with-crypto_backend=nss
- else ifeq ($(BR2_PACKAGE_MBEDTLS),y)
- CRYPTSETUP_DEPENDENCIES += mbedtls
- CRYPTSETUP_CONF_OPTS += --with-crypto_backend=mbedtls
--else
--CRYPTSETUP_CONF_OPTS += --with-crypto_backend=kernel
- endif
- 
- ifeq ($(BR2_PACKAGE_LIBSSH),y)
+On 2025.02.x, this problem occurs with the default external toolchain
+for ARM cores without NEON (Linaro 2018.05, glibc 2.27). Patch 6 is
+the pending master patch from Yegor (see above).
+
+Tested with these runtime tests on 2025.02.x (all OK):
+- tests.package.test_python_gobject.TestPythonPy3Gobject (Linaro
+  2018.05 toolchain, glibc 2.27; fails without patch 6)
+- tests.package.test_python.TestPython3Py
+- tests.package.test_python_cryptography.TestPythonPy3Cryptography
+- tests.package.test_lua_cffi.TestLuaLuaCffi
+
+Bernd Kuhls (3):
+  package/libffi: bump version to 3.5.2
+  package/libffi: bump version to 3.7.1
+  package/libffi: bump version to 3.8.0
+
+Peter Seiderer (1):
+  package/libffi: security bump version to 3.8.3
+
+Thomas Petazzoni (1):
+  package/libffi: bump to version 3.4.8
+
+Yegor Yefremov (1):
+  package/libffi: fix linking with glibc < 2.34
+
+ package/libffi/0002-arc-Fix-warnings.patch    | 56 -------------------
+ ...ith-lpthread-when-needed-for-pthread.patch | 41 ++++++++++++++
+ ...ot-use-mov_s-and-movl_s-instructions.patch | 45 ---------------
+ ...ffi.c-fix-prototype-of-ffi_call_SYSV.patch | 47 ----------------
+ ...-ffi.c-fix-incompatible-pointer-type.patch | 50 -----------------
+ package/libffi/libffi.hash                    |  6 +-
+ package/libffi/libffi.mk                      |  2 +-
+ 7 files changed, 45 insertions(+), 202 deletions(-)
+ delete mode 100644 package/libffi/0002-arc-Fix-warnings.patch
+ create mode 100644 package/libffi/0002-configure-link-with-lpthread-when-needed-for-pthread.patch
+ delete mode 100644 package/libffi/0003-arc-Do-not-use-mov_s-and-movl_s-instructions.patch
+ delete mode 100644 package/libffi/0004-src-or1k-ffi.c-fix-prototype-of-ffi_call_SYSV.patch
+ delete mode 100644 package/libffi/0005-src-or1k-ffi.c-fix-incompatible-pointer-type.patch
+
 -- 
-2.53.0
+2.54.0
 
 _______________________________________________
 buildroot mailing list
