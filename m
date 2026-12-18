@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18F6606A332
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 11:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF87606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 11:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nYUq2whQ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=jfGdNIHd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9B80D61005;
-	Fri, 18 Dec 2026 11:24:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 130D560A6F;
+	Fri, 18 Dec 2026 11:25:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EBhy8ELZzJOc; Fri, 18 Dec 2026 11:24:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B24A60FBD
+ id PDIao6lz-Ojw; Fri, 18 Dec 2026 11:24:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1C2BD60FD3
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797593096;
-	b=az4WvQLtjJv5G5zBo6naJNtZ40HntgoypUxGL+iRjHFA+/xrmgc/1suvdC6fk3czgDc/
-	 hby+U9/NMyeybo6vQ0sfnwBqVcTZYCGtWuH1MdYWt3SdzUV427hRAgg3hnM1ec/k/XjBp
-	 hJa86f/n5ywf0YjyTW3IWADDfeb+7JQE+dpD4H9zM3A6Gzz5eIrvPJdm1RXaoG1oOfNpR
-	 nL1oF2Ta+6KPlSwz/FSsFkARI2qVMPZnQfraGpXWxlQWElyqwYtowRct9BoalRND8qNM4
-	 3p6CIio3xy61b4wGjuhbwIl2p6opm63XtNrPqvCGr69ijqZtQuWL88/698kf1ggupTg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797593099;
+	b=P1FaL8Iy/SoXNTB3hudUnKOkfEQuPDqsNiNIh+s3/o6YOMfB5t7WBM12/YQWNahr0meN
+	 6yBmg5rZED55RG7SkA6mAirhcdQLVh/a68RuwedqZr97SbfCQBOkNmFcdtbQ32smCan86
+	 4C+YqBchZOr6Gb32n8dbOT3YHfiUymyej0psRnPdlV2cYhMg+x5Dfk4qJB1lpgpQuN2S0
+	 DK4rQZTeez7un36NpGDbOvZ2ARE/hgTYm9zWBJ7lCeJy6N2oYpHv4wCUOIqJMmDqW6BLd
+	 9cIi4VoW0W2Z/5HJ32NSAlJOVDN3uMVl66AQ2a9MrZHq6FfunSFP6qffzUERwcAE58g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797593096;
+	c=relaxed/relaxed; t=1797593099;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,99 +31,99 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=U91S70c/vLJhExK2nWenGMNys0qqbbSbAcFJ14Pmzoc=;
-	b=ruCOvIykU4JUSMxmThaS/jiEPBPKWPYjHdj2TA54crz6g1IA97q/K0FOvUghtcZfKDTE
-	 pIZeTkZLrQhE+/2alUapAPirwZW13vH7zss2PyF7PaTQtFED7TMCwoCBaCIIcAfqoTPTG
-	 y83rtoqGejPI5j59TrC+Xe/RLAjOlX1uk1B1J3fll5y/64xLeg7Y2p+1IVqlDu1BN4L77
-	 hcJJXbnjt/muNHj81hZ6LqcmFbB9gE8+5YUH6m31m09GAJezkDHkeSjfKqKRI/9fRnMza
-	 sTTyggyrgSzpN5AdEqJsgp8IyzvMqrywjuL6EsTITwrLxoV+KbMKU44eqohaSBKdCQQ==
+	bh=uJ6ifkiDQy/V83B2WDBsFcPFP9TXvfwLRX61KZ0/YpY=;
+	b=tbQk+FTDYy2a14fPz2s9dn1GMidPfv/NB+JU0kzfz6pYoIiFpWFj1Yznkw96BrncZBIu
+	 IahbfMl14Tyha/9zHqq2p7Ns/s5Yil38HjZkY7xXLAmRIZKGDwsXh9fK4+vm/X3LgZTZu
+	 JiE1rylxmJkaYbQ+f3oCj6oxgF1sX9whkn3ya6QjXb21TZ2oc9f7gMMfuk1SPJYlJLjtJ
+	 dAmtPiAw8Gp6+q/n9MbbeGhnFHSXuJW1EkfDPwBW6SPTIvyjH4yequ0FhD1Hp/0aigA23
+	 ObI0fEJ0x2II++V+CTNlf8dkcNl2UBwIYNUIDkSHVkuehC99DiS/dMXSFVm6QN4kbbQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797593096;
-	bh=U91S70c/vLJhExK2nWenGMNys0qqbbSbAcFJ14Pmzoc=;
+	s=default; t=1797593099;
+	bh=uJ6ifkiDQy/V83B2WDBsFcPFP9TXvfwLRX61KZ0/YpY=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=nYUq2whQnZV5dPAv9Jk906qOu44THrk2v5Y5Eefzb9JDNBA8qK56q/pYMjYJsC36I
-	 m2yeQg7rOB7kHqKEtIz3Hxjrt8gTKeWiWDAvzbUe75s1O6pYy/Qdp/udLf+3ouRgow
-	 0/2U9jhwEXX7fCU5ssKK6h02qYZh/aQJgtC+JPmdxhgTcGs6xFfXFltXK3p2CaYvJ/
-	 sHxh+o5lpbBgo+fmUWlhYe6h9R8A9FUOGatPuntUE1CDTc+ytzfQWORs9ncwP67Uiq
-	 KI6y45FwcNW/ziIeLn1Ephm6NkwfLXcCCx0dss44w/rrctAx0OzNgmkcIVfZRDvWhZ
-	 9+Mk9YoQ4j9zQ==
+	b=jfGdNIHdp8tnGHmS1gH2ZNgMxZjjlrrSkYEvTjC3+kyhqgr4y+cNccA0lCX504CY9
+	 uMixac2mXQ/b7fo/hx9uCCtVY7dOu0kdRkKHSLJD4ZDmbR7DpL0/VZneLzfkw53FTc
+	 hM4pzW9evfnwlP+ziCaMljqnruP0Zxit01ZRW6av0cGtMFT5GaInmh7xUS04jNBcCC
+	 ExLavOJGRIAXqqd5V0wOAneRHSX9zAHXVpC4BR3rLLAH414LTzuW83xt3QIxtuI16t
+	 nR2Sl+QBPy7FmwDxaxACxhJ65aHw9pyOlQMGNsMOOf1wNiLJ6TnAbL0eWX62r6/i8b
+	 ALAupcJ4VVZFQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2B24A60FBD;
-	Fri, 18 Dec 2026 11:24:56 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 49D7C475
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:52 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1C2BD60FD3;
+	Fri, 18 Dec 2026 11:24:59 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 99A86D7
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 3049740128
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:52 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 95868410C6
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y6yYVhlnkYZL for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 11:24:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1D88F40286
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dYORnwHqJ-oT for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 11:24:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 984AF40C07
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
+ client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
- [IPv6:2a00:1450:4864:20::32f])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1D88F40286
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:50 +0000 (UTC)
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bc3442ac14so10831805e9.0
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 03:24:50 -0800 (PST)
+Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
+ [IPv6:2a00:1450:4864:20::32b])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 984AF40C07
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 11:24:54 +0000 (UTC)
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bd8159a322so13844435e9.1
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 03:24:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797593089; x=1798197889;
+ d=1e100.net; s=20260707; t=1797593092; x=1798197892;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZdrngSQw0SCeoNrTvCsVFqNgoSpGNpDcA0u8szMOwIo=;
- b=Bquz4vTUSZyRp6/mPfhGgcX/L+JRqmzxRGTIThidYaFZL+QTINpazGXBuNkCq5A/gN
- J1J0Lg+GrW/Vrtnf275QLftZBk/mddYpgu3lTAKwkVjJYTqt/VEedsP/UA8JVHXeypAS
- fZpqq+P2YD3JsKjI8dqyJElTW+2nwgMB5OdpZxd7KDWWBYsmywK614tt/TfqtuNM2G9u
- svTDqTIaiO/5u3THzexWr95mUVNibNUIkktXL5T6nDDFvUB/VMAQ2e2vyR9fxx2n2RSA
- +M4ylOjz3d4/yNrKTHWDeqmkTsCD0aH7FzZDWZOEDSIOqEfpq04x2hTHw0MFthZo7VAj
- Sv1g==
-X-Gm-Message-State: AB4q+uGgiRRCT8MpjtQo+svhd4/XgPEvYBWY6IwTF8fEOfwXt83a0YIR
- Asglt6dQKqYyLxfNgBUJ1UYi6h7Ud3GF6ktAFfI4aaesMQ7bWO4/8zSbE64facWBtuTqVyqB3Ka
- rB+5nJIQ=
-X-Gm-Gg: AZFdTZdMCZI6yHsvCZ0mzlARZyK8Q/DT7dANVqlUG8e/+7wt7qjmPK2ZWryVAUOvaT9
- L57T35joiTu0o5fED1knrP1SxPlUF0JNuHGCmcFUXUASs7pH9eVGKZIabJlHsil2zFvwq+/7e5A
- MZSyijHyr38Z8aQZzEUTm0fwvQCOl03UsSfcgh+LEGd1QNduWKTJPlU7+JK1LpEswKMZbMjZuLU
- ASqf/t7amaTEFZp1Mho6N0KoJ56DJKE/A5LrkLyQN9yHeERi6EGwE9yj5qirgN4IYe0DRDe/uPH
- lhCVaB3gpf8nsAlSVpFs3KyKOyX65+j8Ir6fsRDuTcw+22TZKpm1fJMQuTyvk6PWELuZabCWe3J
- s9TWlauNqVcop1eAuqeaDYtjYp8OSOcZd8ofh4/1n+XRH8PLwBD19Mhmh+R5ycDljTjgAJDv5J1
- MlhprxMuBrt1/IH3vtTqT1yi81BBtmRkkbW30rgclFT3aRqU4WANgLiXrS4jbRmqDRCkOGSm+Ns
- kPc8T+p/OVtdwvGOLJraWwU3ki7fREGYD7JqrJCalxDN+Ip/De7lXaYjSloU2t/f6XibOxhyPrk
- Lwmsqn92M4aWnsI1Le5aBUo5uFV0fdF/fuuFP9Cb+gtNapdzLHzq8ipF36hS0TTlVLjFDpc33le
- niEoNvKshQIKh6luCOCVhQPbXDEd47ThVRk5s/go=
-X-Received: by 2002:a05:600c:8b17:b0:4bc:3a6a:9578 with SMTP id
- 5b1f17b1804b1-4bda5f774c6mr28206435e9.33.1797593088977; 
- Fri, 18 Dec 2026 03:24:48 -0800 (PST)
+ bh=gG763NTOePi8QL0oJB8pMd5napTQEYWaxfYEfJ1FoY0=;
+ b=X/8ekdNBhz3ltfVkKPMDjbRTUOmH629Y1aV9pERSXbFfJBzQgSWkwipCjMeeVjt33T
+ zJKhdtQhONr4AzpgFUCAv79X11pHYVjI5Laq/5fI7iTYwC9NrMdv9RPxx2Oepe0ygrMY
+ 0m107HIRoaZOu9Jm8pN6e8/71ZSNRWNNYeIk3rMQ53DeoyUG3Hi8F2LiGt5QjJUOOvJC
+ MoTUSgtHKgJJBJFPtqlfmh5ryCYUGXHWKhC7nUQLOqnlrDV6cg5u30aApj4XeTTT2yJ2
+ JnOm3KWZoQGinLYO8YUq/e+Ps4UOvtraN6ShdYY/izIu+b5VvtYwuRoO6mzdrILr0yuy
+ k40A==
+X-Gm-Message-State: AB4q+uEn7Sct/+kv8vYwwe+vnjOa8MWTZmJ9Rt6OiP0CZSZ/fnDGdTrf
+ rgnsLKtDYowlbJhX2CAtF2xJ3lNkC+aUFbKEY2e8ofZk/1+TNUqUkvAcXLF5LvyTkWGfPMvg84e
+ EwlZZLn4=
+X-Gm-Gg: AZFdTZeKgEsTGtcMzch2w1TNoPe8jLEgmY2G8P5k2DlnKou7Bbx3fIX+o1oYiIxxRmO
+ 8jV+G2MRY3gfMFOJaCp8tOmszU+dXh2ezRvR/p9x5Xlu1akXZq97cK/C952kul5MLc6etrcHTmK
+ 514IGHpZniQvAY9ns0i+8FO+TuqIlOp40q8EE7675xKAFoD6nl7AEs4gxX2VXyol9DKRyqZd8f+
+ bmywvMnQe7QWFyGTPQhX3Z8LK3ZmUCkjQ3I4pWGO8o1hYmoBhc27bkS/x8j5qOldHu5UQDX7kiZ
+ e0CawAqzyCZVZSgPbh3154HbZHhFrVa9r4Avwkcxz/t55yuyEF5gLlmxQzCm+e93Ku2MsdP/jN1
+ Rxg9pjGupo8U4e++hnzXaFFTth1ey9NAtYkhFfjT+o04NqD9ckUSYusm7paYLdb4ZrI7ajVqJTC
+ cehv37jnJ/9it0tKsT9oa9i/pWkWJevEGba5srGYTuo+ppO+EpG/QXQZXEv8AeLHoCjOpn818a1
+ 28oGFUoLI0DKwL0nzsoxvQX9FINmFXu346NjRrSEcMUhzPpVitMIGYXFi3ojmqroRJtdesL+Ceo
+ dlOSG3L3QH8LpJHqRJDGo/GXX9ttIzd/aLArOpCwEmnF6UB1eNuwpiRkdLDgKQ2Pr96LBgSA4am
+ 7AFDjpdMBmDF/j+BZcqc=
+X-Received: by 2002:a05:600c:314a:b0:4bc:450:d973 with SMTP id
+ 5b1f17b1804b1-4bd9e0bba58mr93506095e9.13.1797593092682; 
+ Fri, 18 Dec 2026 03:24:52 -0800 (PST)
 Received: from debian-hp-1 (ip-94-140-185-241.reverse.destiny.be.
  [94.140.185.241]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd897b5d08sm279746575e9.14.2026.12.18.03.24.48
+ 5b1f17b1804b1-4bd897b5d08sm279746575e9.14.2026.12.18.03.24.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 03:24:48 -0800 (PST)
+ Fri, 18 Dec 2026 03:24:52 -0800 (PST)
 To: buildroot@buildroot.org
 Cc: thomas.perale@mind.be, titouan.christophe@mind.be,
  =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>,
  Bernd Kuhls <bernd@kuhls.net>, Julien Olivain <ju.o@free.fr>,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Fri, 18 Dec 2026 12:24:14 +0100
-Message-ID: <20261218112427.2019985-3-raphael.melotte@mind.be>
+Date: Fri, 18 Dec 2026 12:24:16 +0100
+Message-ID: <20261218112427.2019985-5-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261218112427.2019985-1-raphael.melotte@mind.be>
 References: <20261218112427.2019985-1-raphael.melotte@mind.be>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 2025.02.x 2/6] package/libffi: bump version to
- 3.5.2
+Subject: [Buildroot] [PATCH 2025.02.x 4/6] package/libffi: bump version to
+ 3.8.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -148,45 +148,37 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Bernd Kuhls <bernd@kuhls.net>
 
-https://github.com/libffi/libffi/releases/tag/v3.5.0
-https://github.com/libffi/libffi/releases/tag/v3.5.1
-https://github.com/libffi/libffi/releases/tag/v3.5.2
-
-Switched to sha256 tarball hash provided by upstream.
-
-Updated license hash due to copyright year bump:
-https://github.com/libffi/libffi/commit/8b0eab28cb45c6862b30f5cadfc1a7fe996b072c
+https://github.com/libffi/libffi/releases/tag/v3.8.0
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 Signed-off-by: Julien Olivain <ju.o@free.fr>
-(cherry picked from commit 298ef0bf92645cad35d2aa731da2c8b7ab8e5abb)
+(cherry picked from commit f1f7f6d77600a5b9a30c6d6a196825ab1d58282f)
 ---
- package/libffi/libffi.hash | 6 +++---
+ package/libffi/libffi.hash | 4 ++--
  package/libffi/libffi.mk   | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/package/libffi/libffi.hash b/package/libffi/libffi.hash
-index 75be5bbcef..11e30e0e44 100644
+index 5f34afd392..2a98652d2d 100644
 --- a/package/libffi/libffi.hash
 +++ b/package/libffi/libffi.hash
 @@ -1,4 +1,4 @@
--# Locally calculated
--sha256  bc9842a18898bfacb0ed1252c4febcc7e78fa139fd27fdc7a3e30d9d9356119b  libffi-3.4.8.tar.gz
-+# From https://github.com/libffi/libffi/releases/tag/v3.5.2
-+sha256  f3a3082a23b37c293a4fcd1053147b371f2ff91fa7ea1b2a52e335676bac82dc  libffi-3.5.2.tar.gz
+-# From https://github.com/libffi/libffi/releases/tag/v3.7.1
+-sha256  d5e9a6638ddbd2513ddb54518eb67e4bbe6fa707bcc01c10f6212f0a088d819d  libffi-3.7.1.tar.gz
++# From https://github.com/libffi/libffi/releases/tag/v3.8.0
++sha256  7da3e2d9a171eb0a038f592ecad3ff2bb2550f3496d87b3b29ad0cf4430c0db4  libffi-3.8.0.tar.gz
  # License files, locally calculated
--sha256  67894089811f93fca47a76f85e017da6f8582d4ba0905963c6e0f1ad6df7a195  LICENSE
-+sha256  d5699fa516968e3a1550e6c902b7441c78856f2603d61bedd0b0662a26655366  LICENSE
+ sha256  17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c  LICENSE
 diff --git a/package/libffi/libffi.mk b/package/libffi/libffi.mk
-index 7ea61dac1e..2f3208333c 100644
+index c24ce22c84..e022304193 100644
 --- a/package/libffi/libffi.mk
 +++ b/package/libffi/libffi.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--LIBFFI_VERSION = 3.4.8
-+LIBFFI_VERSION = 3.5.2
+-LIBFFI_VERSION = 3.7.1
++LIBFFI_VERSION = 3.8.0
  LIBFFI_SITE = \
  	https://github.com/libffi/libffi/releases/download/v$(LIBFFI_VERSION)
  LIBFFI_LICENSE = MIT
