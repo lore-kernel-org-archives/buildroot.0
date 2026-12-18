@@ -2,145 +2,92 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5588E606A32E
-	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 20:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86831606A32D
+	for <buildroot@archiver.kernel.org>; Fri, 18 Dec 2026 20:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BtR3L3ND;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h/Eqj3Zm
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Nn40+9CR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2DD7461011;
-	Fri, 18 Dec 2026 20:26:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5F0B56067A;
+	Fri, 18 Dec 2026 20:32:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hbgsnxBhErPo; Fri, 18 Dec 2026 20:25:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 99F1861003
+ id EtvdAs1-7A0q; Fri, 18 Dec 2026 20:32:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6FAA060FAC
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797625558;
-	b=Mb0vZl96jN++hRfzFtdT+go9zXXC29I+5tPtFUy3REBYxtmkGNqIkThBLulSZnaTmKrq
-	 INWVtZtG226Px0jGiwjxvoXVH9rWMquiEJN3QymNY75R8xULHe6yyRbQOCm+ZwC+diOvD
-	 Ah0nFulcmW0BpMRO0C6b7SvoVild6y8f7FFFLf7srb8LY2ivMrKYTe8M8boiAai1M9Ys5
-	 5f/iziFbZHxScY08QmhHCSG8k135CHhXzrZz3tAEQYF5hmk8AyODF62pXxNUYFL6scVYk
-	 yJMxagSJPc3W8p3GkLrOFyhWMsmZH40/ckHFKLOj2qzaJZN93IpA3pB7cR8MWfpgJYw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797625941;
+	b=Dt4VPk+3mmBFc+Nq0LRwkfE6+H41+hcLRm3Sn8eO2gq2Yd8XaJqgVAnmqO73t6mmVfu8
+	 VwFVy/P3PpTEa1lsVHgwCfSJ9a+4Z30XY9Br8WZAA0ZhfWlN1TY55N+3blJ54Tj+VbHNL
+	 z8X9e5rTqNq1s4mHw0MQ0bC/6xVxPSJHO2SQ2x1laWLEWd39j9kWtj4Ei/n4jqUM9nGXP
+	 IbKN6OswRFfyEQGzOOtKQ/xchbpxkg+Mw5ufNc6hI4SMZHwCSiX8QR4uwkiChm56+JEdh
+	 V4UgXdRi9MWYPG+ISFDiNt3pEdqNEwvbD/XGvRIxTqjzcMlSCVPr/1Ztd7uDMm1x5yg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797625558;
+	c=relaxed/relaxed; t=1797625941;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=8C1F3Np++8T1IDF3TW0hh2a4sChFTKjM/YZ/TDjqadU=;
-	b=ob2ieoT628W5HBpzwar3+I+kWDgmPLuNiNJyBwB8gyypZpIoV/ka24878gyv9zyOJYuL
-	 ZZtb1IuDunJfObuCn8eMGvSpjj7pTL88lF0OZ5QvDBtgsC1UiLf4VVYK/oJi8nq+1fyh4
-	 bX6mUceTGGNw9V6VNvDSI/OB4Qt4t2VmPqS8EkbdNtwcrd8B9fNClhi7Of962qq1KQfei
-	 M4Z72eklABGpegh1TxVdhkrsvAIwZz3IOozQw9//vZ/YZ8yU0eq6+nosLIId3O2ezJUFX
-	 n1TH60sVo5ggHZ6CbQ9PZHChz4qFg/1FJuBmy0Rc/6tmvs5VGqejeTdHXIwt2NguzCw==
+	 In-Reply-To:References:Date:To:MIME-Version:Message-ID:User-Agent:
+	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Cc:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Mq0IiXI0L8bTPDmqMkWhlgcHB7uyqjrlmXbstUs0A60=;
+	b=nvCDcN2D0lxO1e5ml8YLeJvF11h+eCKSh27ryBLgxRDpo4K7sEsxGRCiZ4OLAyYjArXs
+	 pk5V47Ykxh85X8eGiVhbndMorTknCDM1QpyGFcqHD4wzB0hGbts1p4SVuDcY+Nccm7AAI
+	 q5Iyf4/9EgE/5GwoRl8VidYhEYv05YGy2U9vG2QfWa+WQts4kVsNyJch3Lpey3pB9lDVD
+	 WvSkjHYxs4I6OunCKkev4yHLhuEZAN9Qf4iCVgjiDKAQV8TvaKqeoHHkh7bgZiB5ybDvn
+	 QnC78fyGCIBT2itvpujQK+1GruHatNZQzdTGq00TPIFNQD28FywLXObzzsbpLj1swWg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h/Eqj3Zm";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797625558;
-	bh=8C1F3Np++8T1IDF3TW0hh2a4sChFTKjM/YZ/TDjqadU=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=BtR3L3NDr5JPUJEn5pHenGXSOFNHCi2b9S3+bhFBm8GB/WVuUEKTh+ErR7zixj8AQ
-	 qHU9LvLs85h0h0Q90FB8sMQSlC2s+qRhIIMr8faPHhp7hCFJQ+FohhfpR1IFob0XKP
-	 8CHLoihK0M0HCiFI5x95udPC9xnqqdA7QCVjKhMZx1LdSmkeO1WPH3SZ5yZfVWcguD
-	 wzIWPkWq0lLwd6F+A43OjHuu7UpWfp6FP4YdI1XusQN/0JOL9mPobcAN8s3nr50ovi
-	 QtiUrr2Jv5KAXTWPfr0mtw8lsoicsUE0wbiq7ZpJ3bT4dAVwY6qWnwVuL6e/SnxONu
-	 GLOMlK8ou0BdQ==
+	s=default; t=1797625941;
+	bh=Mq0IiXI0L8bTPDmqMkWhlgcHB7uyqjrlmXbstUs0A60=;
+	h=In-Reply-To:References:Date:To:Subject:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
+	 From;
+	b=Nn40+9CR3lDrOMw16CmKf02qWv2Hl8pTeC1+qh1BUyaXuOByd9U1d5XPDgeH2AsaH
+	 nboNgGACy6o24iNe4CHLBwnqHNNlaL2cHLeWNt6fsTSHNSdOdh/ehNlh2D5nt3h8Iw
+	 xrFbl+G5Y6pUlxPkClksGt7EfPLkIHTFgpPcH5Nt5Au90oNSL8Qxi2edHDFYI3c03A
+	 0/FmYLnhGv6kV23k4PVTd7Zfr4/49kRxoBm48DdYJYh0qJjeHAQpGCLiGxRV/yWyTe
+	 w3v3OapmpekefyzoKlHs2Ay4/RfrUJCcZB77q5UVhEOfXBXsiF1KyxpZ3mYj8x2V3E
+	 H8vSAmy1CwqDQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 99F1861003;
-	Fri, 18 Dec 2026 20:25:58 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6FAA060FAC;
+	Fri, 18 Dec 2026 20:32:21 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0995FF3
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:25:57 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 6CD85A58
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:32:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E31CE61003
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:25:56 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 53D8C60FAC
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:32:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gPBZuH9RgsXZ for <buildroot@buildroot.org>;
- Fri, 18 Dec 2026 20:25:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DE59860FAC
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32a"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32a; helo=mail-ot1-x32a.google.com;
- envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=h/Eqj3Zm
-Received: from mail-ot1-x32a.google.com (mail-ot1-x32a.google.com
- [IPv6:2607:f8b0:4864:20::32a])
- by smtp3.osuosl.org (Postfix) with ESMTPS id DE59860FAC
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:25:54 +0000 (UTC)
-Received: by mail-ot1-x32a.google.com with SMTP id
- 46e09a7af769-86611ce2fabso1431702a34.0
- for <buildroot@buildroot.org>; Fri, 18 Dec 2026 12:25:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797625553; x=1798230353; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=aVRky+iYm/vfnobiIhxJnU7mxQHgh1b3Q9VAt7I81aw=;
- b=h/Eqj3ZmX7zaMYjZnkKTUDGt92FW36aFomo1q7Fciw1geclOFH/tnNIh1NkgID9Iag
- FeysW6gD7wD31cyT9avVIYh14Jy2gb3jY36n0xi66UO/pco7NagvAlL4hJJDE+2vSgqu
- /bsR7buQ3k/A2LrPsTjNK0++gV4d7VD/eYhk7Cw2TUi/Ty6ARE15A89nt1GTD2B3xokX
- n6yHqAMoFterXzADKQjKGN0ocBzkTZ8BgHbs/4aDJZGaIW4pQkanlBvB6UWJr9xyrn7H
- 1uCR/EshYlVrQnVWPkKm7Xd45yV/Xpf/rl4Fv4KJ5U0eCqywVstz2egGSq0OzAYu3pgj
- TGcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797625553; x=1798230353;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=aVRky+iYm/vfnobiIhxJnU7mxQHgh1b3Q9VAt7I81aw=;
- b=PY03RlaBA03XOcK1RryaxGpK7m6kC57TX8oopwhDVABVhlMeK/Kwz5Gx3/NOKSY0JY
- 8wNltymUtp6uLPJ0zBoXyq96Rd9rSroImhzcS4739rgSPdRAUWQdaTM62Rszo/fEBIAE
- 0Kqj8HyDDBQ3RZh4R640mCnUE0yxM2bXRR9PRvLNS6stBNMoH5wbPmzB/DV/WDq3+81x
- 7frCHXubd71ZtdQSiGEJuscPwqmJjP6o+FGoPm16ct6gYhY2pfeybdVRJkZC007KB8B5
- HWQa6PKxidEHsGKlmaOW7sClWNKz4pMRpZwSbSuC9ehAlWRc2ovYzQYfn7HrJuJkPd+O
- VNrA==
-X-Gm-Message-State: AB4q+uGF9RoI/slV8NTsX+gozhH1AmO2LCY9+KBSZAuJYokdsaRpeOpl
- 1jwlTr5W9Zo4Z0GwqKR77NVWk2A73x8el4kAxFlII6jcgFxuqF3lH8I81oeMxIkWS4E=
-X-Gm-Gg: AZFdTZchIyVtDEPSzowHEmOtBvB0aFGxXTNTUJq6l4+5JN8aoYDzDCt2jJQqQNbek0/
- PG0BdeVuDuV5OahmqGTJmjK1CSGuhmBLUVp5Or+d5Q0LzL6dIdn7WzlAT5VipnrsmoJXPL5uoVK
- 9x3n24/M/ka5JHIBRV72M0WYmDm55Xh18i37nicZbNuP2N6dLSZSi432fQIk6gqKAPSPG1BMvak
- DZgoaY5wLFGVlQsQDIt6cPBVgpLWaU9r54N+ynXOJk4YmOykPKfIL7buD+JYDQNacBQrWc4fKdu
- 6DajVsx74wVfJee8Xtt5941pcqoiz96xel03OwOGOl6AlZzbQU6bqjy8nqn0lKp2VAMnrK15wQ5
- MlhKwWi9i1UVOgEmRgxVHvSS1lqvQ5jy16LFsO490BFeQU8rNyoJJaFS7u2r4zJvJ4WV03uj06c
- kkDOeBN82PYaNsy4ueF4SEmSTegLkzkGRVUJDsqWKoi/Gaq6pbX/VTdOkAtXHKYYRCNw9uyBcgE
- JgZpWpa8ANmZzyWj2E1jlWeCZ4QiI164HpbsAt//wWjgDP8QZXXqqOZDfqZGbwKOsuOLwEsOsC+
- +vagNLtCmL+BPmjzqVOq8HcUUB2dsf7XysMnHcESD1iGW2YO7g/dR4TyrbnVVZYPwCJM1HEAD93
- 0OJVE4alKY/mBO8vt657ouC3mP0zMlXHIxVZW4Pkw+TAGxWNaQ59FxIxi/n1K+M/lZLYOjkLluU
- TX7+iFT+pDn0EY6gAXPr3nlPXflQN2ZBMz6XcfPsBx0aeehDgp3EHm4CTQDO9xcfjSjVcflsS6Y
- T4rWq7xmNgLkNNxvP5KnF20
-X-Received: by 2002:a05:6830:6814:b0:862:bda5:b88b with SMTP id
- 46e09a7af769-866304bc943mr4781642a34.21.1797625553445; 
- Fri, 18 Dec 2026 12:25:53 -0800 (PST)
-Received: from james-x399.tailafd1a.ts.net (174-29-20-82.hlrn.qwest.net.
- [174.29.20.82]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-86596146f07sm12587701a34.5.2026.12.18.12.25.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 12:25:53 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-To: buildroot@buildroot.org
-Cc: Christian Stewart <christian@aperture.us>,
- James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 18 Dec 2026 13:25:50 -0700
-Message-ID: <20261218202550.271817-1-james.hilliard1@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ id avFczqMUvlfE for <buildroot@buildroot.org>;
+ Fri, 18 Dec 2026 20:32:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9AF2F6067A
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.201.24.99;
+ helo=mail.heine.tech; envelope-from=buildroot@heine.tech; receiver=<UNKNOWN> 
+Received: from mail.heine.tech (mail.heine.tech [195.201.24.99])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 9AF2F6067A
+ for <buildroot@buildroot.org>; Fri, 18 Dec 2026 20:32:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPA id 38DEF1814BD; Fri, 18 Dec 2026 21:32:15 +0100 (CET)
+In-Reply-To: <33a83ea2-467d-4b04-b4f6-7945b6e374ef@bubu1.eu>
+References: <20261215155757.737658-1-buildroot@heine.tech>
+ <20261215155757.737658-3-buildroot@heine.tech>
+ <33a83ea2-467d-4b04-b4f6-7945b6e374ef@bubu1.eu>
+Date: Fri, 18 Dec 2026 21:32:14 +0100
+To: "Marcus Hoffmann" <buildroot@bubu1.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 1/1] package/shellhub-agent: new package
+Message-ID: <c3f8f03b-3e4b-7707-661f-803001ed1611@heine.tech>
+User-Agent: SOGoMail 5.12.14
+X-Last-TLS-Session-Version: None
+Subject: Re: [Buildroot] 
+ =?utf-8?q?=5BPATCH_3/6=5D_package/boost=3A__enforce_?=
+ =?utf-8?q?GCC_requirements?=
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,130 +97,93 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Michael Nosthoff via buildroot <buildroot@buildroot.org>
+Reply-To: Michael Nosthoff <buildroot@heine.tech>
+Cc: buildroot@buildroot.org
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Build the ShellHub SSH agent from the standalone source archive,
-which includes the vendored Go dependencies and shared ShellHub
-code needed to build it outside the server tree.
+Hi Marcus,
 
-Use the systemd unit from the upstream installer with the binary
-path set to /usr/bin/shellhub-agent.
+thanks for looking into this Series, highly appreciated!
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- package/Config.in                             |  1 +
- package/shellhub-agent/Config.in              | 16 +++++++++++++++
- package/shellhub-agent/shellhub-agent.hash    |  4 ++++
- package/shellhub-agent/shellhub-agent.mk      | 20 +++++++++++++++++++
- package/shellhub-agent/shellhub-agent.service | 14 +++++++++++++
- 5 files changed, 55 insertions(+)
- create mode 100644 package/shellhub-agent/Config.in
- create mode 100644 package/shellhub-agent/shellhub-agent.hash
- create mode 100644 package/shellhub-agent/shellhub-agent.mk
- create mode 100644 package/shellhub-agent/shellhub-agent.service
+On Friday, December 18, 2026 18:20 CET, Marcus Hoffmann <buildroot@bubu1.eu> wrote:
 
-diff --git a/package/Config.in b/package/Config.in
-index 2b3afb2d8f..d70ab92980 100644
---- a/package/Config.in
-+++ b/package/Config.in
-@@ -2650,6 +2650,7 @@ endif
- 	source "package/ser2net/Config.in"
- 	source "package/shadowsocks-libev/Config.in"
- 	source "package/shairport-sync/Config.in"
-+	source "package/shellhub-agent/Config.in"
- 	source "package/shellinabox/Config.in"
- 	source "package/smcroute/Config.in"
- 	source "package/sngrep/Config.in"
-diff --git a/package/shellhub-agent/Config.in b/package/shellhub-agent/Config.in
-new file mode 100644
-index 0000000000..e773e57b9f
---- /dev/null
-+++ b/package/shellhub-agent/Config.in
-@@ -0,0 +1,16 @@
-+config BR2_PACKAGE_SHELLHUB_AGENT
-+	bool "shellhub-agent"
-+	depends on BR2_PACKAGE_HOST_GO_TARGET_ARCH_SUPPORTS
-+	select BR2_PACKAGE_CA_CERTIFICATES # runtime
-+	select BR2_PACKAGE_HOST_GO
-+	help
-+	  ShellHub provides remote SSH access to devices behind NAT
-+	  and firewalls through an outbound connection to a ShellHub
-+	  server.
-+
-+	  In /etc/shellhub-agent.env, set SHELLHUB_SERVER_ADDRESS to
-+	  the server URL and SHELLHUB_PRIVATE_KEY to a file path on
-+	  persistent, writable storage for the generated device key.
-+	  The systemd service requires this configuration file at boot.
-+
-+	  https://github.com/shellhub-io/shellhub
-diff --git a/package/shellhub-agent/shellhub-agent.hash b/package/shellhub-agent/shellhub-agent.hash
-new file mode 100644
-index 0000000000..63c6f445cb
---- /dev/null
-+++ b/package/shellhub-agent/shellhub-agent.hash
-@@ -0,0 +1,4 @@
-+# From https://github.com/shellhub-io/shellhub/releases/download/v0.33.0/checksums.txt
-+sha256  1d2157dd58a55faf71a246863a1e48baa0460467aa76260b9cf373f7dd31f038  shellhub-agent-0.33.0-go2.tar.gz
-+# Locally computed
-+sha256  c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08  vendor/github.com/shellhub-io/shellhub/LICENSE.md
-diff --git a/package/shellhub-agent/shellhub-agent.mk b/package/shellhub-agent/shellhub-agent.mk
-new file mode 100644
-index 0000000000..3e3ea67824
---- /dev/null
-+++ b/package/shellhub-agent/shellhub-agent.mk
-@@ -0,0 +1,20 @@
-+################################################################################
-+#
-+# shellhub-agent
-+#
-+################################################################################
-+
-+SHELLHUB_AGENT_VERSION = 0.33.0
-+# The agent source archive has the same name for every release.
-+SHELLHUB_AGENT_SITE = https://github.com/shellhub-io/shellhub/releases/download/v$(SHELLHUB_AGENT_VERSION)/shellhub-agent.tar.gz?buildroot-path=filename
-+SHELLHUB_AGENT_LICENSE = Apache-2.0
-+SHELLHUB_AGENT_LICENSE_FILES = vendor/github.com/shellhub-io/shellhub/LICENSE.md
-+SHELLHUB_AGENT_GOMOD = github.com/shellhub-io/shellhub/agent
-+SHELLHUB_AGENT_LDFLAGS = -X main.AgentVersion=v$(SHELLHUB_AGENT_VERSION)
-+
-+define SHELLHUB_AGENT_INSTALL_INIT_SYSTEMD
-+	$(INSTALL) -D -m 0644 $(SHELLHUB_AGENT_PKGDIR)/shellhub-agent.service \
-+		$(TARGET_DIR)/usr/lib/systemd/system/shellhub-agent.service
-+endef
-+
-+$(eval $(golang-package))
-diff --git a/package/shellhub-agent/shellhub-agent.service b/package/shellhub-agent/shellhub-agent.service
-new file mode 100644
-index 0000000000..4ac5b04715
---- /dev/null
-+++ b/package/shellhub-agent/shellhub-agent.service
-@@ -0,0 +1,14 @@
-+[Unit]
-+Description=ShellHub Agent
-+After=local-fs.target network-online.target time-sync.target
-+Wants=network-online.target
-+Requires=local-fs.target
-+
-+[Service]
-+EnvironmentFile=/etc/shellhub-agent.env
-+ExecStart=/usr/bin/shellhub-agent
-+Restart=on-failure
-+RestartSec=5
-+
-+[Install]
-+WantedBy=multi-user.target
--- 
-2.53.0
+> Hi Michael,
+> 
+> On 12/15/26 16:57, Michael Nosthoff via buildroot wrote:
+> > in Config.in:
+> > Add missing compiler version guards for packages using C++11/14
+> > GCC 4.8 for JSON and URL
+> > GCC 4.9 for Wave (needs <regex>)
+> > GCC 5 for Locale and Nowide (needs libstdc++ features)
+> 
+> So far I understand this.
+> 
+> > 
+> > in boost.mk:
+> > GCC before 6 defaults to C++03, so version guards alone do not enable
+> > the required features. For these compilers, use GNU C++14 when Math is
+> > selected, or GNU C++11 when a selected library requires it. Preserve
+> > compiler defaults for C++03-only selections and GCC 6 or newer.
+> 
+> But you lost me here. Could you explain what this is fixing/working 
+> around? Unfortunately I can't follow what this is for right now.
+> 
+
+The point here is that when you select a library that requires a certain C++ Standard
+and your compiler defaults to a lower version the library is just not build.
+
+For example: If you have GCC 5 in its default C++03 Mode and select Boost.JSON this library will
+not be built. This fails silently, so buildroot won't see a failed build. 
+So what is done here is passing cxxstd=11 to the boost build system. so that the compiler 
+is used in C++11 mode.
+
+The Logic is a bit complex to read as it has to take into account that GCC 6 sets C++14
+as default. So if you have a GCC >= 6 nothing has to be explicitly set. Further C++11 never was
+the default version of any gcc, that's why there is this check if GCC >= 6 and if not we have
+to check which library is selected to determine if we need C++14 or C++11.
+
+Is GCC AT LEAST 6?
+|
++-- No  --> Compiler defaults to C++14
+|
++-- Yes --> Is BR2_PACKAGE_BOOST_MATH = y?
+            |
+            +-- Yes --> Set C++14
+            |
+            +-- No  --> Is any of these packages = y?
+                        - BOOST_CONTEXT
+                        - BOOST_COROUTINE
+                        - BOOST_FIBER
+                        - BOOST_JSON
+                        - BOOST_LOCALE
+                        - BOOST_NOWIDE
+                        - BOOST_URL
+                        - BOOST_WAVE
+                        |
+                        +-- Yes --> Set C++11
+                        |
+                        +-- No  --> Stay with C++03
+
+(what is left out of this logic is the case when the compiler doesn't support C++14, but this
+is handled by the guards in Config.in which requires GCC5)
+
+Is this understandable?
+
+Regards,
+Michael
+
+>  > [...]
+> 
+> Best,
+> Marcus
 
 _______________________________________________
 buildroot mailing list
