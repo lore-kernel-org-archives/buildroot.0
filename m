@@ -2,110 +2,113 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BE5606A332
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 10:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7B9606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 10:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=FZTVq9pw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nAMshEmI
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LA32N6Lp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=b5cq3Eaf
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C787C410FA;
-	Sat, 19 Dec 2026 10:28:29 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E2EC8411FC;
+	Sat, 19 Dec 2026 10:28:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id klrmA2D_tOyZ; Sat, 19 Dec 2026 10:28:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9DFC740D15
+ id OrCagKfJkD2s; Sat, 19 Dec 2026 10:28:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D52F140D4C
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797676108;
-	b=KMXgjAgZlB9adOY9EMJQ24ezCHOXJIrXW/PxoMphXG3C78rK6iRwzH6a119NYk71Kj6D
-	 tz3ATRCKzv/gnn0tbjIk0HAwz25/IxqLuocUiob0nyQWGappHxOJVgzB2HKKnJS9ASn1K
-	 Rav3FxX51qsBkJjTmGl3Aw9BsQmvjAw9T7/sXOMIBrWZLwhFMYtS3Z7+Zr45ImMrUdQxH
-	 51Flgy4JfpquEjQ0DOmWp/lhFLOjdQXtZ3xal9PR2ehFMhRrHdRod8e9HYcy/9NcI7wBR
-	 foZ6014/U9ZrkfWHzXGNOyHU7r61hKEHNniHYFWUiC0IALTh6l3rL53PtuioAM/R0Iw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797676111;
+	b=nu3FH/MriOkOSrZvv+CbGW6+a5Wg9D693AL3GRSmP4fuAj6YUDtuK8zjlDjPPzmCfA75
+	 gF+KjEQOrDPRSv8oj72QOzsVmBS3gkUaA2Y1DCcjvFF+j9NNF97hNV5aacUiC+lPd8gzh
+	 dr+fQuAlYOUKiR1gQD24RcowGHgUJlGMIIx0+hMrG37HsFmZpE1z3KWkRTSTZ7JpcW1ge
+	 BngpivU+JnCaMgjkIXLbREshiuuFTiIsokSQipHUd90VenWebPRtOpCjrklyKkXgZ1RJJ
+	 jnin5GT1GtQxiOIzPGxUV8RxYH9gDHHUIAuRGgVbZWIv+z9X6KjQPYwqzNdf6HS7aYA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797676108;
+	c=relaxed/relaxed; t=1797676111;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=yRFPF5tlFFFB5P3JOiBAGv65SEVreJ8uMLZ58NRC04g=;
-	b=g/Fv9e+XjL6tQjasCT3PYiyZ9LJYk0cztaf7Pz9NRjTsrSHppCylEcm69YPDNTbzrU7A
-	 TSScdFzNdecff67R318dlMS4WBs1asIsxEiEnEQxLo6NKvfRC1bxeHZWv0FY0gLTyw04s
-	 bR8BrQtpX8wlYQINglp22HagT75OE/jSkfCEmjqVmPfiHwUZ10YyRh1a7JY6aAEMqpkao
-	 ivIQYv/f8LHO6Yviz5w8X7OanWh9TLx/nSlIPVU05duPXGmedyBkWeAJp98tVNcmzkSGX
-	 JqhjOqU7r9VHZiXKUQkEr9CZIsD4ZYw6iDJ2LUoYFuEC6nq5GQFdBpQhIY50mRsDAmQ==
+	bh=8EM+6jlXstoCe2vkrO8k8LneONftiMyE5nyAiBqbJv4=;
+	b=oWoMTw5Ad8EKIZ5/WjqlvHOJ3JSCZF+Aezjf9mMoHc5Uz+y8kwzJE41d0m8D7Z0Wp0Zd
+	 XNjiBrGnZJz7yEOuK4AUP6vy88lLl+fFbC/YG6hJ72mg+xls6rZGPAqfkFtptTdmDuCE2
+	 XuGfHJOcgyS4abs4B8znnKbUFQJPxPHN5ltSF6rJvm9E+aNYQ2bE8N5FnOPobod1+6x0I
+	 Z/ZOu+e4BTEdT/6CkjJ6LkjQdvOCQg3G2S3JP9FXYRaAWMRH4hLJSvGyXS33mxPlBsn2u
+	 grG1Em+FKKIrzStFLHBqWcVDuv1/VYwTBnSkx6IjO09eYGzr7Ns/CxmuvcZ40QOUVfw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797676108;
-	bh=yRFPF5tlFFFB5P3JOiBAGv65SEVreJ8uMLZ58NRC04g=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797676110;
+	bh=8EM+6jlXstoCe2vkrO8k8LneONftiMyE5nyAiBqbJv4=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=FZTVq9pwwui6ZomdfukfByQr5aQdpA6/Bj/Yzsi4p+6fKcHutN/rMns+9gy/cd7wD
-	 dhE22fUAmrHnwZlBXRBcCFkrTdN3QCHRsKI7b8CnUGMtVqwIdBiIYD8oDrmTLuE/KV
-	 +7Mexc9+gN/AK64pFEIhmHT5cJRCO27Aj8AGGnkMcqrZMR+5zNCPPr7NnBy36VGntc
-	 TzxqzC9CxGw/eFrguBOFrSTeINkP4PiUgY+17CUtaoSBFyNEJENVgNgnY+81zTz6WC
-	 91WljKYAK/ySznOWnWj0e3wiz/146ZiVkv8oRmkPkzyMvWNmOtRTCg7AWrRkySrdPR
-	 2TshdrYOF8j8w==
+	b=LA32N6LpFPAFw+NXaxD29KLnevFcg8IfcmkpNv2pNDJeav9Wx2/5hH8Y9QGjr4TBj
+	 hPMCXv6Iw5P5gzBkVz7SAexE87KAuS3nvGTJjFJYI7muL7h1UMJs99Gmh8zLhkabjw
+	 2dSEphahVleF3/nCp/0CLWe85QcDwjUWkD9yptirGUCCjONVgv3Fq3++6PdNF5SzZ1
+	 Gvhs+wU2VBvZAsQtqGeAcANurveboV1bwS1ClwufoHypqnDQSZaS0xeFCYXkAEKfQH
+	 rMaB+7ZBfeVAeVBoGe3QBPDAfHDclRsRwK4w0YuJzIUEiVTT1ISVLJrmqlTgqo9o+H
+	 XfJF1IA2p5H9g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9DFC740D15;
-	Sat, 19 Dec 2026 10:28:28 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2B78F3499
+	by smtp4.osuosl.org (Postfix) with ESMTP id D52F140D4C;
+	Sat, 19 Dec 2026 10:28:30 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 30D2B349B
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 125996065D
+ by smtp2.osuosl.org (Postfix) with ESMTP id 1D9C74007C
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QMeCdQdzTUlc for <buildroot@buildroot.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id X778Qbqdaiv8 for <buildroot@buildroot.org>;
  Sat, 19 Dec 2026 10:28:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 044C060669
-Authentication-Results: smtp3.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D5B8B40063
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.117
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.117;
  helo=smtpcmd03117.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=nAMshEmI
+ header.a=rsa-sha256 header.s=a1 header.b=b5cq3Eaf
 Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 044C060669
+ by smtp2.osuosl.org (Postfix) with ESMTPS id D5B8B40063
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:16 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id erffxsgFAW4WderfixMsd5; Sat, 19 Dec 2026 11:28:14 +0100
+ id erffxsgFAW4WderfkxMsdk; Sat, 19 Dec 2026 11:28:16 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797676094; bh=seSO7D+tpywysQmmIFDEvfopS4BuLUdxfhTln2Pa7oM=;
+ t=1797676096; bh=dxF1mJDgfg7jxW+71+WU+p8gY1ehGeisiloFKi0+1+E=;
  h=From:To:Subject:Date:MIME-Version;
- b=nAMshEmILvtZ6TqVLNiCVjZGLnY2spMXtX2e8FEPSoDSVRZX2p5ahC7tTUf6dWg+Y
- /jEvX92tsjd1ygkmbPMX9FjiQDDryxfvzxFtJMsjKgmTGnGmtWRbjHxqhWHvN49BiH
- IyCTH6mxNhl5in1jGNFdL+0Li1NO6V2Gug6cknO8O8F8IX3L062qORmi9IoS0yv0TR
- tdn7oHQWVINygu3U3egYCb4JvrMXWkNEtZTRF3/u+67KMD9UzDQnDdylC/xusS2fCW
- gdNxni7LG4a3hD7zL/hPwzPMm5TrQyMoqJ0YLj+c+MamYDbPebSTADQPveRQBjV5r0
- qLFdUwdZAjQ1Q==
+ b=b5cq3Eafg2OX6QgMRZvg/FjnNgsnkz1vOA9NJfHQDXWu8oIdYYSg1uAnYzl/5JsRv
+ uZVMYIGbVFARVF/DK7eU6tcfiRCHB07YwxRTmghjFNQIOf8JDJMsJnmbm6j8ipRo3R
+ LRBHBWP8dfzYl5BvvstKS3sSVodfR8UPUgSq8XlFi/ThcabqoB810Bu5HX/kamy2Xa
+ yLVPFf6XzY8F08wsxLUxL4LrqtCfQ+S+RbkYaVWmXcghWDMGcJEBeizPwlF1/aH6xu
+ kkt8pWXDwoK9/AxISRILqg0yMDWit8nGZgQMbJKVnehZ0uSuF40qfqEPT0VjsA+lBJ
+ QEjXrEGPUpRYQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sat, 19 Dec 2026 11:27:57 +0100
-Message-ID: <baba23cb031f6146875404cc3725a48a33f5fe0d.1797676041.git.giulio.benetti@benettiengineering.com>
+Cc: Jorik Devreese <jorik.devreese@barco.com>,
+ Thomas Devoogdt <thomas@devoogdt.com>
+Date: Sat, 19 Dec 2026 11:28:00 +0100
+Message-ID: <37169fd96f5330454cfabc93e5c17c8b41dd2015.1797676041.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <9ad454584a9dda96fdca5ed0c0417c3a0e93244c.1797676041.git.giulio.benetti@benettiengineering.com>
 References: <9ad454584a9dda96fdca5ed0c0417c3a0e93244c.1797676041.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfAYucL2SaYstdso2NA0LhPcGG7GdZNmBblP1y+xGeKeaL0niWlElCBofWXtB+i+vnKkA5lTcNb9V6mZyZQLVLSuengEBfGpqqYe5q1t1M/iweW14Qe1i
- kudrBmW4GCp4dtteyTm3X6wWAAYdUkhVNMfnJ3EeQcc9m69G+CWLVKRuJvJm7m3iQrG6S7EycP8icrRqjMMMPu6ir3Lduq61EP0kvM1QZziKRDOGZq5edkmV
-Subject: [Buildroot] [PATCH 07/15] package/lldpd: fix build with kernel
- headers >= 7.0
+X-CMAE-Envelope: MS4xfDW8XbjG8k68gVoycyg0FBrjMG6QNjOgbi7cjOdhooWmpOEHz6doyicPzIX/pXdCFHh5sBxJ0Ok7V3RnJtjZx/0UMbMOkxFWlub1njPCs705wIhWfKrf
+ XlrOd/G6+kXcIv7w/hr26hMVEw6tVhTy8WDnXhYpb9DeYG7t7yMLzEcSX6cCfjrOU67XevJidCYZ1EKOtQqP8bZ0v36L8WTMV+YQ7x7HfqXceshLV2H7zknN
+ NXUg99UIaaGcJrlhPQ9IvkVUcqffejSvlaywVz1fQdXH8xXs6JtXV0ez0k91oV+u
+Subject: [Buildroot] [PATCH 10/15] package/sema-linux: fix build with Linux
+ >= 7.2
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,60 +128,60 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lldpd uses SCHAR_MAX without including limits.h. linux/ethtool.h used to
-include it, but it doesn't since Linux commit a8a11e5237ae ("ethtool:
-uapi: Use UAPI definition of INT_MAX"), so the build fails when
-BR2_PACKAGE_LLDPD_DOT3 is enabled:
+Linux commit 079a028d6327 ("string: Remove strncpy() from the kernel")
+removed strncpy(), so the build fails:
 
-interfaces-linux.c:391:51: error: 'SCHAR_MAX' undeclared here (not in a function)
+driver/adl-bmc-nvmem-sec.c:266:41: error: implicit declaration of function 'strncpy' [-Wimplicit-function-declaration]
 
-Add a patch to include limits.h.
+Add a patch to use memcpy() instead.
 
 Fixes:
-https://autobuild.buildroot.org/results/683/683b8f75f09dd68551ae33364335c9248f58a76b/
+https://autobuild.buildroot.org/results/ed6/ed6a0368a7b4b9f43f1cff19df84b37e559161e2/
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...lude-limits.h-for-SCHAR_MAX-on-Linux.patch | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch
+ ...vmem-sec-replace-strncpy-with-memcpy.patch | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch
 
-diff --git a/package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch b/package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch
+diff --git a/package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch b/package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch
 new file mode 100644
-index 0000000000..1629768467
+index 0000000000..988a581984
 --- /dev/null
-+++ b/package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch
-@@ -0,0 +1,32 @@
++++ b/package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch
+@@ -0,0 +1,34 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +Date: Fri, 18 Dec 2026 23:57:51 +0100
-+Subject: [PATCH] interfaces: include limits.h for SCHAR_MAX on Linux
++Subject: [PATCH] driver: adl-bmc-nvmem-sec: replace strncpy() with memcpy()
 +
-+SCHAR_MAX is used without including limits.h. This worked only because
-+linux/ethtool.h included it, which is no longer the case with recent
-+kernel headers:
++strncpy() is no longer available in recent kernels, so the build fails:
 +
-+  interfaces-linux.c:391:51: error: 'SCHAR_MAX' undeclared here (not in a function)
++  driver/adl-bmc-nvmem-sec.c:266:41: error: implicit declaration of function 'strncpy' [-Wimplicit-function-declaration]
++
++The data to write is binary and the destination is already zeroed, so
++memcpy() is the right function to use here.
 +
 +Upstream: not submitted yet
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ src/daemon/interfaces-linux.c | 1 +
-+ 1 file changed, 1 insertion(+)
++ driver/adl-bmc-nvmem-sec.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/src/daemon/interfaces-linux.c b/src/daemon/interfaces-linux.c
-+index 9b612ee..7bd7d36 100644
-+--- a/src/daemon/interfaces-linux.c
-++++ b/src/daemon/interfaces-linux.c
-+@@ -21,6 +21,7 @@
-+ #include <unistd.h>
-+ #include <inttypes.h>
-+ #include <errno.h>
-++#include <limits.h>
-+ #include <sys/ioctl.h>
-+ #if defined(__clang__)
-+ #  pragma clang diagnostic push
++diff --git a/driver/adl-bmc-nvmem-sec.c b/driver/adl-bmc-nvmem-sec.c
++index 61e1c37..bfac6ec 100755
++--- a/driver/adl-bmc-nvmem-sec.c
+++++ b/driver/adl-bmc-nvmem-sec.c
++@@ -263,7 +263,7 @@ static int adl_bmc_nvmem_write(void *context, unsigned int offset, void *val, si
++ 				if(size < 16)
++ 				{
++ 					u8 data[20] = {0};
++-					strncpy(data, val, size);
+++					memcpy(data, val, size);
++ 					ret = WriteODMMem(region, offset + i, data, 16);
++ 				}
++ 				else
 +-- 
 +2.47.3
 +
