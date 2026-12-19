@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951FB606A32F
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14A606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=rQtt83B/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Krif/ZLF
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=OGXmJC3J;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Gl2fACKk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 720236069F;
-	Sat, 19 Dec 2026 15:33:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8913340D46;
+	Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kEWY35tbI81I; Sat, 19 Dec 2026 15:33:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4FCE860714
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694396;
-	b=i8uFvTyO1KU3mWcsv5gegt0trcjB80mFZ4Y64VQ2X9s8vtXf2EoavJ2uZpxJ+isESrGv
-	 5PJvTTMqM92w9bP0lQ3MDgdXyuV+6i8+ZPfuHbKAhvLa/XrdHUOPH4cVdAoB1x3ZVrOsp
-	 cjDbGHg2udGsWBQ/CTudO4Bi5GzArV1U3Wv0TRHciB1QsenSEzRri6PAqcU3lRDoCUkol
-	 cMfnuovhgCw3aN/RVQdtlsXAaiwpcI8eaB5sRRU+VjNsafRT3M9rxWrmevUVexWVSwY5h
-	 1SMXsBYOZZgX46iqW+84tefHr9+dsha1R/cjf3xCbQd+tTZwyaNFciY/Z12zAQNvWow==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UIj7T3Z5ysQ5; Sat, 19 Dec 2026 15:33:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 424B740D3D
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694399;
+	b=UxuvaV1Vf1LrK7ZiyORCZG+VgxFsJdonvGyfDPbBfJ/8+b+8KkBcajKleZyY9bOz1ZLI
+	 7an9bhhctLQGfCbgiJaWmY5lbxeV0g+9PZUsgzYA5gMOhgTalL2c+VlAxrlvYw+5Q8tKT
+	 Wj1tu2RAAYJqdzqkgXIyLjOsyogpdjp+VIYrKDMXPWau/ZtMbbUx0A7QruIGs2yt+MOVM
+	 Tu/Mxjr3vhF6xMgROinkIZqnnkZmeq2ws27sxceZioW5DivOF50hZEjCQWjwua3rVrf/h
+	 U/llwpFx0PLkzUErxlrHf5hAXG0hWrxl1MYVo4kCu5P0uJyjLmnYLzxuzjQgXlkRSmg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797694396;
+	c=relaxed/relaxed; t=1797694399;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=AZ5N5yfWcblqslIlf+J42PeypOtInCBsCORVbbqb7lI=;
-	b=BwAK7xMjELGNbSaBgAMsluqdqMKl7zgE3bRN06sSLACjplA5Qj2S4j399Q1Ip42bwSQd
-	 pubM9iGss1dZAHSDEQBwS6k0Vj462qU7Z5DCVC4V+Ea/Qdd5YCBdnjgT1wqVv3H1kk5fM
-	 tFW/s4bi57JgpjGIxH86C6GHEdp753etvIkc10hx5KmUFscdLdl061UYv3C2j7/fE/YW4
-	 MqUiCKNjNNyn4q5a5U//uuOzGQPOBJvrnbvsOee65z7i8KC+6IGnE8JlJ050ltOnTQGZG
-	 UdZO5aFTmfw3sPF9amWNLxkLJp2rjeC77ch3L7bA8hUNj57FR/sqMdtkR0MtYSxfnIQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=Ut3H8y51N26eJkKWNkCYc/OFjiVqljkiKvROWwT+N2Q=;
+	b=iuZ2381+z+CDzSOWzqAFz5ijsSZ0XEb4mx4g9+9OB9Kx81PVelsAMPZuUjP7BLMgbRFg
+	 1ouIaTs4znIJbc1asGlmWeVZRKFYytUtgKvBH0HJcFTkrzNgpXmn+Ic965vJu6fdKRmZX
+	 9V/Dd+U4L8iuPjx2oaXIzvU8AO/neqmFipxG6SEzVebXtNoxA0ZOMTcriDcOfhVTUhuul
+	 RK63lxfhWoV+Q3KMCCmBGPEhR4LVXn1eh2tVyuckXqsPIAqplbt7SqwAQjWRiZ20RTXjq
+	 jJZB2kXUQdkyU1p2pJHAxvmFArmQhmt2HzxV3xNN2ig5VP5ucAhshFZVanp5F/vImpQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Gl2fACKk;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797694396;
-	bh=AZ5N5yfWcblqslIlf+J42PeypOtInCBsCORVbbqb7lI=;
+	s=default; t=1797694399;
+	bh=Ut3H8y51N26eJkKWNkCYc/OFjiVqljkiKvROWwT+N2Q=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rQtt83B/RPQGsRmWlgDUxX1ViTy7peODkg6JxhcJjJkUI6ps/h2Xcbhw2eD4PuBBh
-	 AhVR75XH155xx1s9ejeuBF9C0XCOegfosQs2hP4AFqiJuLNsa9y0lN1QT5KXhnCfCD
-	 XmEtmigDBgEKUl3Yp0WnEZVYyFWgyODNOBJ1kqV5LYxCKk1ZR+y6jCzT33NSO7QAdm
-	 cgKlbCxP+6QNRWgg7CT7MK8AsHaERMPRiRdsD1Q6gYjtCS0rGAWCNlVcCygoGfFxpO
-	 J4p01rmqmNrdhDt5Lj1u2+yVT5baQMEIWkolB1G/0ksroYq3b5RwBt89Txag7XK8zU
-	 IPNCada1HNT4A==
+	b=OGXmJC3JchP2+PU8TpcMPvsz3OwHgWc46pp1ZXHVIsj4pTTQTDzmQ5KDQneuud/LY
+	 FFBlsEsH38tCCwiiDLoPnqIVm39tX5aCy4YSIh4xnBgunv0yN1Zvv0DrRuNmDS33KM
+	 mZgciFVqovGX7QwT6tRJuwh/3Inpkbm0TlILPC/ChQRj9+Xyj6MyyMQhc0ShyXTYNH
+	 OkqAMEWZKvWZtwd0jlMcdOnMxIj8qmQ4ELGw3sJtiSsNB8qJtGsM1OV3YdJszaUPQ4
+	 G035Y+bjxGtjSmqzMqxsKONiP6gu5Gj6/psocgaudBenKM6qqo14SNXZh1ALjsL8a9
+	 3FtATJry7Tr9A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4FCE860714;
-	Sat, 19 Dec 2026 15:33:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 424B740D3D;
+	Sat, 19 Dec 2026 15:33:19 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 938111A6
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 166C16C
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 7A29440D0E
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 13F1940D15
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fK9igwGP6wci for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 15:32:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 56DD740D04
+ id 5MAhUxAe7rs3 for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A048640D05
 Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
@@ -77,36 +79,37 @@ Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=Krif/ZLF
+ header.a=rsa-sha256 header.s=a1 header.b=Gl2fACKk
 Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 56DD740D04
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:58 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A048640D05
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:59 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id ewQXxvTI0W4WdewQbxOEgG; Sat, 19 Dec 2026 16:32:57 +0100
+ id ewQXxvTI0W4WdewQbxOEgS; Sat, 19 Dec 2026 16:32:57 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797694377; bh=1he5wtM6eg96c+QE4P3/iSNr2r+DYsZkTMuAWi6pB5Y=;
+ t=1797694377; bh=BrjixgZBKAh4iEYc4zUF6auPjQTmyYdt1+LqwvGrM6A=;
  h=From:To:Subject:Date:MIME-Version;
- b=Krif/ZLFNbclHBx6XG0iB1KkLrFNLcza6NgJNRaVvAFqarKeXZH552BTrhxSvXGaL
- tO/Wun5Rp5MHYUqsWRA4E/J76o/FnsP4zDyLvkrYz0jWNXQ1M62N1I7ExFICRJzWRl
- dT11himl9bUI/OVaNFHJ5nmdYX7bPt+nGD04BzicfXOZgJqt+Uq07saq3FmgipiI+/
- /G5UPVUOQpfCiyulN5unJAOnbejyyWqttMmPTW4lKwWxysDBa0ymOTa0/WQCxuzxma
- zY2JnhFxIUZJGz58xy0fpSvD4PjpSP6bMueRh5Psr0I0sR9kRVjRQETKVP+vzq9KtD
- ZvB5avZO4Bcgw==
+ b=Gl2fACKkZJ9cOCCAaqkspO+nlUiPxFNGeINPqZpywdbmtFcmDunmNSH6fy/K0NLzs
+ RtO9fjSAf7nJxOfKVNetyfG/MoDejP55n+hPAwVfnzUbPWCIbvYj4NtIjsCvaElEaY
+ 00hwM3i4BkwJ6cgYPx50ggbW/jDL0D0v++ShMkOaoLiS6rc5q9jJ8kyPKZdgnmevgx
+ Jxq1qTIpKDbJUDR1DUpyBY13tYeof7En48i/WhdVcjgKMsxEOIFHJPYguN/RcnliDP
+ CoSI8siqttAnYtdRWizohYegA6eUsniLjATMHFHP8KvIAkceCU16uFiqLQb8nkUyPo
+ mmOdUag+IWk2Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Bernd Kuhls <bernd@kuhls.net>
-Date: Sat, 19 Dec 2026 16:32:39 +0100
-Message-ID: <b7816d7cd645d85c59cea13f6a2e53c45b40bcab.1797694348.git.giulio.benetti@benettiengineering.com>
+Cc: Joris Lijssens <joris.lijssens@gmail.com>
+Date: Sat, 19 Dec 2026 16:32:40 +0100
+Message-ID: <ba642982048a5afbff55bd98ffb200c3d776de37.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfHrE8ATjkgBd7VsLLw93HYiH9USam8bOPPbYnILjO34wAhe97dT6GGeft6aUF30rAu6o34LAeoQhSe/V77jTbj2W8vqJlPNo4ceDhksBceR2qoh9Vvk2
- BpC8Fvq1omxGZnBoEQ7vMrjBiLS3+7EcC4jv2gv0hjyV1pFZizozycsBlnDh5DsJ9gZ/Y5z3qPam2zydRtNmqMHgvZhtjRqAwMZEjILF3IG+OtTnDBuu1ftb
- kafWgs4uqgvkO7yvJMex9w==
-Subject: [Buildroot] [PATCH v3 08/15] package/dovecot: fix build with Lua 5.5
+ BpC8Fvq1omxGZnBoEQ7vMrjBiLS3+7EcC4jv2gv0hjyV1pFZizozycsBlnDh5DsJ9gZ/Y5z3qPam2yeHyGhZBY81gGnuWpFd5OrPXcAXeSWMi35KDYlbfo2b
+ qtmuEv1KPnUflIpHLKWTxlog+zzozJFbleYPPIPdoQA=
+Subject: [Buildroot] [PATCH v3 09/15] package/emlog: fix build with Linux >=
+ 7.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -127,86 +130,118 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Lua 5.5 added a parameter to lua_newstate(), so the build fails:
+Since Linux commit 0b2600f81cef ("treewide: change inode->i_ino from
+unsigned long to u64") printing i_ino with %ld fails to build:
 
-dlua-script.c:256:21: error: too few arguments to function 'lua_newstate'; expected 3, have 2
+emlog.c:216:16: error: format '%ld' expects argument of type 'long int', but argument 4 has type 'u64' {aka 'long long unsigned int'} [-Werror=format=]
 
-Backport upstream patch to fix this.
+Add a patch to handle the inode numbers as u64.
 
 Fixes:
-https://autobuild.buildroot.org/results/372/372c53173625dec94390f9b8fc3e289148bb88d2/
+https://autobuild.buildroot.org/results/400/400a23e7c9fc012a60355aa0b65f86f0a6cd975b/
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 Changes v1 -> v3:
-- no changes
+- add the upstream link to the package patch
 
- ...b-lua-Support-Lua-5.5-state-creation.patch | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 package/dovecot/0003-lib-lua-Support-Lua-5.5-state-creation.patch
+ ...-fix-build-with-a-64-bit-inode-i_ino.patch | 86 +++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch
 
-diff --git a/package/dovecot/0003-lib-lua-Support-Lua-5.5-state-creation.patch b/package/dovecot/0003-lib-lua-Support-Lua-5.5-state-creation.patch
+diff --git a/package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch b/package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch
 new file mode 100644
-index 0000000000..281fa6190b
+index 0000000000..e1854fcd25
 --- /dev/null
-+++ b/package/dovecot/0003-lib-lua-Support-Lua-5.5-state-creation.patch
-@@ -0,0 +1,55 @@
-+From e74cf9d7092e5a8fdbacfdedcf5298e0a81e54a8 Mon Sep 17 00:00:00 2001
-+From: Austin Horstman <khaneliman12@gmail.com>
-+Date: Sat, 10 Oct 2026 16:12:49 -0500
-+Subject: [PATCH] lib-lua: Support Lua 5.5 state creation
++++ b/package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch
+@@ -0,0 +1,86 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Giulio Benetti <giulio.benetti@benettiengineering.com>
++Date: Fri, 18 Dec 2026 23:59:26 +0100
++Subject: [PATCH] emlog: fix build with a 64-bit inode->i_ino
 +
-+Lua 5.5 adds a string-hash seed argument to lua_newstate(), so lib-lua
-+no longer compiled with the two-argument call. Seed it from
-+hash_iv and keep the old call for older Lua.
++The i_ino field of struct inode is now a u64 on all architectures, so
++printing it with %ld fails to build:
 +
-+Upstream: https://github.com/dovecot/core/commit/e74cf9d7092e5a8fdbacfdedcf5298e0a81e54a8
++  emlog.c:216:16: error: format '%ld' expects argument of type 'long int', but argument 4 has type 'u64' {aka 'long long unsigned int'} [-Werror=format=]
++
++Print the inode numbers as u64, with a cast to support older kernels,
++where i_ino is an unsigned long. Store them as u64 too, otherwise they
++would be truncated on 32-bit architectures.
++
++Upstream: https://github.com/nicupavel/emlog/pull/18
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ src/lib-lua/dlua-script.c | 5 +++++
-+ src/lib-lua/test-lua.c    | 4 ++++
-+ 2 files changed, 9 insertions(+)
++ emlog.c | 10 +++++-----
++ emlog.h |  2 +-
++ 2 files changed, 6 insertions(+), 6 deletions(-)
 +
-+diff --git a/src/lib-lua/dlua-script.c b/src/lib-lua/dlua-script.c
-+index 2327c3ede61..503549f537a 100644
-+--- a/src/lib-lua/dlua-script.c
-++++ b/src/lib-lua/dlua-script.c
-+@@ -4,6 +4,7 @@
-+ #include "llist.h"
-+ #include "array.h"
-+ #include "istream.h"
-++#include "hash.h"
-+ #include "sha1.h"
-+ #include "str.h"
-+ #include "hex-binary.h"
-+@@ -253,7 +254,11 @@ static struct dlua_script *dlua_create_script(const char *name,
-+ 	/* lua API says that lua_newstate will return NULL only if it's out of
-+ 	   memory. this cannot really happen with our allocator as it will
-+ 	   call i_fatal_status anyways if it runs out of memory */
-++#if LUA_VERSION_NUM >= 505
-++	script->L = lua_newstate(dlua_alloc, script, (unsigned int)hash_iv);
-++#else
-+ 	script->L = lua_newstate(dlua_alloc, script);
-++#endif
-+ 	i_assert(script->L != NULL);
-+ 	script->ref = 1;
-+ 	lua_atpanic(script->L, dlua_atpanic);
-+diff --git a/src/lib-lua/test-lua.c b/src/lib-lua/test-lua.c
-+index bc929bbbdb9..241249ba0dc 100644
-+--- a/src/lib-lua/test-lua.c
-++++ b/src/lib-lua/test-lua.c
-+@@ -211,6 +211,10 @@ static void test_lua(void)
-+ 	if (error != NULL)
-+ 		i_fatal("dlua_script_init failed: %s", error);
++diff --git a/emlog.c b/emlog.c
++index b45c72d..a22d37d 100644
++--- a/emlog.c
+++++ b/emlog.c
++@@ -148,7 +148,7 @@ static int create_einfo(const struct inode *inode, int minor,
++     emlog_info_list = einfo;
 + 
-++	void *alloc_context;
-++	(void)lua_getallocf(script->L, &alloc_context);
-++	test_assert(alloc_context == script);
-++
-+ 	dlua_dovecot_register(script);
++     if (emlog_debug)
++-        pr_debug("allocating resources associated with inode %ld.\n", einfo->i_ino);
+++        pr_debug("allocating resources associated with inode %llu.\n", einfo->i_ino);
 + 
-+ 	dlua_register(script, "test_assert", dlua_test_assert);
++     /* pass the struct back */
++     *peinfo = einfo;
++@@ -177,7 +177,7 @@ static void free_einfo(struct emlog_info *einfo)
++     }
++ 
++     if (emlog_debug)
++-        pr_debug("freeing resources associated with inode %ld.\n", einfo->i_ino);
+++        pr_debug("freeing resources associated with inode %llu.\n", einfo->i_ino);
++ 
++     vfree(einfo->data);
++ 
++@@ -213,7 +213,7 @@ static int emlog_open(struct inode *inode, struct file *file)
++     }
++ 
++     if (einfo == NULL) {
++-        pr_err("can not fetch einfo for inode %ld.\n", inode->i_ino);
+++        pr_err("can not fetch einfo for inode %llu.\n", (u64)inode->i_ino);
++         return -EIO;
++     }
++ 
++@@ -234,7 +234,7 @@ static int emlog_release(struct inode *inode, struct file *file)
++ 
++     /* get the buffer info */
++     if ((einfo = get_einfo(inode)) == NULL) {
++-        pr_err("can not fetch einfo for inode %ld.\n", inode->i_ino);
+++        pr_err("can not fetch einfo for inode %llu.\n", (u64)inode->i_ino);
++         retval = EIO; goto out;
++     }
++ 
++@@ -327,7 +327,7 @@ static ssize_t emlog_read(struct file *file, char __user *buffer,      /* The bu
++         pr_debug("\nLength: %zu\nOffset: %lld\n", length, *offset);
++     /* get the metadata about this emlog */
++     if ((einfo = get_einfo(file->f_path.dentry->d_inode)) == NULL) {
++-        pr_err("can not fetch einfo for inode %ld.\n", (long)(file->f_path.dentry->d_inode->i_ino));
+++        pr_err("can not fetch einfo for inode %llu.\n", (u64)file->f_path.dentry->d_inode->i_ino);
++         return -EIO;
++     }
++ 
++diff --git a/emlog.h b/emlog.h
++index f67a4fd..97493f8 100644
++--- a/emlog.h
+++++ b/emlog.h
++@@ -30,7 +30,7 @@
++ 
++ struct emlog_info {
++     wait_queue_head_t read_q;
++-    unsigned long i_ino;        /* Inode number of this emlog buffer */
+++    u64 i_ino;                  /* Inode number of this emlog buffer */
++     dev_t i_rdev;               /* Device number of this emlog buffer */
++     char *data;                 /* The circular buffer data */
++     size_t size;                /* Size of the buffer pointed to by 'data' */
++-- 
++2.47.3
++
 -- 
 2.47.3
 
