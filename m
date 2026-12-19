@@ -1,115 +1,112 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC14A606A32F
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D418606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=OGXmJC3J;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Gl2fACKk
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=d4VW5lwL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OJFcKb5H
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8913340D46;
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7C2416073D;
 	Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UIj7T3Z5ysQ5; Sat, 19 Dec 2026 15:33:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 424B740D3D
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694399;
-	b=UxuvaV1Vf1LrK7ZiyORCZG+VgxFsJdonvGyfDPbBfJ/8+b+8KkBcajKleZyY9bOz1ZLI
-	 7an9bhhctLQGfCbgiJaWmY5lbxeV0g+9PZUsgzYA5gMOhgTalL2c+VlAxrlvYw+5Q8tKT
-	 Wj1tu2RAAYJqdzqkgXIyLjOsyogpdjp+VIYrKDMXPWau/ZtMbbUx0A7QruIGs2yt+MOVM
-	 Tu/Mxjr3vhF6xMgROinkIZqnnkZmeq2ws27sxceZioW5DivOF50hZEjCQWjwua3rVrf/h
-	 U/llwpFx0PLkzUErxlrHf5hAXG0hWrxl1MYVo4kCu5P0uJyjLmnYLzxuzjQgXlkRSmg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 45hCc-tOBiPN; Sat, 19 Dec 2026 15:33:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E6B96606E2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694398;
+	b=CUBHY8hoUgK4Y5Si7zQlxsytMFUL605e1K8BpH4OCta7xdjdBL1kbgHHYHTTDtW7eXb1
+	 BXx1Qjsmj4Ww2lEIY8O1pPwHt33VYzIVoYrSIk3SqWLMvNlDVdvEbbU+ob8Z3w+mor+WK
+	 mvzJ5EUvjDQskNWQmKhYJ4NgcynExh/Aita3aNUxPcihR1sarkurWHe0Uj2NS1RUkVtsJ
+	 kXIRacPtfxMUeJVA7dO1Lh8F6fTeSHW6HCfHhBPODxzQdjzQYQF4wXYulcDscDFgCRwUW
+	 9m2Kst6iYs6110+x40Qqkt3O6ikIDtLrc7fztkc2Wy4wNQY72zLei0Z73PUfUwDfbDg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797694399;
+	c=relaxed/relaxed; t=1797694398;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Ut3H8y51N26eJkKWNkCYc/OFjiVqljkiKvROWwT+N2Q=;
-	b=iuZ2381+z+CDzSOWzqAFz5ijsSZ0XEb4mx4g9+9OB9Kx81PVelsAMPZuUjP7BLMgbRFg
-	 1ouIaTs4znIJbc1asGlmWeVZRKFYytUtgKvBH0HJcFTkrzNgpXmn+Ic965vJu6fdKRmZX
-	 9V/Dd+U4L8iuPjx2oaXIzvU8AO/neqmFipxG6SEzVebXtNoxA0ZOMTcriDcOfhVTUhuul
-	 RK63lxfhWoV+Q3KMCCmBGPEhR4LVXn1eh2tVyuckXqsPIAqplbt7SqwAQjWRiZ20RTXjq
-	 jJZB2kXUQdkyU1p2pJHAxvmFArmQhmt2HzxV3xNN2ig5VP5ucAhshFZVanp5F/vImpQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Gl2fACKk;
+	bh=OZGU240dJom0lab961WmPJoaIIL0UpzxQeBKCBJzzeI=;
+	b=kxJ30swgDAhClzMNHidgVeJLwBrwaqR3qKrFJ0WPkBGJFDX/629UQu9rFsQ66eXYKEgo
+	 xhDzvMRUb1qwnrTCNMocvukwKaTkEdLURffSNvD3bEWqKn+IehPx41cKnq3XDY22IKDec
+	 YgcnfZKZl1UCA2Kq3qY7gogVorcraNAQbo4bsoiMqnKoHPLA0/i3HunOjcBWUypMBfHBf
+	 YZSIPlH2cZ6Ox4NLUhOHZc8q17LUw5/eaDs4IYdG8qyzcJnhKuESiKzy6KyeyqOOrA0z3
+	 626rmJiumvfbbr/fQqR66y45uuUtYM/FFhFKNTnT+r5R4jSTZzUizkf27pviqevnb5A==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797694399;
-	bh=Ut3H8y51N26eJkKWNkCYc/OFjiVqljkiKvROWwT+N2Q=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797694398;
+	bh=OZGU240dJom0lab961WmPJoaIIL0UpzxQeBKCBJzzeI=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=OGXmJC3JchP2+PU8TpcMPvsz3OwHgWc46pp1ZXHVIsj4pTTQTDzmQ5KDQneuud/LY
-	 FFBlsEsH38tCCwiiDLoPnqIVm39tX5aCy4YSIh4xnBgunv0yN1Zvv0DrRuNmDS33KM
-	 mZgciFVqovGX7QwT6tRJuwh/3Inpkbm0TlILPC/ChQRj9+Xyj6MyyMQhc0ShyXTYNH
-	 OkqAMEWZKvWZtwd0jlMcdOnMxIj8qmQ4ELGw3sJtiSsNB8qJtGsM1OV3YdJszaUPQ4
-	 G035Y+bjxGtjSmqzMqxsKONiP6gu5Gj6/psocgaudBenKM6qqo14SNXZh1ALjsL8a9
-	 3FtATJry7Tr9A==
+	b=d4VW5lwLDFmXEVHyhQv+rxG4kZiI6/DnvqQ7wI0499droBI8rxM8Bl+LzkRiXfSy1
+	 aj2LYebnFrR9FdN4UApm2OHNqTYYgGp1K5zu5tIZa2ZSwcZhkPYVxcv0i7UfMUA116
+	 pNz4NLno6pI3hZfkWU12yuA+CVvMtRpK/Gw4RqgteqKn2TdKG/gw75A1JLJsMr2Buv
+	 1LDpQEzLUetNISi0G7WIGIr2cLW+AOLNUhNLA/8nb/pNz0bPF4JMZTyxeXAXIYsm+T
+	 128QX8ZgK5S8OE49BPnhMDVoYUDDq2/UBbekrm2SfxkgcV57aL7shntgC3Q50X8otu
+	 8hgCXI09OYNXA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 424B740D3D;
-	Sat, 19 Dec 2026 15:33:19 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 166C16C
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E6B96606E2;
+	Sat, 19 Dec 2026 15:33:17 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id DE0646C
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 13F1940D15
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id C443A400B5
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5MAhUxAe7rs3 for <buildroot@buildroot.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2V88CTriHE0A for <buildroot@buildroot.org>;
  Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A048640D05
-Authentication-Results: smtp4.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A19A840063
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
  helo=smtpcmd03116.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=Gl2fACKk
+ header.a=rsa-sha256 header.s=a1 header.b=OJFcKb5H
 Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A048640D05
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:59 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A19A840063
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:57 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id ewQXxvTI0W4WdewQbxOEgS; Sat, 19 Dec 2026 16:32:57 +0100
+ id ewQXxvTI0W4WdewQZxOEfl; Sat, 19 Dec 2026 16:32:55 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797694377; bh=BrjixgZBKAh4iEYc4zUF6auPjQTmyYdt1+LqwvGrM6A=;
+ t=1797694375; bh=2+5r4YJDO8mMQdbkNbUFTHTyyoKUR8A0/rjLV0dEerg=;
  h=From:To:Subject:Date:MIME-Version;
- b=Gl2fACKkZJ9cOCCAaqkspO+nlUiPxFNGeINPqZpywdbmtFcmDunmNSH6fy/K0NLzs
- RtO9fjSAf7nJxOfKVNetyfG/MoDejP55n+hPAwVfnzUbPWCIbvYj4NtIjsCvaElEaY
- 00hwM3i4BkwJ6cgYPx50ggbW/jDL0D0v++ShMkOaoLiS6rc5q9jJ8kyPKZdgnmevgx
- Jxq1qTIpKDbJUDR1DUpyBY13tYeof7En48i/WhdVcjgKMsxEOIFHJPYguN/RcnliDP
- CoSI8siqttAnYtdRWizohYegA6eUsniLjATMHFHP8KvIAkceCU16uFiqLQb8nkUyPo
- mmOdUag+IWk2Q==
+ b=OJFcKb5HpqC4hIDDAh/IBolfUN9QYr8SKBFauL1Goz7Bk3zE9GjokO+myRPr1sUIE
+ UHU+JKmWr9VUf3ivvHyTL+xkaA7RCQcXZCZg1i98OxclODzU0Or5sgjzFRK2GO1OY9
+ TkdNJH6gQbULjT88u9heOjZxZ2y0D+8TERLwMeQK1hRukIIlLfhiG5FstqjDDlYqJX
+ YMvn6tu5kVaM6YJq9ZDzKAhtLxPN43oUH/q1gbABGGd1eRK7lSdksKJSTh5tZzrhJA
+ 1mlkM4mDtkCRdFENGz42g0JreXcvpbxeHIhUHqyjrG/NxXyIaGSIf6PJ5aHCE0bUdM
+ j4Hj+75ZYwf+g==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Joris Lijssens <joris.lijssens@gmail.com>
-Date: Sat, 19 Dec 2026 16:32:40 +0100
-Message-ID: <ba642982048a5afbff55bd98ffb200c3d776de37.1797694348.git.giulio.benetti@benettiengineering.com>
+Date: Sat, 19 Dec 2026 16:32:36 +0100
+Message-ID: <7d4a4da214d2e0c7f78c169b908893f9c1d76447.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfHrE8ATjkgBd7VsLLw93HYiH9USam8bOPPbYnILjO34wAhe97dT6GGeft6aUF30rAu6o34LAeoQhSe/V77jTbj2W8vqJlPNo4ceDhksBceR2qoh9Vvk2
- BpC8Fvq1omxGZnBoEQ7vMrjBiLS3+7EcC4jv2gv0hjyV1pFZizozycsBlnDh5DsJ9gZ/Y5z3qPam2yeHyGhZBY81gGnuWpFd5OrPXcAXeSWMi35KDYlbfo2b
- qtmuEv1KPnUflIpHLKWTxlog+zzozJFbleYPPIPdoQA=
-Subject: [Buildroot] [PATCH v3 09/15] package/emlog: fix build with Linux >=
- 7.1
+X-CMAE-Envelope: MS4xfD+dvv9gNYXP2tFZEPPSZLDSF4G72o5SWYn7AQ8wGM7X2dXShM68BptIHba/5OzHF1VjEh+/hhEmnDForvHFwpt8pTXhFl7V+r/cxu57ATunfL5MnYJi
+ 0a26v7rwGkykGyfWrPs9mhucqgjLqko+5J2fUPxVQjE4Y+KCN+whdw9ejOhheohUoxTwdAkUZEcEvHIo6PXK8ZwPSXry7UCOn0Z+R6l1mruDpGw6gJDqxVDh
+ 3v+X4U+DkVk15OAvhbLN52exWqzTG4sCPVEP4N2DduY=
+Subject: [Buildroot] [PATCH v3 05/15] package/sane-backends: fix gphoto2
+ build with C23
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,122 +122,71 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since Linux commit 0b2600f81cef ("treewide: change inode->i_ino from
-unsigned long to u64") printing i_ino with %ld fails to build:
+If libgphoto2 has been built before sane-backends, its backend is built
+too and fails with a C library that provides the const-preserving
+strchr() of C23:
 
-emlog.c:216:16: error: format '%ld' expects argument of type 'long int', but argument 4 has type 'u64' {aka 'long long unsigned int'} [-Werror=format=]
+gphoto2.c:589:60: error: assignment of read-only location '*(const char *)strchr((const char *)*(folder_list + (sizetype)((long unsigned int)n * 8)), 32)'
 
-Add a patch to handle the inode numbers as u64.
+Backport upstream patch to fix this.
 
 Fixes:
-https://autobuild.buildroot.org/results/400/400a23e7c9fc012a60355aa0b65f86f0a6cd975b/
+https://autobuild.buildroot.org/results/448/448abaa1c12a6d68f3fe190ea87128ab64945b70/
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 Changes v1 -> v3:
-- add the upstream link to the package patch
+- no changes
 
- ...-fix-build-with-a-64-bit-inode-i_ino.patch | 86 +++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch
+ ...ix-build-failure-with-GCC-16-and-C23.patch | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch
 
-diff --git a/package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch b/package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch
+diff --git a/package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch b/package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch
 new file mode 100644
-index 0000000000..e1854fcd25
+index 0000000000..ea5bb42971
 --- /dev/null
-+++ b/package/emlog/0003-emlog-fix-build-with-a-64-bit-inode-i_ino.patch
-@@ -0,0 +1,86 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Fri, 18 Dec 2026 23:59:26 +0100
-+Subject: [PATCH] emlog: fix build with a 64-bit inode->i_ino
++++ b/package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch
+@@ -0,0 +1,34 @@
++From d04d17b456d9847021b6df6eb08a3419a75172cf Mon Sep 17 00:00:00 2001
++From: Zdenek Dohnal <zdohnal@redhat.com>
++Date: Wed, 7 Jan 2026 17:11:27 +0100
++Subject: [PATCH] gphoto2.c: Fix build failure with GCC 16 and C23
 +
-+The i_ino field of struct inode is now a u64 on all architectures, so
-+printing it with %ld fails to build:
++The function `strchr()` in the standard C23 now returns const pointer if
++const pointer is present as parameter and vice-versa, so if the returned
++string is about to be modified, non-const parameter has to be used.
 +
-+  emlog.c:216:16: error: format '%ld' expects argument of type 'long int', but argument 4 has type 'u64' {aka 'long long unsigned int'} [-Werror=format=]
++GCC 16 started to enforce this rule, which made sane-backends to fail
++during build when GCC 16 + C23 standard are used.
 +
-+Print the inode numbers as u64, with a cast to support older kernels,
-+where i_ino is an unsigned long. Store them as u64 too, otherwise they
-+would be truncated on 32-bit architectures.
-+
-+Upstream: https://github.com/nicupavel/emlog/pull/18
++Upstream: https://gitlab.com/sane-project/backends/-/commit/d04d17b456d9847021b6df6eb08a3419a75172cf
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ emlog.c | 10 +++++-----
-+ emlog.h |  2 +-
-+ 2 files changed, 6 insertions(+), 6 deletions(-)
++ backend/gphoto2.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/emlog.c b/emlog.c
-+index b45c72d..a22d37d 100644
-+--- a/emlog.c
-++++ b/emlog.c
-+@@ -148,7 +148,7 @@ static int create_einfo(const struct inode *inode, int minor,
-+     emlog_info_list = einfo;
-+ 
-+     if (emlog_debug)
-+-        pr_debug("allocating resources associated with inode %ld.\n", einfo->i_ino);
-++        pr_debug("allocating resources associated with inode %llu.\n", einfo->i_ino);
-+ 
-+     /* pass the struct back */
-+     *peinfo = einfo;
-+@@ -177,7 +177,7 @@ static void free_einfo(struct emlog_info *einfo)
-+     }
-+ 
-+     if (emlog_debug)
-+-        pr_debug("freeing resources associated with inode %ld.\n", einfo->i_ino);
-++        pr_debug("freeing resources associated with inode %llu.\n", einfo->i_ino);
-+ 
-+     vfree(einfo->data);
-+ 
-+@@ -213,7 +213,7 @@ static int emlog_open(struct inode *inode, struct file *file)
-+     }
-+ 
-+     if (einfo == NULL) {
-+-        pr_err("can not fetch einfo for inode %ld.\n", inode->i_ino);
-++        pr_err("can not fetch einfo for inode %llu.\n", (u64)inode->i_ino);
-+         return -EIO;
-+     }
-+ 
-+@@ -234,7 +234,7 @@ static int emlog_release(struct inode *inode, struct file *file)
-+ 
-+     /* get the buffer info */
-+     if ((einfo = get_einfo(inode)) == NULL) {
-+-        pr_err("can not fetch einfo for inode %ld.\n", inode->i_ino);
-++        pr_err("can not fetch einfo for inode %llu.\n", (u64)inode->i_ino);
-+         retval = EIO; goto out;
-+     }
-+ 
-+@@ -327,7 +327,7 @@ static ssize_t emlog_read(struct file *file, char __user *buffer,      /* The bu
-+         pr_debug("\nLength: %zu\nOffset: %lld\n", length, *offset);
-+     /* get the metadata about this emlog */
-+     if ((einfo = get_einfo(file->f_path.dentry->d_inode)) == NULL) {
-+-        pr_err("can not fetch einfo for inode %ld.\n", (long)(file->f_path.dentry->d_inode->i_ino));
-++        pr_err("can not fetch einfo for inode %llu.\n", (u64)file->f_path.dentry->d_inode->i_ino);
-+         return -EIO;
-+     }
-+ 
-+diff --git a/emlog.h b/emlog.h
-+index f67a4fd..97493f8 100644
-+--- a/emlog.h
-++++ b/emlog.h
-+@@ -30,7 +30,7 @@
-+ 
-+ struct emlog_info {
-+     wait_queue_head_t read_q;
-+-    unsigned long i_ino;        /* Inode number of this emlog buffer */
-++    u64 i_ino;                  /* Inode number of this emlog buffer */
-+     dev_t i_rdev;               /* Device number of this emlog buffer */
-+     char *data;                 /* The circular buffer data */
-+     size_t size;                /* Size of the buffer pointed to by 'data' */
++diff --git a/backend/gphoto2.c b/backend/gphoto2.c
++index 758829aee..386cecb20 100644
++--- a/backend/gphoto2.c
+++++ b/backend/gphoto2.c
++@@ -586,7 +586,7 @@ get_info (void)
++ 	  folder_list[n] = strdup (val);
++ 	  if (strchr ((const char *) folder_list[n], ' '))
++ 	    {
++-	      *strchr ((const char *) folder_list[n], ' ') = '\0';
+++	      *strchr (folder_list[n], ' ') = '\0';
++ 	    }
++ 	}
++       if (n == 0)
 +-- 
-+2.47.3
++GitLab
 +
 -- 
 2.47.3
