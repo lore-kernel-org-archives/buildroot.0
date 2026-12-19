@@ -1,112 +1,94 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B3F606A332
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B481606A332
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PVQwlgio;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=d22cDGBN
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cGUHPMSC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3BAFB6067A;
-	Sat, 19 Dec 2026 15:33:29 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7C943821A3;
+	Sat, 19 Dec 2026 15:55:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kXPaS1t1kUSj; Sat, 19 Dec 2026 15:33:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CA71C606E7
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694407;
-	b=qiGltMMEQXxy2xmoz7nFpCKuFWXVRIFb7zSeWyRRg4OEjkUf7u7ItIVNaL7X4jDfzDTU
-	 5jSFyryL85jv2Cp8rH5C8VPGPJ5CQ7WovErHisGprdssBAO8z2N9hyPqxFzvlyyPgsM8R
-	 al3xih9HiQGi+3eV44j0L7Xy523IKazQ3/QL+d3s7Vg79fS9+eoT2yz0FiVLfxKWPt8m0
-	 2N30i4HXjjac9z0dIxXTXFzm0PTu7DkqbF/t4wBEOxSjcsvV96jEBbUlWzsiYBg/cptHL
-	 hsYZ2BE+9gVOrutlSqWO3WMUQc0iq6P+J1f994qcSkx01UbYA91bVFidE0eKcClI1KQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gkL6xgEWV5nw; Sat, 19 Dec 2026 15:55:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1D6B88215D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797695702;
+	b=R1b+dhTVwVJFHMbCUGb3EbtG+UNWZCIBK1AC0ebhBEe2sWlICA98h4lQxoH98GZZAntX
+	 76PWa6UfsUyWLmCIU69Nu45b/5RVjD267ilzuYtSoV0d55UwrxMkP6NslrpddASaAO5I6
+	 92+EjS4fwqDSJk7kwdN2SNgw7E/VOdB78QAKfFG1f+9CpHckk58WAgweBHcYLroShqP32
+	 d5Z07RlRwEkCM8weUXtAbI7gLr+f9KtReCX5xJw1997LgokJdWMlsj1AKjsiCEG+PfKpd
+	 YBHhfiFkZX9yCfskWapVnwQX0narmWnKKG62G9QcC406xiFk/0BsliG0z7PvT28zTYQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797694407;
+	c=relaxed/relaxed; t=1797695702;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=SKejo9K5j7U+i+teHf4AzYh3LsgRAdwRJX4NJHDInTA=;
-	b=hxRHTeKZ7g0Maslw3ODCjE0ILKeo9s2emdOp57oNAuNVi2M3cRo9bMuFM4FAWcozM4La
-	 /G2Bp5Oo6qVZ+Qy2RKD+oTtlhNM0DL/j3Am80+JLA5bi5oJ9kS6ZcM+WMvZllkA0yxgTr
-	 Usca0LYOlD/ZnPX6DFOULuu+N6cQrcCZ8w4jWwDmHbhruqvW1iaozu1f8e1XBcuBxiGRD
-	 vWs8H0w2tHmrLfWWW+G2QakUYiOCOLB1CELLSiujRm157ddn3ve8RQ4Jg9qJSSesV3gKv
-	 c0jxwfq+5ZRnwVj2+JjaoQ7CmVrS1kgAVjLNR6+6Dr49BJyRm/4gt1Tc49gN8L/YJQw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
+	 Cc:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
+	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=cE9iBzFc11oJRfT7KH4CVFM8gxt046IkebXxK7zIrMU=;
+	b=oh5vUnt3yQ5BgKdSST5szXAJpmRny8T9DdQNP1DU2pUAH//E5Mj1wyU+W4qpm2/SlQLj
+	 djjc4T3a820BkA1pWYJC2EP6HAo7GyUaKFP7TeARg5B0OiSTieQGxuXCduNNmIM0fi73j
+	 xaSmjTTXaUX0NdhsA9BYH3FtYgDoXWhDQ9tcCD+cxzp9PaXpRijdwSsoTMOXHbJfBFuKP
+	 siP1/box6CuX0CQ8xjRxuLB/2s+Bn3Ud+8+HfJ6hq+Jxq5/kPNNJuscXZAcnMchutlHCD
+	 P2xRBmpeBrBiA+QGr3JKMDwYkxhMKi+GfsWHdMXO+pxCV0mqnGZlX2Kfp7KZd7gzpAQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797694407;
-	bh=SKejo9K5j7U+i+teHf4AzYh3LsgRAdwRJX4NJHDInTA=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797695702;
+	bh=cE9iBzFc11oJRfT7KH4CVFM8gxt046IkebXxK7zIrMU=;
+	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=PVQwlgiouRPwWlbO6K/dOG9MsQSeV0EoYT3vf3Nx1Sg0e07C2iSTNc8Y2NNgu+Z0L
-	 Wn94+IP44n9aoVlj1sFzdLHOZD3vQVtlPTqYkDrcxUBA1jD1LbFrN+2uGrodFyz/Rq
-	 KfTiB3tBRqE6vyIMGOYz3aB3iqP+T9A2i12IffIvDZ79Rtk+ALiPGOWBBcElOs3LJV
-	 X/2c0asDO5dxuZCsb6nmUixsCfCOSb3reffVRk1hznJZtTE70csAaQJ6YW9J25rXhU
-	 kzG/VZG5GJVKAz0bJReuUYXSz9IdJGlklUvMm7PY7QxCCWT4TLpXAygDGIlZp9rIMc
-	 3B1ByTxq5ep/A==
+	 From:Reply-To:From;
+	b=cGUHPMSC/ATN8ufKm86/40u6YdgG6vtlwN51aWAq4+MUm+7ak+1iF9lSywKhxfwIX
+	 hnCGs7+8b/j5TYiPHAfdUKZuWC7rSOJr1mk5evuGSBLoklIzQ6+aWeGXSp0Lswzmfd
+	 NfOSnFvtSth8GBVUsFp1jTEQ1EOpdn6jkW+Q2o4f0E6/oW/fz/In04yAYeBSdwsOMN
+	 szH0w9I0tBn+txFi4GJx5hBUx+BCC0k0tC1JOqwZynIziGHUMaWI8o6/3mOFl0tRja
+	 j1gqJSbByh1zhU8wP7UPSlcGKdRplHdQXzh59txzr9RKqKZVyH0L9tK0jF7eN85BaC
+	 LoaNVry5JoooQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CA71C606E7;
-	Sat, 19 Dec 2026 15:33:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1D6B88215D;
+	Sat, 19 Dec 2026 15:55:02 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id D41F76C
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:02 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id EA313364
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B78E640D1A
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:02 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id D92CF40C56
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LTi2yWlWXbdS for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F08D640D12
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.116
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
- helo=smtpcmd03116.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=d22cDGBN
-Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id F08D640D12
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
-Received: from localhost.localdomain ([87.2.175.133])
- by Aruba SMTP with ESMTPSA
- id ewQXxvTI0W4WdewQexOEhz; Sat, 19 Dec 2026 16:33:00 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797694380; bh=0kab09SqG6sUZa6l3D5lpdhD1jRWgaajQzcSrRgxTuY=;
- h=From:To:Subject:Date:MIME-Version;
- b=d22cDGBNop8N/WrwbRJAWnM6aF2bLxo4/xALV54GQcm4Z33FSRmmUnkGI4IP060eU
- vkV6D6wNYfQoWI/E2WS0XvRf2y8pTLQgMm2Kl2lZwFFNonyQa2v/RPtQPzWjicxiWZ
- ZKMMPVM3ljQS3vV5fVI/HraNzmDIwivVCP/msM4Uor2wXvUuAE6lbj8nDOtBFtV9uh
- exvS8oHrerB48n6BjNgqF5zhR+kMniviJDg/xVWIwp/O6B6wSo6h8XM3X4ies3dJhb
- z00ssygL05SpBprzdMSIO6tA2TJVH77sGNiS4uinLFujbck0K1n1c1v5D2jaWY0MQ/
- bizY72kvI6TYQ==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: buildroot@buildroot.org
-Date: Sat, 19 Dec 2026 16:32:46 +0100
-Message-ID: <febdeeb26fa71e628ea28d6edfad0eb8dfd7ba01.1797694348.git.giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
-References: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
+ id yMtliHJuZjNE for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 15:54:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EF1BB40733
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
+ helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
+Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id EF1BB40733
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:54:58 +0000 (UTC)
+Received: from bubutux.fritz.box (unknown [212.37.174.96])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id A8E852C857EE;
+ Sat, 19 Dec 2026 16:54:55 +0100 (CET)
+To: buildroot@buildroot.org, Andrea Ricchi <andrea.ricchi@amarulasolutions.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+ Fiona Klute <fiona.klute@gmx.de>
+Date: Sat, 19 Dec 2026 16:54:39 +0100
+Message-ID: <20261219155440.159549-1-buildroot@bubu1.eu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219145304.186538-1-andrea.ricchi@amarulasolutions.com>
+References: <20261219145304.186538-1-andrea.ricchi@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfAhenqmI1FDCyu35phdq1IbME4v1TvLa+K0yf2bogPyDy/MEt8r1S7VLHvYxVl6JmLsudUi2zdg9bt+yig495gKx0xWAokqe2KP4yFlKGu3HLk+fFKtO
- vqzpIWtiQ3FiNsp/Cr5mLukoU2BNUNa1awlxRMX7pqYL5Ez0CHdPsYh1fsK48flBbijCHmGWIJLQsZSsUt0juNnBLT2sU5fvl9GPeXe2sbSLvr8kDMu5sU4g
- YesLjGcXOJS6xmXDA2qyY9mct26QQMFH11GG4A1diV4=
-Subject: [Buildroot] [PATCH v3 15/15] package/sane-backends: add optional
- libgphoto2 dependency
+Subject: Re: [Buildroot] [PATCH] package/python-shellingham: drop
+ host-python-wheel dependency
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -116,70 +98,40 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
+Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The gphoto2 backend is enabled if libgphoto2 is found, but the dependency
-is missing. So whether it's built or not depends on the build order, and
-it's never built with BR2_PER_PACKAGE_DIRECTORIES=y.
+On 12/19/26 15:53, Andrea Ricchi wrote:
+> Commit f0891ecc86ef ("package/python-shellingham: add dependency on
+> host-python-wheel") fixed the build by depending on host-python-wheel,
+> after commit 13b242fdaf77 ("package/python-setuptools: remove obsolete
+> wheel dependency") stopped pulling it in.
+>
+> shellingham does not use wheel, though. It only lists it in the
+> build-system requirements of its pyproject.toml, which are checked
+> because the build runs without isolation, and setuptools >= 70.1
+> builds wheels on its own. The dependency therefore builds
+> host-python-wheel just to satisfy that check.
+>
+> Add a patch, submitted upstream, that drops wheel from these
+> requirements, and remove the dependency from both the target and the
+> host variant, as done for other packages.
+>
+> Suggested-by: Marcus Hoffmann <buildroot@bubu1.eu>
+> Signed-off-by: Andrea Ricchi <andrea.ricchi@amarulasolutions.com>
 
-Add the dependency on libgphoto2 and disable the backend explicitly when
-libgphoto2 or jpeg is not enabled, since it needs both.
+Applied to master, thanks!
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-Changes v1 -> v3:
-- no changes
-
- package/sane-backends/Config.in        | 4 ++--
- package/sane-backends/sane-backends.mk | 8 ++++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/package/sane-backends/Config.in b/package/sane-backends/Config.in
-index 48ae9f79a2..f8b4b2e888 100644
---- a/package/sane-backends/Config.in
-+++ b/package/sane-backends/Config.in
-@@ -8,8 +8,8 @@ config BR2_PACKAGE_SANE_BACKENDS
- 	  http://www.sane-project.org
- 
- 	  Backends are included automatically based on the libraries
--	  that have been selected: libusb, jpeg, tiff, avahi (with
--	  dbus and libglib2), and netsnmp.
-+	  that have been selected: libusb, jpeg, tiff, libgphoto2 (with
-+	  jpeg), avahi (with dbus and libglib2), and netsnmp.
- 
- comment "sane-backends needs a toolchain w/ dynamic library"
- 	depends on BR2_USE_MMU
-diff --git a/package/sane-backends/sane-backends.mk b/package/sane-backends/sane-backends.mk
-index f2ff59d80b..630a819e12 100644
---- a/package/sane-backends/sane-backends.mk
-+++ b/package/sane-backends/sane-backends.mk
-@@ -35,6 +35,14 @@ ifeq ($(BR2_PACKAGE_JPEG),y)
- SANE_BACKENDS_DEPENDENCIES += jpeg
- endif
- 
-+# The gphoto2 backend also needs jpeg
-+ifeq ($(BR2_PACKAGE_JPEG)$(BR2_PACKAGE_LIBGPHOTO2),yy)
-+SANE_BACKENDS_DEPENDENCIES += host-pkgconf libgphoto2
-+SANE_BACKENDS_CONF_OPTS += --with-gphoto2
-+else
-+SANE_BACKENDS_CONF_OPTS += --without-gphoto2
-+endif
-+
- ifeq ($(BR2_PACKAGE_TIFF),y)
- SANE_BACKENDS_DEPENDENCIES += tiff
- endif
--- 
-2.47.3
-
+Marcus
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
