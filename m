@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE17606A332
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D02606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=quy/R/Iv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gLbCI0xt
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ll2Gu+QQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=l79fAH2w
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 13A5E60718;
-	Sat, 19 Dec 2026 15:33:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AF24340D2E;
+	Sat, 19 Dec 2026 15:33:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id obHAGp1Yw6Kd; Sat, 19 Dec 2026 15:33:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B8EDF606FD
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694402;
-	b=lyyFdTPyJ7xp5wvnRMkR6MEorGUzB6HFsO+P/MM89aT9g+fkFNl8pD/zlm+FN6ZpwqUE
-	 YvJJdGDWt4wTJt8Y0sUOHpVhG8UQcN+yAQwb5cAkpL9zI35BoVGgIJi7Ff4Vzxj0x21zQ
-	 JQgUXRaAmCn0IfQgJ/VErAXBe9ClU5c01WX36nNMD09f0XGH1tuRX7gaeCyUjWvnYjJiE
-	 uOaSjW7FmWgtOBTqL3BNcDopWByAgntkjxkrMTjULcYX25kBYx3hkNuTr0mQs0Oykjdbb
-	 p9QS6AEz9VYN5KFkXg2flM7Dr4y4eyCPjQFyoODjj5PYDGlj5cVKHFW0mi1TEb4FrlQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bdPLoxO34uBt; Sat, 19 Dec 2026 15:33:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B0F2B40D5B
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694404;
+	b=QPz1k9+qgPlJ1UHrhMuaVPyVuQbhrSMb439LQOmayur5h2Dfra4rJ6Akzo6/0qRCr9FD
+	 QwJIuPQeV4b+nCmKcmzWZsYXHf9Q/ZI+4y6vh8wvdRNtw2AO1FOlFYV1ARUggIjkiirM+
+	 62+J3s50JYny/Y9HkmnQSdnI6OXuon+ag2tvHO/6keHiglLjPI1fIP/9DSfy8e5aXib+G
+	 3d40lX7CQfPL1tL+t9cVU8BSTEVNqDAB2iA6xNqRGU6wguzNg58DlD3jNz/SknSyolHfT
+	 uzgnGxAiPRCdDGRwovf9u5eeHe66nKI78Ia+GHBk8sXMauBdPGAm/UX+LDibUbGcKXA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797694402;
+	c=relaxed/relaxed; t=1797694404;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=1SWKMCEfKQHYyzkf9Wl+FgydIipC6J+u/OsDWCegdLs=;
-	b=a/qG7gHdWVtVaNgkKufsBBPv0w5tqoPDQvJOE6M3iuCtCWdWlAXyyVFvxXC5eKhR62fz
-	 YqG/JEZ2vGGT0NXfKZ+GVpgNAhIH7R9LaBzJ0UoB93F5EWQM3ASYHTwuvTeyP4gNCL21O
-	 9LqXaQx/09H1dj2rCuerPc5I4EgQ8yR2qXh+8KIAoaz9weslASRNhyPLZvNxIXvIb1fP0
-	 QYH/0Z0iYNS6VRABWP9yRDOIAkDrz3FK3Xg2ZoLERvcnUJ/jQAMzt9iQZi7BjC47czs4E
-	 OstUMm2Bu1w/ZqGfpXhgUTo61xVG3ecqYXV7B/FnG62iS/1R6B/vJLwTdZR0VjDpW5g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=5KQuP3O3j9v2wNPhjUAetpqu3bR0WAvm8WPLkylWBxk=;
+	b=nTlDb+NosQmqhooNwPin9rC6YCSTvb5WgjNbnxh6SIzAfC72A3dg8FFe/NKyc0MtyRff
+	 7Fr4njIZ0tgqT5nhljqMtlIrGdStiTDnZYql5vzxLj+VXzMP0WK/n28hhWZ8xDPFkAVMt
+	 pK/G2+GHbOo/MOXMKh7j2z5TUONAVgNH9oT74YuDkYCbdaqBKAGrFhgXZTQ70X8RWZdpy
+	 BDvia9WgZqF+38T472QT7FPG9MNlU9DyIIpKedpcTkS+sULmeEInZJZBXhkERVDMYUS3W
+	 kWUqw3OrvFpHbNiK0pCkDtTyVM4hWmH1nOxNuS6LVPegZXSn/G7og/FxSFwPcr8z3bw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=l79fAH2w;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797694402;
-	bh=1SWKMCEfKQHYyzkf9Wl+FgydIipC6J+u/OsDWCegdLs=;
+	s=default; t=1797694404;
+	bh=5KQuP3O3j9v2wNPhjUAetpqu3bR0WAvm8WPLkylWBxk=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=quy/R/IvlcDdkjmyw7ZPtk2P8XeO6H4WqVNfPIakEgiu4prxxxKVwo40x0Se3Fp8/
-	 j+0bmoOX+4Rc2+XYIkwgK+dEAVrNERVl73UM8WD/2unf1vINkhV7ooyPYMec6N6FDr
-	 K3/n5VuhOK4gBQRV3T6MlYznQSjzWn1GKDtUNhuUD18bmjH1TR3HeqtXfVgIeFujTK
-	 9ZvMOBhTTX4o0RSJDmC0QGcJetmGaCvvJqyHxqAOZ1588WVDJ99aA3FAMCSa1i/zGO
-	 xDgLAlGeJ/NFfjGX9r6W1SPY8DgqQB+3AqrZT4jesY1T0epxxa/xpZhQy92cu/Px92
-	 R6ji2xKyt8m3A==
+	b=ll2Gu+QQxzhZ5xy2G7408zN1fUJ1HdLAVKds4UYyu3VxhTDdVn3xQLRzwUUZNOmZ6
+	 GY84al+1vLPsIq5DSKLE/toMRmqZ69ACwJhLe8Ah5ycAXQSK1KM1OQ/Z+JvrGL6Jm/
+	 VorROaPaE+0eomtf2lhTuF0elGd6GCq9dGnvEjJifdAgOU5uBvk3vNkB2Busyala0h
+	 n1PDCxMeRAc7Sk3zUY4mRE2m0Fvn5/nWzwylkcbdR5S5KgXwEreeolQ7AvlDwJEmcz
+	 HHEDrDLJ/Clw4pFavbQIRCDnCCDnuG0tP8NFlymMnOrFpzA3g8DHGdL5rQTX9l1hVb
+	 /HHyNQt5nyI9w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B8EDF606FD;
-	Sat, 19 Dec 2026 15:33:22 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id D81F46C
+	by smtp4.osuosl.org (Postfix) with ESMTP id B0F2B40D5B;
+	Sat, 19 Dec 2026 15:33:24 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id EF11E3499
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BD66A40D15
+ by smtp4.osuosl.org (Postfix) with ESMTP id E508040D0E
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id g9C_GaumipoA for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 642C840D01
+ id yfH3-Qt711qI for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7C55840D08
 Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
@@ -77,38 +79,37 @@ Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=gLbCI0xt
+ header.a=rsa-sha256 header.s=a1 header.b=l79fAH2w
 Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 642C840D01
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:59 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7C55840D08
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id ewQXxvTI0W4WdewQcxOEga; Sat, 19 Dec 2026 16:32:58 +0100
+ id ewQXxvTI0W4WdewQexOEhi; Sat, 19 Dec 2026 16:33:00 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797694378; bh=pmxuVi9AQoNg/9EFYk7+mE5V9Ywa5EsaJGDOd+W9KrU=;
+ t=1797694380; bh=voHXVVAw0TFIwGf376JeYMOkfQ+32+S6OCDQ//aUZRw=;
  h=From:To:Subject:Date:MIME-Version;
- b=gLbCI0xtzsPWA0oiSWc75fmnG4QHPN5AqAlVUXcUrzVJyvuTE9fJZW7v+2PL3FDSZ
- A7pP3c7ANLGLvIntu6wvm0DT1PPQeQ5XD0ClrMH6lmIPGmehC2O5a8Im6f+koekL0R
- nK7WlEfJXm0jCRARll6dETraC1OCA1bGInh1j37T+H+fIAra/yykG7KAPNGxZ7EaLg
- NFVbK1KpKUoYwOD5nlB8uoQ2ihUkMnsxAYzWeOYTWtT3m6LMyyxIzjtHUMX40uJL9y
- DZEwqgCMe4YpSJPKJL9GKIMq17Fo4UjNL8yHKQQhr+sbzogtjcnINO+CIELf24lcmP
- Ta1+47orBZ2mQ==
+ b=l79fAH2wFW8PsQ3FInHVwBwwqEZr1FNeAOeH/wN9xSG7Y7inlUm0ORVbDA+Kltyje
+ IM5+OWpfiMUxWgydRS1Myb4sjHSZLrB50GwEgqDffuoBM2xDMd2trv0mk9lGlB/nYd
+ ZJk0bdZlvkUle2yKsczi4SLlkIaxI8yBcq0qJ8qCz6ToDO07Z+SO6I3VUiSCVl/Cuv
+ 3X+Mtudjj1if3ZmCFS9Bqso+o+0BKf15/74MRdopaoKXE/UTRLhhS02rY+HXGwjCBH
+ nkqAv8FI7r2tL6yaPOqwbAIpF959zvxnmsfE1C6+oncV2eO8mjYmNSb4q3rww+4hFx
+ FqYXDDsBMvMXA==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Jorik Devreese <jorik.devreese@barco.com>,
- Thomas Devoogdt <thomas@devoogdt.com>
-Date: Sat, 19 Dec 2026 16:32:41 +0100
-Message-ID: <855fc73bb5a169a0a7aa6723a41438a70f2cb8ce.1797694348.git.giulio.benetti@benettiengineering.com>
+Cc: Joseph Kogut <joseph.kogut@gmail.com>
+Date: Sat, 19 Dec 2026 16:32:45 +0100
+Message-ID: <61a8a8424d2746f7fba62dbc984176602b9768fe.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfMblw6nX/pibSwpxvzaf5JEdcHKnHLrIMZIn5d3j4oaB3V9iYyLPpr7Mtoi/1QHCetfvz7dtZjI44ocPD6qdyX2lp3XHsuZRArtRwy6rrP4rib9LgMlr
- ZCOo4hwbuLVvzrfR4zE3QCOUPxpxBcn5vBx1EEbNIQKmOHdvii2nFWcMgJuDubt0NtpoC1CHgth5JEgCijERb7sYEJbxiy3AGkiBP6Jkz99Sbfp6mEmBvKCL
- BJHloXWzHnHA0zYgduug6g9oIKuIoLamIjGvUurMBKJdXXI9Pp4HUxT0xbLGjPW1
-Subject: [Buildroot] [PATCH v3 10/15] package/sema-linux: fix build with
- Linux >= 7.2
+X-CMAE-Envelope: MS4xfAhenqmI1FDCyu35phdq1IbME4v1TvLa+K0yf2bogPyDy/MEt8r1S7VLHvYxVl6JmLsudUi2zdg9bt+yig495gKx0xWAokqe2KP4yFlKGu3HLk+fFKtO
+ vqzpIWtiQ3FiNsp/Cr5mLukoU2BNUNa1awlxRMX7pqYL5Ez0CHdPsYh1fsK48flBbijCHmGWIJLQsdigqSceOjWOdJkErxZpfkRsgI+8xcob086qbzZbbCBS
+ xrVrOvHGbI5I4kslm4H8cMAGTKgwqGN3cFo3/5jpo6U=
+Subject: [Buildroot] [PATCH v3 14/15] package/llama-cpp: fix build with
+ tools enabled
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,98 +125,109 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Linux commit 079a028d6327 ("string: Remove strncpy() from the kernel")
-removed strncpy(), so the build fails:
+With BR2_PACKAGE_LLAMA_CPP_TOOLS enabled, the build system downloads a
+prebuilt web UI for llama-server from Hugging Face. Buildroot doesn't
+build from a git checkout, so the version is unknown and the latest UI is
+used. This one no longer matches b10702, so the build fails:
 
-driver/adl-bmc-nvmem-sec.c:266:41: error: implicit declaration of function 'strncpy' [-Wimplicit-function-declaration]
+-- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+[...]
+missing required asset(s):
+    bundle[hash].js
+    bundle[hash].css
+    workbox[hash].js
 
-Add a patch to use memcpy() instead.
+Packages must not download anything during the build anyway, so disable
+it.
 
-The patched file has CRLF line endings, so the patch would need them too,
-but they are easily lost when it's sent by e-mail, and then it doesn't
-apply. So convert the file to LF line endings before patching.
+Upstream also publishes the prebuilt web UI of each release as a separate
+archive. Download it as an extra download, so it always matches the
+version of the package, its hash is checked and offline builds work. Then
+extract it to tools/ui/dist, where the build system looks for it first.
 
-Fixes:
-https://autobuild.buildroot.org/results/ed6/ed6a0368a7b4b9f43f1cff19df84b37e559161e2/
+Building it from source is not possible at the moment, because it needs
+npm to download about 1200 packages, and Buildroot has no support for it.
+
+The web UI bundles many libraries, so add their licenses too. The archive
+doesn't contain any license file.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
-Changes v2 -> v3:
-- add the upstream link to the package patch
+Changes v1 -> v3:
+- no changes
 
-Changes v1 -> v2:
-- convert the patched file to LF line endings with a post-extract hook
-- refresh the package patch with LF line endings
+ package/llama-cpp/Config.in      |  4 ++--
+ package/llama-cpp/llama-cpp.hash |  1 +
+ package/llama-cpp/llama-cpp.mk   | 18 +++++++++++++++++-
+ 3 files changed, 20 insertions(+), 3 deletions(-)
 
- ...vmem-sec-replace-strncpy-with-memcpy.patch | 34 +++++++++++++++++++
- package/sema-linux/sema-linux.mk              |  7 ++++
- 2 files changed, 41 insertions(+)
- create mode 100644 package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch
-
-diff --git a/package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch b/package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch
-new file mode 100644
-index 0000000000..fc0e1fbcce
---- /dev/null
-+++ b/package/sema-linux/0001-driver-adl-bmc-nvmem-sec-replace-strncpy-with-memcpy.patch
-@@ -0,0 +1,34 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Fri, 18 Dec 2026 23:57:51 +0100
-+Subject: [PATCH] driver: adl-bmc-nvmem-sec: replace strncpy() with memcpy()
-+
-+strncpy() is no longer available in recent kernels, so the build fails:
-+
-+  driver/adl-bmc-nvmem-sec.c:266:41: error: implicit declaration of function 'strncpy' [-Wimplicit-function-declaration]
-+
-+The data to write is binary and the destination is already zeroed, so
-+memcpy() is the right function to use here.
-+
-+Upstream: https://github.com/ADLINK/sema-linux/pull/3
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ driver/adl-bmc-nvmem-sec.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/driver/adl-bmc-nvmem-sec.c b/driver/adl-bmc-nvmem-sec.c
-+index 091fb5e..dd26285 100755
-+--- a/driver/adl-bmc-nvmem-sec.c
-++++ b/driver/adl-bmc-nvmem-sec.c
-+@@ -263,7 +263,7 @@ static int adl_bmc_nvmem_write(void *context, unsigned int offset, void *val, si
-+ 				if(size < 16)
-+ 				{
-+ 					u8 data[20] = {0};
-+-					strncpy(data, val, size);
-++					memcpy(data, val, size);
-+ 					ret = WriteODMMem(region, offset + i, data, 16);
-+ 				}
-+ 				else
-+-- 
-+2.47.3
-+
-diff --git a/package/sema-linux/sema-linux.mk b/package/sema-linux/sema-linux.mk
-index 1fd2e37167..f9082c491c 100644
---- a/package/sema-linux/sema-linux.mk
-+++ b/package/sema-linux/sema-linux.mk
-@@ -10,6 +10,13 @@ SEMA_LINUX_LICENSE = BSD-3-Clause or GPL-2.0
- SEMA_LINUX_LICENSE_FILES = LICENSE.BSD3 LICENSE.GPLv2 LICENSE.dual
- SEMA_LINUX_DEPENDENCIES = util-linux
+diff --git a/package/llama-cpp/Config.in b/package/llama-cpp/Config.in
+index fa7da609de..3d0a45d8f8 100644
+--- a/package/llama-cpp/Config.in
++++ b/package/llama-cpp/Config.in
+@@ -25,8 +25,8 @@ if BR2_PACKAGE_LLAMA_CPP
+ config BR2_PACKAGE_LLAMA_CPP_TOOLS
+ 	bool "Enable tools"
+ 	help
+-	  Build CLI tools like llama-cli, llama-server, llama-bench,
+-	  etc.
++	  Build CLI tools like llama-cli, llama-server (with its web
++	  UI), llama-bench, etc.
  
-+# This file has CRLF line endings. Convert it before patching, so that
-+# the patches don't need them too.
-+define SEMA_LINUX_FIX_LINE_ENDINGS
-+	$(SED) 's/\r$$//' $(@D)/driver/adl-bmc-nvmem-sec.c
-+endef
-+SEMA_LINUX_POST_EXTRACT_HOOKS += SEMA_LINUX_FIX_LINE_ENDINGS
+ config BR2_PACKAGE_LLAMA_CPP_VULKAN
+ 	bool "Vulkan support"
+diff --git a/package/llama-cpp/llama-cpp.hash b/package/llama-cpp/llama-cpp.hash
+index 87e2ec3a80..844be71154 100644
+--- a/package/llama-cpp/llama-cpp.hash
++++ b/package/llama-cpp/llama-cpp.hash
+@@ -1,4 +1,5 @@
+ # Locally calculated
+ sha256  ff9ba2d1d7435f44c259361fbde6ea7bcb74e2d2581ad89e9fa4d7625f703cd7  b10702.tar.gz
++sha256  59d6bbde078296bad72c6d223c02c5809a6ff2474fe0199ee1073e87108c3d4c  llama-b10702-ui.tar.gz
+ # License
+ sha256  94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d  LICENSE
+diff --git a/package/llama-cpp/llama-cpp.mk b/package/llama-cpp/llama-cpp.mk
+index 3dfc82813d..4d0968f2fe 100644
+--- a/package/llama-cpp/llama-cpp.mk
++++ b/package/llama-cpp/llama-cpp.mk
+@@ -15,7 +15,8 @@ LLAMA_CPP_INSTALL_STAGING = YES
+ LLAMA_CPP_CONF_OPTS = \
+ 	-DLLAMA_BUILD_TESTS=OFF \
+ 	-DLLAMA_BUILD_EXAMPLES=OFF \
+-	-DLLAMA_FATAL_WARNINGS=OFF
++	-DLLAMA_FATAL_WARNINGS=OFF \
++	-DLLAMA_USE_PREBUILT_UI=OFF
+ 
+ ifeq ($(BR2_PACKAGE_LIBEXECINFO),y)
+ LLAMA_CPP_DEPENDENCIES += libexecinfo
+@@ -46,6 +47,21 @@ LLAMA_CPP_CONF_OPTS += \
+ 	-DLLAMA_BUILD_APP=ON \
+ 	-DLLAMA_BUILD_SERVER=ON \
+ 	-DLLAMA_BUILD_TOOLS=ON
 +
- define SEMA_LINUX_BUILD_CMDS
- 	$(TARGET_MAKE_ENV) $(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D) app_build
- endef
++# Web UI of llama-server, prebuilt by upstream for each release. When it's
++# in tools/ui/dist, the build system embeds it in llama-server.
++LLAMA_CPP_LICENSE += , Apache-2.0, BSD-3-Clause, ISC, MIT, Unlicense (web UI)
++LLAMA_CPP_UI_SOURCE = llama-$(LLAMA_CPP_VERSION)-ui.tar.gz
++LLAMA_CPP_EXTRA_DOWNLOADS = \
++	https://github.com/ggml-org/llama.cpp/releases/download/$(LLAMA_CPP_VERSION)/$(LLAMA_CPP_UI_SOURCE)
++
++define LLAMA_CPP_EXTRACT_UI
++	mkdir -p $(@D)/tools/ui/dist
++	$(call suitable-extractor,$(LLAMA_CPP_UI_SOURCE)) \
++		$(LLAMA_CPP_DL_DIR)/$(LLAMA_CPP_UI_SOURCE) | \
++		$(TAR) --strip-components=1 -C $(@D)/tools/ui/dist $(TAR_OPTIONS) -
++endef
++LLAMA_CPP_POST_EXTRACT_HOOKS += LLAMA_CPP_EXTRACT_UI
+ else
+ LLAMA_CPP_CONF_OPTS += \
+ 	-DLLAMA_BUILD_APP=OFF \
 -- 
 2.47.3
 
