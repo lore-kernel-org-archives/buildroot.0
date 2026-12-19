@@ -2,89 +2,114 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E268C606A32F
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 14:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B648E606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hRVbYmU/
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=S+5ZgA1W;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Un5UpJxY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BDFD560679;
-	Sat, 19 Dec 2026 14:54:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8B7246065A;
+	Sat, 19 Dec 2026 15:08:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 20hXw18FVDab; Sat, 19 Dec 2026 14:54:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F1BA460662
+ id vAy0lYSIJNgG; Sat, 19 Dec 2026 15:08:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2425360664
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797692058;
-	b=rBVNlzAwDals9EZBZdWZn6+ACF97HNZ7Hab67x4eKuPCl2zJBrRrQo4dGEXncSuixK3i
-	 nnziwHN9eB6BWDjkXut/VQR5FvbSmEVdX4l4gs7HwhwYyHH0IjsAyTlfT/ZeOje/ZaCNC
-	 TNUPuHg82pnat8D53mfCT7AHI9/Xdn/1jBaTTBhaB8U0Gqp+/WGJCEGkbX5IohgSrit0O
-	 5Ra6KRJpouf+pzcCMdfEyrgD9XJcgYwT3m7Auu7s1M3vrjF0WlgOF+Ac+KdnYOLzCNcPq
-	 Mqv0MQV0yCxT7t/RINdpCZ9Ztg/uToq+OQHyLP8raKLlOBc+EnjaEAaKBjWU84jJpPg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797692929;
+	b=Ir6eWIi3HlGtF1RvGVPKGjxQptsYcdezYrn94axMcNPSxunG2ZM2oMVY1U/FPTi3x9zM
+	 Sbv7xSaB9svmoNxujVDeRvuLaHUoFvukHhw5+8DsNUAUnBV4jXfYYZg7MkXcB3SUTjQIk
+	 Gwbb2GIP9V1REvzblLBLZrGzsL10aR2ebX7cyzKdp3G6KdeUQ0dGju1ZSd3qF/fiKmtiG
+	 4lVN5XniRet8TM0J/WokToqO8lfs186F/eJSjhg9z7nS6liJVITuTppMquBb6CqzH9SfB
+	 bu0UbtWP0d5AOGJ5ZPN80OjtdgOFFKh7QZd1av+nIcy3IWidgH5ljNbN0fcRhgHdt5Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797692058;
+	c=relaxed/relaxed; t=1797692929;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
-	 Errors-To:Sender;
-	bh=q6J6DWXGnYXle+qtFq3WHUTXYW2L8S1pvOfr4KtjCeY=;
-	b=ersINRPMHOEEd+psq3yIv8G26XxE154qIl2opL/JLHXKG7fpaP21+PcHa/1p9rXB1PNI
-	 ZBRbW0pgw1TmSXGNwclx1+aT9kUAtJZKSap+9cbfIlmNQD98j/ZWj9D6FO36bTaHhsXQ9
-	 SGWlfLY/uGWK++w9mbGUrAWVNXftE7ciWquVmbNgXXHxMdX5bUf7pCWWcaU3d0guwP1jz
-	 dgwJ4gznL8E/LDNn/PUznmoi71FzB5RqrW1VbRaTdDVWZYG5rBYgKI1dTRf8FK+Y8bH+6
-	 RMUM8tZOCDy+Rn4z7kmI58BU4EzQGUgKy01SMGjLrgDL4ivRvd4K2Y1dGVT0aN/F+Pg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:To:References:
+	 Content-Language:From:In-Reply-To:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:Content-Transfer-Encoding:
+	 Content-Type:Errors-To:Sender;
+	bh=OrucFDL9iqYcxQ04YYJj1vrNU1fyE6fdgXey+FVjjsw=;
+	b=WhfuGmpgJPjPfG/8rG2//0NDisIzyjrLSSyuoadvs3Y/BX5AyUcyfqRXUTFgAmbW1BVu
+	 rL0nXb3jh9AIVxpiQEPxfA6LobN8CwBtl81IQXE6i1hTAbxn8xdtSlwff+4k7SsubzOqW
+	 Z7o1kWs7g9LbPWuHmEOHab/DyPbKeuP9PwGKAeLeutnNWMv/Wf35B6Gu3eXHLPELODAOf
+	 2b1iqYlV56rKmlYdSrKaMEGVwGoWUo1b6s6PcuBbzHGPw3sBo1EpHzAIV2LHDrNrVFoNu
+	 +WvV2XpolZ9k5hz7xa9kbp7kbwxoMdISt0SwVziV/Jdfo9Zyv7AcQMdDD7I2aeJCT1g==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797692058;
-	bh=q6J6DWXGnYXle+qtFq3WHUTXYW2L8S1pvOfr4KtjCeY=;
-	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
-	 From;
-	b=hRVbYmU/lxJKhpjK5Gahe3MAQJ33mYApyTXHaHyWTwsPmwH1uHG5BimnSY/oqy15d
-	 U7wchP/owUT+Q1mlD4TEDYI1RsKfWWQQ7xIk8iMQM5t2kVF2DX9W8Evqgfh+Tizb7U
-	 dBbL8PVQzSu1wOTQq1wanZQpuwV9UX20wk9+Cm774AoZdkFEZr7G1it+OMx4DXc3CW
-	 dF9dSU+G/vUBV758xskb7NcFcujD8GNxG9rndqF3rdvJ5r8jEr8QV9Ven+bqoOUwjy
-	 liuesVMFbTNmgJeNux5MgYr2qFIUEy7TBwxS97ooc0/1G4bl1nmW7zxO4Ka3vNv5fE
-	 kD196/eP6wW2g==
+	s=default; t=1797692929;
+	bh=OrucFDL9iqYcxQ04YYJj1vrNU1fyE6fdgXey+FVjjsw=;
+	h=Date:To:References:From:In-Reply-To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Cc:From;
+	b=S+5ZgA1Wo5tSoq+5+zBJDwBeEudGmpTiLQfwpz9imMBId44lqlpQs1KKBRJr0QPzs
+	 S82Xyi/0R5YwW/Ck0lMUktZsWZQDqLRzujI8XceTFBivn4PaLbJWUFA+BTUnKjrThb
+	 tzYyYhKOCYvdlZf3jqoP8qCgObdm/OJ7D8TaI0zdcz5C76MkBtMrxDSStQbWiiTEw1
+	 vyEz4KsndvZXrm9Bz25HMK9jiTfKp7nRJNyWE62m5aMZfqMoSCuQdXY9rXUT9XwXJ3
+	 ac1QG46Arzjnh5W7IE43BOsbWtdjgP2a7xwsg5tWgB4UbU7nhCL0IrsMUP8hoqNI2f
+	 LM1FK4kbGfvbg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F1BA460662;
-	Sat, 19 Dec 2026 14:54:17 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id AF48FD3
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 14:54:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2425360664;
+	Sat, 19 Dec 2026 15:08:49 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 27265D3
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:08:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 9559B40BE9
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 14:54:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id F2803400B5
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:08:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JzDP8nt-n-ZA for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 14:54:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3C7C640BC2
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.201.24.99;
- helo=mail.heine.tech; envelope-from=buildroot@heine.tech; receiver=<UNKNOWN> 
-Received: from mail.heine.tech (mail.heine.tech [195.201.24.99])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 3C7C640BC2
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 14:54:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 80C611814BD; Sat, 19 Dec 2026 15:54:11 +0100 (CET)
-To: buildroot@buildroot.org
-Date: Sat, 19 Dec 2026 15:49:48 +0100
-Message-ID: <20261219144947.36760-11-buildroot@heine.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219144947.36760-2-buildroot@heine.tech>
-References: <20261219144947.36760-2-buildroot@heine.tech>
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RUfUQBynApKx for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 15:08:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A5EC240063
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=62.149.155.101
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.101;
+ helo=smtpdh16-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=Un5UpJxY
+Received: from smtpdh16-2.aruba.it (smtpdh16-2.aruba.it [62.149.155.101])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A5EC240063
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:08:44 +0000 (UTC)
+Received: from [192.168.50.196] ([80.183.149.96]) by Aruba SMTP with ESMTPSA
+ id ew38xXTnwFTWRew38xiynt; Sat, 19 Dec 2026 16:08:42 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1797692922; bh=XVrH3Yta09CEAAMBXqWov3mC7Vkuj+FBZWIrMbDSX6E=;
+ h=Date:MIME-Version:Subject:To:From:Content-Type;
+ b=Un5UpJxYc6ekM58I4ukppuwaNxW71r4/iJNoqTDz/lrMHUttYrz1g4U3vEQw56BTh
+ fl1mV2eqmbGD2coTx2li/19L5prGvctG3LyBHmNFKtgSXSDvvn0Q5m3Tmx+0X5SjXc
+ vCl9ZHFFJyrWhhQaCazkluv+zaPt+nDgo5FhDadU3zi8OHHXJWRTtmHLcvMjMKA+E5
+ VMDXAizwIHBZ5YJLII7zh7WiXFeu++VQjoS3SO5pQmtsZBI4wyuzEM9qWsHW3zkj6z
+ 7eS47BIYfy0NlQC7TtqWVzt628bD6vDNhftwBtJIx4A7nIxwC4wI4Q6ha4YIIIT6IT
+ r5WlpGHkECn9w==
+Message-ID: <44f306c6-2d3b-4141-8d03-aa56ed6d1b79@benettiengineering.com>
+Date: Sat, 19 Dec 2026 16:08:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH v2 5/5] package/websocketpp: fix build with
- Boost >= 1.88.0
+User-Agent: Mozilla Thunderbird
+To: Janne Heikkinen <janne.m.heikkinen@gmail.com>
+References: <CAMEJZcFoAqW4Ldwp0Z6s-r0utOcu=od4Oc1MhrST2VT2HYoPQQ@mail.gmail.com>
+ <BED50414-DCA4-4B65-A3E1-DB4203C77A87@benettiengineering.com>
+ <CAMEJZcELYYgFWBguG4DfEFQZt3L6rhPyQTMaxCDi9WE4c1Afmg@mail.gmail.com>
+Content-Language: en-US
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+In-Reply-To: <CAMEJZcELYYgFWBguG4DfEFQZt3L6rhPyQTMaxCDi9WE4c1Afmg@mail.gmail.com>
+X-CMAE-Envelope: MS4xfIS/zC3ZmM6Mp0H/yAVZTudDOxhoYLZr3THzCcvlTNVuG/gxxPx5U64Pp2aNMJUg5bhAgkjprqsmQpx4ClKCzz9WTbCDPOSHhFdlp5X2obo/XmqTNPss
+ rp3Bq0Paa0CNysu9t1IFp5kD/qa8xb4FbJYo7A252om0ROqn56lbln1wt2i5IZ7rpC3gxEeCg9yaRmthjCQfjGppxZaGy8fHuRIWTeoHhU2wb5+6Ufunufl/
+ SigNL3/bhOSeFof0ohYlnX9M4eCnL+Y8ey2+yxUn1snFc+OK8VBfTWYW3bsXnWV2w6nci1hteqRd9dZAEPH353AbnKg6CFETbPxF37x2maaqK8f7Dd7CWJL1
+ IM/RoBuxrRJ5hkwMyzt2iPv9GG84KkmNBK3c5jRjYUfQDsrk7Zcmo6Oh5k6ilQl9zeYe8WgdjNtP2bvwtyoVWIgJUtzZvtjaQE83VRKx5FK7wVWQCJitI2Vp
+ ipzGIl21Z9u+YozC
+Subject: Re: [Buildroot] Removing ne10 from Buildroot
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -94,639 +119,128 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Michael Nosthoff via buildroot <buildroot@buildroot.org>
-Reply-To: Michael Nosthoff <buildroot@heine.tech>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Cc: Julien Olivain <ju.o@free.fr>, buildroot@bubu1.eu,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Buildroot <buildroot@buildroot.org>, Romain Naour <romain.naour@gmail.com>,
+ Arnout Vandecappelle <arnout@mind.be>, fiona.klute@gmx.de
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Boost 1.93.0 bump breaks WebSocket++ users of Boost.Asio because the
-library relies on removed Asio interfaces. Backport upstream support for
-the newer interfaces while retaining the WebSocket++ io_service API.
-
-WebSocket++ is header-only, so no breakage is detected in the
-autobuilds.
-The error appears when an application uses the Boost.Asio backend.
-(buildroot doesn't ship standalone asio, so the boost case should be the
-default for most users).
-
-Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
-Assisted-by: Github Copilot
-
----
-vcpkg already removed this package due to it not being maintained and
-the broken compatibility.
-Since I'm currently still a user of it I propose to fix it for now but
-in the longruni, I guess, we should remove it when the next breakage
-occurs (there are already PRs in the project for further deprecations
-in asio).
-
-V2: no change
-
----
- .../0003-support-boost-1.88-asio.patch        | 583 ++++++++++++++++++
- 1 file changed, 583 insertions(+)
- create mode 100644 package/websocketpp/0003-support-boost-1.88-asio.patch
-
-diff --git a/package/websocketpp/0003-support-boost-1.88-asio.patch b/package/websocketpp/0003-support-boost-1.88-asio.patch
-new file mode 100644
-index 0000000000..dd38f503cb
---- /dev/null
-+++ b/package/websocketpp/0003-support-boost-1.88-asio.patch
-@@ -0,0 +1,583 @@
-+From 2b04f9ef207ab1811a35b6422b16e2fd349026ba Mon Sep 17 00:00:00 2001
-+From: "Peter J. Stieber" <pstieber@cubs2026.stieber.lan>
-+Date: Wed, 9 Dec 2026 07:47:36 -0700
-+Subject: [PATCH] feat: Support Boost 1.88 Asio APIs
-+
-+- Preserve the public io_service interface using io_context
-+- Adapt work guards, posting, timers, resolvers, and listen backlog
-+- Update examples and add compatibility tests
-+- Require Boost 1.88+ CMake packages for examples and tests
-+- Remove explicit Boost.System linking and document build setup
-+
-+Validated all examples and 31 test executables with Boost 1.88.0.
-+
-+Upstream: https://github.com/zaphoyd/websocketpp/pull/1199
-+Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
-+---
-+ CMakeLists.txt                                | 13 ++---
-+ changelog.md                                  |  4 ++
-+ .../echo_server_both/echo_server_both.cpp     |  2 +-
-+ readme.md                                     | 19 +++++++
-+ test/endpoint/endpoint.cpp                    | 32 +++++++++--
-+ test/transport/asio/base.cpp                  | 25 +++++++++
-+ test/transport/asio/timers.cpp                |  4 +-
-+ test/transport/integration.cpp                | 12 +++--
-+ websocketpp/common/asio.hpp                   | 31 +++++++++++
-+ websocketpp/transport/asio/connection.hpp     | 16 +++---
-+ websocketpp/transport/asio/endpoint.hpp       | 53 ++++++++++++++++---
-+ 11 files changed, 179 insertions(+), 32 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 92990c7dc..726dcf075 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -112,7 +112,7 @@ if (BUILD_TESTS OR BUILD_EXAMPLES)
-+ 
-+     # Visual studio
-+     if (MSVC)
-+-        set (WEBSOCKETPP_BOOST_LIBS system thread)
-++        set (WEBSOCKETPP_BOOST_LIBS thread)
-+         set (CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /GL /Gy /GF /Ox /Ob2 /Ot /Oi /MP /arch:SSE2 /fp:fast")
-+         set (CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /LTCG /INCREMENTAL:NO /OPT:REF /OPT:ICF")
-+         add_definitions (/W3 /wd4996 /wd4995 /wd4355)
-+@@ -129,7 +129,7 @@ if (BUILD_TESTS OR BUILD_EXAMPLES)
-+             set (WEBSOCKETPP_PLATFORM_LIBS pthread)
-+         endif()
-+         set (WEBSOCKETPP_PLATFORM_TLS_LIBS ssl crypto)
-+-        set (WEBSOCKETPP_BOOST_LIBS system thread)
-++        set (WEBSOCKETPP_BOOST_LIBS thread)
-+         set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x")
-+         if (NOT APPLE)
-+             add_definitions (-DNDEBUG -Wall -Wcast-align) # todo: should we use CMAKE_C_FLAGS for these?
-+@@ -139,7 +139,7 @@ if (BUILD_TESTS OR BUILD_EXAMPLES)
-+         execute_process (COMMAND ${CMAKE_CXX_COMPILER} "-dumpversion" OUTPUT_VARIABLE GCC_VERSION)
-+         if ("${GCC_VERSION}" STRGREATER "4.4.0")
-+             message("* C++11 support partially enabled due to GCC version ${GCC_VERSION}")
-+-            set (WEBSOCKETPP_BOOST_LIBS system thread)
-++            set (WEBSOCKETPP_BOOST_LIBS thread)
-+         endif ()
-+     endif ()
-+ 
-+@@ -151,7 +151,7 @@ if (BUILD_TESTS OR BUILD_EXAMPLES)
-+             set (WEBSOCKETPP_PLATFORM_LIBS pthread)
-+         endif()
-+         set (WEBSOCKETPP_PLATFORM_TLS_LIBS ssl crypto)
-+-        set (WEBSOCKETPP_BOOST_LIBS system thread)
-++        set (WEBSOCKETPP_BOOST_LIBS thread)
-+         set (CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} "-std=c++0x -stdlib=libc++") # todo: is libc++ really needed here?
-+         if (NOT APPLE)
-+             add_definitions (-DNDEBUG -Wall -Wno-padded) # todo: should we use CMAKE_C_FLAGS for these?
-+@@ -213,9 +213,7 @@ if (BUILD_TESTS OR BUILD_EXAMPLES)
-+     set (Boost_FIND_QUIETLY TRUE)
-+     set (Boost_DEBUG FALSE)
-+     set (Boost_USE_MULTITHREADED TRUE)
-+-    set (Boost_ADDITIONAL_VERSIONS "1.39.0" "1.40.0" "1.41.0" "1.42.0" "1.43.0" "1.44.0" "1.46.1") # todo: someone who knows better spesify these!
-+-
-+-    find_package (Boost 1.39.0 COMPONENTS "${WEBSOCKETPP_BOOST_LIBS}")
-++    find_package (Boost 1.88.0 CONFIG REQUIRED COMPONENTS ${WEBSOCKETPP_BOOST_LIBS})
-+ 
-+     if (Boost_FOUND)
-+         # Boost is a project wide global dependency.
-+@@ -279,4 +277,3 @@ install (FILES
-+   "${PROJECT_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/websocketpp-config.cmake"
-+   "${PROJECT_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/websocketpp-configVersion.cmake"
-+   DESTINATION "${INSTALL_CMAKE_DIR}" COMPONENT dev)
-+-
-+diff --git a/changelog.md b/changelog.md
-+index 3488a1981..832091987 100644
-+--- a/changelog.md
-++++ b/changelog.md
-+@@ -1,4 +1,8 @@
-+ HEAD
-++- Compatibility: Support Boost 1.88.0's Asio APIs while retaining the public
-++  WebSocket++ io_service interface.
-++- CMake: Require Boost 1.88.0 or newer for examples and tests, use Boost's CMake
-++  package configuration, and stop linking the header-only Boost.System library.
-+ 
-+ 0.8.2 - 2020-04-19
-+ - Examples: Update print_client_tls example to remove use of deprecated
-+diff --git a/examples/echo_server_both/echo_server_both.cpp b/examples/echo_server_both/echo_server_both.cpp
-+index 2c2c4eaf9..5962f2d87 100644
-+--- a/examples/echo_server_both/echo_server_both.cpp
-++++ b/examples/echo_server_both/echo_server_both.cpp
-+@@ -60,7 +60,7 @@ context_ptr on_tls_init(websocketpp::connection_hdl hdl) {
-+ int main() {
-+     // set up an external io_service to run both endpoints on. This is not
-+     // strictly necessary, but simplifies thread management a bit.
-+-    boost::asio::io_service ios;
-++    websocketpp::lib::asio::io_service ios;
-+ 
-+     // set up plain endpoint
-+     server_plain endpoint_plain;
-+diff --git a/readme.md b/readme.md
-+index 6cc608516..49ac0616e 100644
-+--- a/readme.md
-++++ b/readme.md
-+@@ -19,6 +19,25 @@ Major Features
-+ * Portable/cross platform (Posix/Windows, 32/64bit, Intel/ARM/PPC)
-+ * Thread-safe
-+ 
-++Building with Boost 1.88.0
-++=========================
-++
-++The CMake examples and tests require Boost 1.88.0 or newer, with the `thread`,
-++`random` (examples), and `unit_test_framework` (tests) components built. Boost.Asio
-++requires C++11 or newer. Boost.System is header-only and does not need linking.
-++
-++```sh
-++cmake -S . -B build -DBOOST_ROOT=/path/to/boost_1_88_0 \
-++    -DBUILD_EXAMPLES=ON -DBUILD_TESTS=ON
-++cmake --build build
-++ctest --test-dir build --output-on-failure
-++```
-++
-++For a staged Boost source build, set `Boost_DIR` to
-++`/path/to/boost_1_88_0/stage/lib/cmake/Boost-1.88.0` if CMake cannot find it.
-++WebSocket++'s `get_io_service()` and `init_asio()` APIs remain available; with
-++modern Boost they use `boost::asio::io_context`.
-++
-+ Get Involved
-+ ============
-+ 
-+diff --git a/test/endpoint/endpoint.cpp b/test/endpoint/endpoint.cpp
-+index b4c429ebc..7451b4ae4 100644
-+--- a/test/endpoint/endpoint.cpp
-++++ b/test/endpoint/endpoint.cpp
-+@@ -53,7 +53,7 @@ BOOST_AUTO_TEST_CASE( initialize_server_asio ) {
-+ 
-+ BOOST_AUTO_TEST_CASE( initialize_server_asio_external ) {
-+     websocketpp::server<websocketpp::config::asio> s;
-+-    boost::asio::io_service ios;
-++    websocketpp::lib::asio::io_service ios;
-+     s.init_asio(&ios);
-+ }
-+ 
-+@@ -141,8 +141,8 @@ BOOST_AUTO_TEST_CASE( listen_after_listen_failure ) {
-+     server1.init_asio();
-+     server2.init_asio();
-+ 
-+-    boost::asio::ip::tcp::endpoint ep1(boost::asio::ip::address::from_string("127.0.0.1"), 12345);
-+-    boost::asio::ip::tcp::endpoint ep2(boost::asio::ip::address::from_string("127.0.0.1"), 23456);
-++    boost::asio::ip::tcp::endpoint ep1(boost::asio::ip::address_v4::loopback(), 12345);
-++    boost::asio::ip::tcp::endpoint ep2(boost::asio::ip::address_v4::loopback(), 23456);
-+ 
-+     server1.listen(ep1, ec);
-+     BOOST_CHECK(!ec);
-+@@ -156,3 +156,29 @@ BOOST_AUTO_TEST_CASE( listen_after_listen_failure ) {
-+     server2.listen(ep2, ec);
-+     BOOST_CHECK(!ec);
-+ }
-++
-++BOOST_AUTO_TEST_CASE( asio_work_and_restart ) {
-++    websocketpp::server<websocketpp::config::asio> s;
-++    s.init_asio();
-++    s.start_perpetual();
-++    s.poll();
-++    BOOST_CHECK( !s.stopped() );
-++    s.stop_perpetual();
-++    s.run();
-++    BOOST_CHECK( s.stopped() );
-++    s.reset();
-++    BOOST_CHECK( !s.stopped() );
-++    s.run();
-++    BOOST_CHECK( s.stopped() );
-++}
-++
-++BOOST_AUTO_TEST_CASE( listen_host_service ) {
-++    websocketpp::server<websocketpp::config::asio> s;
-++    s.init_asio();
-++    websocketpp::lib::error_code ec;
-++    s.listen("127.0.0.1", "0", ec);
-++    BOOST_REQUIRE( !ec );
-++    BOOST_CHECK( s.is_listening() );
-++    s.stop_listening(ec);
-++    BOOST_CHECK( !ec );
-++}
-+diff --git a/test/transport/asio/base.cpp b/test/transport/asio/base.cpp
-+index e9f96ae32..a13b8699a 100644
-+--- a/test/transport/asio/base.cpp
-++++ b/test/transport/asio/base.cpp
-+@@ -31,6 +31,8 @@
-+ #include <iostream>
-+ 
-+ #include <websocketpp/transport/asio/base.hpp>
-++#include <websocketpp/common/asio.hpp>
-++#include <websocketpp/common/functional.hpp>
-+ 
-+ BOOST_AUTO_TEST_CASE( blank_error ) {
-+     websocketpp::lib::error_code ec;
-+@@ -47,3 +49,26 @@ BOOST_AUTO_TEST_CASE( asio_error ) {
-+     BOOST_CHECK( ec == general );
-+     BOOST_CHECK( ec.value() == 1 );
-+ }
-++
-++void mark_called(bool * called) {
-++    *called = true;
-++}
-++
-++BOOST_AUTO_TEST_CASE( asio_post ) {
-++    websocketpp::lib::asio::io_service service;
-++    bool called = false;
-++    websocketpp::lib::asio::post(service,
-++        websocketpp::lib::bind(&mark_called, &called));
-++    BOOST_CHECK( !called );
-++    service.run();
-++    BOOST_CHECK( called );
-++}
-++
-++BOOST_AUTO_TEST_CASE( steady_timer_expiry ) {
-++    namespace asio = websocketpp::lib::asio;
-++    asio::io_service service;
-++    asio::steady_timer future(service, asio::milliseconds(60000));
-++    asio::steady_timer past(service, asio::milliseconds(-1));
-++    BOOST_CHECK( !asio::timer_expired(future) );
-++    BOOST_CHECK( asio::timer_expired(past) );
-++}
-+diff --git a/test/transport/asio/timers.cpp b/test/transport/asio/timers.cpp
-+index aa03d6189..46d696db7 100644
-+--- a/test/transport/asio/timers.cpp
-++++ b/test/transport/asio/timers.cpp
-+@@ -54,7 +54,7 @@ void run_dummy_server(int port) {
-+     using boost::asio::ip::tcp;
-+ 
-+     try {
-+-        boost::asio::io_service io_service;
-++        websocketpp::lib::asio::io_service io_service;
-+         tcp::acceptor acceptor(io_service, tcp::endpoint(tcp::v6(), port));
-+         tcp::socket socket(io_service);
-+ 
-+@@ -79,7 +79,7 @@ void run_dummy_server(int port) {
-+ 
-+ // Wait for the specified time period then fail the test
-+ void run_test_timer(long value) {
-+-    boost::asio::io_service ios;
-++    websocketpp::lib::asio::io_service ios;
-+     boost::asio::deadline_timer t(ios,boost::posix_time::milliseconds(value));
-+     boost::system::error_code ec;
-+     t.wait(ec);
-+diff --git a/test/transport/integration.cpp b/test/transport/integration.cpp
-+index c083cfd01..617e6e330 100644
-+--- a/test/transport/integration.cpp
-++++ b/test/transport/integration.cpp
-+@@ -221,7 +221,7 @@ void run_dummy_server(int port) {
-+     using boost::asio::ip::tcp;
-+ 
-+     try {
-+-        boost::asio::io_service io_service;
-++        websocketpp::lib::asio::io_service io_service;
-+         tcp::acceptor acceptor(io_service, tcp::endpoint(tcp::v6(), port));
-+         tcp::socket socket(io_service);
-+ 
-+@@ -248,10 +248,14 @@ void run_dummy_client(std::string port) {
-+     using boost::asio::ip::tcp;
-+ 
-+     try {
-+-        boost::asio::io_service io_service;
-++        websocketpp::lib::asio::io_service io_service;
-+         tcp::resolver resolver(io_service);
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++        tcp::resolver::results_type iterator = resolver.resolve("localhost", port);
-++        #else
-+         tcp::resolver::query query("localhost", port);
-+         tcp::resolver::iterator iterator = resolver.resolve(query);
-++        #endif
-+         tcp::socket socket(io_service);
-+ 
-+         boost::asio::connect(socket, iterator);
-+@@ -361,7 +365,7 @@ class test_deadline_timer
-+     : m_timer(m_io_service, boost::posix_time::seconds(seconds))
-+     {
-+         m_timer.async_wait(bind(&test_deadline_timer::expired, this, ::_1));
-+-        std::size_t (boost::asio::io_service::*run)() = &boost::asio::io_service::run;
-++        std::size_t (websocketpp::lib::asio::io_service::*run)() = &websocketpp::lib::asio::io_service::run;
-+         m_timer_thread = websocketpp::lib::thread(websocketpp::lib::bind(run, &m_io_service));
-+     }
-+     ~test_deadline_timer()
-+@@ -379,7 +383,7 @@ class test_deadline_timer
-+         BOOST_FAIL("Test timed out");
-+     }
-+ 
-+-    boost::asio::io_service m_io_service;
-++    websocketpp::lib::asio::io_service m_io_service;
-+     boost::asio::deadline_timer m_timer;
-+     websocketpp::lib::thread m_timer_thread;
-+ };
-+diff --git a/websocketpp/common/asio.hpp b/websocketpp/common/asio.hpp
-+index 3c8fa13e9..f301edc3d 100644
-+--- a/websocketpp/common/asio.hpp
-++++ b/websocketpp/common/asio.hpp
-+@@ -64,6 +64,9 @@
-+     
-+     #include <boost/asio.hpp>
-+     #include <boost/system/error_code.hpp>
-++    #if BOOST_VERSION >= 108700
-++        #define WEBSOCKETPP_ASIO_MODERN
-++    #endif
-+ #endif
-+ 
-+ namespace websocketpp {
-+@@ -93,6 +96,10 @@ namespace lib {
-+ #else
-+     namespace asio {
-+         using namespace boost::asio;
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++            // Preserve WebSocket++'s public io_service naming with modern Asio.
-++            typedef boost::asio::io_context io_service;
-++        #endif
-+         
-+         // See note above about boost <1.49 compatibility
-+         #if (BOOST_VERSION/100000) == 1 && ((BOOST_VERSION/100)%1000) > 48
-+@@ -134,6 +141,30 @@ namespace lib {
-+     } // namespace asio
-+ #endif
-+ 
-++namespace asio {
-++    #ifdef WEBSOCKETPP_ASIO_MODERN
-++        static const int default_listen_backlog = socket_base::max_listen_connections;
-++    #else
-++        static const int default_listen_backlog = socket_base::max_connections;
-++    #endif
-++
-++    inline bool timer_expired(steady_timer const & timer) {
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++            return timer.expiry() < steady_timer::clock_type::now();
-++        #else
-++            return is_neg(timer.expires_from_now());
-++        #endif
-++    }
-++
-++    template <typename Handler>
-++    void post(io_service & service, Handler handler) {
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++            boost::asio::post(service, handler);
-++        #else
-++            service.post(handler);
-++        #endif
-++    }
-++}
-+ 
-+ } // namespace lib
-+ } // namespace websocketpp
-+diff --git a/websocketpp/transport/asio/connection.hpp b/websocketpp/transport/asio/connection.hpp
-+index 57dda74a2..ebc8fa5b5 100644
-+--- a/websocketpp/transport/asio/connection.hpp
-++++ b/websocketpp/transport/asio/connection.hpp
-+@@ -573,7 +573,7 @@ class connection : public config::socket_type::socket_con_type {
-+         lib::error_code const & ec)
-+     {
-+         if (ec == transport::error::operation_aborted ||
-+-            (post_timer && lib::asio::is_neg(post_timer->expires_from_now())))
-++            (post_timer && lib::asio::timer_expired(*post_timer)))
-+         {
-+             m_alog->write(log::alevel::devel,"post_init cancelled");
-+             return;
-+@@ -679,7 +679,7 @@ class connection : public config::socket_type::socket_con_type {
-+         // Whatever aborted it will be issuing the callback so we are safe to
-+         // return
-+         if (ec == lib::asio::error::operation_aborted ||
-+-            lib::asio::is_neg(m_proxy_data->timer->expires_from_now()))
-++            lib::asio::timer_expired(*m_proxy_data->timer))
-+         {
-+             m_elog->write(log::elevel::devel,"write operation aborted");
-+             return;
-+@@ -751,7 +751,7 @@ class connection : public config::socket_type::socket_con_type {
-+         // Whatever aborted it will be issuing the callback so we are safe to
-+         // return
-+         if (ec == lib::asio::error::operation_aborted ||
-+-            lib::asio::is_neg(m_proxy_data->timer->expires_from_now()))
-++            lib::asio::timer_expired(*m_proxy_data->timer))
-+         {
-+             m_elog->write(log::elevel::devel,"read operation aborted");
-+             return;
-+@@ -1012,18 +1012,18 @@ class connection : public config::socket_type::socket_con_type {
-+      */
-+     lib::error_code interrupt(interrupt_handler handler) {
-+         if (config::enable_multithreading) {
-+-            m_io_service->post(m_strand->wrap(handler));
-++            lib::asio::post(*m_io_service, m_strand->wrap(handler));
-+         } else {
-+-            m_io_service->post(handler);
-++            lib::asio::post(*m_io_service, handler);
-+         }
-+         return lib::error_code();
-+     }
-+ 
-+     lib::error_code dispatch(dispatch_handler handler) {
-+         if (config::enable_multithreading) {
-+-            m_io_service->post(m_strand->wrap(handler));
-++            lib::asio::post(*m_io_service, m_strand->wrap(handler));
-+         } else {
-+-            m_io_service->post(handler);
-++            lib::asio::post(*m_io_service, handler);
-+         }
-+         return lib::error_code();
-+     }
-+@@ -1095,7 +1095,7 @@ class connection : public config::socket_type::socket_con_type {
-+         callback, lib::asio::error_code const & ec)
-+     {
-+         if (ec == lib::asio::error::operation_aborted ||
-+-            lib::asio::is_neg(shutdown_timer->expires_from_now()))
-++            lib::asio::timer_expired(*shutdown_timer))
-+         {
-+             m_alog->write(log::alevel::devel,"async_shutdown cancelled");
-+             return;
-+diff --git a/websocketpp/transport/asio/endpoint.hpp b/websocketpp/transport/asio/endpoint.hpp
-+index 94509adb3..9fb0fa4cb 100644
-+--- a/websocketpp/transport/asio/endpoint.hpp
-++++ b/websocketpp/transport/asio/endpoint.hpp
-+@@ -86,7 +86,12 @@ class endpoint : public config::socket_type {
-+     /// Type of timer handle
-+     typedef lib::shared_ptr<lib::asio::steady_timer> timer_ptr;
-+     /// Type of a shared pointer to an io_service work object
-+-    typedef lib::shared_ptr<lib::asio::io_service::work> work_ptr;
-++    #ifdef WEBSOCKETPP_ASIO_MODERN
-++    typedef lib::asio::executor_work_guard<lib::asio::io_service::executor_type> work_type;
-++    #else
-++    typedef lib::asio::io_service::work work_type;
-++    #endif
-++    typedef lib::shared_ptr<work_type> work_ptr;
-+ 
-+     /// Type of socket pre-bind handler
-+     typedef lib::function<lib::error_code(acceptor_ptr)> tcp_pre_bind_handler;
-+@@ -95,7 +100,7 @@ class endpoint : public config::socket_type {
-+     explicit endpoint()
-+       : m_io_service(NULL)
-+       , m_external_io_service(false)
-+-      , m_listen_backlog(lib::asio::socket_base::max_connections)
-++      , m_listen_backlog(lib::asio::default_listen_backlog)
-+       , m_reuse_addr(false)
-+       , m_state(UNINITIALIZED)
-+     {
-+@@ -135,7 +140,7 @@ class endpoint : public config::socket_type {
-+       , m_io_service(src.m_io_service)
-+       , m_external_io_service(src.m_external_io_service)
-+       , m_acceptor(src.m_acceptor)
-+-      , m_listen_backlog(lib::asio::socket_base::max_connections)
-++      , m_listen_backlog(lib::asio::default_listen_backlog)
-+       , m_reuse_addr(src.m_reuse_addr)
-+       , m_elog(src.m_elog)
-+       , m_alog(src.m_alog)
-+@@ -558,16 +563,25 @@ class endpoint : public config::socket_type {
-+     {
-+         using lib::asio::ip::tcp;
-+         tcp::resolver r(*m_io_service);
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++        tcp::resolver::results_type endpoints = r.resolve(host, service);
-++        if (endpoints.empty()) {
-++        #else
-+         tcp::resolver::query query(host, service);
-+         tcp::resolver::iterator endpoint_iterator = r.resolve(query);
-+         tcp::resolver::iterator end;
-+         if (endpoint_iterator == end) {
-++        #endif
-+             m_elog->write(log::elevel::library,
-+                 "asio::listen could not resolve the supplied host or service");
-+             ec = make_error_code(error::invalid_host_service);
-+             return;
-+         }
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++        listen(endpoints.begin()->endpoint(),ec);
-++        #else
-+         listen(*endpoint_iterator,ec);
-++        #endif
-+     }
-+ 
-+     /// Set up endpoint for listening on a host and service
-+@@ -666,7 +680,11 @@ class endpoint : public config::socket_type {
-+ 
-+     /// wraps the reset method of the internal io_service object
-+     void reset() {
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++        m_io_service->restart();
-++        #else
-+         m_io_service->reset();
-++        #endif
-+     }
-+ 
-+     /// wraps the stopped method of the internal io_service object
-+@@ -687,7 +705,11 @@ class endpoint : public config::socket_type {
-+      * @since 0.3.0
-+      */
-+     void start_perpetual() {
-+-        m_work.reset(new lib::asio::io_service::work(*m_io_service));
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++        m_work.reset(new work_type(m_io_service->get_executor()));
-++        #else
-++        m_work.reset(new work_type(*m_io_service));
-++        #endif
-+     }
-+ 
-+     /// Clears the endpoint's perpetual flag, allowing it to exit when empty
-+@@ -883,7 +905,9 @@ class endpoint : public config::socket_type {
-+             port = pu->get_port_str();
-+         }
-+ 
-++        #ifndef WEBSOCKETPP_ASIO_MODERN
-+         tcp::resolver::query query(host,port);
-++        #endif
-+ 
-+         if (m_alog->static_test(log::alevel::devel)) {
-+             m_alog->write(log::alevel::devel,
-+@@ -905,7 +929,11 @@ class endpoint : public config::socket_type {
-+ 
-+         if (config::enable_multithreading) {
-+             m_resolver->async_resolve(
-++                #ifdef WEBSOCKETPP_ASIO_MODERN
-++                host, port,
-++                #else
-+                 query,
-++                #endif
-+                 tcon->get_strand()->wrap(lib::bind(
-+                     &type::handle_resolve,
-+                     this,
-+@@ -918,7 +946,11 @@ class endpoint : public config::socket_type {
-+             );
-+         } else {
-+             m_resolver->async_resolve(
-++                #ifdef WEBSOCKETPP_ASIO_MODERN
-++                host, port,
-++                #else
-+                 query,
-++                #endif
-+                 lib::bind(
-+                     &type::handle_resolve,
-+                     this,
-+@@ -966,10 +998,14 @@ class endpoint : public config::socket_type {
-+ 
-+     void handle_resolve(transport_con_ptr tcon, timer_ptr dns_timer,
-+         connect_handler callback, lib::asio::error_code const & ec,
-++        #ifdef WEBSOCKETPP_ASIO_MODERN
-++        lib::asio::ip::tcp::resolver::results_type iterator)
-++        #else
-+         lib::asio::ip::tcp::resolver::iterator iterator)
-++        #endif
-+     {
-+         if (ec == lib::asio::error::operation_aborted ||
-+-            lib::asio::is_neg(dns_timer->expires_from_now()))
-++            lib::asio::timer_expired(*dns_timer))
-+         {
-+             m_alog->write(log::alevel::devel,"async_resolve cancelled");
-+             return;
-+@@ -987,8 +1023,13 @@ class endpoint : public config::socket_type {
-+             std::stringstream s;
-+             s << "Async DNS resolve successful. Results: ";
-+ 
-++            #ifdef WEBSOCKETPP_ASIO_MODERN
-++            lib::asio::ip::tcp::resolver::results_type::const_iterator it;
-++            for (it = iterator.begin(); it != iterator.end(); ++it) {
-++            #else
-+             lib::asio::ip::tcp::resolver::iterator it, end;
-+             for (it = iterator; it != end; ++it) {
-++            #endif
-+                 s << (*it).endpoint() << " ";
-+             }
-+ 
-+@@ -1077,7 +1118,7 @@ class endpoint : public config::socket_type {
-+         connect_handler callback, lib::asio::error_code const & ec)
-+     {
-+         if (ec == lib::asio::error::operation_aborted ||
-+-            lib::asio::is_neg(con_timer->expires_from_now()))
-++            lib::asio::timer_expired(*con_timer))
-+         {
-+             m_alog->write(log::alevel::devel,"async_connect cancelled");
-+             return;
--- 
-2.53.0
-
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+SGkgSmFubmUsCgpoYXZlIHlvdSBjb25zaWRlcmVkIHNpbXBseSBmb3JraW5nIHRoZSBwcm9qZWN0
+IGludG8geW91ciBwZXJzb25hbCBzcGFjZQphbmQgcmVkaXJlY3QgVVJMIHRvIGl0PwoKSSd2ZSBt
+YWRlIG1hbnkgdGltZXMsIGVzcGVjaWFsbHkgd2l0aCBleHRlcm5hbCB3aWZpIGFuZCBtYWxpIGRy
+aXZlcnMuCgpCZXN0IHJlZ2FyZHMKR2l1bGlvIEJlbmV0dGkKCk9uIDEyLzE5LzI2IDM6NTkgUE0s
+IEphbm5lIEhlaWtraW5lbiB3cm90ZToKPiBIaSBhbGwsCj4gCj4gSSB0cmllZCB0byBmaW5kIHdo
+ZXJlIHRoZSBvcmlnaW5hbCBBUk0gbWFpbnRhaW5lcnMgbm93IGFyZS4gTWF0dGhldyBEdSAKPiBQ
+dXkgc2VlbXMgdG8KPiB3b3JrIGluIGNvbXBhbnkgY2FsbGVkIEZpZWxkQUksIEkgd2FzIHRoaW5r
+aW5nIHRvIHNlbmQgaGltIGVtYWlsIGFib3V0IAo+IHBvc3NpYmlsaXR5IHRvCj4gZ2V0IHRoZSBv
+cmlnaW5hbCBwcm9qZWN0IGFjY2Vzc2libGUgYWdhaW4uCj4gCj4gSSBndWVzcyBJIGNvdWxkIGRv
+IGF0IGxlYXN0IHNpbXBsZSBtYWludGVuYW5jZSB0YXNrcywgYnV0IGZpeGluZyAKPiBwb3NzaWJs
+ZSBidWdzIGludm9sdmluZwo+IGhhbmQgd3JpdHRlbiBBUk0gYXNzZW1ibHkgY29kZSBtaWdodCBi
+ZSB0b28gdGltZS1jb25zdW1pbmcgYXQgdGhlIAo+IG1vbWVudC4gSGVyZSdzCj4gb25lIGV4YW1w
+bGUgb2YgYSBidWcgZml4aW5nIG9mIHdoaWNoIHdvdWxkIGJlIGEgc2ltcGxlIHRhc2s6Cj4gCj4g
+aHR0cHM6Ly9naXRodWIuY29tL3Byb2plY3ROZTEwL05lMTAvaXNzdWVzLzE5NCA8aHR0cHM6Ly9n
+aXRodWIuY29tLyAKPiBwcm9qZWN0TmUxMC9OZTEwL2lzc3Vlcy8xOTQ+Cj4gCj4gQlIsCj4gCj4g
+SmFubmUgSGVpa2tpbmVuCj4gCj4gT24gU2F0LCBEZWMgMTksIDIwMjYgYXQgNDoyM+KAr1BNIEdp
+dWxpbyBCZW5ldHRpIAo+IDxnaXVsaW8uYmVuZXR0aUBiZW5ldHRpZW5naW5lZXJpbmcuY29tIAo+
+IDxtYWlsdG86Z2l1bGlvLmJlbmV0dGlAYmVuZXR0aWVuZ2luZWVyaW5nLmNvbT4+IHdyb3RlOgo+
+IAo+ICAgICBIaSBKYW5uZSwKPiAKPiAgICAgK0NjIGFsbCBtYWludGFpbmVycyhJIGhvcGUpIGFu
+ZCBCdWlsZHJvb3QgTUwgdG9vLgo+IAo+ICAgICBJIGFkZCBvdGhlciAyIGNlbnRzIG1vcmU6IGhh
+dmUgeW91IGNvbnNpZGVyZWQgdG8gdGFrZSBvdmVyIHRoZSBuZTEwCj4gICAgIHByb2plY3QgYW5k
+IG1haW50YWluIGl0Pwo+IAo+ICAgICBUaGF0IHdheSBtYXliZSBtYWludGFpbmVycyBjb3VsZCBj
+b25zaWRlciB0byByZS1hZGQgcGFja2FnZS4KPiAgICAgSnVzdCBhbiBpZGVhIGFuZCB0aGlzIGlz
+IHdoYXQgSSBzZWUgb3V0c2lkZSB0aGVyZS4KPiAKPiAgICAgR2l1bGlvIEJlbmV0dGkKPiAKPj4g
+ICAgIElsIGdpb3JubyAxOSBkaWMgMjAyNiwgYWxsZSBvcmUgMTQ6NTgsIEphbm5lIEhlaWtraW5l
+bgo+PiAgICAgPGphbm5lLm0uaGVpa2tpbmVuQGdtYWlsLmNvbSA8bWFpbHRvOmphbm5lLm0uaGVp
+a2tpbmVuQGdtYWlsLmNvbT4+Cj4+ICAgICBoYSBzY3JpdHRvOgo+Pgo+PiAgICAg77u/Cj4+ICAg
+ICBIaSBhbGwsCj4+Cj4+ICAgICBJIG1hZGUgc2ltcGxlIHRlc3QgcHJvZ3JhbXMgd2hpY2ggdXNl
+ZCBuZTEwIGFuZCBmZnR3M2YgdG8gY29tcHV0ZQo+PiAgICAgY29tcGxleCAxSyAzMiBiaXQgZmxv
+YXQKPj4gICAgIEZGVCB3aXRoIGJvdGggbGlicmFyaWVzLiBTcGVlZHVwIG9mIG5lMTAgb3ZlciBm
+ZnR3M2Ygd2FzIGFib3V0Cj4+ICAgICAyLjY1IHdpdGggbXkgWllOUS03MDIwCj4+ICAgICBiYXNl
+ZCBTRFIgYm9hcmQuCj4+Cj4+ICAgICBOb3Qgb25seSBpcyBuZTEwIGZhc3RlciB0aGFuIGZmdHcz
+ZiwgYnV0IGl0J3MgYWxzbyBmcmVlLgo+PiAgICAgQ29tbWVyY2lhbCBsaWNlbnNlIGZvciBGRlRX
+MyBpcwo+PiAgICAgJDEyIDUwMC4gVGhvdWdoIG5lMTAgaXMgbGltaXRlZCB0byAzMiBiaXQgZmxv
+YXRzLCB3aGljaCBpcyB1c3VhbGx5Cj4+ICAgICBub3QgYSBwcm9ibGVtLiBuZTEwCj4+ICAgICBh
+bHNvIGhhcyAxNiBiaXQgYW5kIDMyIGJpdCBmaXhlZCBwb2ludHMgcm91dGluZXMgd2hpY2ggRkZU
+VzMgZG9lcwo+PiAgICAgbm90IGhhdmUuCj4+Cj4+ICAgICBCUiwKPj4KPj4gICAgIEphbm5lIEhl
+aWtraW5lbgo+Pgo+PiAgICAgT24gU2F0LCBEZWMgMTksIDIwMjYgYXQgMTI6MzbigK9QTSBKYW5u
+ZSBIZWlra2luZW4KPj4gICAgIDxqYW5uZS5tLmhlaWtraW5lbkBnbWFpbC5jb20gPG1haWx0bzpq
+YW5uZS5tLmhlaWtraW5lbkBnbWFpbC5jb20+Pgo+PiAgICAgd3JvdGU6Cj4+Cj4+ICAgICAgICAg
+SGkgR2l1bGlvIGFuZCBvdGhlcnMsCj4+Cj4+ICAgICAgICAgQWxsIHRob3NlIGJ1aWxkIGZhaWx1
+cmVzIGxvb2sgbGlrZSB0aGUgQ01ha2UgNC54IHRoaW5nIEkgaGFkCj4+ICAgICAgICAgcmVwb3J0
+ZWQgZGF5IGJlZm9yZSBuZTEwIHdhcwo+PiAgICAgICAgIHJlbW92ZWQ6Cj4+Cj4+ICAgICAgICAg
+aHR0cHM6Ly9naXRsYWIuY29tL2J1aWxkcm9vdC5vcmcvYnVpbGRyb290Ly0vd29ya19pdGVtcy8y
+MDIKPj4gICAgICAgICA8aHR0cHM6Ly9naXRsYWIuY29tL2J1aWxkcm9vdC5vcmcvYnVpbGRyb290
+Ly0vd29ya19pdGVtcy8yMDI+Cj4+Cj4+ICAgICAgICAgQlIsCj4+Cj4+ICAgICAgICAgSmFubmUg
+SGVpa2tpbmVuCj4+Cj4+ICAgICAgICAgT24gU2F0LCBEZWMgMTksIDIwMjYgYXQgMTI6MDfigK9Q
+TSBHaXVsaW8gQmVuZXR0aQo+PiAgICAgICAgIDxnaXVsaW8uYmVuZXR0aUBiZW5ldHRpZW5naW5l
+ZXJpbmcuY29tCj4+ICAgICAgICAgPG1haWx0bzpnaXVsaW8uYmVuZXR0aUBiZW5ldHRpZW5naW5l
+ZXJpbmcuY29tPj4gd3JvdGU6Cj4+Cj4+ICAgICAgICAgICAgIEhpIEphbm5lLAo+Pgo+PiAgICAg
+ICAgICAgICBtYXliZSBJJ3ZlIG1pc3NlZCBzb21ldGhpbmcgYXJvdW5kLCBidXQgSSB0aGluayB5
+b3UgY2FuCj4+ICAgICAgICAgICAgIGZpeCBhdXRvYnVpbGRlcgo+PiAgICAgICAgICAgICBmYWls
+dXJlc1sxXSBhbmQgc28gcGFja2FnZSBjb3VsZCByZW1haW4uIFRoZSByZWFzb24gc3RhdGVkCj4+
+ICAgICAgICAgICAgIGluIEJlcm5kCj4+ICAgICAgICAgICAgIHBhdGNoWzJdIGlzOgo+Pgo+PiAg
+ICAgICAgICAgICBUaGlzIHVubWFpbnRhaW5lZCBwYWNrYWdlIGlzIHJlbW92ZWQgYmFzZWQgb24g
+RmlvbmEncwo+PiAgICAgICAgICAgICBhbmFseXNpczoKPj4KPj4gICAgICAgICAgICAgIkNvbnNp
+ZGVyaW5nIHRoZSBsYXN0IHVwc3RyZWFtIGNvbW1pdCB3YXMgMjAxOCwgbGFzdAo+PiAgICAgICAg
+ICAgICB1cHN0cmVhbSByZWxlYXNlCj4+ICAgICAgICAgICAgIMKgIDIwMTUsIGFuZCBpdCdzIGEg
+bGlicmFyeSBubyBvdGhlciBwYWNrYWdlcyBkZXBlbmQgb24sCj4+ICAgICAgICAgICAgIEknbSBp
+bmNsaW5lZCB0bwo+PiAgICAgICAgICAgICDCoCBzYXk6IEp1c3QgcmVtb3ZlIGl0IGluc3RlYWQg
+b2Ygd29ycnlpbmcgYWJvdXQgcGF0Y2hlcyEiCj4+Cj4+ICAgICAgICAgICAgIEl0IGlzIHVubWFu
+dGFpbmVkIGFuZCBzbyBpdCBwcm9kdWNlcyB0aG9zZSBidWlsZAo+PiAgICAgICAgICAgICBmYWls
+dXJlc1sxXSwgc28gb25jZQo+PiAgICAgICAgICAgICB5b3UgZml4IHRoZW0gcGFja2FnZSBzaG91
+bGQgYmUgb2sgdG8gc3RheS4KPj4KPj4gICAgICAgICAgICAgWzFdOiBodHRwczovL2F1dG9idWls
+ZC5idWlsZHJvb3QubmV0L2luZGV4LnBocD8KPj4gICAgICAgICAgICAgcmVhc29uPW5lMTAtJTI1
+IDxodHRwczovL2F1dG9idWlsZC5idWlsZHJvb3QubmV0Lwo+PiAgICAgICAgICAgICBpbmRleC5w
+aHA/cmVhc29uPW5lMTAtJTI1Pgo+PiAgICAgICAgICAgICBbMl06Cj4+ICAgICAgICAgICAgIGh0
+dHBzOi8vbG9yZS5rZXJuZWwub3JnL2J1aWxkcm9vdC8yMDI2MTIxMzEwNDU0Ny43MTE0MS0xLQo+
+PiAgICAgICAgICAgICBiZXJuZEBrdWhscy5uZXQvIDxodHRwczovL2xvcmUua2VybmVsLm9yZy8K
+Pj4gICAgICAgICAgICAgYnVpbGRyb290LzIwMjYxMjEzMTA0NTQ3LjcxMTQxLTEtYmVybmRAa3Vo
+bHMubmV0Lz4KPj4KPj4gICAgICAgICAgICAgQmVzdCByZWdhcmRzCj4+ICAgICAgICAgICAgIEdp
+dWxpbyBCZW5ldHRpCj4+Cj4+ICAgICAgICAgICAgIE9uIDEyLzE5LzI2IDg6NDYgQU0sIEphbm5l
+IEhlaWtraW5lbiB3cm90ZToKPj4gICAgICAgICAgICAgPiBIaSwKPj4gICAgICAgICAgICAgPgo+
+PiAgICAgICAgICAgICA+IEknbSBmb3J3YXJkaW5nIHRoaXMgdG8geW91IHRocmVlIGJlY2F1c2Ug
+eW91IHdlcmUKPj4gICAgICAgICAgICAgaW52b2x2ZWQgaW4gbWFpbGluZwo+PiAgICAgICAgICAg
+ICA+IGxpc3QgZGlzY3Vzc2lvbgo+PiAgICAgICAgICAgICA+IGFib3V0IHRoaXMuCj4+ICAgICAg
+ICAgICAgID4KPj4gICAgICAgICAgICAgPiBCUiwKPj4gICAgICAgICAgICAgPgo+PiAgICAgICAg
+ICAgICA+IEphbm5lIEhlaWtraW5lbgo+PiAgICAgICAgICAgICA+Cj4+ICAgICAgICAgICAgID4g
+LS0tLS0tLS0tLSBGb3J3YXJkZWQgbWVzc2FnZSAtLS0tLS0tLS0KPj4gICAgICAgICAgICAgPiBG
+cm9tOiAqSmFubmUgSGVpa2tpbmVuKiA8amFubmUubS5oZWlra2luZW5AZ21haWwuY29tCj4+ICAg
+ICAgICAgICAgIDxtYWlsdG86amFubmUubS5oZWlra2luZW5AZ21haWwuY29tPgo+PiAgICAgICAg
+ICAgICA+IDxtYWlsdG86amFubmUubS5oZWlra2luZW5AZ21haWwuY29tCj4+ICAgICAgICAgICAg
+IDxtYWlsdG86amFubmUubS5oZWlra2luZW5AZ21haWwuY29tPj4+Cj4+ICAgICAgICAgICAgID4g
+RGF0ZTogRnJpLCBEZWMgMTgsIDIwMjYgYXQgNTozOOKAr1BNCj4+ICAgICAgICAgICAgID4gU3Vi
+amVjdDogUmVtb3ZpbmcgbmUxMCBmcm9tIEJ1aWxkcm9vdAo+PiAgICAgICAgICAgICA+IFRvOiA8
+YnVpbGRyb290QGJ1aWxkcm9vdC5vcmcKPj4gICAgICAgICAgICAgPG1haWx0bzpidWlsZHJvb3RA
+YnVpbGRyb290Lm9yZz4KPj4gICAgICAgICAgICAgPG1haWx0bzpidWlsZHJvb3RAYnVpbGRyb290
+Lm9yZwo+PiAgICAgICAgICAgICA8bWFpbHRvOmJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnPj4+Cj4+
+ICAgICAgICAgICAgID4gQ2M6IDx0aG9tYXMucGV0YXp6b25pQGJvb3RsaW4uY29tCj4+ICAgICAg
+ICAgICAgIDxtYWlsdG86dGhvbWFzLnBldGF6em9uaUBib290bGluLmNvbT4KPj4gICAgICAgICAg
+ICAgPiA8bWFpbHRvOnRob21hcy5wZXRhenpvbmlAYm9vdGxpbi5jb20KPj4gICAgICAgICAgICAg
+PG1haWx0bzp0aG9tYXMucGV0YXp6b25pQGJvb3RsaW4uY29tPj4+LCA8YmVybmRAa3VobHMubmV0
+Cj4+ICAgICAgICAgICAgIDxtYWlsdG86YmVybmRAa3VobHMubmV0Pgo+PiAgICAgICAgICAgICA+
+IDxtYWlsdG86YmVybmRAa3VobHMubmV0IDxtYWlsdG86YmVybmRAa3VobHMubmV0Pj4+Cj4+ICAg
+ICAgICAgICAgID4KPj4gICAgICAgICAgICAgPgo+PiAgICAgICAgICAgICA+IEhpLAo+PiAgICAg
+ICAgICAgICA+Cj4+ICAgICAgICAgICAgID4gVG8gbWUgaXQgbG9va3MgbGlrZSByZW1vdmluZyBu
+ZTEwIG1pZ2h0IGhhdmUgYmVlbiBhIG1pc3Rha2UuCj4+ICAgICAgICAgICAgID4KPj4gICAgICAg
+ICAgICAgPiBodHRwczovL2dpdGxhYi5jb20vYnVpbGRyb290Lm9yZy9idWlsZHJvb3QvLS8KPj4g
+ICAgICAgICAgICAgd29ya19pdGVtcy8yMDMgPGh0dHBzOi8vZ2l0bGFiLmNvbS9idWlsZHJvb3Qu
+b3JnLwo+PiAgICAgICAgICAgICBidWlsZHJvb3QvLS93b3JrX2l0ZW1zLzIwMz4gPGh0dHBzOi8v
+Cj4+ICAgICAgICAgICAgID4gZ2l0bGFiLmNvbS9idWlsZHJvb3Qub3JnL2J1aWxkcm9vdC8tL3dv
+cmtfaXRlbXMvMjAzCj4+ICAgICAgICAgICAgIDxodHRwOi8vZ2l0bGFiLmNvbS9idWlsZHJvb3Qu
+b3JnL2J1aWxkcm9vdC8tL3dvcmtfaXRlbXMvMjAzPj4KPj4gICAgICAgICAgICAgPgo+PiAgICAg
+ICAgICAgICA+IElmIGl0IGNvbnRhaW5zIGhhbmQgb3B0aW1pemVkIHJvdXRpbmVzIHdoaWNoIHdv
+cmssIGl0Cj4+ICAgICAgICAgICAgIGRvZXNuJ3QgcmVhbGx5Cj4+ICAgICAgICAgICAgID4gbmVl
+ZCBhbnkgbWFpbnRlbmFuY2UKPj4gICAgICAgICAgICAgPiB0byBiZSB1c2VmdWwuCj4+ICAgICAg
+ICAgICAgID4KPj4gICAgICAgICAgICAgPiBCUiwKPj4gICAgICAgICAgICAgPgo+PiAgICAgICAg
+ICAgICA+IEphbm5lIEhlaWtraW5lbgo+PgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX18KYnVpbGRyb290IG1haWxpbmcgbGlzdApidWlsZHJvb3RAYnVpbGRy
+b290Lm9yZwpodHRwczovL2xpc3RzLmJ1aWxkcm9vdC5vcmcvbWFpbG1hbi9saXN0aW5mby9idWls
+ZHJvb3QK
