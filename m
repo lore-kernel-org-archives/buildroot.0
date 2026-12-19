@@ -2,113 +2,88 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F51C606A32F
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 12:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04716606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 13:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WbjtEaIY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=bSN9OlFb
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IXA2phCR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 054F841026;
-	Sat, 19 Dec 2026 12:41:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C981840B43;
+	Sat, 19 Dec 2026 13:44:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id opIvXdRTYK2h; Sat, 19 Dec 2026 12:41:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DE1E740FC7
+ id t5UhkcSf5UvG; Sat, 19 Dec 2026 13:44:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C908540BE9
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797684097;
-	b=jTBFShGFwQnxMqeFluSCZtLTO9Wy9edmfQpy+VPJ72SQwqVW+ES5THgryqwTE/s/uBI+
-	 WZDGkJ4gTezC07aw7U7fmiiH9fpDurTZYexgqHukU0Jx6EDKNlbmrucZ5MBjTnsVwFysF
-	 DrCeDAPk6fBD0Roy8UaNbf5rymxAVH+Fp1MWbBHXtOJulbQlWtUA/MOUg1okMd6coapUy
-	 g9dEEzc6SHBf2g5HQQg8KKsQcabspwOt+VT9UbCz8kSa2kDw6d22MEOJCvTjFPaaZBX3A
-	 7M2ntiK2606ZMUv2CaToQcbNwdXd3moAqNRX2S0wiI3MLxl1NN+w6xoCM057SYyQiPw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797687848;
+	b=ksjl/gMaxZxIG/U//sSTiidkKu5SJCsBfFPJBtVg7lnpwMMl3H2kAazGgm7pHX6P72IN
+	 DwpqPVQ2hq9/Vn8paqXBzLjWcsf+Kpj0cDyd3Jh0rrsHsf1yx5dmpw7ERAYRQ1joTqLOx
+	 Ftzl7xzCceIzR9Oj4IwFmXQKiu9HS1kquWyusJePjjNepWKQGRVWWMOgrYzCWx/G7lS6a
+	 +L3p8FoOwIdxl+80IR+vt4CdqpJhdX+tcndoVAQ4eh0SORtfM6HPuJe1b40yhjcr1AQYY
+	 PBXn83rNfbJab8apXnzkkU8RZ6oelPqSrxfGkZdVCTZzaFvhlkHUxXZUo5yBLlSKBJg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797684097;
+	c=relaxed/relaxed; t=1797687848;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
+	 Cc:Date:Message-ID:X-Mailer:MIME-Version:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=9T3OToRQFZIVd6MlUzRvoqjitAx5z3iPr6fa9/csqio=;
-	b=GMGuC7HxIWYwtB8Us3u+luDiahU5T9y/9ui7mKO8S3Ian45/ag6O8bviseUmckkcJYEG
-	 sGhtfG4MeWb0nOM3PXCQPLElT2Blv48f9LMX4O0yC1o3e8Ml6uyE5Junz5JjG33WChW5r
-	 1LHWrK7/+/7QzvfwPVdEN90zoTwbG02gsp9nuQ4n/jB5QLzsm1fWT4TtcIaCWjbOTYdnh
-	 fCZDKNy9BZGae9w1KetbPTzcxoox3jrQ3mwhAsp3bbwYjLP4axjxglbViSTaTV/LBhe+q
-	 u7XL1Z8gdPQ/J05OPenyjTgwF2eGjqnKnxOzTUhqyrIGSno3FGUgPTua6T81t5VexAw==
+	bh=eqR7JeUCT9xfiXnWtpUK00ta0QvZo5XAiqYF9TQuhDQ=;
+	b=Kxg57Jpq33fNxKx/4DhEeV2FzMa+mvderutKLHxFLAOxj+LIjR+uQEu58nWVy5aI6AXU
+	 8K2mffTM+cFRnVz5POxhVCy59A858SfI8H4IpWK22Ky8vpd/IHKsW8YbXJla7S1f/e+EC
+	 OvwCsjw4uYE7Qeuk8yKoGxUQfN/s1yRXGa4vYwPgWshqWbuHufZkUs4UY8J/zEb0uBGZo
+	 JScVv1ffi9AHTH59Sb/dmBQYsFYg3UCUhlqWzPbH62AaHu0Y4duOZoXB9FCeKrubjcsjm
+	 s4otK9yFI2cPtBlO/Kfe2HkYXtJoV8DV7g/OFRR+buVS+xj2Zb9FFfF1eFveyNJprow==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797684097;
-	bh=9T3OToRQFZIVd6MlUzRvoqjitAx5z3iPr6fa9/csqio=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=WbjtEaIY7e7PEXspB7YQE7xG2VSn8jjhJWvYlCQluaVRqlpeMyKXZv6CQOlbPhvEM
-	 4InLeMRzQeYEGskZX+tpe0SXQTaJnuRd6BChn6eLtaLRComcPFu5/Yz1dcjvfutcEV
-	 0zL73lircBI2Q8dBtNpRy4CDpxto/sNr6t4CcETP+mIz9fVq39llce/xq4Lr/h5IFl
-	 gfI4wfl3n0Nx69CA+IOASEaoU5wPsFR3BNzUZxfSZO/ziOHMV9StbqGwokui+lUlNe
-	 8ESqfyCmrOuyLqWXKEH2b3WIMRtRYXiplnfh3EpRWz/A80yDb+FAVbCPGhuC0j2z1E
-	 qeK7DZH9XFxOw==
+	s=default; t=1797687848;
+	bh=eqR7JeUCT9xfiXnWtpUK00ta0QvZo5XAiqYF9TQuhDQ=;
+	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
+	b=IXA2phCR/vNqRQT52a2SjxtYAwD/SF6PHRiCV8L7qmCSVVDI+hx/UhaqYEi/HMrN9
+	 W2uahL3lc1qSJ6zedz5dLwiA/pYVDcWyi4R06KrzUfAX5XxUq1HblKAG/H9oFGJXyT
+	 a42P/AYk/zHUgGJLGlCaLSEl5WUKqqyRiCWH5dL6uNuEP0xtHoXpNPn9sHhoVVrAYd
+	 4BCUvGTuT5Nuu6FpOlNZthcjUTXAYXi7z4tinNU7wFdQV1dKcATeCRoyxSHDk4XHHx
+	 t7Tl5Nd67sqpAPrzA618eVTx8GgPLYMsE9Y1VdiH9WFxtE7shAb0Y1pWFB78iwGfuW
+	 UGrfUsuuPyqrQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DE1E740FC7;
-	Sat, 19 Dec 2026 12:41:36 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 09639F3
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 12:41:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C908540BE9;
+	Sat, 19 Dec 2026 13:44:08 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id AE4D31A6
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 13:44:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id EF021822C7
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 12:41:29 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id A028F40C2A
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 13:44:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fbTsUVOh2q79 for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 12:41:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CA47E82204
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.117
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.117;
- helo=smtpcmd03117.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=bSN9OlFb
-Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
- by smtp1.osuosl.org (Postfix) with ESMTPS id CA47E82204
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 12:41:25 +0000 (UTC)
-Received: from localhost.localdomain ([87.2.175.133])
- by Aruba SMTP with ESMTPSA
- id etkYxtryXW4WdetkZxNSpF; Sat, 19 Dec 2026 13:41:23 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797684083; bh=nTtK6kJKeI+SKd5rkDER1X4UovOyVGRCzVRP7sclp7U=;
- h=From:To:Subject:Date:MIME-Version;
- b=bSN9OlFbFoinyvjr8yrLH9GThDwfBFP9EqZOKx3THkSa2C4VPmP/nlr1NnC+KaM1P
- 5zk2XUdXLYhmO7aAneHe0ciXPO2Yk2WlglvWfG1lPZWrXcswwKToikxHGSjwKc8cOj
- oQU8zoCpvqB56IgpRnQiLJYJEudVwLdHXjElXvrCMDwqOy3qJYM3LZ2nJ/zQD/vf9w
- VigTNvBLZ3YB653WhGbTpL8npJEulrqfxWFX8wjmAuzVhHNQHtQCUx8Ym3c7+3stlw
- Gt285qfhdjqa72wc1dwIXWJb//i/nT3lzD7Ynixey6R4qwvYXjXaCGEsnO6FLuj60H
- GCruVLVfbk7pw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id R6-ute8BDsP8 for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 13:44:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 266FB40B43
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::14;
+ helo=smtp5-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [IPv6:2a01:e0c:1:1599::14])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 266FB40B43
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 13:44:03 +0000 (UTC)
+Received: from home.juju.sh (unknown
+ [IPv6:2a01:e0a:1065:2100:52d9:65fe:2df3:c492])
+ (Authenticated sender: ju.o@free.fr)
+ by smtp5-g21.free.fr (Postfix) with ESMTPSA id 7795F60134;
+ Sat, 19 Dec 2026 14:43:59 +0100 (CET)
 To: buildroot@buildroot.org
-Cc: Jorik Devreese <jorik.devreese@barco.com>,
- Thomas Devoogdt <thomas@devoogdt.com>
-Date: Sat, 19 Dec 2026 13:41:18 +0100
-Message-ID: <31158a13c80d7a316aba26caad3722ab4bd69da8.1797684039.git.giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797684039.git.giulio.benetti@benettiengineering.com>
-References: <cover.1797684039.git.giulio.benetti@benettiengineering.com>
+Cc: Julien Olivain <ju.o@free.fr>
+Date: Sat, 19 Dec 2026 14:43:48 +0100
+Message-ID: <20261219134348.2584851-1-ju.o@free.fr>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfBR1scd6t7pOJRj50MejnjVZOnj6FRw4dR0+X98BF7GLvyatz+FImK4H/FmPl5BbLRLBQjw0GC14HdtPupUtJNs+gsq+tlv6unPG5UeB2XC3wY6DGWGr
- rNfg85F2ams/mtRNPG2oPv91JvYc8HZ6zKH982lUl+41MXU7jy1e5S5ZwNfi8SSR0zGkYMmg+EzmHgECcAd1uPnkiz1ShZRSr5b8f6yJ7rgOxU1YU6A43Ge/
- /VWCsg56qEDPt4S589pY7V50pC3n8S6spGCe7XWcZnhDOc0G0kqfM9ufq1FXMSsj
-Subject: [Buildroot] [PATCH v2 2/4] package/sema-linux: fix build on 32-bit
- architectures
+Subject: [Buildroot] [PATCH 1/1] package/kvmtool: bump to git version
+ 9d878d91b3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,118 +93,110 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Julien Olivain via buildroot <buildroot@buildroot.org>
+Reply-To: Julien Olivain <ju.o@free.fr>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver divides 64-bit values with the / operator, which needs a
-libgcc helper that the kernel doesn't provide:
+For the commit log, see:
+https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git/log/?id=9d878d91b34fd091339ef2b3f5166ead6dd93593
 
-ERROR: modpost: "__udivdi3" [driver/adl-bmc-vm.ko] undefined!
+This commit also removes the package patch, which is no longer needed
+with upstream commit:
+https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git/commit/?id=6aeffc7ad7adeee2f2a25fd862ae0c7c199d4f89
+"include: linux/types.h: Add 128-bit integer types".
 
-Add a patch to use div_u64() instead.
-
-Fixes:
-https://autobuild.buildroot.org/results/ea8/ea858b27ffec491c8798ab5768795595af77d983/
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Signed-off-by: Julien Olivain <ju.o@free.fr>
 ---
-Changes v1 -> v2:
-- no changes
+Patch tested in:
+https://gitlab.com/jolivain/buildroot/-/jobs/19145849047
+---
+ ...-types.h-add-__s128-and-__u128-types.patch | 43 -------------------
+ package/kvmtool/kvmtool.hash                  |  2 +-
+ package/kvmtool/kvmtool.mk                    |  2 +-
+ 3 files changed, 2 insertions(+), 45 deletions(-)
+ delete mode 100644 package/kvmtool/0001-include-linux-types.h-add-__s128-and-__u128-types.patch
 
- ...use-div_u64-for-the-64-bit-divisions.patch | 74 +++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 package/sema-linux/0002-driver-use-div_u64-for-the-64-bit-divisions.patch
-
-diff --git a/package/sema-linux/0002-driver-use-div_u64-for-the-64-bit-divisions.patch b/package/sema-linux/0002-driver-use-div_u64-for-the-64-bit-divisions.patch
-new file mode 100644
-index 0000000000..bf4e433b7a
---- /dev/null
-+++ b/package/sema-linux/0002-driver-use-div_u64-for-the-64-bit-divisions.patch
-@@ -0,0 +1,74 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Sat, 19 Dec 2026 00:17:32 +0100
-+Subject: [PATCH] driver: use div_u64() for the 64-bit divisions
-+
-+On 32-bit architectures the kernel doesn't provide the libgcc helpers
-+for 64-bit divisions, so the build fails:
-+
-+  ERROR: modpost: "__udivdi3" [driver/adl-bmc-boardinfo.ko] undefined!
-+  ERROR: modpost: "__udivdi3" [driver/adl-bmc-vm.ko] undefined!
-+
-+Use div_u64() instead.
-+
-+Upstream: not submitted yet
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ driver/adl-bmc-boardinfo.c | 3 ++-
-+ driver/adl-bmc-vm.c        | 5 +++--
-+ 2 files changed, 5 insertions(+), 3 deletions(-)
-+
-+diff --git a/driver/adl-bmc-boardinfo.c b/driver/adl-bmc-boardinfo.c
-+index e988a46..0313e27 100755
-+--- a/driver/adl-bmc-boardinfo.c
-++++ b/driver/adl-bmc-boardinfo.c
-+@@ -1,6 +1,7 @@
-+ /* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
-+ #include <linux/module.h>
-+ #include <linux/kernel.h>
-++#include <linux/math64.h>
-+ #include <linux/init.h>
-+ #include <linux/platform_device.h>
-+ #include <linux/fs.h>
-+@@ -259,7 +260,7 @@ static int get_voltage_value_bmc(unsigned char ch, int *pValue)
-+ 	gain = (buff_gain[ch * 2] << 8) | buff_gain[(ch * 2) + 1];
-+ 	vol_val_fl = 3223 * gain;
-+ 	vol_val = vol_val_fl * (buff[0] << 8 | buff[1]);
-+-	vol_val = vol_val / 1000000;
-++	vol_val = div_u64(vol_val, 1000000);
-+ 	*pValue = vol_val;
-+ 
-+ 	return 0;
-+diff --git a/driver/adl-bmc-vm.c b/driver/adl-bmc-vm.c
-+index 18d0c01..3532990 100755
-+--- a/driver/adl-bmc-vm.c
-++++ b/driver/adl-bmc-vm.c
-+@@ -10,6 +10,7 @@
-+ #include <linux/regulator/machine.h>
-+ #include <linux/module.h>
-+ #include <linux/kernel.h>
-++#include <linux/math64.h>
-+ #include <linux/slab.h>
-+ #include <linux/cdev.h>
-+ #include <linux/version.h>
-+@@ -124,7 +125,7 @@ static int adl_bmc_vm_get_voltage(struct data *vm)
-+         	gain = (buff_gain[vm->id * 2] << 8) | buff_gain[(vm->id * 2) + 1];
-+         	vol_val_fl = 3223 * gain;
-+         	vol_val = vol_val_fl * (buff_hm[0] << 8 | buff_hm[1]);
-+-        	vol_val = vol_val / 1000000;
-++        	vol_val = div_u64(vol_val, 1000000);
-+         	vm->volt=vol_val;
-+ 		strcpy(vm->volt_desc,bmc_volt_desc[vm->id]);
-+ 	}
-+@@ -246,7 +247,7 @@ static ssize_t sysfs_show_voltage_log(struct kobject *kobj, struct kobj_attribut
-+         gain = (buff_gain[voltagenum * 2] << 8) | buff_gain[(voltagenum * 2) + 1];
-+ 	vol_val_fl = 3223 * gain;
-+         vol_val = vol_val_fl * (buff_hm[0] << 8 | buff_hm[1]);
-+-        vol_val = vol_val / 1000000;
-++        vol_val = div_u64(vol_val, 1000000);
-+ 
-+         return sprintf(buf,"%llu\n", vol_val);
-+ }
-+-- 
-+2.47.3
-+
+diff --git a/package/kvmtool/0001-include-linux-types.h-add-__s128-and-__u128-types.patch b/package/kvmtool/0001-include-linux-types.h-add-__s128-and-__u128-types.patch
+deleted file mode 100644
+index 85021eb570..0000000000
+--- a/package/kvmtool/0001-include-linux-types.h-add-__s128-and-__u128-types.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-From 3dbb804b934a58ed38e83025c963e97db58d8ebf Mon Sep 17 00:00:00 2001
+-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+-Date: Tue, 24 Nov 2026 17:09:57 +0100
+-Subject: [PATCH] include/linux/types.h: add __s128 and __u128 types
+-
+-kvmtool's include/linux/types.h shadows the kernel UAPI <linux/types.h>,
+-so the __s128/__u128 types it provides are missing. Starting with Linux
+-7.x headers, arm64 <asm/sigcontext.h> and <asm/ptrace.h> use __u128
+-instead of __uint128_t, so building kvmtool against them, where
+-<signal.h> pulls <asm/sigcontext.h> in, fails with:
+-
+-.../sysroot/usr/include/asm/sigcontext.h:81:9: error: unknown type name '__u128'; did you mean '__u32'?
+-   81 |         __u128 vregs[32];
+-      |         ^~~~~~
+-
+-So let's add the __s128 and __u128 types the same way the kernel UAPI
+-<linux/types.h> does.
+-
+-Upstream: https://lore.kernel.org/kvm/20261124163248.782815-1-giulio.benetti@benettiengineering.com/
+-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+----
+- include/linux/types.h | 5 +++++
+- 1 file changed, 5 insertions(+)
+-
+-diff --git a/include/linux/types.h b/include/linux/types.h
+-index 5e20f10..039174c 100644
+---- a/include/linux/types.h
+-+++ b/include/linux/types.h
+-@@ -17,6 +17,11 @@ typedef __s16 s16;
+- typedef __u8  u8;
+- typedef __s8  s8;
+- 
+-+#ifdef __SIZEOF_INT128__
+-+typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
+-+typedef unsigned __int128 __u128 __attribute__((aligned(16)));
+-+#endif
+-+
+- #ifdef __CHECKER__
+- #define __bitwise__ __attribute__((bitwise))
+- #else
+--- 
+-2.47.3
+-
+diff --git a/package/kvmtool/kvmtool.hash b/package/kvmtool/kvmtool.hash
+index 6a4219372f..c848e8ff8f 100644
+--- a/package/kvmtool/kvmtool.hash
++++ b/package/kvmtool/kvmtool.hash
+@@ -1,3 +1,3 @@
+ # Locally computed
+-sha256  655f7691fc80416161b1d832575abfcd1223fbefa2900653ed5ddaab3ee738ec  kvmtool-7ad32e5514aca2b6d19398fd3ae5a7c5e0e1ce24-git4.tar.gz
++sha256  8d62dd7c908888cebf6c62ba3da8bcb111d61496a390a834168903812d42aafd  kvmtool-9d878d91b34fd091339ef2b3f5166ead6dd93593-git4.tar.gz
+ sha256  0d5bf346df9e635a29dcdddf832dc5b002ca6cdc1c5c9c6c567d2a61bb0c5c15  COPYING
+diff --git a/package/kvmtool/kvmtool.mk b/package/kvmtool/kvmtool.mk
+index 80248807e1..19aa56d786 100644
+--- a/package/kvmtool/kvmtool.mk
++++ b/package/kvmtool/kvmtool.mk
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-KVMTOOL_VERSION = 7ad32e5514aca2b6d19398fd3ae5a7c5e0e1ce24
++KVMTOOL_VERSION = 9d878d91b34fd091339ef2b3f5166ead6dd93593
+ KVMTOOL_SITE = https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git
+ KVMTOOL_SITE_METHOD = git
+ KVMTOOL_DEPENDENCIES = \
 -- 
-2.47.3
+2.56.1
 
 _______________________________________________
 buildroot mailing list
