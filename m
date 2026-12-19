@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30005606A331
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 10:28:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BE5606A332
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 10:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=bK9fjXDV;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=UrJYbXjw
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=FZTVq9pw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nAMshEmI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F3CB3411DC;
-	Sat, 19 Dec 2026 10:28:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C787C410FA;
+	Sat, 19 Dec 2026 10:28:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EPpM_RW4qDag; Sat, 19 Dec 2026 10:28:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C868741116
+ id klrmA2D_tOyZ; Sat, 19 Dec 2026 10:28:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9DFC740D15
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797676107;
-	b=oHYWnVIk+k7g4D9Pj6w/6vl8/YyldZ6IXMcvbtLXDT+w6yfeMUsMT0GDSvU2TniwAxP/
-	 +xVC6Q26iuuzJwxJkxnqiMb29mJQCK2BjuQ+qrq4wYE4JhME/zeEMMPivvAKhDzXWdM7l
-	 50DbJ5tSUlLO+W0YPV3ndn4UZCmW/p2JHVFIIHJp71UltLtDxQzzP7LGSjjfvVufr2Tds
-	 lnlVjRyF4mXzblmbP8rz5tAhg1T2LaLpwnpEdORQn3JYQXZNEZqLUDIIx6mZvjQ0ffnq2
-	 VMqrM94EV3E301Vy2VLNJgmDXpf6/xzUgo5ghCkJboLAZJe3gZumP1nE+CcwMC698tA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797676108;
+	b=KMXgjAgZlB9adOY9EMJQ24ezCHOXJIrXW/PxoMphXG3C78rK6iRwzH6a119NYk71Kj6D
+	 tz3ATRCKzv/gnn0tbjIk0HAwz25/IxqLuocUiob0nyQWGappHxOJVgzB2HKKnJS9ASn1K
+	 Rav3FxX51qsBkJjTmGl3Aw9BsQmvjAw9T7/sXOMIBrWZLwhFMYtS3Z7+Zr45ImMrUdQxH
+	 51Flgy4JfpquEjQ0DOmWp/lhFLOjdQXtZ3xal9PR2ehFMhRrHdRod8e9HYcy/9NcI7wBR
+	 foZ6014/U9ZrkfWHzXGNOyHU7r61hKEHNniHYFWUiC0IALTh6l3rL53PtuioAM/R0Iw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797676107;
+	c=relaxed/relaxed; t=1797676108;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,80 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=B98uHqgstf/2qEuNhTUw6NcqCP13zJx+Ifc8Yi4LZG8=;
-	b=lqRBnBO0h0iHFl4eDI5okPoYnNLgGf7Cfn/z6Bigl980TbbQ4DJsRRVYD3VZUac9rk9s
-	 2qb7aBJn2wNXOx+VuoLPhfaBmro7XBF7eBEF30gQ8iIbilXYHnAQR6vVObt6TUvXNw4+d
-	 UtbFn0TYvYiK2tWsuKav6Q38/N8mbUSQwRmX/Y8c/o7Zal5VUiXhc4NE3Ub4wH+pVtpDp
-	 tnQH9uUyfXXIg5Edose2MOho1FG0XHB+ds2xqQ5qxWMfNCPNf2i7WRXD3s3MWFdn/Q71C
-	 0aLQivNWqBdg6O0J1gsXbgRDucFO7QOh/NWGJgApnsgC2BlNG3kbW8h2Sqraskiwc4w==
+	bh=yRFPF5tlFFFB5P3JOiBAGv65SEVreJ8uMLZ58NRC04g=;
+	b=g/Fv9e+XjL6tQjasCT3PYiyZ9LJYk0cztaf7Pz9NRjTsrSHppCylEcm69YPDNTbzrU7A
+	 TSScdFzNdecff67R318dlMS4WBs1asIsxEiEnEQxLo6NKvfRC1bxeHZWv0FY0gLTyw04s
+	 bR8BrQtpX8wlYQINglp22HagT75OE/jSkfCEmjqVmPfiHwUZ10YyRh1a7JY6aAEMqpkao
+	 ivIQYv/f8LHO6Yviz5w8X7OanWh9TLx/nSlIPVU05duPXGmedyBkWeAJp98tVNcmzkSGX
+	 JqhjOqU7r9VHZiXKUQkEr9CZIsD4ZYw6iDJ2LUoYFuEC6nq5GQFdBpQhIY50mRsDAmQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797676106;
-	bh=B98uHqgstf/2qEuNhTUw6NcqCP13zJx+Ifc8Yi4LZG8=;
+	s=default; t=1797676108;
+	bh=yRFPF5tlFFFB5P3JOiBAGv65SEVreJ8uMLZ58NRC04g=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=bK9fjXDVnz0rcUWRs8lmsukJ1Eg2oMxbKYEyRhaWt1hpVqiTcUCZxJErQ8xzw+pA9
-	 yxj5feEiD6Qt1XhtglRXUebDwp/4HPA2HHamYW3cilnk+h1rSKHXEUQgcapDzZgB+I
-	 KEMh10eOL5MbULsb6CMtoT1LhK/4LRQFHC3Zc679noq1aAvuz7bw6lx9GajY4RjGaE
-	 JH4nC8DEc8CAN6vGCUpKMny8qy8/lmPrapiZAKG/atE0Pv27Rr2KjlXA9yTBYswuC/
-	 y+Bb7NYgi1CNh21eiyINqGoGHVuqMFwk3Q6PQH3j+mc+QvYWMuRho3R6GvUU8vb5gW
-	 +fGFb+kAOSj0g==
+	b=FZTVq9pwwui6ZomdfukfByQr5aQdpA6/Bj/Yzsi4p+6fKcHutN/rMns+9gy/cd7wD
+	 dhE22fUAmrHnwZlBXRBcCFkrTdN3QCHRsKI7b8CnUGMtVqwIdBiIYD8oDrmTLuE/KV
+	 +7Mexc9+gN/AK64pFEIhmHT5cJRCO27Aj8AGGnkMcqrZMR+5zNCPPr7NnBy36VGntc
+	 TzxqzC9CxGw/eFrguBOFrSTeINkP4PiUgY+17CUtaoSBFyNEJENVgNgnY+81zTz6WC
+	 91WljKYAK/ySznOWnWj0e3wiz/146ZiVkv8oRmkPkzyMvWNmOtRTCg7AWrRkySrdPR
+	 2TshdrYOF8j8w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C868741116;
-	Sat, 19 Dec 2026 10:28:26 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 26DE3E4E
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9DFC740D15;
+	Sat, 19 Dec 2026 10:28:28 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2B78F3499
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 1259582123
+ by smtp3.osuosl.org (Postfix) with ESMTP id 125996065D
  for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dIjerg-wGGsI for <buildroot@buildroot.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QMeCdQdzTUlc for <buildroot@buildroot.org>;
  Sat, 19 Dec 2026 10:28:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 03400820D3
-Authentication-Results: smtp1.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 044C060669
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.117
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.117;
  helo=smtpcmd03117.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=UrJYbXjw
+ header.a=rsa-sha256 header.s=a1 header.b=nAMshEmI
 Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 03400820D3
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:14 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 044C060669
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:28:16 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id erffxsgFAW4WderfgxMsc8; Sat, 19 Dec 2026 11:28:12 +0100
+ id erffxsgFAW4WderfixMsd5; Sat, 19 Dec 2026 11:28:14 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797676092; bh=1qiu+JZqKzwcmY3Bf8z479NOOcwEGvHvz1YyaGl8Zks=;
+ t=1797676094; bh=seSO7D+tpywysQmmIFDEvfopS4BuLUdxfhTln2Pa7oM=;
  h=From:To:Subject:Date:MIME-Version;
- b=UrJYbXjwaMRNhzbuSUXILrACWjxe1KXv67j+jYdgHv8lZYsvbHkul3FNNp0u8s64U
- 4LNgAcu2iylEImN2mpyUT6d94zYr2O/r7M8FhvyeEgW8A7BVjrpTSrBS233NCbJG53
- I3uVldY/uNxxtjPibRvLAEUHD5VEe7LEbU0c9J8ytHPR7HAwODdh2pGHbfZlvtSr8s
- dHm579IEbWwEXYTmJU7vN8KtGS0pDN8KZuJLuqpZ8bfb7DL+9iIoPUH4Ho6W7mtvSg
- ox1USNDSlxtzQ2JfoWVtyfbNsYw6H8Ak3S5GEb0vqATGXMTIxe3syGGGZ5YLI4MLK2
- GBZVSMBErgw+Q==
+ b=nAMshEmILvtZ6TqVLNiCVjZGLnY2spMXtX2e8FEPSoDSVRZX2p5ahC7tTUf6dWg+Y
+ /jEvX92tsjd1ygkmbPMX9FjiQDDryxfvzxFtJMsjKgmTGnGmtWRbjHxqhWHvN49BiH
+ IyCTH6mxNhl5in1jGNFdL+0Li1NO6V2Gug6cknO8O8F8IX3L062qORmi9IoS0yv0TR
+ tdn7oHQWVINygu3U3egYCb4JvrMXWkNEtZTRF3/u+67KMD9UzDQnDdylC/xusS2fCW
+ gdNxni7LG4a3hD7zL/hPwzPMm5TrQyMoqJ0YLj+c+MamYDbPebSTADQPveRQBjV5r0
+ qLFdUwdZAjQ1Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sat, 19 Dec 2026 11:27:53 +0100
-Message-ID: <1a3124c0fc5979e96a967a2a38b6a1c032ebf3e3.1797676041.git.giulio.benetti@benettiengineering.com>
+Date: Sat, 19 Dec 2026 11:27:57 +0100
+Message-ID: <baba23cb031f6146875404cc3725a48a33f5fe0d.1797676041.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <9ad454584a9dda96fdca5ed0c0417c3a0e93244c.1797676041.git.giulio.benetti@benettiengineering.com>
 References: <9ad454584a9dda96fdca5ed0c0417c3a0e93244c.1797676041.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfGux2s08qKqk3QZtbGUpOFnfu9MKRQdn2wM1qRc0T2Jby2R+cj93onNjvrokoJnk72j5AIMrSzk3VkV8BQC8EbUOuWBvnXyTuQXjGHmACKbfQ0HYmMyi
- noteA4f7XRnVuC2nFt2rG0cADXqV8wgzimHinq5McjfF016UUbjIN1yLJKFftvFQsB0aNqU5KyIVCSlgKev8TxmQikkK9R2CkPP8tUYAcANpH1TKJzyDU4sv
-Subject: [Buildroot] [PATCH 03/15] package/e2fsprogs: fix fuse2fs build with
- uClibc-ng
+X-CMAE-Envelope: MS4xfAYucL2SaYstdso2NA0LhPcGG7GdZNmBblP1y+xGeKeaL0niWlElCBofWXtB+i+vnKkA5lTcNb9V6mZyZQLVLSuengEBfGpqqYe5q1t1M/iweW14Qe1i
+ kudrBmW4GCp4dtteyTm3X6wWAAYdUkhVNMfnJ3EeQcc9m69G+CWLVKRuJvJm7m3iQrG6S7EycP8icrRqjMMMPu6ir3Lduq61EP0kvM1QZziKRDOGZq5edkmV
+Subject: [Buildroot] [PATCH 07/15] package/lldpd: fix build with kernel
+ headers >= 7.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,80 +120,65 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fuse2fs.c includes linux/xattr.h before sys/xattr.h, which doesn't work
-with uClibc-ng, because both define XATTR_CREATE and XATTR_REPLACE:
+lldpd uses SCHAR_MAX without including limits.h. linux/ethtool.h used to
+include it, but it doesn't since Linux commit a8a11e5237ae ("ethtool:
+uapi: Use UAPI definition of INT_MAX"), so the build fails when
+BR2_PACKAGE_LLDPD_DOT3 is enabled:
 
-sys/xattr.h:31:3: error: expected identifier before numeric constant
-   31 |   XATTR_CREATE = 1,     /* set value, fail if attr already exists.  */
+interfaces-linux.c:391:51: error: 'SCHAR_MAX' undeclared here (not in a function)
 
-Add a patch to include sys/xattr.h first.
+Add a patch to include limits.h.
 
 Fixes:
-https://autobuild.buildroot.org/results/2c1/2c14abd9fb9bf7969791b71117ffdbb1ecf9ae6e/
+https://autobuild.buildroot.org/results/683/683b8f75f09dd68551ae33364335c9248f58a76b/
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...ude-sys-xattr.h-before-linux-xattr.h.patch | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 package/e2fsprogs/0001-fuse2fs-include-sys-xattr.h-before-linux-xattr.h.patch
+ ...lude-limits.h-for-SCHAR_MAX-on-Linux.patch | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch
 
-diff --git a/package/e2fsprogs/0001-fuse2fs-include-sys-xattr.h-before-linux-xattr.h.patch b/package/e2fsprogs/0001-fuse2fs-include-sys-xattr.h-before-linux-xattr.h.patch
+diff --git a/package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch b/package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch
 new file mode 100644
-index 0000000000..cb461e7767
+index 0000000000..1629768467
 --- /dev/null
-+++ b/package/e2fsprogs/0001-fuse2fs-include-sys-xattr.h-before-linux-xattr.h.patch
-@@ -0,0 +1,48 @@
++++ b/package/lldpd/0001-interfaces-include-limits.h-for-SCHAR_MAX-on-Linux.patch
+@@ -0,0 +1,32 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Fri, 18 Dec 2026 23:59:26 +0100
-+Subject: [PATCH] fuse2fs: include sys/xattr.h before linux/xattr.h
++Date: Fri, 18 Dec 2026 23:57:51 +0100
++Subject: [PATCH] interfaces: include limits.h for SCHAR_MAX on Linux
 +
-+linux/xattr.h defines XATTR_CREATE and XATTR_REPLACE as macros, unless
-+sys/xattr.h has already been included. uClibc-ng defines them as enum
-+constants in sys/xattr.h, without checking if linux/xattr.h has already
-+defined them, so the build fails when linux/xattr.h comes first:
++SCHAR_MAX is used without including limits.h. This worked only because
++linux/ethtool.h included it, which is no longer the case with recent
++kernel headers:
 +
-+  sys/xattr.h:31:3: error: expected identifier before numeric constant
-+     31 |   XATTR_CREATE = 1,     /* set value, fail if attr already exists.  */
-+
-+Include sys/xattr.h first, so that linux/xattr.h leaves the definitions
-+to the C library.
++  interfaces-linux.c:391:51: error: 'SCHAR_MAX' undeclared here (not in a function)
 +
 +Upstream: not submitted yet
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ misc/fuse2fs.c | 7 ++++---
-+ 1 file changed, 4 insertions(+), 3 deletions(-)
++ src/daemon/interfaces-linux.c | 1 +
++ 1 file changed, 1 insertion(+)
 +
-+diff --git a/misc/fuse2fs.c b/misc/fuse2fs.c
-+index 83886fa..ec4d4c5 100644
-+--- a/misc/fuse2fs.c
-++++ b/misc/fuse2fs.c
-+@@ -13,14 +13,15 @@
-+ #endif
-+ #include "config.h"
-+ #include <pthread.h>
-++/* sys/xattr.h must come before linux/xattr.h, see linux/libc-compat.h */
-++#ifdef HAVE_SYS_XATTR_H
-++#include <sys/xattr.h>
-++#endif
-+ #ifdef __linux__
-+ # include <linux/fs.h>
-+ # include <linux/falloc.h>
-+ # include <linux/xattr.h>
-+ #endif
-+-#ifdef HAVE_SYS_XATTR_H
-+-#include <sys/xattr.h>
-+-#endif
-+ #include <sys/ioctl.h>
++diff --git a/src/daemon/interfaces-linux.c b/src/daemon/interfaces-linux.c
++index 9b612ee..7bd7d36 100644
++--- a/src/daemon/interfaces-linux.c
+++++ b/src/daemon/interfaces-linux.c
++@@ -21,6 +21,7 @@
 + #include <unistd.h>
-+ #include <ctype.h>
++ #include <inttypes.h>
++ #include <errno.h>
+++#include <limits.h>
++ #include <sys/ioctl.h>
++ #if defined(__clang__)
++ #  pragma clang diagnostic push
 +-- 
 +2.47.3
 +
