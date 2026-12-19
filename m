@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6375606A32F
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 10:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D1D606A32F
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 10:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gHgXkf0w;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=eB2ya3+d
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=rez2obJ2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ZzzLuC7u
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 44F3D40D5C;
-	Sat, 19 Dec 2026 10:26:23 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D4A2C41104;
+	Sat, 19 Dec 2026 10:26:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iuhV-6_BXdA0; Sat, 19 Dec 2026 10:26:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5E07840CCA
+ id z3cfqM-Nuzwr; Sat, 19 Dec 2026 10:26:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DCF34410FE
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797675982;
-	b=o1cEFUDxv7chHFL5mEkE+pDhYHq6/5UZGcSuml8NaHTerF3vcYXMzxEUwYg3LzIfzDIo
-	 IXdS4hb2Ntw+p+eSL1KvLS4rleJHsz08NUbMBlNU+GXlFxmdwVid9s9AinhLLFUQQ6L8t
-	 dP9UqgiavknI4P/zqneO9Q7KfupPlnan5AXBROEc+KjtQNPKMgn4DNs+B3HdhmlrrfzIk
-	 gFYqaKJuWwnEKF/9Qe/KGQJWH1wxXH2Wb792Ek37/0fGWrGZwVDuD4uWas/ONXnx2qxO2
-	 CUgmncwTmgMZ1fi7mQ+3JLdwuiqNNEgvFbwwosthX5rKEkAYDJzh1m/YEZ3Dsz/DD5A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797675986;
+	b=jRVDwHvuArjzcWaT7oKDzFhQ+MNl3Y2IS2iTa1wkt1Laiw09WzuQaKO3KXNUP/ym0LBD
+	 UBtCJwCYwmxtAqS8IPP46iua7AhyPaVQmyOdEnrlpX8LcPkkYh7HQAxhXpx/8Qw1QJK7W
+	 odEItWmwfOW+PePwd6FONpgfaEQw+MPjs5P7zVmAV+GZbDHTOCN5pvyQgi36/FBgzxN6w
+	 FrjFSYFlpaAZqQMWJ/0nPPoPsXEynR1WlWcLtNdHLUFZeliN+1A5TiHlGCcKvugv0VHvZ
+	 msNZt45TRvOgig8sL2/iK4muJPRxlQQk+fflKSkCM2ZTwpi4v+miynb4y0VR7D00M3w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797675982;
+	c=relaxed/relaxed; t=1797675986;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,85 +32,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=G1u85pnwsni6VqbbnfRgoendksgB4zb3+h6+IFTF4Ek=;
-	b=ILGwkL2qpHQDDagUgMGYQAFkKxOQDZS1rQ2XhxKJ8BSkI/0qwj2kczN+5Rs8gMwHijMN
-	 8WJm3T8+PNI6+D0d3InLc+ZJDsujowDw/Qpa3qUergbGxfaEmdgKkzL4cln+zsJht6r9m
-	 c7WFCsrAI99CKIOB4opTNUH8aP5z7AWnq5Fp8xagSnKbinWe3ZnYBsNIhoCZrzKX7O166
-	 qPaWWj5Svc8UQgzPE83gWagpX1JXNN6CvxBVnlr+qAOnTHJ7quKK0Yj3vLIFyKFMwQjqb
-	 Z8C1G53kxf7u/f/YPomzqIEtcg31MVZIxN4l9F/8bFcxTH/eQu0WYqRijFd3QotvvKg==
+	bh=dBTwXFJPPzmtV0WaFBLArfSqAKvyhJTVXTJ1nST8ZPY=;
+	b=a5SYkA5ZvSE88PAnkpml/w2FAxX+8zuHAsfEQdj6PX0OoU5qVV6hX9uFx8YZwPKcVi6C
+	 BoERYzJsFj+vamApxogfCSWtSxTXbKoGs2fJ/0/wGHzB9QRF+45OmFFPK1QlScxpuje8H
+	 UBBCym14OAXYpXcu+27LTVHOR4pLTwqpnCrmpqLDaNDkw5C4JfXspWnFlO3X7h33wmBwT
+	 YF8PuKi/8/XBokE36m8RwDaEaoOabKRw1mTdBvpJ4Q1+NOBPQ8sBPlmiqx7ny7NJ1Potz
+	 8tb3ztsBYDPi0kC/RpwE3sSoastB1kTYumtW62sUuLMBO4HHQdUq3fWBtoFS/Dxo+XA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=eB2ya3+d;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797675982;
-	bh=G1u85pnwsni6VqbbnfRgoendksgB4zb3+h6+IFTF4Ek=;
+	s=default; t=1797675985;
+	bh=dBTwXFJPPzmtV0WaFBLArfSqAKvyhJTVXTJ1nST8ZPY=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gHgXkf0wq07DmIgj9RhXUz8bYam0+GLizug/Eri9oSISRoUjVxbYIk8Fv4iKa8sRY
-	 Gf3GAZFTqIocoy/Qy1uzDFqZ7i7KpmBM76inG0FXz4L7NhGXLrl+V2EAe1KbKljJRa
-	 lQeYOg5vPBuJ/VMURgBADNHV5tXT8zbeSuTG77cDGJ/mdjJs5AgbeVmd20sJ4nDhbc
-	 nnbpaIV77xcUImwEbSQ3zCWVZN81K5Wp5KGelMc24HK2MnDNpYBbCRmGjK9cqKj7j0
-	 n10/PGMfb3aM7q2CAV0vwB6yULkESqI+Of5WA2Cus5zDsxbqukveNdvrcNBUCLogP3
-	 PWeOaUpXK3hPg==
+	b=rez2obJ26bBGK9E7yqeAfDofo6+Kjb8efycN6OpnBbNeG/Y0YbMCsKN9B4LrCrDLD
+	 cVyOcJ8C+w3fXW+u5a3TmjQ5h2bhdsGm8VPWsx4aSF8KLEoZbzSfXeyL5B5ndhUU74
+	 dYcnNUe42dp15Suygq90PFa4Y18LfqOopBYo1mUSm9j4blu/ndb6rlmCH11vQKS8oS
+	 oMDSA30L/IYY4DBRfFqIFL0Pr6YaJEaoZIg18Y5/8fgSWtQ89OlaniOln4FO9e7RkG
+	 1q1/I1NMMYawvvqYUzNY+EA8xW02x6CEaSNZex/jEFSeze01fS6CZtYa5roUj6WUF4
+	 DjiJIEHSC2zUA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5E07840CCA;
-	Sat, 19 Dec 2026 10:26:22 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id EDD9FE4E
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:26:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DCF34410FE;
+	Sat, 19 Dec 2026 10:26:25 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id B69C6E4E
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:26:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D362040CCF
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:26:20 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id B486F6065D
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:26:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ch4NtAJ0Msts for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 10:26:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D49AA40CBA
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.117
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.117;
- helo=smtpcmd03117.aruba.it;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n6mGgMlzt0Nz for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 10:26:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 00F916066B
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.117
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
+ helo=smtpcmd11117.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=eB2ya3+d
-Received: from smtpcmd03117.aruba.it (smtpcmd03117.aruba.it [62.149.158.117])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D49AA40CBA
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:26:17 +0000 (UTC)
+ header.s=a1 header.b=ZzzLuC7u
+Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 00F916066B
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 10:26:21 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id erdnxsezVW4WderdnxMrsd; Sat, 19 Dec 2026 11:26:16 +0100
+ id erdrxKqV56VSherdrxLNdL; Sat, 19 Dec 2026 11:26:19 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797675976; bh=7vF++zhcXut7cvb4C2Clt/CY5n9kyskhxSXP+FsDWN4=;
+ t=1797675979; bh=6LOlCB9M/VpepkZ3x7KFixUbCiXmzHhjp9JrdOyXAZA=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=eB2ya3+dghDV30qSdOGR/oS06pFq62e9Y82YEVx5b37hs/2qdbGIXwehdHhFsvg7u
- QTu2R9d5FUy9K7wW7hoxIF3+XXMn6zbB6GVnTFe1CD5yb31+qOQUrOX/jjr9JQVdKU
- ZUguzPvnlSLNEX6fLxVyBSk8Ws6DS9T8q9N3KG/cxLKyMgJiiNYhzsslqRPWrHHI13
- UOOLyUYQCgweqzRuLyIJyZKf1a7MGibiKXCngzq+2n276i/J3ju0W4YilUTbpWe+xn
- e2OoYZ1WS3p7OqJB3FcMW6VfwoEBxtG9ezQvo+siIk2ZtgKmmvzMU++of6aJMeMvII
- qZhsYT9LQEU0g==
+ b=ZzzLuC7u1FEGLLrq0Apj6T4TftDuYvIPfACx4MFj6gXo9PEn1GgeTB2UPBNBNSHvq
+ q5LlDYNZ5xulLiHPDlNgCcZTxiEYZjl1dMQF/WO0N/K9mW+TQV8/7iIavmao0AUukA
+ nMHzsjkmfi6DKoY70Iy7V5mnDZR5L+cKpAuUElS4OLHxRMVy8NEXpreOYu9nWbLtT0
+ sB4pQ0+sDb04Z9zSPAc9C71myQoyCWwG8ZWlQ3GgPcyYTM282YAlQW9TRl568MhtAD
+ ejWgyiu4ZxZUKPDf6PgIyy5gqz0SOZYIMSHjIsXpZGT/KNhb0B6ywgSIA0yMzm+haL
+ HP1GiZ2rwMVMA==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-Cc: buildroot@buildroot.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Sat, 19 Dec 2026 11:26:15 +0100
-Message-ID: <20261219102615.365366-1-giulio.benetti@benettiengineering.com>
+Cc: buildroot@buildroot.org, Bernd Kuhls <bernd.kuhls@t-online.de>,
+ Fabrice Fontaine <fontaine.fabrice@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Sat, 19 Dec 2026 11:26:19 +0100
+Message-ID: <20261219102619.365439-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260303171931.1065151-1-chakrabortyshubham66@gmail.com>
-References: <20260303171931.1065151-1-chakrabortyshubham66@gmail.com>
+In-Reply-To: <20260303192343.1332911-1-chakrabortyshubham66@gmail.com>
+References: <20260303192343.1332911-1-chakrabortyshubham66@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfC3ofrD8iK5iV/3ZOp21zg8fk6Xc41PPJEQXLkwEZ9V2ZR3wTZsB2MNQurKYtxSwr30kHtotDnRoK4ih6DOGydR6dackRzma5vrJYd9yNGDXaz+35SCB
- 94BjryPxYM75eAEonVLLhxm48gfhmSohQDsZErURcckRwZV6DPbfs0coLdXOnUkYAJDV4VL47D7Tb5r3WL7hkXNBM3Uu/gIurqDaMFQEamO0erlV2KApPnOx
- slEGQwD7JJggduv/8t5MofvHwPuBCsw3XBQNDSclglhsjcwsaGEP/shrjK4x0eZ9eTLRimWCLLlAKeikdVjzFA==
-Subject: Re: [Buildroot] [PATCH] package/libenca: fix getopt declaration for
- musl static builds
+X-CMAE-Envelope: MS4xfOJ3+J20FVRLo0pwjarmgOkjNC7I51744Kc1ZYWZwfylFGGRwNKBHfxuCeenS21gNzqa8RIKOWYtrUwbjfOeY5R5BvxNresGHNHc84SwIEOY8OWPbl63
+ GhKvybUyDvPxTY9f8eg2bAe2+lPdVP9zPKNzucuGIJJOz99rBNnXcIxGvUpTScv8CiG5I7oHSX/AuBgU6eLjVAoD4DImVemA1LatvUEyk+AXJCurgdBUwtg/
+ n+crpJ30+OGJyaPYM1tVTbb6vgs5SSZG/KxZX9yu/RfD9XHdfYK2rx+ar8t490StgDL6CEVOJ9PKOXpdVeK6qAeIwAcXwkR7ZFI3nSosZsPgNDBQ4cE8OSCh
+ c1erkTz0/g+ci0637SzTGqZcHlTxdItsnWK4DLGal0TYzwzYz2Q=
+Subject: Re: [Buildroot] [PATCH 1/1] package/slang: fix statically building
+ with musl
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -123,9 +123,9 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
@@ -133,35 +133,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hi Shubham,
 
 On 03/03/2026, Shubham Chakraborty wrote:
-> libenca ships its own getopt.h with an incomplete prototype:
->   extern int getopt ();
-> This conflicts with musl's unistd.h which declares the full prototype.
-> Fix by providing the correct declaration.
+> This fixes the build failure when using musl libc by adding
+> the missing -lncurses, which solves the issues  undefined references.
 
-this has been superseded by your own c70315608a ("package/libenca: fix
-C23 compatibility for getenv/getopt prototypes") and ce1394ee0e (bump
-to 1.22), both already in master. The patch there fixes the very same
-two "extern int getopt ();" lines (plus getopt_long/getenv) and has
-been sent upstream.
+which build failure? Please add the error and, if there is one, the
+autobuilder link, as well as the configuration to reproduce it. I
+could not reproduce any failure on current master (7f6f6680ee) with:
 
-On top of current master (7f6f6680ee) this patch makes libenca fail at
-the patch step, since both patches touch the same lines:
+  bootlin-x86-64-musl
+  BR2_STATIC_LIBS=y
+  BR2_PACKAGE_SLANG=y
+  BR2_PACKAGE_SLANG_SLSH=y
+  BR2_PACKAGE_READLINE=y
+  BR2_PACKAGE_NCURSES=y
 
-  Applying 0001-fix-getopt-declaration-musl-statically-building.patch using patch:
-  patching file src/getopt.h
+slang.mk already handles this case:
 
-  Applying 0001-src-fix-C23-compatibility-for-getenv-getopt-prototyp.patch using patch:
-  patching file src/getopt.h
-  Hunk #1 FAILED at 144.
-  Hunk #2 FAILED at 161.
-  2 out of 2 hunks FAILED -- saving rejects to file src/getopt.h.rej
+  ifeq ($(BR2_PACKAGE_READLINE),y)
+  ...
+  ifeq ($(BR2_STATIC_LIBS),y)
+  SLANG_CONF_ENV += LIBS="`$(STAGING_DIR)/usr/bin/$(NCURSES_CONFIG_SCRIPTS) --libs`"
 
-For the record, check-package also complains about this version:
+so without your patch slsh is already linked with:
 
-  package/libenca/0001-fix-getopt-declaration-musl-statically-building.patch:0: missing Signed-off-by in the header
-  package/libenca/0001-fix-getopt-declaration-musl-statically-building.patch:0: missing Upstream in the header
+  ... -lslang -static -lreadline -L.../sysroot/usr/lib -static -lncurses -lm
 
-Can you please mark it as Superseded in patchwork?
+and with your patch it just gets a second -lncurses.
+
+> +-STATIC_LIBS	= @TERMCAP@ @LIBS@ @M_LIB@
+> ++STATIC_LIBS	= @TERMCAP@ @LIBS@ @M_LIB@ -lncurses
+
+This is unconditional, but ncurses is an optional dependency of slang.
+With the same configuration as above minus readline and ncurses,
+master builds fine while with your patch applied:
+
+  x86_64-linux-gcc static_objs/slsh.o static_objs/readline.o -o static_objs/slsh -static -L.../slang-2.3.3/src/objs -lslang  -static  -lm -lncurses
+  ld: cannot find -lncurses: No such file or directory
+  collect2: error: ld returned 1 exit status
+  make[2]: *** [Makefile:106: static_objs/slsh] Error 1
+
+So as is this patch introduces a build failure. Also -lncurses is
+wrong when ncurses is built with wchar (libncursesw), that's why the
+.mk file uses $(NCURSES_CONFIG_SCRIPTS) --libs.
+
+> +From 5a90d40e1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e Mon Sep 17 00:00:00 2001
+[...]
+> +@@ -25,1 +25,1 @@
+
+The patch has not been generated with git format-patch (the hash is
+made up and the hunk has no context lines), and "Upstream: N/A" needs
+a reason.
+
+If you still see a failure with current master please send a v2 with
+the error log and the defconfig, and handle it in slang.mk through
+LIBS, where the ncurses case is already handled.
 
 Best regards
 Giulio
