@@ -1,94 +1,95 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B481606A332
-	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0251606A688
+	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:55:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cGUHPMSC
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VSB3p4kU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7C943821A3;
-	Sat, 19 Dec 2026 15:55:04 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gkL6xgEWV5nw; Sat, 19 Dec 2026 15:55:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1D6B88215D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797695702;
-	b=R1b+dhTVwVJFHMbCUGb3EbtG+UNWZCIBK1AC0ebhBEe2sWlICA98h4lQxoH98GZZAntX
-	 76PWa6UfsUyWLmCIU69Nu45b/5RVjD267ilzuYtSoV0d55UwrxMkP6NslrpddASaAO5I6
-	 92+EjS4fwqDSJk7kwdN2SNgw7E/VOdB78QAKfFG1f+9CpHckk58WAgweBHcYLroShqP32
-	 d5Z07RlRwEkCM8weUXtAbI7gLr+f9KtReCX5xJw1997LgokJdWMlsj1AKjsiCEG+PfKpd
-	 YBHhfiFkZX9yCfskWapVnwQX0narmWnKKG62G9QcC406xiFk/0BsliG0z7PvT28zTYQ==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797695702;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Cc:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=cE9iBzFc11oJRfT7KH4CVFM8gxt046IkebXxK7zIrMU=;
-	b=oh5vUnt3yQ5BgKdSST5szXAJpmRny8T9DdQNP1DU2pUAH//E5Mj1wyU+W4qpm2/SlQLj
-	 djjc4T3a820BkA1pWYJC2EP6HAo7GyUaKFP7TeARg5B0OiSTieQGxuXCduNNmIM0fi73j
-	 xaSmjTTXaUX0NdhsA9BYH3FtYgDoXWhDQ9tcCD+cxzp9PaXpRijdwSsoTMOXHbJfBFuKP
-	 siP1/box6CuX0CQ8xjRxuLB/2s+Bn3Ud+8+HfJ6hq+Jxq5/kPNNJuscXZAcnMchutlHCD
-	 P2xRBmpeBrBiA+QGr3JKMDwYkxhMKi+GfsWHdMXO+pxCV0mqnGZlX2Kfp7KZd7gzpAQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797695702;
-	bh=cE9iBzFc11oJRfT7KH4CVFM8gxt046IkebXxK7zIrMU=;
-	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=cGUHPMSC/ATN8ufKm86/40u6YdgG6vtlwN51aWAq4+MUm+7ak+1iF9lSywKhxfwIX
-	 hnCGs7+8b/j5TYiPHAfdUKZuWC7rSOJr1mk5evuGSBLoklIzQ6+aWeGXSp0Lswzmfd
-	 NfOSnFvtSth8GBVUsFp1jTEQ1EOpdn6jkW+Q2o4f0E6/oW/fz/In04yAYeBSdwsOMN
-	 szH0w9I0tBn+txFi4GJx5hBUx+BCC0k0tC1JOqwZynIziGHUMaWI8o6/3mOFl0tRja
-	 j1gqJSbByh1zhU8wP7UPSlcGKdRplHdQXzh59txzr9RKqKZVyH0L9tK0jF7eN85BaC
-	 LoaNVry5JoooQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1D6B88215D;
-	Sat, 19 Dec 2026 15:55:02 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id EA313364
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:00 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D92CF40C56
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 06E0E40D01;
+	Sat, 19 Dec 2026 15:55:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yMtliHJuZjNE for <buildroot@buildroot.org>;
- Sat, 19 Dec 2026 15:54:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EF1BB40733
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
- helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
-Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp4.osuosl.org (Postfix) with ESMTPS id EF1BB40733
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:54:58 +0000 (UTC)
-Received: from bubutux.fritz.box (unknown [212.37.174.96])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id A8E852C857EE;
- Sat, 19 Dec 2026 16:54:55 +0100 (CET)
-To: buildroot@buildroot.org, Andrea Ricchi <andrea.ricchi@amarulasolutions.com>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
- Fiona Klute <fiona.klute@gmx.de>
-Date: Sat, 19 Dec 2026 16:54:39 +0100
-Message-ID: <20261219155440.159549-1-buildroot@bubu1.eu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219145304.186538-1-andrea.ricchi@amarulasolutions.com>
-References: <20261219145304.186538-1-andrea.ricchi@amarulasolutions.com>
+ id YtoNJk1EeySd; Sat, 19 Dec 2026 15:55:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 63B5740CBA
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797695751;
+	b=ktveOShHJjF/5ngv2eufvm0t3DTolxIl/WalpcVGFUA+lxop789esA07y40c2LUUVsbC
+	 7P/KzNmDuL1juSOVn5rSrQafFoWTS+JFSvHv0Axe70kl6BNp7DU9Db3/H+AtXzdR1R4Tv
+	 pXLBErg8zMEyu2mpURO1kj51Bvm0VwFRbdoVf3r1p6Q5g1SDdSgtQN4JwYsxuHEbKxbP5
+	 yGWM1jcMUvbd6ekTLhaALTibx4/zMvAha2KYqzYym9ClymwupQnl9YksbaMqejSwMeoHM
+	 ZlQSW05ZTZetn+GfFg2YJBdUHnKfZAIzAzcaBot6NcMb5g9UUSxuXgMrOrzRVOj3y0A==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797695751;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:MIME-Version:Date:To:Cc:In-Reply-To:References:User-Agent:
+	 Message-ID:X-Sender:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
+	 Errors-To:Sender;
+	bh=LC5gT6WkF1Gt4VwFrFv9LrKCDkhihK3pASKSJuWTKrQ=;
+	b=ZWD0ttc+v5ZABChRFUKAsjlL/LawxIIu0kqzcvjz7C7oHjmfk99Wc3tKpfG0C0oZlBJ4
+	 GO0f9Kcxcn6yyoXfIp2sMNOiatC10gMWwDjWd2WnVPLI9WsFDy/ZNdmimXGlhd2Zxb3Fb
+	 U0M25IvEazVp/1ZOgg7aap902k4vDJMPUodz37GAF2VrTZWMTA8nUcPgLzPl+OSGGciOC
+	 e04EuesVwdMOcgS5BUauX29rG0KakWHKCg0SbeWB7mAgn60Tkyx1Uy8iX2LrgARBTWSY9
+	 XQT4uLY4H4s5sF7S6+ogpdFbbLAhc60WuBHVvyTABPnac7lRXGEaP1lcr1+yYq/J19A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1797695751;
+	bh=LC5gT6WkF1Gt4VwFrFv9LrKCDkhihK3pASKSJuWTKrQ=;
+	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From:Reply-To:From;
+	b=VSB3p4kUIFCrV3nd1jT6ghC/q7LJLDM6dMqHDzebAreFGetKBGw9KC3Xty5E5F3yx
+	 xdBkSOWXwU3B2ib6CDEUaFTMCji3diX8es8cxrkBKmRMq3Hnqsn/ReEf0CEIMn5nwt
+	 QWjvWlY1VjmYem7hbl389qr7+kMqSRD90GFUACYvSS4EpvonQDr2EvTwoWpExVrIGF
+	 T9Zb2VvY4r4b59c2sfsdYjExb0RDYHOcbjBlmwGsEGWMOm0kmfhHdY03Mlmo26+4w7
+	 d8Yo1p74W5p7kGGgmoO8hOvFKSpGmmz2jxVlFZaHmCh85xH1bErUba3diqfizzyBit
+	 D168oaadOIqCg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 63B5740CBA;
+	Sat, 19 Dec 2026 15:55:51 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id AC0E4364
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:49 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id 9E13660660
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:49 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SSOF0MFv1GqN for <buildroot@buildroot.org>;
+ Sat, 19 Dec 2026 15:55:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 871FB6065D
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::10;
+ helo=smtp1-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
+Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [IPv6:2a01:e0c:1:1599::10])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 871FB6065D
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:55:47 +0000 (UTC)
+Received: from webmail.free.fr (unknown [172.20.246.4])
+ (Authenticated sender: ju.o@free.fr)
+ by smtp1-g21.free.fr (Postfix) with ESMTPA id 7BB17B0053E;
+ Sat, 19 Dec 2026 16:55:43 +0100 (CET)
+Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
+ (HTTP/1.0 POST); Sat, 19 Dec 2026 16:55:43 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/python-shellingham: drop
- host-python-wheel dependency
+Date: Sat, 19 Dec 2026 16:55:43 +0100
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Cc: buildroot@buildroot.org, Jagan Teki <jagan@amarulasolutions.com>
+In-Reply-To: <20261216141218.2355206-1-giulio.benetti@benettiengineering.com>
+References: <20261216141218.2355206-1-giulio.benetti@benettiengineering.com>
+User-Agent: Webmail Free/1.6.22
+Message-ID: <3b44556731e2b94055271edbed5839de@free.fr>
+X-Sender: ju.o@free.fr
+Subject: Re: [Buildroot] [PATCH] configs/amarula_vyasa_rk3288: linux needs
+ host-openssl
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -98,40 +99,34 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
-Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
-Content-Type: text/plain; charset="us-ascii"
+From: Julien Olivain via buildroot <buildroot@buildroot.org>
+Reply-To: Julien Olivain <ju.o@free.fr>
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/19/26 15:53, Andrea Ricchi wrote:
-> Commit f0891ecc86ef ("package/python-shellingham: add dependency on
-> host-python-wheel") fixed the build by depending on host-python-wheel,
-> after commit 13b242fdaf77 ("package/python-setuptools: remove obsolete
-> wheel dependency") stopped pulling it in.
->
-> shellingham does not use wheel, though. It only lists it in the
-> build-system requirements of its pyproject.toml, which are checked
-> because the build runs without isolation, and setuptools >= 70.1
-> builds wheels on its own. The dependency therefore builds
-> host-python-wheel just to satisfy that check.
->
-> Add a patch, submitted upstream, that drops wheel from these
-> requirements, and remove the dependency from both the target and the
-> host variant, as done for other packages.
->
-> Suggested-by: Marcus Hoffmann <buildroot@bubu1.eu>
-> Signed-off-by: Andrea Ricchi <andrea.ricchi@amarulasolutions.com>
+On 16/12/2026 15:12, Giulio Benetti wrote:
+> The multi_v7 defconfig of Linux 6.18 enables
+> CONFIG_SYSTEM_TRUSTED_KEYRING, so the kernel build compiles
+> certs/extract-cert, which needs the OpenSSL headers on the host:
+> 
+> certs/extract-cert.c:21:10: fatal error: openssl/bio.h: No such file or 
+> directory
+> 
+> The build currently only succeeds when host-openssl is built for
+> U-Boot (BR2_TARGET_UBOOT_NEEDS_OPENSSL) before the kernel, so enable
+> BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL.
+> 
+> Assisted-by: Claude Fable 5.2
+> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
-Applied to master, thanks!
-
-Marcus
+Applied to master, thanks.
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
