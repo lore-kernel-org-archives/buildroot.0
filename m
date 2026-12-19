@@ -2,72 +2,72 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D418606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC3E606A332
 	for <buildroot@archiver.kernel.org>; Sat, 19 Dec 2026 15:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=d4VW5lwL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OJFcKb5H
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qgrhmfTS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=czcknOwz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7C2416073D;
-	Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AE80760662;
+	Sat, 19 Dec 2026 15:33:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 45hCc-tOBiPN; Sat, 19 Dec 2026 15:33:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E6B96606E2
+ id xMN0G8FUoYy1; Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 68A68606F8
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694398;
-	b=CUBHY8hoUgK4Y5Si7zQlxsytMFUL605e1K8BpH4OCta7xdjdBL1kbgHHYHTTDtW7eXb1
-	 BXx1Qjsmj4Ww2lEIY8O1pPwHt33VYzIVoYrSIk3SqWLMvNlDVdvEbbU+ob8Z3w+mor+WK
-	 mvzJ5EUvjDQskNWQmKhYJ4NgcynExh/Aita3aNUxPcihR1sarkurWHe0Uj2NS1RUkVtsJ
-	 kXIRacPtfxMUeJVA7dO1Lh8F6fTeSHW6HCfHhBPODxzQdjzQYQF4wXYulcDscDFgCRwUW
-	 9m2Kst6iYs6110+x40Qqkt3O6ikIDtLrc7fztkc2Wy4wNQY72zLei0Z73PUfUwDfbDg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797694400;
+	b=UXGpuiPS7GGuJe1SI7/VypYfIqa9UUd2b4AJBcKCoJ4VA7LW1B0FJZXL6M1eYaasQQyC
+	 SjVL/ZM+yOMCm4rE76cM23qg1EFbR+yqSBF44OnbXAWhpnzYf82xqv15PKLimFaMtIZ9U
+	 /ONQTIcA8NtSdIolmxJbMyNWGP72uDjIaUnOkgbHr1KIrSO0lFx1FlV1Ecu7h1uLlRHAf
+	 PxzaCwqnsGc7oDAAukRdyxFYvEz7TNC7Jc5p2nbdTY+MoD2p+gDKoPHOEZwzbLNPwtKjP
+	 DuC/L/LkAKxbkHL8knXpbgewJx9Ba13V9o421r0S07eJiHAJGNRhDXyRNkv0dSXs2pA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797694398;
+	c=relaxed/relaxed; t=1797694400;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=OZGU240dJom0lab961WmPJoaIIL0UpzxQeBKCBJzzeI=;
-	b=kxJ30swgDAhClzMNHidgVeJLwBrwaqR3qKrFJ0WPkBGJFDX/629UQu9rFsQ66eXYKEgo
-	 xhDzvMRUb1qwnrTCNMocvukwKaTkEdLURffSNvD3bEWqKn+IehPx41cKnq3XDY22IKDec
-	 YgcnfZKZl1UCA2Kq3qY7gogVorcraNAQbo4bsoiMqnKoHPLA0/i3HunOjcBWUypMBfHBf
-	 YZSIPlH2cZ6Ox4NLUhOHZc8q17LUw5/eaDs4IYdG8qyzcJnhKuESiKzy6KyeyqOOrA0z3
-	 626rmJiumvfbbr/fQqR66y45uuUtYM/FFhFKNTnT+r5R4jSTZzUizkf27pviqevnb5A==
+	bh=Br/Gcxr9g2w3EkdwdeEzZeNziIOExMIo+Mlz3ZAu7Pw=;
+	b=QyC0Wz74GyNCLimugtXcssLSeTlPJh+qD0QP35CKJ7CrIEr5sBKtUEkaRRteOlt3Lfg2
+	 nvkZz7qSJuuMjI/kQJEtgpBQBBCXlAL0+gIfJXJURYNUCnTGbDfxbzUpU+LKz2SIBMgaA
+	 6I5QsWE1LYX4ZlnOs+p1pGvUiHym/kyPeg+JRz6iyWulXtuiCIPCusGhGwYPzi0TMEIvs
+	 PVDhqWCOvJEHEaQdYqwOZVHBiK/GynyTUDPTMffxhc707K4L2KD7d8+22OMpPa+SHad4+
+	 ZV0zn+rbdlOiQLViOQUZ/d6hac4MXoUHrLxJpc7h+SXPr7KTnLwTbu7p1cGE6Tmy5ig==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797694398;
-	bh=OZGU240dJom0lab961WmPJoaIIL0UpzxQeBKCBJzzeI=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797694400;
+	bh=Br/Gcxr9g2w3EkdwdeEzZeNziIOExMIo+Mlz3ZAu7Pw=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=d4VW5lwLDFmXEVHyhQv+rxG4kZiI6/DnvqQ7wI0499droBI8rxM8Bl+LzkRiXfSy1
-	 aj2LYebnFrR9FdN4UApm2OHNqTYYgGp1K5zu5tIZa2ZSwcZhkPYVxcv0i7UfMUA116
-	 pNz4NLno6pI3hZfkWU12yuA+CVvMtRpK/Gw4RqgteqKn2TdKG/gw75A1JLJsMr2Buv
-	 1LDpQEzLUetNISi0G7WIGIr2cLW+AOLNUhNLA/8nb/pNz0bPF4JMZTyxeXAXIYsm+T
-	 128QX8ZgK5S8OE49BPnhMDVoYUDDq2/UBbekrm2SfxkgcV57aL7shntgC3Q50X8otu
-	 8hgCXI09OYNXA==
+	b=qgrhmfTSEBLh9J1YiTQ2iKFFY22Mrj6E263ruJ0Xd5U2JlToD3nNqgoedtWjbG0lv
+	 5LV2PPVLcb/2izdujdNYitxhM56+MGTXSw9SAuZloEP5Xf7bUQ7+k79PjeamBJ0Ag+
+	 /3rm15N8ByRRZx4dV8915jFGNbJJzebxmdkGd7BNPd7WpfPwylOT4CVmf2o3PCkqRC
+	 AbigZ+rOjp9AM0mDfFuNVHEVBJbmcFMERatHyCgouOftkNgwUrVOhHs6+Aq236vtrU
+	 SGiOSPmu1IpoHKDseAqT57L8RTiu1ZSe5kmP722kjnOZmgLr/KXWdTZwUbpOeBDDeK
+	 OgzBP7pwUWWsw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E6B96606E2;
-	Sat, 19 Dec 2026 15:33:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 68A68606F8;
+	Sat, 19 Dec 2026 15:33:20 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id DE0646C
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 216DB3499
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C443A400B5
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0E06C40063
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:33:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2V88CTriHE0A for <buildroot@buildroot.org>;
+ id ksffTh33xOKy for <buildroot@buildroot.org>;
  Sat, 19 Dec 2026 15:33:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A19A840063
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F0A0A400CC
 Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
@@ -77,36 +77,38 @@ Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=OJFcKb5H
+ header.a=rsa-sha256 header.s=a1 header.b=czcknOwz
 Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A19A840063
- for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:57 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F0A0A400CC
+ for <buildroot@buildroot.org>; Sat, 19 Dec 2026 15:32:59 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id ewQXxvTI0W4WdewQZxOEfl; Sat, 19 Dec 2026 16:32:55 +0100
+ id ewQXxvTI0W4WdewQdxOEhM; Sat, 19 Dec 2026 16:32:59 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797694375; bh=2+5r4YJDO8mMQdbkNbUFTHTyyoKUR8A0/rjLV0dEerg=;
+ t=1797694379; bh=rdaJQoLqaAF9C8OHpItxIeQCTwGWKK3Q+Uy0CTvcIx8=;
  h=From:To:Subject:Date:MIME-Version;
- b=OJFcKb5HpqC4hIDDAh/IBolfUN9QYr8SKBFauL1Goz7Bk3zE9GjokO+myRPr1sUIE
- UHU+JKmWr9VUf3ivvHyTL+xkaA7RCQcXZCZg1i98OxclODzU0Or5sgjzFRK2GO1OY9
- TkdNJH6gQbULjT88u9heOjZxZ2y0D+8TERLwMeQK1hRukIIlLfhiG5FstqjDDlYqJX
- YMvn6tu5kVaM6YJq9ZDzKAhtLxPN43oUH/q1gbABGGd1eRK7lSdksKJSTh5tZzrhJA
- 1mlkM4mDtkCRdFENGz42g0JreXcvpbxeHIhUHqyjrG/NxXyIaGSIf6PJ5aHCE0bUdM
- j4Hj+75ZYwf+g==
+ b=czcknOwzT/Dq2xh9ryGIuBisVgK9YXnxuyNMcbgwWdk0cS7mOQTxITM/tZ+ABB1C8
+ PevzLx+vBsF3rp/IEduobe3izcGLa2IHQUlTDyWS9Zxp2f7Obx73DX6mrAJCoAIRyZ
+ +eo26m3f20nbpi/jas7Dtj2814LRlcTZ1TtJ9xOzWNEmgmYsk+5j9ABREq+o1DAV26
+ YEaKRAL43aWn1M7BEvLTbTEeZXznT73O6AczaffwTM7S6YQV1CohxFxLr2elOu42I7
+ iXSj8MdMp8vOUN/YCpEmAuGJ5SLR9qiTNsDmRcktE+GbYyxopjfmVik0uRGBypGQWq
+ RMt1bbiQ4sAmg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Sat, 19 Dec 2026 16:32:36 +0100
-Message-ID: <7d4a4da214d2e0c7f78c169b908893f9c1d76447.1797694348.git.giulio.benetti@benettiengineering.com>
+Cc: Jorik Devreese <jorik.devreese@barco.com>,
+ Thomas Devoogdt <thomas@devoogdt.com>
+Date: Sat, 19 Dec 2026 16:32:44 +0100
+Message-ID: <16c2a6f1e56a85ee73d60ee66ae7b506adb06cde.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 References: <cover.1797694348.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfD+dvv9gNYXP2tFZEPPSZLDSF4G72o5SWYn7AQ8wGM7X2dXShM68BptIHba/5OzHF1VjEh+/hhEmnDForvHFwpt8pTXhFl7V+r/cxu57ATunfL5MnYJi
- 0a26v7rwGkykGyfWrPs9mhucqgjLqko+5J2fUPxVQjE4Y+KCN+whdw9ejOhheohUoxTwdAkUZEcEvHIo6PXK8ZwPSXry7UCOn0Z+R6l1mruDpGw6gJDqxVDh
- 3v+X4U+DkVk15OAvhbLN52exWqzTG4sCPVEP4N2DduY=
-Subject: [Buildroot] [PATCH v3 05/15] package/sane-backends: fix gphoto2
- build with C23
+X-CMAE-Envelope: MS4xfHMa08ZA1yhFNT5Xlizr1mpDKd5MVAaLH2qzaofm//xKE0pac2bwefbCuDWcqIizAN1p0WV8sf08kuKL2cZCcuzhOjCpLWfj1cI6VMdx8QZZrNTD5SJt
+ J7Ati+1qpX88yXg+S8t1naZzuhTSgfJjNjqAwt8aFnq8MAov6Vz+YqwShk8YJhO9gKaUGDhcv08OxPPXH4y42PFtlq+iufqoNR0SIfGCt+IrhYaviwG+U1Yu
+ UmhKsKma4KA7oNfSwJroKt/3vwu2//OiWGJubMkLELEfuHw96zSpM82B1tHMVhym
+Subject: [Buildroot] [PATCH v3 13/15] package/sema-linux: fix data
+ corruption in the secure nvmem driver
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -127,66 +129,64 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If libgphoto2 has been built before sane-backends, its backend is built
-too and fails with a C library that provides the const-preserving
-strchr() of C23:
+When a write to region 3 is made of more than one chunk and the last one
+is smaller than 16 bytes, the driver fills it with the beginning of the
+data instead of its end. For example, writing 33 bytes stores the wrong
+last byte.
 
-gphoto2.c:589:60: error: assignment of read-only location '*(const char *)strchr((const char *)*(folder_list + (sizetype)((long unsigned int)n * 8)), 32)'
-
-Backport upstream patch to fix this.
-
-Fixes:
-https://autobuild.buildroot.org/results/448/448abaa1c12a6d68f3fe190ea87128ab64945b70/
+Add a patch to copy the last chunk from the right position.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
-Changes v1 -> v3:
-- no changes
+Changes v2 -> v3:
+- add the upstream link to the package patch
 
- ...ix-build-failure-with-GCC-16-and-C23.patch | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch
+Changes v1 -> v2:
+- refresh the package patch with LF line endings
 
-diff --git a/package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch b/package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch
+ ...vmem-sec-fix-the-last-chunk-of-a-wri.patch | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch
+
+diff --git a/package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch b/package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch
 new file mode 100644
-index 0000000000..ea5bb42971
+index 0000000000..7f3f2367d8
 --- /dev/null
-+++ b/package/sane-backends/0002-gphoto2.c-Fix-build-failure-with-GCC-16-and-C23.patch
-@@ -0,0 +1,34 @@
-+From d04d17b456d9847021b6df6eb08a3419a75172cf Mon Sep 17 00:00:00 2001
-+From: Zdenek Dohnal <zdohnal@redhat.com>
-+Date: Wed, 7 Jan 2026 17:11:27 +0100
-+Subject: [PATCH] gphoto2.c: Fix build failure with GCC 16 and C23
++++ b/package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch
+@@ -0,0 +1,33 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Giulio Benetti <giulio.benetti@benettiengineering.com>
++Date: Sat, 19 Dec 2026 00:43:00 +0100
++Subject: [PATCH] driver: adl-bmc-nvmem-sec: fix the last chunk of a write
 +
-+The function `strchr()` in the standard C23 now returns const pointer if
-+const pointer is present as parameter and vice-versa, so if the returned
-+string is about to be modified, non-const parameter has to be used.
++In region 3, when the last chunk of a write is smaller than 16 bytes, it's
++copied to a temporary buffer, but always from the beginning of the data.
++So when the write is made of more than one chunk, the wrong bytes are
++written to the device. Add the offset of the chunk, as it's already done
++for all the other writes.
 +
-+GCC 16 started to enforce this rule, which made sane-backends to fail
-+during build when GCC 16 + C23 standard are used.
-+
-+Upstream: https://gitlab.com/sane-project/backends/-/commit/d04d17b456d9847021b6df6eb08a3419a75172cf
++Upstream: https://github.com/ADLINK/sema-linux/pull/3
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ backend/gphoto2.c | 2 +-
++ driver/adl-bmc-nvmem-sec.c | 2 +-
 + 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/backend/gphoto2.c b/backend/gphoto2.c
-+index 758829aee..386cecb20 100644
-+--- a/backend/gphoto2.c
-++++ b/backend/gphoto2.c
-+@@ -586,7 +586,7 @@ get_info (void)
-+ 	  folder_list[n] = strdup (val);
-+ 	  if (strchr ((const char *) folder_list[n], ' '))
-+ 	    {
-+-	      *strchr ((const char *) folder_list[n], ' ') = '\0';
-++	      *strchr (folder_list[n], ' ') = '\0';
-+ 	    }
-+ 	}
-+       if (n == 0)
++diff --git a/driver/adl-bmc-nvmem-sec.c b/driver/adl-bmc-nvmem-sec.c
++index dd26285..4cf4dd2 100755
++--- a/driver/adl-bmc-nvmem-sec.c
+++++ b/driver/adl-bmc-nvmem-sec.c
++@@ -263,7 +263,7 @@ static int adl_bmc_nvmem_write(void *context, unsigned int offset, void *val, si
++ 				if(size < 16)
++ 				{
++ 					u8 data[20] = {0};
++-					memcpy(data, val, size);
+++					memcpy(data, (char*)val + i, size);
++ 					ret = WriteODMMem(region, offset + i, data, 16);
++ 				}
++ 				else
 +-- 
-+GitLab
++2.47.3
 +
 -- 
 2.47.3
