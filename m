@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A365E606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 15:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35D2606A335
+	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 15:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cNuZTPEU;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ZE3d7maT
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=JrDT1rfE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=S75YKqgd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6A09360643;
-	Sun, 20 Dec 2026 15:38:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 760B94061E;
+	Sun, 20 Dec 2026 15:38:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AWic9nYlHFb6; Sun, 20 Dec 2026 15:38:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AC30460621
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797781089;
-	b=IPcv4I/3PNlCSaTXlqAohViN3Fo96+GcMHUL07N4icLiksQwmfDK3cB6uo/MrZImcy3Y
-	 QsWtmsoRnV5UHEVO/6ebOgiTmL+mkW0xOaO0DldSjR8Cbkpc+xnLp0x89bMsqkkl3YHd5
-	 MOLkuIRe44Saeh4UUx/MsmmQj+aWLTTv9AdQLSI0hpyZwiIQjKbeyuoX1eIT3BiLjLlLz
-	 myHzfkLI+UzRTRAOOLN1yaO6flIO/vvtvOZ2ESd1/uSE86RKzJVVf1nBTNBQ2xsYh/JLV
-	 ydfPGwEz8PS3CoeXK0kZhA5LKLZ4SQsukKmuATJGwUigXs4K73kAFGYL0gypYtwFbqg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id mpwCvAnh27LL; Sun, 20 Dec 2026 15:38:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1636240652
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797781119;
+	b=DDMU5QRIHi1KI9xuelPNJSSnBVww6xEQbzGFR6MHeeOB0j9k11Zqs3dPFU9cdTDJ792S
+	 tvL4GzdmExVpSbvStITMypnfe1BkbrzbuDgFISr/bytL8mtbPC8A/dWv3YF1IHajbU/ia
+	 Tx60zWD1g3NsY0Pra2XQRlPuFtCs2h1/mcWCltEEIiLx3E7L2em34wzYNglApzDsvoYtP
+	 BImZERuL+bWnMx1fcyKdzrw/wtAPoQfNVlpiMUaRlR0AXSUfi9vELjQHoaT7dhSmc4NNA
+	 EDA1NzOfnRT0qpX5faJikjcWG63RSLEYVAB4+n9bu5diC+GbkinsS9NshpBZeLNqAoA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797781089;
+	c=relaxed/relaxed; t=1797781119;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,80 +31,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:To:X-Mailer:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Cc:Content-Type:Errors-To:Sender;
-	bh=eAsk7mUCgLqwjyo0PKlq3roMQFnX4270RCoVM3qIjkM=;
-	b=PC+Tr8+bvR9meqxx/CzVbDuBREy657xOAIEEaqNkF490OI3ibueFY48UXGhKD/r8ImMy
-	 Rs3i1dC3CSXhB9h3SgDwsYj3L2yzvI2NbpF8Au9/pTcbZVnHrlIZ2Y2O2sxC1g2SxOsya
-	 /OknVqrmaQsGH273OLrr5ePL2CkgP26oBOFdQY+Cl1EMa/kjclV1SxrKR6yOUhsA9XOlE
-	 TfXqbBkddk/rBnwTDh8cY3yRSuuMv0py9xfh/KX1I+arnoMYXXPBSWNJ/2jmvdIn1nYVg
-	 k/C0Kxi/SI1SKLEdqy36khN5M9SQT1ZyhWyJsmtWK4FPU80pGhqf1eAMU6cShlKsWJQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=PSM0plMsVqG3otzJ6cdLI3yU6Wz3hl7obrPFfeTRiqU=;
+	b=O0tEGd8IAKt54arWQViMN+YG/8EPpO+hJ3QO0ksRCNfQTYaQ30CutD4ehcPLXxHXHKxc
+	 Twi5vT+iaPRirbdlfMQZvkPLpIUwF7SoccFVx//v1iJoAJBgx8y9Tf/qAZ3ODovbBpaL4
+	 YMAYTuqzPO2DpBG0/4QjgFQ8AIfyTiZ4kYl3jdtW1MyZUlL6GkahTbsOnDVZcL3UJXzmT
+	 JN5XIaLyi4b3AWkcc4evrbtB+NKQEXS7p4MiHb3bg46+oRiOdWpLOTs3gRLfkR/Bl4bAT
+	 MiM92AhDr5xACmAMyxy6clXi5oSXScGX4NaciYUBzoxKTDTv/YyneHFnwlYA/t4yOBw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797781089;
-	bh=eAsk7mUCgLqwjyo0PKlq3roMQFnX4270RCoVM3qIjkM=;
+	s=default; t=1797781119;
+	bh=PSM0plMsVqG3otzJ6cdLI3yU6Wz3hl7obrPFfeTRiqU=;
 	h=From:Date:References:In-Reply-To:To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=cNuZTPEU0ywdJRAC05e6WPlTfDPyqs/WLocR7OKhCg76GQyiFPMOd2XDnW8RlPlLo
-	 eEWv8kQKOvx6vrrgmTqpGJ01AX3UmfCAnAVAM3sUvhXt84sa4F4S9aK9oaSmQzJv/n
-	 dFNm67qiayl1wvra3UTb29EqRznScMvq77KOaPAmhaXi8ztWG23VyvXHfiSMZPYimu
-	 vBhft2+bjk3jMYpu+IxveOPzd1HE8zKF8BqC9FluZRxG91oxpaJE7sNj5AZtvMWnNk
-	 hjHh8qd3OEK3O07t3gu4ucsLYoK/mYNnrdV20W5D42bUX2kQhGb63e1sIYAonq9h8R
-	 dCG5/XNCCAqIw==
+	b=JrDT1rfEPRuhM5vgISB9EtcP2SYgpu7f5ZPJs3izhre79BcljDbKltXzmWMV+/Qbi
+	 3u/cdn2Plpl9rFduRFVsVf5cjiWNLM3Q+RMSZ7yTyWT1SVsB4snNBCRhVn7K73CLmZ
+	 t2IXS+scjrGj9o8V3NOWePWdpTZ4ppq4frcWs/YgZRpXBQ+vD9wIMwWLT5ntZ+/d7z
+	 w7rK+mL54GarCDDUlXrN6EM7QwNw0vZZj4kCGxUUOwTcVEjv3LKfsHi8+HlQjSB/ZB
+	 W46q5YT0pE8LKmqNoywjmhfUM0oZv45wB3f63GX+p3IbMojcZUw9IrWUfLTIiQpfdY
+	 UYwy2Tlnu/E8g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AC30460621;
-	Sun, 20 Dec 2026 15:38:09 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id ADBB59DF
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 15:38:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1636240652;
+	Sun, 20 Dec 2026 15:38:39 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4E1D19DF
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 15:38:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 9EFB8406DA
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 15:38:07 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 33C3C400E7
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 15:38:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7V3y43i2eGO2 for <buildroot@buildroot.org>;
- Sun, 20 Dec 2026 15:38:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C5800406D7
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HX3KcaclOVFP for <buildroot@buildroot.org>;
+ Sun, 20 Dec 2026 15:38:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7BD3640042
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.146
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.146;
  helo=smtpweb146.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=ZE3d7maT
+ header.s=a1 header.b=S75YKqgd
 Received: from smtpweb146.aruba.it (smtpweb146.aruba.it [62.149.158.146])
- by smtp4.osuosl.org (Postfix) with ESMTPS id C5800406D7
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 15:38:03 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7BD3640042
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 15:38:33 +0000 (UTC)
 Received: from smtpclient.apple ([78.209.51.177]) by Aruba SMTP with ESMTPSA
- id fIz1x3EmWhnl0fIz2xaWfW; Sun, 20 Dec 2026 16:38:00 +0100
+ id fIz1x3EmWhnl0fIzWxaWih; Sun, 20 Dec 2026 16:38:31 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797781081; bh=RgBXlTmYl4BMgq0XLugwVZxoMmYXFJHYaK4aBRdS9zc=;
+ t=1797781111; bh=FdcXVOSu2y01uYeglhxD3ISW8bO2BiPR6uvvB3cztPo=;
  h=Content-Type:From:Mime-Version:Subject:Date:To;
- b=ZE3d7maTPWstEY60mWoi0fXc1n7iJsdrMntdgPCxOdrVezFBIxSxrigq/CimiBrjF
- 8vi0cE9xh+Q7LT2BMZBVq3gflVs+J+KTxV7QHn1uNR+db+phzpt1Oy099slHQwKNCW
- zlPqR5SIj6kuFb6n0iL+toRxIwax8YhZNH1nqIcY5xf2aHG6+q1Vzq5URj10J9VL4u
- EN48wEjGfnt0FPCqwk0TdxFkisvGFjajbh1/PVDAR3E9LjK6wtm4b1FdklOCOFbV33
- mbderb/tuRXxnq0nZePXvR1cR4DS+1l2sB7A/O/FprS/YQ5bAxmrbC2fR5m/xR/2k0
- 3m+jIx/31V6Cg==
+ b=S75YKqgdtq65/GeRD+QYRfwhlL2gZiZam1xx+De1m3gQOwnCq8PbF0Ih4nSduR12I
+ 4qYXLwVPwRNCeIXdRpeqSIcdU6g2nT2y+op7GwT71yfSWrZUQY9IvUV5rDVSZZ6U1F
+ yOdPFKqIBbEfTn7ReX2aECiDW0zTd47mlMgCNK2wtI+KmNE8L8ceeh55QQQQWXhf23
+ xajGgq6K6y+L7e0WI3c01tpyOlUHA2/hYBARZTD35Eq1J3sa5FBprJjYf9Q0MOMM31
+ HrS/l89tbCIcggIzgwhoaY7wzDJu3Z1jT5IaNUHC5oqdu+jnhKyXpwn60Ktfm7uRL/
+ DMCuiuTeBXI1Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (1.0)
-Date: Sun, 20 Dec 2026 16:37:59 +0100
-Message-Id: <4F95EA07-FF86-4FB2-868A-0CB8704948C7@benettiengineering.com>
-References: <CAMEJZcFVnR8Za=v3eOLgqY4GQ=8CinqqZubBaft3Jhfb1+19PQ@mail.gmail.com>
-In-Reply-To: <CAMEJZcFVnR8Za=v3eOLgqY4GQ=8CinqqZubBaft3Jhfb1+19PQ@mail.gmail.com>
+Date: Sun, 20 Dec 2026 16:38:30 +0100
+Message-Id: <EEB779DB-56ED-42DE-A07D-25D7FB2CD498@benettiengineering.com>
+References: <4F95EA07-FF86-4FB2-868A-0CB8704948C7@benettiengineering.com>
+In-Reply-To: <4F95EA07-FF86-4FB2-868A-0CB8704948C7@benettiengineering.com>
 To: Janne Heikkinen <janne.m.heikkinen@gmail.com>
 X-Mailer: iPhone Mail (24C69)
-X-CMAE-Envelope: MS4xfEqWPhjx28Ix3HAn71l9Ukf3PtvzxgRWxhtoyrs++shnXst3bP2ZlY81344HXU/tzc2lF2mFS810fm8gShv69vRAdVXYsRISrqVWdif7EYgWASqoaziA
- O9uI2Uzb9oXXk7u8uZ7NDEqkcmQKS7QIR224Zm9Z3wGfqUgeDCJZMsGq15U8ulPUiZ7Ac5LeZTQJRdZSxIK7ZB4+T5WWq6hpL00gdje9dJS05MAes84IDYCe
- 8kdEa5G6syEdC+Mc27/xjPEcWipbfRx1Dg9lcHtdsAC/prxjchPq3kEMkCLqfrYpIH+WwdQ64lnbUTNA70n7wXHGwDGgny7GpH26TuWNmSR0B/VAn4q+wTZS
- OZu//kDmq6ieeZ8DBb5cbBEH0y+aHSrmu2z+3hV82C6VIBWbd6IYp+l+bBgDwqkktFR7J50Ye1O3DHNc6rvNOSG3n7vvFJdZ+vHjlvBHoM3SOr3VBUVH3scP
- in0N+bYYUo1ypPwA
+X-CMAE-Envelope: MS4xfIm2MlAIfWTHo2O1KgDIo1xMq7p7nELiV+4XYIAbM8KJbiPda79AVWhW+kDxd1NuJY2pNV21qSsa0qdriPQmQV+8ukygGhddOyrFvMIB6tizioxegrLP
+ p3ErgyBMwk7ET0baj/3IUY4h/bVsucJqvTAIS3NXImNwMwuVOAblKpZX8/t4rT9VcCKBA85LSx0Zm0cKZGq0jH9aY650z/w38i1zeU9E2xpfmzCanITCbLY6
+ dzzlF1yteoJHKThcjBkOlSBMNL4ZGbHgvED/DGKVKTI1VSNUw9lERJxnPzoBmDrVi7MIgsNZrKJmn1BN0LmLFLjSlrWvOlFSNVQhf0oOvxrLidG+qmh3Fbwm
+ jf5Q1nwR3xwUFTDq1oE3FG/M3KWHgs4P/wwwRzGvKf7jhjTg+AU9UosbrjZTLde6ilOOskvm6rHyNCch7cTbKU9FFw4JOAQO0Q2SOGZusve+6WxYLW1guMPt
+ +uUYf83hA9fS97Gb
 Subject: Re: [Buildroot] Removing ne10 from Buildroot
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
@@ -119,7 +119,7 @@ Cc: Julien Olivain <ju.o@free.fr>, buildroot@bubu1.eu,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Buildroot <buildroot@buildroot.org>, Romain Naour <romain.naour@gmail.com>,
  Arnout Vandecappelle <arnout@mind.be>, fiona.klute@gmx.de
-Content-Type: multipart/mixed; boundary="===============5923248178192288395=="
+Content-Type: multipart/mixed; boundary="===============0430583071023154314=="
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-1.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
@@ -130,89 +130,95 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---===============5923248178192288395==
-Content-Type: multipart/alternative; boundary=Apple-Mail-12D2F338-07C4-4D50-8600-1B1C162D6491
+--===============0430583071023154314==
+Content-Type: multipart/alternative; boundary=Apple-Mail-2B5D94AE-256B-4004-A957-C5E73F8D1587
 Content-Transfer-Encoding: 7bit
 
 
---Apple-Mail-12D2F338-07C4-4D50-8600-1B1C162D6491
+--Apple-Mail-2B5D94AE-256B-4004-A957-C5E73F8D1587
 Content-Type: text/html;
 	charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
 <html class=3D"apple-mail-supports-explicit-dark-mode"><head><meta http-equi=
 v=3D"content-type" content=3D"text/html; charset=3Dutf-8"></head><body dir=3D=
-"auto">Have you tried to give a go with:<div>utils/docker-run</div><div>and i=
-nside there start:</div><div>util/test-pkg -p ne10 -a</div><div>?</div><div>=
-<br></div><div>That tests many tool chains and archs&nbsp;</div><div><br id=3D=
-"lineBreakAtBeginningOfSignature"><div dir=3D"ltr">Giulio Benetti</div><div d=
-ir=3D"ltr"><br><blockquote type=3D"cite">Il giorno 20 dic 2026, alle ore 16:=
-19, Janne Heikkinen &lt;janne.m.heikkinen@gmail.com&gt; ha scritto:<br><br><=
-/blockquote></div><blockquote type=3D"cite"><div dir=3D"ltr">=EF=BB=BF<div d=
-ir=3D"ltr">"Next thing would be to properly sort out those test related CMak=
-e files so that all unit<div>tests could be built automatically."<br><br></d=
-iv><div>Ok, I had missed "-DNE10_BUILD_UNIT_TEST=3DOFF" in <a href=3D"http:/=
-/ne10.mk">ne10.mk</a> and this seemed to<br></div><div>override it in all di=
-rectories. After changing that to "ON" there is actually only one problem<br=
-></div><div>in the actual test C source code, there's missing "extern" in on=
-e header file which results<br></div><div>in double definition.</div></div><=
-br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D=
-"gmail_attr">On Sun, Dec 20, 2026 at 5:01=E2=80=AFPM Janne Heikkinen &lt;<a h=
-ref=3D"mailto:janne.m.heikkinen@gmail.com">janne.m.heikkinen@gmail.com</a>&g=
-t; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px=
- 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=
-=3D"ltr"><div><div>Hi all,<br><br>Well, I did some practice and this is what=
- I came up with:</div><div><br><a href=3D"https://github.com/jamse101/Ne10" t=
-arget=3D"_blank">https://github.com/jamse101/Ne10</a><br><br></div><div>With=
- these changes I was able to run my own small test program and also all of t=
-he unit&nbsp;<br>tests included in ne10. All of the FFT related tests run fi=
-ne but in few other tests there<br></div><div>were failures which looked to m=
-e like they could be just results of accumulated rounding</div><div>errors.<=
-br><br></div><div>Problem with the unit tests was that I had to made small t=
-emporary ad hoc patches and<br></div><div>modify the code in the middle of t=
-he building to get all those tests built. Reason for this<br></div><div>was t=
-hat old CMake code related to these units tests behaved very differently to w=
-hat&nbsp;<br>I'm used to with newer CMake versions.</div><div><br></div><div=
->I attached my new ne10 package files.<br><br></div><div>So, is this "qualit=
-y level" good enough for Buildroot to include my new ne10 package?<br></div>=
-<div>If it's ok, then I'll make the final patch during next week :)</div><di=
-v><br></div><div>Next thing would be to properly sort out those test related=
- CMake files so that all unit<br></div><div>tests could be built automatical=
-ly.</div><div><br></div>BR,<br><br></div>Janne Heikkinen</div><br><div class=
-=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Dec 20, 2026 a=
-t 12:11=E2=80=AFAM Giulio Benetti &lt;<a href=3D"mailto:giulio.benetti@benet=
-tiengineering.com" target=3D"_blank">giulio.benetti@benettiengineering.com</=
-a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px=
- 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div=
- dir=3D"auto">Hi Janne,<div><br></div><div>just to clarify, one thing I=E2=80=
-=99ve missed below is that:</div><div>after forking into your personal space=
- you redirect Buildroot package ne10 URL to it and you maintain it, hence yo=
-u add yourself to Buildroot DEVELOPERS file as ne10 maintainer.</div><div><b=
-r></div><div>If that works for you simply send a patch for it if you find th=
-at ne10 project is dead.</div><div><br></div><div>Best regards<br id=3D"m_-7=
-933357599535431495m_-4908448788232585501lineBreakAtBeginningOfSignature"><di=
-v dir=3D"ltr">Giulio Benetti</div><div dir=3D"ltr"><br><blockquote type=3D"c=
-ite">Il giorno 19 dic 2026, alle ore 19:47, Janne Heikkinen &lt;<a href=3D"m=
-ailto:janne.m.heikkinen@gmail.com" target=3D"_blank">janne.m.heikkinen@gmail=
-.com</a>&gt; ha scritto:<br><br></blockquote></div><blockquote type=3D"cite"=
-><div dir=3D"ltr">=EF=BB=BF<div dir=3D"ltr"><div>Hi all,</div><div><br></div=
-><div>Yes, forking is of course one possibility.<br><br></div><div>BTW. I ju=
-st noticed today that ARM has added Ne10 derivative FFT routines into<br></d=
-iv><div>CMSIS-DSP which I've used with Cortex-M controllers earlier:<br><br>=
-<a href=3D"https://github.com/ARM-software/CMSIS-DSP/tree/main/Ne10" target=3D=
-"_blank">https://github.com/ARM-software/CMSIS-DSP/tree/main/Ne10</a></div><=
-div><br></div><div>But it does not seem to be compatible with ne10-1.2.1.<br=
-><br></div><div>This bug I mentioned earlier:<br><br><a href=3D"https://gith=
-ub.com/projectNe10/Ne10/issues/194" target=3D"_blank">https://github.com/pro=
-jectNe10/Ne10/issues/194</a><br><br></div><div>Well, people who use this lib=
-rary know their hardware, so checking support for NEON&nbsp;<br>from /proc/c=
-puinfo does not even make much sense.</div><div><br></div><div>BR,<br><br></=
-div><div>Janne Heikkinen</div></div><br><div class=3D"gmail_quote"><div dir=3D=
-"ltr" class=3D"gmail_attr">On Sat, Dec 19, 2026 at 5:08=E2=80=AFPM Giulio Be=
-netti &lt;<a href=3D"mailto:giulio.benetti@benettiengineering.com" target=3D=
-"_blank">giulio.benetti@benettiengineering.com</a>&gt; wrote:<br></div><bloc=
-kquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1=
-px solid rgb(204,204,204);padding-left:1ex">Hi Janne,<br>
+"auto">OFC pointing to your repo<div><br id=3D"lineBreakAtBeginningOfSignatu=
+re"><div dir=3D"ltr">Giulio Benetti</div><div dir=3D"ltr"><br><blockquote ty=
+pe=3D"cite">Il giorno 20 dic 2026, alle ore 16:37, Giulio Benetti &lt;giulio=
+.benetti@benettiengineering.com&gt; ha scritto:<br><br></blockquote></div><b=
+lockquote type=3D"cite"><div dir=3D"ltr">=EF=BB=BF<meta http-equiv=3D"conten=
+t-type" content=3D"text/html; charset=3Dutf-8">Have you tried to give a go w=
+ith:<div>utils/docker-run</div><div>and inside there start:</div><div>util/t=
+est-pkg -p ne10 -a</div><div>?</div><div><br></div><div>That tests many tool=
+ chains and archs&nbsp;</div><div><br id=3D"lineBreakAtBeginningOfSignature"=
+><div dir=3D"ltr">Giulio Benetti</div><div dir=3D"ltr"><br><blockquote type=3D=
+"cite">Il giorno 20 dic 2026, alle ore 16:19, Janne Heikkinen &lt;janne.m.he=
+ikkinen@gmail.com&gt; ha scritto:<br><br></blockquote></div><blockquote type=
+=3D"cite"><div dir=3D"ltr">=EF=BB=BF<div dir=3D"ltr">"Next thing would be to=
+ properly sort out those test related CMake files so that all unit<div>tests=
+ could be built automatically."<br><br></div><div>Ok, I had missed "-DNE10_B=
+UILD_UNIT_TEST=3DOFF" in <a href=3D"http://ne10.mk">ne10.mk</a> and this see=
+med to<br></div><div>override it in all directories. After changing that to "=
+ON" there is actually only one problem<br></div><div>in the actual test C so=
+urce code, there's missing "extern" in one header file which results<br></di=
+v><div>in double definition.</div></div><br><div class=3D"gmail_quote gmail_=
+quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Dec 20, 2026 a=
+t 5:01=E2=80=AFPM Janne Heikkinen &lt;<a href=3D"mailto:janne.m.heikkinen@gm=
+ail.com">janne.m.heikkinen@gmail.com</a>&gt; wrote:<br></div><blockquote cla=
+ss=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid r=
+gb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div><div>Hi all,<br><br>=
+Well, I did some practice and this is what I came up with:</div><div><br><a h=
+ref=3D"https://github.com/jamse101/Ne10" target=3D"_blank">https://github.co=
+m/jamse101/Ne10</a><br><br></div><div>With these changes I was able to run m=
+y own small test program and also all of the unit&nbsp;<br>tests included in=
+ ne10. All of the FFT related tests run fine but in few other tests there<br=
+></div><div>were failures which looked to me like they could be just results=
+ of accumulated rounding</div><div>errors.<br><br></div><div>Problem with th=
+e unit tests was that I had to made small temporary ad hoc patches and<br></=
+div><div>modify the code in the middle of the building to get all those test=
+s built. Reason for this<br></div><div>was that old CMake code related to th=
+ese units tests behaved very differently to what&nbsp;<br>I'm used to with n=
+ewer CMake versions.</div><div><br></div><div>I attached my new ne10 package=
+ files.<br><br></div><div>So, is this "quality level" good enough for Buildr=
+oot to include my new ne10 package?<br></div><div>If it's ok, then I'll make=
+ the final patch during next week :)</div><div><br></div><div>Next thing wou=
+ld be to properly sort out those test related CMake files so that all unit<b=
+r></div><div>tests could be built automatically.</div><div><br></div>BR,<br>=
+<br></div>Janne Heikkinen</div><br><div class=3D"gmail_quote"><div dir=3D"lt=
+r" class=3D"gmail_attr">On Sun, Dec 20, 2026 at 12:11=E2=80=AFAM Giulio Bene=
+tti &lt;<a href=3D"mailto:giulio.benetti@benettiengineering.com" target=3D"_=
+blank">giulio.benetti@benettiengineering.com</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
+ solid rgb(204,204,204);padding-left:1ex"><div dir=3D"auto">Hi Janne,<div><b=
+r></div><div>just to clarify, one thing I=E2=80=99ve missed below is that:</=
+div><div>after forking into your personal space you redirect Buildroot packa=
+ge ne10 URL to it and you maintain it, hence you add yourself to Buildroot D=
+EVELOPERS file as ne10 maintainer.</div><div><br></div><div>If that works fo=
+r you simply send a patch for it if you find that ne10 project is dead.</div=
+><div><br></div><div>Best regards<br id=3D"m_-7933357599535431495m_-49084487=
+88232585501lineBreakAtBeginningOfSignature"><div dir=3D"ltr">Giulio Benetti<=
+/div><div dir=3D"ltr"><br><blockquote type=3D"cite">Il giorno 19 dic 2026, a=
+lle ore 19:47, Janne Heikkinen &lt;<a href=3D"mailto:janne.m.heikkinen@gmail=
+.com" target=3D"_blank">janne.m.heikkinen@gmail.com</a>&gt; ha scritto:<br><=
+br></blockquote></div><blockquote type=3D"cite"><div dir=3D"ltr">=EF=BB=BF<d=
+iv dir=3D"ltr"><div>Hi all,</div><div><br></div><div>Yes, forking is of cour=
+se one possibility.<br><br></div><div>BTW. I just noticed today that ARM has=
+ added Ne10 derivative FFT routines into<br></div><div>CMSIS-DSP which I've u=
+sed with Cortex-M controllers earlier:<br><br><a href=3D"https://github.com/=
+ARM-software/CMSIS-DSP/tree/main/Ne10" target=3D"_blank">https://github.com/=
+ARM-software/CMSIS-DSP/tree/main/Ne10</a></div><div><br></div><div>But it do=
+es not seem to be compatible with ne10-1.2.1.<br><br></div><div>This bug I m=
+entioned earlier:<br><br><a href=3D"https://github.com/projectNe10/Ne10/issu=
+es/194" target=3D"_blank">https://github.com/projectNe10/Ne10/issues/194</a>=
+<br><br></div><div>Well, people who use this library know their hardware, so=
+ checking support for NEON&nbsp;<br>from /proc/cpuinfo does not even make mu=
+ch sense.</div><div><br></div><div>BR,<br><br></div><div>Janne Heikkinen</di=
+v></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr"=
+>On Sat, Dec 19, 2026 at 5:08=E2=80=AFPM Giulio Benetti &lt;<a href=3D"mailt=
+o:giulio.benetti@benettiengineering.com" target=3D"_blank">giulio.benetti@be=
+nettiengineering.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);=
+padding-left:1ex">Hi Janne,<br>
 <br>
 have you considered simply forking the project into your personal space<br>
 and redirect URL to it?<br>
@@ -501,11 +507,11 @@ r>
 </blockquote></div>
 </div></blockquote></div></div></blockquote></div>
 </blockquote></div>
-</div></blockquote></div></body></html>=
+</div></blockquote></div></div></blockquote></div></body></html>=
 
---Apple-Mail-12D2F338-07C4-4D50-8600-1B1C162D6491--
+--Apple-Mail-2B5D94AE-256B-4004-A957-C5E73F8D1587--
 
---===============5923248178192288395==
+--===============0430583071023154314==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -516,4 +522,4 @@ buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
 
---===============5923248178192288395==--
+--===============0430583071023154314==--
