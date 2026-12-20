@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC551606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 21:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F31606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 21:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K9QzAvkA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=IjKZavYC
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XaJRDTqy;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=gS9O7cN5
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9942D6060D;
-	Sun, 20 Dec 2026 21:30:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C523D6060D;
+	Sun, 20 Dec 2026 21:30:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BxNTlLCN4z9g; Sun, 20 Dec 2026 21:30:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 901BD60615
+ id JbGpDRIeMtcW; Sun, 20 Dec 2026 21:30:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AE7FE60615
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797802204;
-	b=bHmNujqJ+nTG9aaGGyb+tifRe7v/ZsHfPY0eGG1UbkQE4/RjEHS1BIHfaXsgduQWeZvP
-	 1+7zqY13NjDnhO+FI3QcYt4I/fpaOQ9cQAQd2NK4Yqh+M9LyPbRpz10lb10np5nYRRo70
-	 HBvdi2P5w8PpXtaKJUg0mP+bTLBsil83UdPLORJNenIjdJdd4hv7a0ZsJ2uILGxvpGv48
-	 jZvEnRv/R8GFNzIKnN7NshnaKCrM72HbNDWSP2ZSVrO11+/iDAE+JWxhL6CHbRI69mc4O
-	 OJK4KxS2X2UzJGRes5xJrwDiNUJiK/6jpWy9S3pVmnP09RXJPGBbIboTZoWGwYurHLw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797802216;
+	b=KxRE51oRqo97gutAmwbR1X9HYDjS9fD0Sxqbt1jiq+crnculPB/JgZiHakDkeBq2FXbh
+	 iE9nG7eheSRPQoPRb1BDZDPlhxYgGVeo9wr78090pAv+ebCa9O5At4PG37DEQ5khctfj4
+	 +USqp9ELQMAGKzOqsAZKy6FItxpBBlHqjEJ1vUiPHLSLHxDp6W51wDSEBOdvT3GJKkU77
+	 VKX5i3/mHHMuaOomvq8MJr1llqNBwDKgd/GryDWZYaSp2QRFmQbzNKI0koyifAqjF8t90
+	 /py2ENea64BR4bP38ba53FbRrA7WO2btb793mcygKchArCLEjfnsh0aqFA0WzAay6yg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797802204;
+	c=relaxed/relaxed; t=1797802216;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,97 +32,96 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=FZe9qZTlG8syAXJdIa5YHFK+wdrOfGV2WpPxEchg0+U=;
-	b=hQtj2/aW8mm8USv/ixoLD0eCAp6BLXqU2U1OVZrOQ7kVNYEljzMk93dgli+NCMSL5Ry/
-	 MfSS9gv76z+xXqkYJ4xiNZ/opKJ60dE++Lj8dV2AwL9cbWpGGifEmpCBofA2TrC6vDUj6
-	 KKOxfdTvkQ2YSo+mOHtS7rBGa48KZFHjrQRADyLfUYq+ALFCNyfTBG2P3pzHFkvD7p5oH
-	 N/bEbBH3Mm45BbIShYNLxBnKmnmUDQZZ3NKoRA7uvZ7H9TVH4scxcHzOWQp+C4F7zcF0w
-	 xf5v8s1qJTPHCtFdpsnuXN1xZDN0qbipz1eQqW3CQDj/utAk4EZ/TDEczohIWW8NCGQ==
+	bh=HgEJRBH6IHRCCaLJFD6QPvtRVtpdf5yJNyCK95Wi074=;
+	b=Dopw+APgXwxUy/yIvioQ9rTb9YU7XkAEpX00h4J+Gr/wC5MEkee4w38On1CX/EJS08sK
+	 iP8NJav/HTpILoItr6J9ONpFscLEIEzlVjJIkxc6RzjgpVdG66QEn1p9PGawqw9asHmRM
+	 osItShMbZJQKqRlkBZpeUr6N0Kq6PQnKk3KSbu9Fd7incRiDCoj6VRj81lGyaLHMPctdL
+	 TugxxaaApFnPEjqSt9pJ6z1aiHm3rxpVPJlzbnjQw+QB+8co5fRO43DNAj5slHpbsSI1W
+	 ocwL0uT2DJWtMcfGF5NBQOzMG834M9SOCZA1VOsaEDsdhtwTWpRAth6UQeXySOk8otg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797802204;
-	bh=FZe9qZTlG8syAXJdIa5YHFK+wdrOfGV2WpPxEchg0+U=;
+	s=default; t=1797802216;
+	bh=HgEJRBH6IHRCCaLJFD6QPvtRVtpdf5yJNyCK95Wi074=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=K9QzAvkAGLgwbnBAG6WLVnf8SeV4YZMg5J+AOchS08OOda+IzJ12/Qc9mkJxdsW9R
-	 YhwElUNGU5qHgLX9MhnrgJDoU4BN04MGLiBfecLvT80jZq/0Eo3su89x64GU437Etc
-	 TVqCTFWMYzucronUgNTzp4XvIEThPqwE6QXMaremBI5Pyku/pNTsqgJVZLEoSGohxm
-	 qzwtmJPJrHYmfZmf7oHHDhLbyDa04H4UZrGGvGob3k2gTKL+/UriFkoOLLa0tARk0K
-	 tcj1po0JX11ZG7O37Ob5Y6TRO05rXXzwvjPI00jCl0ZhCT7Y/eg6FvDIB25y9Kgp+u
-	 iQG6fpzmpYQSw==
+	b=XaJRDTqym0+6NW1dJK5yd3WWIy3JzNm4KLSXH5SAx1zE8oPA4cWNdJaWzzyReV+6B
+	 z5aGmzzgRHPr/ZCE+2ppNHJ3Am48xUl0Uoxxz91LEw6vRFLIQAYuNLq66+CKSb92/n
+	 Ji4NPJ9nyTXHdnx+c8+jUp11MO5DwDBDFc7uXLdV4rfVfFrG0IunF2AMkFeH7WwJbk
+	 AbgO8bjx3s6jAzTOUDj2PbvXil3lIDDxMsDvLNV1Qc3Ns1nkUnBE5hfCoWN0FpVI8P
+	 qI2jts1BbYyA9l85WjEXhE8L8TA6/eiBF9aiucdsA1z/F9X5PK6k6Zmg05777nmmru
+	 dDvKI/k4yaoxw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 901BD60615;
-	Sun, 20 Dec 2026 21:30:04 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 2ABE7EC9
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AE7FE60615;
+	Sun, 20 Dec 2026 21:30:16 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id EAC919DF
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 1B6F5400A1
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:03 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id E834A4062A
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iKwCFcurdzVW for <buildroot@buildroot.org>;
- Sun, 20 Dec 2026 21:30:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0C15D40076
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LJe9qJaZ5vn1 for <buildroot@buildroot.org>;
+ Sun, 20 Dec 2026 21:30:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C0B3940626
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
- header.a=rsa-sha256 header.s=kas202611250045 header.b=IjKZavYC
+ header.a=rsa-sha256 header.s=kas202611250045 header.b=gS9O7cN5
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 0C15D40076
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:01 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C0B3940626
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
- s=kas202611250045; t=1797802138;
- bh=ScyRqiVJIweJZG52/UIfHzW4e4beNzOPwnSxHukbbhw=;
+ s=kas202611250045; t=1797802142;
+ bh=KGVYIpxKj0numo5LQQs3UYVck2BegMTmbgygVQLDf6I=;
  h=From:To:Cc:Subject:Date:In-Reply-To:From;
- b=IjKZavYCidM4VhBCswNcsCB3R3WYPkujnOh4oQOtWPMh21Marspe0jg/53DMWQYGJ
- 47HKVkKsD3v24O0LYZXwYw3zD243Ii5R8pTH3K6m72Dv236n9VAsIlx1LHMouKViCq
- QWLgRkI4vSaV6zPNRdfzkVnMnbfbYbtNm1X6TXJRd9+So05qKMZtxfsPSOynfmhR1P
- IFrfygs6UIEDbdhdj0c6UODgN9138Sa+09A5DdvClUZBR08wVL61TUUwpM9ZOBPUiX
- 9Y5hAppvloiWOho96VrGxtFl76pcpbo1NWmOKtpo0jgwiemcq2+Qo3IaufcQJ/kz4X
- FAtjewk2ivuvg==
+ b=gS9O7cN5a3+MvQXWihz/9hJYkKwbgmXbo43kOx8sHwczLVBM9z4RqnJWMoF6YXXUX
+ gwacpTwUi3/wIbH1JhpWhjTDhE9IntY5eejbT7pEpNbUHdas2ICNmTHtJO37JOKusK
+ VF4JsxQ/HJd1YyyPsPtpjJZ4xdhqOgGzy1vJxHvx7Bj9t8Tj67pbgMhSWtGqzoF8VD
+ 8QuCGqNtaAtU8ndWPZyH7I4l7b4dOp6pUxkL/ynR2WqrN5AYc7YPYhDCQYiOL1UWZn
+ P6YiKkOugruB6Azz2UrKRM3lylRzB1sxd/wZuxllxpp0eolJKHVgz1skHa6pjdhaeA
+ GuEv5RnG90CrA==
 X-KAS-Sym: v3:f51bdf72230551df:JQrdjjUeJvuhN9+2os1FFO/bg2jsQAN9xsCByLqSHKCk0
  yPExPSFs37w2mhBXRMVQSDGxi0wtZAHyZiWElfn9ed7dzXFwYFFdbWQ+OH/SQen94EcY9g4vI/8
  gMry1zcCh+a0raVLVoPXITdebw6kSdse/8xddyILJCLseeV254K1CHgdj0024av2ozLdPMTXNZP
  OWmZcTtW8VhiCm6tZLJStzd2ywLowmmgqKoHdHhWOajOzIiL/y/MiKslal/WM0zAFQKGE0M112Z
  GqeCAPqbOaKyuOlmM0AeXz1vvBFlQ59MDkT4mxuSNfEg0r9azjNBgEKiMCcuoW0VUSsmNTmQ==:
- HuZ7uDVJkV+LdC6Am82f9gMpUlA3/SZleRoJifntlz7y3HRWXXpbH5DEoLN4cyW3hrucpAg2wbk
- AYWWB/BDbIhQS5C6XeIQJHbLv0xRTigUIBCE1xApt7DfhmrGUj1JGoN4ofwExmCsDWZjDfLD8MO
- 12ss9DXfbO+/hd9n2KeaDCyzF5UFHW53ktDuu4bFUMtoFl8xAjuVnGNnu/U41is/fkqj3hcTSrA
- XjYjV7Z0o8+IOrO4VA7h2JLPGNZFVHQSAouMrdYfWpvtb6T0q/WdpTdtHkhSO8SOoc/STyyZ/XG
- O17eF/AYoh9yAvDaPTMTlpGEIB/1/2FEVi8qSRjHkutAnMfcCJ6n62m9JJz3uaUz4CqG8HKZqG1
- Gev6Ft8RVMrO8Bnt0H0cSHOaLvj1jupUQ7vwSrHG03u/0PfRVLXnNehvKGLIrv7QsNMEh0ew7gG
- zuANTJMGL3ssWutzMNk+PeNqWUOEszEysdBbY99DjEqCSKdK/1jX5xwf0hUbmr3q2RQ3qvXpXGu
- YYEHWmE2Kx8/39del7l4AjV1BKAb+lJmu/nV1QIyQOVEiuto+WyWfVBSPF8Sx+18tEvzwE0cGqX
- o2LJbU8cYfsgYF+XJBvLMn8wrOZdGpEEPKCTB0TDRH+vTi/f9H8JkQyseDImWu0WVej6t3unp+s
- woPPzxuqdygZBFt1oSTppgPvlsTpTqOvHYDKu5B2NUuIfnN4WN9ZhBXmkJrCYzVI=
+ 4R6Ia10YQGRyHDHpf05K+StwW6Cgfs7YeZtEhj3X3CtwKOBcXb9Mvn9xN33kHLhRjmfb1Qe5XjP
+ +Z2rSV6OnEnLsp4GL+r0xq4nkrNYXNbKPemBHiZbqsUPYuVrEqLogcFLyRFMfg8Z9trteLAA0g2
+ 4fuXWHfwm+XvNTOEDr/bWMJVsFe8N2tI9nzqmDn4qKw0jmS2iZUPxuUNf5QRulViNvVBus4U9fj
+ XvB8f7Ka6RgvFp7Yb0z5wMHQ8PlMhEbNVW/CKIeK0uH660Qzik+YK/ODH0yHpef67p61jQ45w+3
+ nn5G8fdTRH5Xz0oS807kKj6uQdxjBKpFL7aEbRPBvR9G3730UuMdAfO5/8gse8puQOxACGjmQeK
+ ZlU3iKDSLbjQagAXYOO+J1Y8xd3Vv9qXxNqZLrLnxk9yKc26hBLxW41GcFhNjXCX/SesP6tHHTK
+ QSA9HEhSf8Qkp5GgLmo3EB+TLqGbLy9ZdDo8SyTqPFHvmG0gaahhJOg4NBxYVA6gbnHlP4ofFm8
+ 981VHeFD3zVTwoNAmZH61qgOGa7ZaN2kciGEBVP+8VUtw7NvJNuKIuQI7F7C1/PScAmRlKuriGd
+ t1kzaPllv257xjsHcg+FtCRpnuVthUY1UGfNBDUSilvp7x1OG5SLVn3HT6bMQI37hdmRDirX8aS
+ sav1izshFdI7C+C0E6v8bKnzDmElfS03WI8ZU4pm1M1SNqPHxaech15LcUFYxW0YB
 Received: from fli4l.lan.fli4l (p54a1b1f3.dip0.t-ipconnect.de [84.161.177.243])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id 7D96CA4C2ECB;
- Sun, 20 Dec 2026 22:28:58 +0100 (CET)
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id 03D21A4C2EE2;
+ Sun, 20 Dec 2026 22:29:02 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:51724)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xfOSg-000000006Fb-1cE8;
+ (envelope-from <bernd@kuhls.net>) id 1xfOSg-000000006Fb-3Ozt;
  Sun, 20 Dec 2026 22:28:58 +0100
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Sun, 20 Dec 2026 22:28:49 +0100
-Message-ID: <20261220212856.356252-6-bernd@kuhls.net>
+Date: Sun, 20 Dec 2026 22:28:54 +0100
+Message-ID: <20261220212856.356252-11-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220212856.356252-1-bernd@kuhls.net>
 References: <20261220212856.356252-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spamd-Bar: -----
-Subject: [Buildroot] [PATCH 06/12] package/php-memcached: fix build with php
- 8.6
+Subject: [Buildroot] [PATCH 11/12] package/php-yaml: fix build with php 8.6
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -148,154 +147,219 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- .../0001-fix-build-on-PHP-8.6-580.patch       | 141 ++++++++++++++++++
- 1 file changed, 141 insertions(+)
- create mode 100644 package/php-memcached/0001-fix-build-on-PHP-8.6-580.patch
+ .../0001-PHP8.6.0-beta2-compatible-109.patch  |  51 ++++++
+ ...se-memory-leaks-and-outstanding-TODO.patch | 147 ++++++++++++++++++
+ 2 files changed, 198 insertions(+)
+ create mode 100644 package/php-yaml/0001-PHP8.6.0-beta2-compatible-109.patch
+ create mode 100644 package/php-yaml/0002-Fix-some-edge-case-memory-leaks-and-outstanding-TODO.patch
 
-diff --git a/package/php-memcached/0001-fix-build-on-PHP-8.6-580.patch b/package/php-memcached/0001-fix-build-on-PHP-8.6-580.patch
+diff --git a/package/php-yaml/0001-PHP8.6.0-beta2-compatible-109.patch b/package/php-yaml/0001-PHP8.6.0-beta2-compatible-109.patch
 new file mode 100644
-index 0000000000..6dec67a9df
+index 0000000000..03903beef8
 --- /dev/null
-+++ b/package/php-memcached/0001-fix-build-on-PHP-8.6-580.patch
-@@ -0,0 +1,141 @@
-+From 3c73b4f0abe5bbfbbbe686f44a8ae52fcd3e67ee Mon Sep 17 00:00:00 2001
-+From: pavetheway91 <pave@freebsd.org>
-+Date: Tue, 2 Jun 2026 00:27:27 +0300
-+Subject: [PATCH] fix build on PHP 8.6+ (#580)
++++ b/package/php-yaml/0001-PHP8.6.0-beta2-compatible-109.patch
+@@ -0,0 +1,51 @@
++From a7a3b8680b8fbf0895fd63371a0ffc1305b1a5b8 Mon Sep 17 00:00:00 2001
++From: Sunch <120295462+Sunch233@users.noreply.github.com>
++Date: Tue, 15 Sep 2026 21:17:40 +0800
++Subject: [PATCH] PHP8.6.0 beta2 compatible (#109)
 +
-+* fix session on PHP 8.6+
-+reference:
-+https://github.com/php/php-src/commit/71096cd87382c3df399a349a1ffd36f112b37aea
++* Fix build on PHP8.6.0 beta2
 +
-+* fix offsetof on PHP 8.6+
-+reference:
-+https://github.com/php/php-src/commit/7114314c5a96c362b95663f7e7c9184586721f58
++The zval_dtor() alias of zval_ptr_dtor_nogc() has been removed.
 +
-+* Fix zval_dtor on PHP 8.6+
-+reference:
-+https://github.com/php/php-src/commit/df8ce6ddbd713d7e9163dd60d19648e2e4a8bb80
++* update CI
 +
-+Upstream: https://github.com/php-memcached-dev/php-memcached/commit/3c73b4f0abe5bbfbbbe686f44a8ae52fcd3e67ee
++* fix
++
++Upstream: https://github.com/php/pecl-file_formats-yaml/commit/a7a3b8680b8fbf0895fd63371a0ffc1305b1a5b8
++
++[Bernd: backported to 2.3.0]
++Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
++---
++ .github/workflows/main.yml     | 2 ++
++ parse.c                        | 2 +-
++ tests/yaml_parse_file_002.phpt | 2 +-
++ 3 files changed, 4 insertions(+), 2 deletions(-)
++
++diff --git a/parse.c b/parse.c
++index 1b08134..b0f836a 100644
++--- a/parse.c
+++++ b/parse.c
++@@ -924,7 +924,7 @@ eval_timestamp(zval **zpp, const char *ts, size_t ts_len)
++ 		}
++ 
++ 	} else {
++-		zval_dtor(*zpp);
+++		zval_ptr_dtor_nogc(*zpp);
++ 		ZVAL_STRINGL(*zpp, ts, ts_len);
++ 		return SUCCESS;
++ 	}
++diff --git a/tests/yaml_parse_file_002.phpt b/tests/yaml_parse_file_002.phpt
++index 2e8d795..94c6c5e 100644
++--- a/tests/yaml_parse_file_002.phpt
+++++ b/tests/yaml_parse_file_002.phpt
++@@ -36,6 +36,6 @@ Warning: yaml_parse_file(): %r(Filename|Path)%r %r(cannot|must not)%r be empty i
++ 
++ Warning: yaml_parse_file(): %r(Filename|Path)%r %r(cannot|must not)%r be empty in %s on line %d
++ 
++-Warning: yaml_parse_file(invalid): %r[Ff]%railed to open stream: No such file or directory in %s on line %d
+++Warning: yaml_parse_file(%r(?:invalid)?%r): %r[Ff]%railed to open stream: No such file or directory in %s on line %d
++ 
++ Warning: yaml_parse_file() expects at least 1 %r(argument|parameter)%r, 0 given in %s on line %d
++-- 
++2.53.0
++
+diff --git a/package/php-yaml/0002-Fix-some-edge-case-memory-leaks-and-outstanding-TODO.patch b/package/php-yaml/0002-Fix-some-edge-case-memory-leaks-and-outstanding-TODO.patch
+new file mode 100644
+index 0000000000..7cdf82ebc9
+--- /dev/null
++++ b/package/php-yaml/0002-Fix-some-edge-case-memory-leaks-and-outstanding-TODO.patch
+@@ -0,0 +1,147 @@
++From 0b61dfbd865748132d62976ef3a600077ef50500 Mon Sep 17 00:00:00 2001
++From: Rasmus Lerdorf <rasmus@php.net>
++Date: Sun, 5 Apr 2026 15:08:31 +0100
++Subject: [PATCH] Fix some edge-case memory leaks and outstanding TODOs (#103)
++
++* Fix some edge-case memory leaks and outstanding TODOs
++
++* get rid of the goto
++
++* Fix Windows CI and init retval
++
++Upstream: https://github.com/php/pecl-file_formats-yaml/commit/0b61dfbd865748132d62976ef3a600077ef50500
 +
 +Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 +---
-+ php_memcached.c         | 16 ++++++++--------
-+ php_memcached_session.c | 12 +++++++++---
-+ 2 files changed, 17 insertions(+), 11 deletions(-)
++ .github/workflows/main.yml |  2 +-
++ emit.c                     | 11 ++++++++---
++ parse.c                    | 15 +++++++++------
++ yaml.c                     |  2 +-
++ 4 files changed, 19 insertions(+), 11 deletions(-)
 +
-+diff --git a/php_memcached.c b/php_memcached.c
-+index b78eb82..47ed2d3 100644
-+--- a/php_memcached.c
-++++ b/php_memcached.c
-+@@ -195,7 +195,7 @@ typedef struct {
-+ } php_memc_result_callback_ctx_t;
++diff --git a/emit.c b/emit.c
++index ab7e46c..69b7f30 100644
++--- a/emit.c
+++++ b/emit.c
++@@ -580,15 +580,14 @@ static int y_write_array(
++ 			/* emit key */
++ 			status = y_write_zval(state, &key_zval, NULL);
++ 			if (SUCCESS != status) {
++-				return FAILURE;
+++				break;
++ 			}
++ 		}
 + 
-+ static inline php_memc_object_t *php_memc_fetch_object(zend_object *obj) {
-+-	return (php_memc_object_t *)((char *)obj - XtOffsetOf(php_memc_object_t, zo));
-++	return (php_memc_object_t *)((char *)obj - offsetof(php_memc_object_t, zo));
-+ }
-+ #define Z_MEMC_OBJ_P(zv) php_memc_fetch_object(Z_OBJ_P(zv));
++ 		status = y_write_zval(state, elm, NULL);
 + 
-+@@ -280,7 +280,7 @@ typedef struct {
-+ } php_memc_server_t;
++-
++ 		if (SUCCESS != status) {
++-			return FAILURE;
+++			break;
++ 		}
++ 	} ZEND_HASH_FOREACH_END();
 + 
-+ static inline php_memc_server_t *php_memc_server_fetch_object(zend_object *obj) {
-+-	return (php_memc_server_t *)((char *)obj - XtOffsetOf(php_memc_server_t, zo));
-++	return (php_memc_server_t *)((char *)obj - offsetof(php_memc_server_t, zo));
-+ }
-+ #define Z_MEMC_SERVER_P(zv) php_memc_server_fetch_object(Z_OBJ_P(zv))
-+ 
-+@@ -1689,7 +1689,7 @@ static void php_memc_getMulti_impl(INTERNAL_FUNCTION_PARAMETERS, zend_bool by_ke
++@@ -602,6 +601,10 @@ static int y_write_array(
 + 	}
++ #endif
 + 
-+ 	if (!retval || EG(exception)) {
-+-		zval_dtor(return_value);
-++		zval_ptr_dtor_nogc(return_value);
-+ 		RETURN_FROM_GET;
-+ 	}
-+ }
-+@@ -1892,7 +1892,7 @@ PHP_METHOD(Memcached, fetchAll)
-+ 	status = php_memc_result_apply(intern, s_fetch_all_apply, 0, return_value);
-+ 
-+ 	if (s_memc_status_handle_result_code(intern, status) == FAILURE) {
-+-		zval_dtor(return_value);
-++		zval_ptr_dtor_nogc(return_value);
-+ 		RETURN_FALSE;
-+ 	}
-+ }
-+@@ -2935,7 +2935,7 @@ PHP_METHOD(Memcached, getVersion)
-+ 	array_init(return_value);
-+ 	status = memcached_server_cursor(intern->memc, callbacks, return_value, 1);
-+ 	if (s_memc_status_handle_result_code(intern, status) == FAILURE) {
-+-		zval_dtor(return_value);
-++		zval_ptr_dtor_nogc(return_value);
-+ 		RETURN_FALSE;
-+ 	}
-+ }
-+@@ -2977,7 +2977,7 @@ PHP_METHOD(Memcached, getAllKeys)
-+ 	 */
-+ 	if (rc != MEMCACHED_CLIENT_ERROR && rc != MEMCACHED_SERVER_ERROR
-+ 	    && s_memc_status_handle_result_code(intern, rc) == FAILURE) {
-+-		zval_dtor(return_value);
-++		zval_ptr_dtor_nogc(return_value);
-+ 		RETURN_FALSE;
-+ 	}
-+ }
-+@@ -4404,7 +4404,7 @@ PHP_MINIT_FUNCTION(memcached)
-+ 	zend_class_entry ce;
-+ 
-+ 	memcpy(&memcached_object_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-+-	memcached_object_handlers.offset    = XtOffsetOf(php_memc_object_t, zo);
-++	memcached_object_handlers.offset    = offsetof(php_memc_object_t, zo);
-+ 	memcached_object_handlers.clone_obj = NULL;
-+ 	memcached_object_handlers.free_obj  = php_memc_object_free_storage;
-+ 
-+@@ -4415,7 +4415,7 @@ PHP_MINIT_FUNCTION(memcached)
-+ 
-+ #ifdef HAVE_MEMCACHED_PROTOCOL
-+ 	memcpy(&memcached_server_object_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-+-	memcached_server_object_handlers.offset = XtOffsetOf(php_memc_server_t, zo);
-++	memcached_server_object_handlers.offset = offsetof(php_memc_server_t, zo);
-+ 	memcached_server_object_handlers.clone_obj = NULL;
-+ 	memcached_server_object_handlers.free_obj = php_memc_server_free_storage;
-+ 
-+diff --git a/php_memcached_session.c b/php_memcached_session.c
-+index e509cb8..7ac5344 100644
-+--- a/php_memcached_session.c
-++++ b/php_memcached_session.c
-+@@ -324,15 +324,21 @@ PS_OPEN_FUNC(memcached)
-+ 
-+ 	memcached_server_list_st servers;
-+ 
-++#if PHP_VERSION_ID >= 80600
-++    const char *save_path_str = ZSTR_VAL(save_path);
-++#else
-++    const char *save_path_str = save_path;
-++#endif
+++	if (FAILURE == status) {
+++		return FAILURE;
+++	}
 ++
-+ 	// Fail on incompatible PERSISTENT identifier (removed in php-memcached 3.0)
-+-	if (strstr(save_path, "PERSISTENT=")) {
-++	if (strstr(save_path_str, "PERSISTENT=")) {
-+ 		php_error_docref(NULL, E_WARNING, "failed to parse session.save_path: PERSISTENT is replaced by memcached.sess_persistent = On");
-+ 		PS_SET_MOD_DATA(NULL);
++ 	if (Y_ARRAY_SEQUENCE == array_type) {
++ 		status = yaml_sequence_end_event_initialize(&event);
++ 	} else {
++@@ -747,6 +750,7 @@ y_write_object_callback (
++ 				" to contain a key named 'tag' with a string value",
++ 				clazz_name);
++ 		zend_string_release(str_key);
+++		zval_ptr_dtor(&zret);
 + 		return FAILURE;
 + 	}
++ 	zend_string_release(str_key);
++@@ -758,6 +762,7 @@ y_write_object_callback (
++ 				" to contain a key named 'data'",
++ 				clazz_name);
++ 		zend_string_release(str_key);
+++		zval_ptr_dtor(&zret);
++ 		return FAILURE;
++ 	}
++ 	zend_string_release(str_key);
++diff --git a/parse.c b/parse.c
++index 17f70ba..c504cb3 100644
++--- a/parse.c
+++++ b/parse.c
++@@ -149,8 +149,7 @@ void php_yaml_read_all(parser_state_t *state, zend_long *ndocs, zval *retval)
++ 	}
 + 
-+ 	// First parse servers
-+-	servers = memcached_servers_parse(save_path);
-++	servers = memcached_servers_parse(save_path_str);
++ 	if (Y_PARSER_FAILURE == code) {
++-		//TODO sdubois
++-		//zval_ptr_dtor(&retval);
+++		zval_ptr_dtor(retval);
++ 		ZVAL_UNDEF(retval);
++ 	}
++ }
++@@ -165,6 +164,8 @@ void php_yaml_read_partial(
++ {
++ 	int code = Y_PARSER_CONTINUE;
 + 
-+ 	if (!servers) {
-+ 		php_error_docref(NULL, E_WARNING, "failed to parse session.save_path");
-+@@ -343,7 +349,7 @@ PS_OPEN_FUNC(memcached)
-+ 	if (MEMC_SESS_INI(persistent_enabled)) {
-+ 		zend_resource *le_p;
+++	ZVAL_UNDEF(retval);
+++
++ 	while (Y_PARSER_CONTINUE == code) {
 + 
-+-		plist_key_len = spprintf(&plist_key, 0, "memc-session:%s", save_path);
-++		plist_key_len = spprintf(&plist_key, 0, "memc-session:%s", save_path_str);
++ 		if (!NEXT_EVENT()) {
++@@ -201,8 +202,8 @@ void php_yaml_read_partial(
++ 	}
 + 
-+ 		if ((le_p = zend_hash_str_find_ptr(&EG(persistent_list), plist_key, plist_key_len)) != NULL) {
-+ 			if (le_p->type == s_memc_sess_list_entry()) {
++ 	if (Y_PARSER_FAILURE == code) {
++-		//TODO sdubois
++ 		if (Z_TYPE_P(retval) != IS_UNDEF) {
+++			zval_ptr_dtor(retval);
++ 			ZVAL_UNDEF(retval);
++ 		}
++ 	}
++@@ -401,6 +402,8 @@ void handle_mapping(parser_state_t *state, zval *retval)
++ 		get_next_element(state, &value);
++ 
++ 		if (Z_TYPE(value) == IS_UNDEF) {
+++			zval_ptr_dtor(retval);
+++			ZVAL_UNDEF(retval);
++ 			yaml_event_delete(&src_event);
++ 			yaml_event_delete(&key_event);
++ 			zval_ptr_dtor(&key);
++@@ -477,15 +480,15 @@ void handle_mapping(parser_state_t *state, zval *retval)
++ 	}
++ 
++ 	if (YAML_MAPPING_END_EVENT != state->event.type) {
++-		//TODO Sean-Der
+++		zval_ptr_dtor(retval);
++ 		ZVAL_UNDEF(retval);
++ 	}
++ 
++-	if (NULL != retval && NULL != state->callbacks) {
+++	if (Z_TYPE_P(retval) != IS_UNDEF && NULL != state->callbacks) {
++ 		/* apply callbacks to the collected node */
++ 		if (Y_FILTER_FAILURE == apply_filter(
++ 				retval, src_event, state->callbacks)) {
++-			//TODO Sean-Der
+++			zval_ptr_dtor(retval);
++ 			ZVAL_UNDEF(retval);
++ 		}
++ 	}
++diff --git a/yaml.c b/yaml.c
++index a91d4f1..7fb0a02 100644
++--- a/yaml.c
+++++ b/yaml.c
++@@ -528,7 +528,7 @@ PHP_FUNCTION(yaml_parse_url)
++ 
++ 	if (zndocs != NULL) {
++ 		/* copy document count to var user sent in */
++-		zval_dtor(zndocs);
+++		zval_ptr_dtor(zndocs);
++ 		ZVAL_LONG(zndocs, ndocs);
++ 	}
++ 
 +-- 
 +2.53.0
 +
