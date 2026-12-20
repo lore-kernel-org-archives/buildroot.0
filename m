@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47D1606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 21:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5E3606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 21:31:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UauGEugT;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Oj9ZkFCW
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dGUOXpvu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=oGvMiKZa
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C22326060D;
-	Sun, 20 Dec 2026 21:30:53 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0826060621;
+	Sun, 20 Dec 2026 21:31:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aFBf-0OdCHTR; Sun, 20 Dec 2026 21:30:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D72CD60615
+ id mtVvlk6aOHbx; Sun, 20 Dec 2026 21:31:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 24BFA6060D
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797802253;
-	b=T2rqUnMnLKcEQAe6KH0za5DLeGBamuijoq+S9LniyNdp0frTwst5SmOz6xLcMYHYL+NF
-	 7ki7oS5XwfOywb4yaW+D8jn5P5fNpSbAmepH2QtUPgisjCU4YRfT8CEsF+3OCWcyoaZq/
-	 pnryUNC3y6C3PFQ/3Eez7s0cNKKwvF+XKzskPBAEIPAgkgwAn7CnPJUfuFhgPpyXMvci7
-	 /Qb8lgLdmQWNoM3SvDaUXU5TcjZQshQHab5BdgHVeqnsi2VOFAE+j9NbBe01teQVYuBZX
-	 ZRPuBUL9iOqavIvIlKWm9Y2UfzxOtqYx4X9+7uz9Ssb4DF/oBPI1mNNbZejcDFPui8A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797802265;
+	b=odhcnWGRTtPOgi2a6IR+vVZv9fU1GCNXHaX4uRDwWb7YYFnL1w63gkl1mgCyIGOcG2fL
+	 W2YcivUG83EL0/i/qk+eVMSTNqfGQ/JsTduKoX4rgehscbEA6/j3YPNur/xcKg9hq7Ouw
+	 bqcXYBRl6dPhtMzKciKI7IQnVi8iwIaDbHHDHnjwnVJAhZJo20czd1qbn4RwgvMyNuejK
+	 MYfjy6jCwQc7Y9+hD4bfwfPPHX1JhQF3Xdon+x8qzg3ODgWelKZNDwkPRC2lEwxehnfG6
+	 f9vpWKmBAHx84T8wuNNJGGxzO2hGfHJ2T6a44ddLImdFmb8zg4hFAEQfOsN4kCF0lvw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797802253;
+	c=relaxed/relaxed; t=1797802265;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,97 +32,96 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=qAqS1fDW66dWoSRvACIjTheeQm3DwrKwXYn1kfMJRN8=;
-	b=lZC7aOEA7nhErIC7RQufTwyAMjl7AnoZKwLuZxJ1fkPhCmOGFwkcImzSwkjzN0hQrSXJ
-	 F4TPlTnYWisOc1sFogauIFOK0kGz+y+kNN6622p6D3ozdyaIMKJrIwYphyjfB1qJDXzdt
-	 JOnWBsYMqRNWEvpQtnGpU9mct8Q6UwlZZp9XThi1Bh6ew64cLlrwcafC14QjAFydhcJxX
-	 mR2gL6eSw7tsKUn37Ap++WFCeyZ2fVdrCc9qFrPFtFqYz4bPTqiznW4Li0XCQekh5ZTOW
-	 Ul7wTXzD91v8PSsrNEZtYMVDiTuDRhCfo6q8JY5tlBmPk6CFgitIGBqTuqMHSoO/8MA==
+	bh=nTfhXRZ5LxaZrmK7TyNCTl2AK8YqblQNYObZM4MWPwY=;
+	b=JmsWu+3JzzGLsWxpfKhopS9udjw56K3uy79+4UKJDPTsWUOQ3hkr/R0SZXyXCiOiEEWF
+	 4kD8mf5RUCUxP9U7vw4vGIcuhyEiEHMV/l7dV773GNoHg96M4IwKgCdpckW2t1lxYIva3
+	 MFJGncLRhsirp3SYxAo8hPP+rAVvaDoxaPWEgi7wM1C2YM7cB9w+EZgf5+wXpbeOq/wKR
+	 RMuBNwrQsLsOhXsnxpKhnf3sU6BODZDBKqyFcgZK18c7/G99vydhNlSj5ESldhsw+vZsK
+	 6nq6rit203x5nhqNPtDxJnR+qb8dN/XwK0vC9xPIbS8mgF/fMOYzqm1TIXWjGDccdNg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797802252;
-	bh=qAqS1fDW66dWoSRvACIjTheeQm3DwrKwXYn1kfMJRN8=;
+	s=default; t=1797802265;
+	bh=nTfhXRZ5LxaZrmK7TyNCTl2AK8YqblQNYObZM4MWPwY=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=UauGEugT2f9RBF0j4wXaZXysbIf5kS/nQIyt7+GFTbj0nny5LtPKCjed5ZCzdYw05
-	 9rV9HjY92IdVo36TcCQvVgXVT+CYvmIlvPYUctercTYDn06/SlP7VnrFrljx2vCZek
-	 8Lkf/hqBXpU1rL7snNVb2MV4vQ4iAvtx2jmZ1bw02RODFQFvSK7e+3VwixqLTHLmA/
-	 KEjpeIldSbFoVvOr8yseTrVi+DHB2mbKOu8aEOSXOPP88hLyyI5hgpWaAcDcASLuGx
-	 HrbHj05WkNgxiVeDNd/6Dkm6PgNLBeoOIbvEer5mWJeXJbIm8Tq2Ip3nI32KuieFs8
-	 7UuRw01oAMgaA==
+	b=dGUOXpvuAQlP8KKiL3bKrMCOKPUGXjpY6PpQdFcZYJcEhkfv+218z+8qCeGPE7QkN
+	 XZERqJ0bDZQFoqqQgKWSzxIVOctN/NJeROS40UpHMc9jlfaHcM0iz/IcVe8Oi7QTb3
+	 bE5F8pxPhageRSSR4h5IgNOXTU4dMLEk3mVy3T+bC8q15w+4XHyvdzOhzICul+hXSL
+	 ww3vo7cSevP6jI6zek4jOeLSpsQ4wVXFJheoyZEr1ql2v2TVaRs5CfHhCzIUkSznQL
+	 b1EfOkazcAXcFT0DIYm7N7MYFXn2sWqewRljM79UC0DbfaqerMMORV9z4OeubvD6r7
+	 RNAlrZe1yylkA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D72CD60615;
-	Sun, 20 Dec 2026 21:30:52 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 20F8E9DF
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:52 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 24BFA6060D;
+	Sun, 20 Dec 2026 21:31:05 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 94F5A9DF
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:31:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 069B24062B
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:52 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7ABBA80D56
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:31:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id whM4vYTNCfUv for <buildroot@buildroot.org>;
- Sun, 20 Dec 2026 21:30:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1AD554062A
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tQd1TcAx2YE6 for <buildroot@buildroot.org>;
+ Sun, 20 Dec 2026 21:31:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8FC9580D4F
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
- header.a=rsa-sha256 header.s=kas202611250045 header.b=Oj9ZkFCW
+ header.a=rsa-sha256 header.s=kas202611250045 header.b=oGvMiKZa
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1AD554062A
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:50 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 8FC9580D4F
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:31:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
  s=kas202611250045; t=1797802142;
- bh=bCtnoHjnuzGbU9Civp0hiZQC620EPIDFOjIsCLiQJhw=;
+ bh=mXFG6b10BekIrWlD9qB1rcwOYyLMvNaEnXHyPPgemXY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:From;
- b=Oj9ZkFCWPu0LWHadSBe0LXaGKzde/GuTAvKQ/1spmN5hcSi2x7VjP3WJEPQWAaBdU
- QHsQnvWftyYmb7Te7DDYxcG56noQr2xLIeyH9BFbXxNJUuotYh+m30Ag5nWAv5TCmZ
- PZhWcnqz8LKKb3peiDD1zOPpxA4mB3LhMMth52HGZD+M4OkwLJh31wzgbX2Ek6Y9aG
- geUH9D2Dkpf74LCDHW0kicLoWJwz3TxoSjQ35EGy4XpYl1n8tDIqxFYUKM4Se+4Hqy
- Qtyi6a8K2vaG7PBQetMwa4Xz8D2SL4oymc2nPu2c8RnMR2BJneuQLHsIto9oT7AnD1
- WFoOYvg2ZgvpA==
+ b=oGvMiKZal8uj51yNYvPdUm/6iuwjfKY0uvC4/tQD8IP6zjPF74PF2zpSqWBKFEPD+
+ 0UdX1BAmX9Azxkqza9v9fbCB1mdMmnKGwSo1DBe34i9sXYvM5syp6k5l/tpOMbTwX2
+ kETafoQz8bcRdNKpHahcTSLp/I/0y62a6MZoNU3KJndzvngRMm1x34D+1HU4PpIoJA
+ KSjZry6z6fOLOMnmrHcXQkKI5l/3hJMM6IkNZKvb0I6+ztauUoNrhIuDljOhc4Y2vG
+ HrPuEPqcvBWZShC6mOC3bK/89AeGxTkILBD8DVVXqR4W/nGCZssMhPdEio61PoWlpc
+ 6xGrfxyevJGYQ==
 X-KAS-Sym: v3:f51bdf72230551df:JQrdjjUeJvuhN9+2os1FFO/bg2jsQAN9xsCByLqSHKCk0
  yPExPSFs37w2mhBXRMVQSDGxi0wtZAHyZiWElfn9ed7dzXFwYFFdbWQ+OH/SQen94EcY9g4vI/8
  gMry1zcCh+a0raVLVoPXITdebw6kSdse/8xddyILJCLseeV254K1CHgdj0024av2ozLdPMTXNZP
  OWmZcTtW8VhiCm6tZLJStzd2ywLowmmgqKoHdHhWOajOzIiL/y/MiKslal/WM0zAFQKGE0M112Z
  GqeCAPqbOaKyuOlmM0AeXz1vvBFlQ59MDkT4mxuSNfEg0r9azjNBgEKiMCcuoW0VUSsmNTmQ==:
- HabGRQVtw47jJktJ6UgiXjQgdB6XqTjs74zrIdSwLaNdsf3rLAG6/wQlWzfbPZZNnbKhO4bThh0
- 2v18M7DjlRCjVIQbEyiRfFKTbyVgwxvjLIpYQSHaB+Gb9gEM8q32609M0neETJNiC6QTeSZrCFq
- sLNBWI7B4rWgA53vQFYknw/aKabpNXJMCw8o9WpxMOObmq3uKgJpfDo35D3pP2AWLjFT4gon+W3
- Z86WkamWKY/86AeoR6oexxYV+zgcPkP8C58nFmFasQffaBoJbhoIM0WcQZV3JH8NY/1tEQ3peiv
- wsHREJwlsBn7lVS825dc3Im4HE9FMHciV2CxWgoX/k9e3hY4b1/ZOSpFrkahXhKRvwgpAOSqKEK
- dQ0zhlRK29M1edfud1hlmOk+Fr1llpSU1gev/gz29EO2DG9k5DdUjBCmQJJx7Jjo+HRnCyYPeds
- migz8Abm6/6wbB/7yHW7Yj1xfmZWUTqsSk5B1U5qZr0YxeDuIc9fqVfL2TYGFi7d5mSmS0lcaQw
- le1ViN9q8ObEGx3VFXsKTTbDYgFOyPH8wjjNoasu43Zw4Wz5Xz4x/3MMox+HflYWsqwiF1xNDLp
- QID+V9G0QDeASrCCSY9JXXgJsbSc2O97E5gZxxkrDQrparD5/8bf3h8e7bL7j2n6SlGeaPZDyqG
- RG1KZj/QsUquOAuU8j2TbIVvgzlDzJa7109Tpa1E736EF6zlbNbKszc4iiu23dmBX
+ WMMzh8FEooBvmVgYGl0WIx8hZE3qVzFAYtStxyUvIUhIJwpVNomYLahTMuPWLP2eCw9ayNEQ8bO
+ SetupfUFoShC/4oBYHGgKEm+lGy24m945ZHpfIPsHIzCZhdcG/mEoDdP9qTmFy7jvsnOYUZ7MT2
+ EoPwc7BTyj/SUgnLjI/0hZxI/ieaxtCXBo2hJetenHHoFgbhKl2/rvrmDE9vdp0ETnpCFSlDKVk
+ B1y70Nq5xhvjzFIkGXFA4P7Cg3sJDJI4ikR+vEU5PJWdTwlhbmt+q6z7ZVUe3lYK5L9ym+gubZd
+ rNTLAEbTvGBYuo7w72i1vb5vgtI7A4oCPE7zV9kMCwsOM2nNVltinkB8eWGnFzIqNVeE1nukx7I
+ qMJoAu2HAXw4VNIvmqymyRms58EyMs0Y8yPy7bvYkneFRz6+w3wftLUPP05V5RUJrzgXrFVCYFS
+ rkWEbBBhfhuexXX8/s/uyP7blA5A6CSnMj9xh7lr+eNxZHzTmx/ZPw6IOE2eBace2yYHQxRH/GC
+ pB4FE/lyjLkz7hF+bA9Uo0rcSrV0ANxDLxLrIGaYOC5prT9u+h9G9A99zc9+Q0SSy1USznOmnXl
+ l8KbzakJQemeb1oZ8t/LNmD4Mk0csQ6LvyKmqYm+jZ9fXLZP/AL7EBvSvgCLMUqepSwCb1/V4CA
+ im0vpK/ZINgKS3yEOdjFMwbXu4KUZo6L6T0364TB7/kcFtRtY1o8e6VhhYVZnjA0=
 Received: from fli4l.lan.fli4l (p54a1b1f3.dip0.t-ipconnect.de [84.161.177.243])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id B053BA4C2EEA;
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id E6F6BA4C2EF0;
  Sun, 20 Dec 2026 22:29:02 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:51724)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xfOSg-000000006Fb-35M0;
+ (envelope-from <bernd@kuhls.net>) id 1xfOSg-000000006Fb-2Bm5;
  Sun, 20 Dec 2026 22:28:58 +0100
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Sun, 20 Dec 2026 22:28:53 +0100
-Message-ID: <20261220212856.356252-10-bernd@kuhls.net>
+Date: Sun, 20 Dec 2026 22:28:50 +0100
+Message-ID: <20261220212856.356252-7-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220212856.356252-1-bernd@kuhls.net>
 References: <20261220212856.356252-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spamd-Bar: -----
-Subject: [Buildroot] [PATCH 10/12] package/php-xdebug: bump version to
- 3.6.0alpha1
+Subject: [Buildroot] [PATCH 07/12] package/php-pam: bump version to 3.0.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -141,49 +140,41 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-http://xdebug.org/announcements/2026-02-03
-http://xdebug.org/announcements/2026-06-08
-https://xdebug.org/announcements/2026-09-08
-
-The bump between versions 3.5.3 and 3.6.0alpha1 contains 110 commits:
-https://github.com/xdebug/xdebug/compare/3.5.3...3.6.0alpha1
-
-Several of them add support for php 8.6.
-Instead of backporting all of them we bump directly to 3.6.0alpha1.
+https://github.com/amishmm/php-pam/releases
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- package/php-xdebug/php-xdebug.hash | 2 +-
- package/php-xdebug/php-xdebug.mk   | 2 +-
+ package/php-pam/php-pam.hash | 2 +-
+ package/php-pam/php-pam.mk   | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/package/php-xdebug/php-xdebug.hash b/package/php-xdebug/php-xdebug.hash
-index 9149545a6e..c20d60ab4a 100644
---- a/package/php-xdebug/php-xdebug.hash
-+++ b/package/php-xdebug/php-xdebug.hash
+diff --git a/package/php-pam/php-pam.hash b/package/php-pam/php-pam.hash
+index be15237f7d..a794c8b42e 100644
+--- a/package/php-pam/php-pam.hash
++++ b/package/php-pam/php-pam.hash
 @@ -1,3 +1,3 @@
- # Locally computed
--sha256  f6daf55a5c7adadb07dd2af25ff78b1cc9b1c58d6cc442a463eba015b678aabf  xdebug-3.5.0.tgz
-+sha256  5f464dfbba2f2aec384f9a10cb42cbfb2b3c07274b70491c46080b707271fcde  xdebug-3.6.0alpha1.tgz
- sha256  bc2aee27f3f0806be39e329d284ddbbfb14602a49af261df305dd6122d988eb0  LICENSE
-diff --git a/package/php-xdebug/php-xdebug.mk b/package/php-xdebug/php-xdebug.mk
-index 85a00d10fb..06a7548ff7 100644
---- a/package/php-xdebug/php-xdebug.mk
-+++ b/package/php-xdebug/php-xdebug.mk
+ # Locally calculated:
+-sha256  d5c818c73c9cde4d2118bb08322dec0b532f3be48c3ef7d3f23a05af5080eb24  pam-2.2.4.tgz
++sha256  f7d540f3b5e21e404d42aa1dd56f6c3999591f7371d9d65b42886110798149fc  pam-3.0.1.tgz
+ sha256  0967ad6cf4b7fe81d38709d7aaef3fecb3bd685be7eebb37b864aa34c991baa7  LICENSE
+diff --git a/package/php-pam/php-pam.mk b/package/php-pam/php-pam.mk
+index a348fb9d44..421cd4c584 100644
+--- a/package/php-pam/php-pam.mk
++++ b/package/php-pam/php-pam.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--PHP_XDEBUG_VERSION = 3.5.0
-+PHP_XDEBUG_VERSION = 3.6.0alpha1
- PHP_XDEBUG_SOURCE = xdebug-$(PHP_XDEBUG_VERSION).tgz
- PHP_XDEBUG_SITE = https://xdebug.org/files
- PHP_XDEBUG_INSTALL_STAGING = YES
+-PHP_PAM_VERSION = 2.2.4
++PHP_PAM_VERSION = 3.0.1
+ PHP_PAM_SITE = http://pecl.php.net/get
+ PHP_PAM_SOURCE = pam-$(PHP_PAM_VERSION).tgz
+ PHP_PAM_LICENSE = PHP-3.01
 -- 
 2.53.0
 
