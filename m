@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DB9606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 21:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47D1606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 20 Dec 2026 21:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=brOlki0H;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=bO1izgn+
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UauGEugT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Oj9ZkFCW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 76C5E4062C;
-	Sun, 20 Dec 2026 21:30:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C22326060D;
+	Sun, 20 Dec 2026 21:30:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qaDHuJWCWlIC; Sun, 20 Dec 2026 21:30:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8B9D640626
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797802242;
-	b=bPWbhCukKrTLbFQit7pz3FFr+nvU6MhMqECjZskEEpzpCLNeTUAkeC98Xk0OMszhfo91
-	 aBbgj+Pyj45W3MzSICfWzQyP3bT71j0dsslzD89vL3eFSFNghP1CHYMHoMLT4Lsv6zSyj
-	 h4EDdAHRvJQhRInHVA/6N/M3A2+iC+hq14TFw3rIt4fcBA8ARhGg83lN//nx9/b1xRkLA
-	 waxs0lcD97SexF4kJR31XA9tuoMFHY4Uen1yk3WyBKR0y8dhVOn1/fsTj+c1txc74tcXs
-	 YH6bpWFfPhjaFK6v1xtkeodFtEHLR/ZWencONY1j6KMFW3+TtBzWjpLf3XcQpv19Jzg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aFBf-0OdCHTR; Sun, 20 Dec 2026 21:30:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D72CD60615
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797802253;
+	b=T2rqUnMnLKcEQAe6KH0za5DLeGBamuijoq+S9LniyNdp0frTwst5SmOz6xLcMYHYL+NF
+	 7ki7oS5XwfOywb4yaW+D8jn5P5fNpSbAmepH2QtUPgisjCU4YRfT8CEsF+3OCWcyoaZq/
+	 pnryUNC3y6C3PFQ/3Eez7s0cNKKwvF+XKzskPBAEIPAgkgwAn7CnPJUfuFhgPpyXMvci7
+	 /Qb8lgLdmQWNoM3SvDaUXU5TcjZQshQHab5BdgHVeqnsi2VOFAE+j9NbBe01teQVYuBZX
+	 ZRPuBUL9iOqavIvIlKWm9Y2UfzxOtqYx4X9+7uz9Ssb4DF/oBPI1mNNbZejcDFPui8A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797802242;
+	c=relaxed/relaxed; t=1797802253;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,96 +32,97 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=fEiCvn/tqVNffGfXL4kv5+fTOSzv1f4gscRq5EQSLm0=;
-	b=UYbGAe6V/6nCne0cYHafpPEz8HU6Gt5Pz+kbIJrYxPmcTe/gJuvVRrx/sjVla1GYIr2S
-	 ehVa8TSlWA0l5lvhmtuAMCmYK6rTrEfno4eRYmOp+6fzMVtRHdLJzGH05vEEMp92O2KHS
-	 MTH8lNQFC8GMsLQp47zspwsJKAXIfej2mCwPVrNr+N5YqU8r/af0tEWlnhe/BYfN5ooDd
-	 g/6jVRuBOez9deBJI6GJJAJxQ7xS2U1K1BtwFfEQVXS655D9q1r6BlZkGxi5sep4Eqd/y
-	 YqU2DtdeZKGdnJqfNDtVg/FpCGIsiGpjLcIjuAy7aCOga9E9dUB25KOr8NGVO8r7XDw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=qAqS1fDW66dWoSRvACIjTheeQm3DwrKwXYn1kfMJRN8=;
+	b=lZC7aOEA7nhErIC7RQufTwyAMjl7AnoZKwLuZxJ1fkPhCmOGFwkcImzSwkjzN0hQrSXJ
+	 F4TPlTnYWisOc1sFogauIFOK0kGz+y+kNN6622p6D3ozdyaIMKJrIwYphyjfB1qJDXzdt
+	 JOnWBsYMqRNWEvpQtnGpU9mct8Q6UwlZZp9XThi1Bh6ew64cLlrwcafC14QjAFydhcJxX
+	 mR2gL6eSw7tsKUn37Ap++WFCeyZ2fVdrCc9qFrPFtFqYz4bPTqiznW4Li0XCQekh5ZTOW
+	 Ul7wTXzD91v8PSsrNEZtYMVDiTuDRhCfo6q8JY5tlBmPk6CFgitIGBqTuqMHSoO/8MA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797802242;
-	bh=fEiCvn/tqVNffGfXL4kv5+fTOSzv1f4gscRq5EQSLm0=;
+	s=default; t=1797802252;
+	bh=qAqS1fDW66dWoSRvACIjTheeQm3DwrKwXYn1kfMJRN8=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=brOlki0H8oIdNCQvGMDSvTLwkSgvGXw8vGbcaEBkmfaASrJYOxFgZo3V/FJIWKF9I
-	 UFxMDrSBT7hOc8+6JPAp8MCA3V+q9vxn1w5tWy7Xbjjl6clz9kHtUvtAa8USjVPHsx
-	 oxIRL4KTHIxO0ej0yulQKv3cSj9F5pIU9GN60pLedC7AulHF8G9tF5IzgZo9aytbk6
-	 X1kL8Hfk7ESCDtXxwJS5pEd9nOcsgdcRj89li7LJv1xmVaUzuhwwr6DQ4ou1WAUXNM
-	 hqC/s2xyoMLjtdiRyTcXFMC1TeBqdTv1uoTI9F11KP9ZyuwFz9mqcnw9pk1qHsIcr3
-	 yky63nC4w5QTA==
+	b=UauGEugT2f9RBF0j4wXaZXysbIf5kS/nQIyt7+GFTbj0nny5LtPKCjed5ZCzdYw05
+	 9rV9HjY92IdVo36TcCQvVgXVT+CYvmIlvPYUctercTYDn06/SlP7VnrFrljx2vCZek
+	 8Lkf/hqBXpU1rL7snNVb2MV4vQ4iAvtx2jmZ1bw02RODFQFvSK7e+3VwixqLTHLmA/
+	 KEjpeIldSbFoVvOr8yseTrVi+DHB2mbKOu8aEOSXOPP88hLyyI5hgpWaAcDcASLuGx
+	 HrbHj05WkNgxiVeDNd/6Dkm6PgNLBeoOIbvEer5mWJeXJbIm8Tq2Ip3nI32KuieFs8
+	 7UuRw01oAMgaA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8B9D640626;
-	Sun, 20 Dec 2026 21:30:42 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 7350F2A8
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D72CD60615;
+	Sun, 20 Dec 2026 21:30:52 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 20F8E9DF
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 64C8040076
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:40 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 069B24062B
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dbXsh7UKVHVD for <buildroot@buildroot.org>;
- Sun, 20 Dec 2026 21:30:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 804F34006F
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id whM4vYTNCfUv for <buildroot@buildroot.org>;
+ Sun, 20 Dec 2026 21:30:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1AD554062A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
- header.a=rsa-sha256 header.s=kas202611250045 header.b=bO1izgn+
+ header.a=rsa-sha256 header.s=kas202611250045 header.b=Oj9ZkFCW
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 804F34006F
- for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:39 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1AD554062A
+ for <buildroot@buildroot.org>; Sun, 20 Dec 2026 21:30:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
  s=kas202611250045; t=1797802142;
- bh=YiFKQ9/gbQaPeil8SEC0K/QVakzcQQSt9FqSqxjsRs0=;
+ bh=bCtnoHjnuzGbU9Civp0hiZQC620EPIDFOjIsCLiQJhw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:From;
- b=bO1izgn+r2yCIyJ8mr1qYJNL6Tz8na+cEKvwzmwmyNzkuvvoiRcdrmxM/zw1hIa1f
- 6hfG8HwCnDFU1oziXu5JEDhy/mdCLuQSuD6GPkRP+bypSBiXO3qNSmuIiMt0bEcWx+
- gVj1UgXjHv2vXSDzRM/ogJ86LpjpYcx41xK6J89nNXCkXEd+Vz70inszqf4j457Hds
- Qr5PK4LitbrHAbcDIaQ2zLknOZvmaFgSaZJYTWf6NC1psM2ASLlT7QLtDHirP4KPwU
- DrZ42c1flKMNMAaalDxWRkGe1huwvbEOTruLWXw4ViztJPsDx4h/a/emcXtFOMmJW5
- +MkFbj+TXz3pg==
+ b=Oj9ZkFCWPu0LWHadSBe0LXaGKzde/GuTAvKQ/1spmN5hcSi2x7VjP3WJEPQWAaBdU
+ QHsQnvWftyYmb7Te7DDYxcG56noQr2xLIeyH9BFbXxNJUuotYh+m30Ag5nWAv5TCmZ
+ PZhWcnqz8LKKb3peiDD1zOPpxA4mB3LhMMth52HGZD+M4OkwLJh31wzgbX2Ek6Y9aG
+ geUH9D2Dkpf74LCDHW0kicLoWJwz3TxoSjQ35EGy4XpYl1n8tDIqxFYUKM4Se+4Hqy
+ Qtyi6a8K2vaG7PBQetMwa4Xz8D2SL4oymc2nPu2c8RnMR2BJneuQLHsIto9oT7AnD1
+ WFoOYvg2ZgvpA==
 X-KAS-Sym: v3:f51bdf72230551df:JQrdjjUeJvuhN9+2os1FFO/bg2jsQAN9xsCByLqSHKCk0
  yPExPSFs37w2mhBXRMVQSDGxi0wtZAHyZiWElfn9ed7dzXFwYFFdbWQ+OH/SQen94EcY9g4vI/8
  gMry1zcCh+a0raVLVoPXITdebw6kSdse/8xddyILJCLseeV254K1CHgdj0024av2ozLdPMTXNZP
  OWmZcTtW8VhiCm6tZLJStzd2ywLowmmgqKoHdHhWOajOzIiL/y/MiKslal/WM0zAFQKGE0M112Z
  GqeCAPqbOaKyuOlmM0AeXz1vvBFlQ59MDkT4mxuSNfEg0r9azjNBgEKiMCcuoW0VUSsmNTmQ==:
- 02h6oh+cvL42zhd1qfa5XZkKlJmlFWwE5lDntfbkhV8POumOcxxSIn0U6pch+pyQwb/Z1HeS0gG
- OlY18zbTGyOswQO5utfKNScKA9r7MEHzUUUgviu5FX5nIv9YpY3aCDTVBijT11pyiyG8GGQHRMk
- PB2m4ZMOZNI7v6hsV8o1fTyVGwnTKnti4tvOXQWA55K1I0WOb6FPCc8osrRuKRqHGvsjVt9ibTb
- AfJAHWHR6MWC9ZPJgtD6/JlGZG2zdMeApocywB9GtWKPGbaEG9Kv3jfENAVKPvyE4EiY5i1fGGK
- Y6/XQEifqNlYnu5uzIjud8LJ8Y2WuDCal+gl+xGmDNO6Da9ctBHOT+vSE41fo39NdV/omKVd9ho
- +YCGnHZZfFChv8RXzHol47SLrOsfJeHoYcb/5PCmSNps5oH2cRDDwbSENrQZWPEVZwdghcK2wz2
- Wlfz3fWq2RFBQiRydybHOyLlfeZeZEX87/fV+FLzAUdzUxpEHhSQklAsq2ZCFL5RInnhkxdu+Wp
- IBuLfVZpLoaCUpO3OGGvoTO3PHhKTyd6D2qSypBy13cOz9dJVCI83m9GbEZKV/MbxfseS1knKVJ
- 9hLAfIooGDU9KG80zM8uTqpT4VQ5f9e4lkCsI3BPQNx3JYL9xIwRExwE908pSlOD8ipti8F4K1x
- JZ20x73jud6kj3gfoq6VURIKB5Ad3bFfyGZPjPOuIY8fhX9TXL84xVYPz2GHZEO8=
+ HabGRQVtw47jJktJ6UgiXjQgdB6XqTjs74zrIdSwLaNdsf3rLAG6/wQlWzfbPZZNnbKhO4bThh0
+ 2v18M7DjlRCjVIQbEyiRfFKTbyVgwxvjLIpYQSHaB+Gb9gEM8q32609M0neETJNiC6QTeSZrCFq
+ sLNBWI7B4rWgA53vQFYknw/aKabpNXJMCw8o9WpxMOObmq3uKgJpfDo35D3pP2AWLjFT4gon+W3
+ Z86WkamWKY/86AeoR6oexxYV+zgcPkP8C58nFmFasQffaBoJbhoIM0WcQZV3JH8NY/1tEQ3peiv
+ wsHREJwlsBn7lVS825dc3Im4HE9FMHciV2CxWgoX/k9e3hY4b1/ZOSpFrkahXhKRvwgpAOSqKEK
+ dQ0zhlRK29M1edfud1hlmOk+Fr1llpSU1gev/gz29EO2DG9k5DdUjBCmQJJx7Jjo+HRnCyYPeds
+ migz8Abm6/6wbB/7yHW7Yj1xfmZWUTqsSk5B1U5qZr0YxeDuIc9fqVfL2TYGFi7d5mSmS0lcaQw
+ le1ViN9q8ObEGx3VFXsKTTbDYgFOyPH8wjjNoasu43Zw4Wz5Xz4x/3MMox+HflYWsqwiF1xNDLp
+ QID+V9G0QDeASrCCSY9JXXgJsbSc2O97E5gZxxkrDQrparD5/8bf3h8e7bL7j2n6SlGeaPZDyqG
+ RG1KZj/QsUquOAuU8j2TbIVvgzlDzJa7109Tpa1E736EF6zlbNbKszc4iiu23dmBX
 Received: from fli4l.lan.fli4l (p54a1b1f3.dip0.t-ipconnect.de [84.161.177.243])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id 79025A4C2EE4;
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id B053BA4C2EEA;
  Sun, 20 Dec 2026 22:29:02 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:51724)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
- (envelope-from <bernd@kuhls.net>) id 1xfOSg-000000006Fb-2noJ;
+ (envelope-from <bernd@kuhls.net>) id 1xfOSg-000000006Fb-35M0;
  Sun, 20 Dec 2026 22:28:58 +0100
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Sun, 20 Dec 2026 22:28:52 +0100
-Message-ID: <20261220212856.356252-9-bernd@kuhls.net>
+Date: Sun, 20 Dec 2026 22:28:53 +0100
+Message-ID: <20261220212856.356252-10-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220212856.356252-1-bernd@kuhls.net>
 References: <20261220212856.356252-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: --
-Subject: [Buildroot] [PATCH 09/12] package/php-ssh2: bump version to 1.6.1
+X-Spamd-Bar: -----
+Subject: [Buildroot] [PATCH 10/12] package/php-xdebug: bump version to
+ 3.6.0alpha1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -145,37 +146,44 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://github.com/php/pecl-networking-ssh2/releases
-http://pecl.php.net/package-changelog.php?package=ssh2
+http://xdebug.org/announcements/2026-02-03
+http://xdebug.org/announcements/2026-06-08
+https://xdebug.org/announcements/2026-09-08
+
+The bump between versions 3.5.3 and 3.6.0alpha1 contains 110 commits:
+https://github.com/xdebug/xdebug/compare/3.5.3...3.6.0alpha1
+
+Several of them add support for php 8.6.
+Instead of backporting all of them we bump directly to 3.6.0alpha1.
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- package/php-ssh2/php-ssh2.hash | 2 +-
- package/php-ssh2/php-ssh2.mk   | 2 +-
+ package/php-xdebug/php-xdebug.hash | 2 +-
+ package/php-xdebug/php-xdebug.mk   | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/package/php-ssh2/php-ssh2.hash b/package/php-ssh2/php-ssh2.hash
-index 69e0b92071..88328f311f 100644
---- a/package/php-ssh2/php-ssh2.hash
-+++ b/package/php-ssh2/php-ssh2.hash
+diff --git a/package/php-xdebug/php-xdebug.hash b/package/php-xdebug/php-xdebug.hash
+index 9149545a6e..c20d60ab4a 100644
+--- a/package/php-xdebug/php-xdebug.hash
++++ b/package/php-xdebug/php-xdebug.hash
 @@ -1,3 +1,3 @@
- # Locally calculated
--sha256  988b52e0315bb5ed725050cb02de89b541034b7be6b94623dcb2baa33f811d87  ssh2-1.4.tgz
-+sha256  2212d8266df54654b282ca681ee9b82f312a776e801b667b288d80f3541741ed  ssh2-1.6.1.tgz
- sha256  ac7c56f1e416ce6e60abcf26269395128bc9e5a2e4f3293e5dcc124aac606508  LICENSE
-diff --git a/package/php-ssh2/php-ssh2.mk b/package/php-ssh2/php-ssh2.mk
-index e7955a2c07..99d52dd345 100644
---- a/package/php-ssh2/php-ssh2.mk
-+++ b/package/php-ssh2/php-ssh2.mk
+ # Locally computed
+-sha256  f6daf55a5c7adadb07dd2af25ff78b1cc9b1c58d6cc442a463eba015b678aabf  xdebug-3.5.0.tgz
++sha256  5f464dfbba2f2aec384f9a10cb42cbfb2b3c07274b70491c46080b707271fcde  xdebug-3.6.0alpha1.tgz
+ sha256  bc2aee27f3f0806be39e329d284ddbbfb14602a49af261df305dd6122d988eb0  LICENSE
+diff --git a/package/php-xdebug/php-xdebug.mk b/package/php-xdebug/php-xdebug.mk
+index 85a00d10fb..06a7548ff7 100644
+--- a/package/php-xdebug/php-xdebug.mk
++++ b/package/php-xdebug/php-xdebug.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--PHP_SSH2_VERSION = 1.4
-+PHP_SSH2_VERSION = 1.6.1
- PHP_SSH2_SOURCE = ssh2-$(PHP_SSH2_VERSION).tgz
- PHP_SSH2_SITE = https://pecl.php.net/get
- PHP_SSH2_CONF_OPTS = --with-php-config=$(STAGING_DIR)/usr/bin/php-config \
+-PHP_XDEBUG_VERSION = 3.5.0
++PHP_XDEBUG_VERSION = 3.6.0alpha1
+ PHP_XDEBUG_SOURCE = xdebug-$(PHP_XDEBUG_VERSION).tgz
+ PHP_XDEBUG_SITE = https://xdebug.org/files
+ PHP_XDEBUG_INSTALL_STAGING = YES
 -- 
 2.53.0
 
