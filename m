@@ -1,141 +1,124 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCA0606A31A
-	for <buildroot@archiver.kernel.org>; Mon, 21 Dec 2026 09:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC46606A31A
+	for <buildroot@archiver.kernel.org>; Mon, 21 Dec 2026 10:45:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KebKQrG9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B+zT0prB
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nenWqktA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DD935405CE;
-	Mon, 21 Dec 2026 09:17:25 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zmIi-LV4YDwH; Mon, 21 Dec 2026 09:17:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B70F3405F2
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797844644;
-	b=seZnAw6W6+0fn9v58G0Ifj+dfBfYXhvhMbSuclTwx6EtEZw2sVxz9eN7lQgcxv+W93MW
-	 8hcpI3p3OLapqk8iRIVJgz02YjCPvPU6RnECImXHHokSq0WZsi9x1DMEppTiT1BTSX9gP
-	 2GtuwtVyIFlF9tTy+dGmyMScyYBoh2tqVTY7D5eIrre7dOxv/erY46Vt5auGjq/jwAX3P
-	 6cxWpL/MHayPY1B+lLTXJJ/8fNiJ3JbBtjOo4io39Cliy2BLZKdZn5X/JZTORO2++JhMA
-	 oeCv0BxYmSZ2kWiDMB0XlPL+c+p4z0v9POLK9zTPH/F0a278pt1vSXFwavCNUDpFkVA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797844644;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=I1orjcSz3mSGRuTO0HBhQECN5kzKeC/4ndk7Flb74bM=;
-	b=MNXSWD3I8B4gStn2/OWVqlFsNStXzjIGdBEnZNK18vF8BqtlCQjFzxh2p1TS/1HyvoAh
-	 90USZWP6t1DS1Y1woJQ8G9cNR5sDyUiVJc7D/5aeiOR4/raoBTan+WpQZIX5YCvBrlbQL
-	 qI4E7YzoNwZkGBB6WU7JjIwgLnw6K7ZiClKgb1swGB7kbB8NITDkLRPt7/kRt/IzDzLT3
-	 rFK1jm8ipiu5WJacKCVBWhg/PlSisUf6OxXRrVOVBcuEUeABnCpRyKyYJnREK7zfolKe/
-	 +XuQ/pqRoq7zYSyGl+DOpt2myX13fPugF8/MDLCpGZgCcSgtmnULAF8pD08eFa2GMxA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797844644;
-	bh=I1orjcSz3mSGRuTO0HBhQECN5kzKeC/4ndk7Flb74bM=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=KebKQrG9or72jTYF6Ijj1qIfD8c8q6wopLsBAhWpriw66jJrVdZ3DKaVgbDsVtdzp
-	 j1aCuy+HzqX6GxSo2RfDYI4fTyZh+dvd3QOiSO1PSH4+vh4U9uSk4IUrb0+3jRvPow
-	 TjbfwSX8j3q8O2QQz5bzLfbZQVl7ldKVq/KacQ26kp5nZD4szfPWyqK+ECVZwt20N/
-	 EEMei4Nn5TIWjB0/LREsgCn4QHO2T33sTu75bGg5/2AIKG0A2bJTQfhrWsAIrenoxb
-	 cz51e0W10hO/PsvMGlnAzflevPO+WMeiw+88TbZ0ojBxghCK7o2gAdwfWTPaSHITXY
-	 vbdcxAGQUiJFQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B70F3405F2;
-	Mon, 21 Dec 2026 09:17:24 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 1D19E105
- for <buildroot@buildroot.org>; Mon, 21 Dec 2026 09:17:20 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 0DA5B80C9F
- for <buildroot@buildroot.org>; Mon, 21 Dec 2026 09:17:20 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2D37480A92;
+	Mon, 21 Dec 2026 10:45:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rMfEHx2hu8c6 for <buildroot@buildroot.org>;
- Mon, 21 Dec 2026 09:17:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 31DAC80CA4
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42d"
+ id F5bPgv3c--SK; Mon, 21 Dec 2026 10:45:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 41BDE80A9A
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797849913;
+	b=aKmAulTnh1Xs9+FdbX3MXX5jectgbWRbZiHo7pmh3tgaoPraZjz75Id6ZAnl1smAJTZo
+	 Q3/NXE4Zqjh6nyn75Gak6Q14aIZ1vjuoZ26rUVgzdJJoAPD+wkr0/S83CzNMxzcmAKrP+
+	 HkwtCM9VWhpaxrNGDCfSXCykFYgIwZAKY+4K/oQtvderJTFwCpi7H6LCCjpcc5uFWInjE
+	 lVTt0GkP54OJBWMpwWU5dnmkVs40bKnWrldQIhWDaGeRMR7TTwAYFYMzSxV3HvM6v5b0H
+	 o4bALxhNxhMh15VmHeNtcPA3wUoHWFypla/mB0xf0Z3ufqXZRn36SpuR7TZdFil7NIg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797849913;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=WxyxRp1C33nKxIOgHvfYUMGM7QTt+N8rzU2R95TyIIs=;
+	b=l5AyFqLIxs52+iOR72zVIaK6T6OSWve7+uBOKLzsCDeClOTlEnkVllG4VnzGvGgMMkeD
+	 mYhG/zmRk9pOlgzL5kELgtXnNDUyXq59FJ3+LdxoY1KElw9SmnhSqiFiTTHfck+yjYgwJ
+	 0up8ixO83H9DhQqkocTH5oOvvIvIcuchZusjg3Zs3nx2e0NQp8ZVa1UBPw9ghU0C7p4qg
+	 8YgzhYQxgzkdHk70p/+Fc3e2PH+xwJAqcXhVkA62+MVP4M1H0S+01XZsZq5Jf9pRa2XVN
+	 SEnYQ+aQfWTJw8PPBem02BBJ0ACOAA7veJ1Af8rBY66q1c+xGMlgGkwOkYW46gP90UQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1797849913;
+	bh=WxyxRp1C33nKxIOgHvfYUMGM7QTt+N8rzU2R95TyIIs=;
+	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
+	b=nenWqktA1HT96HXhiTxSALVKEyhhsZO3WIHVG7KF6+23W+KKVq4RwzwsboNtnb2K3
+	 ChFbX+vwzcevxyNLjk3W2EjAYkSQoUTz7NhKakGdGn6p0uwkniTgsZi7ciD7FTIti2
+	 FRwbGlLTp7lh7Tg1qggcmKxt6H5aWL9FTZM5shOhdtJ1KDujAAScqSH0Q6GYCNte6+
+	 zgdcK7J1iFFYQKEBgO6LisZZ2r478I8wKqO5U62SArDJDY6yV7epXx61+D6IFb+LTW
+	 SVT7nHWS1YrnlviRrkMLeWPc13nXVzB3SoD86JiVrKzk2bxdiswNKcsTDPU2vcumJh
+	 VyOzlRRbysO0w==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 41BDE80A9A;
+	Mon, 21 Dec 2026 10:45:13 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id CC9BCD3
+ for <buildroot@buildroot.org>; Mon, 21 Dec 2026 10:45:11 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id BD70A60609
+ for <buildroot@buildroot.org>; Mon, 21 Dec 2026 10:45:11 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GAaeatrEgWG7 for <buildroot@buildroot.org>;
+ Mon, 21 Dec 2026 10:45:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 714FB605EF
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42d; helo=mail-wr1-x42d.google.com;
- envelope-from=francois.perrad.86@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=B+zT0prB
-Received: from mail-wr1-x42d.google.com (mail-wr1-x42d.google.com
- [IPv6:2a00:1450:4864:20::42d])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 31DAC80CA4
- for <buildroot@busybox.net>; Mon, 21 Dec 2026 09:17:18 +0000 (UTC)
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-4ed8035ab61so1833381f8f.1
- for <buildroot@busybox.net>; Mon, 21 Dec 2026 01:17:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797844637; x=1798449437; darn=busybox.net;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=qLAlanGgorHjZRpLZVMk2A6+0WQZqvnjNE+H3yvtRAM=;
- b=B+zT0prBFf2wopoVorolX58e2+DZcpVDLDJtFss5a1OD9nWmYvzFkuPN/Qo/nsrnI+
- HsWb2/pcOrLEFCfwBEc8UPwdn3R5qh9NKk+Tja3ul+aUp4jztAwIaxWIRN/7T/n2I38+
- +/ROE3fXxKw8mPQTJAnUZ1GBEOr8SEyutP8JKiyVCGC7X72/Itd/DYStVQJCceS/JwG7
- ZtLo+i3iLBvK2uawZ7EGO63dMk0A5yUzFIv82+GF7uRCQ/O467inqICg9XD1cOdcF1B6
- VTzXALD7Ca5gmOH0SAcGeVOV5VwymHvFi7bU6AIJX2pnnL30Erc+1/PMIenp+fxqWIfa
- 18Kw==
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
+ envelope-from=titouan.christophe@essensium.com; receiver=<UNKNOWN> 
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 714FB605EF
+ for <buildroot@buildroot.org>; Mon, 21 Dec 2026 10:45:08 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4eff3b8cf92so75624f8f.0
+ for <buildroot@buildroot.org>; Mon, 21 Dec 2026 02:45:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797844637; x=1798449437;
+ d=1e100.net; s=20260707; t=1797849907; x=1798454707;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=qLAlanGgorHjZRpLZVMk2A6+0WQZqvnjNE+H3yvtRAM=;
- b=U7/vBFFJQa1cfcGqfrFCXhguVXjMl0IJnTUh8ase04+trcouUIWlRwSL8KGGG3e9e+
- xTXeYiEH16ITYUi6jtuUCdtPnLvust5b09BwD0LqExWMEnTjf+R8LHkjo3MJW6U164a9
- O6NOqSyerfC1QjalkeUx0AIWi7OetRJ3P0ANrmNQCt1zZiUv3k8l7bWTxwhlAXMcpw9U
- drbEKNC7Wv8UI5y3lRwQ40MhY/4PX2ho8iM0O4I9fU4P2xD+Wwb4c5jb9QKG+NeBXdW/
- ZnNn2UDYjvVbWchu9zrD2BUzziH2wwDnhoFfSxtNeHPPFtFLIl00t6c1CHx4gzv91CgC
- aSZQ==
-X-Gm-Message-State: AB4q+uFcPo+30LqT7vbU7CXrV9TLPuricSivOiBX8Vfc+JIuFU7LCsFG
- h83VA9S9dc1ONwE6BMSgsr8mK4HXoJqLb9hTGMV/add0JOyC3jRZ9rCag828IA==
-X-Gm-Gg: AZFdTZdV+T2aeE9kIJZrUVo0KgD5xvU1FGc3Q+ufBCLSn2372ltdRDwaHj7a0u2rdWW
- 5uspmy3mT9EdGZW9QT+GEiqstYkQz/MnkNJ1GPP2L0pkghrRtFsxYYfu0ZJjcIgK7MKzEJbR7bb
- nVYXW7LYrH9KRgtuxoWzHbR4k+O5dOV/wdcy6Q3qbdUUaS/bAdSrC74wRBEG0tTtD5W+sUsS1/O
- EjkL1yXr7W5hJA80piIhqDKPYMf3zuv/1t7RLCoA8tiPgkNTbd/eC2AGZltbqJFdYigXGvgu6GC
- viIGk5D8JkbYy9zAvhstB7I5mzuvx1/Lm6O5A72tSAMr949eLmAB7ws6YZufKGYkPvpnbuDvtqm
- CWPmltsVQH3dn6YQ7ZmX0mO/DodNOMyYdInRSF6Q/As7w59cuOKoJku4V6IV8JCtp9/Lkiu4ADS
- 6ytprqa5T8luSQcm4ACzfw3GF8FR4Jp+kFKkofDjUVzV2cx4keI/y5rwm2j3HGZuVBO2VNPLBO6
- VGNvgtp8m+0t4BMcDVAMomgDMFTYXXwuiK3tZyPlwMT6hvKp3SiPrzoUzT1U257R5GM7+rK7bsQ
- ToRd+7UW9xU/8gKtXHLd8U0uLVQm/uSJwS59j/PBXGQSS+51SazW3e3KyxHdCv150oYeEmK1t3l
- eFUWtjNWY9WrpxxcrjxYfZtqFOoQScw==
-X-Received: by 2002:a05:6000:26c7:b0:4ef:920c:a6e3 with SMTP id
- ffacd0b85a97d-4ef920ca786mr7299533f8f.10.1797844636841; 
- Mon, 21 Dec 2026 01:17:16 -0800 (PST)
-Received: from vm-2404.. (216.186.66.37.rev.sfr.net. [37.66.186.216])
+ bh=I57RqFSTsOAIVOWH8zKoxr9A7cTy3pNHKGlhISewlOs=;
+ b=uMwLbaTQTwt5cj2xzz/zL7ihe61x7naF0W6OOeq+DBfoLXJqD+MnBv4hKnde0NO1hQ
+ ereKlHvch9Af/jfU2IuScR+7EY5OUYQ3Hu1ei8vfOLpZTxoM76XOre1F1VW5lf7nndW5
+ oAGgoYn1JGLr4zce4looT0aOtf4P8wtnPYGpk1PkWoxAMad/rl7Trjy0gCzXwXWEOjm4
+ NBuuxKuG54lE4NSR2aZvruuMqk32Z1rniI9+nRpmk35zbJiCdoUrNpkyKLaTlNHa8oze
+ Ir3O0MHPzKs8SVOie1XkqfJKr7Cpm+jjdY6nmwFHBzXOhcABdyOuglcn0ht7phqi5INy
+ 3IXw==
+X-Gm-Message-State: AB4q+uGAAb+ghelgZBj757vzrz3HapwPGor3afSsk9HYbTdgoKBrm2GT
+ 5DK1psY1/iuMOlE7MthV3S4/zGILXDJjYslun6IjfszURsmgJ/K9mKTK8RpawW0AjzVfZYUL1N8
+ ed4XP
+X-Gm-Gg: AZFdTZdqc+Sr44sZqGyGM8IdV6PA9JONxs3Hb+DI2mPOEh3/iJi8354GYuILPTgPteW
+ 9DxD2634/k86vDPTKvjhBTQTOvtDARDAkKqNWtmvjJWf3m3BuzMAyOokwO8tmOjlRbTn9X4lUcW
+ Hx/olU1VSC9mHO+7hwG0eQaqYfxRAGOia4emUwbQciDSeX+50NFhawtIq/MR6CaNwRkmXbsQUXR
+ GBoKr2BPPD+TbRgcIYJSFPLTZLBM36JgOltQva1RYcWGXhpI5wIwD357u4foYSHyIQ0YzoZrmtX
+ M0fCWmjzZct/Bj4nlJYnmrRuQJkTMr6Pwdfy28kUqZbZkjafafcDAG7ajkq1sy265yYa/EDHxG/
+ +iOfVo8/D4+6a0I11UFR8MYUNFsMHtflxUaIWmCCMZTFulaeBzUjzDael1KCrsh8EzlD7fDBVgy
+ Af7kgBT+bFCf64gkUfMAQlPLE5ru3+RNv7aAMI/di9jAdcCTRBBaqKdtf5chdF98sK1XZJrRoke
+ JYExJQH8NPkoX0GeYDAEEbWiydWFRyYTRCveGH8JyIFOrsI27evldAqCneIbyTVuziPuD9oK/vs
+ K0SvzCxgp3lUK0g0Il+N28NoV6pKPQzXGajq+Nc28uuyi1XH0VJQ6FLltHQ0tSg=
+X-Received: by 2002:a05:6000:2306:b0:4ef:a41f:c178 with SMTP id
+ ffacd0b85a97d-4efa41fc217mr5727429f8f.50.1797849906803; 
+ Mon, 21 Dec 2026 02:45:06 -0800 (PST)
+Received: from dragon.home ([2a02:a03f:63ab:dc01:1291:d1ff:fe92:3b5a])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eeeeffdcfcsm16229972f8f.52.2026.12.21.01.17.16
+ ffacd0b85a97d-4efa786d8b7sm10506582f8f.12.2026.12.21.02.45.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 01:17:16 -0800 (PST)
-From: Francois Perrad <francois.perrad.86@gmail.com>
-To: buildroot@busybox.net
-Cc: Francois Perrad <francois.perrad.86@gmail.com>
-Date: Mon, 21 Dec 2026 10:17:14 +0100
-Message-ID: <20261221091714.179629-1-francois.perrad.86@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ Mon, 21 Dec 2026 02:45:06 -0800 (PST)
+To: buildroot@buildroot.org
+Cc: Romain Naour <romain.naour@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, thomas.perale@mind.be,
+ raphael.melotte@mind.be, Titouan Christophe <titouan.christophe@mind.be>
+Date: Mon, 21 Dec 2026 11:44:40 +0100
+Message-ID: <20261221104440.179033-1-titouan.christophe@mind.be>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/lua-lsdbus: bump to version 1.0.0
+Subject: [Buildroot] [PATCH for 2025.02.x] package/{glibc,
+ localedef}: security bump to v2.41-194-ge9c59a2443
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -145,73 +128,100 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Titouan Christophe via buildroot <buildroot@buildroot.org>
+Reply-To: Titouan Christophe <titouan.christophe@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-now depends on luaexpat instead of mxml
+This fixes the following vulnerabilities:
 
-Signed-off-by: Francois Perrad <francois.perrad.86@gmail.com>
+- CVE-2026-121757
+- CVE-2026-136270
+- CVE-2026-145112
+- CVE-2026-146837
+- CVE-2026-148716
+
+As well as a few other bugfixes.
+
+See https://gitlab.com/gnutools/glibc/-/compare/43be9fab8ec71b445bc4889a2a66d9c5509d8582...e9c59a2443274c9745ec8fee847601ceba682b8d
+
+(alternative to commit 8932654382d98420c7f17bdaf5b7d3ca8693259a)
+Signed-off-by: Titouan Christophe <titouan.christophe@mind.be>
 ---
- package/lua-lsdbus/Config.in       | 2 +-
- package/lua-lsdbus/lua-lsdbus.hash | 2 +-
- package/lua-lsdbus/lua-lsdbus.mk   | 6 ++++--
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ package/glibc/glibc.hash       |  2 +-
+ package/glibc/glibc.mk         | 18 +++++++++++++++++-
+ package/localedef/localedef.mk |  2 +-
+ 3 files changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/package/lua-lsdbus/Config.in b/package/lua-lsdbus/Config.in
-index f4eda20d6..d6be23bae 100644
---- a/package/lua-lsdbus/Config.in
-+++ b/package/lua-lsdbus/Config.in
-@@ -1,7 +1,7 @@
- config BR2_PACKAGE_LUA_LSDBUS
- 	bool "lua-lsdbus"
- 	depends on BR2_PACKAGE_SYSTEMD
--	select BR2_PACKAGE_MXML
-+	select BR2_PACKAGE_LUAEXPAT # runtime
- 	select BR2_PACKAGE_LUA_COMPAT53 if BR2_PACKAGE_LUAINTERPRETER_ABI_VERSION_5_1
- 	help
- 	  Lua D-Bus bindings based on sd-bus and sd-event
-diff --git a/package/lua-lsdbus/lua-lsdbus.hash b/package/lua-lsdbus/lua-lsdbus.hash
-index 430d2c0d5..c649f485f 100644
---- a/package/lua-lsdbus/lua-lsdbus.hash
-+++ b/package/lua-lsdbus/lua-lsdbus.hash
-@@ -1,3 +1,3 @@
- # Locally calculated
--sha256  8315e02c6bdf92bf02c3ed600d12b0eb24cca20c56207a67698e18ee3c51e3f5  lua-lsdbus-0.9.0.tar.gz
-+sha256  d8b1ff873f00b62670388f3a17c232de5c0bd2b5d74786142d0406a7943f4d3f  lua-lsdbus-1.0.0.tar.gz
- sha256  dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551  COPYING
-diff --git a/package/lua-lsdbus/lua-lsdbus.mk b/package/lua-lsdbus/lua-lsdbus.mk
-index 9c58ee930..bf5213195 100644
---- a/package/lua-lsdbus/lua-lsdbus.mk
-+++ b/package/lua-lsdbus/lua-lsdbus.mk
-@@ -4,9 +4,9 @@
- #
- ################################################################################
+diff --git a/package/glibc/glibc.hash b/package/glibc/glibc.hash
+index 3ec8fd7d7b..a82d65bdf6 100644
+--- a/package/glibc/glibc.hash
++++ b/package/glibc/glibc.hash
+@@ -1,5 +1,5 @@
+ # Locally calculated (fetched from git)
+-sha256  42e6c6bb1bc92c39c97dca4679924a59deedc6e8525ab4a2c6f5445cd26dbbc6  glibc-2.41-182-g43be9fab8ec71b445bc4889a2a66d9c5509d8582-git4.tar.gz
++sha256  806075facd14404713f6caa6001a18819c2c12302b7b016dcee34b4b3c7db177  glibc-2.41-194-ge9c59a2443274c9745ec8fee847601ceba682b8d-git4.tar.gz
  
--LUA_LSDBUS_VERSION = 0.9.0
-+LUA_LSDBUS_VERSION = 1.0.0
- LUA_LSDBUS_SITE = $(call github,kmarkus,lsdbus,$(LUA_LSDBUS_VERSION))
--LUA_LSDBUS_DEPENDENCIES = luainterpreter mxml systemd
-+LUA_LSDBUS_DEPENDENCIES = luainterpreter systemd
- LUA_LSDBUS_LICENSE = LGPL-2.1
- LUA_LSDBUS_LICENSE_FILES = COPYING
+ # Hashes for license files
+ sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  COPYING
+diff --git a/package/glibc/glibc.mk b/package/glibc/glibc.mk
+index 15d3100aea..3f133d1ab4 100644
+--- a/package/glibc/glibc.mk
++++ b/package/glibc/glibc.mk
+@@ -7,7 +7,7 @@
+ # Generate version string using:
+ #   git describe --match 'glibc-*' --abbrev=40 origin/release/MAJOR.MINOR/master | cut -d '-' -f 2-
+ # When updating the version, please also update localedef
+-GLIBC_VERSION = 2.41-182-g43be9fab8ec71b445bc4889a2a66d9c5509d8582
++GLIBC_VERSION = 2.41-194-ge9c59a2443274c9745ec8fee847601ceba682b8d
+ GLIBC_SITE = https://gitlab.com/gnutools/glibc.git
+ GLIBC_SITE_METHOD = git
  
-@@ -14,4 +14,6 @@ ifeq ($(BR2_PACKAGE_LUA_COMPAT53),y)
- LUA_LSDBUS_DEPENDENCIES += lua-compat53
- endif
+@@ -108,6 +108,22 @@ GLIBC_IGNORE_CVES += CVE-2026-121758
+ # Fixed by glibc-2.41-180-g8ce0d03441c00092fb8388be62a9f0138d7ec86a
+ GLIBC_IGNORE_CVES += CVE-2026-126765
  
-+LUA_LSDBUS_CONF_OPTS = -DUSE_MXML=OFF -DUSE_EXPAT=ON -DLSDBUS_VERSION=$(LUA_LSDBUS_VERSION)
++# Fixed by glibc-2.41-183-gcc68b2840b1db99ea520f8a59232d854eb4ba28e
++GLIBC_IGNORE_CVES += CVE-2026-121757
 +
- $(eval $(cmake-package))
++# Fixed by glibc-2.41-186-gd9087f90b8422f76ce07aec025668fb15b3e519b
++# and glibc-2.41-187-ge54d25883d80ecd66515fbbaeb6d64cf215d08eb
++GLIBC_IGNORE_CVES += CVE-2026-136270
++
++# Fixed by glibc-2.41-188-ge54d25883d80ecd66515fbbaeb6d64cf215d08eb
++GLIBC_IGNORE_CVES += CVE-2026-145112
++
++# Fixed by glibc-2.41-193-gb79b2b10f115556533021a9aa31e8bf9752e0d30
++GLIBC_IGNORE_CVES += CVE-2026-148716
++
++# Fixed by glibc-2.41-194-ge9c59a2443274c9745ec8fee847601ceba682b8d
++GLIBC_IGNORE_CVES += CVE-2026-146837
++
+ # glibc is part of the toolchain so disable the toolchain dependency
+ GLIBC_ADD_TOOLCHAIN_DEPENDENCY = NO
+ 
+diff --git a/package/localedef/localedef.mk b/package/localedef/localedef.mk
+index d58658a78a..c0ee9b6556 100644
+--- a/package/localedef/localedef.mk
++++ b/package/localedef/localedef.mk
+@@ -7,7 +7,7 @@
+ # Use the same VERSION, SITE and LICENSE as target glibc
+ # As in glibc.mk, generate version string using:
+ #   git describe --match 'glibc-*' --abbrev=40 origin/release/MAJOR.MINOR/master | cut -d '-' -f 2-
+-LOCALEDEF_VERSION = 2.41-182-g43be9fab8ec71b445bc4889a2a66d9c5509d8582
++LOCALEDEF_VERSION = 2.41-194-ge9c59a2443274c9745ec8fee847601ceba682b8d
+ LOCALEDEF_SOURCE = glibc-$(LOCALEDEF_VERSION)$(BR_FMT_VERSION_git).tar.gz
+ LOCALEDEF_SITE = https://gitlab.com/gnutools/glibc.git
+ LOCALEDEF_SITE_METHOD = git
 -- 
-2.43.0
+2.56.1
 
 _______________________________________________
 buildroot mailing list
