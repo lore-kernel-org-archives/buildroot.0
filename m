@@ -1,112 +1,111 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C98606A31A
-	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 08:40:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F74A606A33A
+	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 08:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=EqKZMx5s;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nBk53um3
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=d/V3Sugh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=a1UtEq+p
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7086B406BE;
-	Tue, 22 Dec 2026 08:40:22 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id DDD5C80DE6;
+	Tue, 22 Dec 2026 08:40:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6nehWdkoZj1b; Tue, 22 Dec 2026 08:40:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 88F5E40693
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797928821;
-	b=meapM43P3/yZt2GpW+31v02m2ciNJ+GE24I710IUHt+c5VJeGe5NLMHcs7ZOe3C/QLYl
-	 iXbZU7satcz/J7BA0zgzU4SYFFoY0Rhr2jM0pkNzh/vmDUX3W+OdwfISPZuwSXnybpc4k
-	 oE3ijh5nLWZ8pg5SGyB4MPhULHDdXtx/tEMtBOh+E8oNP1ihow5UpScygrLW/qqXOB6K+
-	 RPi/Zk7Kc3xm8nc1ovl1SZQx4oeIqaIZcUYDeS0fb+tLc8/5oMACmoHgzsfKH7kLN47qh
-	 HRQOxhJ+R6apa2SP3q9UMof6NgYsmiMCHi+e5K3TsPKxXSAcw9MRhyrBwSBxsW0Y82w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XseouLXoF8sd; Tue, 22 Dec 2026 08:40:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 17B8980DCA
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797928823;
+	b=YHv2uUt6gNbGpbQWYeQs8rtC1YmIry5PqVzn7WFYKEAWWCI8o93huBRhrdS2EHRYpEu4
+	 PJI8MWG0juunXkkmb6jqdi8sCmFcX7gMyVi0IkMT5UpoLJXwXCIzFomlROESpoRljb6vq
+	 LMAMDuyJg1OUCltX1FOFk70+4IQn82aP+s4dMw8X3LZDGfRUxms5EyT3plNLKGxqkUbEs
+	 El6c08oFIRe9RIz/593bPR19dvnNKjbetA8jYOY99AYw6bgGdZHjJbEukt+W+KZRp2cPN
+	 rkbtvtt+j0Yh8sp4f2hK0SWfEdb5yzh3JdHPRNFicbXh1HA4XEfwf9NezfcuyPaoL+Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797928821;
+	c=relaxed/relaxed; t=1797928823;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=AVPwIrFixrLmg1HYV164mzfIlUnyrMG37u3k6n8HNv0=;
-	b=jBU+OHAe4Y8SA0DC0Uvoihu6hwFc2pBk3PBVEfUh0B35OqZfMyquHpuf4WpA79pyn4rY
-	 N3Tg21qI85xYJpmyQb5KSPJyVbnsPzpwfCGSnx+Vo93CoWOjTgerr1opAyWoLFlB5sHQX
-	 xOhXTzA2fLiyDOBs//Dh0YnyTgLtqmya/Fmna7Z0OMe1PdOHlJ7sXm7ZzfbL4tXYv7mDH
-	 d8zesgq4ZYoO032aJ76nKQMFMb5Z0winSulyWOfkegUdaxagk3d70sF0z7ajUNmUjNKDx
-	 zR8CYbo97UrmDlFFeI/Ebm+uBS4WVVJKVHpY5Mn1lc+KUJD8wQuB9gB2I+W+Vzjv0Yg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=5GkW7LeR4vE7NDHWaMuDal00S4SJ9BTcBUJSL9nrnu4=;
+	b=J9KLY4GuQxO9bTcok2OBAScX3gOCm9Rjlp/KquTHKXyrHyiy45S7ykWDPrXhCrpwk5fr
+	 snTK2HA0Qlv+g7UK4dqNbth2glIA3ssg2xtAVDt+7W9VaFIVVlrShW/Dvci3QvakybSsW
+	 BQUdNoX38IpxW8FSiSQ9PpP5H9b/X4JN45fjIfLC2zaxtwH2HoqMDa4cjsGC3BA5CgT8E
+	 lNFLxOfEZeyUR/nd/I/ID0rxwBuC+a7X4o6Ocphtg6HCoctiTNRsKTvWHIcogbD0Q4/wd
+	 tZcyZetuSpHHzSowDY4/55Zfj6VhAN19yL39aljbyKi7Bc2oWzYO1O1DGh7+QXRYfBg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797928821;
-	bh=AVPwIrFixrLmg1HYV164mzfIlUnyrMG37u3k6n8HNv0=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1797928823;
+	bh=5GkW7LeR4vE7NDHWaMuDal00S4SJ9BTcBUJSL9nrnu4=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EqKZMx5sjjUMGwOWSapRVuSZNy8aViZQgPAgHJRX1zGKkDat9Di1zJfpuw5P4ZpBl
-	 P+rQ7KJseSCmbhyj5cLIBY7qkOfaRqq64/AMlob61INc+pmy4g3BnCspx3lMNJgazo
-	 B1ChaL5iGY6yW/ezNXXSVh32r2vg0c5jG9p8ycP3Lh67EQBpUXVNftFp/OzuBCep0V
-	 vOPMOt7x3bjXq2kgXzrmyBoyBC7xOO0gsTuHBlcAbJJfByFn+LpGS0mw1K94Z6s2Z2
-	 ruP1LhD0062uYpKgdIXkuAgi4N6YPPe8rNngwy3sPfcqXbmLAaL7SNFYAvs/zMHoFc
-	 pnd81vLU5YdMA==
+	b=d/V3Sughrou7e/f9ChXF6M9y4mx955MBzN9nSD60HmWKOfPGFK0AnQQJwHsC64HqS
+	 /aCvNNmFLn4w9OhJVycQrvY+R29xHjxk0oYFxuMunjSJzkcTPO35d2Fw06HQ+KXrje
+	 LgPKJ9eNIoqzjL2nYyfPC0KWC7EaA1NPWxdFLLtIj1jm1KdVkyfgCVL9rY8Iz6dspM
+	 SmZHkiA5/Kp4MmLlmfZFUybpCFOGpMCwqVVx9quLkElNHVU00k3rwfZUHA145lHX9i
+	 ijHhfOu6L9rnwH8SyMwfV1jl6IfCzX1B3nxa4I86CdZBo8fun4z9UDLXjKTdSTcByO
+	 /5D1IaOolAhNw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 88F5E40693;
-	Tue, 22 Dec 2026 08:40:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 239E51A6
+	by smtp1.osuosl.org (Postfix) with ESMTP id 17B8980DCA;
+	Tue, 22 Dec 2026 08:40:23 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A4BFBEC9
  for <buildroot@buildroot.org>; Tue, 22 Dec 2026 08:40:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 213A26080F
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8A60D401C7
  for <buildroot@buildroot.org>; Tue, 22 Dec 2026 08:40:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xw5dH5Rl_pZM for <buildroot@buildroot.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FtRtGISuqE5Z for <buildroot@buildroot.org>;
  Tue, 22 Dec 2026 08:40:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EEDC460816
-Authentication-Results: smtp3.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 67C2640120
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.131;
  helo=smtpcmd04131.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=nBk53um3
+ header.a=rsa-sha256 header.s=a1 header.b=a1UtEq+p
 Received: from smtpcmd04131.aruba.it (smtpcmd04131.aruba.it [62.149.158.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id EEDC460816
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 08:40:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 67C2640120
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 08:40:17 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id fvPsx6cqLtleFfvPsxIbMU; Tue, 22 Dec 2026 09:40:16 +0100
+ id fvPsx6cqLtleFfvPsxIbMd; Tue, 22 Dec 2026 09:40:17 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797928816; bh=1nM/pU9n5A6ZWgbs5HnEFq8cePxU0/SX+IiNlmQ6r9E=;
+ t=1797928817; bh=zb4JCSaJ8elpRyAsecElZICPOLgyjqEqa+JJnuK9bZc=;
  h=From:To:Subject:Date:MIME-Version;
- b=nBk53um3zmOu3qSubzMQA1554/VvIVNXjoKYD7yUpTs54H7K5jzcsqqlPu8/1O95v
- hG0tKzXqyiU/1PUcMSBtxdCvlhoX7uyjzSzC1MSbv+bvsHw6rwhaEkgRll8pliyiAu
- w/DdCuGB70FpO633fKMbE5tXdkK7gGvOvKkgjqe2rPRwBjg2Q0oV29N03YF85Ze+Yn
- FulzchkdknrYZ182eJ4oSZIl8MjOaSb6UPhQQLaw9UKX1CKNfcLXi9jpeWFOYDekZJ
- 8kBqrE2WyVhWOQDS+I8/0IJrNIgql22AzdNFF/4u6QkFd29PC6sGJeGYVALrXGrT3Z
- wiAcTUAexsHww==
+ b=a1UtEq+pwLQEYfKSqkquC2ihsf2ZCuVKPcQHJ6E6BItt5I3Ians7O1tcK/L7PpKAe
+ CoWhQm1Uu7hKfI/1qLxxaT0VndE0+DQ27BzEkqxs8N5dFVTV2cKZlhv9Kibmu9vpw9
+ ny9pENPMPKpF6CDS/SJOinDo9i29pzsOlE3F++RXii6S0sWkc+5oUh8wAqXP9YsUjQ
+ CUl9hnlV+qYeaO/EIgjpBD8I6uMtHcTzS7vef9/F59tJoWWrxiAepTNYD77OQrp1ei
+ Kj8vWg7xseG3isFUneYvfzoXTkLFsnlSXVDXwYrxGVu5aJ393+FmaAFpUvPDfJ1wpt
+ UYmwCBMMCGn7Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Mario Rugiero <mrugiero@gmail.com>
-Date: Tue, 22 Dec 2026 09:39:41 +0100
-Message-ID: <20261222083950.198742-12-giulio.benetti@benettiengineering.com>
+Date: Tue, 22 Dec 2026 09:39:42 +0100
+Message-ID: <20261222083950.198742-13-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261222083950.198742-1-giulio.benetti@benettiengineering.com>
 References: <20261222083950.198742-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfIg5hxlw4AZAbQgNL4xKCZfjFzgFqesvdTuU3kgJyYesCUitwM2dP+PBoT9uwatRVJNmbuXMhhOSrzkdtF9rPCXxGNNfAkUtOfIsL1NOj5m5nQwzk99V
- IrGBc+mK/+xWM0jzQ3i/3fPC0sG0rN0oHgNpDzp9ETMLufeMcZiWSIT2PLe81GODoPu+fZmZJwhNYjK9vPYx8ynT3escp9HK3+uPLN/erT1xIyZt7Ht0eKwB
- qszvElXJDv7oJuTDpfgSQA==
-Subject: [Buildroot] [PATCH 12/16] package/ratpoison: fix build with GCC 15
+X-CMAE-Envelope: MS4xfCsYDJqkSN9emcG/UQ/CET/m5LjddlawEvmNeJOYDBTPBmhF1Apb29ACh6rh9/MrPVgIQHehwCtF9HjmjJ7MH6zJbyUCp61WyAqm2Qhnd2SDG4WHODi7
+ kY/ejf4fxlnFBdhn9OII9rYsteGWaEk/7J5/pti8wluEUxZ7LPy10KaawK1+H5UcbzyziBN/dr0HW4cWyRJx2zeJSk6cYS3d0D2e2H+A1VujgbAciSapr2Cn
+Subject: [Buildroot] [PATCH 13/16] package/kismet: fix build of the rtladsb
+ v2 capture tool
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,50 +118,65 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GCC 15 defaults to C23, which the getopt implementation bundled with
-ratpoison predates. When the C library does not define
-__GNU_LIBRARY__, e.g. musl, getopt.h declares getopt() without a
-prototype, which C23 treats as taking no arguments:
+capture_sdr_rtladsb_v2.c uses stdio functions without including
+<stdio.h>, which older rtl-sdr headers used to pull in:
 
-  ./getopt.h:108:12: error: conflicting types for 'getopt'; have 'int(void)'
+  capture_sdr_rtladsb_v2.c:143:9: error: implicit declaration of function 'fprintf' [-Wimplicit-function-declaration]
 
-getopt.c also uses old-style function definitions, which C23 removed.
-Upstream has had no commit since 2021, so build with -std=gnu17 when
-using GCC >= 15, as done for other packages.
+Backport the upstream commit that adds the missing include.
 
 Fixes:
-https://autobuild.buildroot.org/results/368d6300fb094c90df7f85f0b42a231769d3f4bb
+https://autobuild.buildroot.org/results/32ed268c837efae6be3efad2d9c0af469677706b
 
 Assisted-by: Claude Code
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/ratpoison/ratpoison.mk | 6 ++++++
- 1 file changed, 6 insertions(+)
+ ...ed-stderr.-I-think-rtl-sdr.h-was-imp.patch | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 package/kismet/0001-Patched-undeclared-stderr.-I-think-rtl-sdr.h-was-imp.patch
 
-diff --git a/package/ratpoison/ratpoison.mk b/package/ratpoison/ratpoison.mk
-index 27cca8499e..97b3113b94 100644
---- a/package/ratpoison/ratpoison.mk
-+++ b/package/ratpoison/ratpoison.mk
-@@ -18,6 +18,12 @@ RATPOISON_CONF_OPTS = \
- 
- RATPOISON_DEPENDENCIES = xlib_libX11
- 
-+# The bundled getopt implementation predates C23: it declares getopt()
-+# without a prototype and uses old-style function definitions
-+ifeq ($(BR2_TOOLCHAIN_GCC_AT_LEAST_15),y)
-+RATPOISON_CONF_ENV += CFLAGS="$(TARGET_CFLAGS) -std=gnu17"
-+endif
+diff --git a/package/kismet/0001-Patched-undeclared-stderr.-I-think-rtl-sdr.h-was-imp.patch b/package/kismet/0001-Patched-undeclared-stderr.-I-think-rtl-sdr.h-was-imp.patch
+new file mode 100644
+index 0000000000..389e053b17
+--- /dev/null
++++ b/package/kismet/0001-Patched-undeclared-stderr.-I-think-rtl-sdr.h-was-imp.patch
+@@ -0,0 +1,28 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: o7-machinehum <ryan.cjw@gmail.com>
++Date: Fri, 23 May 2025 10:58:25 +0200
++Subject: [PATCH] Patched undeclared stderr. I think rtl-sdr.h was importing
++ stdio before.
 +
- ifeq ($(BR2_PACKAGE_XLIB_LIBXRANDR),y)
- RATPOISON_DEPENDENCIES += xlib_libXrandr
- RATPOISON_CONF_OPTS += --with-xrandr
++Upstream: https://github.com/kismetwireless/kismet/commit/ad6987d5f6db8228c8c30d4a164d2e388aa06364
++Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
++---
++ capture_sdr_rtladsb_v2/capture_sdr_rtladsb_v2.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/capture_sdr_rtladsb_v2/capture_sdr_rtladsb_v2.c b/capture_sdr_rtladsb_v2/capture_sdr_rtladsb_v2.c
++index c0cd7b5..36b7559 100644
++--- a/capture_sdr_rtladsb_v2/capture_sdr_rtladsb_v2.c
+++++ b/capture_sdr_rtladsb_v2/capture_sdr_rtladsb_v2.c
++@@ -65,7 +65,7 @@
++ #include <sys/stat.h>
++ 
++ #include <stdint.h>
++-
+++#include <stdio.h>
++ #include <rtl-sdr.h>
++ 
++ #include "../capture_framework.h"
++-- 
++2.47.3
++
 -- 
 2.47.3
 
