@@ -2,85 +2,127 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6735606A333
-	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 07:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C2C606A333
+	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 07:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BQp2PZNU
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZGeBIKCx;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=HRMsOMMM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 681C080C64;
-	Tue, 22 Dec 2026 07:17:10 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 64AD780BCE;
+	Tue, 22 Dec 2026 07:53:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id skcbjHjxqXEO; Tue, 22 Dec 2026 07:17:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2BF3580AD0
+ id OSaPeMS918Xe; Tue, 22 Dec 2026 07:53:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 53BE280DB3
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797923828;
-	b=buzqu2Vd47qTpy5UrJp8EXU1s3AlH4KBjtf01kMlZLgIkUS2bNOJrkri9iLEZAw9PfYp
-	 uerIpNVgsVE7VsGA5wPLzcU25tV8oAQpIlekTvofVL2uShvVkFG+vDPPjYcLBcUmsx6Cu
-	 eJ9ZvmiJXWN1y5pZGlBWZfVtpMojiDuSV3UpUDAlGFpol73GbRsm76Gkh9KPf6yoA3I31
-	 jQZ6DweuXH4QOGxnQbwKKP9pDZTbDhhbvoQe6FZ3L5NNGggOHnk8V25w96umYW/4ZQXaY
-	 T7v5pkRkDayzp5oKnq3jkdknWmQLCrOv3F6Sw7WOv1rI9Td9Nl5KSxWgoSzCJF4HIHA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797926030;
+	b=IVi7EmktDVPTb1Ejj2SH4l5rkHAKL9YEV9crD+fL3pz5YApFXsWZj7a+1xSZPgd/nJQn
+	 fAXGA7yO1d5jTkBc6yXanT8xR95eUbin+52700AQq6PbSAZsZhLy/CSnKTOqiY05rIWMD
+	 Pgqs7t4gTbVUxMnw/hI7ScDtihzesJHTZYd3cK51zZ1bqUhU+wgqFznobFZ7e+MXVwEVO
+	 affoWoRnoRmHBUJGiJy89Hf8VeOoxRXl/0AIhoY6l9UNo1ossV438HuVQuJmdnP/tzWj1
+	 gAPn8iNQfWISXIserJDwHcqNvO4o1KbynFRcDmrMpb8RxjslRtkdn7ZlUHCgdepuWbA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797923828;
+	c=relaxed/relaxed; t=1797926030;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Date:Message-ID:X-Mailer:MIME-Version:X-Last-TLS-Session-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=OVUtF6JYu7KX/LX2fDi7RwkEogREdsxldb6tEdoHq9g=;
-	b=tDA9OjTsBya+qg9DalBNfjAqHLlbNhW5CLKJ0qR+yj/JV0z1PIWJGaiNWwRHjPt3rQ/M
-	 TL34UPjfkCNTad6jH862tuh7qh5Q9T4+xjXKvHZKFWQZjPPh9z+ybA9tDLS4vg/SLE0Iq
-	 F7dPOTDui7O6ADSyKz4eioCbRHl7T/LvjPucXKLLGkayPp7gzpCVZbzXuqeS+c/C+tzhy
-	 C9zIpbbbeXaSsDKpsDRoAzMm9qKok98gn63Zu4BvDjDuBENaYrYTHWfLNjqEoqUQbsIPR
-	 owQ4wxmUTny2N/eru8zgHqOcWWCAoqya4+C0QbbC4rmmy3DkdNgMvdMNT/3/JdNDINA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Cc:Date:Message-ID:
+	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Cbkhi9ELnsL4/0ipNQE/1IoY2mi+Ngz0+7kJYjVDPcw=;
+	b=bkEtH+1dv04F8i2rvd00BItsVoqiYVIIrdF5nMCadDefKQ/KE8799JccpUzYcFn32MZH
+	 kcs6x/R1J/WWQDcOz0Y3roiGg37/I/UDHLzpMsrDmC9RvJIrERm1++qmg7n0wWd44VTD8
+	 PJe60hBtqhffqTkk9GpeJkPOOIVuOyCX6dmXDMQqGWJ2Z8AtpUB4WkM5QH7l4QurmowPL
+	 /L/3Sg4RLggkKvHQRWaQOhvaXpfiZXSWalfroONRAn9JA2guIuZ8OGOjSqAC8qWeJQNfH
+	 K4yCzeOj9/DroOHgUJiHwuUZs3SgMQ2AcTe8yM5zSSqXkMiPp4RInoyda6dXNDI5Liw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kuhls.net;
+	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=HRMsOMMM;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797923828;
-	bh=OVUtF6JYu7KX/LX2fDi7RwkEogREdsxldb6tEdoHq9g=;
-	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
-	b=BQp2PZNUz2ETbA2qB/7fz4D+1HVdHpDJFauqKRSytZ2buHQheohs0iHJa64ysWTLo
-	 /CWiMMSGOZaHcq4RzUjymLWfLJAoIG1Gxt9JpL3dMhY+TP+TJkgP+xnqYWl/DMIcBW
-	 neLAWHtsgQAdf1XjP4VqpHwodurlqN2EvXaazydDOx32wwP5u5rcuchNdXrs/ankz6
-	 dto9R4wtTljpvw30rxYokzqownvRQ9SC2HndVTgKHVA5F7eXQEAJfUqDbUn4bqXwYb
-	 YF294P2hS6XxkU7m+ROzzhiEsKxko+u/NasxvYtqWVtPxTKfWR3gcuiRcrWQU2yT4A
-	 LpzW9Kq/UEc/g==
+	s=default; t=1797926030;
+	bh=Cbkhi9ELnsL4/0ipNQE/1IoY2mi+Ngz0+7kJYjVDPcw=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=ZGeBIKCxn+lMl0pT9s9YykpU14M1v0vNWLN37A/0li7CLs1fGSQOuwPTqEP196UFq
+	 vdiayZbZG1VZeMP2nbwgbBIuNRjJAWebM6lB5Ey0VILzM82c4EddQ9p1r/bVNHimU6
+	 X2mI/01V+awqYmjd41Gk7UPisOo4wOXWQ9Vi0me4KOKjYiYbac1/fjPvPfl031923e
+	 1x4j+SVar0SOOUUCLT9jVaylge1Z1bWt4BawVFW6Ey9ACAFNLp5AHBtVRFKLdCXJAA
+	 oDeSraa7sgeAra8zgBP1m3dfLy7aFg2ZF6okN4DY+JKhO7nhC4YPSyulgCTtm0EH3b
+	 8xAD67VPj1TjQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2BF3580AD0;
-	Tue, 22 Dec 2026 07:17:08 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id AB24435E
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 07:17:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 53BE280DB3;
+	Tue, 22 Dec 2026 07:53:50 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 81D771A6
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 07:53:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9C8D9401C7
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 07:17:05 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 73CC980DB3
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 07:53:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PasQLuGn3wpS for <buildroot@buildroot.org>;
- Tue, 22 Dec 2026 07:17:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C2C0540111
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:4f8:1c0c:5073::1; helo=mail.heine.tech;
- envelope-from=buildroot@heine.tech; receiver=<UNKNOWN> 
-Received: from mail.heine.tech (mail.heine.tech [IPv6:2a01:4f8:1c0c:5073::1])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C2C0540111
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 07:17:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 47F861814BD; Tue, 22 Dec 2026 08:17:00 +0100 (CET)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 7wpO9RYZiRKk for <buildroot@buildroot.org>;
+ Tue, 22 Dec 2026 07:53:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0ECF980BCE
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
+ helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=kuhls.net
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
+ header.s=kas202611250045 header.b=HRMsOMMM
+Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 0ECF980BCE
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 07:53:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
+ s=kas202611250045; t=1797926022;
+ bh=sPym3Z/33Yu4nepCIO3h988j22jtLBwrkBPqc9mtS20=;
+ h=From:To:Cc:Subject:Date:From;
+ b=HRMsOMMMQnBur3kkLBLgWn97FgKBAkwJcgJCAP+cyvIVVU7cgP76iv7GE2FTgl14r
+ Ia+RAn5E4fxzuD9UKIDad8gNBVn9Y1UPGZWgAu2ukn2GM1z3+z7Q/9sod3iliAe3bH
+ v6NwmluDuytNfOLJPRXWh+nrL5lOQOBMP2J7dPMdlwCssw4WpwegCM+UHhACYK3pfb
+ 582KIxlgLDVPoPUMBMPhyUCPvtyuVTg5kNcleNfHLYa9jxX1aHMnQq2fS4Bm6e63j7
+ SHlmPciKxru5VQItl4fHBR7IWGkjdQ+PP++7cKDbixss5SmdXJ/T0jlpG+8EkwGhEG
+ d+j+rO++USr3w==
+X-KAS-Sym: v3:f51bdf72230551df:s6SSDuk0ErX8XFE6dM0DBD8L32b+rQVHbBWwRdNRyZUmI
+ /iYKnCYbJcIOvaMgJrl0u1m2QvZmOp2O2qSF9d7sD2KT3S7dbO5oDfTDz4Jf4+TBHUFh+97Ymlc
+ DMRvN54658JFLAt9cfBh4v4NfHQUxso/hyPXAYIMDyZLeLC6tWIu0J59GSBvLIYj9s9QmrLTxwV
+ Rh/YmQ4SIgec/FhSznP4E6hxmiJF0iy7bQkSZ4jMlMQK69kfZ7LQnLbAjkdVkMGbVmEBmYKW3Rp
+ 5VI2xocYEuqqg5Nz0CepRSxJmBy9xOjEcPdensCeSYNrX0cHPngIQOQ1XITFIblBAkfOF99Q==:
+ F9b+qaNd2+ibox5ukllVwmOC+O5Zx7T2jo2HQHcR8G0imkLyVmjHgK1hYRB29azHzdy+T/AsBW/
+ 48dAIq6KfrkVyq96S0+Ep/DDyVkKlVY63k2xYKJC9KN/eVD7F24ucnGGHXDxAuuJCM9srkhIv1l
+ 9VVxGrwc1Ni6NzhhK/A/8BPRExI93FXthL149A9FW7V5DAivU58N3rvr717b8FFzGT0gzIXmXmD
+ xH+MB2ebFMKD94xhNk6+MbgAKTypVQgwSLQOOFeLHmm4KL3f4mHYBmMip4quhM6SdNkUbWlUhFM
+ vKB39jPX8sL9FW7Bd14QdNEuIKc0H7mgg5YkNlzHfxqHgDlnpYL3hBYXK2QiYVWf/E1zFW+A8vQ
+ fmNXZN94yrY32b6YPR7+lwPe1zsQOPd27g6f1U4S3RKjrXgI7hMAY07xBvttBKQ2kmAuQlXMvnv
+ K4Ak92eExM8Fy4xA2EPe/gN1s7sPFc7KCSDA+Cl+IA2lFtajijW4TRYPfRksK9F1u+efsPu10kd
+ kGUSxKkqe7AaInG6RTmlfqvNGv/l+eUiXkRnN1wXj2zKvA4NMvxjhfBAvYvbc5BFjKHg1SY+hWL
+ VrlblMpOLxsNbNyjJebUbMNfWAeKMQh6THAbX6VHbqo5U9kkCnbFApG/jZSR
+Received: from fli4l.lan.fli4l (p54a1ba9d.dip0.t-ipconnect.de [84.161.186.157])
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id 3F9C1A4C3191;
+ Tue, 22 Dec 2026 08:53:42 +0100 (CET)
+Received: from bruckner.lan.fli4l ([192.168.1.1]:55214)
+ by fli4l.lan.fli4l with esmtp (Exim 4.100.3)
+ (envelope-from <bernd@kuhls.net>) id 1xfugn-000000006E3-2mzv;
+ Tue, 22 Dec 2026 08:53:41 +0100
+From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Tue, 22 Dec 2026 08:15:58 +0100
-Message-ID: <20261222071558.2130364-2-buildroot@heine.tech>
+Cc: Joseph Kogut <joseph.kogut@gmail.com>,
+ Romain Naour <romain.naour@gmail.com>
+Date: Tue, 22 Dec 2026 08:53:41 +0100
+Message-ID: <20261222075341.21626-1-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH] support/testing: add protobuf runtime test
+X-Spamd-Bar: /
+Subject: [Buildroot] [PATCH 1/1] package/{mesa3d,
+ mesa3d-headers}: bump version to 26.3.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -90,215 +132,69 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Michael Nosthoff via buildroot <buildroot@buildroot.org>
-Reply-To: Michael Nosthoff <buildroot@heine.tech>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a small runtime test that uses protoc to compile a protobuf
-file. Then use the generated header to serialize and dezerialize
-data. Also try to deserialize truncated data.
+https://lists.freedesktop.org/archives/mesa-announce/2026-December/000879.html
 
-Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
-Assisted-by: Github Copilot
+Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
+Gitlab pipelines passed:
+https://gitlab.com/bkuhls/buildroot/-/commits/bbe9642e15d42b5641c3a4a10b47393d9df03445
 
-Tested in Pipeline:
-https://gitlab.com/heinemml/buildroot/-/pipelines/3229476373
+ package/mesa3d-headers/mesa3d-headers.mk | 2 +-
+ package/mesa3d/mesa3d.hash               | 6 +++---
+ package/mesa3d/mesa3d.mk                 | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
----
- DEVELOPERS                                    |  2 ++
- .../package/br2-external/protobuf/Config.in   |  1 +
- .../br2-external/protobuf/external.desc       |  1 +
- .../package/br2-external/protobuf/external.mk |  1 +
- .../protobuf/package/protobuf-test/Config.in  |  5 +++
- .../package/protobuf-test/protobuf-test.cpp   | 36 +++++++++++++++++++
- .../package/protobuf-test/protobuf-test.mk    | 26 ++++++++++++++
- .../protobuf/package/protobuf-test/test.proto |  9 +++++
- .../testing/tests/package/test_protobuf.py    | 23 ++++++++++++
- 9 files changed, 104 insertions(+)
- create mode 100644 support/testing/tests/package/br2-external/protobuf/Config.in
- create mode 100644 support/testing/tests/package/br2-external/protobuf/external.desc
- create mode 100644 support/testing/tests/package/br2-external/protobuf/external.mk
- create mode 100644 support/testing/tests/package/br2-external/protobuf/package/protobuf-test/Config.in
- create mode 100644 support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.cpp
- create mode 100644 support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.mk
- create mode 100644 support/testing/tests/package/br2-external/protobuf/package/protobuf-test/test.proto
- create mode 100644 support/testing/tests/package/test_protobuf.py
-
-diff --git a/DEVELOPERS b/DEVELOPERS
-index ef390db767..9e890e2df8 100644
---- a/DEVELOPERS
-+++ b/DEVELOPERS
-@@ -2507,8 +2507,10 @@ F:	package/sdbus-cpp/
- F:	package/spdlog/
- F:	package/sqlitecpp/
- F:	support/testing/tests/package/br2-external/boost/
-+F:	support/testing/tests/package/br2-external/protobuf/
- F:	support/testing/tests/package/br2-external/sqlitecpp/
- F:	support/testing/tests/package/test_boost.py
-+F:	support/testing/tests/package/test_protobuf.py
- F:	support/testing/tests/package/test_sqlitecpp.py
+diff --git a/package/mesa3d-headers/mesa3d-headers.mk b/package/mesa3d-headers/mesa3d-headers.mk
+index 29e123241f..b703b0b8df 100644
+--- a/package/mesa3d-headers/mesa3d-headers.mk
++++ b/package/mesa3d-headers/mesa3d-headers.mk
+@@ -12,7 +12,7 @@ endif
  
- N:	Michael Trimarchi <michael@amarulasolutions.com>
-diff --git a/support/testing/tests/package/br2-external/protobuf/Config.in b/support/testing/tests/package/br2-external/protobuf/Config.in
-new file mode 100644
-index 0000000000..592781008a
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/Config.in
-@@ -0,0 +1 @@
-+source "$BR2_EXTERNAL_PROTOBUF_TEST_PATH/package/protobuf-test/Config.in"
-diff --git a/support/testing/tests/package/br2-external/protobuf/external.desc b/support/testing/tests/package/br2-external/protobuf/external.desc
-new file mode 100644
-index 0000000000..cbd5ad80f8
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/external.desc
-@@ -0,0 +1 @@
-+name: PROTOBUF_TEST
-diff --git a/support/testing/tests/package/br2-external/protobuf/external.mk b/support/testing/tests/package/br2-external/protobuf/external.mk
-new file mode 100644
-index 0000000000..d87d3476d7
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/external.mk
-@@ -0,0 +1 @@
-+include $(sort $(wildcard $(BR2_EXTERNAL_PROTOBUF_TEST_PATH)/package/*/*.mk))
-diff --git a/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/Config.in b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/Config.in
-new file mode 100644
-index 0000000000..d739e5e802
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/Config.in
-@@ -0,0 +1,5 @@
-+config BR2_PACKAGE_PROTOBUF_TEST
-+	bool "protobuf-test"
-+	depends on BR2_PACKAGE_PROTOBUF
-+	help
-+	  Test host protoc and the target protobuf-lite library.
-diff --git a/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.cpp b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.cpp
-new file mode 100644
-index 0000000000..2d90bede25
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.cpp
-@@ -0,0 +1,36 @@
-+#include <iostream>
-+#include <string>
-+
-+#include "test.pb.h"
-+
-+int main()
-+{
-+	TestMessage message;
-+	message.set_name("Ada");
-+	message.set_id(42);
-+	message.add_scores(7);
-+	message.add_scores(150);
-+
-+	std::string serialized;
-+	const std::string expected("\x0a\x03" "Ada" "\x10\x2a\x1a\x03\x07\x96\x01", 12);
-+	if (!message.SerializeToString(&serialized) || serialized != expected) {
-+		std::cerr << "Failed to serialize message\n";
-+		return 1;
-+	}
-+
-+	TestMessage parsed;
-+	if (!parsed.ParseFromString(serialized) ||
-+	    parsed.name() != "Ada" || parsed.id() != 42 ||
-+	    parsed.scores_size() != 2 || parsed.scores(0) != 7 ||
-+	    parsed.scores(1) != 150) {
-+		std::cerr << "Failed to parse message\n";
-+		return 1;
-+	}
-+
-+	if (parsed.ParseFromString(std::string("\x0a\x05" "A", 3))) {
-+		std::cerr << "Accepted a truncated message\n";
-+		return 1;
-+	}
-+
-+	return 0;
-+}
-diff --git a/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.mk b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.mk
-new file mode 100644
-index 0000000000..d86cc09498
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/protobuf-test.mk
-@@ -0,0 +1,26 @@
-+################################################################################
-+#
-+# protobuf-test
-+#
-+################################################################################
-+
-+PROTOBUF_TEST_DEPENDENCIES = host-pkgconf host-protobuf protobuf
-+
-+ifeq ($(BR2_TOOLCHAIN_HAS_LIBATOMIC),y)
-+PROTOBUF_TEST_LDLIBS += -latomic
-+endif
-+
-+define PROTOBUF_TEST_BUILD_CMDS
-+	$(HOST_DIR)/bin/protoc -I$(PROTOBUF_TEST_PKGDIR) \
-+		--cpp_out=$(@D) $(PROTOBUF_TEST_PKGDIR)/test.proto
-+	flags="`$(PKG_CONFIG_HOST_BINARY) --cflags --libs protobuf-lite`" && \
-+		$(TARGET_CXX) $(TARGET_CXXFLAGS) -std=c++17 -I$(@D) \
-+		-o $(@D)/protobuf-test $(PROTOBUF_TEST_PKGDIR)/protobuf-test.cpp \
-+		$(@D)/test.pb.cc $(TARGET_LDFLAGS) $$flags $(PROTOBUF_TEST_LDLIBS)
-+endef
-+
-+define PROTOBUF_TEST_INSTALL_TARGET_CMDS
-+	$(INSTALL) -D -m 0755 $(@D)/protobuf-test $(TARGET_DIR)/usr/bin/protobuf-test
-+endef
-+
-+$(eval $(generic-package))
-diff --git a/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/test.proto b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/test.proto
-new file mode 100644
-index 0000000000..46c7a9b147
---- /dev/null
-+++ b/support/testing/tests/package/br2-external/protobuf/package/protobuf-test/test.proto
-@@ -0,0 +1,9 @@
-+syntax = "proto3";
-+
-+option optimize_for = LITE_RUNTIME;
-+
-+message TestMessage {
-+  string name = 1;
-+  int32 id = 2;
-+  repeated int32 scores = 3;
-+}
-diff --git a/support/testing/tests/package/test_protobuf.py b/support/testing/tests/package/test_protobuf.py
-new file mode 100644
-index 0000000000..4597a6226b
---- /dev/null
-+++ b/support/testing/tests/package/test_protobuf.py
-@@ -0,0 +1,23 @@
-+import os
-+
-+import infra.basetest
-+
-+
-+class TestProtobuf(infra.basetest.BRTest):
-+    br2_external = [infra.filepath("tests/package/br2-external/protobuf")]
-+    config = infra.basetest.BASIC_TOOLCHAIN_CONFIG + \
-+        """
-+        BR2_PACKAGE_PROTOBUF=y
-+        BR2_PACKAGE_PROTOBUF_TEST=y
-+        BR2_TARGET_ROOTFS_CPIO=y
-+        # BR2_TARGET_ROOTFS_TAR is not set
-+        """
-+
-+    def test_run(self):
-+        img = os.path.join(self.builddir, "images", "rootfs.cpio")
-+        self.emulator.boot(arch="armv5",
-+                           kernel="builtin",
-+                           options=["-initrd", img])
-+        self.emulator.login()
-+
-+        self.assertRunOk("/usr/bin/protobuf-test")
+ # Not possible to directly refer to mesa3d variables, because of
+ # first/second expansion trickery...
+-MESA3D_HEADERS_VERSION = 26.3.2
++MESA3D_HEADERS_VERSION = 26.3.3
+ MESA3D_HEADERS_SOURCE = mesa-$(MESA3D_HEADERS_VERSION).tar.xz
+ MESA3D_HEADERS_SITE = https://archive.mesa3d.org
+ MESA3D_HEADERS_DL_SUBDIR = mesa3d
+diff --git a/package/mesa3d/mesa3d.hash b/package/mesa3d/mesa3d.hash
+index 88fa090a77..cd4d21fca8 100644
+--- a/package/mesa3d/mesa3d.hash
++++ b/package/mesa3d/mesa3d.hash
+@@ -1,6 +1,6 @@
+-# From https://lists.freedesktop.org/archives/mesa-announce/2026-December/000878.html
+-sha256  a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d  mesa-26.3.2.tar.xz
+-sha512  5310730e3f3e4b8c258667dc0d38cb363da9ba29898ab20f47616e229817ca023ba6b2e660abf4392f72911e3211320d36ead699d09a615b3316060cbfd3b31a  mesa-26.3.2.tar.xz
++# From https://lists.freedesktop.org/archives/mesa-announce/2026-December/000879.html
++sha256  36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025  mesa-26.3.3.tar.xz
++sha512  cdf57f90f9bec7e9d6480cbce6f449652916c48ff5279cea79ebda1c0e373f5e83044c73fe54555ef36e4a5bfa37ba8864b91726e10d3005a30003c7b6b7760d  mesa-26.3.3.tar.xz
+ # License
+ sha256  0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615  docs/license.rst
+ sha256  323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f  licenses/MIT
+diff --git a/package/mesa3d/mesa3d.mk b/package/mesa3d/mesa3d.mk
+index 2e451601d1..7858922979 100644
+--- a/package/mesa3d/mesa3d.mk
++++ b/package/mesa3d/mesa3d.mk
+@@ -5,7 +5,7 @@
+ ################################################################################
+ 
+ # When updating the version, please also update mesa3d-headers
+-MESA3D_VERSION = 26.3.2
++MESA3D_VERSION = 26.3.3
+ MESA3D_SOURCE = mesa-$(MESA3D_VERSION).tar.xz
+ MESA3D_SITE = https://archive.mesa3d.org
+ MESA3D_LICENSE = MIT, SGI, Khronos
 -- 
 2.53.0
 
