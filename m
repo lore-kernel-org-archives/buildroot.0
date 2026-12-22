@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A03606A31A
-	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 22:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D50606A31A
+	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 22:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Art8xWJz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=fXPdE2dd
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=r8j3hQYB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ROegL18Y
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9526880DF3;
-	Tue, 22 Dec 2026 22:53:44 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D4E876078F;
+	Tue, 22 Dec 2026 22:53:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id IhNYyPDR00fd; Tue, 22 Dec 2026 22:53:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BD99580DAC
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797980023;
-	b=eGxQJj3si+X7rCKq+GPlMPq+rrxiwYrMjqqMU1Ip8axsU32R/B8/9IwazpwXF1je41qT
-	 oJxFWneL9g9MoD1NIf/1iHRwoakfcggiBrurBObspglZSl2W2Typ6fMyKrXiN++fohVkY
-	 Am/NIQM7qcsH9HcD/wxNqCXiA2q7maIMkm+g4tGgmT6x6hGkiC2w1Zs0HPcclqZ5yMEDJ
-	 SuPEc4zvvkOUbN1/qtSaUi1y90DOCzaT3fVlV7sM3vGYI5Q9gh+S4apwYyz1G/Syna+sS
-	 hIZgl0Jvf5GXhQP/t1aHlRoZJNq+qHMr2gmh6yLXJmQlai8mD3tm/pTnVucjXFLTHYA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id mPBoWNveAIWr; Tue, 22 Dec 2026 22:53:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EA76360A9B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797980027;
+	b=jfqD1nW5Xx4RWKDFPb8Kmbw6jcRkG3s10qjpEvHfPHJEtbUvuSZLVAjYpX747qxCNxwS
+	 cckWoUy61TZ5jDvsC5qc69SFhXa9NrFOhAFvzQMh4wW/zHy2RO4c7/cZinqOLl/Z6HSsU
+	 aTpAoIN5OYmHkKvJYw1lMn3WFmeUy8iqr1HxeG9f6e33BvLCSsHVu7mfTpmlmC9Y6Wzup
+	 DZ+XTRJfnzlcPupOCwkLpIMHhzKbhesCLOaqvqIfok2AVtBaN+C6g1kY3DIkgaWVCLDnT
+	 3ubNxLieEBpLun+6eWAbz/Lxiem7ihby//qG+LFW3j/kTuXjeLAggV+OadZzkDjprCg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797980023;
+	c=relaxed/relaxed; t=1797980027;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=aFa5ZCGEQwOQHxF3L3SlKu5/wU2E0dMolahJvFh2kYU=;
-	b=QyM9oNea9Zj7sPuDWIgsqIgXq8t62PGnc/r3HSOag2A9mdScsYPCwnU6rgyFJMqcyVLo
-	 CnLueolCnvwYi5UACQ/0NQQgRdR15ZgAIy1UoeG4GXn9FY5qkgtOV1fYlsj8K/IyZ7TAz
-	 97ysya3s1qMXfLNtYI6vrgt5JyAZ6xiU+M9t137j4WOmD5BjCQd263DnhJUMcWNAs2gPE
-	 oWgef9E86AyOWsy4p8A4YjDfmt6t0g/uuXjYKjbBV2XMV6RFQWxr8jfzKOiR4X5Di6Fm/
-	 9cp0WbdIOTVkmuBsl4luSMzlspi8/gJZo0F5VaxDts0HqLUW1GJcqySILd5a+a/X7mA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=wU82zFbp4muQHW4iB2sOA1U8uZMh+4j6R++Jdmuf+Gw=;
+	b=XKnvP/+yyKzUf9GVcuvcoOcfc4gVDMKtiMVfbMTaNg6n+AYlrA7dj9282qsxKJ1dhnKS
+	 +WKrESGrDN6DmBBDEY7V0YQzGHwTCrwFMiYWIWGBxyuZzYnD1O4ukiyBtfAmo7k3zzAxJ
+	 4Mp5IPsyE/qI9DOetWXpZa3KE2uk6r9km4V94Ez46TkPj6gY6Ds2K13cBXbzJGE+MP8pD
+	 mG1jnHRazwdtS7fYW/EdL7N+OxWyV7qhgcZ44hqWv6ERvdKJwQf3Ipx552xiICtMpWTSl
+	 R8L6xlZ9Neko0p/KkM0HzNQE6NelOtDDqkVy+hSZq/ch4P3qKFxc/nkTUcoRtonbIFA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ROegL18Y;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797980023;
-	bh=aFa5ZCGEQwOQHxF3L3SlKu5/wU2E0dMolahJvFh2kYU=;
+	s=default; t=1797980027;
+	bh=wU82zFbp4muQHW4iB2sOA1U8uZMh+4j6R++Jdmuf+Gw=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Art8xWJziJNzvVb8liErOI1B5KillGL50O5ebLIxAT7mHFWxCtmIXZP/ZFDREYji1
-	 LJbKnKIlPddIO+9CPp+eEsoRsHHvFhl77HYpIFZydEIHs17MTiMd3gAbaoVmmDuDjf
-	 R1xKkUa6bR4/biVUHTfQ5XZn/lZFdeAPNj74xw+qM5cdgAUB/bHcSxSencKMKl7cxj
-	 CTOqZgu25pRD4FusuUrnZ1h6XmzjkJb4JktvnZrwrXned6udXNPoFnY4TAM7UHV2sT
-	 07GvzK5MU+RiGpOQaZcTRupHmdNY/WLqE7cMhCXoB5/os1SGds0R03Ic9aRzon99cp
-	 q2h6Z+/wmgjtg==
+	b=r8j3hQYBOTzW7KlusmfY2YDLlKMcFVhJ0kGSFIqkOIBPpyaNZk00c+Z8ikyOtrkBS
+	 Qy52n9mNaFD1zM6V+tLVSJBGLpc5p/JYpZXbv8xJcitLMxdZob6YLgU/+MbwXxwpaA
+	 5gYtNJJ8HumSIYD1ALKXc/rk6wbTu1lk/1XGPUATiCkA35iifFgxlnE0cRmgJt9I2x
+	 DBj72DROGkHE9SZOgbGYRuwldcAIHO2N11KaLkCe6HlW9WK52BMdZk4AyJl7eQ2Mdk
+	 4XnimAzQJ0mW87b0/asNtu9MhvKq5yNOtKD2zPcrGm1lU2WcuNK0dNobNoKSoHp6G6
+	 zlswgG9JYBu2g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BD99580DAC;
-	Tue, 22 Dec 2026 22:53:43 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 57F3330A
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:41 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id EA76360A9B;
+	Tue, 22 Dec 2026 22:53:46 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 744AA30A
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 49F21403F0
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:41 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 718DC60A9D
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6AqdJnmN4miv for <buildroot@buildroot.org>;
- Tue, 22 Dec 2026 22:53:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 523BF403CE
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QzUBvwZxEt3R for <buildroot@buildroot.org>;
+ Tue, 22 Dec 2026 22:53:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B1B9D60AE4
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
  helo=smtpcmd03116.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=fXPdE2dd
+ header.a=rsa-sha256 header.s=a1 header.b=ROegL18Y
 Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 523BF403CE
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:40 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id B1B9D60AE4
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:43 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id g8jjxSCtkW4Wdg8jjxf52A; Tue, 22 Dec 2026 23:53:40 +0100
+ id g8jnxSCuOW4Wdg8jnxf52N; Tue, 22 Dec 2026 23:53:43 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797980020; bh=ueEqwieL59BTVRbnVD0y6T6zzisqaYGcQxUbYz8Xz04=;
+ t=1797980023; bh=1jRdpNiH4t43n38zz0U3L47FprPVbJeu9sw/U2BeAaE=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=fXPdE2dd2S9VE5FjWCRK4+3bAhzDJdXBIWqlJY6CBLA+1/DdWU99MqqhBTbXQZceY
- 8JVwBzbRk17pd4FxEoeOo92CT1MA4o7S3LOm81qqE2H17ydI+Dv5GuRtA/kxYwG6ZA
- KZR18GmMyIYibPyVoPnOCo+RzWXis22llevItiQ+3uzlmhd8KQryKpG0DplhIlajDQ
- MZ8Mu76+Kxb6T/jTVmszvYy8NAfVjeeHpc2/eZNmRoo+pG/l66k+RqVC07yn0nFIxX
- IKa0wZU9izFuSym8PBOyfJKHvsHxyn2WYa6Id2kf+EMtT5MGV6lfItF+SXOd7BHB83
- UO62//q4s8tzA==
+ b=ROegL18YX+GjmoefFajuevVYfWZvgEUXVnlQvHJlm7QGvBfXDDoIG7i1NIoMqbCzG
+ JLewmVHMBVgtZq5GwniScLsKX5sddktFKRBRY+iqBGExTVPjGad3rZn6VJBSlqJS/3
+ 1GANy06YiWKh85lNExSdoiGGp45Un5Kgi8u3OLPg3vp7FfF9PBWxVK0JnEmKi++5eM
+ RAY7KtRwvdiBB8Xz/mdbyQuCU33QS+CDF+Z++KrOVCm2kH5ukrttQj7n3IaARoREoM
+ bYukovOwMz2+Y+UndOqbRLO4a+72TQ4xB8utUGqZ7dN0ilakfp3NsgCctZHHzIqreB
+ IpgM/ViVCjSuw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Sebastien LAVEZE <slaveze@smartandconnective.com>
-Cc: buildroot@buildroot.org
-Date: Tue, 22 Dec 2026 23:53:39 +0100
-Message-ID: <20261222225339.1490738-1-giulio.benetti@benettiengineering.com>
+To: Adrian Perez de Castro <aperez@igalia.com>
+Cc: buildroot@buildroot.org,
+ Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Tue, 22 Dec 2026 23:53:43 +0100
+Message-ID: <20261222225343.1490815-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260225124832.3969166-1-slaveze@smartandconnective.com>
-References: <20260225124832.3969166-1-slaveze@smartandconnective.com>
+In-Reply-To: <20260302095827.3021239-1-aperez@igalia.com>
+References: <20260302095827.3021239-1-aperez@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfKK32z7aIkabUS1kd+LG96LfN407o0GNKs60c21AGoqJUF3jxJGyi1TkaxbJxHdHc+fIHNNwj2s4thA4kEC9GOedQZiw/3i+bHLcAw5Ca5Sc55I0fWa0
- hw/BDa0oXGVP9+TgihULy+2YM/OMAeaZl1oleS0yPvnRvEIMBbubTPVSnPmDP8VNKFoSWzuzvVBRwNHMDw0Szwdl/+uekCLxr/EwvYQbprc+yCc2IVtVfW0c
- FZiGzFDl3aq1vkRdfvQAt+wbBv4xfK2Y1ZS1kfoKO54=
-Subject: Re: [Buildroot] [PATCH] package/pkg-cargo: add HOST_* variables for
- target build
+X-CMAE-Envelope: MS4xfGxGSJYjsTWIMIVz8rcLhOedtmg5bPxD8KJuLw0SZJRJ3VRTAzeshHQ1Oboq2M5Ja5SWGzd+H9UzbF09Et2ZaJxhEnRU1mljDeZJPVFwFnwCeV5lmGRC
+ 3tunbxSc1RaXK2tbvNbU9DrDlVLhxuhrF7dYubNB/p7MI/9N4VWoNmoAZP90F4tI+QXhoSX0vRUMnn40UACAwyhaHr1GU3e5fGwwcUkpRvBZnVLGgnIY2YhR
+ tvyyyd/ulftVFbXJJYHfru+3JbcX8Mcisz/o1oybA6SqkCmuihAkU4hVnqelkqfcWz8hHIE/xkwS6wH1Ouj4mw==
+Subject: Re: [Buildroot] [PATCH] package/webkitgtk: use Skia on
+ little-endian targets
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,45 +123,63 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastien,
+Hi Adrian,
 
-On 25/02/2026, Sebastien Laveze wrote:
-> Host-side build scripts (build.rs) using cc-rs resolve tools/flags through
-> HOST_* before falling back to unprefixed variables. Without HOST_* set, they
-> can incorrectly pick target compiler/flags and fail in mixed-bitness setups
-> (e.g. 64-bit host with 32-bit target).
+On 02/03/2026, Adrian Perez de Castro wrote:
+> WebKitGTK has included a bundled copy of Skia since version 2.46.0, and
+> it has been the default for little-endian targets. Moreover, upstream
+> development focus is on the Skia renderer and Cairo will be eventually
+> abandoned. In preparation for that, introduce a switch to enable Skia
+> usage in little-endian targets.
 
-The idea looks right to me: pkg-cargo passes $(TARGET_CONFIGURE_OPTS),
-so CC/CXX/AR... are the target tools, and anything cc-rs builds for
-the host falls back to them.
+I've built webkitgtk 2.52.4 with this patch applied on master 033496e3b6
+for x86-64 glibc (bootlin toolchain, libgtk3, mesa3d softpipe, wayland)
+and it builds fine: CMakeCache.txt has USE_SKIA=ON (plus
+USE_SKIA_ENCODERS and USE_SKIA_OPENTYPE_SVG), and
+libwebkit2gtk-4.1.so links libfreetype.so.6 and libfontconfig.so.1.
+Note that the build needs a lot of memory: with 8 jobs it was
+OOM-killed twice, with 3 jobs it completed.
 
-I've build tested bat on top of current master (033496e3b6) with
-bootlin-armv7-glibc (64-bit host, 32-bit target), with and without
-the patch: it builds in both cases, and its -sys crates (libz-sys,
-onig_sys, libgit2-sys) still use the target compiler, as cc-rs looks
-up TARGET_*/CC_<target> for them. So no regression there, but I
-couldn't reproduce the failure either: which package fails for you?
-Please put it in the commit log, with the error, so that we can test
-it.
+Tested-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
-One thing is missing, though: cc-rs also takes the flags with the
-same lookup (CFLAGS_<target>, HOST_CFLAGS, then CFLAGS), so the host
-compiler now gets the target CFLAGS/CXXFLAGS. TARGET_CFLAGS can have
-target-only options, e.g. -mlongcalls on Xtensa or -mabi=spe on
-PowerPC SPE (TARGET_ABI in package/Makefile.in), which the host gcc
-doesn't know. So I'd add:
+The .mk part matches what Source/cmake/OptionsGTK.cmake does by
+default (USE_SKIA ON when CMAKE_CXX_BYTE_ORDER is LITTLE_ENDIAN), and
+-DUSE_SKIA=OFF stays for aarch64_be and armeb, which
+BR2_PACKAGE_WEBKITGTK_ARCH_SUPPORTS allows. A few remarks:
 
-  	HOST_CFLAGS="$(HOST_CFLAGS)" \
-  	HOST_CXXFLAGS="$(HOST_CXXFLAGS)" \
+> +	select BR2_PACKAGE_FONTCONFIG if BR2_ENDIAN = "LITTLE" # libgtk3, libgtk4
+> +	select BR2_PACKAGE_FREETYPE if BR2_ENDIAN = "LITTLE" # libgtk3, libgtk4
 
-too.
+In Buildroot a "# foo" comment after a select usually means "needed
+by foo", i.e. we are propagating a dependency of foo. Here they are
+direct dependencies of webkitgtk itself (for Skia), and the
+libgtk3/libgtk4 comment refers to the fact that gtk already pulls them
+in, which reads the other way around. I'd write "# skia" instead.
+
+> +# Using Skia needs freetype+fontconfig as dependencies,
+> +# but those are already pulled in by libgtk{3,4}
+> +ifeq ($(BR2_ENDIAN),"BIG")
+> +WEBKITGTK_CONF_OPTS += -DUSE_SKIA=OFF
+> +else
+> +WEBKITGTK_CONF_OPTS += -DUSE_SKIA=ON
+> +endif
+
+Since they are direct dependencies now, I'd also add them to
+WEBKITGTK_DEPENDENCIES in the Skia branch instead of relying on gtk
+pulling them in:
+
+  WEBKITGTK_CONF_OPTS += -DUSE_SKIA=ON
+  WEBKITGTK_DEPENDENCIES += fontconfig freetype
+
+Also, the commit log says "introduce a switch", but there is no
+switch: Skia is always used on little-endian. Please reword it.
 
 Best regards
 Giulio
