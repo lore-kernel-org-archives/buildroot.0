@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84075606A31A
-	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 22:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A11E606A31A
+	for <buildroot@archiver.kernel.org>; Tue, 22 Dec 2026 22:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Rzp41Of5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=G1KBD8i4
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Wh/2W101;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=NJooUYTH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 64DA660A9D;
-	Tue, 22 Dec 2026 22:53:31 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 75BD060AB1;
+	Tue, 22 Dec 2026 22:53:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id k-cuZ39oRd4g; Tue, 22 Dec 2026 22:53:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3D3C360AAA
+ id Va9Gqnisvt8i; Tue, 22 Dec 2026 22:53:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8E8AD60AC7
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797980010;
-	b=ekpRvgSWa/Whey/Gsv6K3PsqTIoF+TaEpv1cri9mih5r6Q5fOJ2PL7m17rkvX9KkRo5j
-	 RA7V92i3nmi1T/DeuR3OcgSy8vFTd8OUmUULXF8jNRtEaqmf+Rx7/Ff1/jelGj8k+GOK5
-	 1dk4C1wP1C0WJcjB34gmfvKiMaiNZOZbgF8rUeVbMGHSlKpO0TazZjsQhu4Yfv9x9VhIL
-	 BP9gCQGDKCJ1CoqYYrnuDm5CsagTmMB3L1bwgzXVqgbYn1r12YJHz+HKM8DNLiEUjbUW8
-	 xdvWsZioH/2WXoSQikiNqn14ehGzV+tdPh5SCufUEbal6Owq4PPrFY24758G8YIjEbw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797980014;
+	b=DTFQJeYWpNDEozzDmp4KTtFY+X6RhsU5XflvGhePhc9dx16Mz2OP3rqvPPgJKvlcaak7
+	 KX32o9LMpjGqcfXhag1HHvu2w5tapfp2L45A/XCEFl0jNlimAr+ReOAcloPUJt8XgmdPf
+	 1S7bTucjOVWlZOQ62khRVOLMZ9v/duJDYXG6wY7wEc3UnbXG4DbhyJjU6ne6us6E9XXxW
+	 7H7nv0X++Aqy+O9xajjKUhI5HXk3rHZnXU/VcqZanBOn5XMYiJqSbbS5H0la7oPThl7u4
+	 StSARISau+pKlD05uZAmB9bgNpNPqITMXy2R5h3y7RTg9LcFgbdM0iJaEI4E4thq8mQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797980010;
+	c=relaxed/relaxed; t=1797980014;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,87 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=TnrDN0sb+NEwYAdVEWCGhuynfE560eCzwoEKXpShGQs=;
-	b=b01kPwflQNIJvYSOyAF/swl/UhlmVcUlLQafsptGCDNmtO+ac57iTKn8nDWklyP9oTb5
-	 p53ZhrO3f+0SfzwKugjZWi9Xn8rUc6mA2ahimGsdl9nSqcFGZTW8bheknPJMLGvDTFNkb
-	 8ApLKumMyfg1tQ8ewynPen6byQVDgJDYqcWvTa+ybwLpJAZf9cJdk7s80ld0Z1sMUSt3F
-	 iGz+eFmp5y++p+QmliVlPp6CCurtLdWg1ydhKPhKxC2b6K2pkB3U3hQ8Wx3buWAIp+GsJ
-	 iwBgci9Jm3PMkMC6g65jtVsQPm/usznFgG/xqJD6cG86uBgnoXU8vlk52GNh/h0PZcw==
+	bh=M3ySnkYcJQW4MCndNPRXlJjDl4UbGix7EjhW5vIM4vg=;
+	b=Ig6ntiu8/IrmZc8+UedP4jYjliSyptespyAkLJrOLHOT1+NngmaitTPAXvQ+YD+Gc9G/
+	 H+l/eez5LAWufr2aDqa8XhWaoSVLbTha1zTH/qAQN+g73KGvj3gjEmPva7Rwq4/g1pSLX
+	 JTnaMYTsWZovzbfGYu1yURBjsi61UG4SQIK1rGUa/Ed56zsg6aj8dnOMym2G2DIXsnmLK
+	 NBM3ktY8wBTIKZQXsCImedueI4QT3OlxVPzkaXaqsfoc99uuVH9v9OaDX+RQQTaw27M3f
+	 uiMooNf61+vWAvlgAFEPrfJvrjGb4mootKTVZH911NCW0mexAKCKpYGtDZM68XFwc2w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1797980010;
-	bh=TnrDN0sb+NEwYAdVEWCGhuynfE560eCzwoEKXpShGQs=;
+	s=default; t=1797980014;
+	bh=M3ySnkYcJQW4MCndNPRXlJjDl4UbGix7EjhW5vIM4vg=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Rzp41Of5Qea3YPwsujbFTrNUtirHmnIdq1Gz1CcfIsNMNWARUKL9IsSFyZIrvPSpw
-	 cqcNAFfJdzw6c8RD9OSdkK45IQ/8SNEHr/vEG2ndth4ciBOttJTGBHDBsSdV7aVOl5
-	 H5wjg8V87saqG8fXZoDPTuOYShR5AoSSjQJLEc9Q3BgU0GAsIq7le/J2BXls+1L00p
-	 G3ocKqwvUU2HQjweLtXt7nzOGzoPFFnxEjWc4b0PyNJoEwBP+e+YQtfY0T89arj6Y8
-	 8dk6I6i0Q+GP3Vbc6IELZHEjDbipBzVYbdHQSp6dz7J66tQauxEpDP4XOVgYDpHh3k
-	 1MQhw5mukLzew==
+	b=Wh/2W101gNDmAvlvvkB+1oUgM8N2a4fIiZtu+5vQaKbQcJg5AOZR0TxPsQb0gZq7D
+	 93Sh2suIh/6yUNhYVZLKGXli/TFYakMHNbOlYDBo9L8pl75LXr9DLN3V1XuQ86ECeI
+	 HL5GYXVUtHZWficZTel3Varo38JOD8IuTXY43NYt0isOArnCZ+xGC6NZwHzrSj9E40
+	 tzHfgAsWtJIeMBR0nGbfiAvJjNBtGB22sKvPQ3gGwUtFBx5vEABlO0xNoCWTYTLZAR
+	 41RUFgrvLsH4SKEeBe7jx/nMQreXEmlnxFZKXNICNy7NEmhl5EeB0LIDH4SRSG3clO
+	 YmFdCvD76uTKg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3D3C360AAA;
-	Tue, 22 Dec 2026 22:53:30 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8E8AD60AC7;
+	Tue, 22 Dec 2026 22:53:34 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 482AD30A
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:28 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id C7FD430A
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 2E09B403F0
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:28 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id BA566403F0
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5WkXBdbm5S2k for <buildroot@buildroot.org>;
- Tue, 22 Dec 2026 22:53:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A515B403CE
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=62.149.156.71
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.71;
- helo=smtpcmd0871.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
+ id sury30Q-qMDN for <buildroot@buildroot.org>;
+ Tue, 22 Dec 2026 22:53:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 99E0B403CE
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=62.149.158.116
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.116;
+ helo=smtpcmd03116.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=G1KBD8i4
-Received: from smtpcmd0871.aruba.it (smtpcmd0871.aruba.it [62.149.156.71])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A515B403CE
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:26 +0000 (UTC)
+ header.a=rsa-sha256 header.s=a1 header.b=NJooUYTH
+Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 99E0B403CE
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:53:31 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id g8jWxCnIL83fQg8jWxUOaj; Tue, 22 Dec 2026 23:53:26 +0100
+ id g8jZxSCqgW4Wdg8jZxf512; Tue, 22 Dec 2026 23:53:29 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1797980006; bh=HTk+NrOCYRt8H9kYXPTFCzk3oO+D7bR/XEuhfJvjlrU=;
+ t=1797980009; bh=XWg3H575ihValetOrTthhCcxSa+7mvht5yXrHW1t9OI=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=G1KBD8i4d26PDdsyCk49CN6D/OVGMtmhKp5cFhn3VfHs9uWU0J3gAgw+TuwYe3P8n
- xl5i60nOaQNaZqm2K5R/QvrgseH57k2e2BcXI9fFg6tQ9V7EaIgSuCVsYc2Fxjx9Pm
- 8KlMLAJELuMEw6isLJux5xCxTVruj7Jl46ZiJ8B6rNMrG5QsuSMrxD/xxpG1VG8jPC
- UsETwr0Tjl8m6kMKf+EWTmqnvyofhDzqOUJAW1pzGU0aPsycHFAgBghGv8UY1ihJm2
- A5FZ+BUHWTjpgsobPfeykR/jpKhOgQYw7OweU8pHat2b/LRc5a5NPNrSb8KEX0Rlte
- EEzYr73htgyqw==
+ b=NJooUYTHjWNXgVAHw2gb9koxpMMaXHZjJXvu49te3GJfHqUOLhF4joMJ/B2fJTR6f
+ gI+bBlBt0ma4T+EVAXnuDKrJitj0p1cG9k4PDaAjQFcTKwubkOrwwzsQeVqnLipL+5
+ YOb796lTzD1849GrMhQX7pLjJa3kt26QnslvqejGnXR4lH9t9KG0jq8TynnLliUcCG
+ oGcxadPkySK8GPgeMF0jzDNpuTOQP0XpEOX1KQn6f3oTq2S/A4cQFvIu3WTlKPkekI
+ SVEfsfmXtS1/425yhKk4HcLV4rpMo8XiYCUfx1NPMmvQQK7aai74NGPaDoxI77Aw+J
+ vy6smxihZP50w==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Jimmy Durand Wesolowski <jimmy.wesolowski@mobileye.com>
-Cc: buildroot@buildroot.org,
-	guenther.harrasser@mobileye.com
-Date: Tue, 22 Dec 2026 23:53:26 +0100
-Message-ID: <20261222225326.1490406-1-giulio.benetti@benettiengineering.com>
+To: Jakob Kastelic <kastelic.jakob@gmail.com>
+Cc: buildroot@buildroot.org, Sergey Matyukevich <geomatsi@gmail.com>,
+ Dick Olsson <hi@senzilla.io>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Romain Naour <romain.naour@gmail.com>,
+ Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Tue, 22 Dec 2026 23:53:29 +0100
+Message-ID: <20261222225329.1490490-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260202142558.2681969-1-jimmy.wesolowski@mobileye.com>
-References: <20260202142558.2681969-1-jimmy.wesolowski@mobileye.com>
+In-Reply-To: <20260205220324.1932848-2-kastelic.jakob@gmail.com>
+References: <20260205220324.1932848-2-kastelic.jakob@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfFZyW9IlOUvDI5tIC4qYum3JRbPH89XWoSPjqSsarvvJVRGcR2DRWtPOR1JanTj33pIloJkTa4zmihTJHRzphQSxYEI9fDi0LI2dTpSPB/3u1h1Sam+a
- kneUJoLu0vGR/A5iCMowzBk1JFft7sUsKVL0LX8C0ZQvf7KZmkTQ3mHXz1dr51nyeqHIEMEMlwWtRT/iCogc7fH8sYGFs8xF/OQgbDLvoQ9SMSInZ4pRzKUl
- kbUmjq+nG2oClIo6110Wzx6trLF0TyucQTwZPQja+yyLntI2lIPqvaz7JwS67MEvaRKnglmXXn9Gtac4ViDO8Q==
-Subject: Re: [Buildroot] [PATCH] pkg-kconfig: call "make defconfig" and
- "make all" the same way
+X-CMAE-Envelope: MS4xfPvSJHYH2y/IceTQdW0MLW+2TurFNrvCiFNC3FzrH7UcjADkwiIgrUABZTJ6EtNiBVLG3IpboDmyQR8q6QIHvQg9rBoaSVcogAqqMrf+Ag27eSIuji8O
+ /Y7NliKZLdAed6h0tPgxqhlql7QlXUk5C9sKmx+o74HyMPINK/trcWuZKCFd4JGXjs0N1eETyZCHKU4X1P3+em3FDPcVG60OsUslLYmALz+tAVTSGPo0c/g2
+ nOHs3oRlWUtHNPwlINIYAJb87/1QPqusn5utB0v8wH8l3b3gssD4+9Uvy/JAZLf1DodmngCFy6EE/z02gLSGqbh0jKy0LAdJHEzPldB988/CNvLrsZUGKYJZ
+ glgydOmss7G14EGANRjMc30VEzitvCxN+9lq/L2EEospRQhUff+lw+2bXDhb95lqWpBh9i61jU4+Zf3M8ulM0VKXjlqAtQ==
+Subject: Re: [Buildroot] [PATCH v4] support/testing/tests/boot/test_atf.py:
+ test BL33
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,68 +125,69 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jimmy,
+Hi Jakob,
 
-On 02/02/2026, Jimmy Durand Wesolowski wrote:
-> Since we changed the HOSTCC between the 2 builds, the kernel rebuilds
-> all the host tools. On highly parallel builds, this can result in a
-> very low probability race condition that another object that uses fixdep
-> (through the "cmd_and_fixdep" definition) would use it while it is being
-> recompiled, resulting in the error:
-> scripts/basic/fixdep: Permission denied
+On 05/02/2026, Jakob Kastelic wrote:
+> This commit adds a new runtime test, in which TF-A loads Linux directly
+> (as BL33) under Qemu. This test is used to test the new TF-A flag,
+> BR2_TARGET_ARM_TRUSTED_FIRMWARE_LINUX_AS_BL33.
 
-I can reproduce the rebuild of the host tools, but your patch doesn't
-change it for the kernel. On top of current master (033496e3b6),
-bootlin-armv7-glibc, BR2_LINUX_KERNEL_LATEST_6_12 with the vexpress
-defconfig, I've run "make linux-configure", then "make linux V=1" and
-compared the mtime of scripts/basic/fixdep and scripts/kconfig/conf
-after each step:
+I've run it on top of current master (033496e3b6), in the Buildroot
+CI docker image:
 
- - master: both rebuilt by "make linux", fixdep.c recompiled with
-   HOSTCC="/usr/bin/gcc -O2 -isystem .../host/include ..."
- - with your patch: exactly the same
+  $ support/testing/run-tests ... tests.boot.test_atf.TestATFNoUBoot
+  Ran 1 test in 2696.226s
+  OK
 
-The reason is in linux/linux.mk:
+TF-A starts Linux directly, OP-TEE 4.9 is probed, and the five
+optee_example_* programs run. Nice to have coverage for that option.
+Some remarks:
 
-  LINUX_KCONFIG_OPTS = $(LINUX_MAKE_FLAGS) HOSTCC="$(HOSTCC_NOCCACHE)"
+1) check-package complains, flake8 reports:
 
-so LINUX_MAKE_FLAGS is already passed to the kconfig steps, and its
-HOSTCC is overridden on purpose right after it. The comment above
-explains why: with HOSTCC from LINUX_MAKE_FLAGS, kconfig builds
-against the host ncurses.h but links with $(HOST_DIR)/lib/libncurses.so.
-Your patch adds $(LINUX_MAKE_FLAGS) once more before it, which
-changes nothing since the last HOSTCC= on the command line wins.
+  support/testing/tests/boot/test_atf.py:97:13: E128 continuation line under-indented for visual indent
+  support/testing/tests/boot/test_atf.py:97:28: E202 whitespace before ']'
 
-So to get the same HOSTCC in both steps for the kernel you'd have to
-touch LINUX_KCONFIG_OPTS, and then deal with the ncurses issue
-described there (maybe it is gone with current kernels, but it needs
-checking with menuconfig).
+   on the fdtput call.
 
-For the other kconfig packages: only linux and uclibc define a
-_MAKE_FLAGS, and uclibc overrides HOSTCC in UCLIBC_KCONFIG_OPTS in the
-same way, because host-ccache may not be built yet when the
-configuration is applied (see the comment there). busybox, uboot,
-barebox, at91bootstrap3, swupdate, xvisor, linux-backports and
-ti-k3-r5-loader have no _MAKE_FLAGS, so for them the patch only
-removes HOSTCC="$(HOSTCC_NOCCACHE)" from the kconfig steps, and they
-get whatever HOSTCC their own Makefile defines. That is a separate
-change from the race you describe, and it should be justified on its
-own.
+> +        BR2_TARGET_ARM_TRUSTED_FIRMWARE_CUSTOM_VERSION=y
+> +        BR2_TARGET_ARM_TRUSTED_FIRMWARE_CUSTOM_VERSION_VALUE="v2.7"
 
-> Important note: Please note that this might break
-> 128aa05dd950 "package/pkg-kconfig: pass HOSTCC during kconfig steps", but
+2) Why v2.7? qemu_arm_vexpress_tz_defconfig, from which this config
+   is derived, uses BR2_TARGET_ARM_TRUSTED_FIRMWARE_LATEST_LTS_2_12_VERSION.
+   If Linux as BL33 doesn't work with newer versions, please say so in
+   a comment; otherwise I'd use the same as the defconfig.
 
-the commit is 28aa05dd95, there is an extra leading 1.
+> +        BR2_PACKAGE_OPTEE_TEST=y
 
-Do you have a defconfig where the race happens, or a build log? That
-would help to find where the rebuild actually comes from.
+3) xtest is built but never run, and it's one of the longer builds
+   here: either drop it or run a quick "xtest -l 0" subset.
+
+> +        BR2_TARGET_OPTEE_OS_NEEDS_DTC=y
+
+4) patch_dts() uses host/bin/fdtput, which is only there because
+   optee-os needs host-dtc. I'd add BR2_PACKAGE_HOST_DTC=y explicitly,
+   so the test doesn't break if that changes.
+
+> +            "secure=on", "-cpu", "cortex-a15", "-dtb", dtb, "-smp", "1",
+> +            "-s", "-m", "1024", "-d", "unimp", "-netdev", "user,id=vmnic",
+
+5) "-s" opens a gdbserver on TCP port 1234: when several runtime tests
+   run in parallel (run-tests -k, or in CI) they would conflict, and
+   nothing in the test uses it, so please drop it. "-d unimp" only
+   adds debug noise to the log, I'd drop it too. Also the emulator
+   already passes "-m 256", which "-m 1024" then overrides: fine, but
+   is 1024 needed? And "-machine virt -machine secure=on" can be
+   written "-machine virt,secure=on".
+
+Tested-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
 Best regards
 Giulio
