@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07EA606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 13:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1D0606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 13:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=pVfOgcB6
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=C2V+BUrT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 689D960AF9;
-	Wed, 23 Dec 2026 13:17:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0A4EC6070D;
+	Wed, 23 Dec 2026 13:22:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bBIJTVi9Loyb; Wed, 23 Dec 2026 13:17:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 845EB60ABC
+ id lvlszQR84RqD; Wed, 23 Dec 2026 13:22:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0FCFF60ADF
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798031858;
-	b=k1kgi/ysApPbaxBZPP3nFHSC2b8XzAKURV5zqxkfXH5sPYwrL95Do799qA8Mv0BjoPWG
-	 p+Jz0L5mLDe+pyB1wYaaHSpihsTDSG54pT4wgcDyFA7CMmv4mStVGgmFmHpuaDxbCcDhe
-	 92o2GbgmAWLHSvMSG2YmqD1WdPPPNGKpb06EbXp8HLXhppV6U53+ACfa2GzegNzWeWxr/
-	 OgaUQBTOnRB65j/ycFdE5/gC5y3gHNzZhHhN/WGyiZqZQRtupUqNkd9rr6Vg4611RiiD7
-	 cxekzITtEKKz71LxU6KW0TH/TECLu4Wty+VMbBaOY5CKg3m3tgZo5KUpQLaMGc+48fw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798032175;
+	b=SrYyB2uet/u52+XycdY3tGFSGWIytWFh5et0JP5jq0fpXSSP4FxFbqbEPlYv+OBTZ81K
+	 gAkF6rzrmgC2LoWReYmTSm9PNnsA4DAntlOOTCSYXw6yulLTjSnTVR1NQ8zy+PO55vW/x
+	 43uvW0y74ir8rIYUAfrjC4aH0dp8FkvT+HgmtEkQp+Jg/njO0yywZ+BSNIU5hV86pa0VC
+	 EfAYHKXGK69bzwg1073ERS1gGQFNnCdmay1zdShrfut5QPRq8b+9EW0FkSBkDcWFgvue3
+	 fs56xaDAsv3mp1AyZqNcTIopwyjbW/rxtpuHFZ51ASl2wGDj5lnkuni3uaSrRe6b1hg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798031858;
+	c=relaxed/relaxed; t=1798032175;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,69 +31,70 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=pLDs8hNkd4Qg37/Hv6N7kOU+Agxj4ByxfLW398lR53E=;
-	b=jzDJEp8BvG7igYldkbgXofpF4wDJYX/hypdMq3GUtSaO6J1N1RI8ae1FaNsvlIpQio/W
-	 jpiDj8IJXxE9/1okgdWqNlcO80uoxrIQ1Rk3mrkOh+QhUs0xw3qm87ED1qp88XXeKS+bo
-	 jn6+SrSoIiMJTQ2zY6+RIGMpK7Vwqg7BdOY6R3tooNvFuOpGxV2huceW93LqVS3cRoz0V
-	 vf2geuVFll9j7b3L/Z97Dgip/ySTmDgQ+38+ntRPOV6A5f1nR7q7lOzVtjDmq8tjVyUmY
-	 2LP2gyRmIVT1ZNSvCQNdR3+zUGwJfpDt3xPQHS5+3RwQgAihZsX1B8EPqV0Jk8aNr+w==
+	bh=g4+YSo/tVwgNR4431nC4FHXs7fza0A3TIzED5Rsj4Ho=;
+	b=P3Fiwbw5W9vAyD5WA2QJbl1qKK0c/eMhac2bWhQ90HzPKwNXVG82yN1kgioUnz3LDvP6
+	 0ubVvyEpfxShThOZ4tz74wU5hBsB27UGsVu8ez+2eUMSSqFDO9uROHX9somaEk/EkBDuI
+	 zFkhkXbHdy3SFKl23Obd1ZahaGpRMaEkmTijVxiBYbOAQjntnDFt8bXz4qPvnZvMwUqIS
+	 5XqXJMbHVdH9x5iuXSM/PDjdMra6RsXK87fJrZxMbe2QcodFA4mecNKLr1IDuciMCUf3C
+	 QRU1kVZvHtOnuU9Nh3MCUHAjhyv/L6vSHr/5CimG6EnJWyqSLaOnQJdeg934qYOJqww==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798031858;
-	bh=pLDs8hNkd4Qg37/Hv6N7kOU+Agxj4ByxfLW398lR53E=;
+	s=default; t=1798032175;
+	bh=g4+YSo/tVwgNR4431nC4FHXs7fza0A3TIzED5Rsj4Ho=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=pVfOgcB6RKfbmHPZBfXh0kqdxglrzRDarvZpsdeFXjgBetOYpDWpsxHk9ZOwvhBDJ
-	 alaCjFpzS14WtIcboO8VcSLSqBOgtbyOGckQ90NmhOPu40KAj5kVWVGVUGTCFI8suB
-	 k7j8n+0JcO2UGA9zIAc74aradj54UzW3oJOM/gQftO4Qt/Fh4xlcIb57Bm0mRfa7Qh
-	 Ycx+IL+nXz0eASP47qJqPpaZ0kLJ7vCKArvVwq9mHQ3ZcmMopI7FSi6PbpIWT+sajY
-	 toUnrU1nmc32WqIx4XLkBx07oOgHjN5iINZUTQqnm90Y16X7nDu2pwggbrOUZ4BTQA
-	 CeekKmTDPMt7Q==
+	b=C2V+BUrTb5gA3o4vF2ebh5gLr/IQHO2Kn84eahOsXw4CaFqBuj1Zm2q1yYLeEgqev
+	 Dc2HKprurTC5pUiHPEcCrOvy70ojF8+gW5htnxUUtNdWliHIe5EFLI+JZf52/wBOog
+	 4YljkAfcKITi1Fg7rlL/bia+N/deeI6XJksr5tHzha3DI6C2fZkJsObAxIar6dF+A1
+	 VqsdWMMWNMn0KbACyG4Ruhmw/6TwkYciSKEXyB0SnpyG/s9Mfu+rsjgsQUv53Qt7tY
+	 xL60+zdmM/RvicROGCOs2Df3r6Y2AgWJ3E69a8g9uQhyFTK8S9AEJJou01KgZ4fged
+	 lycuzqBBcWdTw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 845EB60ABC;
-	Wed, 23 Dec 2026 13:17:38 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id C4681D3
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 13:17:36 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0FCFF60ADF;
+	Wed, 23 Dec 2026 13:22:55 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 91254D3
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 13:22:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AA01E80EC7
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 13:17:36 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 82A0440B3B
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 13:22:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OD-elLih0Ggh for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 13:17:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2846680DB1
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LrmCPC-6c6So for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 13:22:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CFE3240AFD
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
  helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2846680DB1
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 13:17:33 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id CFE3240AFD
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 13:22:51 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 224714E41A8C;
- Wed, 23 Dec 2026 13:17:31 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 9B3934E41A1A;
+ Wed, 23 Dec 2026 13:22:49 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id EA0CB6088F;
- Wed, 23 Dec 2026 13:17:30 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 623836088F;
+ Wed, 23 Dec 2026 13:22:49 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 3E3A4103C14EE; Wed, 23 Dec 2026 14:17:27 +0100 (CET)
-Date: Wed, 23 Dec 2026 14:17:26 +0100
-To: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: Bram Vlerick <bram.vlerick@openpixelsystems.org>, buildroot@buildroot.org
-Message-ID: <ayvJazAtIUhnaw8P@windsurf>
-References: <20260616-package-kernel-hardening-checker-v1-1-f12e90749b0f@openpixelsystems.org>
- <20261223110934.1742780-1-giulio.benetti@benettiengineering.com>
+ with ESMTPSA id BC3B5103C1A9F; Wed, 23 Dec 2026 14:22:47 +0100 (CET)
+Date: Wed, 23 Dec 2026 14:22:46 +0100
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: buildroot@buildroot.org, "bastien.curutchet@bootlin.com Giulio Benetti"
+ <giulio.benetti@benettiengineering.com>, Romain Naour <romain.naour@gmail.com>
+Message-ID: <ayvKfYhqHzVckFyG@windsurf>
+References: <20261223101351.7934-1-pepe.schlehofer@gmail.com>
+ <ayuo0tsGOPKHX5G0@windsurf>
+ <20261223124042.69645-1-pepe.schlehofer@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261223110934.1742780-1-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261223124042.69645-1-pepe.schlehofer@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/kernel-hardening-checker: new
- package
+Subject: Re: [Buildroot] [PATCH 0/3] musl on PowerPC SPE
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -114,30 +115,56 @@ X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 12:09:34PM +0100, Giulio Benetti wrote:
+Hello,
 
-> > +KERNEL_HARDENING_CHECKER_LICENSE = GPL-3.0
+On Wed, Dec 23, 2026 at 01:40:42PM +0100, Josef Schlehofer wrote:
+
+> I have to admit that maintaining SPE support on the P2020 is quite
+> time-consuming, and very few people benefit from it, since not many
+> of these devices are still around.
+
+Indeed.
+
+> AFAIK, John Paul Adrian Glaubitz was one of the most active people
+> working on the powerpcspe port in Debian. Back in the day, CZ.NIC
+> even hosted two Turris 1.x routers as build machines for that port [1].
+> I'm not sure if that's still the case, though.
 > 
-> The upstream pyproject.toml specifies GPL-3.0-only. Please use that SPDX
-> identifier here.
+> I can certainly understand why upstream developers want to move on
+> and take advantage of newer compilers and language features,
+> especially given the number of security vulnerabilities discovered
+> almost every day.
+> 
+> While AI tools can help with preparing patches for various upstream
+> projects, getting those patches accepted and maintaining them in the
+> long run is still very time-consuming. I don't think that's a
+> sustainable approach, unfortunately.
+> 
+> In theory, LLVM/Clang could be a way forward for SPE. As far as Rust
+> is concerned, I added the powerpc-unknown-linux-muslspe target back
+> in 2024 [2], but I haven't tried building an entire system with Clang
+> yet.
 
-Quick note: we don't use SPDX on this specific topic. You won't find
-any package in Buildroot that uses GPL-3.0-only in its LICENSE
-value. We use GPL-3.0 to indicate GPL-3.0 only and GPL-3.0+ to
-indicate GPL-3.0 or later. This is one point where we deviate from
-SPDX.
+In the context of Buildroot, we're clearly not there yet for a full
+userspace built exclusively with LLVM/Clang though.
 
-I'm not saying it's great to deviate from SPDX, but:
+> For now, as much as some people might not like to hear it, I think
+> the most practical way forward is to switch to soft-float, which is
+> what OpenWrt does with GCC 15 and musl.
+> 
+> That said, as long as Buildroot still supports GCC 8.x, I see no
+> reason why we shouldn't make musl available to SPE users as well.
+> 
+> Out of curiosity, how did you deal with this at Bootlin? Did you
+> also end up switching to soft-float?
 
-1. If we change this, we need to change it consistently across all
-   packages
-
-2. If we change this, we need to careful consider the fact that we are
-   introducing a potentially breaking changes: people who have
-   existing script/logic that parse our license information and test
-   for GPL-3.0 or GPL-3.0+ (or variations of these) would no longer
-   work. THis is the main reason we have not moved to the SPDX
-   encoding on this topic.
+We use gcc 8.4.0 for now, as hard-float is quite important in the
+particular context where PowerPC SPE is being used. The thing that
+saves us is that the user-land on this particular project is
+relatively simple, so we don't have to build much modern or
+C++-written software that would typically need a very recent
+compiler. The question is of course for how long this will be true
+(even the Linux kernel sometimes bumps its gcc version requirement).
 
 Best regards,
 
