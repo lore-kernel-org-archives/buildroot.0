@@ -1,111 +1,111 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AB3606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:51:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A17606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=TphJpL4W;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=QBfAF6WI
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nS0ILXJh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=aUUeun/0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5F91A40AE5;
-	Wed, 23 Dec 2026 21:51:39 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tLVs_BAB2Th9; Wed, 23 Dec 2026 21:51:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 6104540B41
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062698;
-	b=rc7MyKMADEwZqwh7Ui1FqAQkk5mSN8MgZVoys3IYi/FOcnY953r60RgF0qqDxiAQHP3M
-	 nNt7YTfaA2s1WkkHOme7qN3F6HxtOldNKl9bJnvKBYL8u17nVDeCr/3gtRDPN6zVYkpqO
-	 UQt0Uzm5moaGOHSKPc2mOtL/MauL8OJcVmO7jOPJv5Ufp3V8P8vjJzMvh6IOy7utulCPE
-	 XBBWxqDFYFr7w+BW4wle6ruw5NqbFkADZzhrwpC1pdAg3tqNEjJA7iUBC+taF97JalWg8
-	 vlAjQUufowSEk0UGp/Cwa7fzzDu/yMT1lewaRbM5Mw8dxR1OHm2meA+8rLo3JN4Equg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798062698;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=WQ9ud1i7GJEcubQxSV3mvVWnNT84w3WDj5HYmPwCz2k=;
-	b=M4RMoH+bUG09VKAtbCZSu5fwMiqVv14x0/U8KlaZ5dYvwdOlfFHf7/kchLj3TS6UPUcm
-	 IgRUQ9CdJ1e4MfCpIjyv+J9dxpUDanne0rwCIxhzzNtNatcxpUU3o5h20FcCwCS0DrEwr
-	 zAwNt65gC4OZl/DpC4JbXvk0UtISZegN0GVI6w3TCKDYp07z2+JbVWLH+o7JA+Y7QAaVJ
-	 hZE5YjBhwbU8ztfxjGcHl7hlQ2vHRQQV3zu/TO0NA9m3/duditDgeEJiutYTM7Pu022im
-	 Hy5Wkl/vN9Q6XiQlUBWTqGdsKJMZ7nKkNLdIeRKcjWMGAJGtTGHScujNK5+qRPcDT5Q==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798062698;
-	bh=WQ9ud1i7GJEcubQxSV3mvVWnNT84w3WDj5HYmPwCz2k=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=TphJpL4W/fgTMxIorSG7rAwapddDNO+fP89EeUuMsMD7UvvLIQWaFoAcXda58y5SQ
-	 QtkLqNNOr84od9gpLQyuBHk3UJXD049OHAj0Db1p5f0vqS01OUVMVjmKa8savSenXM
-	 LxLI8jTOFpd9ylKT8uNq87ms6Vgs/ZWJ0yL2zq/Xe3Wiz5riI1SON3nijN2bXP/4vO
-	 2sSIXkaSw3Zj2qmHIIO7XzRKHeiPkxfRElTt1asFFUTbLa5iokEu/MEXBoSa1A8OJ6
-	 l/lmHY6CKZTPB/5C1XqgMQYyZNqy9qujA5SmC0MOTw1BlpbibH8nXvyRAbxbfGyGbz
-	 SfLbudYFFKJ5A==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6104540B41;
-	Wed, 23 Dec 2026 21:51:38 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 3384B2F5
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:37 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 19D5060B0C
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 952F6608B9;
+	Wed, 23 Dec 2026 21:51:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tj_XOpJFyRCy for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 21:51:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E607D608B9
-Authentication-Results: smtp3.osuosl.org;
+ id sNdxxzQOYOqG; Wed, 23 Dec 2026 21:51:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 9AFAC60B0C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062699;
+	b=MevQ/7TXxE4gDFPbDwAsarJld4louqY2RYPJznp5RG10cw2Ubyt3nq6lcaICWaXb3P7p
+	 GbANYiz6Vx6N3cGis66OznE4HbzUCHmFzCO7WpT0dLTEEVJvyuv6pDTuzETe5i5n88rhG
+	 BeqkIuBe/LCxnVyEx78rXuNcP+JKxbr5ZqHa8D/418ukF+5uy4erAvLqktk7I/t408nix
+	 VxCBwHWDxErvIEy5gEh7oqzG3gjcu1y/nYVFIWSXr4wnaRMGxL2IA8GmWFukUl1355Bcm
+	 l+kaxia5w9Zd5Vi6+D8BZuT8Xq2pNKpHloAfwNpcWHuAvwHBdwz3YEVBNGK8LskPJ4A==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798062699;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Nh4I7mM1daSkYl29f7QZA5ga4ldo+PAjuhlYOoWxUa4=;
+	b=U4UGlZCQLtXaDo08euhi8UpvKEql/mH7vLOn0abJk6blf0FVV3HIfOgOzeoKdverm2Ln
+	 A95hlX1AuvKHgTgcqL5ExoeT6djrZp46SQpg0Wnx4QHjxtJotLp1t0tL7j2GwTIrCTRh0
+	 R1uP2Rqmr66TX44zMs/VgEddB+HsobYjf32VPcUGfueZkHwXVjXxnz5cFbLVQGzj5mg8H
+	 gFVLw7AJUG9RYTeDB8fy3ksrBPaHSqrx+Pts6ZsjcTvQzcvIvRxj/0KMNC0UYPIlBSMbZ
+	 jQB48h9oukOWUoj8gSAM/fv97y9vtIhAnF0+Mj5HJ+RpEQorcUYQAMltXpCCiOkuAHA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1798062699;
+	bh=Nh4I7mM1daSkYl29f7QZA5ga4ldo+PAjuhlYOoWxUa4=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=nS0ILXJhNobJadylcjeuGHbMNITNWwpZZ3+96uurlN0o7XAgbM9exgFyYHSRmlFei
+	 Mn9NSStX+gTwdFq9C4K5rSY2aYJMRpaHLFWaH6rU0n4n/uwtGviHGJ/2K5ly4hazUV
+	 kJb36JeQcsX0o54hz7pu9eT91FIaDIkiM/D3GhpcxhhHF4U2ts9vjsgBOEbO2/ZkEo
+	 L2WSWrDY+z46TqG4a7mEMRAcwtlGKLxk+nfCcNvbvLzJVscbVHr8DQA31hR1DQqV36
+	 qM/P2zVqlsWwJaUtLTPLUEi8UDygvAbPqw3B+LhAWq/Z6aV+PSeM9JGq0wk/JNz0mW
+	 d0XKU+CBQmOxQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9AFAC60B0C;
+	Wed, 23 Dec 2026 21:51:39 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id C459B1A6
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:37 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id B5AA540B41
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:37 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aFz9NEEm_OyA for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 21:51:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 768A940AE5
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=QBfAF6WI
+ header.a=rsa-sha256 header.s=a1 header.b=aUUeun/0
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp3.osuosl.org (Postfix) with ESMTPS id E607D608B9
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 768A940AE5
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:36 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gUFDxpesRkTaPgUFDxQkbt; Wed, 23 Dec 2026 22:51:35 +0100
+ id gUFDxpesRkTaPgUFExQkc0; Wed, 23 Dec 2026 22:51:36 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798062695; bh=6aKvrq7+EqX6cZH2414sjTI5c/oTHYHVNg+zP9hAfYU=;
+ t=1798062696; bh=XSW6wTSy4YOFLXDIiWMneUMSQW7an1p7Il3C/+MZPqE=;
  h=From:To:Subject:Date:MIME-Version;
- b=QBfAF6WI7WCrfMs7qZqwDnyu/uxVi8c6hk9SbtfmWmxnTsLeQqIQL3Vvoa6/lttiO
- vgPlyAhFQT8rUrw7a5tzGjvXsMOeRJ2bwcCkSahSfg4uQZ/bburx4oRq/WjG9Lyjvw
- adlpz6Yoziwxo+/3TO24iuogbWv1d4j6BaSPBCCzoP63pmx6r3lZI1gxWJdODgjiTb
- Pt9DGcfjguF/oKIFwAWhKNVDoDlkcfv6EVUqH1l7sMQ7BSjqWzlXeqHyv5eNYGQGJ+
- jXBX5qsIWTpQqNYUlLuoQyZpR6wUqolvtWZsrrV56nFpj8ZbNRES/5KAZIl8pf3myp
- XkFjchj6So0YA==
+ b=aUUeun/0pt3+k4WcRXgic6E/TxpGlGKxPR4MiL9+CmYbnnNOGBNMYi1Q+atA3B3Vt
+ UoNeQGtKrBJzqBaGBLYk5SDE2rhaAeIPaDHGCdJBUStNOqtTqaWqKNId+f/o1u5/Uw
+ p0REC4iyQIOZGMFuD0gl/1dP+I5VvjXseicyTN+ayJxeMmlMAp8tmxBmCcGfPF9Lh1
+ anJUNjjHoeKrb4gt3uCZWZERqwxeMsIogOyrO4icji/pXnaafjUD+WH1SzjcmHGwmN
+ ud6OfRd8fF/3Cpz91///5LF15qAS0FA6VGIXiqg1kISuIi2wg5YTGRdIkE2xKhPKV+
+ 8dcKOAr5zFePw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Dick Olsson <hi@senzilla.io>, Eric Le Bihan <eric.le.bihan.dev@free.fr>,
- =?UTF-8?q?J=2E=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Date: Wed, 23 Dec 2026 22:51:25 +0100
-Message-ID: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
+Date: Wed, 23 Dec 2026 22:51:26 +0100
+Message-ID: <0d852c221420bc7b987b3decadb829761dcbcb78.1798062664.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
+References: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfN4hNklJ4tVbCOruvTiBUxUL23pOZZpM/mpc7U36QCQFx/2+pGHsslwESATQz3WDKW6aydD8e3NEJW0ef7ACjpbalJ9VxwedEq7bP0WyrXUXDuvYoaQ9
- ekFTLyEqybLL/m2+zbISO1MqK3haygYNsPOLa3XZ6/bRBr/o9ke+zHNKIJ08ae2apfN2vBOIZchENZZrzCJeYlykzyw3I79gbM3Zugm+zGHXdpVEJnLbr8dd
- JsIqY42eyK9/U7AZxbA/f3NT5G3awHvhg3woz1/ZjAImQPQR7xvgOujTti9vjXjUVmjVs+l4gquRQMqezamO8g==
-Subject: [Buildroot] [PATCH 01/10] package/s6-linux-utils: fix multicall
- build with uClibc-ng
+X-CMAE-Envelope: MS4xfDicWoGwmoxeZa0m3oenVVUU72n2H/363LsYUUfYciZE6A6p6J/UeNspky/HoS1QJg65B3uT+bQR1ForcYncX8YDZWaunXVt77EHgr7B8579it916Eps
+ rhpLskdRNTLBq3u5FyFE4Fzj602jV3B3NlHak9d3iBig9SyBiM6RE2KaBPc8xcygjZzlDNu/n1Ug99BiGj4t8+M0lrlazHe7tHhmvsUftgGoNdKz9UW9XFPy
+Subject: [Buildroot] [PATCH 02/10] package/tinyproxy: fix build with
+ uClibc-ng
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,53 +126,52 @@ X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The multicall generator drops local includes from s6-mount.c,
-including the fallback definitions of MS_LAZYTIME and MS_NOSYMFOLLOW.
-Include mount-constants.h in the generated file as well.
+loop.c includes pthread.h before the configuration header defines
+_GNU_SOURCE. This exposes copy_file_range() without the definition
+of off_t in unistd.h. Include common.h first so the C library sees
+the same feature test macros in all headers.
 
 Fixes:
-https://autobuild.buildroot.org/results/a61864f8417058ed76c2066dfa63e756a900da9a
+https://autobuild.buildroot.org/results/29dc13130a0682c5c0c65bf4b1241d8b3a968371
 
-Fixes: 5b54c1166b78 ("package/s6-linux-utils: add option to build multicall binary")
+Fixes: 32ca386dab8c ("package/tinyproxy: bump to version 1.11.0")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...01-multicall-include-mount-constants.patch | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 package/s6-linux-utils/0001-multicall-include-mount-constants.patch
+ ...include-config-before-system-headers.patch | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 package/tinyproxy/0002-loop-include-config-before-system-headers.patch
 
-diff --git a/package/s6-linux-utils/0001-multicall-include-mount-constants.patch b/package/s6-linux-utils/0001-multicall-include-mount-constants.patch
+diff --git a/package/tinyproxy/0002-loop-include-config-before-system-headers.patch b/package/tinyproxy/0002-loop-include-config-before-system-headers.patch
 new file mode 100644
-index 0000000000..b4696dabb7
+index 0000000000..9be27874fe
 --- /dev/null
-+++ b/package/s6-linux-utils/0001-multicall-include-mount-constants.patch
-@@ -0,0 +1,30 @@
++++ b/package/tinyproxy/0002-loop-include-config-before-system-headers.patch
+@@ -0,0 +1,28 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +Date: Wed, 23 Dec 2026 22:10:15 +0100
-+Subject: [PATCH] multicall: include mount-constants.h
++Subject: [PATCH] loop: include common.h before system headers
 +
-+The generator strips the local includes from s6-mount.c. Include
-+mount-constants.h in the generated source as well, so MS_LAZYTIME
-+and MS_NOSYMFOLLOW are available with uClibc-ng.
++The configuration header defines _GNU_SOURCE. If pthread.h is
++included first, the C library has already processed its feature
++test macros. On uClibc-ng this leaves off_t undefined when unistd.h
++declares copy_file_range().
 +
-+Upstream: N/A, upstream rejects LLM-generated contributions (https://github.com/skarnet/s6-linux-utils/blob/main/CONTRIBUTING)
++Upstream: https://github.com/tinyproxy/tinyproxy/pull/675
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ tools/gen-multicall.sh | 1 +
++ src/loop.c | 1 +
 + 1 file changed, 1 insertion(+)
 +
-+diff --git a/tools/gen-multicall.sh b/tools/gen-multicall.sh
-+index 7f820c3..7631ab4 100644
-+--- a/tools/gen-multicall.sh
-++++ b/tools/gen-multicall.sh
-+@@ -18,6 +18,7 @@ cat <<EOF
-+ #include <skalibs/skalibs.h>
-+ 
-+ #include <$P/config.h>
-++#include "mount-constants.h"
-+ #include "s6ps.h"
-+ 
-+ typedef int main_func (int, char const *const *, char const *const *) ;
++diff --git a/src/loop.c b/src/loop.c
++index d696760..f77f0d8 100644
++--- a/src/loop.c
+++++ b/src/loop.c
++@@ -1,3 +1,4 @@
+++#include "common.h"
++ #include <pthread.h>
++ #include <time.h>
++ #include "loop.h"
 +-- 
 +2.47.3
 +
