@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9647606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E409D606A334
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IdogBnNT
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nByQocrh
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C22BA810A6;
-	Wed, 23 Dec 2026 21:40:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BC31E40475;
+	Wed, 23 Dec 2026 21:43:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ahaz3hOggc4z; Wed, 23 Dec 2026 21:40:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org CFE6381098
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062020;
-	b=oWmieMhVJ9sfQ6uWZfzAUOl1MAWKi8sK00jdVjSxSg3LUQFi+mKhWbsV7wjgYwLTPqSX
-	 hJzQqeJWNMmD1Mm3Wl6AL62xs6IpE/CBP/e1110+Uw6tjDsinVjRg0HfrP/dM0QqGh5cU
-	 3icJCTLggIoeKUu0iMoOZMxQwgQQvOzMgOPrluS5EyLc4I13jadO/xw7BaJ+c53YQnXgC
-	 5QOjC+/rfEQRmQpzwcIX0U6uzcqTW0jstwlv4JKEZ7OVHkJ/VDr3tIBWSMKqCi3Fp06SM
-	 9kdhN4iYNCgyL0hHOGhvQGOsQMgeqqqNRXMqZgNQBkoG3bt7TK4+mkL9YRU9Io1gbRA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id yauuGs5lycht; Wed, 23 Dec 2026 21:43:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D379A40519
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062197;
+	b=VMBRS3AWNAL5W2SDaFIUgBPqCvgkfyMY+xy1p3Uy//ns10+x+0p1bIB7HYF9PT1R5KAY
+	 m7RlpYd5q6K24GuYhXLv7EMZ3yyvO+E9h2+qyEu8KmYUKu9opQUPqHC7Ja8Dr1yldXrKT
+	 D2UACPjoa/+a+hEOoUGNq07a0U4m/lWc1OGnYFxXMoWO9nu15FpKFx26954v3i67JnN8t
+	 y4kC5R+0U0rukH42txXe4gGOunPJElpvvnknBNy8YZWy+nMguqqSy/If4CmwHYZurhxwS
+	 j6x1CnYukhe2XTmTVz+iAKK8fI7916TcLFMJEH1Z1oqC+IaIJrCJQbiUxw9p4yuVgaQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798062020;
+	c=relaxed/relaxed; t=1798062197;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=WwEhCcAxnjv/ZZ26OSEGiLq5i2MCMPNiHQfiRoE39+M=;
-	b=VZtjcntF0Cg2czc1zvXLmE59qG6+QFu9uOz7bW/uzFiDhrv/QxAQMdE68EPuykA0wMpu
-	 eaFAOQl9/rVfgPif4IgEn2d8Ou7IyCVmIFRKh8aDNUDG+K+h7RsMUWYdYmom1bzluF8jh
-	 UJ10HFKgwGjDD66IGspXOGjECntf7igK8s2HrHv2EPc7kRzNR78Cgvl47qbVt9duVwpTK
-	 psOOgS88hp3OpSxGYANwc2VTxwg/nrQkSrwXRJm5NjVVVxG2b7a29NRHEACBlZRjKSopI
-	 myc23JiKdRdDJ4TD6mWoMNEzFyhjp7C8atpllKNbmPK4ISnyJDmdMMfyYQoXLVdUA8g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=Hzekfg1MtqfMwRyfHyY+VF/KbTw8OAz50SwwIo053fE=;
+	b=hp0YtDxlhmiYHp/nhxSDC0Z7yBJzJrlhGDgkpzVY81wE/4Z7xBZv0C+GK/awceUH0wV1
+	 j/qCmjSAqv/MtpqJ9RTEwWHaIJYW8tXOqRp7+YqcJOXDxv1q9t8Dbf2oaWndspq+k58ni
+	 DYbCPVkw1jYrBc2mKIU1XD90anm+wcMqnyty+BTi4wuKSXlTJcTxzdgoWlhNlO8H7Ri79
+	 3uBSKMvk2HkgRXf3NqT2/rEduz/3fmHrZbHSVdDhRnl8rLC+GhDZX2MHNa3DeXXk88qRu
+	 EhvrOMx5H2eHV+eafu1dffQPPXNvhHzExz/SddJg0O2Uce2ZoGZcZ1bYFNipeNrnU8g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798062020;
-	bh=WwEhCcAxnjv/ZZ26OSEGiLq5i2MCMPNiHQfiRoE39+M=;
+	s=default; t=1798062197;
+	bh=Hzekfg1MtqfMwRyfHyY+VF/KbTw8OAz50SwwIo053fE=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=IdogBnNTW/e9+2x3Ja3hB+DKsGJEy5/WM7Fqx5+6qBPI9vaseU7c7IKGgKj2iUc29
-	 BA5iJr1h0ohgAJMl4+C+bRRXVRIxXoMiM6gs+w8VhY41SB8vacpHRX4Qbio2dMTZNl
-	 dNO5sZto/nA/1fw+vsdTvjmF5VCYUPMAYPAP2TzhhJtQuhykWFK8wrpDnXuN8zrdFw
-	 1Y/ZPWdZgJcor7Q5yOjU9gXRbEKcB6iGEqInwdnb4y/HNXljvEnucV7EmGNgNq1lpI
-	 nSl9fS63PJKuoFoH6TJmcZlnYyM1+bxhxbM/xQOM8+bGA1nDHU5pdNeb7/4dbXfwig
-	 qG9s6ne3V+8kw==
+	b=nByQocrhTnFTu//Ewv6m1U2UNtyhw4gpTA0D6xK6Ul1WBCJrJNo8T+ssva/4LCGiI
+	 /Q2aHhx+YGISXbdz4EeInymN40PTOQplG60+/mqzjUeqGyMstlXETxTDrQQVapANlh
+	 5GFnoBz65dc3hlPm58rfsx8hFJoXWIgt+G4JVBeM7NSBSIAgsxcBzEqJySQXi8IwuK
+	 WncybdG68rAcLXEebCOKsqdWVOkE3AsDI4Sp9T0iBMrcQACB54fsvoTdppbVytcGpJ
+	 Uf+rcibu9twzOVbY/bl0k238W+36Vd1/J9H3xvn274bRv8NoQWLU+7RR790DQ7zwLJ
+	 yyAAKNJzCmCUA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CFE6381098;
-	Wed, 23 Dec 2026 21:40:19 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 7EFE51A6
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:40:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D379A40519;
+	Wed, 23 Dec 2026 21:43:17 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3D6061A6
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:43:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 6524880A83
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:40:18 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 2F4624011D
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:43:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uNyOZcv9Na36 for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 21:40:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 729E28109A
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kZzKWLRpvKZU for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 21:43:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 69EC1400E5
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 729E28109A
- for <buildroot@busybox.net>; Wed, 23 Dec 2026 21:40:17 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 69EC1400E5
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:43:15 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 5BDAC1A1BCE;
- Wed, 23 Dec 2026 21:40:15 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 3E307C0D610;
+ Wed, 23 Dec 2026 21:43:12 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 2992A6088F;
- Wed, 23 Dec 2026 21:40:15 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id D520A6088F;
+ Wed, 23 Dec 2026 21:43:12 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 4CC06103C0F75; Wed, 23 Dec 2026 22:40:09 +0100 (CET)
-Date: Wed, 23 Dec 2026 22:40:08 +0100
-To: Francois Perrad <francois.perrad.86@gmail.com>
-Cc: buildroot@busybox.net, Francois Perrad <francois.perrad@gadz.org>, 
- Giulio Benetti <giulio.benetti@benettiengineering.com>
-Message-ID: <ayw-t3jn7IxaqZ0e@windsurf>
-References: <20261223160815.289562-1-francois.perrad.86@gmail.com>
+ with ESMTPSA id 502B3103C0F75; Wed, 23 Dec 2026 22:43:07 +0100 (CET)
+Date: Wed, 23 Dec 2026 22:43:06 +0100
+To: "Yann E. MORIN" <yann.morin.1998@free.fr>
+Cc: buildroot@buildroot.org, 
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Message-ID: <ayxAZnGxI5lv6gJQ@windsurf>
+References: <20261223213458.1897801-1-yann.morin.1998@free.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261223160815.289562-1-francois.perrad.86@gmail.com>
+In-Reply-To: <20261223213458.1897801-1-yann.morin.1998@free.fr>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH v2] package/lsb-release-minimal: new package
+Subject: Re: [Buildroot] [PATCH] package/pocketpy: add comment about missing
+ toolchain dependnecies
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -108,86 +109,33 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 23, 2026 at 05:08:14PM +0100, Francois Perrad wrote:
+On Wed, Dec 23, 2026 at 10:34:58PM +0100, Yann E. MORIN via buildroot wrote:
+> Since it was introduced in 669f28ac0b45 (package/pocketpy: new package),
+> missing C++ or shared libs dependencies were not reported with a
+> comment, as is usually the case.
+> 
+> Add that comment now.
+> 
+> While at it, move the architectture dependency first in the main symbol,
+> to better match main symbol and comment dependencies ordering, and as
+> docuemnted in the manual [0].
+> 
+> [0] https://buildroot.org/downloads/manual/manual.html#_literal_config_in_literal_file
+> 
+> Signed-off-by: Yann E. MORIN <yann.morin.1998@free.fr>
+> Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-> diff --git a/package/lsb-release-minimal/Config.in b/package/lsb-release-minimal/Config.in
-> new file mode 100644
-> index 000000000..a0614cf72
-> --- /dev/null
-> +++ b/package/lsb-release-minimal/Config.in
-> @@ -0,0 +1,7 @@
-> +config BR2_PACKAGE_LSB_RELEASE_MINIMAL
-> +	bool "lsb-release-minimal"
-> +	select BR2_PACKAGE_BUSYBOX # runtime (cat, cut, tr, getopt)
+Applied to master, thanks!
 
-This forces busybox, while coreutils can be used as an
-alternative. Can we instead do like opkg-utils, i.e:
+Best regards,
 
-	select BR2_PACKAGE_COREUTILS if !BR2_PACKAGE_BUSYBOX
-
-or do we need the "getopt" from Busybox in any case because it's not
-part of coreutils?
-
-> diff --git a/package/lsb-release-minimal/lsb-release-minimal.mk b/package/lsb-release-minimal/lsb-release-minimal.mk
-> new file mode 100644
-> index 000000000..fdbd5facf
-> --- /dev/null
-> +++ b/package/lsb-release-minimal/lsb-release-minimal.mk
-> @@ -0,0 +1,38 @@
-> +################################################################################
-> +#
-> +# lsb-release-minimal
-> +#
-> +################################################################################
-> +
-> +LSB_RELEASE_MINIMAL_VERSION = 12.1
-> +LSB_RELEASE_MINIMAL_SOURCE = v$(LSB_RELEASE_MINIMAL_VERSION).tar.gz
-> +LSB_RELEASE_MINIMAL_SITE = https://codeberg.org/gioele/lsb-release-minimal/archive
-> +LSB_RELEASE_MINIMAL_LICENSE = ISC
-> +LSB_RELEASE_MINIMAL_LICENSE_FILES = LICENSE.txt
-> +
-> +define LSB_RELEASE_MINIMAL_INSTALL_TARGET_CMDS
-> +	$(INSTALL) -m 0755 $(@D)/lsb_release \
-> +		$(TARGET_DIR)/usr/bin/lsb_release
-> +endef
-> +
-> +ifneq ($(BR2_PACKAGE_COREUTILS),y)
-
-ifeq ($(BR2_PACKAGE_COREUTILS),)
-
-> +define LSB_RELEASE_MINIMAL_CAT_BUSYBOX_CONFIG_FIXUPS
-> +	$(call KCONFIG_ENABLE_OPT,CONFIG_CAT)
-> +endef
-> +define LSB_RELEASE_MINIMAL_CUT_BUSYBOX_CONFIG_FIXUPS
-> +	$(call KCONFIG_ENABLE_OPT,CONFIG_CUT)
-> +endef
-> +define LSB_RELEASE_MINIMAL_TR_BUSYBOX_CONFIG_FIXUPS
-> +	$(call KCONFIG_ENABLE_OPT,CONFIG_TR)
-> +endef
-
-Why don't you group all of these in the same define?
-
-define LSB_RELEASE_MINIMAL_NO_COREUTILS_BUSYBOX_CONFIG_FIXUPS
-	$(call KCONFIG_ENABLE_OPT,CONFIG_CAT)
-	$(call KCONFIG_ENABLE_OPT,CONFIG_CUT)
-	$(call KCONFIG_ENABLE_OPT,CONFIG_TR)
-endef
-
-Also, when you send a v2, could you please provide a changelog, and
-ideally reply to the review you got. Giulio did a review, you sent a
-v2 which took into account his first comment, but you totally ignored
-his second comment, without even replying (or mentioning in a
-changelog why it wasn't taken into account).
-
-Thanks a lot!
-
-Thomas
+Thomas Petazzoni
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
