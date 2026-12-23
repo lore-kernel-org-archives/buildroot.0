@@ -1,110 +1,115 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6245B606A31F
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8C1606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dH05GpBA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Ar/R/fWV
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=n7z2i4zE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OfAuhlt7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3E76A40AB5;
-	Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D99C5810D0;
+	Wed, 23 Dec 2026 20:34:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uadIvqfx3gRk; Wed, 23 Dec 2026 20:34:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5D5D540B44
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058092;
-	b=GqVoXkkDo2dhHsyEf3zBXnLaizftIJHwBg31g0DnZZ+F9f5QWd//GSCi9hyxIBPHYQRs
-	 c7oyt+IaiieVykuaKTrKchm5+EsrI52f3PRbrONJ94nmXr0uG3mWHTZe9Ze54n6Ru1Y0w
-	 b2jwyN5sFyKeGHI7KfEAIuXC8Wt8aKQ+Z2zfAF+SBdfMYCrHk5/v+aONOZhWiidUyga3a
-	 xh8L//EzBXutiCTiD0IgxXdjopwVWL++717klOYaoNpJc7ZDXhC3l12hiq1YPzHIw891j
-	 GJF+M8DBwqySIURC2s1s3nfyvxweQ5gkEenTc9G5CghxEVIEBnMdU2uNLchagWcP88w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WBU2jje3xTdm; Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C2BC880FA7
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058093;
+	b=TOnmwDZgHEZw05eMcs21SKj7XQDC3ynR7omuoYzM9+gc7VwMHaPPhNHJ0sWhfqdmE6sv
+	 /h969yGTesIVI9dZ1vtmmDANlSvMwS8USG5SXUALDYBmTgYx6jxYjUq31g0XiGISyaCGz
+	 T7KU+xYGJhh6Lg9eLtJLjMMJhEKM/9qwHJi0y+6MM4wr7/MHX1jfqNceY1DdmLlfoaIv6
+	 FN23HN82uohG6Qwu8wpJzmU7wzoYu7kGZOuGip4Otna8l98SsOIbMgNsIePugNUuzQkoH
+	 aMTRoBRZ4oWseiXESlmqKeO26wg6I4W/8pnchvf6BHloRGlJQ/vGNXit5CrCY2VJM9Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798058092;
+	c=relaxed/relaxed; t=1798058093;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=5gbi/5PMop09zgU3sTuwxVjkZ9OKrOb9//3pB6NfG44=;
-	b=NQ4n8ySyh4dADYqFtDgQ3UImADPKAnhbYDriqlQVD277gfQidQ6AukaTlQ9vbAKs4UYo
-	 V+rdKKsZzJ2loPUOq/zU/vXsewyVWuICVM9GLmWDJp6VFdpmvNfee/THGbErIbBUPbBZe
-	 u5jabtGyCiAiynXlAw2gW2gILHlVEu62p8vuFSxk6WxyKuerSEbL53vunMxGVrWMKOiSW
-	 alBmzy3DqFBTl1KKpBWIZcR82YFqLo+5nxaVi559C93mBm2lqnx5cryHXTL1fee9qideJ
-	 4amDMQoGy022Eomj7OuoXTfJKblhl+ZVYOubf8ZXmpJdzBAWeIwacaC9ZNqcC3uwmqQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=/NG8BkSacNa0J8osFxC+aGnKrNYsUSzD5ly8oaZ9WmA=;
+	b=qyS8ZnR13BWDjnUHk6vRIrVtZ75XT2+QXYUgYdqtEOPLRYTYPj80exJaUnh1UFIvkNza
+	 2fV5Mnq1BYdaLiaaSszImQvgglJVsJnRhUsf4e6NNLMUbGKLrOdPkcO2X6XFYbgrZDM+T
+	 bKBBjYfWRIPr9PeA9ZKFPXwycZP45tKIEaxTtUhWf4w60hPJDaA0klwmu7PAyJzdduwuc
+	 GEVA56MbZjgueL7UjvWdHK2P6IY9KblEabO0CHTCiGnEnRHlsw3IqpVG9Qe8MP5jkwUUd
+	 a92zVVxTKK0SCpv4zEiQ6qhiCcmjtOqskqLQIH4bcR27foLTqh4orwvuvIVYLbBslgg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OfAuhlt7;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798058092;
-	bh=5gbi/5PMop09zgU3sTuwxVjkZ9OKrOb9//3pB6NfG44=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=dH05GpBAPlb5ItS5Qil61zGHjBrDsRhXevLiedu/S3mAXnyD9dzAwPJkW6S9bTMl8
-	 /cpBBYTNoamMUdVGGGJXRv4Tn0Wpc4kg9d6IjQJQfyu6tobeRnrp9GogNhCp3FlboI
-	 jI7wBptZyNitizTWlAhML7NqlX90URfeSJfwmt10QfNi6IKb7WWfy4aAmult9ZIfg+
-	 cKj7so4KoA8P+AoFyz+Z2yCX9WWIqEuqczo/2NUhQXuJ0/8a3S5X2h2AIw1ExuToP1
-	 /Cr8Sw8rz7schyfpjwoMuz7PS1w7YQ42aTFi4Q6PB8ALixSdKib8MAAzRmywVC0TQI
-	 iksk0rDNsjupQ==
+	s=default; t=1798058093;
+	bh=/NG8BkSacNa0J8osFxC+aGnKrNYsUSzD5ly8oaZ9WmA=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=n7z2i4zET1UFWDoT/yEPHmwhxQVah3gEd+W5IabWkaJds4gXA8vsNXRdMach+hITR
+	 s+U7KyPQRLt0tBNQ0AR+0RmNBNOZmAR4zHWeA5llsmnTp/E3F7+oMYMxPzVIoFrQsa
+	 Ip9aTBZDTPg0mmW8bg1hXtUcVEE/O66bvfQ+yykjaM5olt5wCECfljZEenjfMU7th8
+	 C2AlcqivXAUcMc3q+dWDyi4v6mvoGsHh0NPxaJvjUvOYKDH1iP6uSvqV+chIqihv2n
+	 gDD9xw6+CuNoIcDYWZmqpy4VuroWy57EnoBrJsdXz0BHPGPeu33cUG5zWOFNMsHXOh
+	 MHrWoO4/81OKQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5D5D540B44;
-	Wed, 23 Dec 2026 20:34:52 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 28BA244E
+	by smtp1.osuosl.org (Postfix) with ESMTP id C2BC880FA7;
+	Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 45FA1345
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 12EFA403DE
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2ABCF80E86
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OuCdMZSVZDwT for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KrZbbBptPnCO for <buildroot@buildroot.org>;
  Wed, 23 Dec 2026 20:34:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org C5B89402F5
-Authentication-Results: smtp2.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 60E3880E0F
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=Ar/R/fWV
+ header.s=a1 header.b=OfAuhlt7
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C5B89402F5
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:44 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 60E3880E0F
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:45 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gT2oxpLaGkTaPgT2oxQe3J; Wed, 23 Dec 2026 21:34:42 +0100
+ id gT2oxpLaGkTaPgT2qxQe3c; Wed, 23 Dec 2026 21:34:44 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798058082; bh=CfFdJ4T17vrvkGx4CiflNGoHVQ9WJGZNr1ZqVkE/mAk=;
+ t=1798058084; bh=cHw1aQsdQELskUG6Xg6EHvH797WBF9Vip3Xg0d7hD6M=;
  h=From:To:Subject:Date:MIME-Version;
- b=Ar/R/fWVuaCCKRNyIPH3J9jOD9cqUTf9ZnKGHOeGGvZA1FNe5tGfoW6T7J3LCZC6r
- fJkC9LJo6kZ3lWNeBgZynJiHvXt52ISWSbmHgF0skt3BAF6hj3HO2XVLt7wB/EZY5V
- bHhHcd0gI7ll2SeIfFlH7RGr0KEEEpBLNRVQMcEU4eWiji1IuaeHf6kGVhXK9cYEIz
- KhXkdQdAJxLqcI7iUwWULVsGZ5SP9pTT65JY1cdA057fdhxBJ6v8SYVxFnCSu4w4Lu
- y5O65UWtYdEd63tvhahykMWhrCEBixH+SYmPVqi4Z8yfJDhtp1IeLr0aqA70iXahvd
- pmwelwtZPthkg==
+ b=OfAuhlt7VFpg6Uvxtin0/irbeR9V9/UBT1RmZ2J9T9lCccad6REcItbTG0TjRyK5D
+ FN2tOTyJ5z67iXK4dUOE4d21dp8wt5lysvA/+nX0xgGJwsOBLgbLHIc+6TkwBtKeJV
+ Ii9UA4n1M0bqWMzRIfEz8Zua0SkoCMSDCHZ2pHcK5t+tKdlp0+yTVBwZ4Q2zx/6j24
+ dk7rAl/+f6x/JXsBvQ97BatHLyoAgnD8hjXr7gxWkOhKHicN1c+HUnIgdOPbCdhzgZ
+ DN1lI2PhWzVqJ5Gzc7uIRFS1BUNvPMkr7xbKkYemJgLWqEGx/zaDRutMY6k7qCpwcI
+ mFBCEumc3dZ8A==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Fabrice Fontaine <fontaine.fabrice@gmail.com>,
- Thomas Perale <thomas.perale@mind.be>
-Date: Wed, 23 Dec 2026 21:34:36 +0100
-Message-ID: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
+Cc: Alexander Egorenkov <egorenar-dev@posteo.net>
+Date: Wed, 23 Dec 2026 21:34:40 +0100
+Message-ID: <75bcc3e0e82eb7f161d2513f73024f0ef8664a9c.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
+References: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfDNxIBIEuchzMwf+mF+pQyXJPtQP8sTO1he0ymKzZhl9O9qPsy3mwkiv+xjDkKSXRekv+Y7PpZXthcBdNtXLNdHy6cDDo99ply9u9kDhNoadZL/WbeYH
- aUNlzLXe6bLS94mllci+Vh5zSriIA6GrwyWpxMnY3ieFrK0rGx2NLmKe7kWBG6rbXaoMj4H8ZpMDeZJwkEDglcLKaG2BCkoouLJT03TiS0TSCjrRH48wtOMx
- JTzbL5yo1hg9E66Oaar1rhj/23SzN7/XpnlhSJD70toyfWgcK0oqo8zC7MLqkKt/
-Subject: [Buildroot] [PATCH 01/10] package/haproxy: fix build with -Og
+X-CMAE-Envelope: MS4xfINJgWX6ZGvi+TnU84WHm377vSV/drfJCBgDnZNuY7Z43dXkkp1W/1bZdthQAX1ZAj495XkswgycJndFWsK/QFS8drHir87sxOnKYSsQZPEDuJV1KHOa
+ 3dK5fykUWr0VgYhxPvENrkyi/iRMizTIaiebENcgkMUg3nrdW8v1eSV6NcLvbO623aAHVSfbdRTgfuncxb6IuXjUGthoY5eznWwy94WQS3GyA/KymYIftf0e
+ 9Ko2jGfEDjTvhUkB+Pvvv3x1/Qov15tyLyou3Ld1U28=
+Subject: [Buildroot] [PATCH 05/10] package/makedumpfile: fix build with musl
+ and zlib-ng
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,37 +129,72 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The jump from HAProxy 2.6 to 3.4 brought in a newer bundled xxHash.
-GCC cannot always inline XXH3_accumulate_scalar at -Og, which makes
-the always_inline attribute a build error.
+musl defines PAGESIZE in limits.h. With zlib-ng, zlib.h no longer
+includes limits.h before makedumpfile defines its own PAGESIZE()
+macro. The later include in makedumpfile.c overrides that macro,
+so the compiler tries to call an integer.
 
-Disable the inline hints for this optimization level only.
+Include limits.h first and undefine PAGESIZE before defining the
+macro for the dump page size.
 
 Fixes:
-https://autobuild.buildroot.org/results/f34ad6005acb57dcadb5cf8713768f3ae8532c2e
+https://autobuild.buildroot.org/results/df234d6c61e4a7c841a894455f06f90be39245f6
 
-Fixes: 05021d4075ee ("package/haproxy: bump version to 3.4.4")
+Fixes: 6a1c376492d6 ("package/makedumpfile: enable build with musl libc")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/haproxy/haproxy.mk | 5 +++++
- 1 file changed, 5 insertions(+)
+ ...03-avoid-PAGESIZE-conflict-with-musl.patch | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch
 
-diff --git a/package/haproxy/haproxy.mk b/package/haproxy/haproxy.mk
-index 417d862e03..8be6b0ee46 100644
---- a/package/haproxy/haproxy.mk
-+++ b/package/haproxy/haproxy.mk
-@@ -77,6 +77,11 @@ HAPROXY_MAKE_OPTS += ADDLIB="$(HAPROXY_LIBS)"
- 
- HAPROXY_CFLAGS = $(TARGET_CFLAGS)
- 
-+# GCC cannot always inline the bundled xxHash functions at -Og.
-+ifeq ($(BR2_OPTIMIZE_G),y)
-+HAPROXY_CFLAGS += -DXXH_NO_INLINE_HINTS
-+endif
+diff --git a/package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch b/package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch
+new file mode 100644
+index 0000000000..a050b63372
+--- /dev/null
++++ b/package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch
+@@ -0,0 +1,42 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Giulio Benetti <giulio.benetti@benettiengineering.com>
++Date: Wed, 23 Dec 2026 13:20:20 +0100
++Subject: [PATCH] makedumpfile: avoid PAGESIZE conflict with musl
 +
- ifeq ($(BR2_TOOLCHAIN_HAS_GCC_BUG_90620),y)
- HAPROXY_CFLAGS += -O0
- endif
++On musl, limits.h can define PAGESIZE as an integer constant. If
++makedumpfile.c includes limits.h after makedumpfile.h, PAGESIZE()
++then tries to call that constant as a function. Whether this happens
++depends on which headers zlib.h includes.
++
++Include limits.h first and discard the libc definition before defining
++PAGESIZE() for the kernel dump.
++
++Upstream: https://lists.infradead.org/pipermail/kexec/2026-December/042941.html
++Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
++---
++ makedumpfile.h | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/makedumpfile.h b/makedumpfile.h
++index 9cf59a8..29bd66f 100644
++--- a/makedumpfile.h
+++++ b/makedumpfile.h
++@@ -16,6 +16,7 @@
++ #ifndef _MAKEDUMPFILE_H
++ #define _MAKEDUMPFILE_H
++ 
+++#include <limits.h>
++ #include <stdio.h>
++ #include <stdlib.h>
++ #include <fcntl.h>
++@@ -169,6 +170,7 @@ test_bit(int nr, unsigned long addr)
++ #define PTOB(X)			(((unsigned long long)(X)) << PAGESHIFT())
++ #define BTOP(X)			(((unsigned long long)(X)) >> PAGESHIFT())
++ 
+++#undef PAGESIZE
++ #define PAGESIZE()		(info->page_size)
++ #define PAGESHIFT()		(info->page_shift)
++ #define PAGEOFFSET(X)		(((unsigned long long)(X)) & (PAGESIZE() - 1))
++-- 
++2.47.3
++
 -- 
 2.47.3
 
