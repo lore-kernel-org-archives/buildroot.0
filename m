@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B80606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8A5606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ST2MjTow;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ax7bSrAK
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=seyfXqpd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=blUuPGrF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B3B74810CF;
-	Wed, 23 Dec 2026 20:35:01 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2D72D60AB0;
+	Wed, 23 Dec 2026 20:35:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cc5DPNebi9iV; Wed, 23 Dec 2026 20:35:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org D25A5810B7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058100;
-	b=d2n/S/I7Xgi25rMBv+uIR8uNvdXmUCcBu6w2vTZfb35WE0YDFHA4CqKhHsTpZn3T4Z/v
-	 XYQRmzkZ72Y4FyCBrkTb0xQx1C1xIOq56f2mAJif1eVMadijlg28XwqdSsD5kyahyx0yW
-	 bVwdGSTHjDGN0uqBggidfM99Lm3Rfl4cqS/xhV1jFWEhaydd8b8PoBEywu+X83kxwMVPC
-	 mGoh70yjtv8TO9ZSGv7vmuwehOKIZ0j7/fYu47T1WaK8N1Al4yujkmK3dikEyjAyXS770
-	 tT5t5AoMahKmZ4J/lY6TTfGJv3OlNrjrwdHtgbfvlOrtXbfEtdNNGaPs2zN25p/aEkA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h0BC07wvmdLf; Wed, 23 Dec 2026 20:35:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 435A460AD6
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058103;
+	b=oVTcSFnUutdXYicGVCdhc81SHt68l1ZK+U0tO1JDh7iUn2DHcjtSwiWMdkofgXspRn5d
+	 pCYSXbYUa6lBMcCA3GSp73GSN8hdLEBDbKx/yA8Uv0XzTyWEWFPnJu0C+IeGJfAzOm0U3
+	 OdIwdStdiAyFZeiWrYO2zexMtVlwEP1IMJWM0594jvB55VIWArzVjHYNoLGJw93MQw0gZ
+	 ecDb1sazGy1r8/WKBohg8FssqBpJMylpd1ewV+Zh+zEmiKPlnMu2xtmff1fZvV6awXr+j
+	 KiCypxV4TLtNd6glaAQdNIufaCquJSA4Z8bVbEdm3mN4MZqOFxPTzBNLE1sTKy8lCzA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798058100;
+	c=relaxed/relaxed; t=1798058103;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=p/ICt0oPkiYG5NOFSGtMbWl5n901EBj2Pi6tWLJg6yY=;
-	b=ATqZld+UXVwDjZwG0INZ4bvfS/vZfIuCfVcjtTSgeGbC6NGk1a6g3LCCAN6JoknRJmsL
-	 JAGllURzTF5sStFyNNTLPtztqBMXf0kM8a+2lqztNBG/Xbw0YMnWG/DBJimEk/o9o7jgk
-	 CKf7LTB1cnrhmUDetjlDiUXOgnNH2jMet8P4USrQU4tyUPKEvozHiAaggkKJc/I2F47bJ
-	 aeSU8c7xWwrGVnyylySc4YzzNVoU+TlrZV2/51qUuXxS+e91o6l0Ts8wb1YBX+2Wf4Ip3
-	 mO1YeLq7cO933I4V39N7F1ItPnreAe91lIRRjnrciv2I7sds0FbRrh2MfH8PaMsJC0A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=qPA7eVXjiN58CGCN/MFEVdBuxuwCNe7N9hEzcPzUnL0=;
+	b=hQcKHrXl28xbD0EDYC3ethUvyQfCIsBE9hKpdjramPGtp6ubJTVc1HV37sUp/ITac8Nq
+	 RyPDOZKne2CA3D6ps2IetdywmFxWUuQdMbC0sqerOy/hb67ArZ+hR6EST4uhLqjz7PZJF
+	 igwJjQxEjEt6kPupH7X2FjR+HDYrG5WWPaG6frkrNLergBynhIx9XE6tTqjqRx4rOyWGN
+	 UmPn/E7UigXX+YcDKs7DtUKgv9F+AH8LHD+LrEFdInLVx6Jr+ydudMfvAhVGjABHQOt3E
+	 d75LaOF8WVoA/544pAOp8sfB8yZJrBMjGr+GRxLXxhd9SSRJy7TQHT1B1+j3hpJbXTw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798058100;
-	bh=p/ICt0oPkiYG5NOFSGtMbWl5n901EBj2Pi6tWLJg6yY=;
+	s=default; t=1798058103;
+	bh=qPA7eVXjiN58CGCN/MFEVdBuxuwCNe7N9hEzcPzUnL0=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ST2MjTowSJ/WpR16hRityof+lW87yOEudYxjhlZyKCQwNqwnaPBng0oHgojoryC+A
-	 Mn0ZlHAMo4uQUib1Nfs/1XZfS0hwywdFRA9pLNu/GItA6S8P4h2QykLUGAP8SUmHYE
-	 Jhb9UfbvpH+IwPxykWPjMedE4qmM2FQS25mzT3AI0CuH00PUZGU+TwoaIECtIh1X/8
-	 lkoi6zHN0dHYKgBcv48GGLs0VGMj+H3KfRtICd5ssXRFmFszp3P25WKXaFIiIi6nbq
-	 VBDsNJ180VeY2Q3FzLyrS1QgJdg1mr9eFo53ZTCxtV2d3/SmGNwkxBovaFe8Q4UZ3e
-	 BAVFgMc03wxqg==
+	b=seyfXqpdwT7tuBfeerbaFKj1VdwgoKGAhm4M009bd/YEZwsSFRsaAE7mku+0X+spB
+	 zGlQkaB8RLkxt4WD7r+wyLlpYhPhO+7+Q8cFDFVeZsRQCGjjnBrdJ7GmgHhHGzaWmx
+	 Q8y5T+vuwNvhkVX85oLD1DNvRn2MDyAs1kqxvfM7lY7he27jTZUMYOqp8O1Rb0ER64
+	 9q5fPmFLghwY/9WYiVY4EoP3zmkcYLsVpACLpXU0GfkuIii0n3JX4/+RmhgkBbbVAW
+	 ypErQadMlD8tOTRiYK11pxVfiYwT6g1v3nzP3a02Gh3qXdniKXPYSP1Dm/YyIlIGRZ
+	 4B9uOGy+1vCuA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D25A5810B7;
-	Wed, 23 Dec 2026 20:35:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 435A460AD6;
+	Wed, 23 Dec 2026 20:35:03 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 9AC58389
+ by lists1.osuosl.org (Postfix) with ESMTP id B6F253F9
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 96A72403D9
+ by smtp2.osuosl.org (Postfix) with ESMTP id B028540149
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UGrCetJYlSr1 for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 20:34:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 6908840149
+ id bEw8fgvhGl4e for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 20:34:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org A7D74402F5
 Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
@@ -77,34 +77,35 @@ Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=ax7bSrAK
+ header.a=rsa-sha256 header.s=a1 header.b=blUuPGrF
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 6908840149
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A7D74402F5
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:57 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gT32xpLe6kTaPgT32xQe4x; Wed, 23 Dec 2026 21:34:56 +0100
+ id gT32xpLe6kTaPgT33xQe4z; Wed, 23 Dec 2026 21:34:57 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798058096; bh=Yb0MPjlkEJ35gBmappccdrtWvOGyoo8e1Wr8hBFnv84=;
+ t=1798058097; bh=Fx50vDBdjRXr1OOf8/5FaDZnscjBii9XjxEFkmjkRAU=;
  h=From:To:Subject:Date:MIME-Version;
- b=ax7bSrAKMBcepc7B+idLHskjviVl+K29mbi3FUKrOaohFznDkCGN2QNQ4V/3fcs7+
- 6IbKltZO2ghWYD3JHn5iJDshCl83ehY+Fd1+8K7Na3Z7e6eQVJTHEd8dWJgD/eEvdc
- cZy2APjcwbltS3AfF2E0mi5ytsqf8PHdzHvc7LJlPxIuSJEhYSAJ3Moelaq8SCcLtN
- T5dDE7htpdg8WsVYVJb6PfiPPO7hXTk+CsdZKLmtAbcz0EVzZY85kR/diOq7oj4iyW
- fhfpJwz+4N17uuRAedxpSL8ZlfLjBk5SwkQMUyFsOSw0/hO0Mcv+C+Y+I1kzjKIdfu
- MvgPJrY5fuONg==
+ b=blUuPGrFc9IWzyjJfdTIM0NC+riy5yFlM2DA/cd3OBV6xnURVpCcCTUJFpozvs8Yh
+ PmL1mVklX3oDP8tQkW4vnCCqQiGFJWQ+mf+OBzQiIzCUZuuPGitPHYyqL96/qI/K4e
+ Pqg1FL/gd3ui9D0wIyQ0/CdEFM/2LMwdvhgCL6c3tqV6d1VfQ9fg3QOkAzhmDPmOB8
+ JyiEZwD2bzgW4oC7f81S6LO9pYygIltxkyt9H2/PJiBACGPxDWLM+BLvYLGJlZL3uZ
+ DTTNNE2SywdcW7LevKzKbfCNRdzCQ820iYTGqKZODnFWYYOzz9Cz6wt/Id9erhZ9Ou
+ kTmKlV23poM3Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Wed, 23 Dec 2026 21:34:51 +0100
-Message-ID: <e9b9c4073afdefcb15367c159db2308951b716ec.1798058051.git.giulio.benetti@benettiengineering.com>
+Date: Wed, 23 Dec 2026 21:34:52 +0100
+Message-ID: <6d24faaf66402ba9963ba190eede455f72697091.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 References: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfHL8OxnZ3f1SWbCx7M99LkKwX8Vkb66gsixAASrraCknlclXJFVLLSo5M1LRPG2EjA/10MLEcV4TfXzyC/3HGKN5fn8l4cvgdeRI3XTfzrXw92um06Fa
- 7k18M/+9LTMB0t8+GmCLf0znJd9KetFG6el4AzO9UH1vMdJ9i5SxbfNuLtnFIpBgT61+O8Tt7/VvOfhbf9X5OPK2X0W3njiti+qYAyNdN9T0i87IALksLRLf
-Subject: [Buildroot] [PATCH 07/10] package/tekui: fix build with Lua 5.5
+X-CMAE-Envelope: MS4xfNgC4nLmwVy3MD/ymaohU8Qly9E8h93pr4wpUI0AH5DyW/RL4EkUUtMe5JJM5TDxP5iAG/CgPUsQOilF45KDOiAmXTF+WoNOKqVZn9yWldY/A5SqSD/2
+ znjwAqnBbi5h3TeuaCVUxxQsTHZBW0p0oaL2YMzQkF6gO6ZPRjSfm1LA3wsMH4Mh8EUInDN0mC9gJCpl3PFUu7k1PY5JG0ZUZJ1X4Qc3ojbex9CuAj7UPOE4
+Subject: [Buildroot] [PATCH 08/10] package/libks: require libopenssl for TLS
+ support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,60 +125,33 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Lua 5.5 requires a third argument to lua_newstate(). Pass a seed from
-luaL_makeseed() when creating the interpreter and keep the two-argument
-call for earlier versions of Lua.
+The TLS code added between 2.0.5 and 2.0.11 calls SSL_has_pending(),
+which LibreSSL does not provide. Require libopenssl and simplify the
+selection of its engine support.
 
 Fixes:
-https://autobuild.buildroot.org/results/2b31b95df8772166cee408b507fbefe4e88c426a
+https://autobuild.buildroot.org/results/50cf4df5e2022b58c165d60aae66bc3d88682ca7
 
-Fixes: 9c8883c6a8b8 ("package/lua: add Lua 5.5")
+Fixes: 69dbd64802e5 ("package/libks: bump version to 2.0.11")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- .../tekui/0001-exec_lua-support-Lua-5.5.patch | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 package/tekui/0001-exec_lua-support-Lua-5.5.patch
+ package/libks/Config.in | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/package/tekui/0001-exec_lua-support-Lua-5.5.patch b/package/tekui/0001-exec_lua-support-Lua-5.5.patch
-new file mode 100644
-index 0000000000..0a1bd7c9a4
---- /dev/null
-+++ b/package/tekui/0001-exec_lua-support-Lua-5.5.patch
-@@ -0,0 +1,34 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Wed, 23 Dec 2026 13:12:44 +0100
-+Subject: [PATCH] exec_lua: support Lua 5.5
-+
-+Lua 5.5 adds a hash seed argument to lua_newstate(). Generate a seed
-+with luaL_makeseed(), as luaL_newstate() does, while keeping the
-+custom allocator.
-+
-+Upstream: Sent to the author by email on 2026-12-23, Message-ID <20261223203114.3772063-1-giulio.benetti@benettiengineering.com>
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ tek/lib/exec_lua.c | 4 ++++
-+ 1 file changed, 4 insertions(+)
-+
-+diff --git a/tek/lib/exec_lua.c b/tek/lib/exec_lua.c
-+index 666c808..5444b48 100644
-+--- a/tek/lib/exec_lua.c
-++++ b/tek/lib/exec_lua.c
-+@@ -803,7 +803,11 @@ static int tek_lib_exec_run(lua_State *L)
-+ 	ctx->args = tek_lib_exec_getargs(L, TExecBase, 2, ctx->numargs++, 1);
-+ 	lua_pop(L, 1);
-+ 	
-++#if LUA_VERSION_NUM >= 505
-++	ctx->L = lua_newstate(tek_lib_exec_allocf, TExecBase, luaL_makeseed(NULL));
-++#else
-+ 	ctx->L = lua_newstate(tek_lib_exec_allocf, TExecBase);
-++#endif
-+ 	if (ctx->L == TNULL)
-+ 	{
-+ 		tek_lib_exec_freeargs(TExecBase, ctx->args, ctx->numargs);
-+-- 
-+2.47.3
-+
+diff --git a/package/libks/Config.in b/package/libks/Config.in
+index 17a008d7a0..f62638c48f 100644
+--- a/package/libks/Config.in
++++ b/package/libks/Config.in
+@@ -4,7 +4,8 @@ config BR2_PACKAGE_LIBKS
+ 	depends on !BR2_STATIC_LIBS # dlfcn.h
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # pthread_setname_np()
+ 	select BR2_PACKAGE_OPENSSL
+-	select BR2_PACKAGE_LIBOPENSSL_ENGINES if BR2_PACKAGE_LIBOPENSSL
++	select BR2_PACKAGE_OPENSSL_FORCE_LIBOPENSSL # SSL_has_pending()
++	select BR2_PACKAGE_LIBOPENSSL_ENGINES
+ 	select BR2_PACKAGE_UTIL_LINUX
+ 	select BR2_PACKAGE_UTIL_LINUX_LIBUUID
+ 	help
 -- 
 2.47.3
 
