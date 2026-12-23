@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33AB606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 08:56:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682DC606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 08:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YXLFvlJ9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=kOKjxOfg
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WUyekadl;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=PQ5EXsxP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7F37240B6C;
-	Wed, 23 Dec 2026 08:56:26 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4086C40B5D;
+	Wed, 23 Dec 2026 08:56:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YYFjlRZ6Qz32; Wed, 23 Dec 2026 08:56:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ABB3A40B6E
+ id gs_-xg1aYzDs; Wed, 23 Dec 2026 08:56:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3721240B33
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798016185;
-	b=Y2EOn8SEUPpWTlQsrxNOJzTzbpZXvUe72f+1CSQVvBpYFNsrj+Ztd8tWAxT1iydmysKe
-	 LJ/lG4cYdEmWpOpid3z1d5AjSzpt00AVsqioFoKVLXutjhtED0kB+7AubpPu3O3DmEn6o
-	 4WkFU0V01f0/n6GQRfbcpsPQ8dITsZP9IOsPJwHwSPF5IllzXuLhBS/8X7a0+Nkf+5niR
-	 Z7kYYLyebn411Q8VhrryKWnFaruNwSaPqaHFrNieulGMgP8jJZR1nJN0Ffmp8CCKhqe9s
-	 nVl26wihlynPB01WNTOejMCWtUnwwWZcqaoQhNJCuFDkagFpAvstj5SEx6TelNT1FVA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798016202;
+	b=LFivCg39+3XU69wyBoyRGsxfL3X6klNqSSWpuO9LdPBIrdrhMaoM/Lh1Y22TKjVv9wAL
+	 ZSBiDpZQvBGyCR/QjAMTXBcTEJfCfBatB6iwFxqKbNcjSase4IAg3IOVngA5Cd0oOltkL
+	 s6pO7jESK7QYIKQjGMOaHrLNaQO870JfFQZCR6XML7x9UCqL+Jk81+gdleapmAyPloPgC
+	 8qFUSGx24jLaPGar1kn2v9+FD26KtnLEeZSDHsf6DOHpwl08wNXg0+UP2szMH3Y0w85CH
+	 O+5AFi8upGA8REv3UFHc7EsB6ioKnBEioEGj+DYNy2NhZfRZqYxZ6txTVhtMzW3ZalA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798016185;
+	c=relaxed/relaxed; t=1798016202;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,85 +32,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=fVZHUIfcMTQv5CEQV3h2iOaikMavGmtUlIpOLtG9V6c=;
-	b=j8O9XKM6fee4v/LBli6TBMXeXsBHR2RiIYz/n1kwJj2G4VK+fDOAhJTs1HlGQqhULStZ
-	 R8m2X/Tdp03M/ahxzOWc4A94rUyxA4sPtQJJZyOgLF+Dq7mX/T3o1nQxxiGx6yTXiwgPl
-	 pkql1+a1zJmT1uOoSFMWfra76QUJw3Hz39KPBBdQi5rV2VGK/JFZMnbQkODQYLkwIegl0
-	 YM3ECdrhEaqIrTqfi1gpQFW6nQurGX2nk0RJEpJtzXbCqtdGJ+mB6mEoekC9SnJ3Si1pc
-	 PpgZpofNguYz2HpkRLT+m92IOytLmMGyswzGMnyegOL6c70D/Hg+CoUXhb3ElW/Lqdg==
+	bh=h5cegBhvzjD+wukA4zc6GEPsaathFaFtCt1Bn2SnrBQ=;
+	b=ma+embrVAwPl6ontD4pliWz2wwOAnlqlw86lbCpA7iI119UruGm78tF1aJTMXlZedr0J
+	 3XxWyGMxUAEFbbJ5yK5MrW2ZQrcMttxUsC4QLLV45TW4xFQIL5uKE1WL4MdKyfAoEiefL
+	 752BwwtXdOwRJ38GzkEs6OOjh8+OR5GqW7r3ivM07w72MCtCnP4n4g0it9uYDiqO/hQVU
+	 Wljx+VAGe/yC+q+f/vKe3wB1qUUDaum6Uwm3xLQpbcxkhW+zwDVEQUhwb0axD0+Uly3Cw
+	 sG11LElikRUuwzCpk7CsnK2+gKFaSfzUN+yviWBxVCQkBbJQQLUaQ3ta846WWPoQGeQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=kOKjxOfg;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798016185;
-	bh=fVZHUIfcMTQv5CEQV3h2iOaikMavGmtUlIpOLtG9V6c=;
+	s=default; t=1798016202;
+	bh=h5cegBhvzjD+wukA4zc6GEPsaathFaFtCt1Bn2SnrBQ=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=YXLFvlJ9D34KguqfDCSGFSy1BP0a7D4s8LLTRBUceZTQMWO9i7xhf8mbDBcyOvFIX
-	 5+dhn1pcP6ChVLgMsLoOaEo85MLTuexAvalJ6f/PiQLwL/Q2zFyWrotufuayNxJD1K
-	 HcWWpbjMckJ/vzrtdYKZyAqOfWSQRxoJFb1c5A+clcTyC4YLtt8NIDQv6AviI3qI7M
-	 WKjRxrn8Ft5U9VjNc/48dK4QbhwgLJc7NyOyU4P68whtbKB6336PK29sFSN7SRfKMz
-	 ZyPoM/h9mK8/sU2wgpgIiNMRVhH8tedecTsJHAktuJQDWsgoj+ynLFheDOq32xWT7+
-	 O+HPbu9QVS+0g==
+	b=WUyekadl2Y2lTQ+XFTEPlkaU1Ll5EnOko5QMOqXjAdHyWcYVwb+S50KnL6+2c/ilX
+	 L4j9YTI0FeJ+WKnfdv6//BNlATCGBoX+nuEySM7g5+gdpHbJGPxcH3UA8JErtC66UG
+	 Pn60BCeJ/5u/tVPh0VSP4OKlHh/SiGmIIu7BmdAlhvCerm0Dd0TDQmfWS/sYBJuAJd
+	 YMUSKd0cmRm9XG7afvYkzPrGEIMOfJ2j1JYl23YwZ1dfHj8uTAphGtFJhBnjKbSdwd
+	 Fm80zDgRMqPYLWgbR2ek63NnMBoIBb7//tgz/OG4HaeHHGof1ga9ORc2Z5aQ2vOzVI
+	 OKeYzaxNqQ7rw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id ABB3A40B6E;
-	Wed, 23 Dec 2026 08:56:25 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C987E2F5
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 08:56:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3721240B33;
+	Wed, 23 Dec 2026 08:56:42 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 71E0C2F5
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 08:56:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B04D24062D
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 08:56:20 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 57DC380A54
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 08:56:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O-eJblRBZvYF for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 08:56:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C78F540B1B
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id yOHimHKNqLuY for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 08:56:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 842C0809E7
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.116;
  helo=smtpcmd11116.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=kOKjxOfg
+ header.a=rsa-sha256 header.s=a1 header.b=PQ5EXsxP
 Received: from smtpcmd11116.aruba.it (smtpcmd11116.aruba.it [62.149.156.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id C78F540B1B
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 08:56:19 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 842C0809E7
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 08:56:40 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gI8xx4XL96VShgI8xxh8fB; Wed, 23 Dec 2026 09:56:19 +0100
+ id gI9Hx4XbF6VShgI9Ixh8s7; Wed, 23 Dec 2026 09:56:40 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798016179; bh=tQJWN+qRDsdLATVt+fHDbs+lPy4bk5f+2C+eZxOSUsY=;
+ t=1798016200; bh=8Xa6ATcwaDPbEv4X6hAT1cAltMY9VUC5EYa9ckWyVrY=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=kOKjxOfgRbYZS993/Ci3u8g5S6PNLFa2moACYqlEInMGhtj8+Wgqw4ZR8XgglfqqD
- 1+rD/tKieMQBCysEd2MTRMSoNseRlax6EAts1SHx/3DpXVn7fJc9yKyvmit1FBobiQ
- A/QJT7MdSl5Ypz/F1NooAino9xLCSNfC2XbIfiYUoNnLw7C0NsklTd0dYb/fbC9+K1
- CRwcIZRA/g+ooNeUy1rzaCucAnFDAGvTU0cn3x7vnVEb2T2wG88nhAhZUQqrptW8Qv
- GO7aDM/VLQ69pDWXTWvviSIyCY3AfF+HfE/AHNTTNoo6j3FuYdLfU0ea3cCGJK7bsj
- UBs6Ws0W1V1Dw==
+ b=PQ5EXsxPRjlEevHLvfUVUx8qeS3hVjxwt6CnWCbhBBqnpmilAplbua4eheMQOrGER
+ QWKP+fWBCwy4Jcw2ngkDm5N/0h3IZqhnMoqS0HU6wifVyNc92eEvYlh7KUo5R+BT6y
+ pEEtepJ8ZNCqgYt+Ako9SytvR6SmhQzIqit1Uef0EqeY9sLXsqWB8b7fc38lwL/W48
+ MOk+vzFKV9yn+ns8oLrhO3cG/S4tTnKSX93g1dyvtnjcbWakrF1rfOfnNuwkwa8NXc
+ Bmwqfp9SM61twhHC+CIqs5/0kViQ72dzFID9lBbqk9JUhhW5IU1OLQtjdufR+P7uG7
+ JrF2pEhbhslVg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: jeanmichel.hautbois@yoseli.org
+To: francois.perrad@gadz.org
 Cc: buildroot@buildroot.org
-Date: Wed, 23 Dec 2026 09:56:18 +0100
-Message-ID: <179801602306.3730859.5740303245051493090@benettiengineering.com>
+Date: Wed, 23 Dec 2026 09:56:39 +0100
+Message-ID: <179801602318.3730859.16652624675511872565@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260607130219.1350128-9-jeanmichel.hautbois@yoseli.org>
-References: <20260424132326.825570-1-jeanmichel.hautbois@yoseli.org>
- <20260607130219.1350128-9-jeanmichel.hautbois@yoseli.org>
+In-Reply-To: <20260612082022.268330-1-francois.perrad@gadz.org>
+References: <20260612082022.268330-1-francois.perrad@gadz.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfDzwVsrNOxBYj/wKYuMPX4I3B4Gfl+Fk2buqWy6U/zckD1aTyPXbmVheNhD8Wjg2mnMLqlw0tiiE1p5Su4l//PpFBFF+TVacxqu7n/OuTBXXX+ycE97f
- jSQTe+tybU/o3t+dEvTPXpP4zNSGHWw/oZzzH5E2EYH0D8+dqUvqnS27I2Yo7X9mldJSgEbLihl7ZPWaSn7alFFvsy5/2951qE1ZSqTrvf2tMTHEhMbKoGt8
- duY7XPQZeeqpqHjbvPlBxPUJ+UzlHgbEBnB71cGJO8U=
-Subject: Re: [Buildroot] [PATCH v2 8/8] package/libglib2: add m68k ColdFire
- support
+X-CMAE-Envelope: MS4xfJ+rVxWWjlQR4rjj7iOo9OdpS9XG4piMG/ECA1z4UfGRsUVvOtQMG9JYyeBIwIQ959ODrgYxwJ5QdvxkhE5KqwiAjJkOdyNOdo9qSR8s6Iz7Cz3dWwiR
+ HHVAkdl5EVI67zWsszK/Hh1cKjP1HxHNNKS+RY/MKZJtduzDUyiFXKHxrwuNy4dVvcoP9HiWfLDk+XJlu6ttsJMrrvdOUZds1rS1WozznMwLmvqjx2floBcC
+ pgCTSXtKoy/iWhBrNltDax3jV42ne5ZmacQT5ws0/Qc=
+Subject: Re: [Buildroot] [PATCH] package/lsb-release-minimal: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -130,23 +126,22 @@ X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jean-Michel,
+Hi Francois,
 
-> +LIBGLIB2_CFLAGS += -mxgot
-> +LIBGLIB2_LDFLAGS += -static-libstdc++ -static-libgcc
+> +define LSB_RELEASE_MINIMAL_INSTALL_TARGET_CMDS
+> +	$(INSTALL) -m 0755 $(@D)/lsb_release \
+> +		$(TARGET_DIR)/usr/bin/lsb_release
 
-I checked printvars for 5208, 54418 and 68040. Both ColdFire
-configurations get -mxgot and the two static runtime flags. The 68040
-gets neither change. I also verified that the cross compiler accepts
--mxgot for both ColdFire CPUs.
+This built and installed on x86-64 musl. I then ran the installed shell
+script with a minimal PATH providing cat, cut and tr but no getopt.
+lsb_release -a exited with status 2 at line 33. It uses getopt with long
+options. Could you document the runtime requirements and ensure the
+needed applets are enabled for a custom BusyBox configuration?
 
-> First, libgio's GOT exceeds the default 16-bit GOT entry limit (8192
-> entries: its .got holds ~12800 entries), so the 16-bit R_68K_GOT16O
-> relocation overflows. Add -mxgot to use 32-bit GOT offsets.
+> +LSB_RELEASE_MINIMAL_SOURCE = v$(LSB_RELEASE_MINIMAL_VERSION).tar.gz
 
-Could you split the GOT fix from the C++ link workaround? They address
-different failures, and the second one would be easier to revisit
-alongside the GMP and GDB changes. I have not linked libgio on 54418.
+Could you also use a package-specific archive name to avoid a generic
+v12.1.tar.gz on a shared source mirror?
 
 Best regards
 Giulio
