@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C837E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D162D606A333
 	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gta5pRhq;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=MwAjGVpZ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=oc5249fo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=mTJ1yy+j
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4B95D60B4B;
+	by smtp4.osuosl.org (Postfix) with ESMTP id AEEDC40357;
 	Wed, 23 Dec 2026 11:10:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id b2ZB28l9UIcE; Wed, 23 Dec 2026 11:10:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EF10660B1B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024255;
-	b=dHMGuJA/JopFwTR0JjFS3WK5h/0pTvQW0J1raRPnBSQL/VJdx5qKmmyPYo42yJyPC5iB
-	 YWpcaAU7FcO8W+UOHcMdgerISie35l5hBITrM8H57RLk2VyVVcD3i2bNu1/tPVgg2DBaM
-	 8tM2BRN7mDvEECwnZFaaQeOBDzmiE8Fhxsg3Wwc+82jDyjB31lmh/DPwlDzYuVs/yXubd
-	 gHzx7/debRfbvSj2IS+mb9UVQzyXE2hDlZA6OLwAoKSuWPhIwWOk0CItwN6TWSaRJBI40
-	 oZyWDrV14igBIWoKASRtwEwTK6+iZvE8l3rgGVNCMc+tThMZdFIZvAEgZavkuwYQppA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ILuuZzhIQb5x; Wed, 23 Dec 2026 11:10:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C7A0540B3C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024256;
+	b=qGA5Ie4tdNfCrRoNQiizPRPAxWaRKLCRvORImX+WpTWb1cRMakGppKJv/aTrOGtKC65u
+	 yRFCYyJT9ICLDUUIOUsQ0WOS5G5sQRMVYhproPREYpDP3SE540wm5z2gp2+ozMtXaU7F+
+	 sD2eY4bSxLTIKIXL+nZPkaLfmZAGZUjJ6P8cr6spg1PvSBJvm+ytLO9isNBMkT1Gc9IHU
+	 Y2Z9dnI8dZO3J7gKXhJQCsyrbBB6Us9uU6C6VTZdAjFiKgGxbIT1iQWsd6Xx24Xe6C0My
+	 1sGOjGsDWCbZw9xLrJYLz2ZnoTjofU2GsIAHeE5FG2WOWyHqfIowII/xcwnJek0a7vw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024255;
+	c=relaxed/relaxed; t=1798024256;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,84 +32,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=uCRSa1NU82S/vS/yIGj35F/gjVBPsIZLIh1tOYvJp3o=;
-	b=JApR02HM7HVRC8qJ27QbiWuRzGa6F8IWnNJjCfG7i6UsyXUJFICPuLV1k1UAhVUrTEuZ
-	 6GVfXOdzl1B2wPd5eFEWmMLstoLEjZPuIYRHbnmK3L/Jv4hWakoTnSXYRI+K7UH7z9TNp
-	 ls3iurR/NYHesXOTFdxycjVeXjSZ+6xMw1qgiepwmOJmPvRDkGT0CftmUs8vKmfnjfcCx
-	 hD/1ULNaMnjQ4VGjxV3Q+8vTRpeHpPyNeMXvbC/xTwjuiphVQ34xSM1yvbNJC4H3iO8HD
-	 1gzOJ+PnUMMZJedp2Tz7hMUYuda0s3pvqGSTVG7rhQCzKT1UYcxrK6HF6g+ogDV25ng==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=M9LU1uz/K4olGpqNCFTdCvZztTZ/flAedpadeErHoO0=;
+	b=FpFCu/HaLfRr+P2NMpFTSglZa7B3YGNfY+2sZOudcoT+RWVuhL1SJTTqvT76VBVhcCyt
+	 tvwqsFON0JdmpAf3ku3dCWjBaQ1PYCqEhiHbNVjK8YJOXTutfX0PKSi/9nV4jji3dHG+q
+	 m6DvZ6nXDWibNGfjmmrbqTZtlXibwxRlS3CVeV17l6d7gKZdC8Ps3prjgJwwb9rjC7eV3
+	 PTzNxdC0Mna60H4KcsxB4h2HHH8MCK0Oy7x93AWE0PCqppQHfB/jfWZC+t39n3Lw07LIW
+	 XBMlOWuxeg7WdpJmpNNuwT7yLjz2IxO654zSwkxZ7fxU8R5xJS6wAbp3PcpDLWa/NZA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=mTJ1yy+j;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798024255;
-	bh=uCRSa1NU82S/vS/yIGj35F/gjVBPsIZLIh1tOYvJp3o=;
+	s=default; t=1798024256;
+	bh=M9LU1uz/K4olGpqNCFTdCvZztTZ/flAedpadeErHoO0=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gta5pRhq46ha2Pa3Uc+G37gwkb+c1wo58qjT99XxIwP8d4yJEpY0YUksiylHmeypA
-	 YzNP/JnFT9fhyt3mtylsqVv4WGePX40nItPuLLmxfEo9yqM3zPFPkBHQGlblqQLREA
-	 C5IBxMHqrH33fa65IOpoE6c6rZjelChKgLFQXNSwBdLHsgXnVkM8S1BeOi/AabKwqG
-	 ne4paQmP8pn62A4ZQcDGwCjXn3i8haAIuDAbsy2uIIuZxScbtC8eG4iVXF4mF9MCYm
-	 svqTJlhhpmpePhcFWBD7/1fM4YhmhB9Oeq4Fc5mQd6jnJ5a5yXZ8A+X3+lYDKKheyH
-	 LaavVjCkAxyMQ==
+	b=oc5249foP6+YhkN7pIqFiFbw5XJIsrPknCHybs8ENaviI6BMrM8GUhffbXvrr2ToA
+	 YQqIOIz4Q0cCULi8l/TxMVi+5H6xDwvrNtJhkcgORYyVloh8kc4+Gs+xguN4rxRdKH
+	 SGTBO3oMAHG6W2Gly0HLWxxdid1rwpXHKufD1v1Ww7+S+YQDKcbkpVvMMhUQ54fiNK
+	 tmK60P/p/u23Tyw55LhfZ8B8PGKMnlv2Wp2iPBzXqkiMgekkKSTb5lgbJkFe/ywAXN
+	 SonNM+awxlGCZlFxF7t6JOn/1l4A0j7MuMQ7ebKrOB0wo/qeEZqJ2jx/dDSxaK45e/
+	 e3pJpuig5cq8w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EF10660B1B;
-	Wed, 23 Dec 2026 11:10:54 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1E4EA75
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:10:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C7A0540B3C;
+	Wed, 23 Dec 2026 11:10:56 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6E0DF2A8
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:10:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 0FC4F401B9
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:10:50 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 4D61840B2E
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:10:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XOxd2wHy-y9E for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 11:10:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 36FE040120
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=62.149.156.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.131;
- helo=smtpcmd12131.aruba.it;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KLpQtaF_MQqC for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 11:10:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ADEC640357
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.116
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.116;
+ helo=smtpcmd11116.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=MwAjGVpZ
-Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 36FE040120
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:10:48 +0000 (UTC)
+ header.a=rsa-sha256 header.s=a1 header.b=mTJ1yy+j
+Received: from smtpcmd11116.aruba.it (smtpcmd11116.aruba.it [62.149.156.116])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id ADEC640357
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:10:49 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gKF6xTVoeV5J9gKF6xEaBo; Wed, 23 Dec 2026 12:10:48 +0100
+ id gKF5x6GW66VShgKF5xiMTa; Wed, 23 Dec 2026 12:10:48 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798024248; bh=9UegI+QlIlSbsumHTTHICvCmqRoqs9q4Kk8HTj3spf8=;
+ t=1798024248; bh=DgrwNJkl2uMD8tvhm8vi5OGSrsc0NIZz8DuLT9RWlmk=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=MwAjGVpZ1Y2lOybqlAFAt5lSitwq1VB0ZjD/JC03KSwZ35Ub9g+k/FW9XYDKoy3Kl
- bQjfa1Y7+XIuMGu5Opx3NrGuiSThUHuvI6F0M4iL3XMpspTUnWaVYCQ9u/Is+b1Ngk
- w2ubB+egKMMGMx33s9CdW0Err29i3BVi2fliyToZFDFH9yIVaGbuviFxJ4raL8IHjT
- guAxxIJGl+Z6nlwFyQeS86bn2Nrs0IgqOq4t9XzC+5Vl+9xpgeyALMdsrNtuCSVec2
- S2WzbdXZsqGpHOstcvnNaGr4chsu1BgjJy9Qfxs2Ljbiib2m3K3+LrvU77T9uFth5z
- ow9Ytjk2vs0KQ==
+ b=mTJ1yy+jMFB6zhT9TlVOUO+J57Jzd29pFir8RcrYYzo8izCjZ2/c0p4Xfr6OxcwLx
+ 1IfglMeC4T8PVsDskzcyKR0RuEXeZC30Rg4BA0eaQoNLOSnYxxjzp1TDfD98eFRbfr
+ bm42S0jiW3rAhDJ2EiPyiKtmPOl+RVwnU7+fGoGY1+5R2uWOQG6F5x0DgHEXNbBHS7
+ oWbDY5xJZFHwja3yf6yTyNDwC47DbKiVfmmxr6ZcSgB3D2qCNFdd8pH+mYbkyP5ngv
+ cJo3FTAUVjDA2HzuVQ3lP+mhIMLsLpdUoQXybumvjtjI235ejPK7VBYscmlBvs8dsc
+ rQDrN6TZHfqQg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: Philippe Nunes <nunes.philippe@free.fr>
-Cc: buildroot@buildroot.org,
-	Vincent Jardin <vjardin@free.fr>
-Date: Wed, 23 Dec 2026 12:10:48 +0100
-Message-ID: <20261223111048.1771349-1-giulio.benetti@benettiengineering.com>
+Cc: buildroot@buildroot.org
+Date: Wed, 23 Dec 2026 12:10:47 +0100
+Message-ID: <20261223111047.1771141-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260707161000.629475-4-nunes.philippe@free.fr>
+In-Reply-To: <20260707161000.629475-3-nunes.philippe@free.fr>
 References: <20260701121937.346945-1-nunes.philippe@free.fr>
  <20260707161000.629475-1-nunes.philippe@free.fr>
- <20260707161000.629475-4-nunes.philippe@free.fr>
+ <20260707161000.629475-3-nunes.philippe@free.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfHgT4dltVOUJGTl3/vP9zAwX3u/YPWCeX8rjMBkV4oW0WJ//sglRRjtmxlKoDFLf6J1X99mpdBE4vfUOTfHqtMS3Y9kRM3WW8aXOpXTIgT+tTs3Nx/+u
- p7SQqqZfBNlag76GsVBe+IdJh+xzjn/vdd1SR0CavMu9NIQSl1HdcoIRanLejcmj3HyUdwUd0ksE5IZSI3qgwm/iW/SCxkQqo4q9q0wYfl/A1HzZwH+i4dfH
- T0mExjiDe8WpI5+H5vpQDldNKOjv+lsNJ2ere6iq55ovyZmHo6KS2jpcONVMqaH0
-Subject: Re: [Buildroot] [PATCH v2 3/3] package/qoriq-rcw-c: new package
+X-CMAE-Envelope: MS4xfBo8uP0gHZV0O1CF1+2tSebvsTSMtWquu0O056CUACwHmv8w3LJbqh8A4tcxdZ5YdYOVNHhKj00NkBGAT5jkqFJXI9I8aeV7BRa+fSPacJ/NZcgU8w+I
+ TiYG5Ko+gKbxjm5PB3Ji8YRaPxdXZnceAUR3/rYgPTAjJhzfStNRBgSJzI8ihM7yqpV+BEwcEZU50Tc/8GKinTbDfI9OyHTdiHV4lKswNEU2OQS9se8GRNJE
+ zPSlPVNhmzfr9+zGFbH+Gu+y59pU1U5sVmEUkk07WK4=
+Subject: Re: [Buildroot] [PATCH v2 2/3] package/libqoriq-rcw: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,19 +132,13 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Philippe,
 
-> +HOST_QORIQ_RCW_C_DEPENDENCIES = host-libqoriq-rcw
+> +LIBQORIQ_RCW_DEPENDENCIES = mcpp
+> +HOST_LIBQORIQ_RCW_DEPENDENCIES = host-mcpp
 
-I checked host-qoriq-rcw-c-show-recursive-depends. It goes through
-host-libqoriq-rcw to host-mcpp, which is missing from the series
-available on Patchwork. I could not complete the CLI build without 1/3.
-
-> +	  (LS1028, LS1088, LS2088, LX2160). Avoids pulling in host
-> +	  Python (the host-qoriq-rcw package wraps NXP's rcw.py Python
-> +	  reference).
-
-The dependency list also includes host-python3 via Meson. Could you
-clarify that the installed CLI runs without a Python interpreter? That
-distinction matters for users looking at build dependencies.
+I could only find patches 2/3 and 3/3 in Patchwork series 154. On master
+19df2a53bd I get "No rule to make target 'host-mcpp'". The target mcpp
+package is also missing. Could you point me to the prerequisite or
+resend 1/3 so both variants can be built?
 
 Best regards
 Giulio
