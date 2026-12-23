@@ -1,92 +1,90 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B2F606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 12:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A2D606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 12:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WuMcZK39
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=j4kt1xZx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 263C980E67;
-	Wed, 23 Dec 2026 12:31:14 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5784740B22;
+	Wed, 23 Dec 2026 12:31:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id R_ifoJkEYJlh; Wed, 23 Dec 2026 12:31:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 38D0180F59
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798029073;
-	b=dzDPbBDo/cUOj4HUURaiog8e61p2bkwdexASgt0GtVtJCt2vh/ld5ZMQfAUT9AI77uu2
-	 ys/9kGK/qe9ZOcIf/OrHiOw0fk1EhLU3m6aGQcNRQsjINzGQk77PMML96y3+O06DNCZ0U
-	 4QYSXYiYkxvfFk2tP4+rsC9VaJgaxgyybMg2RsHRj3iPjdms0dQnsri88TCjxrigKZozE
-	 SiRKyQpca9Gjm+mWy09ak57XB2RZJZjp0gQiDmKYduqSz8gHybj0+JlV4lEGU4ddzRxCm
-	 sUSI5jockKY+/oft2wBrY8uT9d8rHf6Z11/5iAfjT9ZAAcXmlIDwYcqM1/sYozYBhTw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0618RF-zNnrn; Wed, 23 Dec 2026 12:31:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5ED5940B05
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798029075;
+	b=lNFCzy6zf1Nsm9aH3M0FU0SsZuAL28qnqx/LB4tTAld/3cSIfkTGtu3N3/vQLOvWkq9b
+	 s5F9Ct969wupxK/Bqnt8odpXUrZQ5Juc0u5uulkY/dtCgYZOTsvvcg3QjJb6577LajZi/
+	 K8v4oefqSv28PuTFYEMtU0wW3BhqE/G7Rbcv2+UFUf2Z1iKPiLJg0pSTCkszhOPwLGVXq
+	 c2DSlJWOC+XRAqJIBhvRoi7iE/BggTseLBBrrhBE7FMLoQrkR/9TJwmQBbi1g+C34HN6z
+	 KU/GurcVB+gNbGw2ZeuzeOPRuidMV1iVXDiJCU8VCEOYBS6RTBpRfRKx/QtsEFCAQcw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798029073;
+	c=relaxed/relaxed; t=1798029075;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=23bqm1Q5MA1wI+G4JjZHOyKqR7lWYxSvEiGqj6z+7/c=;
-	b=XryKqHUgyf7cKFrE0F1Wl1lsZH1156Eic8E7JORJTNDPf0JUtznXuOtzRjjOtj5gl7Vy
-	 U9hTAfbKyCnSupcWus/mbSG64obU4wjRepBizyfmjzUUyY5iVwvrnu2CAldhFaZ5M8a/2
-	 fl3OzBg765nB8qw37QR2pie6DDmsNuCUUxuFX7w1TMHzid2IBXS1kn7QbAZytnFoR1Oc6
-	 Vnuroe8tvbfm4r8Uqa2D3Xi+f/2AhVDVD8kF7qr9i1EpQ4AaxbrQpc79FwTUN88NKH5Xy
-	 GBoXBHqcJ6R+QlZBBWh9cuMtlu9/3uWXZ0Tlt/Z3RzaQtp1VRjEIyhWV/sVldFVs3kA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 Cc:Date:Message-ID:X-Mailer:MIME-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=ITxpcz6hBfKP+XA6njM8aYudyfKzcSppeBppH7td5n0=;
+	b=FDgkvqWVis5bKGScNOYH4daRkBOMbs8q6P42WZQy0hKLyVOvvMDclAao5RQVHCKwmIgJ
+	 K+l4YulMMbSfHJ35auFDAkrOljvjXqhUaf7f85X+dG1u9b9vXvJ/M/htVNYx+5oTnwisS
+	 1yIdhf5Q+D+7HRIJ+2LZId2OIB9p6Xwt5xtzdHq0lJt75raKKIiovC3M1tB5KXTtUpYTF
+	 EP9DBT3lri0K1WfY4kJFxy7QhiSyrF8qj5uX1jXS3zHCrIdnD5g2NuHSUkK7jvdnipLPU
+	 ewaZ2+tM0V6hLbZtvmXtE0e1FFCk1pIp4Y1DK4p5V3yF0/YpoIhmntQo1uXqx2bN4eQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798029073;
-	bh=23bqm1Q5MA1wI+G4JjZHOyKqR7lWYxSvEiGqj6z+7/c=;
-	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
-	 From;
-	b=WuMcZK39Lc0Iu4QXAjbuQgUmJxXmzq3cbfcpX0ReFKAhCl1o5un1SkALCumtg7KCC
-	 /RlWIDpgFu7iF7foAS8t64T6e+XKzPCcKoyt8CcoFSgSPi32QzQrWxfowWpVLoUZbY
-	 xivRWm85n9pocGkLgKlJ2t4qbgccNI0mJRmkDlSsIw/T/sMdcOYVon8UHTCPAWm3Ng
-	 UV0Rq74Ivnby7y7lybBdhpSN5aOsTlDdlBn7TAd9qpwdn9Z7akPIo6s1rVcsCvI+Jz
-	 1s4HtOLxYJB9PTu17aRLk3jNm/RLhyeNORR4Lzx9Ohh6Zupz3oKLXOCK30BqPqJA+i
-	 ZmQL49RfbbToQ==
+	s=default; t=1798029075;
+	bh=ITxpcz6hBfKP+XA6njM8aYudyfKzcSppeBppH7td5n0=;
+	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
+	b=j4kt1xZx2GZZ7XwR2q02oVi0cG7MYd3YUy3ztkrpG9VFfunnUMuGj30cifVEGqonu
+	 Ef8NZmcXdUr14Yq9hEv8Wynriu7G/SNXsmQs3klR+gSYo4e2KHGvcMj293F7LQ4cX/
+	 IRNouCmhd1TzImugpbAd6/pPB5QsrAl4TJwLxsg+GDPuVuo24pSlZGM4Zn5LImBx1I
+	 SsK0fkDluiyE614eePLuj6IzMw3yp4NdUf1tg1XurCEr5GwCSsnkV+Q7ScUAK9YmJr
+	 5PBowhZl2rnbFosTWVA9y6EN0GAkWq7tin2r7rC9873TUOYByv2KqSaa+leIUU+H/m
+	 Vp5JIxdGCxXSg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 38D0180F59;
-	Wed, 23 Dec 2026 12:31:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5ED5940B05;
+	Wed, 23 Dec 2026 12:31:15 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id B48451A6
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 12:31:11 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 127A41A6
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 12:31:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A5C2F80F5D
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 12:31:11 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 046EB80E67
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 12:31:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qAYIRXDD4gc2 for <buildroot@buildroot.org>;
+ id ViDZAzk8NQIV for <buildroot@buildroot.org>;
  Wed, 23 Dec 2026 12:31:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B6A7280F59
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B682580F4D
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
  helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
 Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp1.osuosl.org (Postfix) with ESMTPS id B6A7280F59
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 12:31:10 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id B682580F4D
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 12:31:09 +0000 (UTC)
 Received: from bubutux.fritz.box (unknown [212.37.174.96])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 6D8A72C81FF9;
- Wed, 23 Dec 2026 13:31:08 +0100 (CET)
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id 4FC512C81F7D;
+ Wed, 23 Dec 2026 13:31:07 +0100 (CET)
 To: buildroot@buildroot.org
-Date: Wed, 23 Dec 2026 13:31:02 +0100
-Message-ID: <20261223123105.616337-2-buildroot@bubu1.eu>
+Cc: Marcus Hoffmann <bubu@bubu1.eu>
+Date: Wed, 23 Dec 2026 13:31:01 +0100
+Message-ID: <20261223123105.616337-1-buildroot@bubu1.eu>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223123105.616337-1-buildroot@bubu1.eu>
-References: <20261223123105.616337-1-buildroot@bubu1.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 2/3] package/python-dateutil: license is
- Apache-2.0 and BSD-3-Clause
+Subject: [Buildroot] [PATCH 1/3] support/testing: add python-dateutil
+ runtime test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -98,7 +96,6 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
 From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
 Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
-Cc: James Hilliard <james.hilliard1@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
@@ -109,42 +106,71 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The LICENSE file is dual: contributions after 2017-12-01 (and
-re-licensed ones, see AUTHORS.md) are Apache-2.0, the older code is
-BSD-3-Clause. Reflect that in the package metadata and add AUTHORS.md
-to the license files.
+Exercise dateutil's parser, relativedelta and using the system timezone db.
 
 Signed-off-by: Marcus Hoffmann <buildroot@bubu1.eu>
 ---
- package/python-dateutil/python-dateutil.hash | 1 +
- package/python-dateutil/python-dateutil.mk   | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ DEVELOPERS                                           |  2 ++
+ .../testing/tests/package/sample_python_dateutil.py  | 11 +++++++++++
+ .../testing/tests/package/test_python_dateutil.py    | 12 ++++++++++++
+ 3 files changed, 25 insertions(+)
+ create mode 100644 support/testing/tests/package/sample_python_dateutil.py
+ create mode 100644 support/testing/tests/package/test_python_dateutil.py
 
-diff --git a/package/python-dateutil/python-dateutil.hash b/package/python-dateutil/python-dateutil.hash
-index c127582376..3a406fd9b5 100644
---- a/package/python-dateutil/python-dateutil.hash
-+++ b/package/python-dateutil/python-dateutil.hash
-@@ -2,4 +2,5 @@
- md5  f4888298c0f2d5239c85c6457455a975  python-dateutil-2.9.0.tar.gz
- sha256  78e73e19c63f5b20ffa567001531680d939dc042bf7850431877645523c66709  python-dateutil-2.9.0.tar.gz
- # Locally computed sha256 checksums
-+sha256  8747ac728d6aa5d1f66949b9f57513f0be05080c8ff0d3be26ffb94ebb4d437d  AUTHORS.md
- sha256  ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e  LICENSE
-diff --git a/package/python-dateutil/python-dateutil.mk b/package/python-dateutil/python-dateutil.mk
-index a2f1620b9f..9135f884ee 100644
---- a/package/python-dateutil/python-dateutil.mk
-+++ b/package/python-dateutil/python-dateutil.mk
-@@ -7,8 +7,8 @@
- PYTHON_DATEUTIL_VERSION = 2.9.0
- PYTHON_DATEUTIL_SITE = https://files.pythonhosted.org/packages/d9/77/bd458a2e387e98f71de86dcc2ca2cab64489736004c80bc12b70da8b5488
- PYTHON_DATEUTIL_SETUP_TYPE = setuptools
--PYTHON_DATEUTIL_LICENSE = BSD-3-Clause
--PYTHON_DATEUTIL_LICENSE_FILES = LICENSE
-+PYTHON_DATEUTIL_LICENSE = Apache-2.0 BSD-3-Clause
-+PYTHON_DATEUTIL_LICENSE_FILES = AUTHORS.md LICENSE
- PYTHON_DATEUTIL_DEPENDENCIES = host-python-setuptools-scm
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 4dad46012e..56c67df2ea 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -2385,12 +2385,14 @@ F:	package/python-jc/
+ F:	package/python-varlink/
+ F:	package/python-waitress/
+ F:	package/python-whitenoise/
++F:	support/testing/tests/package/test_python_dateutil.py
+ F:	support/testing/tests/package/test_python_django.py
+ F:	support/testing/tests/package/test_python_requests.py
+ F:	support/testing/tests/package/test_python_varlink.py
+ F:	support/testing/tests/package/test_python_varlink/
+ F:	support/testing/tests/package/test_python_waitress.py
+ F:	support/testing/tests/package/test_python_whitenoise.py
++F:	support/testing/tests/package/sample_python_dateutil.py
+ F:	support/testing/tests/package/sample_python_django.py
+ F:	support/testing/tests/package/sample_python_requests.py
  
- $(eval $(python-package))
+diff --git a/support/testing/tests/package/sample_python_dateutil.py b/support/testing/tests/package/sample_python_dateutil.py
+new file mode 100644
+index 0000000000..55a30edc29
+--- /dev/null
++++ b/support/testing/tests/package/sample_python_dateutil.py
+@@ -0,0 +1,11 @@
++from datetime import datetime
++
++from dateutil.easter import easter
++from dateutil.parser import parse
++from dateutil.relativedelta import relativedelta
++from dateutil.tz import UTC
++
++dateutil_date_time = parse("Sat Oct 11 17:13:46 UTC 2003")
++assert dateutil_date_time == datetime(2003, 10, 11, 17, 13, 46, tzinfo=UTC)
++assert dateutil_date_time + relativedelta(months=1) == datetime(2003, 11, 11, 17, 13, 46, tzinfo=UTC)
++assert easter(2027) == parse("2027-03-28").date()
+diff --git a/support/testing/tests/package/test_python_dateutil.py b/support/testing/tests/package/test_python_dateutil.py
+new file mode 100644
+index 0000000000..ab3d73b8bc
+--- /dev/null
++++ b/support/testing/tests/package/test_python_dateutil.py
+@@ -0,0 +1,12 @@
++from tests.package.test_python import TestPythonPackageBase
++
++
++class TestPythonPy3Dateutil(TestPythonPackageBase):
++    __test__ = True
++    config = TestPythonPackageBase.config + \
++        """
++        BR2_PACKAGE_PYTHON3=y
++        BR2_PACKAGE_PYTHON_DATEUTIL=y
++        """
++    sample_scripts = ["tests/package/sample_python_dateutil.py"]
++    timeout = 15
 -- 
 2.56.1
 
