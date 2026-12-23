@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8C1606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B189606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=n7z2i4zE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OfAuhlt7
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YNWqC4Nr;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=fE6BGIQV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D99C5810D0;
-	Wed, 23 Dec 2026 20:34:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2EFFD608B9;
+	Wed, 23 Dec 2026 20:34:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WBU2jje3xTdm; Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C2BC880FA7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058093;
-	b=TOnmwDZgHEZw05eMcs21SKj7XQDC3ynR7omuoYzM9+gc7VwMHaPPhNHJ0sWhfqdmE6sv
-	 /h969yGTesIVI9dZ1vtmmDANlSvMwS8USG5SXUALDYBmTgYx6jxYjUq31g0XiGISyaCGz
-	 T7KU+xYGJhh6Lg9eLtJLjMMJhEKM/9qwHJi0y+6MM4wr7/MHX1jfqNceY1DdmLlfoaIv6
-	 FN23HN82uohG6Qwu8wpJzmU7wzoYu7kGZOuGip4Otna8l98SsOIbMgNsIePugNUuzQkoH
-	 aMTRoBRZ4oWseiXESlmqKeO26wg6I4W/8pnchvf6BHloRGlJQ/vGNXit5CrCY2VJM9Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 95U8kTmk06oX; Wed, 23 Dec 2026 20:34:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 2286A608E0
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058095;
+	b=ZpEQeq9ph3AvKLtQDWRScN5GgxJj9PuN90imyyELGI4J+q8CW5wZ3SMKXlkP1zrBLUca
+	 oJ2tbVOSGUZXdhKEVvzhOZR3xWZgd6lZ8vPl7TiMUD/eVPG7XbrsW407zH4u7ugA5+EUD
+	 CA7sx7dbBWOz5YsrYHcML6w8s9lK+wKlvzz6yX8ZeFxAsw0ytlm5+OMllOu5rJrEZS4FM
+	 /NJ8dCE5W1D7yUzqg7QboBciMc8Ts3T+680BWJQ0DiAkSuqx9EUmvTsjKnmj7Y4El88f3
+	 PJCYhDeE/nB+6M4Yw9P5+SigiqsflXwgNgu/lOmTXwsSJM9sl2upsH6IUZSEtVaIZog==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798058093;
+	c=relaxed/relaxed; t=1798058095;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,84 +32,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=/NG8BkSacNa0J8osFxC+aGnKrNYsUSzD5ly8oaZ9WmA=;
-	b=qyS8ZnR13BWDjnUHk6vRIrVtZ75XT2+QXYUgYdqtEOPLRYTYPj80exJaUnh1UFIvkNza
-	 2fV5Mnq1BYdaLiaaSszImQvgglJVsJnRhUsf4e6NNLMUbGKLrOdPkcO2X6XFYbgrZDM+T
-	 bKBBjYfWRIPr9PeA9ZKFPXwycZP45tKIEaxTtUhWf4w60hPJDaA0klwmu7PAyJzdduwuc
-	 GEVA56MbZjgueL7UjvWdHK2P6IY9KblEabO0CHTCiGnEnRHlsw3IqpVG9Qe8MP5jkwUUd
-	 a92zVVxTKK0SCpv4zEiQ6qhiCcmjtOqskqLQIH4bcR27foLTqh4orwvuvIVYLbBslgg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OfAuhlt7;
+	bh=YORltbHnd/dF2RIN5OVfAFu95jnYEFyUIyq/gOhRq+Y=;
+	b=NqvyAKzAVIILQ2IUQh3ovOEYRfvEOzB8++zXv1K7uLdZ40EOa2aBIBeX3t+MLfMHO7Ex
+	 ws8+lATwQrYIRMbz1P9SGkoEU097sO7Z5jdc1M5Wh8JNoqo0fB9H7jogeGzYixv5bMefO
+	 p5L0kwcehCaYQ4wbFbc59EcVnHMVlQyNkqE1H1Hy76ylrXhp/+zjeoNkmbnxRAOdhhrMm
+	 zU9kCPvxTnkIistIh0eNvkKgxP4z/eyy+v+Z0zKoLQLmk3cikXY5VL73FqdB2mP5IVAEW
+	 EFa3lY6Od69f3MpRt4NRBr0s+f2aX/ZNHsIm6Fg2ef2c9RNbfNlDuLES1QbEL7l+wmQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798058093;
-	bh=/NG8BkSacNa0J8osFxC+aGnKrNYsUSzD5ly8oaZ9WmA=;
+	s=default; t=1798058095;
+	bh=YORltbHnd/dF2RIN5OVfAFu95jnYEFyUIyq/gOhRq+Y=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=n7z2i4zET1UFWDoT/yEPHmwhxQVah3gEd+W5IabWkaJds4gXA8vsNXRdMach+hITR
-	 s+U7KyPQRLt0tBNQ0AR+0RmNBNOZmAR4zHWeA5llsmnTp/E3F7+oMYMxPzVIoFrQsa
-	 Ip9aTBZDTPg0mmW8bg1hXtUcVEE/O66bvfQ+yykjaM5olt5wCECfljZEenjfMU7th8
-	 C2AlcqivXAUcMc3q+dWDyi4v6mvoGsHh0NPxaJvjUvOYKDH1iP6uSvqV+chIqihv2n
-	 gDD9xw6+CuNoIcDYWZmqpy4VuroWy57EnoBrJsdXz0BHPGPeu33cUG5zWOFNMsHXOh
-	 MHrWoO4/81OKQ==
+	b=YNWqC4NrrGmXtV1tP3iafCRX+YCOTXtPXrA4Llzy45a5WdrwIuAUcnVxHEpnzztmB
+	 41c9AWSHN/43mlTKspLBU4z16wiaX+f7q8BuOcPNPkGIkuLFQ5g11hayU1q95E3CMY
+	 kVJL8bi+DFAsg8VpuCI+GhuIpHyMKThDVll2UCPycK46mUrcPSF628ReRsoOWcLhv/
+	 OpKlNWGnp99qc1cNpd3B2m7Z/ZZbG5JRkXv1K/I65iYnu7j4g80jNklC13tCEdVNS/
+	 UrYu6sMcpd4RSt6+xxvTCArfFaP0xflEa1Vg6K3I1L+oCRoSHSnTvnoYY+kuPnrHMn
+	 hLV1xKDpmelYg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C2BC880FA7;
-	Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 45FA1345
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2286A608E0;
+	Wed, 23 Dec 2026 20:34:55 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5BB80345
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 2ABCF80E86
+ by smtp4.osuosl.org (Postfix) with ESMTP id 4142D40B44
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KrZbbBptPnCO for <buildroot@buildroot.org>;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tMJgj-EGDYyX for <buildroot@buildroot.org>;
  Wed, 23 Dec 2026 20:34:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 60E3880E0F
-Authentication-Results: smtp1.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C5A1C40AB5
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=OfAuhlt7
+ header.s=a1 header.b=fE6BGIQV
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 60E3880E0F
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C5A1C40AB5
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:45 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gT2oxpLaGkTaPgT2qxQe3c; Wed, 23 Dec 2026 21:34:44 +0100
+ id gT2oxpLaGkTaPgT2pxQe3R; Wed, 23 Dec 2026 21:34:43 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798058084; bh=cHw1aQsdQELskUG6Xg6EHvH797WBF9Vip3Xg0d7hD6M=;
+ t=1798058083; bh=xc+0ZnqRkNAGJkn56cCqjiHkDyvLvb+anhzaEvCUQqY=;
  h=From:To:Subject:Date:MIME-Version;
- b=OfAuhlt7VFpg6Uvxtin0/irbeR9V9/UBT1RmZ2J9T9lCccad6REcItbTG0TjRyK5D
- FN2tOTyJ5z67iXK4dUOE4d21dp8wt5lysvA/+nX0xgGJwsOBLgbLHIc+6TkwBtKeJV
- Ii9UA4n1M0bqWMzRIfEz8Zua0SkoCMSDCHZ2pHcK5t+tKdlp0+yTVBwZ4Q2zx/6j24
- dk7rAl/+f6x/JXsBvQ97BatHLyoAgnD8hjXr7gxWkOhKHicN1c+HUnIgdOPbCdhzgZ
- DN1lI2PhWzVqJ5Gzc7uIRFS1BUNvPMkr7xbKkYemJgLWqEGx/zaDRutMY6k7qCpwcI
- mFBCEumc3dZ8A==
+ b=fE6BGIQVgc/j09tq/1+dBAVxlbNajCWwS2/OOhbxvKtl2384Xk8bHoPWxJuZczawc
+ KSXcqSPIa4Cyzq/guVNV+6JlakQyJ2R+1IJ2W4K4gRUM6SNwHG6/CVssJqe47zEOqD
+ 89o4vVwIPcEY9AE0TRaEBA5iBloZDKR7wBifBtjjaiCK9NAs79l6t9pqMH4tYxw4dF
+ NijDsp2Gqydo+Gz26GNiLYQ7EJysOhvzB9M7brriUUKKONh7y8u1wviygBRDaShkXz
+ ySSj2dyLWnf+sSALlj/iMzjz9I4RtZN+f9cU5kQkp9XK2sm5vJ2MN/KEr0xHqf+IgM
+ IRDE0ISf4uG7g==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Alexander Egorenkov <egorenar-dev@posteo.net>
-Date: Wed, 23 Dec 2026 21:34:40 +0100
-Message-ID: <75bcc3e0e82eb7f161d2513f73024f0ef8664a9c.1798058051.git.giulio.benetti@benettiengineering.com>
+Cc: Fabrice Fontaine <fontaine.fabrice@gmail.com>
+Date: Wed, 23 Dec 2026 21:34:38 +0100
+Message-ID: <97b07f4a68c37e8b2a97b8a18f8455678d7fa44f.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 References: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfINJgWX6ZGvi+TnU84WHm377vSV/drfJCBgDnZNuY7Z43dXkkp1W/1bZdthQAX1ZAj495XkswgycJndFWsK/QFS8drHir87sxOnKYSsQZPEDuJV1KHOa
- 3dK5fykUWr0VgYhxPvENrkyi/iRMizTIaiebENcgkMUg3nrdW8v1eSV6NcLvbO623aAHVSfbdRTgfuncxb6IuXjUGthoY5eznWwy94WQS3GyA/KymYIftf0e
- 9Ko2jGfEDjTvhUkB+Pvvv3x1/Qov15tyLyou3Ld1U28=
-Subject: [Buildroot] [PATCH 05/10] package/makedumpfile: fix build with musl
- and zlib-ng
+X-CMAE-Envelope: MS4xfHt2r9cDkvLaBu1yI6s5smIQeu8jXgbwRTTPXXLbvJ6ddaFq/X8XQl7oQolFmTuogp72NHJVHRGA5mp2mUUHIQj71N8OgrD27aJKQqe1dEjmM+oVl/Wa
+ iQHztTQ/f7iNX8mZnvMa9K1cV/KbrM3uTZx3dbjpZSQPKCXljUa/CGa/EKCgrgpdlVfZYC9/98aRz4NyJdNbOxcBFcGp4YIddUUswybd6uFcmveGIkrzx2fI
+ yX+x6g9oZ4ISA/rmdnM8kkOrkKHaJDIBu8TUXrTOG+Y=
+Subject: [Buildroot] [PATCH 03/10] package/lftp: fix build with LibreSSL
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,76 +119,102 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-musl defines PAGESIZE in limits.h. With zlib-ng, zlib.h no longer
-includes limits.h before makedumpfile defines its own PAGESIZE()
-macro. The later include in makedumpfile.c overrides that macro,
-so the compiler tries to call an integer.
+The OpenSSL 4 backport made the subject and issuer pointers const.
+LibreSSL still requires mutable names in X509_STORE_CTX_get_by_subject.
 
-Include limits.h first and undefine PAGESIZE before defining the
-macro for the dump page size.
+Pass the names directly from the X509 accessors to keep the types
+provided by the selected TLS library.
 
 Fixes:
-https://autobuild.buildroot.org/results/df234d6c61e4a7c841a894455f06f90be39245f6
+https://autobuild.buildroot.org/results/a5624ed0afa0dc99f297220da4d2fb5b3967eafb
 
-Fixes: 6a1c376492d6 ("package/makedumpfile: enable build with musl libc")
+Fixes: a16d792813d4 ("package/lftp: add support for OpenSSL 4.0.0")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...03-avoid-PAGESIZE-conflict-with-musl.patch | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch
+ ...icate-names-directly-for-CRL-lookups.patch | 69 +++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 package/lftp/0003-use-certificate-names-directly-for-CRL-lookups.patch
 
-diff --git a/package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch b/package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch
+diff --git a/package/lftp/0003-use-certificate-names-directly-for-CRL-lookups.patch b/package/lftp/0003-use-certificate-names-directly-for-CRL-lookups.patch
 new file mode 100644
-index 0000000000..a050b63372
+index 0000000000..e1e0d297ce
 --- /dev/null
-+++ b/package/makedumpfile/0003-avoid-PAGESIZE-conflict-with-musl.patch
-@@ -0,0 +1,42 @@
++++ b/package/lftp/0003-use-certificate-names-directly-for-CRL-lookups.patch
+@@ -0,0 +1,69 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Wed, 23 Dec 2026 13:20:20 +0100
-+Subject: [PATCH] makedumpfile: avoid PAGESIZE conflict with musl
++Date: Wed, 23 Dec 2026 13:17:25 +0100
++Subject: [PATCH] lftp_ssl: use certificate names directly for CRL lookups
 +
-+On musl, limits.h can define PAGESIZE as an integer constant. If
-+makedumpfile.c includes limits.h after makedumpfile.h, PAGESIZE()
-+then tries to call that constant as a function. Whether this happens
-+depends on which headers zlib.h includes.
++LibreSSL expects a non-const X509_NAME in X509_STORE_CTX_get_by_subject,
++while OpenSSL 4 returns const names. Pass the accessors' results directly
++so the types match the library in use without casting away const.
 +
-+Include limits.h first and discard the libc definition before defining
-+PAGESIZE() for the kernel dump.
-+
-+Upstream: https://lists.infradead.org/pipermail/kexec/2026-December/042941.html
++Upstream: https://github.com/lavv17/lftp/pull/790
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ makedumpfile.h | 2 ++
-+ 1 file changed, 2 insertions(+)
++ src/lftp_ssl.cc | 12 +++++-------
++ 1 file changed, 5 insertions(+), 7 deletions(-)
 +
-+diff --git a/makedumpfile.h b/makedumpfile.h
-+index 9cf59a8..29bd66f 100644
-+--- a/makedumpfile.h
-++++ b/makedumpfile.h
-+@@ -16,6 +16,7 @@
-+ #ifndef _MAKEDUMPFILE_H
-+ #define _MAKEDUMPFILE_H
++diff --git a/src/lftp_ssl.cc b/src/lftp_ssl.cc
++index 962143c..906eba4 100644
++--- a/src/lftp_ssl.cc
+++++ b/src/lftp_ssl.cc
++@@ -988,8 +988,6 @@ const char *lftp_ssl_openssl::strerror()
++ int lftp_ssl_openssl::verify_crl(X509_STORE_CTX *ctx)
++ {
++     X509_OBJECT *obj=0;
++-    const X509_NAME *subject=0;
++-    const X509_NAME *issuer=0;
++     X509 *xs=0;
++     X509_CRL *crl=0;
++     X509_REVOKED *revoked=0;
++@@ -1009,8 +1007,6 @@ int lftp_ssl_openssl::verify_crl(X509_STORE_CTX *ctx)
++      * Determine certificate ingredients in advance
++      */
++     xs      = X509_STORE_CTX_get_current_cert(ctx);
++-    subject = X509_get_subject_name(xs);
++-    issuer  = X509_get_issuer_name(xs);
 + 
-++#include <limits.h>
-+ #include <stdio.h>
-+ #include <stdlib.h>
-+ #include <fcntl.h>
-+@@ -169,6 +170,7 @@ test_bit(int nr, unsigned long addr)
-+ #define PTOB(X)			(((unsigned long long)(X)) << PAGESHIFT())
-+ #define BTOP(X)			(((unsigned long long)(X)) >> PAGESHIFT())
-+ 
-++#undef PAGESIZE
-+ #define PAGESIZE()		(info->page_size)
-+ #define PAGESHIFT()		(info->page_shift)
-+ #define PAGEOFFSET(X)		(((unsigned long long)(X)) & (PAGESIZE() - 1))
++     /*
++      * OpenSSL provides the general mechanism to deal with CRLs but does not
++@@ -1050,7 +1046,8 @@ int lftp_ssl_openssl::verify_crl(X509_STORE_CTX *ctx)
++     obj = X509_OBJECT_new();
++     store_ctx = X509_STORE_CTX_new();
++     X509_STORE_CTX_init(store_ctx, instance->crl_store, NULL, NULL);
++-    rc = X509_STORE_CTX_get_by_subject(store_ctx, X509_LU_CRL, subject, obj);
+++    rc = X509_STORE_CTX_get_by_subject(store_ctx, X509_LU_CRL,
+++                                       X509_get_subject_name(xs), obj);
++     X509_STORE_CTX_free(store_ctx); store_ctx=0;
++     crl = X509_OBJECT_get0_X509_CRL(obj);
++     if (rc > 0 && crl != NULL) {
++@@ -1090,7 +1087,8 @@ int lftp_ssl_openssl::verify_crl(X509_STORE_CTX *ctx)
++     obj = X509_OBJECT_new();
++     store_ctx = X509_STORE_CTX_new();
++     X509_STORE_CTX_init(store_ctx, instance->crl_store, NULL, NULL);
++-    rc = X509_STORE_CTX_get_by_subject(store_ctx, X509_LU_CRL, issuer, obj);
+++    rc = X509_STORE_CTX_get_by_subject(store_ctx, X509_LU_CRL,
+++                                       X509_get_issuer_name(xs), obj);
++     X509_STORE_CTX_free(store_ctx); store_ctx=0;
++     crl = X509_OBJECT_get0_X509_CRL(obj);
++     if (rc > 0 && crl != NULL) {
++@@ -1103,7 +1101,7 @@ int lftp_ssl_openssl::verify_crl(X509_STORE_CTX *ctx)
++ 	    const ASN1_INTEGER *revoked_serial = X509_REVOKED_get0_serialNumber(revoked);
++             if (ASN1_INTEGER_cmp(revoked_serial, X509_get_serialNumber(xs)) == 0) {
++                 serial = ASN1_INTEGER_get(revoked_serial);
++-                cp = X509_NAME_oneline(issuer, NULL, 0);
+++                cp = X509_NAME_oneline(X509_get_issuer_name(xs), NULL, 0);
++                 Log::global->Format(0,
++ 		    "Certificate with serial %ld (0x%lX) revoked per CRL from issuer %s\n",
++                         serial, serial, cp ? cp : "(ERROR)");
 +-- 
 +2.47.3
 +
