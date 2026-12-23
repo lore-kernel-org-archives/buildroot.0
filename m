@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36E4606A31F
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84AC9606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=FdVjpXBX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=BIDdkBe9
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=GRwTTkf6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=brn1G8dq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BF0F140B7C;
-	Wed, 23 Dec 2026 21:25:50 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2219860B0C;
+	Wed, 23 Dec 2026 21:25:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fk8Oczjlekvk; Wed, 23 Dec 2026 21:25:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B42C340BBE
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798061149;
-	b=i7U2uLFNe+ubGnqzlm6wf3SO9e1hF8a1aDCTspCa7xm1Mx+i3i2FYU/tSE13FlGpN1aD
-	 GzwJ4wmxDfeBaRWdT5yp7I3fXY6E2lIth1WaKPXXWvzL2F5BALBPJ2xx4CeRK7VoNMR9T
-	 5S2ibGrq58zGYPIWnfZScvbY7Bn6lzdNUWaHwXnQxu7UBx6IFoDAepLWkPR1fyyOPxuwd
-	 BisrF6SjApxSrcsQh91DEK3e+6jg/JqWKIkp2GqZPT+jZohpG3Fn9m4FvnjQvY85/nQ+/
-	 Si5btAfA/pIEdkh3JKX8Qq2Mx5lBr0ZARmmV8bPn7oNgB5cyb5LVeqXTK5DLrLwi1vA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JYikFWssGCoN; Wed, 23 Dec 2026 21:25:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 2335860B27
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798061151;
+	b=q4tK9n2vqhwgEl2uAQ25aagMDka0ITS/ZDvA2udCTKrfcCjFocqYmdrC0P4MqZP0LRqY
+	 ckswPUsdBZG54p6B7kyg9ukjgXP4J3BUydIefBlQIO7N76YcRtaVH6QWXsskz1YQ/0BjJ
+	 8ULjA6a0JeJnVzsTUMnktJDZjOzZ3nS1v1oxe6IuEhEJBlVTCJA51HN/SdFSp3SVt1dEW
+	 EYfhL9Vk8M2We7fWi8xjOUGyqMFU/e6+AZhyn7IBJ/3P+B2+XxcypQ62yf1GgMojDN3g2
+	 w7NczuS8guSsU54newO9dF7HqYQnKYocywTf70jsfEPTIUT9PJ8NlEQ9mBUM9XENoIA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798061149;
+	c=relaxed/relaxed; t=1798061151;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,81 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=ApELeGEi/stw8Lv3U8kcXy3CmSBR6Iz9+nHsKjaXHr0=;
-	b=f5xTWGLVn+fWD4W2YQeSOg0qQ5fCsdg9Hwva2oq50/ymRylPE+Fp75ytIo8eu/VjNiay
-	 9n8toM0u6mKjqcqvu6PV3lZKl7l7gr/Bi2Ta/fckDnbtyqO7wt1yoiToiScI0O9xhZLeE
-	 WM2DgAsLeuVuUtkThW7AcSQCRr7Gyo8SiJol7vpkEm3OER/xIdABHjGHCRNJGBSNrEIQe
-	 GjCESYadVi9lP2qptCepU/UKSaFIQdiICmrPwxFN5UtSkuNHIwjNO2wpLdlCwwmalsapY
-	 VgGi069hqlOTBj8fZ9dEWEuMqcUm8u6qE1OHDC9nd3q6l9QvrLbieUZHOO6iSIRD90g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=kyWQV1KUXI/ILqjp779ytVBTalaBm+1WYrCTQEQlgc0=;
+	b=H3MpickzNKz/tJhi+a0RMBILVKYvYspTKJx4ITQejrNK4dhWeq1yoEmCJjrOg1Jb7YdB
+	 4pZz8W3WVoBwfudq9iV3h5KxxkoRqWGPzYqGZfJ582hgpFWfeGgyH3xs+WsJY7+m74VnZ
+	 gO9uT8dJ0XCvP5eJEL6j/6nSBBBa5syNBaMqrlSCH0qb97qlc+wdt+ORulyUe8CaZ6yhQ
+	 CflgrHO1JOKC8C6B9hWm60hBwRsQ/5jBlSMEgiLEE1AA0BYSonFFSyO0m8/fHB36kt5b6
+	 a6EVUaymbVGI25HE5/qKJgm+vkM/QqdMaKduK8muJ4lC0cLBihlsUQedKTy1dmTSAHw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798061149;
-	bh=ApELeGEi/stw8Lv3U8kcXy3CmSBR6Iz9+nHsKjaXHr0=;
+	s=default; t=1798061151;
+	bh=kyWQV1KUXI/ILqjp779ytVBTalaBm+1WYrCTQEQlgc0=;
 	h=From:To:Cc:In-Reply-To:References:Date:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=FdVjpXBXYE+W6r2OOq0+Rn73V7NfihZ48HZEUNnlnfUaO/tHldG0xiiR7COOl78iu
-	 G4G4BDRYUiYWQ2/+ExK25bAnMF9Xohr06sI5FpcyKwL3GubjTNms8+saFbBevwinRr
-	 N9IDn3vZraVIDnvwo9uFL61XU6Bi6jBEdJ35rv1qQu1Iy20+4kI3o11r6BlsbDST+v
-	 wYhySenJXiyd992PCyabEOdi32lYcpC5KHHf05meJwE4rrlRZWfPGRnCozQWuccPR4
-	 OScfeRkpSZB+h2P1L19kDu4L7nj0o4N8pH3HQ0P3Sf72ikyG4L+mdv2ov/Zz+dvgRG
-	 GntJ3Tf9bqPDg==
+	b=GRwTTkf6parXm+Kg1Jfxt93lrler9aZfxBBe7D622A1PaahbhCFRYP1qOPxmEhOQ0
+	 1V8RLewcp/siGxfXOXWAgvWNnNqeAcqj/yJr7iP/tO8m4OW4/KL6m0uXSHX1MXu5P/
+	 Z7XddomwCL92wqYKmIddJpRIugYe17ZF+U/x+tTWIkZC8DJSVluyEG91DOa+z9AngO
+	 bqnI8jqJSVYvSbnRHXc3qpuezzvz5wXRA7Y6SFSA0SYNWeTSon/bQ35L9YN0pQYPw7
+	 j2lniU8pBag7ZTxAguDcazup4K1ySq1/d3ED/0IHCMjGMxdsHT/2dvcUJhy8aM8IM5
+	 l72LOzbkmEHuw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B42C340BBE;
-	Wed, 23 Dec 2026 21:25:49 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 7DF903C4
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:25:44 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2335860B27;
+	Wed, 23 Dec 2026 21:25:51 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id BF5502F5
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:25:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 6419080F76
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:25:44 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id BBF5640B7D
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:25:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pogNA1weEZHt for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 21:25:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org DD2EA80F55
-Authentication-Results: smtp1.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hUs7jfWT4wr8 for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 21:25:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C544940B6F
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.102
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.102;
  helo=smtpcmd02102.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=BIDdkBe9
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=brn1G8dq
 Received: from smtpcmd02102.aruba.it (smtpcmd02102.aruba.it [62.149.158.102])
- by smtp1.osuosl.org (Postfix) with ESMTPS id DD2EA80F55
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:25:42 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C544940B6F
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:25:44 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gTq7xpYhNkTaPgTq8xQiUl; Wed, 23 Dec 2026 22:25:40 +0100
+ id gTq7xpYhNkTaPgTq8xQiUn; Wed, 23 Dec 2026 22:25:40 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798061140; bh=70jL3Vahm4Cfp9PI1vhpvi8VtzdxbatRRw3Ryuh7z1k=;
+ t=1798061140; bh=TboOni9MG6vncSvQq/nSAPFqqugG8HjbxreILHjTScY=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=BIDdkBe9ZGnHRiQRygekP3JBmrk8uOAnq52BGb5O0kqXT2wlazX5nVtxgDndfwIdl
- T3mkpGBaZPl2grtRMMIq5azOPLDn21k8zf5DfxlWZ/EDdJKQH0n56BBWTAoTGVFvuh
- lebvTulcNvALTBxqtrOVRmC19Mul44IQU9aXZlPvYo4cmfldSkJBMSE9EsfKnBAvxL
- U9noVm95VSx5fYcdhhJ0V8MT6yEXuXSUj3Wl8sBi58IudXScG/GkYRwpk+r2FDL90w
- imGW+KRMsMRlsTyoClbVfj0LM1TCFpoBeHtsO2QBcf5KEQBwzY8REubbrNJTfezWMq
- 7haf7ucu70oqA==
+ b=brn1G8dqxeTJchNTrz6OV4ASEy994Vx7HoJLBMbPhJDZTkKWmmHX6KLCSmBCtlZtJ
+ DXGHNLwVJtoj/Avma2smM3Cc37P/MDlwFEvwLI73w6Th4pLixXxITnTdF0T3YwKgL0
+ VVnuQIx/MltoXwnsALYgjMuHiMOzuprlh5g4IvrQn/6mM2bU5ou633Q1lDyk9DXxQJ
+ 6MZjOlnBW2CoRvqqF4bCP+2YVyQMriWaFchsikom9DMGD6Z5393eptz/hmljdlIoJQ
+ r5UPJofSMzU78qJlO+qgW6wIKcgOZRmTzZHy+8bM9rGAHNVYRsUGAHCdknuQmsB5aV
+ QEDK041vKGA/g==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Thomas Devoogdt <thomas@devoogdt.com>
+To: "Steven J. Hill" <sjhill@realitydiluted.com>
 Cc: buildroot@buildroot.org
-In-Reply-To: <20260930203741.3900469-1-thomas@devoogdt.com>
-References: <20260930203741.3900469-1-thomas@devoogdt.com>
-Message-ID: <179806114043.1039469.3286226197726018947@benettiengineering.com>
+In-Reply-To: <20261005223427.359874-1-sjhill@realitydiluted.com>
+References: <20261005223427.359874-1-sjhill@realitydiluted.com>
+Message-ID: <179806114081.1039469.13971813959298496535@benettiengineering.com>
 Date: Wed, 23 Dec 2026 22:25:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfE+5rSakwAB6z7Pn4XpNMQ4tWL6tqv1VCHOZ2LroC8pLlfPsOPDEqJlQUoFyVW7An0ihoQ8OG/FjTiBQtpwVZy2Ndmkc5iS6S4LadgbvnAWS/Y2Wqinl
- bI+s8Kc6YfclvN9zEekdaULWPiPsxx3mjfc/3eE7iPb7Vq+oH1944pGLRHdbIF2iNMT38ly7RlEDEeKYhIn7iMHNXrFc6krLh1a9mkg4q5gHHU4IPKHmnNcf
- Jp0Nu8SNi7elK82o1itschVz/y2K2fDkH9DzY1Lzvq4=
-Subject: Re: [Buildroot] [PATCH] core: allow host-cmake to be built with
- ccache
+ bI+s8Kc6YfclvN9zEekdaULWPiPsxx3mjfc/3eE7iPb7Vq+oH1944pGLgGg+y22GR4cjK94iARbA6BpqIL61VTA8eHsaG0pxFAwR+mizzvkpbf21JS1dtFCl
+ DpI9rUQoNVZrUNQpXFsXDx17VZ4I0BHTmDyp7rDJfFU=
+Subject: Re: [Buildroot] [PATCH 1/3] newlib-bare-metal-nano: add new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,25 +118,29 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Thomas,
+Hi Steven,
 
-> +ifeq ($(BR2_CCACHE):$(BR2_CMAKE_NOCCACHE_HOST_DEPENDENCY),y:)
-> +HOST_CMAKE_BOOTSTRAP_OPTS = --enable-ccache
+> +	select BR2_PACKAGE_NEWLIB_BARE_METAL_NANO
 
-I checked both dependency graphs with BR2_CCACHE=y using printvars. With
-/usr/bin/cmake available, host-cmake depends on host-ccache and the
-latter uses the system CMake. With an empty candidate list the
-dependency reverses and host-cmake only depends on host-skeleton. I
-checked the dependency selection without compiling a cached toolchain.
+I enabled the nano option for riscv64-unknown-elf. olddefconfig kept
+NANO and MULTILIB but BR2_PACKAGE_NEWLIB_BARE_METAL_NANO was missing. I
+could not find a source statement for the new Config.in. Please wire it
+in and reconsider the default y if BR2_PACKAGE_NEWLIB_BARE_METAL, since
+that would also enable it for non-nano builds.
 
-Reviewed-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> +TOOLCHAIN_BARE_METAL_BUILDROOT_DEPENDENCIES += host-gcc-bare-metal-final
+
+The commit log says the build will be enabled later, but the option
+already pulls in this target. It is still unavailable after 3/3. Please
+introduce the selectable option together with a working dependency
+chain.
 
 Best regards
 Giulio
