@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645F0606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 14:10:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE994606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 14:10:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PD0P8EYp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=dT6R5B4F
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=i8I5EqOM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ddw5C/Wa
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4043E80FDD;
-	Wed, 23 Dec 2026 14:10:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A67B140B45;
+	Wed, 23 Dec 2026 14:10:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GMkT8LPeVDpM; Wed, 23 Dec 2026 14:10:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 62BB880FF4
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798035033;
-	b=JbXamyB0HoBb75jBemc9cN0dNTXRl9iOciWStvaEKS8kmo1itWD+nq5OsLzIJAXRQ3rN
-	 qa4B0gLxTlsGLTS7SCEVumP5uCJZBxh85z0wJwkutRRqEozveTq7aKSTv3xevsDlIvyoX
-	 P0TRaDkCtjim2L/RkYGdkWdLZ1SNbVACtrf3ev7MxaUDYrP9ksvl86naJP0DilUp2Igvy
-	 nbDqO2Ij4Bn7YBo6nnZsWgUlKOYbvs9eQF1EZMq56VJI5CZmUF99cqikSUOit14bhqTz7
-	 7VKAmk1iCaKVCsP82hZYIQFPhtsAmkCbG6BhwmxxZGjBkwDa6QZaUrdS9YG5LW3lhiw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id txpt6AphFu7c; Wed, 23 Dec 2026 14:10:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9E6E140B21
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798035034;
+	b=RcOtCPAt/K/lSRHX7BPCtQtxF2EvR3i7aDFwajt8Fs8t72EMB0YjRkeCakGJ9idKdzX/
+	 2dM19KiDDDCy8rOjfmAKEM7Cj/ZOTZTvHR8e8FqbGHiWn0Vw9wOU/oSpRbAAG97PgtzZX
+	 Uvfn3Nxx2q9Q8+SWsL1SvZ1Ofm1ZGRfB88+JYOHwT/BfIy1PqnYRYz7qfDua8JGzu9Y/C
+	 o9XF52cgm5XwKK5+hHlsU4fVSZsX4XCH1gjNiGu80C/RGNiusrWg9IQMG9/Ehq7gkUTpH
+	 rraeRqhGfe0zF9TWlcqsUVLsq9Y8Nwb6F67CpacK8L2cgk47Yu84PYEL6va2UJoBXJg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798035033;
+	c=relaxed/relaxed; t=1798035034;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,85 +32,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=GuMwb7f0nLG02nqQlKEQyjUMWcE30+fRg6RqFOckq8Q=;
-	b=lDTo5N007Wooq2JhOr759rFC/y7cU+zSBBhe3L9HNg9fr/SwjtsJA+sKrRil9VIsyorm
-	 pnhZ5K40fAxOGm/2KCFDQWIMuE8D/vzeViJTCrWPehL6s+vPFiVU2rH9CtpN4XyFPnXlr
-	 +LzEIzsOhxgHNgtWFpXgSif53UY/tbryXObp6obsCThkMm8QXAl1AEKCZoaTePW9NwhaB
-	 YN3KQl1FiwzGY9t8ozvK3Sr7sfyszIiWLvYakQ1dR3tHRgbS6lxZAqcXKZfZg2lqrYZEV
-	 ZoA8h0fjcWFcUQxDstAfoe8rcudz0fjuuWSkHVDrNajl1rD8YXF8/g2s61+e0wNwCPQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=viweymQX8n9jf43cOJYp0pnxnB4aMWSXxicFyU67iGo=;
+	b=JpEJteYxxmXLEaHH5AghINZLfnwKIgI+DjdXwpalgIKp4G3m6gWVe7eD/66G+27GVM3t
+	 UE+RVYByHzlC1ITvuB0KbCPCp+4M6O89CkauKNRzWFOBop3CxCdG2+sVIqOuDmhE30qE5
+	 7rdJrJXZzYKhi6a6mmzttYV7JMvgFpMCpnP17ejTjnUiZX2BWUjqdAAyr1dGiRlyjv4Io
+	 MmyVj0dBqJ3Y+Kn4kyJTyUp0+Hv9hqlNHtv+DpOqAIZIwXcDXtt3WYRNMVHSotdhjPZJ2
+	 VUVbK5wn3wlgbokkEUwwVs5rsYZQk4ZGMWuSy+1jk1J9p1slTgrJH6Ex6FzDqxaNsKg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798035033;
-	bh=GuMwb7f0nLG02nqQlKEQyjUMWcE30+fRg6RqFOckq8Q=;
+	s=default; t=1798035034;
+	bh=viweymQX8n9jf43cOJYp0pnxnB4aMWSXxicFyU67iGo=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=PD0P8EYpXlbu/4Nd0ttOoXQzfxks7k7pkL0N7mY5YiWKZWJyV1KYBCXDgXMM7ZyM2
-	 tsO5hHq3oKYX7lqXqruTdPBuJWMmcCCcsoRU72NQvRbn5QMikkUEYkKebFdsOckYpr
-	 /FMx7OYW096tLZ5KtGPjzMGWUGFVqnhr7dRaOCUqGhrV2FkQSx1Yevv1E2mjPgTXDE
-	 ZoprVxLV4hjVoU7ZIS4zPaDU7W1cPLngBGQzvoGwABRTLPw2zWlpCZnNtQhhyWcYB9
-	 N0z0tDv2vklt2QPbnY0mfnGxyRHOGBkSBAZYk+kRcYhf8rbpQaJpI4CLiqeZofU3sV
-	 KJ01UGRuV0X9Q==
+	b=i8I5EqOMHcOOzc7Jr+BepeuKFAzhE3dA6eqz7Wgw186Bwiq9iGcLW0GEAnjTZ9+gu
+	 2ppGQxp9BGPTr2cd1Pr5aHwL8uc4a7sQBhakhrx919J8UxvAcVg2IJZ2jDoiJcLKYI
+	 uEJRRWvaT6xnEjUQsib6xaQn9mgXTNU7HPNcB+OXCSVOm1QQnsEdZa50oax9NKk5DP
+	 ngwEll6gsgnEnVkHaAsXmz+YX3Xo+ViNGnulPjm3S0vD5edUxTM4dACUUUTgmJF7fW
+	 PrNYlFOiAjVfLqbRI2iABUhFDgfSv5NaCUosgxuSstTAOJZAO8F72HwbJswMhMMUqH
+	 U1JxQX/ieFDqw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 62BB880FF4;
-	Wed, 23 Dec 2026 14:10:33 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 06694330
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:10:29 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9E6E140B21;
+	Wed, 23 Dec 2026 14:10:34 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 59E00330
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:10:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id EC11340198
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:10:28 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 3FB4860B31
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:10:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zPhffmsD4_51 for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 14:10:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0F999403D9
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MZoYZhtrSpBd for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 14:10:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 18A7D60B08
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.131;
  helo=smtpcmd12131.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=dT6R5B4F
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=ddw5C/Wa
 Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 0F999403D9
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:10:27 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 18A7D60B08
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:10:28 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gN2xxWk6OV5J9gN2xxGkNG; Wed, 23 Dec 2026 15:10:27 +0100
+ id gN2wxWk4nV5J9gN2wxGkLy; Wed, 23 Dec 2026 15:10:26 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798035027; bh=jZqCr8lfrE7jxp5sa/IHzpz9XBJ8WhRnd+pWqAusuGc=;
+ t=1798035026; bh=KdyeNQYqK1llMPSAJz3kZiuajjbURO2aDBwk57wjfg8=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=dT6R5B4F67rBBevDbHgoO4jHKZk9QDEflvKngawF6gggUvDY02PhZlmqmogpGxy+B
- R6W0p44drgHufz/um4VBgti75ETungxB/8l5DOUzdQkh2wihvHfUI3EFvDPtjWo/Eg
- Abndkz7Gk2O3TFaKVGJuUmfFWCQ3Sg6PmjwicZzhVw4p4Zk8DmAsmbMrVf0+hCCbda
- WdEUyr0Rje1B88me39Taj8YSHM44oKRpYbvpxXCkuCxCCJyaYZh3D5TWO4cNubil+H
- xLC48TcDNlyr4GL2jYPyq03RC5zxbb8JOEERlR4fqgFfaMa76brUjUAM3Zjg9FCyuV
- oD71Wfg8F/pLA==
+ b=ddw5C/Wakpbb+cEosimP6tlDmixX6icVQLobwKC2qmK1v/VKldg/QftzMOFezAnUS
+ 4hRDt1VwbCukqsrsXRw3L6nmWL0yECyetgtkM0gGxuRTe1yutlGByfBVwLWVufadMR
+ GNEfjf+r5XNGVy8Eto4nZJr5m20gr42F7xelQ03JlmzQSgFzB872fXZQs9o7dwWffT
+ j6dznOmRW0AP9TtZuz3xIuQ35dJucF6t+X0l6qV3B/A1NzsA4s/oSJrRCUfdDA2riN
+ qMyuTdRwCeIuehPXY595cVwje6iBQK06vwMyyfcS94CGXZIfKxFQdurJSXvAn4HCc6
+ XbpVU+zPievdw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Jimmy Durand Wesolowski <jimmy.wesolowski@mobileye.com>
-Cc: buildroot@buildroot.org, Andreas Ziegler <br025@umbiko.net>,
- guenther.harrasser@mobileye.com, Chris Packham <judge.packham@gmail.com>
-Date: Wed, 23 Dec 2026 15:10:27 +0100
-Message-ID: <20261223141027.3536378-1-giulio.benetti@benettiengineering.com>
+To: =?utf-8?q?Th=C3=A9o?= Lebrun <theo.lebrun@bootlin.com>
+Cc: buildroot@buildroot.org, James Hilliard <james.hilliard1@gmail.com>,
+ Daniel Lang <dalang@gmx.at>, Joseph Kogut <joseph.kogut@gmail.com>,
+ Romain Naour <romain.naour@gmail.com>,
+ Valentin Korenblit <valentinkorenblit@gmail.com>,
+ =?utf-8?q?Beno=C3=AEt?= Mon in <benoit.monin@bootlin.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ Jimmy Wesolowski <Jimmy.Wesolowski@mobileye.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Date: Wed, 23 Dec 2026 15:10:26 +0100
+Message-ID: <20261223141026.3536342-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260901164232.3771190-1-jimmy.wesolowski@mobileye.com>
-References: <20260311173338.167112-1-jimmy.wesolowski@mobileye.com>
- <20260901164232.3771190-1-jimmy.wesolowski@mobileye.com>
+In-Reply-To: <20260828-xdp-tools-tleb-v1-3-463c25b5a99b@bootlin.com>
+References: <20260828-xdp-tools-tleb-v1-0-463c25b5a99b@bootlin.com>
+ <20260828-xdp-tools-tleb-v1-3-463c25b5a99b@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfPGVD9M5s5dDTFst0JgbBPDyvWhqoN6WpRTm/yAqohMCsEnnuLVhrF/x6jKI05p7EIS0RZUWuN4uwdgnFga3xI5hy0/nu8ncEDXYXbgjmIwEe3mgibNa
- RMoVjkbFtjdNfc46mVpQIo+c+zBn5lg/ARedv1rbSdnlHxeth2nir1LJTxxS0/Zq1VqDkjf1md+uSk5ZLrVTKYKDVe+bqmYjVp+t3e9AurPR8O4h4O1rDFAI
- 0/jzbgGPLo3HBVuFDmUh//xlyTue04DeLTDhYLWi5N8cGACYlIa0AZhgvU1F8nMDFKNL2dcc7nsfKSaSDPoSOmzjozW1zxCCc5cgPQL5ll2ylNxa9q0hGaDp
- ThLp5//9OJfm5UpFFPnaLpnFRBgpmw==
-Subject: Re: [Buildroot] [PATCH v5] package/coremark: use USE_PTHREAD when
- possible, allow custom CFLAGS
+X-CMAE-Envelope: MS4xfJlVP1aL8Ck8AGXP03nFW8dzJru2Wdo0FDlkP50ziZNCTFvv42CnEHXbw4WmS1QDfqPXvjyzjjEWzJV7XWqphdCspOEJf11gwkb7CDHYUCYuLLx44PqX
+ Gf+9q87NrhaQE0VEmq1EMGRBTmcyZRk97nmtGaYdNa4umaufOorpSmy1TS1+myCr5ewNNGlXccGWgkRaST+YbLKVkTaa7OtBULZVekFyn7r3JWUc6FjqE5nJ
+ JJutxmxVXUF5szd11QjpqOUWH9KzVb+sK/pNlvJf3DO92N2l71WtBs64j8KRz4Kz9onkUy6RJmvjRWA62yMkjF3cT3sarNZrz2Yzkix4DV0MhWclluADfPXH
+ bL0kvOa43/578oOTTJ2UoCuGbzqcwOtmr+UbORZa7aMg3/1StUT5z7q0RBXQ6FIbq7IUYJEpXOgPApbY9k7ov4gJQWPZTNGKykeQaCYUykJAU1LxFPJV/1cL
+ VdpyIyTJYqQBg7zz4xNjtSfRvbeD88kQpvwtXvj78l1bDLLx1FilYKsdhZEfgLnq3PGxNWl7f7q1hRrnMK0saRHPzmWgZELuFcMYGizuDEQrRUxoPjeQtwPH
+ pWbaTJJCGs2fEW8weTJY131FCpK5wMkt2ofn9SgXhwU1oRh/oAImj3mSf2gofRXxzg+huZlOyZxHtvg3DIqRhk/1iPJ7+psjw+IBuBVn75/Ueg==
+Subject: Re: [Buildroot] [PATCH 3/4] package/llvm: add option to build the
+ BPF backend in host-llvm
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,45 +130,26 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jimmy,
-
-> +    $(error Unknown Coremark implementation)
-
-With CoreMark disabled neither choice symbol is set. This error is
-evaluated when Buildroot reads the makefile, so even make
-git-show-depends stops at coremark.mk:22. Please remove the
-unconditional error or guard it with BR2_PACKAGE_COREMARK=y.
-
-With CoreMark enabled the default pthread build passed on x86-64 glibc.
-
-> +config BR2_PACKAGE_COREMARK_MULTITHREAD
-> +	int "coremark number of parallel executions"
-> +	default 4
-> +	help
-> +	  Additional CFLAGS to pass to CoreMark platform specific port.
-
-The help describes extra CFLAGS. Please explain the number of parallel
-executions here and give it a positive range.
-
-> +	  select BR2_PACKAGE_COREMARK_IMPLEMENTATION_THREAD if BR2_TOOLCHAIN_HAS_THREADS
-> +	  select BR2_PACKAGE_COREMARK_IMPLEMENTATION_FORK
-
-These lines are part of the choice help text. Please use a conditional
-choice default if you want to make the preference explicit.
-
-Best regards
-Giulio
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+SGkgVGjDqW8sCgo+ICtIT1NUX0xMVk1fVEFSR0VUU19UT19CVUlMRCA6PSAkKExMVk1fVEFSR0VU
+U19UT19CVUlMRCkKPiAraWZlcSAoJChCUjJfUEFDS0FHRV9IT1NUX0xMVk1fQlBGKSx5KQo+ICtI
+T1NUX0xMVk1fVEFSR0VUU19UT19CVUlMRCArPSBCUEYKPiArZW5kaWYKCkkgY2hlY2tlZCB0aGUg
+ZXhwYW5kZWQgbWFrZSB2YXJpYWJsZXMgd2l0aCB0aGUgaG9zdCBCUEYgb3B0aW9uIGVuYWJsZWQu
+Ck9uIHg4Ni02NCB0aGUgaG9zdCBsaXN0IHdhcyBYODYgQlBGIGFuZCB0aGUgdGFyZ2V0IGxpc3Qg
+cmVtYWluZWQgWDg2LgpXaXRoIGFuIGVtcHR5IExMVk0gdGFyZ2V0IGFyY2hpdGVjdHVyZSB0aGUg
+aG9zdCBDTWFrZSBvcHRpb24gd2FzCkxMVk1fVEFSR0VUU19UT19CVUlMRD0iQlBGIi4gVGhhdCBj
+b3ZlcnMgdGhlIGhvc3Qtb25seSBjYXNlIGF0CmNvbmZpZ3VyYXRpb24gdGltZS4gSSBkaWQgbm90
+IGJ1aWxkIExMVk0uCgpSZXZpZXdlZC1ieTogR2l1bGlvIEJlbmV0dGkgPGdpdWxpby5iZW5ldHRp
+QGJlbmV0dGllbmdpbmVlcmluZy5jb20+CgpCZXN0IHJlZ2FyZHMKR2l1bGlvCl9fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmJ1aWxkcm9vdCBtYWlsaW5nIGxp
+c3QKYnVpbGRyb290QGJ1aWxkcm9vdC5vcmcKaHR0cHM6Ly9saXN0cy5idWlsZHJvb3Qub3JnL21h
+aWxtYW4vbGlzdGluZm8vYnVpbGRyb290Cg==
