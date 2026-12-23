@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2CC606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:09:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7591D606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BYhxTHen;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Pnr8PHYq
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dvlMdF/e;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=EWObQ1f6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7A414605F7;
-	Wed, 23 Dec 2026 11:09:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2044D60AEA;
+	Wed, 23 Dec 2026 11:09:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SdO8bB2f8imt; Wed, 23 Dec 2026 11:09:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A66DD60AD2
+ id ezq46MAjtpTS; Wed, 23 Dec 2026 11:09:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EDDF860AF6
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024181;
-	b=sbkZZtHpX6f32Uh+WnNcq3P/5EcZGcTCuf+MFo1UMhIrmY4CykjzoW/PsYTO1ALZ+1n+
-	 hytSU+ScXMM+HtCaon6Mb7ZyRmpnm7k7///S8WE7WMHeksp18DSu3gf+4iiZD/Nd7RSPm
-	 ZX8ROrtgpJGVsp2Bvx0hg8PNLUosFVihTu2fGSfvntAS90w7LMovRidQFMl6jBf22LgT1
-	 uV4TGFfglpFVSjUK+6ju3hBScgWmdM8b+DunxqPiJYj0dPY01tamP52lstcarsm0er/Z7
-	 j4H+tYsvnGH+uxmPNcUYBgvjKU8gTqxpvP4Zc4CFfqg8oLmDRpo5KBJsMG3XlPS7z6Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024183;
+	b=Eq1Xb6UeRjUUp0WUMiaN200jd1jDsCbnEoJKOaesfF2m6Sx+Td5fuWuXD6lvO2642+L4
+	 svev8jPJ8gp83sEA7F/dEOEYYFRWBGLICErJCOdzBRKbMR1Pj3ZZpeSa8mnqTfcocPHg7
+	 HPPBaQj17Mx4D2Bcmw8pozVujfVvUIjkHxvOHORgajtFEXt20cc0SOMWHM3pJWb+AjLxC
+	 HFtSdYnPEE+mRweMPkwtiouQmeopfT/lBF+KcbF9wNH1cv+DMSnJM4e0MS3st0Kef7epb
+	 L9SxPJN4/uAYecyRXWuqwYPWjLSPseBooov1szV6yb/qXZWrBB2kqMXFq/VDstG4hIA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024181;
+	c=relaxed/relaxed; t=1798024183;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,44 +32,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=N8tTQHmJ0tVth1Ry3avpzsuKFCRsO3NxMFHE8m97awU=;
-	b=K6zeoPAsu5ptkdwDRqOO891pASKCb+iCibzhFxn9LklIj9wOzE3CRgfiMHWs/luoSZOs
-	 A4/5kcYkhRPm//wpoUPLkm0rEGlo1Rzw3yYdIQwcGQssPRoTmdWHgCerp2rQCaSRMjCEV
-	 ISqUi015KnSq4neevhNFBbLO4KGZulsxVbWhqXFcSzJOnjkF+Kb+PCPSwUG6/XxZ/hIXY
-	 o2hG5AFVqTKV0yvR4IxWtX4GtE95/eaOMBkcfTEOYUCJc2Ud0rs0GKc4MoV1DEgiehlvK
-	 ZGxUzOukGqwY2MmiTwxdmriNWMhvGv9niwLM4WKFwbuGQIzbooTh+5KRMV9xuOS5Xgw==
+	bh=oJYZ89u35Z6ERNzCZGKBpEFp0VASvVbhAydeFbRLieQ=;
+	b=aEvG+Dt5dghkHrztBqXB3kOXo7D8nQJvAQkVCDSAeOi1BoBEL2HOFQwddJeXdcvK//Sh
+	 E34LUxfUDaXXL1ns64BMYjwbwJMdFDygrbpueR4fyd05ZEMXop6tB9GYMe2rY3JxKmmSd
+	 A1khXkg5rg8kJUfdE9qFG6U2oYPAEKHQLxWj1o6Nb2S4Nuy0XI28WbHg2rzSi7wOdmOL9
+	 vWTQc/jcT2jS+WiqeqZQOQWRar5tNpRmaUlMX5Uejc7w20X+ePqvfhzHfCLRTdJcX5Ixf
+	 /GHlves8a/Ju2Y2EIOHqVNd+lSREyNEbPPIGbscmd2LS7PrflDvtE0DQM0HvudQqThQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Pnr8PHYq;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=EWObQ1f6;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798024181;
-	bh=N8tTQHmJ0tVth1Ry3avpzsuKFCRsO3NxMFHE8m97awU=;
+	s=default; t=1798024183;
+	bh=oJYZ89u35Z6ERNzCZGKBpEFp0VASvVbhAydeFbRLieQ=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=BYhxTHenvE3u0XesnlLzGEs4EFBTU7T7al+MaxPJDgbJMh0CMhybCOLZRkQiS5yld
-	 IOhUpHT4AvqRy8hT3JgB4O7RiJXGBVuC31AC9UbgYMYRKAYy8cOh3eBzs2LFmn/Ilf
-	 fMMSithH8Hx9CcX1t3/ByLS8r5Hgrb3ZzOvADWjhCZaHtXuYl+aOgGUex39J0GQp3y
-	 fEtXc7zrZtS5rke3pm8VPB/tAqMgJJ5C0zCRwPpX1ZKj1qODGvUepni/BlVZzgZlvp
-	 z7qnP58Tzq6fWRqHMFxYl6oKnEIWeDmsLE4gTmQ7gqbjA7iF4Q3KnpW8xHTpn1RcHD
-	 cQANh9fxdwvlw==
+	b=dvlMdF/e0iybxNyszLOsIJSyFhfcdF/0KBCrizAkqOTSRRuvKh1+/kVklWOSAMM20
+	 mhlOW2YCGs+jTmu6Sqrx5s56ijh+3DdRT+JDuy54DjnnQubo0Qc74aNP4Jvmy6qY8j
+	 y9zwyEbS/MlodU210G2sfDFlOLGmyPCvKWTF0RmXTTQK/NvZq5Ddq1QpuSWyRr9ZOy
+	 iDx46kPvL/I09wuFKoUs4BepHM1LHtxsO/E5MnRuc8u0rO7vLOzjeqUWuVmibGiLKO
+	 JsZyxq7fcbd+vVoPhhtS+Omn3Yran3kKQZ64ibpZvqBSswWzILeGORwRmBEqFJb5DR
+	 Lmvf8gwnpAoDw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A66DD60AD2;
-	Wed, 23 Dec 2026 11:09:41 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id C962075
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:09:38 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id EDDF860AF6;
+	Wed, 23 Dec 2026 11:09:42 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 35C8D35E
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:09:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BB22160AD2
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:09:38 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 26C7B60AD2
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:09:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QsvLazeEHFkb for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 11:09:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B073B605F7
+ id d5oWORmr9hNp for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 11:09:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3A4E4605F7
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.117
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
@@ -79,38 +79,41 @@ Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=Pnr8PHYq
+ header.a=rsa-sha256 header.s=a1 header.b=EWObQ1f6
 Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B073B605F7
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:09:36 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3A4E4605F7
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:09:38 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gKDux6FWA6VShgKDuxiLnj; Wed, 23 Dec 2026 12:09:34 +0100
+ id gKDwx6FXX6VShgKDwxiLoi; Wed, 23 Dec 2026 12:09:36 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798024174; bh=Lkar7xZsfZIXY+m3Q+dg95tXxkDRDQLf+JhNq0ibtKk=;
+ t=1798024176; bh=B89k29NKBs7ApRb9xNukYzD41JEvA1GGSC+7pe9w6w0=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=Pnr8PHYqxWGGJxxW2NVZ03+eeDmA6EQJmEvD2qcKEPsk/40YY6v1nieITy0gRaw4s
- FhpqFCbT783SXiMjPQ1GzpDNeXrtr0KcQ+kXYI4lFNopY20P5Rtd6dcSyxQLk2pwnh
- imnzgn4Eref2vGSJnksm4MnvkZqBb9hRjDf6mWp77sYbBsyzKO8KpiTcE6BNqANzaR
- hZnv0wo4hwU/8+rz4vJRsgwt7Fva6sfliyXCc4Ec+gVl5fp8IFbM+uI8LDvzAcVKU0
- y4NzQ4WU3QdpW6IQjUHWdimxYegLOHfpnsbNEB2Ja4ULqF80DXa75QxKJOXEC7YLdz
- EL3D1nq2DliQw==
+ b=EWObQ1f6HlxfOT8zzwdr+FzZOtXefelgDz/fpFZv0e6riKoqHFkTuvux/Bdm9MfAS
+ LJgHX2q8NV+1OyobSx53naLZtM3mjhZMwNp3KMlEsvqbXa8yXxk4FpH3yfMDQhaDIP
+ TcZfpGJw0vOu3rEp0FtjzIE1D1qOOAn0wr71tYp85V0KPwq3aPZngQBnImkkVKrIkK
+ w7dL5OZCw96FCyXbcfUV3sxMybB2sZKLsYldrpClrDj/BnY/4RrvQdm3Wrt2FgTOhy
+ aHKGQWGVpObvwJyWL+3eE+d/lae9CBjwA7mUQQGKJjVPFQIoB97AH5XT3vUtu0uyhv
+ BFd4kA8YiqP0Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Bram Vlerick <bram.vlerick@openpixelsystems.org>
-Cc: buildroot@buildroot.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Wed, 23 Dec 2026 12:09:34 +0100
-Message-ID: <20261223110934.1742780-1-giulio.benetti@benettiengineering.com>
+To: Christopher Obbard <obbardc@gmail.com>
+Cc: buildroot@buildroot.org, James Hilliard <james.hilliard1@gmail.com>,
+ efibootguard-dev@googlegroups.com,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Wed, 23 Dec 2026 12:09:35 +0100
+Message-ID: <20261223110935.1743232-1-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260616-package-kernel-hardening-checker-v1-1-f12e90749b0f@openpixelsystems.org>
-References: <20260616-package-kernel-hardening-checker-v1-1-f12e90749b0f@openpixelsystems.org>
+In-Reply-To: <20260618-wip-obbardc-boot-efibootguard-initial-pkg-v4-3-65fa5eb2acf4@gmail.com>
+References: <20260618-wip-obbardc-boot-efibootguard-initial-pkg-v4-0-65fa5eb2acf4@gmail.com>
+ <20260618-wip-obbardc-boot-efibootguard-initial-pkg-v4-3-65fa5eb2acf4@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfM6ys/8qF57jrPu+k+UcvdbOKfSYewDYQjleB8r8aq1jwAzj9/SSX3rbN3oabKVOicvz9r9th2t003EPMzi18MqsqJWnBd8ttwTd0eLj+1Zsr7jHLbFg
- 3mG2qudzK0ogQvHAjc2Vu8JV0TB81j1PC7VdTLql3o8NvyGg8hObp+IYYWH4nI5tltXViDrliEvFuZfe411x3V8ZMDacmx6nWtzcBp+JZDaSINYVMbjywqoN
- G+z+4VTfek6zajKnE7xBxIG2F+iHQ8f6znEICF9udsbvgAbAYP/hkaCSOJEKG8Ftkl/owHCgc8dA+pukGTIsQw==
-Subject: Re: [Buildroot] [PATCH] package/kernel-hardening-checker: new
- package
+X-CMAE-Envelope: MS4xfKduSMQ7mS2z28yj8kDM/aQ0DjLm3lhhiawDULSfx7XJrZlJs9yIQl8c8Wea4Wwc987NDnPwVTokSWC8d6QMkyfhu3QF647ACYjSinbHXRBCDiYYxGs2
+ Hpmp8kDbctyOzIxcEGufUzo4kkHpGAFj+Itu9S2Ntz4tDayd9YvWMKeonjslWXweaCPUBmMU3HZxtJ/l1pmo3x0wwF7guuJLHyHQRmYdstRr+n6LTOyzMQDa
+ kd/4pM0mGUIhURYpedlq3EUIA857wDEt3+7uqrC6IaxG0EdDQMyYiCBAiLpneP6ex8MUpt/Xk3ODUa8yDdbaLRljdAtNZmKCd6E8Exveg0ekunJEJ2LFfzJl
+ xd9pmdAFERhUTz6bkXXnGLE1sSxjag==
+Subject: Re: [Buildroot] [PATCH v4 3/3] board/pc-efibootguard: add example
+ EFI Boot Guard recipe
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,23 +128,30 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Bram,
+Hi Christopher,
 
-> +KERNEL_HARDENING_CHECKER_SITE = $(call github,a13xp0p0v,kernel-hardening-checker,v$(KERNEL_HARDENING_CHECKER_VERSION))
+> +BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_STABLE=y
+> +BR2_DOWNLOAD_FORCE_CHECK_HASHES=y
+> +BR2_INIT_SYSTEMD=y
 
-make host-kernel-hardening-checker-source warns that the hash file is
-missing. Please add kernel-hardening-checker.hash with locally computed
-SHA-256 hashes for the 0.6.17.1 archive and LICENSE.txt.
+I tried pc_x86_64_efibootguard_defconfig on master. The stable toolchain
+has Linux 5.10 headers and BR2_INIT_SYSTEMD needs at least 5.14. Kconfig
+silently selects BusyBox init, so the systemd watchdog configuration in
+the overlay has no effect. savedefconfig drops BR2_INIT_SYSTEMD=y.
 
-> +KERNEL_HARDENING_CHECKER_LICENSE = GPL-3.0
+Switching to BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_64_GLIBC_BLEEDING_EDGE
+gave me 6.12 headers and kept systemd enabled. Could you update the
+defconfig and retest the watchdog with that configuration?
 
-The upstream pyproject.toml specifies GPL-3.0-only. Please use that SPDX
-identifier here.
+> +	vfat {}
+
+Please put the closing brace on its own line in all three vfat blocks.
+utils/check-package flags lines 2, 9 and 16.
 
 Best regards
 Giulio
