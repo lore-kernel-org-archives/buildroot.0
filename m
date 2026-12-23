@@ -1,73 +1,72 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B231606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6245B606A31F
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RkXM4Om+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=QWFQyEMl
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dH05GpBA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Ar/R/fWV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1D92060AAA;
-	Wed, 23 Dec 2026 20:34:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3E76A40AB5;
+	Wed, 23 Dec 2026 20:34:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OC3kV59aHik3; Wed, 23 Dec 2026 20:34:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 24C9F60884
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058091;
-	b=ZHwShxvlDq0O4/euZSl6JTtpIs8JFqIb49tb5+5WvBDh3DFYZGpKfaRpoCDDDwht+MNR
-	 XVMe4eVaZbeAGUefUgFn6k4YN5GqZIojCqbw9KLqr55lJeK+knK0ev54qi90jGcxZm1Lq
-	 5jNXUgE/+m10kI2IP/gcA7EnkDRK/r9+ZkvST56VxeWEkTr8/n87W/yYX6AavbG2zYR7i
-	 A5KhiJArAc6X1MbnDpFk0jDNreQQOguCTc50bCS+cG7qx6DvtqQpwyuJnNjgJEwqEd8xR
-	 wFnIptEuRVcIsTk99OqvRCaiM49TNWn94uX8Riop8WzILP2uOHCJ3HmVckKyeoTNSjQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uadIvqfx3gRk; Wed, 23 Dec 2026 20:34:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5D5D540B44
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058092;
+	b=GqVoXkkDo2dhHsyEf3zBXnLaizftIJHwBg31g0DnZZ+F9f5QWd//GSCi9hyxIBPHYQRs
+	 c7oyt+IaiieVykuaKTrKchm5+EsrI52f3PRbrONJ94nmXr0uG3mWHTZe9Ze54n6Ru1Y0w
+	 b2jwyN5sFyKeGHI7KfEAIuXC8Wt8aKQ+Z2zfAF+SBdfMYCrHk5/v+aONOZhWiidUyga3a
+	 xh8L//EzBXutiCTiD0IgxXdjopwVWL++717klOYaoNpJc7ZDXhC3l12hiq1YPzHIw891j
+	 GJF+M8DBwqySIURC2s1s3nfyvxweQ5gkEenTc9G5CghxEVIEBnMdU2uNLchagWcP88w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798058091;
+	c=relaxed/relaxed; t=1798058092;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=HvBcELWUUGR/e/v6ccGSCiF4GyE62kMG/sGMORIpvvQ=;
-	b=jbKqKXtiBdbq85a7SZ8JUpemwO+UqgeZRsDNF1Rt4JGExV5jXN07FNDj9AN6n+C5u0X1
-	 sgdccjJtEleL08eeO4Ol2gA8EfjOn/FzRYyiOb7Rd4DtyCzMHqKAgDMtKrwXN4cyHXSyy
-	 u7Wwlsm0ClLSqsbO1Vhho3clCTA7hjTeiYZjAPWntBEt2WT4dd82CEqysWzBfqPDrLHkG
-	 CEoo2tfTloKnTwefgNVj5E0eJ2cn8xUoLpVDoM5Ynkrh97x9WQ2BB6KkRS6/3snpkiMWa
-	 EMt+ZSa71NDu7TS/C4Jp0u+31GEXm3IuQsItpqoPtKFN9eL3m2h8bRFRx67pL7Ekl8g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=5gbi/5PMop09zgU3sTuwxVjkZ9OKrOb9//3pB6NfG44=;
+	b=NQ4n8ySyh4dADYqFtDgQ3UImADPKAnhbYDriqlQVD277gfQidQ6AukaTlQ9vbAKs4UYo
+	 V+rdKKsZzJ2loPUOq/zU/vXsewyVWuICVM9GLmWDJp6VFdpmvNfee/THGbErIbBUPbBZe
+	 u5jabtGyCiAiynXlAw2gW2gILHlVEu62p8vuFSxk6WxyKuerSEbL53vunMxGVrWMKOiSW
+	 alBmzy3DqFBTl1KKpBWIZcR82YFqLo+5nxaVi559C93mBm2lqnx5cryHXTL1fee9qideJ
+	 4amDMQoGy022Eomj7OuoXTfJKblhl+ZVYOubf8ZXmpJdzBAWeIwacaC9ZNqcC3uwmqQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798058091;
-	bh=HvBcELWUUGR/e/v6ccGSCiF4GyE62kMG/sGMORIpvvQ=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=RkXM4Om+NN+GfBJV5Vv0HGG1seR8DeKZJ9Au/snmHyfScJhmRN+3GM+fnnuqjP84b
-	 iSNRLn1upA39nv6MmYIjEqWNMHGK4cCB5Hxd4Fwzx0FfRkd5ldT82UEkd2DZ+zJXOl
-	 luqFixswTl8kT362bQ2RBSEjwsTEOrpjvWePcZ7D4sKHRTBpfypLYe7k0cO5+2fmzc
-	 851xJvj5PiJewkZyp/IMEDtBnFRGrZ6mq6lX7jFfIuFL8vp8TCyUbVm4EbBlQI/RTg
-	 Lz/FekfaJROjizY2kHYleCBd+HMwAPpT5xEfYrA4ehFGOpQ9ngrrps6AyqZXw0wiml
-	 7sLviHoM6+hoQ==
+	s=default; t=1798058092;
+	bh=5gbi/5PMop09zgU3sTuwxVjkZ9OKrOb9//3pB6NfG44=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=dH05GpBAPlb5ItS5Qil61zGHjBrDsRhXevLiedu/S3mAXnyD9dzAwPJkW6S9bTMl8
+	 /cpBBYTNoamMUdVGGGJXRv4Tn0Wpc4kg9d6IjQJQfyu6tobeRnrp9GogNhCp3FlboI
+	 jI7wBptZyNitizTWlAhML7NqlX90URfeSJfwmt10QfNi6IKb7WWfy4aAmult9ZIfg+
+	 cKj7so4KoA8P+AoFyz+Z2yCX9WWIqEuqczo/2NUhQXuJ0/8a3S5X2h2AIw1ExuToP1
+	 /Cr8Sw8rz7schyfpjwoMuz7PS1w7YQ42aTFi4Q6PB8ALixSdKib8MAAzRmywVC0TQI
+	 iksk0rDNsjupQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 24C9F60884;
-	Wed, 23 Dec 2026 20:34:51 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 2301A3F9
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5D5D540B44;
+	Wed, 23 Dec 2026 20:34:52 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 28BA244E
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 124C5403D9
+ by smtp2.osuosl.org (Postfix) with ESMTP id 12EFA403DE
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jKEZbMbmwOND for <buildroot@buildroot.org>;
+ id OuCdMZSVZDwT for <buildroot@buildroot.org>;
  Wed, 23 Dec 2026 20:34:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org C57B540149
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org C5B89402F5
 Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
@@ -77,35 +76,35 @@ Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=QWFQyEMl
+ header.s=a1 header.b=Ar/R/fWV
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C57B540149
+ by smtp2.osuosl.org (Postfix) with ESMTPS id C5B89402F5
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 20:34:44 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gT2oxpLaGkTaPgT2oxQe3P; Wed, 23 Dec 2026 21:34:43 +0100
+ id gT2oxpLaGkTaPgT2oxQe3J; Wed, 23 Dec 2026 21:34:42 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798058083; bh=HYScmyztG8b+Zv7YLHmi9zcoj6uaJDixaQnJcZyeys4=;
+ t=1798058082; bh=CfFdJ4T17vrvkGx4CiflNGoHVQ9WJGZNr1ZqVkE/mAk=;
  h=From:To:Subject:Date:MIME-Version;
- b=QWFQyEMlqn+qbCLA3s2RcdQ42okr//aFib3QUaHcF52DDSPpW+It0VCmgNBMU05EG
- Cy7i1/JrmsfMHe1bvFAyfP/sHp6St2FOT5rXPtyE+s5OjJmltqVV/makqNWgTwIE13
- DXW3LTm6eMyj4oZeEPB+z0lAjQIWjbLJJPqrnm3vVTT19nTclH835S70w6VbYJiMka
- 6ZTT61db3FO93SGavbcHcJyuwNDUNYR5NNW0o2leQ2i4lr7OhxAwSPzo03Id79vrJE
- LV2Hjb/M1Ywo8XfYW5wE/fYXl+BxMuUZ5uOvMchK0OY6KEc3Zj4mJ9VTgvTfkpmynE
- h4z6Z7e8kKQUA==
+ b=Ar/R/fWVuaCCKRNyIPH3J9jOD9cqUTf9ZnKGHOeGGvZA1FNe5tGfoW6T7J3LCZC6r
+ fJkC9LJo6kZ3lWNeBgZynJiHvXt52ISWSbmHgF0skt3BAF6hj3HO2XVLt7wB/EZY5V
+ bHhHcd0gI7ll2SeIfFlH7RGr0KEEEpBLNRVQMcEU4eWiji1IuaeHf6kGVhXK9cYEIz
+ KhXkdQdAJxLqcI7iUwWULVsGZ5SP9pTT65JY1cdA057fdhxBJ6v8SYVxFnCSu4w4Lu
+ y5O65UWtYdEd63tvhahykMWhrCEBixH+SYmPVqi4Z8yfJDhtp1IeLr0aqA70iXahvd
+ pmwelwtZPthkg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Wed, 23 Dec 2026 21:34:37 +0100
-Message-ID: <27b7562d0afde9ae37092f1c524f7c68df2c0f9e.1798058051.git.giulio.benetti@benettiengineering.com>
+Cc: Fabrice Fontaine <fontaine.fabrice@gmail.com>,
+ Thomas Perale <thomas.perale@mind.be>
+Date: Wed, 23 Dec 2026 21:34:36 +0100
+Message-ID: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
-References: <b1b07d25df0bbd4c0ad6d46f9f162bbf20d4d350.1798058051.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfHt2r9cDkvLaBu1yI6s5smIQeu8jXgbwRTTPXXLbvJ6ddaFq/X8XQl7oQolFmTuogp72NHJVHRGA5mp2mUUHIQj71N8OgrD27aJKQqe1dEjmM+oVl/Wa
- iQHztTQ/f7iNX8mZnvMa9K1cV/KbrM3uTZy2aEdhhK2YcSwRW747+ce88755xYtcjMwQTgIrdjPhej2WEqpO1UvOwIW3vDUmMvoZdoMQOAxLExPJy7U71Vus
-Subject: [Buildroot] [PATCH 02/10] package/passt: fix build on 32-bit x86
- with AVX2
+X-CMAE-Envelope: MS4xfDNxIBIEuchzMwf+mF+pQyXJPtQP8sTO1he0ymKzZhl9O9qPsy3mwkiv+xjDkKSXRekv+Y7PpZXthcBdNtXLNdHy6cDDo99ply9u9kDhNoadZL/WbeYH
+ aUNlzLXe6bLS94mllci+Vh5zSriIA6GrwyWpxMnY3ieFrK0rGx2NLmKe7kWBG6rbXaoMj4H8ZpMDeZJwkEDglcLKaG2BCkoouLJT03TiS0TSCjrRH48wtOMx
+ JTzbL5yo1hg9E66Oaar1rhj/23SzN7/XpnlhSJD70toyfWgcK0oqo8zC7MLqkKt/
+Subject: [Buildroot] [PATCH 01/10] package/haproxy: fix build with -Og
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,80 +119,42 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AVX2 checksum implementation uses _mm_extract_epi64, which is
-unavailable in 32-bit mode. Fall back to the generic implementation
-on i386, including when targeting CPUs such as Cascade Lake.
+The jump from HAProxy 2.6 to 3.4 brought in a newer bundled xxHash.
+GCC cannot always inline XXH3_accumulate_scalar at -Og, which makes
+the always_inline attribute a build error.
+
+Disable the inline hints for this optimization level only.
 
 Fixes:
-https://autobuild.buildroot.org/results/627135c00d1ce984831868f22d3c52f9b5d99d84
+https://autobuild.buildroot.org/results/f34ad6005acb57dcadb5cf8713768f3ae8532c2e
 
-Fixes: d038cc47cdf8 ("package/passt: new package")
+Fixes: 05021d4075ee ("package/haproxy: bump version to 3.4.4")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- .../0002-checksum-limit-AVX2-to-x86-64.patch  | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 package/passt/0002-checksum-limit-AVX2-to-x86-64.patch
+ package/haproxy/haproxy.mk | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/package/passt/0002-checksum-limit-AVX2-to-x86-64.patch b/package/passt/0002-checksum-limit-AVX2-to-x86-64.patch
-new file mode 100644
-index 0000000000..2cf7599935
---- /dev/null
-+++ b/package/passt/0002-checksum-limit-AVX2-to-x86-64.patch
-@@ -0,0 +1,49 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Wed, 23 Dec 2026 13:12:44 +0100
-+Subject: [PATCH] checksum: limit the AVX2 implementation to x86-64
+diff --git a/package/haproxy/haproxy.mk b/package/haproxy/haproxy.mk
+index 417d862e03..8be6b0ee46 100644
+--- a/package/haproxy/haproxy.mk
++++ b/package/haproxy/haproxy.mk
+@@ -77,6 +77,11 @@ HAPROXY_MAKE_OPTS += ADDLIB="$(HAPROXY_LIBS)"
+ 
+ HAPROXY_CFLAGS = $(TARGET_CFLAGS)
+ 
++# GCC cannot always inline the bundled xxHash functions at -Og.
++ifeq ($(BR2_OPTIMIZE_G),y)
++HAPROXY_CFLAGS += -DXXH_NO_INLINE_HINTS
++endif
 +
-+The AVX2 implementation uses _mm_extract_epi64(), which is only
-+available in 64-bit mode. Use the existing generic checksum code
-+on 32-bit x86 even when the target supports AVX2.
-+
-+Upstream: Sent to passt-dev@passt.top on 2026-12-23, Message-ID <20261223203113.3771982-1-giulio.benetti@benettiengineering.com>
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ checksum.c | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
-+
-+diff --git a/checksum.c b/checksum.c
-+index 7c62e42..27b739d 100644
-+--- a/checksum.c
-++++ b/checksum.c
-+@@ -282,7 +282,7 @@ void csum_icmp6(struct icmp6hdr *icmp6hr,
-+ 	icmp6hr->icmp6_cksum = csum(payload, dlen, psum);
-+ }
-+ 
-+-#if defined(__AVX2__)
-++#if defined(__AVX2__) && defined(__x86_64__)
-+ #include <immintrin.h>
-+ 
-+ /**
-+@@ -584,7 +584,7 @@ uint32_t csum_unfolded(const void *buf, size_t len, uint32_t init)
-+ {
-+ 	return csum_vsx(buf, len, init);
-+ }
-+-#else /* !__AVX2__ && !__POWER9_VECTOR__ && !__POWER8_VECTOR__ */
-++#else /* generic implementation */
-+ /**
-+  * csum_unfolded() - Calculate the unfolded checksum of a data buffer.
-+  *
-+@@ -600,7 +600,7 @@ uint32_t csum_unfolded(const void *buf, size_t len, uint32_t init)
-+ {
-+ 	return sum_16b(buf, len) + init;
-+ }
-+-#endif /* !__AVX2__ && !__POWER9_VECTOR__ && !__POWER8_VECTOR__ */
-++#endif /* checksum implementation */
-+ 
-+ /**
-+  * csum_iov_tail() - Calculate unfolded checksum for the tail of an IO vector
-+-- 
-+2.47.3
-+
+ ifeq ($(BR2_TOOLCHAIN_HAS_GCC_BUG_90620),y)
+ HAPROXY_CFLAGS += -O0
+ endif
 -- 
 2.47.3
 
