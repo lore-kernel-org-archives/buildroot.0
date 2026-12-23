@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F875606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 14:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9D8606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 14:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nTRjPBAV;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=X6rShIiW
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qnrXTRoE;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=deeNYULp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1062C40B4D;
-	Wed, 23 Dec 2026 14:52:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 33BE060B66;
+	Wed, 23 Dec 2026 14:52:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id B0eOzHSJiAS8; Wed, 23 Dec 2026 14:52:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0149A40B4E
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798037536;
-	b=iMBdOo+z93UjYnK/wflP/9oYZDkYQIU1XkV3wKdrKZFHq+ug8747pgdMx10tWQ5HgvKM
-	 MB5CTatRfBnJOiZkZhqjH952exJc2cq7Aw+y/c8Rl/A4JqxtV/KtnBLcboyHdPKGJU2t+
-	 4swT/hHtJeK5M8gZO2KXklB/707y7bBTWDshtVx3MdGmV7VXkmEham26MDkIJb0Xq6wHC
-	 0P/gC9hQOShdChJI2l1Y5RWKivdKLSJTHM7C6cHxYafHlRxZetuo3RXPZfr/xPO9u1Ile
-	 EBZt9CUxRwUqvmz0rVOyFZIvtJ1bK8JJ8oOp22bvOd/14b2mTnKS6B9D7Q4vqB623IQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JSIwf6nhECya; Wed, 23 Dec 2026 14:52:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9F4FB60B43
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798037537;
+	b=J1PhKk7izki5AIMtO0uDgDiNhDe+qQ3z2fqiwoYlBuSoHBJMMaXJZx8pTh4DL5cn6HXl
+	 ZRxh3j+ruB+MTPfQ9gIzyINb6Cqg9S0LDIjMf600M2SGXdq2jCjn+pWtx/STsK9ZUOJDQ
+	 VLqUcnMvDvr6c+Gag8NYendEoSC8JDWmG22qXDqyCZx/C4TDq+0MbOb4BSEjuS8V5uoN/
+	 F5T7JQqnVAwLp7P/hM+vC6BQikFX075g5iKmeG1K7CHfg+VFUy9e8H1ksFmKrYynR3Ir9
+	 MRKRvudhkLxR8zbYD0tp47pYOtN2TY0I3kBHPqlk1uphwaANNEz8DGQGt8LEr14TouQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798037536;
+	c=relaxed/relaxed; t=1798037537;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,107 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=uuSts1wf+GUVsfScAiPYiDtQfPDKXz+5cYH2pWLDy/M=;
-	b=TPj67AfEPL2tJbKL2Ohk61Pz8f602smvG9JzSiRC3Ir0vT698b038G9BE6y927b68z06
-	 MHCjASgVY5yEa91gvKXCNVfhaSL8Hc2Zt6X2XVvSv6t84E53dMY+XiZWDU2W7bBkRIi+P
-	 DCU+dLxQSaRG5F7iXfGKIDKWlS8Up9IC6P9C1nCABzJ20+aM6/Lxxd3J6PkAkikCQ6VwL
-	 tC+YU5re2TppWjMuDuT1Y7h29b+DQ547PyahWLepWmghbdT52w3qLblHpEA4RnU4atdSy
-	 S50WoCmZq5UWfnbwp4JCoymSvYYvOxXm/Uyz9nlEKuz64RWOBQGP864j0EX6P1JynbQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=rf8c2V2aStneIUJJRi7BsBLHNCfmwtwyhFB6dQMx6rM=;
+	b=ZOaCTr5G5auzus5R5t4iNiZyeSFrJLrMJLklXhGN9wROvEVWnvrjLnn1wAbXte47p10g
+	 RcAl0JRlmlCjID3i5sYM9iDl0uAsS1Puhbo1wvs2Ti1FFXh+leeg2NiEtN5BELpIJpQy+
+	 QzlYdwRmLZ826trOXpj7njZ/MV+u9J7dvizhNipqet5ZVyx6sC0dBQMRPEvThCRpBYc8i
+	 S6nrhGt0QTCKrUH17erfASz2UyOvcfKpaPx8zOMdmrDCGwkAkKYBLMFd3+Hs/eLVpaLfg
+	 M1Nmccb8ExciHIn3fmhdtUZ7a3vFNkry2Q+vxEXyDpY3/7CX9rB4jZ48Cb+nIX4DW8w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=deeNYULp;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798037536;
-	bh=uuSts1wf+GUVsfScAiPYiDtQfPDKXz+5cYH2pWLDy/M=;
+	s=default; t=1798037537;
+	bh=rf8c2V2aStneIUJJRi7BsBLHNCfmwtwyhFB6dQMx6rM=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nTRjPBAVhumTigtXOMaHbitiopxGMrwO20SjDGVvLX+V2PycD0RSPnnoiztudjcjf
-	 XJZfTxS1KDxuNE0nTfdnN6DFgqeyAbzYeeGcxotk9I/IjMHt7dUh51rieURpVu/gwa
-	 MbRclDPg9YnkSmzDyQp7AjxmAVLgzINv/9aZrpFnTJt1WNAEhQBzRQuArt+AfcD9VY
-	 EKbZtMGvm3yCOPkUlJLxrUxo2/eQI4yGjSHRIyHP1BX8id5AGaY9+SqyaQ4UY9XkmW
-	 IHeox4xqERIj0hCGMry1IXUmVgdoLt6X3uqml2fldnRCRMyaFWHIwXw6pjmLl04RfZ
-	 L5JGXr6I4viRw==
+	b=qnrXTRoEbZPs+oKoXsRYYbC+BOr1/62iEFp00bmR0uG8+6R8msXszPHPmDHPud+0X
+	 Jsw+NEGrV7/ZEcybcexeS7jwCd3ZdLUfKVrncE3ck7MPokZ47fARbPZvq1/REA03Jr
+	 iYhfb/dVa1COrtYGbEwDCws+k8IwgbxTzLHqYlePb/G0FPhxDUlXcBo/khGpaWoj7d
+	 5H55zlUGB9yg8EbCrDniQyC+mQnrg/91rgE3AMUwuWCKgwDs6zG9D/zcgWtUcEs6gn
+	 4WGOZy1iK4cqiyESUhDZ11T926v+WHd4KKNLdwypcRhqNqofKwmU9b50+4QTI1Z37y
+	 h3OtdBnKJCgNA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0149A40B4E;
-	Wed, 23 Dec 2026 14:52:15 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 937BA22D
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:52:12 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9F4FB60B43;
+	Wed, 23 Dec 2026 14:52:17 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3D8B72A8
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:52:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 794F360B43
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:52:12 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2F4EB60B43
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:52:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nvYTZpE1IgCV for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 14:52:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7885560B3B
+ id 7x062AQ4bkeJ for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 14:52:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E1A6060B3B
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42d"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::434"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42d; helo=mail-wr1-x42d.google.com;
+ client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=X6rShIiW
-Received: from mail-wr1-x42d.google.com (mail-wr1-x42d.google.com
- [IPv6:2a00:1450:4864:20::42d])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 7885560B3B
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:52:10 +0000 (UTC)
-Received: by mail-wr1-x42d.google.com with SMTP id
- ffacd0b85a97d-4f13ac1b76bso749283f8f.1
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 06:52:10 -0800 (PST)
+ header.b=deeNYULp
+Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com
+ [IPv6:2a00:1450:4864:20::434])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E1A6060B3B
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 14:52:12 +0000 (UTC)
+Received: by mail-wr1-x434.google.com with SMTP id
+ ffacd0b85a97d-4f06b3122d6so1374523f8f.1
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 06:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798037529; x=1798642329;
+ d=amarulasolutions.com; s=google; t=1798037530; x=1798642330;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Lucv0JWZ7d4C8+MO597Qj0gL0wmKZF61XSVEjyJFkJU=;
- b=X6rShIiW0MdBuCO6rjoCmupYuvsFfWi315XA04vFkklstOV/FuC9hR0BUFpN5ecPyQ
- 6F4AcbS3BmY/dcDsTEud3fWNSig8OGW4WaOwIM8zwiRMwCJe4NJM1GcUHAxseL0C3wvs
- UcV+yfvCdS1uvh8SL95rLeV8lXSRIG5/ZzrH0=
+ bh=+JPpxlQZtcYqGOHcGUFqICn0BEVWfKCrnzsAlWScVbA=;
+ b=deeNYULpIfe0MX6MeoolBFmS9le+KGTXI6FTBhtzgIWL0A3cShZearJgSNevHyraBG
+ MQvQwatSKdgUqXIyux+MVuRhNlr0h+bk/QEmD3915SOEsz0XNzxoYGJcu2zQMQmjmDOa
+ CjV+8SApzK5iu0bALej5nZ+fN2bYXNkdntkw0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798037529; x=1798642329;
+ d=1e100.net; s=20260707; t=1798037530; x=1798642330;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Lucv0JWZ7d4C8+MO597Qj0gL0wmKZF61XSVEjyJFkJU=;
- b=Mz4deMZHPFNfoi8/uiIVfrLGmxgeAD3pLE4ipRAUKixCue5jQzuq/zFPhapLiUt9GL
- esr019N1jg8KxMcGDJp55AWWGGP9DPCCvMW3wRCclYPoiLt0zacUygHjPlUKSB0alMEy
- 175pZ2Yy11ehTOLE4a0R85KbFIB4Ge7o65YRR03IMMySlrNBQWnlfPjd30ZMJJJjypMh
- gDINicPIV5KVryzeU2egq5tUcXoExIdPKFQQL7PZ4X+iueyrlUAhY8b95CXOfnYKnSMQ
- 1kP5aTC2u/rG3pPzOeIuNYLapkbPtvU09yA1kCLLBfE57RCC+8PovWfSn85OcabtpKI5
- Ik7A==
-X-Gm-Message-State: AB4q+uGCM0LiJPxibgm6LB5X/pzPX44rhGVUK+/4F0qq5I2Ef+9keOd8
- jnplkgEHJ8yCfFXxxvwWgGZxu5Bf36sGurIVooKm7HzzyptZ8N6pgcjDj/0wrOHugMBvFlXGU+p
- FYI60Yaw=
-X-Gm-Gg: AZFdTZc3FJ/3hceyXiIWPkfmQjSKvZtDglRSpp4LYnCpejCw3GHv8R59Mu4b9F8bOXg
- mrWcX+BewHAS+WE+j5VLxz+N4HV1/4sh+R8D25+9h5Is5Y6rp+7fLHBxg4zDvyBVQwNMjRZsL8y
- vRTx4TdmSHUvqEYPWGMcVaEah4aCXw0DqajCrjEI/QU2Ff/YDXW9JA3fJmDmBi48v5NoTwrpG5L
- DkPEos7D74wX2g17TqtMTzsR0wT+hfiH3S7zySh66qTHE0y/7aq3cYe+hRxhnR/iIlT4AhwrsMe
- Lt1fb8vIBDkIoeBH0fqJksDCuTZFq3xNH4ZJJOLg0lXgIP+uNfZckKrWiPrwkLN1sOgh4ReZ3tw
- 5K+HsWHKAGgXoDQwTOenvKUe6mygxAzSQkJIqKQVpkVp4/jPurpHTBVLtGTHeehWPV7tBSKRA55
- xrT9CccH3OZhX8zgNG2v+yknKfUThK1zPKp2uqEtLsptEzVUAIdZTRSkZgxiZahQbwc+PTmq1L8
- /PZV9RHBNP4uqIHSkwQ+0FP7LVwcXa1o/fUT60LAxBPrfCGT0hTv1QkpZz17hiaCYnZg0tcSAAd
- SG8hdR/LXghb4mY37f7820obdN4zTpbUziFyB2kOuuhWuPhNNvtml009/A4pf3d4F8dvb2cppyb
- e6dtq6/UUaz9afoM2bENFCJXboThpMQmOwL5GH5IFbpH3dnaCjAvp4VP/cQ+bYguETCPecvo/Fj
- CZ9qHwq7H4JO1QjZog8cHvkyfywAr95k38CvsHrkHK4+pMFGtqWg==
-X-Received: by 2002:a5d:5f42:0:b0:4eb:d1b:e511 with SMTP id
- ffacd0b85a97d-4f00dbfa01emr9872913f8f.48.1798037529287; 
- Wed, 23 Dec 2026 06:52:09 -0800 (PST)
+ bh=+JPpxlQZtcYqGOHcGUFqICn0BEVWfKCrnzsAlWScVbA=;
+ b=uaSKrdIH1skHGRmZ3iSQeAQis/awFbhRMhYpJZcDyMVSBi0QlnQRpYjdsjdOEgSmoE
+ Nz0/95sFGP6TPU0vr1q9oA6lxnSOzUy39jYp00OpRfIBkOHdw5cUllumsNnnRCXkJ9RX
+ Aez94Y0R5av68WYAwMpusc0V8EorHriJEL/TDUZZeWwyo34z48BAD7+RpFg3EFEiWhar
+ IUrZJ3nXa7f9KipPjA3O/8sNResbyGQBbMx6m8Lt74YLbeBwDNutDfqJGmLtCwfz6mNN
+ UliR5BFK10q9McwWPRNzHRn0isbP+NaGtrMx/e8DgrSnSVhy0cjhZzvjb2OLxvzh4IsT
+ ZrOw==
+X-Gm-Message-State: AB4q+uHBMviwhJ4lr7PeOEAku0aOWyKT4FfJZ71okZCa1oZO9z3W1YA6
+ d2HXZrEmaZAS/sVcdB17CzNunlBKpJkgtRhKdMtLu0iDgIAQ3uE9fjMO/79bTC2GWqU6fl+WdI6
+ P61vpupw=
+X-Gm-Gg: AZFdTZfM+OYZa8yDStZZ2M55zKU9NHo/rJyn8wAUIxW3Uk8ATfXjXGK+EfN8t+nLkIx
+ wnQQ4QTOMOJXnS/9azyQd8F9hSDrI028h6Be12e/aXOfPUVh9YE9mocqL5WnYS151t1QvGd3Zva
+ ibOUtIqIz6GNVSBSJsblLVdgYcmTZ9KIRkPeK66bQTaF+ntXlK46oTxvQuumyNE+o5Bkn6aOxLj
+ hv+W9SKTjzew14fyAsDTdUUlSYEaWigZ5oArkhnTsUXMYcUaXIqoBdk28lHXiT0gC3NwUmR2ir7
+ Nfag54KyORO3OACAxdXQ0F5wtLLJrJbjSSDnFK8y6fuAjeN0IeWY4ZKejGwPu3/kEY5I+Zfccwo
+ +F7ANkN1+bn16LXdmVp4M15hRwNrGbgTV3WAT0Ui1Dv9mHb8b5B9JzTvwfdbGHzynZY/7xhVFAo
+ dgFVrGFnYcBjJB5AGK+hdlhs5fyv+asTPMzJgHsem8V7ag9g9fbJ7bEqZX5MWven2onoXiqeTn2
+ 5wVlj/6UpHSEWa1gp6nkf+ww29RfWZqyPabvzsROa444ltvuD0TAjvbFWBjfo+PuAE0IzhoM1kp
+ TQtIT4ilfdYSDZfNKjyoEmVoOW+aorAIrKwBs+gse0xkCREJ+yKzm0PqwhoLtG+aaZggOg2EL0Y
+ mHHqtFftrjztlOxS59W3E8frmBlZQTfoZFcudGnX5jI9m6n8nSGl7Wn2nZNiG3c3aVe954d7peO
+ o7JmHw5OY0ySNKsgAX4N98RyMAM/cXhWfH7VjM0iXv82VD1NRr2w==
+X-Received: by 2002:a05:6000:3cf:b0:4f1:497b:82f7 with SMTP id
+ ffacd0b85a97d-4f1497b87admr3000092f8f.33.1798037530530; 
+ Wed, 23 Dec 2026 06:52:10 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef56b43259sm29884135f8f.30.2026.12.23.06.52.08
+ ffacd0b85a97d-4ef56b43259sm29884135f8f.30.2026.12.23.06.52.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 06:52:08 -0800 (PST)
+ Wed, 23 Dec 2026 06:52:10 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: Dick Olsson <hi@senzilla.io>, Sergey Matyukevich <geomatsi@gmail.com>,
@@ -139,15 +141,14 @@ Cc: Dick Olsson <hi@senzilla.io>, Sergey Matyukevich <geomatsi@gmail.com>,
  Kory Maincent <kory.maincent@bootlin.com>,
  linux-amarula@amarulasolutions.com,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Wed, 23 Dec 2026 15:51:49 +0100
-Message-ID: <20261223145152.30176-3-dario.binacchi@amarulasolutions.com>
+Date: Wed, 23 Dec 2026 15:51:50 +0100
+Message-ID: <20261223145152.30176-4-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223145152.30176-1-dario.binacchi@amarulasolutions.com>
 References: <20261223145152.30176-1-dario.binacchi@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v3 2/5] package/uboot-tools: add fwumdata target
- tool
+Subject: [Buildroot] [PATCH v3 3/5] boot/stm32-ddr-phy-binary: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -160,93 +161,98 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an option to build and install the fwumdata tool on the target.
-
-fwumdata allows to read, display and modify the FWU (Firmware Update)
-metadata from Linux userspace, similarly to what fw_printenv/fw_setenv
-do for the U-Boot environment. It can be used to change the
-active/previous bank indices, the bank states or the image acceptance
-flags, e.g. by an update agent after writing a new firmware bank.
-
-The location of the metadata is read from /etc/fwumdata.config, which
-is platform specific and is therefore not installed by the package: it
-has to be provided, for example, by a rootfs overlay.
+The DDR PHY firmware binaries of the STMicroelectronics STM32MP2 SoCs
+are not part of the upstream TF-A sources: they must be retrieved from
+a separate repository and are packed in the FIP by TF-A.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
 ---
- package/uboot-tools/Config.in      | 14 ++++++++++++++
- package/uboot-tools/uboot-tools.mk | 11 +++++++++++
- 2 files changed, 25 insertions(+)
+ DEVELOPERS                                          |  1 +
+ boot/Config.in                                      |  1 +
+ boot/stm32-ddr-phy-binary/Config.in                 |  9 +++++++++
+ boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.hash |  3 +++
+ boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.mk   | 13 +++++++++++++
+ 5 files changed, 27 insertions(+)
+ create mode 100644 boot/stm32-ddr-phy-binary/Config.in
+ create mode 100644 boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.hash
+ create mode 100644 boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.mk
 
-diff --git a/package/uboot-tools/Config.in b/package/uboot-tools/Config.in
-index c99ab9825ef3..bd066fd5a50b 100644
---- a/package/uboot-tools/Config.in
-+++ b/package/uboot-tools/Config.in
-@@ -104,6 +104,20 @@ config BR2_PACKAGE_UBOOT_TOOLS_FWPRINTENV
- 	  bootloader, which allows access to the U-Boot environment
- 	  from Linux.
- 
-+config BR2_PACKAGE_UBOOT_TOOLS_FWUMDATA
-+	bool "fwumdata"
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 4dad46012e39..e142706eddef 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -826,6 +826,7 @@ F:	board/bsh/
+ F:	board/stmicroelectronics/stm32f746-disco/
+ F:	board/stmicroelectronics/stm32f769-disco/
+ F:	board/stmicroelectronics/stm32h747-disco/
++F:	boot/stm32-ddr-phy-binary/
+ F:	boot/ti-k3-boot-firmware/
+ F:	configs/imx6ulz_bsh_smm_m2_defconfig
+ F:	configs/imx8mn_bsh_smm_s2_defconfig
+diff --git a/boot/Config.in b/boot/Config.in
+index 8de57276dd5b..8f9ab7f152e5 100644
+--- a/boot/Config.in
++++ b/boot/Config.in
+@@ -22,6 +22,7 @@ source "boot/optee-os/Config.in"
+ source "boot/opensbi/Config.in"
+ source "boot/palo/Config.in"
+ source "boot/shim/Config.in"
++source "boot/stm32-ddr-phy-binary/Config.in"
+ source "boot/syslinux/Config.in"
+ source "boot/ti-k3-boot-firmware/Config.in"
+ source "boot/ti-k3-r5-loader/Config.in"
+diff --git a/boot/stm32-ddr-phy-binary/Config.in b/boot/stm32-ddr-phy-binary/Config.in
+new file mode 100644
+index 000000000000..1a8def0d22ff
+--- /dev/null
++++ b/boot/stm32-ddr-phy-binary/Config.in
+@@ -0,0 +1,9 @@
++config BR2_TARGET_STM32_DDR_PHY_BINARY
++	bool "stm32-ddr-phy-binary"
++	depends on BR2_aarch64
 +	help
-+	  Install the fwumdata tool on the target system
++	  DDR PHY firmware binaries for the STMicroelectronics STM32MP2
++	  SoCs. They are not built, they are needed as a dependency to
++	  build the TF-A firmware for these SoCs.
 +
-+	  The fwumdata tool from Das U-Boot bootloader, which allows
-+	  to read, display and modify the FWU (Firmware Update)
-+	  metadata from Linux (e.g. change the active/previous bank
-+	  indices, the bank states or the image acceptance flags).
++	  https://github.com/STMicroelectronics/stm32-ddr-phy-binary
+diff --git a/boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.hash b/boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.hash
+new file mode 100644
+index 000000000000..5826a483cbc9
+--- /dev/null
++++ b/boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.hash
+@@ -0,0 +1,3 @@
++# Locally calculated
++sha256  519595ae24b44d70b0c0ac1e776bf1b871da00b615b9bffa83573e45b806eedc  stm32-ddr-phy-binary-1.0-stm32mp.tar.gz
++sha256  6b6a3968253466c776a660e916c67c7207c42fcd5bf02895e50215f923dae29d  LICENSE.md
+diff --git a/boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.mk b/boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.mk
+new file mode 100644
+index 000000000000..d90980544a8c
+--- /dev/null
++++ b/boot/stm32-ddr-phy-binary/stm32-ddr-phy-binary.mk
+@@ -0,0 +1,13 @@
++################################################################################
++#
++# stm32-ddr-phy-binary
++#
++################################################################################
 +
-+	  The location of the metadata is described by the
-+	  /etc/fwumdata.config file, which must be provided (e.g. by a
-+	  rootfs overlay).
++STM32_DDR_PHY_BINARY_VERSION = 1.0-stm32mp
++STM32_DDR_PHY_BINARY_SITE = $(call github,STMicroelectronics,stm32-ddr-phy-binary,v$(STM32_DDR_PHY_BINARY_VERSION))
++STM32_DDR_PHY_BINARY_LICENSE = SLA0044
++STM32_DDR_PHY_BINARY_LICENSE_FILES = LICENSE.md
++STM32_DDR_PHY_BINARY_INSTALL_TARGET = NO
 +
- config BR2_PACKAGE_UBOOT_TOOLS_DUMPIMAGE
- 	bool "dumpimage"
- 	help
-diff --git a/package/uboot-tools/uboot-tools.mk b/package/uboot-tools/uboot-tools.mk
-index a85cd2d46989..9b942ed539f6 100644
---- a/package/uboot-tools/uboot-tools.mk
-+++ b/package/uboot-tools/uboot-tools.mk
-@@ -63,6 +63,10 @@ UBOOT_TOOLS_MAKE_OPTS += CONFIG_TOOLS_MKEFICAPSULE=y
- UBOOT_TOOLS_DEPENDENCIES += gnutls
- endif
- 
-+ifeq ($(BR2_PACKAGE_UBOOT_TOOLS_FWUMDATA),y)
-+UBOOT_TOOLS_MAKE_OPTS += CONFIG_TOOLS_FWUMDATA=y
-+endif
-+
- ifeq ($(BR2_PACKAGE_UBOOT_TOOLS_FIT_CHECK_SIGN),y)
- define UBOOT_TOOLS_INSTALL_FIT_CHECK_SIGN
- 	$(INSTALL) -m 0755 -D $(@D)/tools/fit_check_sign $(TARGET_DIR)/usr/bin/fit_check_sign
-@@ -101,6 +105,12 @@ define UBOOT_TOOLS_INSTALL_FWPRINTENV
- endef
- endif
- 
-+ifeq ($(BR2_PACKAGE_UBOOT_TOOLS_FWUMDATA),y)
-+define UBOOT_TOOLS_INSTALL_FWUMDATA
-+	$(INSTALL) -m 0755 -D $(@D)/tools/fwumdata $(TARGET_DIR)/usr/sbin/fwumdata
-+endef
-+endif
-+
- ifeq ($(BR2_PACKAGE_UBOOT_TOOLS_DUMPIMAGE),y)
- define UBOOT_TOOLS_INSTALL_DUMPIMAGE
- 	$(INSTALL) -m 0755 -D $(@D)/tools/dumpimage $(TARGET_DIR)/usr/sbin/dumpimage
-@@ -117,6 +127,7 @@ define UBOOT_TOOLS_INSTALL_TARGET_CMDS
- 	$(UBOOT_TOOLS_INSTALL_MKEFICAPSULE)
- 	$(UBOOT_TOOLS_INSTALL_MKENVIMAGE)
- 	$(UBOOT_TOOLS_INSTALL_FWPRINTENV)
-+	$(UBOOT_TOOLS_INSTALL_FWUMDATA)
- 	$(UBOOT_TOOLS_INSTALL_DUMPIMAGE)
- 	$(UBOOT_TOOLS_INSTALL_FIT_CHECK_SIGN)
- endef
++$(eval $(generic-package))
 -- 
 2.43.0
 
