@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD18E606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 05:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEFB606A333
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 06:35:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=s4kZ1/T9;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ykcB9qd1
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sxwNHqb3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zKvcHlQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A0A64605CA;
-	Wed, 23 Dec 2026 05:58:28 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2B5F940619;
+	Wed, 23 Dec 2026 06:35:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Gv55nh6-jYal; Wed, 23 Dec 2026 05:58:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3560D605F7
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798005507;
-	b=F8t0Zhl497Ob0yGCof4oNalYSzu/VVRMP//uwekemUbeFHjLDVmIib+0+OYS8m7AqwSk
-	 gvQGlzIu3pqUm8nAxN//dWQ1b9azCmuYXVsq+s/z6R2ODta1Pb0oWLIRzxnimI0e/sEkV
-	 4ukfnuZF0r1wIXRogScWTxCCuxHSsz8dCCUFPKypQ/WmCeVWJ1daeXxT5xwGkxHLaOheb
-	 iYXJLYNYDxrlDc26BJhGPNxSpSaPiLXQ6EvCrnQk6On9l6yC1pRuJAhJJ2Wt7kdf47aSg
-	 f8vAk5MOmBIr8COGeY5NrNFuojjIulCZYOJcBQyhOrr8M6zzVqmoRDpl9ri6Ih5m/DQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hJHsH0nvVVXl; Wed, 23 Dec 2026 06:35:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D7087409E2
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798007757;
+	b=W8CSPCmbiMgnNBI/+i+YNbV0m6gsoRWGhBfT5tE4Ckn17iOT50Msj1aK3l7GtU2zetUU
+	 fR38sXdP3IRzVBntMal+WQ742A9iebByP9i3DsmFqbQNIEzR4+gYL2x0AsRbyeKcYzq9R
+	 xqHbR1yqZSL512rQA+C7Y2NXbCJinQ982IKRjyaeXheaWKLMhuGf8jw1JyM77g9qYaoDr
+	 zd/wvEcVyPI6ALDr8c2n1r0tkSTosfPxPg9DtFTYpz/gIdKB4axX2AhNfpivl4wrKT3px
+	 7MtiEruZB1IScQHJ4HPgjpkJBSCuChDVuaedCw7+XdXHuI6y6vIyfMWeNPR/Snn9OuQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798005507;
+	c=relaxed/relaxed; t=1798007757;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=FhIVSMCpgBrBVDOOQt13tRC3sGVvPB5Oq64U+sCvmoA=;
-	b=V+65WxVQpXmEtkdwIIG+54rUe8W07Pq2TrvyBHC+r15QMhDGcWxtzN91iEJ/ZnH0F5/4
-	 5b+6GqATBvo5iSSyxb4LLjs1OjhlOrEJ2ozPEaRB6389ZtLKKBCeiqp6r9ECTQTQipvY6
-	 /CPbHhDhTTC/is1Tz+cLTj8WlTmn2PIk9RDHBOYSUbihNohsglvZjlDNRd05L9PSN5Dc1
-	 I7QXMaoUDnA3lJusmQ5TVsvdy/9asJQsefTC1oZ9sGB7wd4baZ9/MzMutEq/++QBRyss0
-	 WC+DVZsWaCBZ7t/e5TR1seEOlkCSvmZL31OBE3ek/GstxvebiB7qibLRAxpAziPesPQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=muo6RW3BSlE+NXaMUetgV+/2FUkYzzJzKQs8WV5EIOc=;
+	b=mcU/FVbBDfaDkP/Sa0PdDy/enXgq85YbFut026TyrZ+C5VQXzBkeJl/EnmInC7W/b0oa
+	 nl60e4QgpiZSu8k4BTU7TusDMPjQdfqdGifBp5EzKbBkgncH+o7MToQmXihYuO82fCoB9
+	 7iRB3cpJXxDUtH/Ezgzlt40um99GAtjrd3BzsW5i8XxqBQ4o7GW7diSMJqtnktrZP2N7w
+	 qgT69Sj8xPvNVA8zK+00FfXnYZjQr98Kv6nQRQnCTwwzx3tMHd1Ns3AEP6qHXBm+CPxri
+	 B2jUua19BtDtL5g60CL1cbsiLX2hLaAmAlofA3/WqaX6CTrHHk4N73IPHZL3C74Rimg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zKvcHlQ;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798005507;
-	bh=FhIVSMCpgBrBVDOOQt13tRC3sGVvPB5Oq64U+sCvmoA=;
+	s=default; t=1798007756;
+	bh=muo6RW3BSlE+NXaMUetgV+/2FUkYzzJzKQs8WV5EIOc=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=s4kZ1/T97do6gxb3dEDcyEMJI1csWOQX0PvaqtbtindC/WQYm9/O5hDfCLuQ4K+BU
-	 GqQd6Ze6YBhIMiUb+KD9V0NWSqEVkzuEDKBpAgsAwyTTFVvVhROIXTcFmW1vOi/6Ok
-	 ohj6s1Sm8zLJWDUgiE/sPDu+ZB890xhGK6PoDrLenPa0eqki6yXroYcnUSLZnA4CY7
-	 2hKspjiXfdcWtX4VEGhTVULURj3uIoNnhpfa1ANSqOtEwHs+3uR5DjkMseF49qS49J
-	 M0GVkXKwl8YTEgzsoZqUztaiogSMrsrxF1wY2UyiRO5KZZnLY+NTHF3f2Krq5g5BRa
-	 AjtIjeNxmabMA==
+	b=sxwNHqb3AINcouNXua4cR67Bk35gvZMMBPonAyBavtE0ox0Qcy/lUDpbgnwNskvUG
+	 TuR4nirXSXPHoIvFJWhcqy7Roo4FXEb3vkdfONklX70ZhhfkR/K4BnJQFlJeufQyXM
+	 xEaTnIr8g7eUTwfSDI5g+oUFeOeWXnYB3AYbRXpxwUk3yNXkAAVh5l7JJ1hshCbxsh
+	 +hhKR/ML2a0nHV6H6LmgeTxTSglvSeW/nxKmCr/r5zu39i8D1yv5Nug53kG/uSAyka
+	 ZC1ZT31gESi7jZc0GG8DHjoimVXBS/qg0cJMlXcqjcX8DU6/sRBHlg+xYU865YVz0w
+	 Y16Ezq5YsxtRA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3560D605F7;
-	Wed, 23 Dec 2026 05:58:27 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id B2692352
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 05:58:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D7087409E2;
+	Wed, 23 Dec 2026 06:35:56 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id AC7FC105
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 06:35:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id A4076400CE
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 05:58:25 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9D003409E2
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 06:35:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rzfEPS7esOIy for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 05:58:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7229540201
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::62e"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oaDNcUJoZSPw for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 06:35:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6CBFF40619
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::429"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::62e; helo=mail-pl1-x62e.google.com;
+ client-ip=2607:f8b0:4864:20::429; helo=mail-pf1-x429.google.com;
  envelope-from=chakrabortyshubham66@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=ykcB9qd1
-Received: from mail-pl1-x62e.google.com (mail-pl1-x62e.google.com
- [IPv6:2607:f8b0:4864:20::62e])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7229540201
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 05:58:24 +0000 (UTC)
-Received: by mail-pl1-x62e.google.com with SMTP id
- d9443c01a7336-2f71743cfafso9632025ad.1
- for <buildroot@buildroot.org>; Tue, 22 Dec 2026 21:58:24 -0800 (PST)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=0zKvcHlQ
+Received: from mail-pf1-x429.google.com (mail-pf1-x429.google.com
+ [IPv6:2607:f8b0:4864:20::429])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 6CBFF40619
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 06:35:53 +0000 (UTC)
+Received: by mail-pf1-x429.google.com with SMTP id
+ d2e1a72fcca58-8f22973cad1so780158b3a.2
+ for <buildroot@buildroot.org>; Tue, 22 Dec 2026 22:35:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798005503; x=1798610303; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798007753; x=1798612553; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ELmbLONsT6GTUwKYQcfZrTszuWk9HeDpaDgmqyCgfUA=;
- b=ykcB9qd1td4lB3+OJvisUN/jQ5Enc9UaywcwSZ4mldz8QikMXaCd6DVYpTzmm8LBQv
- Ax7SGoRBUwyKXp5NTZrK2wqqd9D7l2DLDB1DnlUmwzr5+hQQl73sppYQe3pgipGIy452
- 2a6mxk/UTCkH4pHmC7O4QkqIUFqGPJ14GDeVPlqXIWyo5Jc2OCRsoloKL4ikk+bZsaRY
- 488WaqAFvGNph/eQnzO65Yz0L+zjeqgFkhiA/bxw0+mlPq4jOj+dFaMoretuTWm46DHk
- zWKF7QH/HJzoRiHnKIf1LBp3Lqc9YS8HCc6rIwNfp9DSMAxJ23oRuGGLhipXhIUscv84
- a9FQ==
+ bh=OfUB/Th41WFYmmP23gW1vasNAHn4byNI3Z3+OmxpB3s=;
+ b=0zKvcHlQQLjZX4Al8TRnkzyfzQyP7bVq3AOHWApZdwb0KkmJv1U2A7+AW7htvLxDCS
+ h6UuhvbA7w5E7YlkpgAk7F2b842jRFPmPNrNBw9fKX6fNF4PU5r64x1U/bKr9Ctn7RRd
+ 12gEvBPNWSvBo98bCQmzJWQ4j3kLdtjAWaIbnGi9O5Nj48FiLYvlBZL4v7nv/2YLF8oW
+ 9QcLvf/TwYibt1yAuqBEm1FlOZhysw4CSwzpVHdnUQtzr4xWXHDdcAflaG17YFZQN73w
+ Gyq9GMkCptzaTBF/kQVMBUJ27V3VRNgab4I4B2svQrZX7DeYRdZdIzPkNUykUlpwzM2t
+ RU5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798005503; x=1798610303;
+ d=1e100.net; s=20260707; t=1798007753; x=1798612553;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ELmbLONsT6GTUwKYQcfZrTszuWk9HeDpaDgmqyCgfUA=;
- b=SDIDUBz9q2vM3daDaT3eAvaZR4NXuordqZHUh9xmT4f2r4OOL6Lw8L23nCn73r2RBO
- f2y7A//oFGfAtmo0YUROvaFpov8nXi4CVWOmF8ld3xTrjb7AB0b2kNrAi/p0mt7YkH7b
- ng2nvYG6Qv7aW//yAYzy9HH8oSJxVBIJTLO+T0EMFix51fxTxK7vxN/qyUFud+B0PGKv
- eEAiwmPWit7CZyVcxZ4QXzoRUqfsVwp9tvLJMF825FOI6yHd7QRjtQc547+PBzmP8ZDu
- i3e27RSpmyDxzvhRf9HJXqHFpNNk7tIk9eUybHHW1xKZAFnoybtp5llgsWItLG+KMAln
- Op3w==
-X-Gm-Message-State: AB4q+uHRGK7fECexGCGRIYa/1gv4z5qDpYPvuYxxqZqNuWD/oYG2/vGr
- fowJVGjTvTzn0uRo35QwKCYxIJ8m+SwhZHi2h/AF38yPrpS+jlFexL/afO/SMw==
-X-Gm-Gg: AZFdTZerofYQFXl73H/9ey/CfOqV3JU0vg2O1BsYpYdmTi3TbkCsWGtSzLllHO/WILC
- oEDBbm7/5LGFSQj9H3gZYB2H2+alb3kpfITdroYQzVUdeU890x70IAPFMZKVV7oQo6HmBv1mT1p
- arI/nu12wx+WDh6CoD9EHYKFmxYNeJkBvJzAiwdfdc69u1PmKLdrQh+5xWfXs4JquAdyl4x/Ehg
- 6q15nN9RhKt0BA2fQWRZi2AhoJVCZtQEum1n/LpzVQpiHcpeox+AMB0ceYs7Jlw05QXbNVHsnr5
- xXMBLBm2DEf0OaHf3FpSVAaS425LYY/5NIaqgbIaY5dt0h+ZxyqGgv0Xf6EjevpvC+IwG/aaL1L
- RzctbvsUIh4y5xjtd0oln+eFHFLN76f0DcRqUj8qghNixzAlVa+CDv9CdoKYT6SVhMW55qqWM4K
- TcK+oC+ctzhCGJEgzA5CxA8SN0yYOSd2SZW5yZT62cyljJGCDEQsvos8aND7cRNI1lqK98I6BPW
- RVffk6YQ27rMrmC6viV0TFHUhurR+LMT/cdNOv+t2MGO4gPbUX04Nzk9O+URwCOKTvDk/fqxbYj
- gjqjtfMSwchGLcUqTN2i+2DS4ykf/atn1d6rlDNI/S1P6ywJULzFXXlUAuOtWARFqJQmzrctpQp
- 8oH4nmQvw
-X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id
- 98e67ed59e1d1-3bbca6b2668mr2834503a91.35.1798005503217; 
- Tue, 22 Dec 2026 21:58:23 -0800 (PST)
+ bh=OfUB/Th41WFYmmP23gW1vasNAHn4byNI3Z3+OmxpB3s=;
+ b=jrCfHdAfVdRLyqmJn2yFvNBlwB1+Cu6Z+rV8byg3haUmrEwmYjqqAWwLgAMCw6qejK
+ P7fRJ6oZ1YbNQGdEz7Phyj4x8JtCyfoULiFQaj8L2uueAtSTz4ck8oz11AxpdfCI7pu1
+ I0LVZOVzAkrG3FZdGvLytA98VoMEPBSj9ips4ubdcRFtsUjvzml3QUY0wi5xa3rT+n7s
+ VByCwjc+Rl/GwJaHxO9oFQL0v9h20Lgr5df2Eo6oC/HPmbuGzvmbSHVdh9CTYPn1PfyM
+ LSYm/7+JihADXxFHlIJ3PHethMjKqudIR+QFJPMQU5ETfhu8LhpE9nvO9MF6kCSaC+0z
+ 69zg==
+X-Gm-Message-State: AB4q+uG3/s/4+EO1BxPcGPkdTgfanH22lV5czRhPqfnUG7D7c9MblplR
+ tq37sEGv90SCVkj/I1UJP4tVDCA7EgMABrPbJLU7aCJN0hapTNqJPZn/fGTosQ==
+X-Gm-Gg: AZFdTZe6NlLxLuNwmd4x4E5jo5kHeSV+NiCD5yWiZOZB2Q4m+fcpWyP5/sGC1+D5o51
+ LILlFGijGalFlIElE56seAHsj+iAviPh2TqjSKbL7dfmPHrcdZrYrbfnYYeOorst5YQSeaeHTeM
+ 69KadHT9XgLc+4LCnWnUgp+2X6x8yLgz1T8vt1hLbcBQRnFxz1m5UGsRfRfhmSngnUbZFj00O0K
+ avbZzZjizB19V+ITx/eOC/B9Dw1IvFubf1cEXetuMG5H/b4Ndh9agO+sd8kzzPD8BRGNI3xn2lQ
+ qWSOemUEbAMRI5f5MH0yxqTVl1TFqkAVsbn/DW7EamJdx8get8m39RMu0hqS54MCkkCTDSPGy5L
+ BoJgwnS5oY3KjtRZd0hfyySypFiglZktR6FkSxNDxn4yB66yGEm8xhbpY5QILyPpdV5oNMNWtFV
+ 5SfDzSlg+WCMTSIHKOunmyEuuMZg6sb4Z0Z+Ni34rfJQl8VhjVcivCw8RdPZx+jfH1sayL6Gtsb
+ skM2XK3KzGIULxKe+w2rAH/cNQ+5iTpFs0a828R5a+xqS6wE3loSb+RYlnBHx/sKytLH17T+fln
+ f1tcosY3g5pEdDMpQcvSztJLH7aKLw8ZB9vPYtLUkSlmshYWx6xpk6vzYPdcsTGf1WHRbWKic9/
+ PGjMWgfNl
+X-Received: by 2002:a17:90b:48c1:b0:3b9:b5df:640d with SMTP id
+ 98e67ed59e1d1-3bbbbbc6592mr3796258a91.58.1798007752891; 
+ Tue, 22 Dec 2026 22:35:52 -0800 (PST)
 Received: from fedora.taildae27b.ts.net
  ([2409:40e4:1a:75ce:6823:84c8:16d0:5938])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b98db38120sm14137846a91.3.2026.12.22.21.58.20
+ d2e1a72fcca58-8f246098690sm10017169b3a.2.2026.12.22.22.35.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 21:58:22 -0800 (PST)
+ Tue, 22 Dec 2026 22:35:52 -0800 (PST)
 From: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
 To: buildroot@buildroot.org
 Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
- Shubham Chakraborty <chakrabortyshubham66@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Wed, 23 Dec 2026 11:28:16 +0530
-Message-ID: <20261223055818.606350-1-chakrabortyshubham66@gmail.com>
+ Shubham Chakraborty <chakrabortyshubham66@gmail.com>
+Date: Wed, 23 Dec 2026 12:05:47 +0530
+Message-ID: <20261223063548.990019-1-chakrabortyshubham66@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260223065911.11327-1-chakrabortyshubham66@gmail.com>
-References: <20260223065911.11327-1-chakrabortyshubham66@gmail.com>
+In-Reply-To: <20260412190039.117660-1-chakrabortyshubham66@gmail.com>
+References: <20260412190039.117660-1-chakrabortyshubham66@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2] package/proot: new package
+Subject: [Buildroot] [PATCH v2] package/binwalk: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -165,258 +166,167 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Added PRoot 5.5.0, a user-space implementation of chroot,
-mount --bind, and binfmt_misc that lets unprivileged users run
-programs inside an arbitrary directory as the root filesystem.
+Added Binwalk 3.1.0 (the Rust rewrite), a firmware analysis tool
+for scanning binary images, extracting embedded files, and running
+entropy analysis.
 
-Built only the proot binary (not care), so neither libarchive nor
-uthash is needed. Passed WITHOUT_PYTHON=1 to prevent host swig and
-python3-config from enabling the Python extension. Included two
-minimal patches generated with git format-patch to fix builds on
-uClibc-ng without backtrace support (execinfo.h) and musl
-(get_current_dir_name()), both submitted upstream.
+Added both target and host packages using cargo-package and
+host-cargo-package. Restricted target and host configs to 64-bit
+architectures since src/structures/common.rs fails compilation on
+32-bit targets. Disabled crt-static via BINWALK_CARGO_ENV on shared
+musl builds so ld links shared liblzma, libfontconfig, and
+libfreetype.
 
-https://proot-me.github.io/
+https://github.com/ReFirmLabs/binwalk
 
 Tested using:
- utils/test-pkg -p proot
- (Result: 6 builds, 2 skipped, 0 build failed)
+ utils/test-pkg -p binwalk
+ (Result: 6 builds, 4 skipped, 0 build failed)
+ make binwalk-source host-binwalk-source host-binwalk
+ (Both source targets verified cargo6 hash; host/bin/binwalk built)
 
 Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
 ---
 Changes v1 -> v2:
-  - Updated version from 5.4.0 to 5.5.0 (which already includes
-    <libgen.h> in src/cli/cli.c):
-    https://github.com/proot-me/proot/blob/v5.5.0/CHANGELOG.rst
-    https://github.com/proot-me/proot/compare/v5.4.0...v5.5.0
-  - Propagated depends on !BR2_STATIC_LIBS # libtalloc and updated
-    the toolchain comment in package/proot/Config.in.
-  - Dropped libarchive, BR2_USE_WCHAR, and the extra uthash download
-    because src/GNUmakefile only builds those for care (CARE_OBJECTS),
-    not for proot.
-  - Switched to PROOT_MAKE_OPTS with CROSS_COMPILE, PKG_CONFIG, and
-    WITHOUT_PYTHON=1, and removed the unused -fPIC/-Wno-* flags and
-    stale static-mode comment.
-  - Replaced the four hand-written v1 patches with two minimal patches
-    generated via git format-patch -N and submitted upstream:
-    https://github.com/proot-me/proot/pull/456
-    https://github.com/proot-me/proot/pull/457
-  - Guarded execinfo.h on (!defined(__UCLIBC__) ||
-    defined(__UCLIBC_HAS_BACKTRACE__)) so uClibc-ng builds with
-    backtrace keep support.
-  - Folded package/proot/ into my existing single DEVELOPERS entry in
-    alphabetical order.
-  - Fixed the commit subject to package/proot: new package, changed
-    "# Locally computed" to "# Locally calculated" in proot.hash,
-    and added utils/test-pkg results.
+  - Regenerated binwalk.hash for binwalk-3.1.0-cargo6.tar.gz (was
+    cargo4) and verified both binwalk-source and host-binwalk-source.
+  - Dropped select BR2_PACKAGE_HOST_PKGCONF from
+    package/binwalk/Config.in since host-pkgconf is already listed in
+    BINWALK_DEPENDENCIES and HOST_BINWALK_DEPENDENCIES.
+  - Added depends on BR2_ARCH_IS_64 to package/binwalk/Config.in and
+    restricted package/binwalk/Config.in.host to 64-bit BR2_HOSTARCH
+    values because binwalk 3.1.0 rejects 32-bit targets.
+  - Disabled crt-static via BINWALK_CARGO_ENV on shared musl builds
+    so ld does not require static liblzma/libfontconfig/libfreetype.
+  - Folded package/binwalk/ into my existing single DEVELOPERS entry
+    in alphabetical order.
+  - Changed "# Locally computed" to "# Locally calculated" in
+    binwalk.hash, removed the inaccurate libmagic mention from the
+    commit message, and added build test results.
 ---
- DEVELOPERS                                    |  1 +
- package/Config.in                             |  1 +
- ...execinfo.h-on-uClibc-ng-without-back.patch | 52 +++++++++++++++++++
- ...ace-get_current_dir_name-with-getcwd.patch | 36 +++++++++++++
- package/proot/Config.in                       | 18 +++++++
- package/proot/proot.hash                      |  3 ++
- package/proot/proot.mk                        | 30 +++++++++++
- 7 files changed, 141 insertions(+)
- create mode 100644 package/proot/0001-cli-cli.c-guard-execinfo.h-on-uClibc-ng-without-back.patch
- create mode 100644 package/proot/0002-path-temp.c-replace-get_current_dir_name-with-getcwd.patch
- create mode 100644 package/proot/Config.in
- create mode 100644 package/proot/proot.hash
- create mode 100644 package/proot/proot.mk
+ DEVELOPERS                     |  1 +
+ package/Config.in              |  1 +
+ package/Config.in.host         |  1 +
+ package/binwalk/Config.in      | 13 +++++++++++++
+ package/binwalk/Config.in.host | 12 ++++++++++++
+ package/binwalk/binwalk.hash   |  3 +++
+ package/binwalk/binwalk.mk     | 22 ++++++++++++++++++++++
+ 7 files changed, 53 insertions(+)
+ create mode 100644 package/binwalk/Config.in
+ create mode 100644 package/binwalk/Config.in.host
+ create mode 100644 package/binwalk/binwalk.hash
+ create mode 100644 package/binwalk/binwalk.mk
 
 diff --git a/DEVELOPERS b/DEVELOPERS
-index 8455abc38a..6455913c99 100644
+index 8455abc38a..426b3eb9e3 100644
 --- a/DEVELOPERS
 +++ b/DEVELOPERS
-@@ -3147,6 +3147,7 @@ F:	package/htop/
- F:	package/hyperfine/
- F:	package/libenca/
- F:	package/lsof/
-+F:	package/proot/
- F:	package/pv/
- F:	package/screenfetch/
- F:	package/unrar/
+@@ -3140,6 +3140,7 @@ F:	package/wolfssl/
+ 
+ N:	Shubham Chakraborty <chakrabortyshubham66@gmail.com>
+ F:	package/bash-completion/
++F:	package/binwalk/
+ F:	package/ccache/
+ F:	package/dos2unix/
+ F:	package/font-awesome/
 diff --git a/package/Config.in b/package/Config.in
-index 2b3afb2d8f..313f8c4c38 100644
+index 2b3afb2d8f..8fdc2745e1 100644
 --- a/package/Config.in
 +++ b/package/Config.in
-@@ -2897,6 +2897,7 @@ menu "System tools"
- 	source "package/powerpc-utils/Config.in"
- 	source "package/procps-ng/Config.in"
- 	source "package/procs/Config.in"
-+	source "package/proot/Config.in"
- 	source "package/psmisc/Config.in"
- 	source "package/pwgen/Config.in"
- 	source "package/qbee-agent/Config.in"
-diff --git a/package/proot/0001-cli-cli.c-guard-execinfo.h-on-uClibc-ng-without-back.patch b/package/proot/0001-cli-cli.c-guard-execinfo.h-on-uClibc-ng-without-back.patch
+@@ -210,6 +210,7 @@ endmenu
+ menu "Filesystem and flash utilities"
+ 	source "package/abootimg/Config.in"
+ 	source "package/autofs/Config.in"
++	source "package/binwalk/Config.in"
+ 	source "package/bmap-tools/Config.in"
+ 	source "package/bmap-writer/Config.in"
+ 	source "package/btrfs-progs/Config.in"
+diff --git a/package/Config.in.host b/package/Config.in.host
+index 595caf9e7f..a780f2d3a5 100644
+--- a/package/Config.in.host
++++ b/package/Config.in.host
+@@ -10,6 +10,7 @@ menu "Host utilities"
+ 	source "package/arm-gnu-toolchain/Config.in.host"
+ 	source "package/asn1c/Config.in.host"
+ 	source "package/babeltrace2/Config.in.host"
++	source "package/binwalk/Config.in.host"
+ 	source "package/bmap-tools/Config.in.host"
+ 	source "package/bmap-writer/Config.in.host"
+ 	source "package/bootgen/Config.in.host"
+diff --git a/package/binwalk/Config.in b/package/binwalk/Config.in
 new file mode 100644
-index 0000000000..d1747c021a
+index 0000000000..41f3b30d9e
 --- /dev/null
-+++ b/package/proot/0001-cli-cli.c-guard-execinfo.h-on-uClibc-ng-without-back.patch
-@@ -0,0 +1,52 @@
-+From 4de126efddb444d4e3a5844da283bcf0b178794c Mon Sep 17 00:00:00 2001
-+From: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-+Date: Wed, 23 Dec 2026 11:02:51 +0530
-+Subject: [PATCH] cli/cli.c: guard execinfo.h on uClibc-ng without backtrace
-+
-+uClibc-ng defines __GLIBC__ for compatibility even when
-+UCLIBC_HAS_BACKTRACE is disabled and <execinfo.h> is not installed.
-+On such toolchains (e.g. Buildroot bootlin-armv5-uclibc), compiling
-+src/cli/cli.c fails with:
-+
-+  cli/cli.c:38:10: fatal error: execinfo.h: No such file or directory
-+
-+Checked for (!defined(__UCLIBC__) || defined(__UCLIBC_HAS_BACKTRACE__))
-+in both guards and updated the comments above them, so glibc and
-+uClibc-ng builds with backtrace keep instrumentation support while
-+uClibc-ng builds without backtrace compile cleanly.
-+
-+Upstream: https://github.com/proot-me/proot/pull/456
-+Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-+---
-+ src/cli/cli.c | 8 ++++----
-+ 1 file changed, 4 insertions(+), 4 deletions(-)
-+
-+diff --git a/src/cli/cli.c b/src/cli/cli.c
-+index f98a6ff..29e96a1 100644
-+--- a/src/cli/cli.c
-++++ b/src/cli/cli.c
-+@@ -33,8 +33,8 @@
-+ #include <errno.h>		/* errno(3), */
-+ #include <limits.h>		/* INT_MAX, */
-+ 
-+-/* execinfo.h is GNU extension, disable it not using glibc */
-+-#if defined(__GLIBC__)
-++/* execinfo.h is a GNU extension; also absent on uClibc-ng without backtrace */
-++#if defined(__GLIBC__) && (!defined(__UCLIBC__) || defined(__UCLIBC_HAS_BACKTRACE__))
-+ #include <execinfo.h>		/* backtrace_symbols(3), */
-+ #endif
-+ 
-+@@ -567,8 +567,8 @@ const char *expand_front_variable(TALLOC_CTX *context, const char *string)
-+  * to enable this mechanism.  */
-+ 
-+ /* since we rely on GLIBC extensions, disable all of this code if
-+- * __GLIBC__ is not defined */
-+-#if defined(__GLIBC__)
-++ * __GLIBC__ is not defined or uClibc-ng lacks backtrace support */
-++#if defined(__GLIBC__) && (!defined(__UCLIBC__) || defined(__UCLIBC_HAS_BACKTRACE__))
-+ static int indent_level = 0;
-+ 
-+ void __cyg_profile_func_enter(void *this_function,
-+-- 
-+2.56.1
-+
-diff --git a/package/proot/0002-path-temp.c-replace-get_current_dir_name-with-getcwd.patch b/package/proot/0002-path-temp.c-replace-get_current_dir_name-with-getcwd.patch
-new file mode 100644
-index 0000000000..e51c0da34a
---- /dev/null
-+++ b/package/proot/0002-path-temp.c-replace-get_current_dir_name-with-getcwd.patch
-@@ -0,0 +1,36 @@
-+From 42aa0aac83017a7c186eda9fc2b9fcfe302244ff Mon Sep 17 00:00:00 2001
-+From: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-+Date: Wed, 23 Dec 2026 11:03:11 +0530
-+Subject: [PATCH] path/temp.c: replace get_current_dir_name() with getcwd(NULL,
-+ 0)
-+
-+get_current_dir_name() is a GNU extension that is not available on
-+musl libc. remove_temp_directory2() already checks cwd != NULL and
-+frees it with free(cwd).
-+
-+Replaced get_current_dir_name() with getcwd(NULL, 0) in the
-+non-Android branch so it builds on glibc, musl, and uClibc-ng on
-+Linux (POSIX.1-2024).
-+
-+Upstream: https://github.com/proot-me/proot/pull/457
-+Signed-off-by: Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-+---
-+ src/path/temp.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/path/temp.c b/src/path/temp.c
-+index 4252db9..ab28cae 100644
-+--- a/src/path/temp.c
-++++ b/src/path/temp.c
-+@@ -203,7 +203,7 @@ static int remove_temp_directory2(const char *path)
-+     cwd = malloc(PATH_MAX);
-+     getcwd(cwd, PATH_MAX);
-+ #else
-+-    cwd = get_current_dir_name();
-++    cwd = getcwd(NULL, 0);
-+ #endif
-+ 
-+     status = chmod(path, 0700);
-+-- 
-+2.56.1
-+
-diff --git a/package/proot/Config.in b/package/proot/Config.in
-new file mode 100644
-index 0000000000..11c20796b6
---- /dev/null
-+++ b/package/proot/Config.in
-@@ -0,0 +1,18 @@
-+config BR2_PACKAGE_PROOT
-+	bool "proot"
-+	depends on BR2_USE_MMU # libtalloc
-+	depends on !BR2_STATIC_LIBS # libtalloc
-+	depends on BR2_aarch64 || BR2_arm || BR2_i386 || BR2_sh4 || BR2_x86_64
-+	select BR2_PACKAGE_LIBTALLOC
++++ b/package/binwalk/Config.in
+@@ -0,0 +1,13 @@
++config BR2_PACKAGE_BINWALK
++	bool "binwalk"
++	depends on BR2_ARCH_IS_64
++	depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS
++	select BR2_PACKAGE_BZIP2
++	select BR2_PACKAGE_FONTCONFIG
++	select BR2_PACKAGE_HOST_RUSTC
++	select BR2_PACKAGE_XZ
 +	help
-+	  PRoot is a user-space implementation of chroot, mount --bind,
-+	  and binfmt_misc. This means that users don't need any
-+	  privileges or setup to do things like using an arbitrary
-+	  directory as the new root filesystem.
++	  Binwalk is a firmware analysis tool for scanning binary images
++	  and identifying embedded files and data.
 +
-+	  https://proot-me.github.io/
-+
-+comment "proot needs a toolchain w/ dynamic library"
-+	depends on BR2_USE_MMU
-+	depends on BR2_aarch64 || BR2_arm || BR2_i386 || BR2_sh4 || BR2_x86_64
-+	depends on BR2_STATIC_LIBS
-diff --git a/package/proot/proot.hash b/package/proot/proot.hash
++	  https://github.com/ReFirmLabs/binwalk
+diff --git a/package/binwalk/Config.in.host b/package/binwalk/Config.in.host
 new file mode 100644
-index 0000000000..a4bbc93e23
+index 0000000000..dd17211ca9
 --- /dev/null
-+++ b/package/proot/proot.hash
++++ b/package/binwalk/Config.in.host
+@@ -0,0 +1,12 @@
++config BR2_PACKAGE_HOST_BINWALK
++	bool "host binwalk"
++	depends on BR2_PACKAGE_HOST_RUSTC_ARCH_SUPPORTS
++	depends on BR2_HOSTARCH = "aarch64" || BR2_HOSTARCH = "powerpc64" || \
++		BR2_HOSTARCH = "powerpc64le" || BR2_HOSTARCH = "riscv64" || \
++		BR2_HOSTARCH = "s390x" || BR2_HOSTARCH = "x86_64"
++	select BR2_PACKAGE_HOST_RUSTC
++	help
++	  Binwalk is a firmware analysis tool for scanning binary images
++	  and identifying embedded files and data.
++
++	  https://github.com/ReFirmLabs/binwalk
+diff --git a/package/binwalk/binwalk.hash b/package/binwalk/binwalk.hash
+new file mode 100644
+index 0000000000..a31219d72a
+--- /dev/null
++++ b/package/binwalk/binwalk.hash
 @@ -0,0 +1,3 @@
 +# Locally calculated
-+sha256  287cfb27f58e100b0153006cb352268225bb9ad9d41d9b52ed56d01a22c13e6f  proot-5.5.0.tar.gz
-+sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  COPYING
-diff --git a/package/proot/proot.mk b/package/proot/proot.mk
++sha256  4821069b06905991d13be16ed87b2437b3232d445ae9fbe7db49b64d2800a885  binwalk-3.1.0-cargo6.tar.gz
++sha256  479efc8ae5488a8fa1c6718fe37713d0641f04d4069f37d4a09e727ed6febf3a  LICENSE
+diff --git a/package/binwalk/binwalk.mk b/package/binwalk/binwalk.mk
 new file mode 100644
-index 0000000000..d8c8a5fbf4
+index 0000000000..29314de4e6
 --- /dev/null
-+++ b/package/proot/proot.mk
-@@ -0,0 +1,30 @@
++++ b/package/binwalk/binwalk.mk
+@@ -0,0 +1,22 @@
 +################################################################################
 +#
-+# proot
++# binwalk
 +#
 +################################################################################
 +
-+PROOT_VERSION = 5.5.0
-+PROOT_SITE = $(call github,proot-me,proot,v$(PROOT_VERSION))
-+PROOT_LICENSE = GPL-2.0+
-+PROOT_LICENSE_FILES = COPYING
-+PROOT_DEPENDENCIES = host-pkgconf libtalloc
++BINWALK_VERSION = 3.1.0
++BINWALK_SITE = $(call github,ReFirmLabs,binwalk,v$(BINWALK_VERSION))
++BINWALK_LICENSE = MIT
++BINWALK_LICENSE_FILES = LICENSE
++BINWALK_DEPENDENCIES = bzip2 fontconfig host-pkgconf xz
++HOST_BINWALK_DEPENDENCIES = host-bzip2 host-fontconfig host-pkgconf host-xz
 +
-+PROOT_MAKE_OPTS = \
-+	CROSS_COMPILE="$(TARGET_CROSS)" \
-+	PKG_CONFIG="$(PKG_CONFIG_HOST_BINARY)" \
-+	WITHOUT_PYTHON=1 \
-+	V=1
++# Rust enables crt-static by default on musl targets, which makes ld
++# demand static .a archives for liblzma, libfontconfig, and libfreetype.
++ifeq ($(BR2_TOOLCHAIN_USES_MUSL):$(BR2_SHARED_LIBS),y:y)
++BINWALK_CARGO_ENV += \
++	CARGO_TARGET_$(call UPPERCASE,$(RUSTC_TARGET_NAME))_RUSTFLAGS="-C target-feature=-crt-static"
++endif
 +
-+define PROOT_BUILD_CMDS
-+	$(TARGET_MAKE_ENV) $(TARGET_CONFIGURE_OPTS) \
-+		$(MAKE) -C $(@D)/src $(PROOT_MAKE_OPTS)
-+endef
-+
-+define PROOT_INSTALL_TARGET_CMDS
-+	$(TARGET_MAKE_ENV) $(TARGET_CONFIGURE_OPTS) \
-+		$(MAKE) -C $(@D)/src $(PROOT_MAKE_OPTS) \
-+		DESTDIR="$(TARGET_DIR)" PREFIX=/usr install
-+endef
-+
-+$(eval $(generic-package))
++$(eval $(cargo-package))
++$(eval $(host-cargo-package))
 -- 
 2.56.1
 
