@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C5D606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64D5606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:52:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=c4w4KM5e;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=lGsUAmGs
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ac1/SFQq;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OKA2QW2g
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 47AD660B4A;
-	Wed, 23 Dec 2026 21:52:00 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 847E980F59;
+	Wed, 23 Dec 2026 21:52:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1_G5NFVBiNJs; Wed, 23 Dec 2026 21:51:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5967660AE1
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062719;
-	b=c5g8L/t/TuM7Inoux/8afOb7EmRnJjrfWrwE3qLx2g2M0bAp05JUvGx+J44jEcfN8dnX
-	 jb4g98ptQFv0qX1ts8bUNreCoB/WqaCI5huhBoDfZ3ruIwVfdvAVteNZ4omwMi0SRoi5e
-	 Lvq+ctK/oawp2cPW1i4CLRLG/VU2FiKCOkvLxmAPB8oSSZlKkD/cOO7es3bRCFtvZoIc1
-	 u0ZZl1J/vliFCXzUYgFgM5cyOkmUf7l+cj04Va7X+pjRytoX9jPuc8WSfRQrcdB/P5Skr
-	 bBTsLBQIYXqa/rA1XeffkEKtCSH2v6T/9KuN2FHIVs/qc6WJDWVbSbt/lGhE6i7yb5A==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xmExBQcn-fDU; Wed, 23 Dec 2026 21:52:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org A7936808C1
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062720;
+	b=mJD60UwA8zAFwY3oQbO1f8hOZyesSYWRb2zzijoLdV0uxtXWwOaoaqMRvpIUNXrNBZaW
+	 5JIaB1YgPej7e7I5m+x6R2ZdRT6ntvl2tULVaIJGDlBT1QFDBTIP9aoYmp5nVNgQpRETR
+	 n5w6N18VLUg93XThglopJ2Ps1OP/JfY5oBGD4MzTfGmaBF3Bk/jNirGOBzYsAhWFXZ0LO
+	 1gtzsVXSzc/k65XGbCVY2Oq7k+cOaLuuKoGKwyOOZiE5dcyP//cGSL0r06zrvfVMZHTQc
+	 uVit6HKwQI2lWzbHnQLCSrG4ulbKdpk5ntLiW5uNXNk7iDl5C0lXmX48lGf4rorhCWQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798062719;
+	c=relaxed/relaxed; t=1798062720;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=hO3Sc+TzjGcz9HhUAC6Q4zq8YR3Wwd4XFrUcOm8tss4=;
-	b=XrhzYJKr1PUf6Pf8RZlggFxVS9opr+chipcf0l8ZcWlMBMgReh+ytcWdDShziuq4taUC
-	 csml5q+0w5r/iltAGloDllSNscQybTiGVw2Vqcv4gbJrdMfaj8nTfd4oXl5AqxZxNLTel
-	 iYVFWgQJjAeLyg5E17vZILmBSQX+AOOxr8P9ry2ovi3xd2uCqmokacONUrDDD/WuFuO9/
-	 P2aKdcZp/idLkufz9VR1a8fdmPrRPjvNPACpeIlPh3ruTa3X1b8GzqMyNpejD2pIuh/E3
-	 XPsAgn/nxhFqYwoVzcD4zAJOAfff7RtG8nu8JWcTEd6J/yHm36j2xdnszrv1BKbY5RA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=b5FlyerDSBwk79QUQFvZaIM6luuZ+jBa7kenECwOWMk=;
+	b=awR1J2feZw4abHJawJKm1V5Wb1lzu5cd01cVwzYzQqpiCUciqzcqr8APRYkKdQM8xrxn
+	 Ssucr4dXV7ktY2yx7iESWSzYSYd4plgMe77FbHx3r398C8YG2jm4NF8ZE8qVt91nzt+d4
+	 JAgqHps0qQURzkT+bwajvd5o1pJubu7OIlwY2mQxhVYZzuO2M9bWy1ZcGFiV/ahuyDAYf
+	 Wj00FvCPdBwY4DH7kCCuKP3fkhpfSuxtmZ14+ABGrRCvZwzXprcFsU0Q8sgu6EJXl5XRk
+	 dmF4a1Hx3Y4KhpTG13OfOG2OQUqihNWh8/sbH90VPmJTnk28Z6ktT6XgkkjbYZ/e7Fw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798062719;
-	bh=hO3Sc+TzjGcz9HhUAC6Q4zq8YR3Wwd4XFrUcOm8tss4=;
+	s=default; t=1798062720;
+	bh=b5FlyerDSBwk79QUQFvZaIM6luuZ+jBa7kenECwOWMk=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=c4w4KM5ed/P2pydTND4SrYUrgeWBelu5JUlno8pTekLGDtxg3JvzFKrEm8YVWrq/O
-	 sNvppZ2kRpz9SGzbC4pWA+HrxOkLBqhTtgQaOsoZ4xSg/844/ViDDCxblWMoCrKD7q
-	 wJ6YlYfXeK5zZYOT9Nbo8yEOeOhT35uYdbwkLyD473xDBOHn9My9LfhLa1ELvH+AQQ
-	 EPRRq1iXfrc2ZYbJVgW6f4XUmqCTGnK3hBTgIKf/vBCze5Rv9W1GU8c8OdxX3XAGhN
-	 GERgU6Hk2Eao+xUk4/tFoOFDvw+VMtfJpvACjfKCQODkhpLo+lcB60r8qI2a/SxJww
-	 R9Q+2s/qwJrtg==
+	b=ac1/SFQqT4PVQlQ9bkHvXMi9n3xBIu3AyL212liPpCI5GdrhDu78lUYZ1CGhO+G83
+	 gW/XlwG4RjbcSijbshgHdPItSpA9g/86BhosfreTjtMqgw/fYPdtG1bBpBWKhMuWKL
+	 rn0C/BFGNEA2CEhZif/G9AvW1BOJdXS8EWqIuqQKvRoBWOlFXqqVQu9xAh7jjWNx2k
+	 q2zCCflgDUIKoZ49y766qf2aCkBtRqpEMSq4xaleOHe0GSxEbtziUdQ70TY/4FoGNy
+	 8DUStbCj399gc83b11lPgEU8PWNjpnr+fUuO/A1Edo3w2pqY6JJ2pb7JZND0vcSz1R
+	 Jy0+qQokVuitg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5967660AE1;
-	Wed, 23 Dec 2026 21:51:59 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id DBDC61A6
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A7936808C1;
+	Wed, 23 Dec 2026 21:52:00 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 652262F5
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id CE331400E5
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:53 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 57A5D60AE1
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vMepE1EvQsLA for <buildroot@buildroot.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Cehz5Nbb2SJD for <buildroot@buildroot.org>;
  Wed, 23 Dec 2026 21:51:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org AB79F4008F
-Authentication-Results: smtp2.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 34863608B9
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=lGsUAmGs
+ header.a=rsa-sha256 header.s=a1 header.b=OKA2QW2g
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp2.osuosl.org (Postfix) with ESMTPS id AB79F4008F
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 34863608B9
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:52 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gUFTxpew9kTaPgUFUxQkd1; Wed, 23 Dec 2026 22:51:52 +0100
+ id gUFTxpew9kTaPgUFUxQkd3; Wed, 23 Dec 2026 22:51:52 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798062712; bh=dsSXZx8gfLXRVJM7+12lzqSfAQfYA8KHtopaSQD/ej4=;
+ t=1798062712; bh=KS/m66VHp1kpEUopZ0bP0w3ROO2y1mp1VpMXwrSbMJA=;
  h=From:To:Subject:Date:MIME-Version;
- b=lGsUAmGsouktI5F9yH0frRK1H1BrrDtfc+uHzOqr9rG4otl5aV5uyAdrNYevm50jN
- /DeYSpdUDFfrK1lntA14dr4CFW81GQk92RV0um60ElnGNEAE+4S7GFNBCfpS/5hW9/
- SyOoJfuxuQeldmcmiUQvJMV356HOMxcQTq1M+1+9FwH1n2QIaN8mB2hwz+PKxmwhnG
- owDutO5IyaFXL2Hum9YcAO9oE5+xprLrxlijux7rbqMwfSfoyX3jBvEgN6v8djWlJA
- xoPitNE/YLawnkm474i/uaiR979Xb3HJFkHvjF/QuodTm0nP7GTjnfytizEqjDJUmj
- RO9P6O4mtnddA==
+ b=OKA2QW2gFJM5S4JpNv3iQgtT+Nd++juuwc6tL+OkKBxHLhso2mST0MRltJu0zzGKq
+ dwKqU7Xu9mqs+i2vZWv/2RURySzp+sQJJBy0zy4Zi8OBwFfrImPze+I+Cc/XmMXqMH
+ LJVI50ah8HS05X4fC7g5cjinR0hfW6xI15+xMgDERces3jTo7TXrrWJQztDzmqrysj
+ Q4KWEP9D8RPxLJfNt6KWPildlpqNaDmj2G7kPSKUL3fzpoTnEvsIEgrqy85psFpVTz
+ IelRdUqB/f6V6jtUnJZPW8737/4DL5GN29YatKZ6xkHZyV9HlDtz2MwV2F2Q4QAcO9
+ SeO1HNhtgyDJA==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Fabrice Fontaine <fontaine.fabrice@gmail.com>
-Date: Wed, 23 Dec 2026 22:51:46 +0100
-Message-ID: <ef6e250ccb2c71ea2354d32cbbd7737d008d1e8e.1798062664.git.giulio.benetti@benettiengineering.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 23 Dec 2026 22:51:47 +0100
+Message-ID: <98a6f6fdf904afa0a73dfc05550c396d632a4eb4.1798062664.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
 References: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfHyWFzfg0UC7d5wpher4TbDT553P+HsLZA52AM2YCtk9tyAUlLdNpegExSjHLHtiK6lbVxysRLgQLo7Jmw9I3LmCw2rwJiEGma5GlnzO8WnYYKiRmi3G
- dNOH664Q9YcklO5ranoUMY+Yullazs9zIojIBzkhtOds5Qe1wy+V/TqTV25Lwa1hvRld/tGpV4okzz9VmSzCj+JHv+oOdEzHEonIlBRIuaahmnbM3KBRbtMM
- l4kO4nZQ4UybHTNKxJQTEbp4COhjfgEplAewCU3FaAw=
-Subject: [Buildroot] [PATCH 08/10] package/freeipmi: fix build on MicroBlaze
- with uClibc-ng
+ dNOH664Q9YcklO5ranoUMY+Yullazs9zIojIBzkhtOds5Qe1wy+V/TqTV25Lwa1hvRld/tGpV4okz9Imezrp7KdT7hrNTwgGNJGr4YA5AJX+2LHOR4TkN7xP
+ 2DiLoYkblulvYXgFkQNXBl+bkh6iI4bxTQ9ZIxMq0u8=
+Subject: [Buildroot] [PATCH 09/10] package/libjcat: fix static build with
+ GPGME
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,75 +120,71 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The configure link test finds iopl() in uClibc-ng on MicroBlaze,
-but neither sys/io.h nor asm/io.h is available to declare it.
-GCC 14 and later reject the implicit declaration.
+Looking up libgpgme with cc.find_library() misses its private
+dependencies. This leaves references to assuan_write_line() and
+other libassuan functions unresolved when linking jcat-tool.
 
-Use the existing KCS error path when neither header is present.
+Use pkg-config to obtain the static link dependencies.
 
 Fixes:
-https://autobuild.buildroot.org/results/2deb96ca25eaf56b44c7020b09ec8b94fccf4a7a
+https://autobuild.buildroot.org/results/d008f8cca0b96898578028b206b82bef0e70e2de
 
-Fixes: 663f39c88c01 ("package/freeipmi: new package")
+Fixes: e52605c092d8 ("package/libjcat: new package")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- .../0001-kcs-require-IO-header-for-iopl.patch | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 package/freeipmi/0001-kcs-require-IO-header-for-iopl.patch
+ .../0001-meson-use-pkg-config-for-GPGME.patch | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 package/libjcat/0001-meson-use-pkg-config-for-GPGME.patch
 
-diff --git a/package/freeipmi/0001-kcs-require-IO-header-for-iopl.patch b/package/freeipmi/0001-kcs-require-IO-header-for-iopl.patch
+diff --git a/package/libjcat/0001-meson-use-pkg-config-for-GPGME.patch b/package/libjcat/0001-meson-use-pkg-config-for-GPGME.patch
 new file mode 100644
-index 0000000000..190ed6a02b
+index 0000000000..74ef4d6633
 --- /dev/null
-+++ b/package/freeipmi/0001-kcs-require-IO-header-for-iopl.patch
-@@ -0,0 +1,43 @@
++++ b/package/libjcat/0001-meson-use-pkg-config-for-GPGME.patch
+@@ -0,0 +1,38 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Wed, 23 Dec 2026 22:20:23 +0100
-+Subject: [PATCH] KCS: require an I/O header before calling iopl
++Date: Wed, 23 Dec 2026 22:21:53 +0100
++Subject: [PATCH] meson: use pkg-config for GPGME
 +
-+On MicroBlaze with uClibc-ng the linker finds iopl, but neither
-+sys/io.h nor asm/io.h is available to declare it. Use the existing
-+error path when neither header is present.
++Looking up libgpgme with find_library() only adds -lgpgme to the
++link command. For static builds we also need libassuan, otherwise
++linking jcat-tool fails with undefined references to assuan_write_line
++and other assuan functions.
 +
-+Upstream: sent to freeipmi-devel@gnu.org on 2026-12-23, Message-Id <20261223214903.1819421-1-giulio.benetti@benettiengineering.com>
++Use gpgme.pc to pull in the private dependencies. Keep the library
++lookup as a fallback for older versions without pkg-config metadata.
++
++Upstream: https://github.com/hughsie/libjcat/pull/237
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ libfreeipmi/driver/ipmi-kcs-driver.c | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
++ meson.build | 5 ++++-
++ 1 file changed, 4 insertions(+), 1 deletion(-)
 +
-+diff --git a/libfreeipmi/driver/ipmi-kcs-driver.c b/libfreeipmi/driver/ipmi-kcs-driver.c
-+index a9d4b2e..1959c77 100644
-+--- a/libfreeipmi/driver/ipmi-kcs-driver.c
-++++ b/libfreeipmi/driver/ipmi-kcs-driver.c
-+@@ -509,17 +509,17 @@ ipmi_kcs_ctx_io_init (ipmi_kcs_ctx_t ctx)
-+     }
-+ #endif /* !USE_IOPERM */
-+ #else  /* !__FreeBSD__ */
-+-#if HAVE_IOPL
-++#if HAVE_IOPL && (defined(HAVE_SYS_IO_H) || defined(HAVE_ASM_IO_H))
-+   if (iopl (3) < 0)
-+     {
-+       KCS_ERRNO_TO_KCS_ERRNUM (ctx, errno);
-+       return (-1);
-+     }
-+-#else /* !HAVE_IOPL */
-++#else
-+   /* otherwise, we always return a system error */
-+   KCS_SET_ERRNUM (ctx, IPMI_KCS_ERR_SYSTEM_ERROR);
-+   return (-1);
-+-#endif /* !HAVE_IOPL */
-++#endif
-+ #endif /* !__FreeBSD__ */
++diff --git a/meson.build b/meson.build
++index d664ac4..171329a 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -148,7 +148,10 @@ if get_option('ed25519')
++ endif
 + 
-+   ctx->io_init = 1;
++ if get_option('gpg')
++-  gpgme = cc.find_library('gpgme')
+++  gpgme = dependency('gpgme', method : 'pkg-config', required : false)
+++  if not gpgme.found()
+++    gpgme = cc.find_library('gpgme')
+++  endif
++   gpgerror = cc.find_library('gpg-error')
++   conf.set('ENABLE_GPG', '1')
++   libjcat_deps += gpgme
 +-- 
 +2.47.3
 +
