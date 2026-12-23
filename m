@@ -1,113 +1,111 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF75606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C48A606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 21:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=EAZ4oUUA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Y60EMkzX
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=JIIxJgsV;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=bJWki0Fw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A7F07808C1;
-	Wed, 23 Dec 2026 21:51:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EFC8440AE5;
+	Wed, 23 Dec 2026 21:51:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0d2oY9VTysSh; Wed, 23 Dec 2026 21:51:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BCFC8808C4
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062714;
-	b=IjzLpc1FvuDwd1HYPPGXxokR+caPO34E/X/pwv8sNVnYqTjyKGCJJcJXkyULXfRWB2OM
-	 7TEdAJdGmBdEieep5dk0xN9+GlaAVJ/gNCKVZxlwkGtzykFLBNkbnJWFJwPVj8aSQHkmE
-	 6mlpbOKTaHF7nlHAXbtVETni4f0hBq6wL5NC7Kodmc/H/dslS18XORv89fDBHVQ1VDX9z
-	 8Um3ZcS2iHNbHebpFJDz8HdnSogof9qPjDdqXx6IpmhatAmUlkwkIdCTf6wk+Is0CSB2z
-	 l5mqjxk6TQoLLhgklQIUrcqH5KWIjSXePr2UHvEzM7yyKQWFuO0sxUlAt41pF/tBk4A==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id A7d730IudhQ3; Wed, 23 Dec 2026 21:51:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 18F2140B7C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798062718;
+	b=Do77QDOtvZrKmzTlkTENZ14Fdnb8sqWgADNZ67GYTA7TD+vvsligpIN59btrwqTtpr91
+	 LU+mWjNAToQmVU71JphUscKh/4VgOhZ+6ymOenxGB+96dxiUkG/vHVgoZVmmbR/Qi60Im
+	 WGbcOODr02scf0OwRckbK20/kUBK5k8aVqGOktPUGhkpZqQJcgSK2KyvdZETahFArbr82
+	 wRY1lEZm2HpUG95YMGVJuaG8mg2pFDHpv5VxuUXrlHMBZBvOlY8XqxOwWEOcekNfzMWIj
+	 RTPXjt3tbNXYZ1SFyp1HBCRbtHnvtecUTaCcNA3YrYdmjsl+qs1BYZSrBIzOjfu3sqQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798062714;
+	c=relaxed/relaxed; t=1798062718;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=AgvZpE2zHQ/pMlgFdjB20Z+dIOYuf3unwBqoYQYejoA=;
-	b=lmLli/3L1C/+OSoFHbv+1GMmxESvqMODUvzXTS8hsciEELFtbOP7Bqt4S4+Jss19Ln/8
-	 ulUluA3hz6C7K83LxZLXo5pOMIkuHi91hElVS5EdYtKFEu71fIqEyLNFPOaED0rXHP4LI
-	 4VklIgOhnsi7PjO/8MEGtbsGatJQzf4V3jupcSTdXBuY/WwSeOEapWd/24kscwYZDqCDh
-	 nt8neq0NaCLDAtKElNjjRmE9O+4TCfJABpAsBn2CciDD6G55yay1Iypse6c1Ue116PcBw
-	 0y0lvFnHAvXCqPa1zfNfyjXr3w/NApVzJ0uS3Rf/5llzFnYMG2M7StdSPUhsFmLGpnA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=8vfl5b7oAU7LQ0+YHeXgVRlISdlOe63Y/zylHhs/Mvg=;
+	b=tOokjWZsX65jPK38h+FEkwR+r0wbBI7p4DnjL9YV2kmu98SP7hjdmMp9g1W7T2i714AM
+	 j6w40izywzXkyE3MU0YtjHXSKbQBUUfiPW6enn1ovFpEgldqlTsuEvyrYZpFCjveG8Fxv
+	 O587e496vnr/RhekwEcFnaLYUwjHKN60mHnXSCjrO9qQkkjuKsgh3jcUDnNflXEu0u8AD
+	 o1m8IEsXGwKa/MJqQNoSvg8mM5mavBLZMJUuZv294iGkeNFReF7wH1zUlV9PNjAmnetYs
+	 q4tf9NiSrZsI7iFpw93z6ZWk0HcvhQOC3hWlQr+d8Ndy49GICbGJzsw9ayhIy3wHIyg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798062714;
-	bh=AgvZpE2zHQ/pMlgFdjB20Z+dIOYuf3unwBqoYQYejoA=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1798062718;
+	bh=8vfl5b7oAU7LQ0+YHeXgVRlISdlOe63Y/zylHhs/Mvg=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EAZ4oUUAG82D2JVJRnG+9lLkmKW2XGehb0n61lT++3ApbSwF61e8umD+VhRdeMOWY
-	 IyvfXPi2ufyAK7KM40FgKCi6xjCd6Ftupvdt7Ob9XwYkN1wsb0Dy5SsHgcoc0cWLq8
-	 JBQui3elkoKRhzUWBzB2k6LquLfeRPT5mvk9hpTXxGoXSknRQiV5hjGbcOK26nY6Tt
-	 Kdm7UTWrbNwM28bMgegEwSG/Dqlr2pHYFuVEjB+8Cc8kuebqYm7MgCfwfJr+7sdQYZ
-	 BWY4L7txVpYihoy/f8nSGVR8zYl7LT2wbFcCjEWVpt5RfNJ9fuppmzhOUkybP09WdR
-	 LVftzbU7h6Pig==
+	b=JIIxJgsVpKrb7JFwoPzIYhjjJz05HzMwIyJgXkJ1AlM0odgWFLzBuggsWlD9+C6cE
+	 G15p0Ewlk4uSd3TJyMDs5tnvkGesE5lho4rdcR48rm90lPAhNywzDNezpx66EZDxuz
+	 U/wL54JA12q4r3MLM250jIh9ctbWeSUHr0ucGJsERYNCLv6gd7msY5SlWKPvjvxWr2
+	 zxFZEX7iThGeJSCKElUhELfmFEgFkoEz2kKfSDsNcnxnX4p9ikoEwB1d2lWwWfFnCR
+	 ZoLbIeUcA5qZomOB6wahZ+ocFrj5QZyhFCfGMJovnguSodaaXdzARzcgRxNkiochWy
+	 uHJpUUn66rtrA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BCFC8808C4;
-	Wed, 23 Dec 2026 21:51:54 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2DA7B2F5
+	by smtp4.osuosl.org (Postfix) with ESMTP id 18F2140B7C;
+	Wed, 23 Dec 2026 21:51:58 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6C9C61A6
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1F57A60AE1
+ by smtp1.osuosl.org (Postfix) with ESMTP id 53008808C4
  for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8oH_keaz-9sr for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CyvK6EGfwU9r for <buildroot@buildroot.org>;
  Wed, 23 Dec 2026 21:51:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org CBE1D608B9
-Authentication-Results: smtp3.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 42C61808C1
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.101;
  helo=smtpcmd02101.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=Y60EMkzX
+ header.a=rsa-sha256 header.s=a1 header.b=bJWki0Fw
 Received: from smtpcmd02101.aruba.it (smtpcmd02101.aruba.it [62.149.158.101])
- by smtp3.osuosl.org (Postfix) with ESMTPS id CBE1D608B9
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 42C61808C1
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 21:51:52 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gUFTxpew9kTaPgUFTxQkcv; Wed, 23 Dec 2026 22:51:51 +0100
+ id gUFTxpew9kTaPgUFTxQkcz; Wed, 23 Dec 2026 22:51:51 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798062711; bh=+otsjL3hLIqTzbw0ZFW5ApstixnXLpLYuAAsg0JAgi0=;
+ t=1798062711; bh=K7snLmI152J6/b9fimuy8L9ZgyJHHs3ami2lbT+4pJo=;
  h=From:To:Subject:Date:MIME-Version;
- b=Y60EMkzXfzBAMRP/KLGE9A/ftgNfmH1wgm+ZE8m5A6F0Y0ZB6sEFy5QPjbdj6ga95
- zSAzcEVVuzGnu+DwdbHih6i4MA7LkzYUj8Uu+YPAVc1uCsyBzJLxore+Y2n3mWI+to
- q/ph1I5UGZ5xuZDtdO3kIih98QoA7G2/rDV7n8KLV+4np9KMLsQD1awAUkN+PQwYOh
- KItt1V2X0fiKaFxEoJMzWLuDkAdSv1TL47SVcRegnpxwJrxw9gCm70oupP/wAHiOvX
- p6EVTmBkhKsKrVTTS0jHz+2bIuj0MNxzHjtx1eh2llg1PNgR+MXMd4Ut4bT/r/JYWI
- 2tMF34pZgbfzg==
+ b=bJWki0FwxD42076rpvgzjnPKaWRCBKOPlTGCmTliXnA447bxqDEOItn8wSnpC6uhI
+ umGyzQwmtVq3sX2IiwCpktZWTRjG3wHy3mgqqgjD+pow2i2azB1wM3wK/y8fIfAqde
+ MZI7uuhacC3G6fKG5mW6K5WeFM2qAMVXr8zYu69c+93DHUZ+IEfQQQl7/Mu6jb5o49
+ q30CYKoxDVCIxgNL7+R80rCC6cB6vbBZMRdGwJBXV8uETvQG+89JpCwpMXM7y33Dcc
+ R7Ko3NSwxX5q/q4jeTYt4uGJbp5VuQ7j3CBIFl6CvnlEiXbt3/hdH0ebT8HWYxAd3H
+ ybn4V4JObkq7w==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Wed, 23 Dec 2026 22:51:44 +0100
-Message-ID: <daa0356ad75d7b1ebf69bcd27573653f3412794c.1798062664.git.giulio.benetti@benettiengineering.com>
+Date: Wed, 23 Dec 2026 22:51:45 +0100
+Message-ID: <9630d34a20214b8681967eea28013246ff733888.1798062664.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
 References: <e788c9bb66cb5473ec05b0db0c500996a3f77f57.1798062664.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfBKYpi5x5AcVNx4TzZTiLpHp6+578ESOsTIxuTlx6haulgTgNAwNl7kCmQEAtw6jJVRJUJV4X8oKpFx2Ux5jw0iYpoGjjab6rllgDs54j1KBp0t4SJ1E
- su2122sIV1ToR+Fndfrka02DUfHduoaQAFAgbjQCdieL142V9Nwo3eluFbpSUarN7LAgvKcdvsevGx34VvgCgIN+K0p62JjWpWr28EbD6w+w18yn/IDlWJhM
- FIe+u9506L7eiy78sc2Cg5jC6tRLq3yjtfe7ZVrdQBg=
-Subject: [Buildroot] [PATCH 06/10] package/libpjsip: fix build with uClibc
- LinuxThreads
+ su2122sIV1ToR+Fndfrka02DUfHduoaQAFDwO7wuaJgl6I8/frrdPzR+RGoi5f7vTwdiZ+Kr4xMZ9uZKCkXdDmuO/AcSPLE2uJwdfBD0u7n8Vad6rNyHJkOW
+Subject: [Buildroot] [PATCH 07/10] package/libmemcached: fix build with
+ libbacktrace
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,102 +118,49 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-uClibc-ng defines _POSIX_BARRIERS for LinuxThreads but does not
-implement pthread_barrier_init(), pthread_barrier_wait() or
-pthread_barrier_destroy().
+On systems without execinfo.h, CMake's FindBacktrace can pick up
+libbacktrace when it has already been installed. This library does
+not provide the backtrace() and backtrace_symbols() functions used
+by libmemcached.
 
-Use PJLIB's existing condition variable fallback for LinuxThreads.
-Continue to use native barriers with NPTL.
+Depend on libexecinfo when selected. Disable the lookup otherwise
+unless the toolchain uses glibc, which provides the functions.
 
 Fixes:
-https://autobuild.buildroot.org/results/602b7680012b547a3456021762f355f2307c5624
+https://autobuild.buildroot.org/results/5712bca9275db3e991de389e5355ff7ce0e15a7f
 
-Fixes: a266be923f5a ("package/libpjsip: security bump version to 2.16")
+Fixes: 7205df8a4f3c ("package/libmemcached: bump to version 1.1.4")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...er-fallback-with-uClibc-LinuxThreads.patch | 65 +++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 package/libpjsip/0002-pjlib-use-barrier-fallback-with-uClibc-LinuxThreads.patch
+ package/libmemcached/libmemcached.mk | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/package/libpjsip/0002-pjlib-use-barrier-fallback-with-uClibc-LinuxThreads.patch b/package/libpjsip/0002-pjlib-use-barrier-fallback-with-uClibc-LinuxThreads.patch
-new file mode 100644
-index 0000000000..c4725484ff
---- /dev/null
-+++ b/package/libpjsip/0002-pjlib-use-barrier-fallback-with-uClibc-LinuxThreads.patch
-@@ -0,0 +1,65 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Wed, 23 Dec 2026 22:14:56 +0100
-+Subject: [PATCH] pjlib: use the barrier fallback with uClibc LinuxThreads
+diff --git a/package/libmemcached/libmemcached.mk b/package/libmemcached/libmemcached.mk
+index b72f127a1d..1ce7d0c939 100644
+--- a/package/libmemcached/libmemcached.mk
++++ b/package/libmemcached/libmemcached.mk
+@@ -21,6 +21,14 @@ LIBMEMCACHED_CONF_OPTS += \
+ 	-DCMAKE_C_FLAGS="$(TARGET_CFLAGS) -std=c99" \
+ 	-DCMAKE_SKIP_RPATH=ON
+ 
++# FindBacktrace also accepts libbacktrace, which does not provide
++# the execinfo.h API used by libmemcached.
++ifeq ($(BR2_PACKAGE_LIBEXECINFO),y)
++LIBMEMCACHED_DEPENDENCIES += libexecinfo
++else ifneq ($(BR2_TOOLCHAIN_USES_GLIBC),y)
++LIBMEMCACHED_CONF_OPTS += -DCMAKE_DISABLE_FIND_PACKAGE_Backtrace=ON
++endif
 +
-+uClibc-ng advertises _POSIX_BARRIERS even with LinuxThreads, where
-+pthread_barrier_init and related functions are not implemented.
-+Use the existing mutex and condition variable implementation in
-+that case. Keep native barriers with NPTL.
-+
-+Upstream: https://github.com/pjsip/pjproject/pull/5600
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ pjlib/src/pj/os_core_unix.c | 13 +++++++++----
-+ 1 file changed, 9 insertions(+), 4 deletions(-)
-+
-+diff --git a/pjlib/src/pj/os_core_unix.c b/pjlib/src/pj/os_core_unix.c
-+index d3c0ee6..8c181ce 100644
-+--- a/pjlib/src/pj/os_core_unix.c
-++++ b/pjlib/src/pj/os_core_unix.c
-+@@ -165,8 +165,13 @@ struct pj_event_t
-+ };
-+ #endif  /* PJ_HAS_EVENT_OBJ */
-+ 
-++#if defined(_POSIX_BARRIERS) && _POSIX_BARRIERS >= 200112L && \
-++    !defined(__UCLIBC_HAS_LINUXTHREADS__)
-++#  define PJ_USE_PTHREAD_BARRIER 1
-++#endif
-++
-+ struct pj_barrier_t {
-+-#if defined(_POSIX_BARRIERS) && _POSIX_BARRIERS >= 200112L
-++#ifdef PJ_USE_PTHREAD_BARRIER
-+     /* pthread_barrier is supported. */
-+     pthread_barrier_t barrier;
-+ #else
-+@@ -2260,7 +2265,7 @@ PJ_DEF(pj_status_t) pj_event_destroy(pj_event_t *event)
-+ #endif  /* PJ_HAS_EVENT_OBJ */
-+ 
-+ ///////////////////////////////////////////////////////////////////////////////
-+-#if defined(_POSIX_BARRIERS) && _POSIX_BARRIERS >= 200112L
-++#ifdef PJ_USE_PTHREAD_BARRIER
-+     /* pthread_barrier is supported. */
-+ 
-+ /**
-+@@ -2308,7 +2313,7 @@ PJ_DEF(pj_status_t) pj_barrier_destroy(pj_barrier_t *barrier)
-+     return PJ_STATUS_FROM_OS(status);
-+ }
-+ 
-+-#else   // _POSIX_BARRIERS
-++#else   // PJ_USE_PTHREAD_BARRIER
-+     /* pthread_barrier is not supported. */
-+ 
-+ /**
-+@@ -2374,7 +2379,7 @@ PJ_DEF(pj_status_t) pj_barrier_destroy(pj_barrier_t *barrier)
-+     return pj_mutex_destroy(&barrier->mutex);
-+ }
-+ 
-+-#endif  // _POSIX_BARRIERS
-++#endif  // PJ_USE_PTHREAD_BARRIER
-+ 
-+ 
-+ ///////////////////////////////////////////////////////////////////////////////
-+-- 
-+2.47.3
-+
+ ifeq ($(BR2_PACKAGE_LIBEVENT),y)
+ LIBMEMCACHED_DEPENDENCIES += libevent
+ LIBMEMCACHED_CONF_OPTS += -DENABLE_MEMASLAP=ON
 -- 
 2.47.3
 
