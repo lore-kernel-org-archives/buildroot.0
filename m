@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20AB7606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 17:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D638606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 17:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=o0fiaM03
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PgCd6R9y
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C38FC40B8A;
-	Wed, 23 Dec 2026 17:50:57 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6BAA560A9C;
+	Wed, 23 Dec 2026 17:51:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eu2vv1DYAwtU; Wed, 23 Dec 2026 17:50:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2B3DA40B74
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798048256;
-	b=q62K/r7HDY1dHQ7Yf2aNSAD68O8XUuyKKrpzQVGPJVvoh2aOBNOZ82bNb2X0oLQHRyvK
-	 QXwRwqi1HdENSvugAQlbP37VMIGdq/HjDTi72uGUGbddBOZHvtmupak+SsNZYCsPbnUHR
-	 Uy97nVCtK1/YYBw/l1ZvJ7wER2g51TcJVdbVodLW2t76M7x8NyPi2Zmac3wKQxq++qCML
-	 U5BxiBgMqfmV/81ZNS/gRNSrOP/ntr8tT9kGkIF2i3YjtmuivODhobwKr6ipxkBdDG0hG
-	 v4UKGmjdEk/jbce6E/OPxRm4YWCFhesZkUJe5nN3raUaFSA1HNYH7XQjA3nkXtuPRlw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rfz0i4bJlhQ8; Wed, 23 Dec 2026 17:51:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8272160AD6
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798048300;
+	b=IgJaQdFQSGMwL8WmMxI/2ocYdUAwe53tAteOuBw7E1wVjSDaJ5xDwikeUMjSqAkLB007
+	 HeGw3qThvofLNONrQELUmhVXOojHgESQMCvritCOdLlGVHgzQp3K++LcnrfrvMj4e9+MU
+	 pS6sy+4QDHCYfLg9wpuKbRCghFSrIXVPFinyouh4lh6N7a6UljNmC1rANFB/4btl8KeYA
+	 dBloj+KDVhRjASzApg4OOkx2i5EmEXWwu6uH2nleUfdurpTEZ/1Ri1LDlv/8uPSLz2cpK
+	 qmGwzfTgFvkklmSi5lQw130NUDn7IVRoxvb51TBVak9X/Hjvh0dPHH8jS7MtXZXJ5Yg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798048256;
+	c=relaxed/relaxed; t=1798048300;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,68 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=dD8NvMkaC2ykpP6841jRRtlPOo4gu6yqTcRg2EoVJk0=;
-	b=qEMBoBaTJQj23o3IeE7JD2rU6rmo2DE71GmsWSNFjNaCtjp0ZUAPtUpD2z3letRB4BC8
-	 YePkpkLi016R1ji4VopA2S3B+xVnGYtdbePm3+GL1/9X/qJpttvhcv0mlPPIea/RX31im
-	 nyK2k2A2ekavuu4hGdag3TltokiNYQb9I9Om/1thgFeWMAnZNbukd/axmH96CDBvfDGCe
-	 06QNMjvvdr/6Zr+7F47CZn3aWRGspY3fEPR//kzlrR3R0a6Oin/9sJFQQjOLVNceXLc4K
-	 l0LARThxO3dzOLsLtnBtOyrJCJJywOG+vTt2w6Gk66CJ3w7Fs+7AtEXkvN5x64SntbA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=JwHJNU8LUhRgtS0dPgu+HHNp10rd3Vj8AXnp3ykBFLc=;
+	b=Or2Iz7TCqFnaDPzu1DRFFz5i69qVWqEevFDJOQSXQKeSF6h5wjcdMaUlIQLdwGA93gc1
+	 ShonP39YFsS1QXnxPVj9CnrjIFiag+RVua+6EPS5sOcndWx7Ce8APE7U4twjQ2jD3y2z6
+	 kYa3dmDZzNA/aukMpgsoGJlwq31Hs3XpZq7RkYKc36sVsSm+58LX4tInlX0EWZWx4WN05
+	 u8wDkpJpfWy8pWO8+Xk3dXHYyW0mjUj+gl4Qt3SNvN/6MwsNz1qIoZimr8zvcwMRprEim
+	 ZHM086OGd7kgSPU2JGW6EsSxvpFMso3bWG1ZH2GXFuXA8WjTCz8stxU5rNXSW8JVNSQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798048256;
-	bh=dD8NvMkaC2ykpP6841jRRtlPOo4gu6yqTcRg2EoVJk0=;
+	s=default; t=1798048300;
+	bh=JwHJNU8LUhRgtS0dPgu+HHNp10rd3Vj8AXnp3ykBFLc=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=o0fiaM03NtHVdznXrV/iMoInaZTMXpUCw4XDbKdJzCIES1uWdG35Ttx3yltxZbykl
-	 OjuWknU/kvQQefGqt7BQc87fzweL/ZjVQKINI1WIu9gooQd80AZJ+1af/oUTvZavkU
-	 r6xHqE2A52jzlKHkZX3jW9cOVKIghoV2u4F9rJmh5GoNTsr1x1GayrnYq/t4B3GSqI
-	 4jH6bWxNzFI+xQPp7Fb1e1/ZFkm985Tf6Nfn1/8hJ4WaQvfe66OmC5o3WUe7Urmv0a
-	 5IiP9kWrCc01p+DpLlOyQOShPcqkWZYqAnFZoQCwFcTePTvwVcg/pT1xxySV6ZGGKY
-	 5mf9AUqaXMCGg==
+	b=PgCd6R9yyxwwkoS6DJOxat2yveV89g1HeWWSxzBs0RariPRrrfrlveaGYJTAnx+LV
+	 8PgoYQwCUwDs+edsDBwgJ7jmdMYw9ttESW3KCsmsJnbHbL890o1xWhGZbr0vJm7dgF
+	 mkOJTG3CY+TkKG5E290I8QZzt1KFxajwbJ3JW+TOJn0T9FihkgwLUxw3FB7rkS7x1k
+	 sl2d5F73NASsRZq7W3MRmB2sTr+o0gj5R6JGcoyMX0f4W7Q3gL1w0L122tA0J34m0i
+	 G4d7X8f/JTlYsXEHcmCe2xJULXA99Y8NXd8mXOLY2DXdZ4rJyrXzDpTjCuhjWcLeRM
+	 2wEV0GoMoNK4Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2B3DA40B74;
-	Wed, 23 Dec 2026 17:50:56 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 26B202A8
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 17:50:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8272160AD6;
+	Wed, 23 Dec 2026 17:51:40 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8A8172A8
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 17:51:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0CD7B40B74
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 17:50:55 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 87FA760AD6
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 17:51:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Da8fl9UHeZGl for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 17:50:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 650FB40674
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rSkxiIrXb5x9 for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 17:51:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D6A2C60A9C
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
  helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 650FB40674
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 17:50:51 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id D6A2C60A9C
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 17:51:34 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id D83511A1BCA;
- Wed, 23 Dec 2026 17:50:48 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 80C1C1A1BCA;
+ Wed, 23 Dec 2026 17:51:32 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id A4B916088F;
- Wed, 23 Dec 2026 17:50:48 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 4D77D6088F;
+ Wed, 23 Dec 2026 17:51:32 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 75D33103C1210; Wed, 23 Dec 2026 18:50:43 +0100 (CET)
-Date: Wed, 23 Dec 2026 18:50:42 +0100
-To: Yegor Yefremov <yegorslists@googlemail.com>
-Cc: buildroot@buildroot.org, Andrey Smirnov <andrew.smirnov@gmail.com>, 
- Shubham Chakraborty <chakrabortyshubham66@gmail.com>
-Message-ID: <aywJ7fRGlC1T6GWb@windsurf>
-References: <20261119230736.2981576-1-yegorslists@googlemail.com>
+ with ESMTPSA id 8A2DD103C104B; Wed, 23 Dec 2026 18:51:27 +0100 (CET)
+Date: Wed, 23 Dec 2026 18:51:27 +0100
+To: Julien Olivain <ju.o@free.fr>
+Cc: buildroot@buildroot.org
+Message-ID: <aywKGalaq28KmGeJ@windsurf>
+References: <20261220121318.348063-1-ju.o@free.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261119230736.2981576-1-yegorslists@googlemail.com>
+In-Reply-To: <20261220121318.348063-1-ju.o@free.fr>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/zstd: fix libzstd.pc without threads
+Subject: Re: [Buildroot] [PATCH 1/1] support/testing: minisign: new runtime
+ test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -109,36 +109,13 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 12:07:36AM +0100, Yegor Yefremov via buildroot wrote:
-> Without thread support, zstd is built with the lib-nomt targets, but
-> installed with install-pc, which regenerates libzstd.pc with the
-> multi-threaded defaults, adding -pthread to Libs.private. Linking
-> statically against libzstd then fails, as there is no libpthread, e.g.
-> for gd through tiff:
-> 
->   ld: cannot find -lpthread: No such file or directory
-> 
-> Use install-pc-nomt (or install-pc-mt with threads), like for the
-> build, so that libzstd.pc matches the library. With threads, -pthread
-> now goes into Libs and Cflags, as upstream intends for the
-> multi-threaded library.
-> 
-> This issue has been present since commit a5cb0ff4c90a ("package/zstd:
-> bump to version 1.5.1"), as zstd 1.5.1 added -pthread to the
-> Libs.private of libzstd.pc. It therefore affects 2022.02 and later,
-> and all maintenance branches.
-> 
-> Fixes:
-> https://autobuild.buildroot.org/results/713077327702dc2b8bb127fa8ad5c8e62f23a58a
-> 
-> Fixes: a5cb0ff4c90a9fcb068d41262946ef6a9aef9f7d ("package/zstd: bump to version 1.5.1")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+On Sun, Dec 20, 2026 at 01:13:18PM +0100, Julien Olivain via buildroot wrote:
+> Signed-off-by: Julien Olivain <ju.o@free.fr>
 
 Applied to master, thanks!
 
