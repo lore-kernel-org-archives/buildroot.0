@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED20606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F08606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HuTyPnyj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Kvxu5KlM
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=d1GIditn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=NM/RTH+o
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DD7F340B45;
-	Wed, 23 Dec 2026 11:17:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A50B140B5B;
+	Wed, 23 Dec 2026 11:17:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n6f5YdlagUDg; Wed, 23 Dec 2026 11:17:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0913D40AA9
+ id Hw22QBh6_lqq; Wed, 23 Dec 2026 11:17:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AB07340A7A
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024642;
-	b=DmpjoLEI7UhdwbMwj2azBZeRSxyqLHOwQ27bwCx2J4JIF3gRu6YqTEyDLjRayD6qsk94
-	 Nkz29c32YavjiSiBNn+ioST7wK7VMLO+pt7aKQDGwYydAQtvBjZ7GjBE6kHMZoNP8HsXc
-	 OsDiKq8w1JeMIiLsQkT3O5CS5tD/gL3aQXeBIZ1e0bzgPxssNjkvL77d72y8G9RTr9Yw4
-	 OhsF0ws5RrFzay/C4YOc0uK+LHHp7d0G7G6RVnKd9DOHUbvsEIPr5Q16dygJLM806aZsQ
-	 VCMCsmbd7LKE4czDFguq+U86YqecOarZQbwSi22Dvpd7I0xaqTiqHY8CKSDZWzO08Nw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024647;
+	b=ce0+NiyZfwzJuoMnxVoRSs5jADxH1oDfC94R94Es+0upF6SCTKJ8bv8UsmSFY5zV8Wj4
+	 7/7Q6IIixC49iXf2VGVouneYo23PYP20U95lqmubiRiZ5+m3JmBpUK2Lmp6x05UwFBZFy
+	 xIWMCT18OOvkQWYncpZcZjFXDFo+DWFbHZKgOxKr3Zhfwg6S8U8Bjxo8c2ZZQeAgupNhm
+	 QMpt+jFEbq7FQYhabO2KI08n9gY6XegbyZx+eTnSrFG/Iyv14oS/bY1seS6s6GBFevsyf
+	 bdPX42wI40+cN0o4wrAhIptrOiFgifJeUbNMrmGb/O16EAHBL9hi8roZN8URa2RA27Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024642;
+	c=relaxed/relaxed; t=1798024647;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,83 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=uuDkmplPvTDHKVr8xFvifkH9Phcm+kB9KSdb8gH5Jn0=;
-	b=c0bE5OtHhXLP2/z+ji0DzGxLa5pSqWnUuy+oLeae+JoCsm7opiULyNjcOzn/VUtEgMjv
-	 SYybyzoya2pfuc5uq9sq8iY611kq42GaCk/VhshAhfBNngm2ughCjMeT/hbzRCn9cfcQe
-	 HjUhOPIWiNUbGYALZNB/XjZ4F0NdpA48P/2N5/dm21uu09EMO/zauMqKx4kKce8qamlKA
-	 ck79bd0cq3ID4B6EGF3M9MLYPnNCw3Q0jGxBdifsUVzggaa7IJe9F4kJHdfgfxOE6l6Of
-	 bn90b/ypMGyE3Fo4yQCc9kMXgOTe4hue9bbMgG0x7SkImYl/kInakAYj5rz9GN5s11Q==
+	bh=InIdRQkbBjs0lmrWGaU2rKqNSDVcYK/LNQSijpCY5N4=;
+	b=YAa61jUk/5XktoeDvNDR49bCh5FambTHmWlKMbJAlS9eWoB6tWc/RvWKNigS3gdReWbJ
+	 ZdbtkIVJ3Vimfac2p4eQLnb4U3geOnhVpEgxL3+FAh2m6q8UL2g18JLXN+QPS8s2nk0jE
+	 9aL0S5Kt6LDOWXbNPZrG2mWni/X2GKiclpTSuq9FJnJQa0HL37cnqB9UzC1CypjiN8dsC
+	 fRSAawpWI4MGRBAMQPvaMiYfjAYefCq9BuZ+LzhGCoBaqMmtYWM7JVZRa+WhanQpULgHq
+	 lmny9TiMoWng6Z/uPpO8LtiAeDNNU8dPtsa8B8UFLV6+5Hwjyt3oJzRQzJ49kz3xDTA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798024642;
-	bh=uuDkmplPvTDHKVr8xFvifkH9Phcm+kB9KSdb8gH5Jn0=;
+	s=default; t=1798024647;
+	bh=InIdRQkbBjs0lmrWGaU2rKqNSDVcYK/LNQSijpCY5N4=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=HuTyPnyjzJPZI33qpJM8Jp3IhVKoIGAFxpctzIfV4hHiYxb7Ul6kYimqEvqyYCgKd
-	 nyIsr54ZfDFTRk4+AGC2blcYwxvFPoDoYsWVd0+G9Fe9x0eEC7IrYzi/4ZQHrHQ0sx
-	 VDWKolfF+k0XV6RIKCRxhLPyEu2DozOUSxKDGCnedAhl37n2/uIIel3F0/y6kVQX12
-	 /mt5R8ufU3Ff7CJL1PV+mPk2SP7PSJisrMYpko2cN8MWaqXjAkOEJ6x0MeF/gjIIuS
-	 sEjr8qCZqTTGhZV0CNsUxCf6usEDqBTed4Jufy+mhCB4ZHgm7oRGvTXeKy3yAFfxIZ
-	 5ryxs3nzsgkPg==
+	b=d1GIditnGp0TzFRfHiIM0IQ7xFbx3E6nK0y0ufju4wmKQbfoKEA8Jk8o+vBUXp4nP
+	 mV6SI5U5Ripfm8hvWzPqHkba2ok/qV2TAFHYn8If3Ur6zpV8MLrcpj2EGymI9TatBM
+	 zQ40ouzEwLSzcga+uAJAV2KZYsLTCWkA2C/d4913f0qz8cUqcNTb8Dnds0fbt6aFH8
+	 R35UTtfcWBs3vO9Aefl9tgcgwamCfpMV5ET3SOGcyv+dPp+aHTQA78ZP5dee7yTH8t
+	 WcHN9ECGGesOGS5o9eybpA2gObRuncBHmVB6Lx2b33qJIPreU49lg44wBdkXB3/je9
+	 SGdhSVL1tlKnQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0913D40AA9;
-	Wed, 23 Dec 2026 11:17:22 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id C91FB352
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AB07340A7A;
+	Wed, 23 Dec 2026 11:17:27 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id CF2D875
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id AE88D401B9
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:19 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id B169360AE7
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id F1Vosj7NY6_m for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 11:17:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 71F8A40120
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wRGYyfzrJyf1 for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 11:17:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 882DD6063E
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.116
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.116;
  helo=smtpcmd11116.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=Kvxu5KlM
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=NM/RTH+o
 Received: from smtpcmd11116.aruba.it (smtpcmd11116.aruba.it [62.149.156.116])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 71F8A40120
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:16 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 882DD6063E
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:20 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gKLJx6LLE6VShgKLLxiPoR; Wed, 23 Dec 2026 12:17:15 +0100
+ id gKLJx6LLE6VShgKLPxiPr6; Wed, 23 Dec 2026 12:17:19 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798024635; bh=lQLLzVvzQ8npbXwgW9RJF5lzuKpQzVmGu0H27NfQPp4=;
+ t=1798024639; bh=XVChNLZOgcsRG66ZSvJJLwygQ8vCHxHxRK28Jq+tcGM=;
  h=From:To:Subject:Date:MIME-Version;
- b=Kvxu5KlMHuNkaK8k6bVOy1Zxua5KBHEHx6Bu0ZdD5VeL66Xx08YbBLAGb7bj5/vfs
- 4jsiUJqqlt3uCBBQfbfTg8LZDJCcyA9RohJXs4JzPc2PDBLZKdrlh57PRpTDrKiDka
- E1VZd+kqG2FDm1XacKvZhyh8LpxCzrVjyOEO2kwFfO2jfDafMVcCNKxk/ltj0czN07
- 9YM8B6E/DBzfMnSP9FC8yndnwXW6jcFspwNLS040vhU/LbOJWmvc6ugUGSWt48HR3R
- E2CFmDdQ/b7WPugBkuh1ixL4MiK5yV6jK3BJ3Dd2CBehc0AJbkY36KYfH2sOq3R6cT
- jGotlXmSBdSAw==
+ b=NM/RTH+oeOD1cwKbbDxljv35znCi2bRn1jMZs0kcsmuelGqDdeBDoyg/0OGl/NciP
+ iIwhFy2/8NlcURA9+1RC3CqI+kk4JX1KMicHeObs7xoF1pPThhsMTRvv34wt12l9BG
+ WKyKUeUylYxdBtsdoczT4u4hpNpGJhL4B1A7PsQ8mIC2uUQtj7zNnYdcYGazd9seDH
+ /y5JuSBMlb8uD2SPdjEIB71oIYTMkKcOPPCzgGXcanGgLJF7JwQHeXjH+m1leWbJ3z
+ e+uEp2iC79gFUfO7jfjjU7JZFnlQH8fv96Zt+27Bbf2GJ7uftIJ+eIwFOQ0OnvG4Pl
+ 3M0HlMhfB3alw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Gary Bisson <bisson.gary@gmail.com>,
- Refik Tuzakli <tuzakli.refik@gmail.com>
-Date: Wed, 23 Dec 2026 12:17:03 +0100
-Message-ID: <497f1261e0dbb89084ab9af0f9a96f82db1c0b45.1798024579.git.giulio.benetti@benettiengineering.com>
+Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Date: Wed, 23 Dec 2026 12:17:06 +0100
+Message-ID: <79b051bb5d8cf3114367776a67cd359054a0c65c.1798024579.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <e2512ae62fc83debfd579c0e4e2e7ffff18be23f.1798024579.git.giulio.benetti@benettiengineering.com>
 References: <e2512ae62fc83debfd579c0e4e2e7ffff18be23f.1798024579.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfNdJ2TIEsHralb0Py1Vt+uUGeEuoqVyYWQ/kZWdcyC5Xsu/NRmXhR2gUGXS+l6iqVj7D6dRyhy2Gv4tmfaie854UzyRpR9yxt5TMBDfJfAlVDuDAMtuP
- qYhJCG4yKNfBKjDvffQ26dgh4NcA9zx+iuvl1dR1uZN9ycNgeJ6JzUK8Ji7cG0ax53hKY53McJsJcHZ1o/W3i0eqisByi6y2RPSuNJvFby7/HbnRWA60B5ZF
- fUoLHxFdwAJ503R8yJqikfehRgVp7ypvLmBODtjHpARbk+HBMlpYzYJJyQ48xLmw
-Subject: [Buildroot] [PATCH 2/9] package/freescale-imx/imx-vpu: require
- threads
+X-CMAE-Envelope: MS4xfLoX7OQlDyq4Y4L0HpUVI//M6c0nnX3DKy/dZUux75bF02iXjdCiw0XYSZbAbYqkAS6JhZX4/OhkDIFHkUnFQk+gfRytzEYHtqv3ZOhPMOJM7AedIwpK
+ bV+vIyOSqJQBSalrYljAiXKIpKDVgEiF3AV/OGWMwqibKeYRQP9JhEATC+Upygl9NsRwc7YdLYRpMrqKN+jM+HPyYu6zheE9/mR7+ZIDmh74uv6CL56cFlCp
+ wIOV7MX9kvnPSlncpXTCHw+MPoviblF5OOtl5Dr4xlQ=
+Subject: [Buildroot] [PATCH 5/9] package/libkcapi: fix build with older host
+ compilers
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,81 +127,38 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vpu_io.c includes pthread.h and uses POSIX mutexes. Require thread
-support and propagate the dependency to both reverse dependencies. Keep
-imx-vpuwrap available on Hantro platforms where it does not select
-imx-vpu.
+The bundled AX_PROG_CC_FOR_BUILD macro reuses the C standard option
+cached by Autoconf for the target compiler. This can pass -std=gnu23 to
+a host GCC that only supports -std=gnu2x.
+
+Pass HOSTCC directly to make for the docproc host utility.
 
 Fixes:
-https://autobuild.buildroot.org/results/62bcd9b1db3b8c7cb523d58375664cac740a0fe7
+https://autobuild.buildroot.org/results/623dd25e889971e6c3fedf36866ff1bc2fda7914
 
-Fixes: b701f89eb89e ("freescale-imx: add imx-vpu package")
+Fixes: a6e8c07a330a ("package/autoconf: bump version to 2.73")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/freescale-imx/imx-vpu/Config.in     | 5 +++++
- package/freescale-imx/imx-vpuwrap/Config.in | 5 +++++
- package/libimxvpuapi/Config.in              | 5 +++++
- 3 files changed, 15 insertions(+)
+ package/libkcapi/libkcapi.mk | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/package/freescale-imx/imx-vpu/Config.in b/package/freescale-imx/imx-vpu/Config.in
-index dd3507eb96..fdd4c9c1bf 100644
---- a/package/freescale-imx/imx-vpu/Config.in
-+++ b/package/freescale-imx/imx-vpu/Config.in
-@@ -1,9 +1,14 @@
- comment "imx-vpu needs an i.MX platform with VPU support"
- 	depends on !BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
+diff --git a/package/libkcapi/libkcapi.mk b/package/libkcapi/libkcapi.mk
+index a113eb7b01..85ef2d236c 100644
+--- a/package/libkcapi/libkcapi.mk
++++ b/package/libkcapi/libkcapi.mk
+@@ -16,7 +16,11 @@ LIBKCAPI_CONF_ENV = \
+ 	ac_cv_path_DB2PS="" \
+ 	ac_cv_path_XMLTO=""
+ LIBKCAPI_CONF_OPTS = --disable-werror
+-LIBKCAPI_MAKE_OPTS = CPPFLAGS="$(TARGET_CPPFLAGS)"
++# AX_PROG_CC_FOR_BUILD reuses the target compiler's cached C standard
++# option, which the host compiler may not support (e.g. -std=gnu23).
++LIBKCAPI_MAKE_OPTS = \
++	CC_FOR_BUILD="$(HOSTCC)" \
++	CPPFLAGS="$(TARGET_CPPFLAGS)"
  
-+comment "imx-vpu needs a toolchain w/ threads"
-+	depends on BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
-+	depends on !BR2_TOOLCHAIN_HAS_THREADS
-+
- config BR2_PACKAGE_IMX_VPU
- 	bool "imx-vpu"
- 	depends on BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
-+	depends on BR2_TOOLCHAIN_HAS_THREADS
- 	select BR2_PACKAGE_FIRMWARE_IMX
- 	help
- 	  Library of userspace helpers specific for the NXP i.MX SoC
-diff --git a/package/freescale-imx/imx-vpuwrap/Config.in b/package/freescale-imx/imx-vpuwrap/Config.in
-index 8a9bf0e32d..197c48c164 100644
---- a/package/freescale-imx/imx-vpuwrap/Config.in
-+++ b/package/freescale-imx/imx-vpuwrap/Config.in
-@@ -5,10 +5,15 @@ comment "imx-vpuwrap needs an i.MX platform with VPU support"
- 	depends on BR2_LINUX_KERNEL
- 	depends on !BR2_PACKAGE_FREESCALE_IMX_HAS_VPU && !BR2_PACKAGE_FREESCALE_IMX_HAS_VPU_HANTRO
- 
-+comment "imx-vpuwrap needs a toolchain w/ threads"
-+	depends on BR2_LINUX_KERNEL && BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
-+	depends on !BR2_TOOLCHAIN_HAS_THREADS
-+
- config BR2_PACKAGE_IMX_VPUWRAP
- 	bool "imx-vpuwrap"
- 	depends on BR2_LINUX_KERNEL
- 	depends on BR2_PACKAGE_FREESCALE_IMX_HAS_VPU || BR2_PACKAGE_FREESCALE_IMX_HAS_VPU_HANTRO
-+	depends on !BR2_PACKAGE_FREESCALE_IMX_HAS_VPU || BR2_TOOLCHAIN_HAS_THREADS # imx-vpu
- 	select BR2_PACKAGE_IMX_VPU if BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
- 	select BR2_PACKAGE_IMX_VPU_HANTRO if BR2_PACKAGE_FREESCALE_IMX_HAS_VPU_HANTRO
- 	help
-diff --git a/package/libimxvpuapi/Config.in b/package/libimxvpuapi/Config.in
-index 8b8b839ce8..902133c7a4 100644
---- a/package/libimxvpuapi/Config.in
-+++ b/package/libimxvpuapi/Config.in
-@@ -2,10 +2,15 @@ comment "libimxvpuapi needs an i.MX platform with VPU support"
- 	depends on BR2_arm
- 	depends on !BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
- 
-+comment "libimxvpuapi needs a toolchain w/ threads"
-+	depends on BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
-+	depends on !BR2_TOOLCHAIN_HAS_THREADS
-+
- config BR2_PACKAGE_LIBIMXVPUAPI
- 	bool "libimxvpuapi"
- 	depends on BR2_arm # Only relevant for i.MX
- 	depends on BR2_PACKAGE_FREESCALE_IMX_HAS_VPU
-+	depends on BR2_TOOLCHAIN_HAS_THREADS # imx-vpu
- 	select BR2_PACKAGE_IMX_VPU
- 	help
- 	  This library provides an API for using the iMX6 VPU video
+ ifeq ($(BR2_PACKAGE_LIBKCAPI_ASYM),y)
+ LIBKCAPI_CONF_OPTS += --enable-lib-asym
 -- 
 2.47.3
 
