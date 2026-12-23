@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F2E606A333
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548E2606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:17:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=O3iKpv9P;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=AXEOdM8j
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HxwKF7pM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Vvmk7z7l
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EE18360B30;
-	Wed, 23 Dec 2026 11:17:44 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2BBB040AEB;
+	Wed, 23 Dec 2026 11:17:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9v0PtL0JRgLU; Wed, 23 Dec 2026 11:17:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D7DE860B39
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024664;
-	b=pin+/2KWVRHVQ3e44SOwkln49iSdIWmzpUXrA0hfgIX64iSSML+ueQXOQ1c7LKORH66l
-	 a/T3++y9G3oUBfCm3pPDjOe8jJHeuZqYPA6xEKLgEeUKHmc74gDEKPIg4CS4lCnMDmSVS
-	 nT9ZPJAmv/oq5QqQX2F0hE33lyBMur1pFqlUEC6LPWJmzSQXSOdTGe81e6o+Fzhm0KNxO
-	 6vpihLRVcyPYb8wAI+9l5ThwBfXNIi98oQvRa1jFj4VtF7uZ4ZkSMjKO+T/UVnNbcx7Pt
-	 LRfpMzVZp5rgRlWouLBdT1a+jNgY03Ja24fys/asyp0HMjodciS0KS2rp9YmyOi8bOQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YzXbjjW9KGeZ; Wed, 23 Dec 2026 11:17:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7AFCA4062C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024665;
+	b=SH+QKNIllJ/vQCLEvU3S13v2fKIaZBcQGDN0RA2z/uY2ZQEcJ0VQgn0u7lL43capNn/u
+	 E8KEbBjEDcsz7eMZ3fQoc6U7t3LBx3iI4WzrPlVQVslTicGJ22v6wAFk8Ul5RuM7tI3EJ
+	 n4tlMfNAjI6FrPpFlLf+M5qOBjsHufQ6Y32/oVmIrFxGVue7dmli28LVYBjtVQ60JE6a+
+	 /gbJaKi91wSeEY7YROU5L5f6fgW3APGhTN4r6BEK0Jhoa4MD/qURt/l7uUaqgWeewr1Ef
+	 Worcxfd07+okGSIzzelpi7caFkJZHwAooxN/vTdGYn+3d0kD1q3Alu7M4TfInTWDvGQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024664;
+	c=relaxed/relaxed; t=1798024665;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,84 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=W9JpcizyLIAG26Ff1WkaY/aTSk1mpM905P3FGMpZdf4=;
-	b=CQHXjWQxxApUSvcPO2xfIlto6iO4ZlYVnY9IuTFGtghfSpYVE/FilSK+ZVRonqMmr0qo
-	 EqBN7azBee9ZlSvPJaCkYRwR7iVBG5QIC5Y+d/4X2oDCFLKRee4Brrq9vb690Vo4Ej/07
-	 dcuweTIR3sXv/9Pm6U4L84L5PKPdm+4DytvTiM6KmWDLTlW1d8sVu+S2BRyp52QEABFNm
-	 oE0zy8cHg78d5gVrkUYj4Ue/XwG8SMQBvWPaGPJIFik6zVjSgPYo1vg3+E0aLZU+O14As
-	 pWXEGuQ7vgyaQaO7VGrChGGwT+/hP53TrO9+ACDhvYTD7Qws3jb7MBTRqyVGcEEJ4Iw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=AXEOdM8j;
+	bh=4KjmxPGFIBcd4+zMtm8RYJFRtS0PF4OoTzl7+l/aO7A=;
+	b=U5pk1DWgLeZg/s8fMSxl1CT2wEeI8LWUO4mfBTmgyd4LTNH3X/Q8R+9KLaGArUUSlljc
+	 woqnTZF2KG7BjBOvAVrWdRirkDS/yKPmVHA1kz/UHl6yyYYV2U56YQvfXgWB787BigZeJ
+	 E9mftzATxOyeo8NYS7xc/shF0b6wrGFf1OFGtDLiZrzJ79kNOEjvOUqWK+29Ug/qCUHn/
+	 lR7/PVPLrr61Cv7krYnILrNg6LtGx626EK1k0rmcUYqiwFw+jgqyZX3vTZgo87zy/nuhn
+	 AKmw4XbATex0JvsElibzJi8j2DwznxJoCE9RfLsMbolAEomJPdF6XNfOPcK6I62iWQA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798024664;
-	bh=W9JpcizyLIAG26Ff1WkaY/aTSk1mpM905P3FGMpZdf4=;
+	s=default; t=1798024665;
+	bh=4KjmxPGFIBcd4+zMtm8RYJFRtS0PF4OoTzl7+l/aO7A=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=O3iKpv9PyOc4qKloplC9MXv0foA/B6PmiN9UKQf5l+KjGABu6YGy15Q59GiZ6SQGu
-	 Tkjl8mOOsf6UAIZsLBsRT54I8jKQlXd/Cs1+JQfZemJcS2Jj60bOMiBYWsjHijI5J4
-	 zC2eD4nc59gXYCVn5qTc8Y9g5WrPtlSbfWqQVhwkVpTG5oopK5FiuAESAZl8RPE7c5
-	 2enm3sAqv25+Eq5ZF1fa/myzKlKvjnUwdcC79GkgnLpnbUJ8zEGxG/nJpYCamOFrEA
-	 zJYOau/hwF0N+9SH5oFB05QYBEstPgPdgKf6TveDBapotU8ZRiuInxD47n7Wq7hraq
-	 jzFzPfl4H1gCA==
+	b=HxwKF7pMUsO0OmeevBsXOsVxW/8tG7ymliAY94wHDM4nUDLTwF57rJZdazfwcKUJ5
+	 /RzdWrinrtHoSLd/Gj8ajpxluzUU85oqodY1ChqUv57DxQZbJyuJrm26VLFL5FPvye
+	 AaC7YtEFVlcDeVwOt9g6D3qAH4Mfyvdgd+jmuQTAAiDML5iGtPN0UBRPlVlDNmk+Ow
+	 nPTXdHXtidIAgjjpKM9rLpxNVIeC+aADbloUcBtcQKR5wNWa0F+emBPGf0+ewCSh9B
+	 NMQTqdx8KsO+dFpWpY76eYoXUfWrZOQ8rpIAr27nQ2IuBXBbFbagsNK5dg/uxNEeK0
+	 HYfrcTlGliI+w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D7DE860B39;
-	Wed, 23 Dec 2026 11:17:43 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 3A9FF352
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7AFCA4062C;
+	Wed, 23 Dec 2026 11:17:45 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 718BB352
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 207686063E
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:41 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 62691401B9
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PYhjO_zQq49f for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 11:17:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B893B60AEA
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id D7gr1eqvVdnu for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 11:17:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0B43140120
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.131;
  helo=smtpcmd12131.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=AXEOdM8j
+ header.a=rsa-sha256 header.s=a1 header.b=Vvmk7z7l
 Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id B893B60AEA
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:38 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 0B43140120
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:17:40 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gKLfxTeVDV5J9gKLhxEgSP; Wed, 23 Dec 2026 12:17:37 +0100
+ id gKLfxTeVDV5J9gKLixEgTy; Wed, 23 Dec 2026 12:17:38 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798024657; bh=6dIfYgkAjq5+PLb5oOTxYh3rT4l2UuRw+4jPncBcNpo=;
+ t=1798024658; bh=auD18J7OQQaoUpFTdLbPpSPBlK6yTQBZwX714v3GTVA=;
  h=From:To:Subject:Date:MIME-Version;
- b=AXEOdM8jwzhIgLR140SjLiJr5cTjcOHm1fmQtM4+zjfJgsln4Gad2LYazOv/m1F2S
- mdQxP1Cfc5wVR0TIXCS0zxXGWrR+NDbXFdD//h0wUyI0b7cgU323PEq4RYeR6VGcK0
- fm7NBJ3mWxE0PVckfdLeLTU8Qu946/6EVxogeFLQ9vPwaEjJ4rSRK5BXmlwHPH/Mb1
- /fTcx2Z21kNl5j/yL3yZTrTa5qpnmIfOuWuenKgRlf6PXnPN6j6ymAzJJGPSHhh7h/
- ADF020LCS3aF/rtVm/C3IyuZDCPtijUQXe53mIEBqgPPbnBjIUwfZSuuTMNeUZOYpx
- JRF+ENJlHhL4Q==
+ b=Vvmk7z7llbFHOMaPHReS6tpGRHNrDseApK25vBOo7v+LjrUxzSo2nkZjQNlNnQSIB
+ VN8PrUOQ54/m/hkFMEvo5PC18cpMI6XmnewtHOv3GuqTXZ9jDyQELVNhiMW0kvyhJ6
+ pVw2U9SnyLYl5Cqev/EkI+pvjzZdNlBsIW4cTzp7W/cLLbn92KluBRheG74AEE7Vy1
+ ZSfpcOPCua8YBQtEvveWICG8oKl1567JUubZELpZDqsf4itZd45isSXFzxfNtLFwZ7
+ JBLhXDDOxKEtghT9CT4Ybia0sOg4WHT2exnb8VXwLBTkOpinF8oxlp81/CAouHtCmq
+ CRpgruPEEQyPg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Jean Burgat <jeanburgat33@gmail.com>
-Date: Wed, 23 Dec 2026 12:17:27 +0100
-Message-ID: <e454c4e414573a5f5980ab867120d04fd3e3a59e.1798024579.git.giulio.benetti@benettiengineering.com>
+Cc: Eric Le Bihan <eric.le.bihan.dev@free.fr>
+Date: Wed, 23 Dec 2026 12:17:28 +0100
+Message-ID: <5239eeb1fa4d7a312a8c732f967bb632cb279449.1798024579.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <e2512ae62fc83debfd579c0e4e2e7ffff18be23f.1798024579.git.giulio.benetti@benettiengineering.com>
 References: <e2512ae62fc83debfd579c0e4e2e7ffff18be23f.1798024579.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfKrXpM5YPIE8v35bA5XJF4SsPxXnh8jr0Dj+QMX7Zqn0WzQcWDFH9RERAmUYZPYap9cui3/UCNqFbbLb9u5Gv+h89TjJXxptaFtIlwvS9BB/iuGmMNvc
- A9AAyLlJmcutUISoX+PLALw7QgBSaNd7nW0ikLym5I/l7OhPl2dd4QhAzNRQvLJWuwiHTgml7auSdCuglV8CLnmn15WUkx6ts5O60FUk1VrGuXFo2klh3wur
- v456mrQXhtHkZwYbpkAcR/kcMlrO5UhDfLbeef6AIXg=
-Subject: [Buildroot] [PATCH 7/9] package/openfpgaloader: fix build with
- uClibc-ng
+X-CMAE-Envelope: MS4xfN0EU9PWKf4XgZgFPzcAvDsBWOGU6R7Z2yr4FI41vzE7V0CXZ9Fc4dsNkMBqjMxTOkedSrJkn4hxsNSBrve8JwOnq7bRmfvszHRcg3lArt1wyo9gnw/V
+ TkGHKcglxp+OqF5MCTZe2NGFdM1DW0Jb/S3UyDgK202l+gh4ARAboT7DH/K2q2eoS1QeyYXr290U+v4bCznU52FvMoHtgYkxPBRlPZttjIvnf15PDHn1KbeH
+ y+gVo5wX85W6n0drPoLBz+IDqL+B0hHfY2aFkXu2bT4=
+Subject: [Buildroot] [PATCH 8/9] package/xvisor: fix AArch64 build with
+ binutils 2.46
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,67 +123,108 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The bswap_32 macro expands to __bswap_32, which conflicts with the
-inline function already provided by uClibc-ng. Rename the local helper
-in the Gowin driver.
+The assembler no longer accepts the ThumbEE register names teecr32_el1
+and teehbr32_el1. Use the equivalent generic system register encodings
+for both assembly and inline assembly accesses.
 
 Fixes:
-https://autobuild.buildroot.org/results/9c799549bbfaf3042a0b7bb134bba76d3a065740
+https://autobuild.buildroot.org/results/2a77bc3c7d628c697e16d6ce8a323b2c21076226
 
-Fixes: bdccb251a2d6 ("package/openfpgaloader: bump version to 1.0.0")
+Fixes: 101997e334ef ("package/binutils: add support for binutils 2.46.0")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...0002-gowin-avoid-bswap-32-name-clash.patch | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 package/openfpgaloader/0002-gowin-avoid-bswap-32-name-clash.patch
+ ...-use-encodings-for-ThumbEE-registers.patch | 80 +++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 package/xvisor/0004-arm64-use-encodings-for-ThumbEE-registers.patch
 
-diff --git a/package/openfpgaloader/0002-gowin-avoid-bswap-32-name-clash.patch b/package/openfpgaloader/0002-gowin-avoid-bswap-32-name-clash.patch
+diff --git a/package/xvisor/0004-arm64-use-encodings-for-ThumbEE-registers.patch b/package/xvisor/0004-arm64-use-encodings-for-ThumbEE-registers.patch
 new file mode 100644
-index 0000000000..c2a670d8a5
+index 0000000000..255c0c0fb5
 --- /dev/null
-+++ b/package/openfpgaloader/0002-gowin-avoid-bswap-32-name-clash.patch
-@@ -0,0 +1,39 @@
++++ b/package/xvisor/0004-arm64-use-encodings-for-ThumbEE-registers.patch
+@@ -0,0 +1,80 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +Date: Tue, 22 Dec 2026 20:44:16 +0100
-+Subject: [PATCH] gowin: avoid a name clash with bswap_32
++Subject: [PATCH] ARM64: use generic register names for the ThumbEE registers
 +
-+On uClibc-ng bswap_32 can expand to __bswap_32, which is already
-+defined by the system headers. Use a private name for the local helper.
++Recent assemblers no longer recognise the names TEECR32_EL1 and
++TEEHBR32_EL1. Use their architectural encodings in both the context
++switch code and the trapped register handlers. The instructions are
++unchanged.
 +
-+Upstream: https://github.com/trabucayre/openFPGALoader/pull/794
++Upstream: https://github.com/xvisor/xvisor/pull/226
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ src/gowin.cpp | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
++ arch/arm/cpu/arm64/cpu_vcpu_switch.S  | 8 ++++----
++ arch/arm/cpu/arm64/cpu_vcpu_sysregs.c | 8 ++++----
++ 2 files changed, 8 insertions(+), 8 deletions(-)
 +
-+diff --git a/src/gowin.cpp b/src/gowin.cpp
-+index 1383494..53195ca 100644
-+--- a/src/gowin.cpp
-++++ b/src/gowin.cpp
-+@@ -578,7 +578,7 @@ bool Gowin::pollFlag(uint32_t mask, uint32_t value)
-+ 	return true;
-+ }
-+ 
-+-inline uint32_t bswap_32(uint32_t x)
-++static inline uint32_t gowin_bswap_32(uint32_t x)
-+ {
-+ 	return  ((x << 24) & 0xff000000) |
-+ 		((x <<  8) & 0x00ff0000) |
-+@@ -734,7 +734,7 @@ bool Gowin::writeFLASH(uint32_t page, const uint8_t *data, int length, bool inve
-+ 		sendClkUs(16);
-+ 		for (int y = 0; y < 64; ++y) {
-+ 			memcpy(&w, &xpage[y * 4], 4);
-+-			w = bswap_32(w);
-++			w = gowin_bswap_32(w);
-+ 			_jtag->shiftDR((uint8_t *)&w, nullptr, 32);
-+ 			sendClkUs((is_gw1n1) ? 32 : 16);
-+ 		}
++diff --git a/arch/arm/cpu/arm64/cpu_vcpu_switch.S b/arch/arm/cpu/arm64/cpu_vcpu_switch.S
++index e4b9c8b..fb47a6d 100644
++--- a/arch/arm/cpu/arm64/cpu_vcpu_switch.S
+++++ b/arch/arm/cpu/arm64/cpu_vcpu_switch.S
++@@ -82,9 +82,9 @@ cpu_vcpu_sysregs_regs_save:
++ 	and	x1, x1, #ID_PFR0_THUMBEE_MASK
++ 	cmp	x1, #0
++ 	beq	save_skip_thumbee
++-	mrs	x1, teecr32_el1		/* teecr32_el1 */
+++	mrs	x1, S2_2_C0_C0_0		/* teecr32_el1 */
++ 	str	w1, [x0, #ARM_PRIV_SYSREGS_teecr32_el1]
++-	mrs	x1, teehbr32_el1	/* teehbr32_el1 */
+++	mrs	x1, S2_2_C1_C0_0	/* teehbr32_el1 */
++ 	str	w1, [x0, #ARM_PRIV_SYSREGS_teehbr32_el1]
++ save_skip_thumbee:
++ 	ldr	x1, [sp], #8
++@@ -154,9 +154,9 @@ cpu_vcpu_sysregs_regs_restore:
++ 	cmp	x1, #0
++ 	beq	restore_skip_thumbee
++ 	ldr	w1, [x0, #ARM_PRIV_SYSREGS_teecr32_el1]
++-	msr	teecr32_el1, x1		/* teecr32_el1 */
+++	msr	S2_2_C0_C0_0, x1		/* teecr32_el1 */
++ 	ldr	w1, [x0, #ARM_PRIV_SYSREGS_teehbr32_el1]
++-	msr	teehbr32_el1, x1	/* teehbr32_el1 */
+++	msr	S2_2_C1_C0_0, x1	/* teehbr32_el1 */
++ restore_skip_thumbee:
++ 	ldr	x1, [sp], #8
++ 	ret
++diff --git a/arch/arm/cpu/arm64/cpu_vcpu_sysregs.c b/arch/arm/cpu/arm64/cpu_vcpu_sysregs.c
++index 3e15cb3..1bec090 100644
++--- a/arch/arm/cpu/arm64/cpu_vcpu_sysregs.c
+++++ b/arch/arm/cpu/arm64/cpu_vcpu_sysregs.c
++@@ -180,11 +180,11 @@ bool cpu_vcpu_cp14_read(struct vmm_vcpu *vcpu,
++ 			goto bad_reg;
++ 		switch (CRn) {
++ 		case 0:	/* TEECR */
++-			s->teecr32_el1 = mrs(teecr32_el1);
+++			s->teecr32_el1 = mrs(S2_2_C0_C0_0);
++ 			*data = s->teecr32_el1;
++ 			break;
++ 		case 1:	/* TEEHBR */
++-			s->teehbr32_el1 = mrs(teehbr32_el1);
+++			s->teehbr32_el1 = mrs(S2_2_C1_C0_0);
++ 			*data = s->teehbr32_el1;
++ 			break;
++ 		default:
++@@ -219,11 +219,11 @@ bool cpu_vcpu_cp14_write(struct vmm_vcpu *vcpu,
++ 			goto bad_reg;
++ 		switch (CRn) {
++ 		case 0:	/* TEECR */
++-			msr(teecr32_el1, data);
+++			msr(S2_2_C0_C0_0, data);
++ 			s->teecr32_el1 = data;
++ 			break;
++ 		case 1:	/* TEEHBR */
++-			msr(teehbr32_el1, data);
+++			msr(S2_2_C1_C0_0, data);
++ 			s->teehbr32_el1 = data;
++ 			break;
++ 		default:
 +-- 
 +2.47.3
 +
