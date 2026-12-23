@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD2A606A31A
-	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA871606A31A
+	for <buildroot@archiver.kernel.org>; Wed, 23 Dec 2026 11:18:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RUltjlho;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=GkPxd7Vw
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IADabmBh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OqtXiOP/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 66D8040385;
-	Wed, 23 Dec 2026 11:18:25 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C7D9360B30;
+	Wed, 23 Dec 2026 11:18:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AEvxjlS_shiS; Wed, 23 Dec 2026 11:18:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6A44340402
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024704;
-	b=D3SmGwZAJTcc5FBTYAI4f4fudTbUddDXbfZ5CDNGCr07iIeR+7QhdpnB//qznzeVLUQd
-	 G+L/stMsmdCmOmwWcu5pAQe9k2p57oX1cf9igJ/K5p9nEifqDdC1mMuUTmY/RUq3xapCY
-	 7untvIYilPBcJfhxGjw89/GmuElvFujL73ovrmTTA9ESUVUiBxJaYdfggCH6v6z8x9VXg
-	 6n3hOXSJ3EwyYTbqcWi81/6PkRSra1tPIk0WlEmbQpMzG1thQOOxAjMH/rH6oxtpOjRP+
-	 7XuerE0hM89plh3E2vt9yy93RnJ77UIw2RPR4VP4e8WV2Q+8tk0R3XdDAXm80YoSd0w==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3ANUj7DU1dz2; Wed, 23 Dec 2026 11:18:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B49C060B5B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024705;
+	b=aWTzkeeNi+618Qut8gc1PtkObRAQCL19iIN1r95ocL3nMfbnQ0DYV1IO8lnsToDa0vCm
+	 JzBWzGrSrJrpOpep5jgILzh32LNu7by4Ci+a6ZPfnMXKxEAIjSt26EoddwV7220WaDCkI
+	 ZdTSrIU+vcxhk+f2yMqh9IPfu2gv4nQc5Bmhy5JhxPdGFdlxnuXdUc5Jp8e4fKliSXVW3
+	 j7Xl91jyBqDtB5fgMO2IfeqiX92JgIqx2X2BVjGrO0PxClXStx8Q4FuPVeiN7ZHInRX63
+	 pEKm+3D/Xc03xwldNOAhW9OfVTn8Yhb3Ytx2x5tlUl1dGjskUZR5tGK83Np1E1jnOjw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024704;
+	c=relaxed/relaxed; t=1798024705;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,42 +32,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=ARMqqoEI6uBKagEFm0R6AargClD/SxZGdhnpzmovWKo=;
-	b=p0+YEgBomSSAzLxVmLxK58TR9N+xzRt+l1xiDpoYJmEBYBHI9rMApk09I0uOw7fhPTOe
-	 rBaSXjakfEQBTq/j5CMOA4i7tyE+lgHk5OuGa9UM1oklvSwPVbx8OZTTknPW+0lW01X/s
-	 gcrUcVkILDFxbsnVMHur3WdGFiHKxpf1GU+us+z8ru+ryoFvWSJthI9jRb42A7KpI4alG
-	 68aIrD51RsIAWqv5Gv9bKfY6izPysD3aC3RRpQyPzNDBT5caz/fcDyTvZ4klFCgnJncQQ
-	 SayNACQl/1sFvEzG/NJLGoCeaq9ciWqLf7jXjh/HbDH8/bpTwOmoh1WhUuTVQKhsF6A==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=HN0okzqeDjkl0jevINxdoMREt0SnNGMzaCXNCVT/jJI=;
+	b=CeVocGhJos/ltQvJNdMXNGW83ZszOjPBUEuVSyGjOpV0Gd1sswtliB35aSjl2P3zNu4r
+	 HAAz8gvhVEt5eZ0yxcMQkjs4XVTuw5ksrS2FRXvfSbg1XHeTXcwqzSVjSihTUFBbdegQA
+	 HO/wbv3RpKHSt/8aDPx78JVe2JGFPYDbXbkb18roi9DfF4nzHkVX+2kQiCucTMWxtV04u
+	 NBgt0VL/NPM3Vxheg0TIVY8XMb4aT0QeKwCNgz6RFyP5URywXLQbJhkZXfIylYf/wfpwR
+	 GEgWiwk5NFuDZBeauK2pq9kWu0yF3PhYxrnQqVRZ2gBIbKT+8OMJ5MaIeFDvuQQOP+g==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b="OqtXiOP/";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798024704;
-	bh=ARMqqoEI6uBKagEFm0R6AargClD/SxZGdhnpzmovWKo=;
+	s=default; t=1798024705;
+	bh=HN0okzqeDjkl0jevINxdoMREt0SnNGMzaCXNCVT/jJI=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=RUltjlhoO2MHChVHzz7DnDhOWrOC8ENLoOnYW1tWL238z2VpDgt56g6mTf8ShnGT8
-	 PHOSNwnslna6nnCuxUlftclbMZSQ7hfrO+JHYpDKeqC4wOj4VSi5vpfSTLebxDmYC4
-	 gWiT8JPMyHJhHyVYmeq+oR0G38IOZSgihkYpzXEiDPpG4iHZAX8cqW/60eh1FEGepV
-	 uCvMkloSSVbB4a9FHFStFlJvwn1B4hCquydWHulAvNXdy9cr5gE7qAIraCHSdq1MMI
-	 mvvzr74+vYsk741GZJjutMv7EZrlJ+q+2C1pA5uk8XuuPMouTd7WMXfgz5QRa3EZkS
-	 grBBQ/aMFEKYw==
+	b=IADabmBh2gRwe4Si1joQAvEAoBsDbhoxYqBo78IoQF9nv4E3L9fLa5a9wGfeeBFV/
+	 LK0Bx1NmhC5yiJ+mKmnrI8WQIBJlZ7YJJbKAGQ+NHeIuMKqVy0+BhaZt2jYyeDl8wl
+	 aWO+9qVj3X7b0KmoD3ktsveT0Nxg/Axft3/J7aD+dvH8Ioc53iTYQ952aclLYcydlq
+	 7I7flb0CYiA2Pq+6Z4WVA/Jjyf+UuTVJ+/lZwMcQYoskSmbEPjSgj2ATc8SZDRYjTv
+	 +YA6U7EiWKt98DZfPA5+cnUXJA9lXu8xO/9hQYm60yCVv1hvQgR1vOhHvQ+rnDflRe
+	 7R8WhWaah9Dvg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6A44340402;
-	Wed, 23 Dec 2026 11:18:24 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5EB0D2A8
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:18:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B49C060B5B;
+	Wed, 23 Dec 2026 11:18:25 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id C0C6375
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:18:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 5C55560B1A
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:18:21 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id BE7A960B34
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:18:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5_4MfpL4pLt7 for <buildroot@buildroot.org>;
- Wed, 23 Dec 2026 11:18:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 385AA60B15
+ id b-iGlR0GDSev for <buildroot@buildroot.org>;
+ Wed, 23 Dec 2026 11:18:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6F7E160B15
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.131;
@@ -77,38 +79,37 @@ Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=GkPxd7Vw
+ header.a=rsa-sha256 header.s=a1 header.b=OqtXiOP/
 Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 385AA60B15
- for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:18:20 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6F7E160B15
+ for <buildroot@buildroot.org>; Wed, 23 Dec 2026 11:18:21 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gKMMxTfGiV5J9gKMNxEh29; Wed, 23 Dec 2026 12:18:19 +0100
+ id gKMMxTfGiV5J9gKMPxEh35; Wed, 23 Dec 2026 12:18:21 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798024699; bh=xNtg2M++eqiroLXeDO9wJ+4EYj50/0LERQ+OGr3ZN7c=;
+ t=1798024701; bh=C4X8RI5gEwgsvthNuhLEeQtlAYoz81YTlY8v/prD0/Q=;
  h=From:To:Subject:Date:MIME-Version;
- b=GkPxd7VwAOThm+fFB5rf+DvnXZd/u4GuT+FwmtJhXjhbKwQgtN8CtRXaKauclEumY
- xrImfO0rceSPypFIy274x7qbC9TDK4Ld++wMqXSatUIjhhSJtHkEpZkRF4mpTllHXw
- M9xoJQ4jbm/Ya0TS2uRzL4Hz3t3ft8tPTvPtjX4LIuetVPRJbh60A9s9BOeiXBISCh
- dE30UK7pOsJD/5bRRkY+peRz9zmkJQ2ws9D5MX3zcV0Rb1X1WgOsJIajLMN+a1RrMh
- /Dx56QaQvITXV7qoukZ1x17cX3LQW0ypNqqGeTnbonhUBXj4e84+gkOBzhbGX0m5zL
- VOILtxx3jA1zw==
+ b=OqtXiOP/psNy7S63nK5Ad3+FgJ+wWyaG19+x9IOLyG4lpl7B+JQhJpFsbC9MwHgRf
+ esV6DVQ9uiebrK/4kEqPhdVs45jsL/xleWb5pvE/tFF4JcKViJ2r4cslN/xj6br5ah
+ 00o1dbFLauf+K4BE0NDrQ+7a8IjNbFzDxddXQD5NuR28FjW4e1TDqI0a7MniKYT6kD
+ V5z18RhLP1bDQEu4XqIuCPf3IOxqV+laDfVNUUjYBIID4P0O3tXFnNgAHGO5up+QRH
+ S6KB81nWQqOypXqZcTY0VfiH5MtH3OFnBojLLB1E1fH8ZI7YAXu9c/Q0cq9aBbyF5G
+ 2PUCT2be3+t3Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Jorik Devreese <jorik.devreese@barco.com>,
- Thomas Devoogdt <thomas@devoogdt.com>
-Date: Wed, 23 Dec 2026 12:18:10 +0100
-Message-ID: <ff2eb8ef6a54f2559fbb048a23f6c8de2828b31e.1798024579.git.giulio.benetti@benettiengineering.com>
+Cc: Joseph Kogut <joseph.kogut@gmail.com>
+Date: Wed, 23 Dec 2026 12:18:11 +0100
+Message-ID: <87543cebecf76dd98f13e09ba7f12a5036aab12e.1798024579.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <6a4cf38cedcfdcce654ac19581917a11a8a31ca2.1798024579.git.giulio.benetti@benettiengineering.com>
 References: <6a4cf38cedcfdcce654ac19581917a11a8a31ca2.1798024579.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfJ3S1CNfgsk+0zBFD7AHQjUfH/yaAdkgO9NGSirkkJb4JXv/FT+6I34ouf7QGv67T1Cabsdoh50/pn3X+htq/RRmyoo0IxC5quzAY0c4oGsCtTQmcOJ6
- c548pqiy0Yr/545wxtyrGzZ4Pb3JVqsoDk/pqLMYb18bsXVX5QvKJk2nkPrL9Gy+rJtdIt+yqX4A/wGCAwNgcfmcCxRTZg8zU4SsZM7S5JJUhe3db8WkbvbG
- 0oyAOU545c0k4NMEA0P8LvyFLmKLg0Xcd5f7oQjFyIVzrtEntDl6bc3Vj6UyfHjH
-Subject: [Buildroot] [PATCH v2 7/9] package/sema-linux: fix data corruption
- in the secure nvmem driver
+X-CMAE-Envelope: MS4xfKNFyVdPKGDIi+D5U1qvB5RkX2sy6HaxcVGdgYXfaJbLfsPNigexoIjCQQV6pI97CnNLMRLvsxrje8VWKvOAoRk0h2ffhYHDH8cDreoGoTTGPrfZLsC5
+ fW0Wmrdg46aF52M4gwDYbVuLhJXfi/7okUuPELQKRBBqJCIILiL2pTDXcMJ1HzBoNnK7UHbeXRXxjqmzrsf8RsKkS1G9ogFeqos33UTuIcXomXScKtKUg/jq
+ uqJgZtKCPkfSkU2Wrm8JFOOBWpQI6mr3r/eezOEMI9Y=
+Subject: [Buildroot] [PATCH v2 8/9] package/llama-cpp: fix build with tools
+ enabled
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,70 +125,113 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a write to region 3 is made of more than one chunk and the last one
-is smaller than 16 bytes, the driver fills it with the beginning of the
-data instead of its end. For example, writing 33 bytes stores the wrong
-last byte.
+With BR2_PACKAGE_LLAMA_CPP_TOOLS enabled, the build system downloads a
+prebuilt web UI for llama-server from Hugging Face. Buildroot doesn't
+build from a git checkout, so the version is unknown and the latest UI is
+used. This one no longer matches b10702, so the build fails:
 
-Add a patch to copy the last chunk from the right position.
+-- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+[...]
+missing required asset(s):
+    bundle[hash].js
+    bundle[hash].css
+    workbox[hash].js
 
-Fixes: 562171bf8560 ("package/sema-linux: new package")
+Packages must not download anything during the build anyway, so disable
+it.
+
+Upstream also publishes the prebuilt web UI of each release as a separate
+archive. Download it as an extra download, so it always matches the
+version of the package, its hash is checked and offline builds work. Then
+extract it to tools/ui/dist, where the build system looks for it first.
+
+Building it from source is not possible at the moment, because it needs
+npm to download about 1200 packages, and Buildroot has no support for it.
+
+The web UI bundles many libraries, so add their licenses too. The archive
+doesn't contain any license file.
+
+Fixes: 98258e3064a5 ("package/llama-cpp: bump version to b10702")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 
 Changes in v2 of this subset of series 2682 (originally v3)
 - Identify the introducing commit as requested by Thomas Petazzoni.
+- Keep the updated list of tools in the Config.in help text.
 
 https://patchwork.buildroot.org/project/buildroot/list/?series=2682&state=*
 
- ...vmem-sec-fix-the-last-chunk-of-a-wri.patch | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch
+ package/llama-cpp/Config.in      |  4 ++--
+ package/llama-cpp/llama-cpp.hash |  1 +
+ package/llama-cpp/llama-cpp.mk   | 18 +++++++++++++++++-
+ 3 files changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch b/package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch
-new file mode 100644
-index 0000000000..7f3f2367d8
---- /dev/null
-+++ b/package/sema-linux/0003-driver-adl-bmc-nvmem-sec-fix-the-last-chunk-of-a-wri.patch
-@@ -0,0 +1,33 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Sat, 19 Dec 2026 00:43:00 +0100
-+Subject: [PATCH] driver: adl-bmc-nvmem-sec: fix the last chunk of a write
+diff --git a/package/llama-cpp/Config.in b/package/llama-cpp/Config.in
+index 373095f462..01ebeaf937 100644
+--- a/package/llama-cpp/Config.in
++++ b/package/llama-cpp/Config.in
+@@ -25,8 +25,8 @@ if BR2_PACKAGE_LLAMA_CPP
+ config BR2_PACKAGE_LLAMA_CPP_TOOLS
+ 	bool "Enable tools"
+ 	help
+-	  Build CLI tools like llama, llama-cli, llama-server,
+-	  llama-bench, etc.
++	  Build CLI tools like llama, llama-cli, llama-server (with
++	  its web UI), llama-bench, etc.
+ 
+ config BR2_PACKAGE_LLAMA_CPP_VULKAN
+ 	bool "Vulkan support"
+diff --git a/package/llama-cpp/llama-cpp.hash b/package/llama-cpp/llama-cpp.hash
+index 87e2ec3a80..844be71154 100644
+--- a/package/llama-cpp/llama-cpp.hash
++++ b/package/llama-cpp/llama-cpp.hash
+@@ -1,4 +1,5 @@
+ # Locally calculated
+ sha256  ff9ba2d1d7435f44c259361fbde6ea7bcb74e2d2581ad89e9fa4d7625f703cd7  b10702.tar.gz
++sha256  59d6bbde078296bad72c6d223c02c5809a6ff2474fe0199ee1073e87108c3d4c  llama-b10702-ui.tar.gz
+ # License
+ sha256  94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d  LICENSE
+diff --git a/package/llama-cpp/llama-cpp.mk b/package/llama-cpp/llama-cpp.mk
+index 3dfc82813d..4d0968f2fe 100644
+--- a/package/llama-cpp/llama-cpp.mk
++++ b/package/llama-cpp/llama-cpp.mk
+@@ -15,7 +15,8 @@ LLAMA_CPP_INSTALL_STAGING = YES
+ LLAMA_CPP_CONF_OPTS = \
+ 	-DLLAMA_BUILD_TESTS=OFF \
+ 	-DLLAMA_BUILD_EXAMPLES=OFF \
+-	-DLLAMA_FATAL_WARNINGS=OFF
++	-DLLAMA_FATAL_WARNINGS=OFF \
++	-DLLAMA_USE_PREBUILT_UI=OFF
+ 
+ ifeq ($(BR2_PACKAGE_LIBEXECINFO),y)
+ LLAMA_CPP_DEPENDENCIES += libexecinfo
+@@ -46,6 +47,21 @@ LLAMA_CPP_CONF_OPTS += \
+ 	-DLLAMA_BUILD_APP=ON \
+ 	-DLLAMA_BUILD_SERVER=ON \
+ 	-DLLAMA_BUILD_TOOLS=ON
 +
-+In region 3, when the last chunk of a write is smaller than 16 bytes, it's
-+copied to a temporary buffer, but always from the beginning of the data.
-+So when the write is made of more than one chunk, the wrong bytes are
-+written to the device. Add the offset of the chunk, as it's already done
-+for all the other writes.
++# Web UI of llama-server, prebuilt by upstream for each release. When it's
++# in tools/ui/dist, the build system embeds it in llama-server.
++LLAMA_CPP_LICENSE += , Apache-2.0, BSD-3-Clause, ISC, MIT, Unlicense (web UI)
++LLAMA_CPP_UI_SOURCE = llama-$(LLAMA_CPP_VERSION)-ui.tar.gz
++LLAMA_CPP_EXTRA_DOWNLOADS = \
++	https://github.com/ggml-org/llama.cpp/releases/download/$(LLAMA_CPP_VERSION)/$(LLAMA_CPP_UI_SOURCE)
 +
-+Upstream: https://github.com/ADLINK/sema-linux/pull/3
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ driver/adl-bmc-nvmem-sec.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/driver/adl-bmc-nvmem-sec.c b/driver/adl-bmc-nvmem-sec.c
-+index dd26285..4cf4dd2 100755
-+--- a/driver/adl-bmc-nvmem-sec.c
-++++ b/driver/adl-bmc-nvmem-sec.c
-+@@ -263,7 +263,7 @@ static int adl_bmc_nvmem_write(void *context, unsigned int offset, void *val, si
-+ 				if(size < 16)
-+ 				{
-+ 					u8 data[20] = {0};
-+-					memcpy(data, val, size);
-++					memcpy(data, (char*)val + i, size);
-+ 					ret = WriteODMMem(region, offset + i, data, 16);
-+ 				}
-+ 				else
-+-- 
-+2.47.3
-+
++define LLAMA_CPP_EXTRACT_UI
++	mkdir -p $(@D)/tools/ui/dist
++	$(call suitable-extractor,$(LLAMA_CPP_UI_SOURCE)) \
++		$(LLAMA_CPP_DL_DIR)/$(LLAMA_CPP_UI_SOURCE) | \
++		$(TAR) --strip-components=1 -C $(@D)/tools/ui/dist $(TAR_OPTIONS) -
++endef
++LLAMA_CPP_POST_EXTRACT_HOOKS += LLAMA_CPP_EXTRACT_UI
+ else
+ LLAMA_CPP_CONF_OPTS += \
+ 	-DLLAMA_BUILD_APP=OFF \
 -- 
 2.47.3
 
