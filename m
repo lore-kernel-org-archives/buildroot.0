@@ -2,112 +2,141 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5CD606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 08:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90867606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 08:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VwW2F0FG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=hrsYaCur
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K3KZrX2Q;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xRhrKSJc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 349A040D2C;
-	Thu, 24 Dec 2026 08:06:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5F82740B3B;
+	Thu, 24 Dec 2026 08:28:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id a3khVU87TYut; Thu, 24 Dec 2026 08:06:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1DD4640D41
+ id 7tsn1aQsl5uD; Thu, 24 Dec 2026 08:28:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 29E3940C10
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798099601;
-	b=L1DDWbRcjNlhnMiNiG+ekkpOXfkHer9CvvUhdjnZMinKfBXdSfEhRqSVG1ZkBdR1CEqI
-	 FQTuFCXbEEZk389K16NgBr9MKqgvh8zm+fINsTVEez1VuY11zJJZ4s4Gp0M52tih2rlw0
-	 R1scGWs0Brkn2T7CpbZnWsbHTBMQScex/H2MMJM6RgDp7J8iN2aABTb3kcMSDKIrpuajM
-	 LYZy6FG/7dY9hZdqXZJgS/peSvYwyshkTuT1+17or36YzcpHH90ShMAXaqDGajFq7QxFK
-	 YdHXKD8ryilYkGihW0b9nQJoZJE0VdMNc5kf3pMuzWl1yEzaf8wBDbon8el2tbOsQfg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798100901;
+	b=B9bi+nT4dc2g3qcqq7gvYbcZHd3URA8sltfC0ZUoWqcdxNi0pA9iHu8seQCtlb0oWFrU
+	 eGbcbmnI2zxAJ0f+GQJPicNUP489dOQH2io69ylPuj7W8aUMccZszUXg/nhLm4/zPf6CG
+	 9TRGlBdaaLD1oQmChv9ca61hRB+IsX5ot9wuPf+tkhtyqXy3HfamwrGy6oCyJp0aR+XSm
+	 qyG9HN20MVWysLF9xYkhuT6aq3FYMPFNzszpgIozifcacawfva+tXc96/R/ShlQkQ2c2a
+	 MiJcLEX31Yk0FNsTwn2QbAv9gyyVA6ElHiXStsx36ltMpH+pj8L4+QYVE9vqvtbR3IQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798099601;
+	c=relaxed/relaxed; t=1798100901;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Vt0nvayIoc8tyzLBB9LhwuocrXezIdTdsVuedEg++cw=;
-	b=CjnBXKWFnIMiHomqM2R7DIfHZLatJ+mVF+HyQpGcmhAn1u/6jSqpgAyr5Qblo3LcRNDJ
-	 PANQxkZ9GoYyo/s1l8yPTFVhchvvtdab1CFtZ61sS2dj0285AtcIrIKGXcOU/v+C6RnpM
-	 3Qqx68OHLgm0cazue9LECTfkUcUucuTcVFdmNF0C2IokmZe63jm5PCc7NTrn3U4OJYBfM
-	 YM7Fk7Ty9JSLtKzcUDJyWt6kDsjDHEF4aNcnQ2p9XUOd0R5o97kaviU9MNyPouWjYAA4W
-	 ItLDF93d5bechN18aBKnXq6pNLmh4KwBnrMfXofAXPhvI7qZ1tH9b4m4xU5K8mQqHMQ==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:To:Cc:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
+	 Errors-To:Sender;
+	bh=1xqX8VMRYa8m/IlD9hdcZiBdH6/DtXMYUzPnIkSbJwo=;
+	b=l5bYSwVLsZ1DLSIeJsSyx88gDRw27YCxIUm2WhUy8CGHatAxPH3Zm28p+XVlAqwOGA1+
+	 u2HnlEubPO53d+sR3wQrrHf99KG8iHOQwA4ALmCmtHVXx1dPOMFSaQf5AS65+vlAHytgO
+	 ZNYyXscTYqJH862HdtwqgHpO8/+DJqjN69ckBkP/fPyU0zUYQFt2QM2xWBMfZDnZptZos
+	 NSbKsesPLlV3ClANS8QqSzYo1RP95Twj8kp0zmi84rrrXFXXhvCK9/OXYwarmcYPkGVCe
+	 RJMtnp0EK27D5m/bCYutMapD2OjCHSbbeP55Y7Ty5WaOtunBFIfbmLuD6xJfI/vLgUw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798099601;
-	bh=Vt0nvayIoc8tyzLBB9LhwuocrXezIdTdsVuedEg++cw=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1798100901;
+	bh=1xqX8VMRYa8m/IlD9hdcZiBdH6/DtXMYUzPnIkSbJwo=;
+	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=VwW2F0FG5PRQsf+TxGpd3c+R1udJ71vyAIHP7RuIOXHYXWPoXWQ/r2WgIcVPp8IOV
-	 twKPhba8fm67mCPgRjgiyDoD3otonO5RO19OPCWYMZF7j3bWJVt/6nZXJq8ffln9WX
-	 YA4bgoD4TQrRZBvvuhfrgUyK/CjHNyGQWr7q5UGbQ4r3toWvLjRSHxjUjDq1+OyzkZ
-	 Uuo9GliWjWhEiv3LApQqVDxQmrwBWdAhsl53wxM1xNtaBWu18gPlQcZYp4zh5R1vrS
-	 iQFVAxIxoFKDTel8B4Qjs17ZliBiu+QWYhLXwgrdC4GHFGHlhluvOlRzN07M/RVHrO
-	 sXodd5Ky7GOYg==
+	b=K3KZrX2QJf/VtjGiMdW0B3tizQeQXLmUaLDdel38SzEAkndrSSrNMd7p0CokHO4r7
+	 RaVEjBQKbYvcURhHyO0byrshgNHrBm11icJjWIHkVPZIy/D7GQC2Tim4sbGbGM7x9l
+	 tsEJDpdPqDOfT0adLJGqz4dZ15u/XhwO3aPrNNanwZHufRcbnrfBM83lYqVRWPBsJN
+	 gDBbZWQ0dWvkVNWMGam5V+em4eEw9XpHncx+LthVjSMzWwn3f/nW45JUJk9B3lk/1L
+	 a0QWcDBeET10ujhe1gwWGPtiY9RmxeGbKn9A9neOvjr1rdT8mYd59Ysgx3ioDYT7Ca
+	 SFv62s8vUv5Yg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1DD4640D41;
-	Thu, 24 Dec 2026 08:06:41 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 86CDB3A4
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:36 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 29E3940C10;
+	Thu, 24 Dec 2026 08:28:21 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 914D52F5
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:28:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 69D23401F3
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:36 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8D09380DDC
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:28:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id oapBTvpwGMBF for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 08:06:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 44E024008F
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=62.149.156.117
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
- helo=smtpcmd11117.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=hrsYaCur
-Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 44E024008F
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:33 +0000 (UTC)
-Received: from localhost.localdomain ([87.2.175.133])
- by Aruba SMTP with ESMTPSA
- id gdqIxFYmT6VShgdqJxmZ8v; Thu, 24 Dec 2026 09:06:31 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798099591; bh=mho+u4li/epFqoj2hgTIDgEtYhWtMj2/WOh8vyrC6l8=;
- h=From:To:Subject:Date:MIME-Version;
- b=hrsYaCuror4BqdliQPVupSoXnPgH6lP3IA6roWUWfxZedQWW8q5FfT8lptLiI1uUu
- W+4La067l1N+8ohpmXOPSyH/CClJn8eWWRZP2Xxt/L8ciFVxowaHBDTv6ysx6BUP8n
- bWZJpttmXn995ryeb3IYbeKTzrISTr5N1bvdtRl5I+Ir/YhhNdbPq3O08zqzwD+ZRA
- K8rEOOKpjNkhXkl3BVv5Y0ussmggS0/PMQpkxftMfVzlPnrximVWSvejBP3hihrMpF
- Ql+aqls67kziWbA+ydv+9md20J17akYsdc6PzhEQCqUEmsfPaDo8l/jTFY2uV1Gdag
- 5R0xidrIrKozw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: buildroot@buildroot.org
-Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Thu, 24 Dec 2026 09:06:26 +0100
-Message-ID: <20261224080630.1883925-2-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224080630.1883925-1-giulio.benetti@benettiengineering.com>
-References: <20261224080630.1883925-1-giulio.benetti@benettiengineering.com>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0CB-koSb8w_N for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 08:28:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 447E880DC1
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::931"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::931; helo=mail-ua1-x931.google.com;
+ envelope-from=francois.perrad.86@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=xRhrKSJc
+Received: from mail-ua1-x931.google.com (mail-ua1-x931.google.com
+ [IPv6:2607:f8b0:4864:20::931])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 447E880DC1
+ for <buildroot@busybox.net>; Thu, 24 Dec 2026 08:28:17 +0000 (UTC)
+Received: by mail-ua1-x931.google.com with SMTP id
+ a1e0cc1a2514c-9a19d36d2caso642359241.0
+ for <buildroot@busybox.net>; Thu, 24 Dec 2026 00:28:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798100897; x=1798705697; darn=busybox.net;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=KNDx1oihqK7Dn1yDEZG66O/0SqNXntqf8cT/UYEvSYk=;
+ b=xRhrKSJc+YBKGbXJyVhxBxzlLy/zQSRE/UWRWHQPjrK27EA+fHvLbpfq6a2q08M6Kx
+ ziuCxxok32yAHzxSurayjJ/mcyPpD1NNiadLkO6dMI3f/QQazN7wnw5n4DX8WHZ+maHt
+ vU6xztkEJfgng0G+Xbs5KfhP6TQEztuXZSEoUglZjlnl0sdmWB4yBqjXiIB3iLwQO/xs
+ rKEMJOLEqvKNTKa9hd1cwtrLKpjkNEFQEw0WNtsgTU9caEM6R/DqUHL9N0uih/cvMX7Z
+ 8c+udmdJDCZjT49x+1Q/ysp+fxxk6c5QTFHlHNQoqigjFeO4RBnprTc1AR/ruT5hzpN2
+ xosA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798100897; x=1798705697;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=KNDx1oihqK7Dn1yDEZG66O/0SqNXntqf8cT/UYEvSYk=;
+ b=MEJXZhyJ29U1mGui+0F6Ni+CYtGj8bxEukY5XMiug5cw2RHDnhMp3Zo82nQMKyHam7
+ /l7Bmkf+mHlKaiNnpykGUO1ry9GQWnXSaudGc/5Icvf05Hd13ReXwxMam8Wcz+1mQT12
+ o2XVl5i9Kl6MZoFT+TOEwTOQuwv7ZtwL7NXw152h0BFBGETr4e4PBsHrzEx9y4yGlPZ7
+ AKSg1KUj24ik78anceeMCRgAy96XKk9xe5tz90EYAjfew+AKdo/ze7v2GshhGe6/W8P3
+ +ooHPU7BRIpDyPbjah3UIyCEGJ5fZO5eRVhQcw5OZsQROaU3isQ5qCkDyDYjl/hlqoUg
+ 55yw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG5xc6+4neqvqRBu/ef8UjCHzcMVEjFgnYuCtkGcCyC0n5myQigV3ti43MujIQq8MTPhEEFXss3ukI=@busybox.net
+X-Gm-Message-State: AB4q+uHsDgJgfcJovw9FPjfTlEWju5JkGeRNeQZz0suGsP6/6MIXKJNT
+ UHr6m+RTZIuJaBGWjyOumUnxJXjRiQLwq9gyVIlP4f14D3iUWugzJT6w7UgniLEDwMryiYNCoaR
+ UcYT0NE3OaJNrEygZj29NyXbQb3FwkOA=
+X-Gm-Gg: AZFdTZcRYIPwoLnCWfIjOcQ10597UoGaVl6tXwqXYAeFbmAfKQllUMMmSE3s6Or7KTr
+ sDfXXovYoFEudodU2m44kew6IT4nC62macRf2vyxotw/Sw2/Vkij1v7Vw380N76woVeEYuldmUH
+ oicUUnwkY7/aVDhQilRbQZF/U24sna8i5FYrnh+gv0VCwG1qZbc2EQq0VaDP/JILGpcVTCOS7iQ
+ PwZLyfjAfV19rhRGsYVBYYvrXjkKzzDMAgwCZBwVnZiBlBuKV11nLS2ENQvgr0ba0Z1JFhCeGVG
+ 3E01ZUhwgJ/UaYegL/NSe1oxjWm9sZq+TtLTtDW53sTFdWW5mWbuhZedsTuu54wG0HMjsQK5Nj8
+ FUrQwIrr97aBySvwq8TQ/394etL9ApvYmA5iB6KUJei3PDLovL4hXwIvf99cfvN3wyWCd79xBig
+ t5dpBKB2ovk+KDQc1x3uQHiii4vutFK0hO1l1Ewfc=
+X-Received: by 2002:a05:6102:6447:b0:7cc:26e4:1943 with SMTP id
+ ada2fe7eead31-7ddc0019c75mr2869484137.28.1798100896587; Thu, 24 Dec 2026
+ 00:28:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfK/DxJ60DZ2OzYBHClSxt3IUd+T6HBJKQ9y2r9o7VUWoW1zy0fBLzkGP9ALTZqeDjKYm3kshH76p+Hg5ozp3cm1V61XsfhrNhZYFkWFVdtIdY/x1JkeP
- Y9sjkVdAHUU/FlXJkNFA6LcLzCwSdQQIA21jtUy0alPGVMrMi2hHLCr9JNMuBTT3uT1v/v99EcQmk2ODjmGOHhw+UGPj/KeUu5irTELD5IuLhyrwLVNaShxH
- 7k3mMitORyfrI0YRnp0ViSmY5oeR+AQulcHYISeK74Q=
-Subject: [Buildroot] [PATCH 1/3] package/mali-driver: disable panfrost in
- the kernel
+References: <20261223160815.289562-1-francois.perrad.86@gmail.com>
+ <ayw-t3jn7IxaqZ0e@windsurf>
+In-Reply-To: <ayw-t3jn7IxaqZ0e@windsurf>
+From: =?UTF-8?Q?Fran=C3=A7ois_PERRAD?= <francois.perrad.86@gmail.com>
+Date: Thu, 24 Dec 2026 09:28:05 +0100
+X-Gm-Features: Aa3M54qy_O0GHLyM01A5WsNWVpmZbCqZZtzRWot1SJjGpiD5Y1qb-0Epvi-N7G0
+Message-ID: <CAMTop89xWvrtv0_FMLdin+Ojc1GYgJ8=ZJJWebV3jsjYHk+_Bg@mail.gmail.com>
+To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ buildroot@busybox.net
+Subject: Re: [Buildroot] [PATCH v2] package/lsb-release-minimal: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,50 +146,243 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============5236620985448977796=="
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The panfrost driver of the mainline kernel supports the same Midgard and
-Bifrost GPUs as mali-driver, and both match the same device tree
-compatible strings, such as "arm,mali-bifrost". The arm64 defconfig and
-the arm multi_v7_defconfig enable panfrost as a module, so either driver
-can be probed first. If it is panfrost, the GPU is no longer available
-to mali_kbase and the proprietary libraries can't work.
+--===============5236620985448977796==
+Content-Type: multipart/alternative; boundary="0000000000003624bf06635cfdee"
 
-So disable CONFIG_DRM_PANFROST in the kernel configuration.
+--0000000000003624bf06635cfdee
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: f3ecd9ea4a40 ("package/mali-driver: new package")
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- package/mali-driver/mali-driver.mk | 5 +++++
- 1 file changed, 5 insertions(+)
+Le mer. 23 d=C3=A9c. 2026 =C3=A0 22:40, Thomas Petazzoni <thomas.petazzoni@=
+bootlin.com>
+a =C3=A9crit :
 
-diff --git a/package/mali-driver/mali-driver.mk b/package/mali-driver/mali-driver.mk
-index 9fde901bbd..2f85b35f66 100644
---- a/package/mali-driver/mali-driver.mk
-+++ b/package/mali-driver/mali-driver.mk
-@@ -11,5 +11,10 @@ MALI_DRIVER_LICENSE = GPL-2.0
- MALI_DRIVER_LICENSE_FILES = LICENSE
- MALI_DRIVER_MODULE_SUBDIRS = r8p0/drivers/gpu/arm/midgard
- 
-+# Panfrost drives the same GPUs
-+define MALI_DRIVER_LINUX_CONFIG_FIXUPS
-+	$(call KCONFIG_DISABLE_OPT,CONFIG_DRM_PANFROST)
-+endef
-+
- $(eval $(kernel-module))
- $(eval $(generic-package))
--- 
-2.47.3
+> On Wed, Dec 23, 2026 at 05:08:14PM +0100, Francois Perrad wrote:
+>
+> > diff --git a/package/lsb-release-minimal/Config.in
+> b/package/lsb-release-minimal/Config.in
+> > new file mode 100644
+> > index 000000000..a0614cf72
+> > --- /dev/null
+> > +++ b/package/lsb-release-minimal/Config.in
+> > @@ -0,0 +1,7 @@
+> > +config BR2_PACKAGE_LSB_RELEASE_MINIMAL
+> > +     bool "lsb-release-minimal"
+> > +     select BR2_PACKAGE_BUSYBOX # runtime (cat, cut, tr, getopt)
+>
+> This forces busybox, while coreutils can be used as an
+> alternative. Can we instead do like opkg-utils, i.e:
+>
+>         select BR2_PACKAGE_COREUTILS if !BR2_PACKAGE_BUSYBOX
+>
+> or do we need the "getopt" from Busybox in any case because it's not
+> part of coreutils?
+>
+>
+lsb_release needs `getopt`.
+in fact, `getopt` has 2 two suppliers: busybox & util-linux
+
+so, busybox could stay optional.
+
+Fran=C3=A7ois
+
+
+> > diff --git a/package/lsb-release-minimal/lsb-release-minimal.mk
+> b/package/lsb-release-minimal/lsb-release-minimal.mk
+> > new file mode 100644
+> > index 000000000..fdbd5facf
+> > --- /dev/null
+> > +++ b/package/lsb-release-minimal/lsb-release-minimal.mk
+> > @@ -0,0 +1,38 @@
+> >
+> +########################################################################=
+########
+> > +#
+> > +# lsb-release-minimal
+> > +#
+> >
+> +########################################################################=
+########
+> > +
+> > +LSB_RELEASE_MINIMAL_VERSION =3D 12.1
+> > +LSB_RELEASE_MINIMAL_SOURCE =3D v$(LSB_RELEASE_MINIMAL_VERSION).tar.gz
+> > +LSB_RELEASE_MINIMAL_SITE =3D
+> https://codeberg.org/gioele/lsb-release-minimal/archive
+> > +LSB_RELEASE_MINIMAL_LICENSE =3D ISC
+> > +LSB_RELEASE_MINIMAL_LICENSE_FILES =3D LICENSE.txt
+> > +
+> > +define LSB_RELEASE_MINIMAL_INSTALL_TARGET_CMDS
+> > +     $(INSTALL) -m 0755 $(@D)/lsb_release \
+> > +             $(TARGET_DIR)/usr/bin/lsb_release
+> > +endef
+> > +
+> > +ifneq ($(BR2_PACKAGE_COREUTILS),y)
+>
+> ifeq ($(BR2_PACKAGE_COREUTILS),)
+>
+> > +define LSB_RELEASE_MINIMAL_CAT_BUSYBOX_CONFIG_FIXUPS
+> > +     $(call KCONFIG_ENABLE_OPT,CONFIG_CAT)
+> > +endef
+> > +define LSB_RELEASE_MINIMAL_CUT_BUSYBOX_CONFIG_FIXUPS
+> > +     $(call KCONFIG_ENABLE_OPT,CONFIG_CUT)
+> > +endef
+> > +define LSB_RELEASE_MINIMAL_TR_BUSYBOX_CONFIG_FIXUPS
+> > +     $(call KCONFIG_ENABLE_OPT,CONFIG_TR)
+> > +endef
+>
+> Why don't you group all of these in the same define?
+>
+> define LSB_RELEASE_MINIMAL_NO_COREUTILS_BUSYBOX_CONFIG_FIXUPS
+>         $(call KCONFIG_ENABLE_OPT,CONFIG_CAT)
+>         $(call KCONFIG_ENABLE_OPT,CONFIG_CUT)
+>         $(call KCONFIG_ENABLE_OPT,CONFIG_TR)
+> endef
+>
+> Also, when you send a v2, could you please provide a changelog, and
+> ideally reply to the review you got. Giulio did a review, you sent a
+> v2 which took into account his first comment, but you totally ignored
+> his second comment, without even replying (or mentioning in a
+> changelog why it wasn't taken into account).
+>
+> Thanks a lot!
+>
+> Thomas
+> --
+> Thomas Petazzoni, co-owner and CEO, Bootlin
+> Embedded Linux and Kernel engineering and training
+> https://bootlin.com
+>
+
+--0000000000003624bf06635cfdee
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le=C2=A0mer. 23=
+ d=C3=A9c. 2026 =C3=A0=C2=A022:40, Thomas Petazzoni &lt;<a href=3D"mailto:t=
+homas.petazzoni@bootlin.com">thomas.petazzoni@bootlin.com</a>&gt; a =C3=A9c=
+rit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0=
+px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">On We=
+d, Dec 23, 2026 at 05:08:14PM +0100, Francois Perrad wrote:<br>
+<br>
+&gt; diff --git a/package/lsb-release-minimal/Config.in b/package/lsb-relea=
+se-minimal/Config.in<br>
+&gt; new file mode 100644<br>
+&gt; index 000000000..a0614cf72<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/package/lsb-release-minimal/Config.in<br>
+&gt; @@ -0,0 +1,7 @@<br>
+&gt; +config BR2_PACKAGE_LSB_RELEASE_MINIMAL<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0bool &quot;lsb-release-minimal&quot;<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0select BR2_PACKAGE_BUSYBOX # runtime (cat, cut, t=
+r, getopt)<br>
+<br>
+This forces busybox, while coreutils can be used as an<br>
+alternative. Can we instead do like opkg-utils, i.e:<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 select BR2_PACKAGE_COREUTILS if !BR2_PACKAGE_BU=
+SYBOX<br>
+<br>
+or do we need the &quot;getopt&quot; from Busybox in any case because it&#3=
+9;s not<br>
+part of coreutils?<br>
+<br></blockquote><div><br></div><div>lsb_release needs `getopt`.<br>in fact=
+, `getopt` has 2 two suppliers: busybox &amp; util-linux<br><br>so, busybox=
+ could stay optional.</div><div><br></div><div>Fran=C3=A7ois</div><div>=C2=
+=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
+x;border-left:1px solid rgb(204,204,204);padding-left:1ex">
+&gt; diff --git a/package/lsb-release-minimal/<a href=3D"http://lsb-release=
+-minimal.mk" rel=3D"noreferrer" target=3D"_blank">lsb-release-minimal.mk</a=
+> b/package/lsb-release-minimal/<a href=3D"http://lsb-release-minimal.mk" r=
+el=3D"noreferrer" target=3D"_blank">lsb-release-minimal.mk</a><br>
+&gt; new file mode 100644<br>
+&gt; index 000000000..fdbd5facf<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/package/lsb-release-minimal/<a href=3D"http://lsb-release-minima=
+l.mk" rel=3D"noreferrer" target=3D"_blank">lsb-release-minimal.mk</a><br>
+&gt; @@ -0,0 +1,38 @@<br>
+&gt; +#####################################################################=
+###########<br>
+&gt; +#<br>
+&gt; +# lsb-release-minimal<br>
+&gt; +#<br>
+&gt; +#####################################################################=
+###########<br>
+&gt; +<br>
+&gt; +LSB_RELEASE_MINIMAL_VERSION =3D 12.1<br>
+&gt; +LSB_RELEASE_MINIMAL_SOURCE =3D v$(LSB_RELEASE_MINIMAL_VERSION).tar.gz=
+<br>
+&gt; +LSB_RELEASE_MINIMAL_SITE =3D <a href=3D"https://codeberg.org/gioele/l=
+sb-release-minimal/archive" rel=3D"noreferrer" target=3D"_blank">https://co=
+deberg.org/gioele/lsb-release-minimal/archive</a><br>
+&gt; +LSB_RELEASE_MINIMAL_LICENSE =3D ISC<br>
+&gt; +LSB_RELEASE_MINIMAL_LICENSE_FILES =3D LICENSE.txt<br>
+&gt; +<br>
+&gt; +define LSB_RELEASE_MINIMAL_INSTALL_TARGET_CMDS<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0$(INSTALL) -m 0755 $(@D)/lsb_release \<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0$(TARGET_DIR)/usr/bin=
+/lsb_release<br>
+&gt; +endef<br>
+&gt; +<br>
+&gt; +ifneq ($(BR2_PACKAGE_COREUTILS),y)<br>
+<br>
+ifeq ($(BR2_PACKAGE_COREUTILS),)<br>
+<br>
+&gt; +define LSB_RELEASE_MINIMAL_CAT_BUSYBOX_CONFIG_FIXUPS<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0$(call KCONFIG_ENABLE_OPT,CONFIG_CAT)<br>
+&gt; +endef<br>
+&gt; +define LSB_RELEASE_MINIMAL_CUT_BUSYBOX_CONFIG_FIXUPS<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0$(call KCONFIG_ENABLE_OPT,CONFIG_CUT)<br>
+&gt; +endef<br>
+&gt; +define LSB_RELEASE_MINIMAL_TR_BUSYBOX_CONFIG_FIXUPS<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0$(call KCONFIG_ENABLE_OPT,CONFIG_TR)<br>
+&gt; +endef<br>
+<br>
+Why don&#39;t you group all of these in the same define?<br>
+<br>
+define LSB_RELEASE_MINIMAL_NO_COREUTILS_BUSYBOX_CONFIG_FIXUPS<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 $(call KCONFIG_ENABLE_OPT,CONFIG_CAT)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 $(call KCONFIG_ENABLE_OPT,CONFIG_CUT)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 $(call KCONFIG_ENABLE_OPT,CONFIG_TR)<br>
+endef<br>
+<br>
+Also, when you send a v2, could you please provide a changelog, and<br>
+ideally reply to the review you got. Giulio did a review, you sent a<br>
+v2 which took into account his first comment, but you totally ignored<br>
+his second comment, without even replying (or mentioning in a<br>
+changelog why it wasn&#39;t taken into account).<br>
+<br>
+Thanks a lot!<br>
+<br>
+Thomas<br>
+-- <br>
+Thomas Petazzoni, co-owner and CEO, Bootlin<br>
+Embedded Linux and Kernel engineering and training<br>
+<a href=3D"https://bootlin.com" rel=3D"noreferrer" target=3D"_blank">https:=
+//bootlin.com</a><br>
+</blockquote></div></div>
+
+--0000000000003624bf06635cfdee--
+
+--===============5236620985448977796==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
+
+--===============5236620985448977796==--
