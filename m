@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDFD606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9EC606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 18:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PNXdLM/d;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=A4LqHq1r
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UX+SE7Mw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=H9e+tkfv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A897560AAC;
-	Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E238F80E61;
+	Thu, 24 Dec 2026 18:01:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pwdhkn_XRrZN; Thu, 24 Dec 2026 18:01:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 8672A60AA5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135313;
-	b=tS8v3mtlGmEDcvwRW+GVy8jnJwxI2Vej6iBPVndf9t6jMLAEjzhuvNnhPlyXTJMWGDdR
-	 N4vZtVB7AGXx1Dr3rh/Z/s6yzJjpZiPb7wu4mp9guO/+zSTvgTtyc03oDqrdFXmuFZMS8
-	 pciiR4+JFoQbXrF+rX1vciHXtFP8bEKHZe8LPC74uWxg5u/d+cGZCuKEcDpYcwDK7RhZK
-	 3NBUORO9Roukn8zriFGhvUVgWnoZv90Z4QZGRgG9ppw55eHNlCVuSBoUqy6vVlz/guwA/
-	 2+LgBU98ScpIx4J7kdfVW2VRQYrTWCTL9/4EL0okE6TrOE6Q3VuRDmcYRHJtkETeCpA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CAjobXW7HGZC; Thu, 24 Dec 2026 18:01:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ECE9E80EBE
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135318;
+	b=ounFwPlDbxb0JMhucSF3QjPhmx7AQybnkipgCDzydueEgxm5e0kOHodi/PZ/PUdpqIK7
+	 x1xuVI87PGDa91x7DzLIVai2FzX88/JhOPdH9bVO1tYqeGUopCo6ieJUeeABG5A0QLHfe
+	 f0dNua9FxmGhYVYSIlIs7zfCFBb6Rs5jTjEbiJqGfqDZK5SEW9Sk3eVqpC8ZRHjBYz2Ss
+	 XNojhFh1wvogTFVpPStNcKUj7voCCSagTjy/hU5i1E9fGq3b4AjNFH6kfxmo5Ep/SlJ4R
+	 uZhaYvnOqKC3gSpQeIFVX7f/C2QFn6b8q3Smx7bI2CwgPjzrPQcQGY49yBvtw9lYfBg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798135313;
+	c=relaxed/relaxed; t=1798135318;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,81 +32,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=8DW+oD33sVc8szM+U5sIoBHbS++oD61i2/tTDEmlVXw=;
-	b=JXQVWOIX0pdgvItNV9CbCwXcPKtxdL60b2m1Q0vAkNx3TDkc0ZaNlKtL/MOFuQrKGx6a
-	 pMNj4ViXVxXqaHxDzlFSZkUhLzVZA2UsdRHchseaXSo8CqGpVA+FUaUAElTNdShVQL5Ci
-	 RVtey+jv6HZJUDrU+FI0HJ0EVNlrnDvbjQNvcL8R7awG4VPPO2/FZfSrOk6FtLvV9txxW
-	 xBzNx7Pa10HD1JYq80BdQ8IxRORhx4pGORzO1+IloojoxtlXpB5dc1FUHFOx9wNR89yjy
-	 k5xNlFYBzoyIgXTQY1LJOEoKGtLtSw2BrvZUrG+XsClZymOOpNUedqU4/5J4JHqbkdQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=MCeHMxLt51h5/POnpieCwJ9WGA+gYN7DM1HRpKnfxo0=;
+	b=oqKjSBgGF53fNJf1C/P/d7ttjoy2nWruCv6V83CbHbarpZ5TL85MNoIOKVMWDDQS2vyQ
+	 p+oVtmpB1k8HXSs10O6JX06AhKu5k3DWqebxIrWk54eHLHuEJgNhtmSqG5+9nBf4U3js1
+	 yMog46d0iyCPktQh/BpQnEW/UoRA/opKd/JzxR0hDu74hvk9NXCg8mibd8H3kOIQMZvSX
+	 iBkOlVdLK0knz9uT03Om/p4zPam59oFdJI4M/z3Zpk6iev3Ejx4jO767ICFoNl3Zkt2fc
+	 FhG3RE/UgRQjFygI+cJBEBAF7fSfvMouj838ui64Vtoem29l9zCzP3etfESEBDgSCIw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798135313;
-	bh=8DW+oD33sVc8szM+U5sIoBHbS++oD61i2/tTDEmlVXw=;
+	s=default; t=1798135318;
+	bh=MCeHMxLt51h5/POnpieCwJ9WGA+gYN7DM1HRpKnfxo0=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=PNXdLM/d+pprEkRiUGMlFvmo8eAtJwTFZr8bX+QHKO5cUWHBXoYJLSeo1uJQVvCxC
-	 Yy8ME5bBNwwWuC8WykdAQ055JNRtsSqBEjXF0LBIGgwbcPV7i4C5oEondpcyQUD3WT
-	 MJ27X4EpY18xyaSTKqYRopH8N1v6/UfYoPS1grRC4+rf13rrbAdHuVrS0PgnOD6ftC
-	 8NbONnRP3PYigU6ctyAkBq5ckiAfZap565pMIc5w+tPJinQdgF/+N4oIUoD/bBZAvh
-	 3zgBEGZYeiPNRf1GFMa/oFID+yl0kvakz9/B3saGTUWaCchr6AEXB5MJxAREVg/aLp
-	 DslqHcs34O4Eg==
+	b=UX+SE7MwujDiN6t4z/Xv0nFuFzcZV0IXctoBvgj9MK1gnod4O5i2mdQ/jvwXbNdx+
+	 Vz1aqhFEXQp3D/KbOznggBvaApPfpqPNgqo3hJJvu6PJw+RrVk/ZvIqE0OIsxNhbKo
+	 p8gZpbZGpO3I5XODRJeBjTA2AJVc5Kj7L11MZ6Bin/3PA9+St6xzyXgLZXno7l6JmE
+	 C+jSrb8Lwh0SglIUaOFhobxDby69B7JBfMqXbmoQKKhKRWMFI/i48FfDfjNkZAM519
+	 mDddY3geNAaR0VfqQGSUgB5g2OJmbj0lAGlDyKIKyCJObcn0UETJeyluwp9bqbj46+
+	 Mj//jKnG0LRcA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8672A60AA5;
-	Thu, 24 Dec 2026 18:01:53 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id CE38575
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ECE9E80EBE;
+	Thu, 24 Dec 2026 18:01:57 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 99D9D2F5
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C058B80B33
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:45 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 801AA407F8
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4ehmvQ8_FO8l for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 18:01:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org AFEFE80A96
-Authentication-Results: smtp1.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h_n5BspJpsVa for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 18:01:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 6098C4074A
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=62.149.155.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.101;
  helo=smtpdh16-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=A4LqHq1r
+ header.a=rsa-sha256 header.s=a1 header.b=H9e+tkfv
 Received: from smtpdh16-2.aruba.it (smtpdh16-2.aruba.it [62.149.155.101])
- by smtp1.osuosl.org (Postfix) with ESMTPS id AFEFE80A96
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:44 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 6098C4074A
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:53 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gn8IxRf1JFTWRgn8IxBSVw; Thu, 24 Dec 2026 19:01:42 +0100
+ id gn8SxRf5bFTWRgn8TxBSXg; Thu, 24 Dec 2026 19:01:53 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798135302; bh=fmnECSN6Mb43+VrgWcPPPNhNms02zxnaqXq8R/lI0zs=;
+ t=1798135313; bh=Dxkf7/QOjXn0iZ7rl72Fjov5Dz2doOmdvI4tCAsshG4=;
  h=From:To:Subject:Date:MIME-Version;
- b=A4LqHq1r32tvY3k2Ql6rGsdNKFItcX63saFPLeq8Sj7lm24yAeSgkeOo0j0e+ZJPa
- pdgv2DesWwfrW+FhM4wucoR6empIdvypcq4qIab6FghKrzuqgVNDWT5QFvblmXuKAu
- DOKMwlSRsXearnWuZo4aQhymdKk8fVqlI8g4YdF6jnedJKZSqQF6k25pTOJz5Y9bSI
- tDbyKk82/oDVP8QcXueQfuABsHAJpy2+eOGdYypA3Nz8sVk4LmKmFApGwIas/5ctQI
- PkOqRaLQ8nam6K6mEXU4jYTQ3p4zZOS+TXOErfEO9yS5Hidm0Sf60WROtKr1yN0q7a
- 1ZxN9FVptqHAw==
+ b=H9e+tkfvLNSNNoXkB3mScySc6k0/MQBmlJ/tVXSeCyI5wlT6JO7fn+77Kihv2W7/L
+ k2jOXqPYcRZw7gmbsFBe/vbsPDlY0uRoyNCG7qxjWipUGQl8gHr4S+dYL/Z5hfVrFv
+ d/B512vIRAJNafs3V9xoq71LntSsjt4iVdze21BBFzU1S2MiPjk/IkUxOUeQamhVoT
+ aWZ0JUImqbydAweiEsM6Uhk1jSjU65jc3NHegY3k3wutWKXQ/SwJ0doVh9B5ZmACe8
+ wH6SXg+u4dTtcgb0TktTEVepTurE6qAQiGA/9crkkpkaOk72zviBIuq/7fIJLHj9sQ
+ bwXwdu+pblM5Q==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 24 Dec 2026 19:00:53 +0100
-Message-ID: <e1ad2d8ce3531a3de8a7ed3ea7131a97f140e51e.1798135259.git.giulio.benetti@benettiengineering.com>
+Date: Thu, 24 Dec 2026 19:00:57 +0100
+Message-ID: <9e8036ee25677377cd08f135cc2f889a8bb06cf2.1798135259.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <8fd26d8872ffd07e88b05943b4143f858dbf24ef.1798135259.git.giulio.benetti@benettiengineering.com>
 References: <8fd26d8872ffd07e88b05943b4143f858dbf24ef.1798135259.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfMLNxidW9fmA59ngGgm69asMlLM71XFNSNLQNfWf6iCd0QvKM5t1uvZJcKbHcd5n3RWi+Wstu5XaH8NlPZjLy8PwSgexV6B0epUMDT0tE7Qmu6FwhMGl
- VlIvn1FIAj1unaHhaAKpWQUnmxv8pFAO/nLmmJlhdiOCJkp9ZOk4TNXMnwhrmyFc4XSUpBnOLerKkaaVj4aItfW9tJSiDvjcR8bMhJtQqHoHVfR0mUzp2HPo
- IBqxPJE879ViVpOcokqH0Q==
-Subject: [Buildroot] [PATCH 05/11] package/riemann-c-client: fetch the
- release tag via git
+X-CMAE-Envelope: MS4xfBk4N4jrqZj1lbEcJpNL0R9B0Mr767VyGKIFRn5Cl+6e59LgdUB13sBPBDi9sZiIqYAEqGFjKZopE0pkBXG31+/yjVtRlm2EeAb5KWyrxhYQWt73brzL
+ IASrMt4/ZfQ/EChRAwheOZV150+qDGFuYL/yRTA6ctnYx2FOj3jffFJ02Rb8EMLOh+R2Nqhw5JzMd/ckbCxnbwj2f/cTcdUhObhsZRttBiwCPXX85uCAZFeY
+ k52/Ddpb037jkfVof1Y4YQ==
+Subject: [Buildroot] [PATCH 09/11] package/xtables-addons: bump to version
+ 3.31 to fix the kernel build
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,55 +119,64 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The archive generated by the upstream forge changed compression,
-invalidating the hash even though the uncompressed tar is identical. Use
-Buildroot's git backend to generate a reproducible archive from the same
-tag.
+Linux 6.8 enabled -Wmissing-prototypes by default. With CONFIG_WERROR,
+the missing HX_memmem prototype breaks the build. Upstream removed the
+unused compat_xtables module in 5043d8e81f0c. Version 3.31 also replaces
+strncpy, removed in Linux 7.2.
+
+Enable the string match to select TEXTSEARCH_BM, which ipp2p now
+requires.
 
 Fixes:
-https://autobuild.buildroot.org/results/b58b3e30d3d9fa832df252d7d0b321f04dde1711
+https://autobuild.buildroot.org/results/aa8bc17ccc5349f677248c074f430525c0a1c991
 
-Fixes: 1d10e677b8fe ("package/riemann-c-client: bump version to 2.2.2")
+Fixes: 3ba99f0a5aa1 ("linux: bump latest version to 6.8")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/riemann-c-client/riemann-c-client.hash | 2 +-
- package/riemann-c-client/riemann-c-client.mk   | 5 +++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ package/xtables-addons/xtables-addons.hash | 2 +-
+ package/xtables-addons/xtables-addons.mk   | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/package/riemann-c-client/riemann-c-client.hash b/package/riemann-c-client/riemann-c-client.hash
-index 9daefc9c19..cdf2898043 100644
---- a/package/riemann-c-client/riemann-c-client.hash
-+++ b/package/riemann-c-client/riemann-c-client.hash
-@@ -1,4 +1,4 @@
+diff --git a/package/xtables-addons/xtables-addons.hash b/package/xtables-addons/xtables-addons.hash
+index 7bdbbb8578..a77ac1a230 100644
+--- a/package/xtables-addons/xtables-addons.hash
++++ b/package/xtables-addons/xtables-addons.hash
+@@ -1,3 +1,3 @@
  # Locally calculated
--sha256  468c2d6cb4095e581927005a1dab13656f5a9355e4c68a3a25fceb5c6798a72f  riemann-c-client-2.2.2.tar.gz
-+sha256  9f7f1bd3f6578078e0b46d81f7ef41daca7071b36bd6c3bd6f7857e4bec61d2f  riemann-c-client-riemann-c-client-2.2.2-git4.tar.gz
- sha256  cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSES/Apache-2.0.txt
- sha256  6fc9e709ccbfe0d77fbffa2427a983282be2eb88e47b1cdb49f21a83b4d1e665  LICENSES/EUPL-1.2.txt
-diff --git a/package/riemann-c-client/riemann-c-client.mk b/package/riemann-c-client/riemann-c-client.mk
-index 952962fbe6..fa4865a46e 100644
---- a/package/riemann-c-client/riemann-c-client.mk
-+++ b/package/riemann-c-client/riemann-c-client.mk
-@@ -4,8 +4,9 @@
+-sha256  3e823f71720519ced31c4c7d2bfaf7120d9c01c59a0843dfcbe93c95c64d81c1  xtables-addons-3.24.tar.xz
++sha256  e22efc25b7bbb3436d1b7cdc309b1857ea933f7e5c7d88fbe6951a1e3e582a80  xtables-addons-3.31.tar.zst
+ sha256  ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6  LICENSE
+diff --git a/package/xtables-addons/xtables-addons.mk b/package/xtables-addons/xtables-addons.mk
+index efd8bd98ce..af0e6e5abd 100644
+--- a/package/xtables-addons/xtables-addons.mk
++++ b/package/xtables-addons/xtables-addons.mk
+@@ -4,8 +4,8 @@
  #
  ################################################################################
  
--RIEMANN_C_CLIENT_VERSION = 2.2.2
--RIEMANN_C_CLIENT_SITE = https://git.madhouse-project.org/algernon/riemann-c-client/archive
-+RIEMANN_C_CLIENT_VERSION = riemann-c-client-2.2.2
-+RIEMANN_C_CLIENT_SITE = https://git.madhouse-project.org/algernon/riemann-c-client.git
-+RIEMANN_C_CLIENT_SITE_METHOD = git
- RIEMANN_C_CLIENT_LICENSE = \
- 	Apache-2.0 (lib/riemann/proto/), \
- 	EUPL-1.2
+-XTABLES_ADDONS_VERSION = 3.24
+-XTABLES_ADDONS_SOURCE = xtables-addons-$(XTABLES_ADDONS_VERSION).tar.xz
++XTABLES_ADDONS_VERSION = 3.31
++XTABLES_ADDONS_SOURCE = xtables-addons-$(XTABLES_ADDONS_VERSION).tar.zst
+ XTABLES_ADDONS_SITE = https://inai.de/files/xtables-addons
+ XTABLES_ADDONS_DEPENDENCIES = iptables linux host-pkgconf
+ XTABLES_ADDONS_LICENSE = GPL-2.0+
+@@ -34,6 +34,8 @@ XTABLES_ADDONS_POST_INSTALL_TARGET_HOOKS += XTABLES_ADDONS_REMOVE_GEOIP_HELPERS
+ 
+ define XTABLES_ADDONS_LINUX_CONFIG_FIXUPS
+ 	$(call KCONFIG_ENABLE_OPT,CONFIG_NETFILTER_ADVANCED)
++	# The ipp2p extension needs TEXTSEARCH_BM, selected by the string match.
++	$(call KCONFIG_ENABLE_OPT,CONFIG_NETFILTER_XT_MATCH_STRING)
+ 	$(call KCONFIG_ENABLE_OPT,CONFIG_NF_CONNTRACK)
+ 	$(call KCONFIG_ENABLE_OPT,CONFIG_NF_CONNTRACK_MARK)
+ 	$(call KCONFIG_ENABLE_OPT,CONFIG_NF_NAT)
 -- 
 2.47.3
 
