@@ -2,72 +2,72 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD183606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 00:05:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE52606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 00:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=I5c9JxcI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=QTcW5hTB
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ecWVT7fN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=laZR28UI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 944F060BB1;
-	Thu, 24 Dec 2026 00:05:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BB53360B1A;
+	Thu, 24 Dec 2026 00:05:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5z1dSBCR5LC1; Thu, 24 Dec 2026 00:05:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 956A060BE6
+ id YCOsO-EZITZy; Thu, 24 Dec 2026 00:05:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org DE73560B59
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798070741;
-	b=fqb08z0HBnLphxgZZv79Gnc7ETbY69l1fyROXf69eAAbvsOurWlDE8r5esiSTCr1usha
-	 DuPs9+9cWZPJK6Y++gr129RjsLHLs4Zq7E2oa9qaNe0NYC9aoV4vUTRuJCRZAoPL2FNiE
-	 g/OkQGWX5AsRJGkIXRoa7H6NDKac1reSSSh+ZB9abrxUokjVQnqPBzj/vn+ldehmUFuLp
-	 uv9QsNftr21xA7dFAhqjOh6Ymogm7bSzB124u3sTN5ajLhMU3KDtRL72a2J+SFcte6qRZ
-	 1DicLEE1fHbHXYSgugBrB5EOEkKv2XHYCB4QoEAeTT1aJ3PMfiySJpP9wcn43BXeQow==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798070754;
+	b=llgNxqZMZJhT1pU6nuyiCpZEwxS4RrbQitfWJ2Ir6+m8DwesSCrUFtYfMgU+KbsdB+cN
+	 TOGlBcgjXrWOkGQ6npLGhYhU5gQk9durGxtZhl32f4WP1qzr4GTtSQFB1eEHCsksBjpMS
+	 al1MrCiZ7jmXq7HkpCT0QhT21o6VaguQ0SZIlPnrNh6HbXokl4D9j13e1TWuziKUroRux
+	 cdnHqsTqxZOLt3wWkOoJRluFm+dKXVSz86DDbefPoPLrDACNqAyAhSA5SNlkPS8jNaJSm
+	 AwBpLkniz5AMCI5z7JCUEWj4TPGFR7EdIQDkCGXnbtoQQke4LdhDdVD9G6WgfrTcIVA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798070741;
+	c=relaxed/relaxed; t=1798070754;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=F+ufQgZacQzo6bCWILJuVE4IYW3+50tL4UI7ZKxCy5Y=;
-	b=JYtjsDZx1Z3k8ZK6q8qQdMI3YuD0XgdWe18qQk2TDsbDgfbdr7qMObcqmtm63X9tXvFt
-	 3G/up+xTv5lKI3urTbwXZ5XjhUEEs2IJvHECRqQ7WFp6H3PvjecRu2QWicZvv/VtEVLvL
-	 44O80BG/u1E20nmE+2/Y+CLAFXnQ/D/tHfySqvdoCDHKashp1eLEmd8qevA9WRSlEXiBq
-	 MzXtidMa5RIEYfSTx53ddavQBIeaIJg6YCDbxk6L1Q/xi2+DlKW88+VDqXE3x63ygEqiR
-	 ElJydQt2hxAL2AomXAVGSXiMlYRi+ImMllNRa3fVjXTOfolwx9RI6sNLH/brvCRHPeg==
+	bh=XdW2y1n/LvfjgZ3j9DMQkfbZvalyOBVW6e5up5fGf2Q=;
+	b=Zhalk1fI0Tx1oFAEkjxjX0XdYVx8CuCkyciVbUpVArhSicHMVH4WxM90AOCJVpHQZhb9
+	 8vLTwc9EdOHK8XOdMeu+IRyt9gPRH2zXXBbENo+bjZ5yS+iJsUnrmQ8xqs2m929D0jopA
+	 ZrTkbNAaX8jHrAIImHBK7AepudmqNDvl/17EBCxcmHwErv+PjXoZud/eZ0JKcxwH0/wlk
+	 Zw471e9DysbWxenuiAdfw68dH+/kWyVrtu6TH8fRzkHgDcJ9Vw+y9p4eHhEwDRQjo/JZV
+	 vNWfHNcCtWUe97bRgjtB4LXy5mfLaFx/zBQOJ/G3YQBb5fM97WVs/5bPKtKnY9pvmYg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798070741;
-	bh=F+ufQgZacQzo6bCWILJuVE4IYW3+50tL4UI7ZKxCy5Y=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1798070753;
+	bh=XdW2y1n/LvfjgZ3j9DMQkfbZvalyOBVW6e5up5fGf2Q=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=I5c9JxcIkgkBTwNxWcLFgl5IIwNrmwbdUB8yYJkDga5znyb1oMVqdwaeEKCwu5QpO
-	 UBz+HOWVupAfo/XmGNi6l6OP+uFAl1C5NVqJriMmP/fQ7t/WH9eUgdsZO/4+zhIk2N
-	 267IP8VRWTgyXvTiM09mkqzoSb21V3m605OWtU4XvlQYucBbliqj6lOBFXyvxmlqOH
-	 EPgNuVhdsEZ9/9QGeUjfhqwKNksl4KSMpNmQrh532jde+rQ0wtAQNFKgAdO+sHwzAt
-	 UYE4e8YdjJe9IaSRZ2VSIroIA01cADPeArYxw5JNOjJGQakjLgplHxwtbU++Z/SfWI
-	 mR9kzpk+S1KsA==
+	b=ecWVT7fN//VGVa1DX7SDTklBhTkBrKFbVaYv37n43eRBAyIKwGwO3BP3Re2/Yi3KH
+	 APjDIN36kxxKe/l4/k2fkF8cOOM8wbSKyS9G8FHNC6jLu563F4TyKc5RLY9E35M/kw
+	 q2xQVJWx73XjeQnjB0Rat76UDdhtCNC1r88udhqaZV87d8pKLDG7LXDi7MYXN5Ovjm
+	 qkWOzq+TrjLdF3LRs55FG1aaco8QEYLzIlPCiBrnSgTkOU6BCMMQZysc+Jy5WFLZPs
+	 p4Gq2zrYV/lMiYNAYeAyMCUWuwbqaSB9Feo1au9LhO4BLFMKRhEw2c2lBbuOEg9cpN
+	 6Lqb0/apsFLxA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 956A060BE6;
-	Thu, 24 Dec 2026 00:05:41 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DE73560B59;
+	Thu, 24 Dec 2026 00:05:53 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 75F981A6
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:37 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 0C9A91A6
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 6736F81004
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:37 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id F285481006
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lSoQzVOtYn60 for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 00:05:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3438081005
+ id T7GxA3MdzJ2z for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 00:05:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org EECE781005
 Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.102
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.102;
@@ -77,36 +77,34 @@ Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=QTcW5hTB
+ header.a=rsa-sha256 header.s=a1 header.b=laZR28UI
 Received: from smtpcmd02102.aruba.it (smtpcmd02102.aruba.it [62.149.158.102])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 3438081005
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:35 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id EECE781005
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:51 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gWKoxqBHnkTaPgWKsxQvEs; Thu, 24 Dec 2026 01:05:34 +0100
+ id gWL9xqBNJkTaPgWL9xQvGJ; Thu, 24 Dec 2026 01:05:51 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798070734; bh=WFumepKX8+RpJ0wkwEzmNf9rh+XCaAOxhrPNseOtUF8=;
+ t=1798070751; bh=v5VEnK4V2QSqVEcTFrg1jugUP/4KWWZqMvcOmTDsG18=;
  h=From:To:Subject:Date:MIME-Version;
- b=QTcW5hTBeC+ZtD3edxgpq6vSjcaoJTgmOZN8aDwPMNHltrC+pUKHlOJpzq0ofQig4
- 9lqkX5DpJUHLvWhGNxG+iukb6rJCJtshmtoURiTvK0OA1W7EcqjtJ67fQywTmoGOma
- fsYALGYMi88PNiA8YT6ObASq2M2T+/hej2GVk849cLhh2tLwReXZrIv9uuvRioVBwT
- iI94phFsaor8o5zV5KyX/bwOntU+TkQeqmrtoxfNlEPqZxbjb/5sFxi6gDMY8VbuEb
- JC1r113xe6V87WbVhigSCFMxc6Um347fq/FMUNTuO8IzGYBq88a+TqpSF/hOE+W1FS
- TTqmFBVQ7D4xQ==
+ b=laZR28UINCCo6djokU+c9F0FkJT4dNnl84/g4VT7eLeaFsD1T0cbboXPhwX9oQSCe
+ WbeZ4zqvNNDo21vXkb0hZskhUdynHg2huQBE4GZSuKBdsRBOcZBl4xG4Jml52LW+YC
+ CF8YE0r0Qqymazmbow/iPdHxsENbTdmupmXrxQNR1lgaJ+6zTA6ozHVvsyxGI+ShUX
+ zSM59dRP0IeKYThjLNWto33XweFBMmZc+LGVBbKw5eQwsNTC4EUXYprOJGdS9lWR7V
+ OCF3rzPOCFLAbLMWdqS4uBxKF+1g+W6QOGeAV7BlYTV2uEu2Fqr8rDAwdFqISo4U30
+ 0I1EqWMFZ9foA==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Julien Olivain <ju.o@free.fr>
-Date: Thu, 24 Dec 2026 01:05:21 +0100
-Message-ID: <2b7b2a78a5cc8e86baf68780d1b430ade07667f0.1798070684.git.giulio.benetti@benettiengineering.com>
+Date: Thu, 24 Dec 2026 01:05:41 +0100
+Message-ID: <4a10bb8555583d5b077fdf4aac97cbe2d58fcef3.1798070684.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <f5362e8da78003abbb8f03bd3c475f4ff821194a.1798070684.git.giulio.benetti@benettiengineering.com>
 References: <f5362e8da78003abbb8f03bd3c475f4ff821194a.1798070684.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfDoetBzh2Ek0bM9qXu5NZ6tdbvRU9h8sdDvxeEUTFuFeEfKs+wJlkkxGfGcsLDX8uH9l9r7ervuhJM6IxKCFDPyUnAmZ0JXZ4ZWcTVwbB2qRx5Z24vw1
- inkP17u84DW+QhSGc/2TrKIdrdsvZrx0EiLXitppZv60JHyTVOh2wIsbFRA5vcrpBObf8MiLFrmIqVFKvp/mVOAyf42VUVHNrnF6qMmOQp+NcsvShKmjXNxB
- ceYJfyM958xsqjhStFJQvg==
-Subject: [Buildroot] [PATCH 04/10] package/kexec: fix build on 32-bit RISC-V
+X-CMAE-Envelope: MS4xfPQvLf7UDEog9IQI4Ds2RqFgmoebr7k/bcXugsxfWlS3gdDgpy0v8WEYQP3Z6XMCteREjbrGKsbdRus07+MRBNWtloTF2n3hFAJXGsFJnjVnDhS/8168
+ 947A4yyfV2H4twgqMLebMzpSvLHLxdJG0fxul9dO8K+gnyepQ7yt+XAYMcey32L2Q2PMlJqyzRB9qcXI/2AN28Qg3thztmiANaWFhtX3IE0yscMpn9wopHdy
+Subject: [Buildroot] [PATCH 06/10] package/speex: disable ARM assembly at -O0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,64 +117,43 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use uint64_t for the addresses passed to parse_iomem_single(). On RV32
-unsigned long is too small to hold its results and GCC rejects the
-incompatible pointers.
+Both ARM4 and ARM5E use the inline assembly in ltp_arm4.h for
+inner_prod(). GCC 15 runs out of registers when compiling it for Thumb-2
+without optimization.
 
-The upstream crash dump rework removed these calls. Apply a smaller fix
-to the version in Buildroot.
+Use the generic implementation when BR2_OPTIMIZE_0 is selected.
 
 Fixes:
-https://autobuild.buildroot.org/results/ab2561765bdaa41ebb63ae9bf0caf09b8d4486f8
+https://autobuild.buildroot.org/results/6b2dd4320045cc3225c86cafb96ef50c4a25a3c4
 
-Fixes: 7762233ce28c ("package/kexec: enable on risc-v")
+Fixes: 41f6b79ff746 ("added more debugging options for packages")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...scv-use-uint64_t-for-iomem-addresses.patch | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 package/kexec/0003-riscv-use-uint64_t-for-iomem-addresses.patch
+ package/speex/Config.in | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/package/kexec/0003-riscv-use-uint64_t-for-iomem-addresses.patch b/package/kexec/0003-riscv-use-uint64_t-for-iomem-addresses.patch
-new file mode 100644
-index 0000000000..d6774c24db
---- /dev/null
-+++ b/package/kexec/0003-riscv-use-uint64_t-for-iomem-addresses.patch
-@@ -0,0 +1,27 @@
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Subject: [PATCH] riscv: use uint64_t for iomem addresses
-+
-+parse_iomem_single() writes uint64_t values. On RV32, unsigned long
-+is only 32 bits, so passing its address causes a compiler error and
-+would let the function write past the end of the variable.
-+
-+Upstream replaced these calls when reworking crash memory ranges.
-+Keep the change local to the two variables for this release.
-+
-+Upstream: N/A, fixed differently by https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=bbcce8a3d4efc0818fe5b8b8753ae8b28309f466
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+diff --git a/kexec/arch/riscv/crashdump-riscv.c b/kexec/arch/riscv/crashdump-riscv.c
-+--- a/kexec/arch/riscv/crashdump-riscv.c
-++++ b/kexec/arch/riscv/crashdump-riscv.c
-+@@ -38,8 +38,8 @@
-+ {
-+ 	struct memory_range crashkern_range = {0};
-+ 	struct memory_range *ranges = NULL;
-+-	unsigned long start = 0;
-+-	unsigned long end = 0;
-++	uint64_t start = 0;
-++	uint64_t end = 0;
-+ 	unsigned long buf_size = 0;
-+ 	unsigned long elfcorehdr_addr = 0;
-+ 	void* buf = NULL;
+diff --git a/package/speex/Config.in b/package/speex/Config.in
+index 134e6e4b35..ff652b798e 100644
+--- a/package/speex/Config.in
++++ b/package/speex/Config.in
+@@ -8,7 +8,9 @@ config BR2_PACKAGE_SPEEX
+ 
+ 	  http://www.speex.org/
+ 
+-if BR2_PACKAGE_SPEEX
++# Both ARM implementations use inner_prod() from ltp_arm4.h, which
++# runs out of registers without optimization.
++if BR2_PACKAGE_SPEEX && !BR2_OPTIMIZE_0
+ 
+ config BR2_PACKAGE_SPEEX_ARM4
+ 	bool
 -- 
 2.47.3
 
