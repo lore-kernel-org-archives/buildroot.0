@@ -2,111 +2,112 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A40B606A320
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 08:06:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5CD606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 08:06:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PaQEeM05;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=BMjDPr+g
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VwW2F0FG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=hrsYaCur
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 47BB540D38;
-	Thu, 24 Dec 2026 08:06:40 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 349A040D2C;
+	Thu, 24 Dec 2026 08:06:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JQcf-c8IOQvT; Thu, 24 Dec 2026 08:06:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4BF2740D2C
+ id a3khVU87TYut; Thu, 24 Dec 2026 08:06:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1DD4640D41
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798099599;
-	b=oN+uqJMmrfJv+kaUGOBOrsPUX7iT+cAsnHICe5T63stX5nTOjkS5oTemzObLcsB+dnDg
-	 QzusHf5ARSr80x5jqyiKHev8fRIf+hkTYF7BxdbId8EcQSEPvPxWcANhBCRS1F4SpenJ8
-	 RI/9ySTsirU6QOK19D7Hg83UXP/X3Wv098deNIIrgNEsdemWS81gR91i/DifpOLGPNFsi
-	 WtqVCBKSNP8agcDJkN01xjLl3gk4LaPzwNAbDAldQYN/RVr76dJPmlX57ZLdJdZ3d1IfC
-	 GEpjbQOA/5N9mdsippCsJvu78820gpkOJQWMvxhfofztGY8/1ye70cyGvmc1FHG7lZA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798099601;
+	b=L1DDWbRcjNlhnMiNiG+ekkpOXfkHer9CvvUhdjnZMinKfBXdSfEhRqSVG1ZkBdR1CEqI
+	 FQTuFCXbEEZk389K16NgBr9MKqgvh8zm+fINsTVEez1VuY11zJJZ4s4Gp0M52tih2rlw0
+	 R1scGWs0Brkn2T7CpbZnWsbHTBMQScex/H2MMJM6RgDp7J8iN2aABTb3kcMSDKIrpuajM
+	 LYZy6FG/7dY9hZdqXZJgS/peSvYwyshkTuT1+17or36YzcpHH90ShMAXaqDGajFq7QxFK
+	 YdHXKD8ryilYkGihW0b9nQJoZJE0VdMNc5kf3pMuzWl1yEzaf8wBDbon8el2tbOsQfg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798099599;
+	c=relaxed/relaxed; t=1798099601;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=dBmXiQVDWQwmTfKhRIi5ih5TMYw7JwjdyEZGRFbne3w=;
-	b=aNIC+KdHLPBXMI9jHI9jYp0IHirgMRgBRXih0zACFbIVgfx6gg7krj4w/sy8t9/hg7Iw
-	 pTcV+zCQnr8X8Ogk4LdNswAPdtHEFAcwkTlUwwe3faQTOMHs4yzSUma98P4zjl+OdxlDG
-	 xZf2k8+FFn9Epnc+bexJjma9DnT4idybJeJLmdlb7D5wk/7kZcBceTBf2Osms23zx6yc6
-	 8h6UvKV+yCfoMcHlZEjlJl9VxlzlBeLBsZQMF0khn05FaSfjXtOFU99QxK+inM/JBM2I+
-	 2JfodmsBthKdoJFryUPow83ghjDX+l0TwENxIVFMO17XzaCeWqLZVGxjtVJTkOTv2wQ==
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=Vt0nvayIoc8tyzLBB9LhwuocrXezIdTdsVuedEg++cw=;
+	b=CjnBXKWFnIMiHomqM2R7DIfHZLatJ+mVF+HyQpGcmhAn1u/6jSqpgAyr5Qblo3LcRNDJ
+	 PANQxkZ9GoYyo/s1l8yPTFVhchvvtdab1CFtZ61sS2dj0285AtcIrIKGXcOU/v+C6RnpM
+	 3Qqx68OHLgm0cazue9LECTfkUcUucuTcVFdmNF0C2IokmZe63jm5PCc7NTrn3U4OJYBfM
+	 YM7Fk7Ty9JSLtKzcUDJyWt6kDsjDHEF4aNcnQ2p9XUOd0R5o97kaviU9MNyPouWjYAA4W
+	 ItLDF93d5bechN18aBKnXq6pNLmh4KwBnrMfXofAXPhvI7qZ1tH9b4m4xU5K8mQqHMQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=BMjDPr+g;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798099599;
-	bh=dBmXiQVDWQwmTfKhRIi5ih5TMYw7JwjdyEZGRFbne3w=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=PaQEeM05bNbXRWxDmeaj+Qo6WxI9Z4lGLSVia9SJsdKSwNI/cYISGVojVChkPVQmu
-	 3swbi+AnC2LUCx6Gj7QbtSMI7LOhns48Ooj15e1ufqbibAi74dFSboW4o11rHO0f2a
-	 S4DQ5jvRtpgA7xQuO4ae2n4b2nBfHYxOZHRzCvlJp/Uny24npT/pBXev+fGPgIDVFy
-	 bryHXLWtvwHuRKkPkklowcRZJrT/k7jmPd+1ykr1LhCZUBw+cCal9HtbCdtKQrEgjI
-	 IvK26tuI4V7WWM8s1BJgqCGRCZ/WtgrloBBO20b2QYIvWVwDCROBwfE57NC9xUu64e
-	 jOzdhI2j6uanA==
+	s=default; t=1798099601;
+	bh=Vt0nvayIoc8tyzLBB9LhwuocrXezIdTdsVuedEg++cw=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=VwW2F0FG5PRQsf+TxGpd3c+R1udJ71vyAIHP7RuIOXHYXWPoXWQ/r2WgIcVPp8IOV
+	 twKPhba8fm67mCPgRjgiyDoD3otonO5RO19OPCWYMZF7j3bWJVt/6nZXJq8ffln9WX
+	 YA4bgoD4TQrRZBvvuhfrgUyK/CjHNyGQWr7q5UGbQ4r3toWvLjRSHxjUjDq1+OyzkZ
+	 Uuo9GliWjWhEiv3LApQqVDxQmrwBWdAhsl53wxM1xNtaBWu18gPlQcZYp4zh5R1vrS
+	 iQFVAxIxoFKDTel8B4Qjs17ZliBiu+QWYhLXwgrdC4GHFGHlhluvOlRzN07M/RVHrO
+	 sXodd5Ky7GOYg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4BF2740D2C;
-	Thu, 24 Dec 2026 08:06:39 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 2242CD35
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1DD4640D41;
+	Thu, 24 Dec 2026 08:06:41 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 86CDB3A4
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 1018940CE2
+ by smtp2.osuosl.org (Postfix) with ESMTP id 69D23401F3
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id m_ZkaE2Gnts1 for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 08:06:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B9DEE40CE1
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oapBTvpwGMBF for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 08:06:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 44E024008F
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.156.117
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.117;
  helo=smtpcmd11117.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=BMjDPr+g
+ header.s=a1 header.b=hrsYaCur
 Received: from smtpcmd11117.aruba.it (smtpcmd11117.aruba.it [62.149.156.117])
- by smtp4.osuosl.org (Postfix) with ESMTPS id B9DEE40CE1
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:32 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 44E024008F
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 08:06:33 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gdqIxFYmT6VShgdqIxmZ8q; Thu, 24 Dec 2026 09:06:30 +0100
+ id gdqIxFYmT6VShgdqJxmZ8v; Thu, 24 Dec 2026 09:06:31 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798099590; bh=VSXLPEClkv1+JFU/9PUyz+DYyppbVwJClh45RLnuwoQ=;
+ t=1798099591; bh=mho+u4li/epFqoj2hgTIDgEtYhWtMj2/WOh8vyrC6l8=;
  h=From:To:Subject:Date:MIME-Version;
- b=BMjDPr+g8f81Ou1aOEQGkv/JykB4cU0HRk5Jfave/AT23RUroxMlLelSGgXjVaAo3
- ZPmh7VqWxRhYv6VmP9jqB77kUHI8la2fgHXyIDR/gpL9b9zLyHZC22ZbdxdBFGqmRr
- C/khlUAwkNcd/nWRnDmHOlx2fBvIzO27ilqJwoR4RgvvVSB9uT91yBcEQ4BaP7GNjC
- tFoDW/aN8LXfvdZ/Qljd5EDQdT1QE92awXyeWNRWSGLbHLWH4pfkYaAddIwehXt44q
- YzU1rDXppUnKlzhuQj1CKJCh+87B6Xajyn0vdYa1MDxLR4BiSaCX49Jto+8oRmCIX3
- UZMoplGG4I4cQ==
+ b=hrsYaCuror4BqdliQPVupSoXnPgH6lP3IA6roWUWfxZedQWW8q5FfT8lptLiI1uUu
+ W+4La067l1N+8ohpmXOPSyH/CClJn8eWWRZP2Xxt/L8ciFVxowaHBDTv6ysx6BUP8n
+ bWZJpttmXn995ryeb3IYbeKTzrISTr5N1bvdtRl5I+Ir/YhhNdbPq3O08zqzwD+ZRA
+ K8rEOOKpjNkhXkl3BVv5Y0ussmggS0/PMQpkxftMfVzlPnrximVWSvejBP3hihrMpF
+ Ql+aqls67kziWbA+ydv+9md20J17akYsdc6PzhEQCqUEmsfPaDo8l/jTFY2uV1Gdag
+ 5R0xidrIrKozw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Thu, 24 Dec 2026 09:06:25 +0100
-Message-ID: <20261224080630.1883925-1-giulio.benetti@benettiengineering.com>
+Date: Thu, 24 Dec 2026 09:06:26 +0100
+Message-ID: <20261224080630.1883925-2-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261224080630.1883925-1-giulio.benetti@benettiengineering.com>
+References: <20261224080630.1883925-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfIztS3LJhz28fSPwP8bIasQUtWIS1JjpChgFAHoBTBtgmItij7AXUXnEi9+XFfHLFgF50w+pvC25am2Wf4ABhWTWGDUXqJYrL0nIDSk+19z4r1wYDLUl
- +h7cCtTYvVlhaeH9updPLLAS4teEQarTppHalj4DkEnaup3NofIg0PG8iLPsb+sIVXmu/3DoGwXQ2JdNo8M6MANysIdBOxvvBKvyxwA6t2OxjgwD3qZpVeen
- +UqjWVv2lmkbsSyaj3zXcsc7tNyyeF0PX1dkp0nBXKQ=
-Subject: [Buildroot] [PATCH 0/3] Disable the open source Mali drivers when
- using the Arm ones
+X-CMAE-Envelope: MS4xfK/DxJ60DZ2OzYBHClSxt3IUd+T6HBJKQ9y2r9o7VUWoW1zy0fBLzkGP9ALTZqeDjKYm3kshH76p+Hg5ozp3cm1V61XsfhrNhZYFkWFVdtIdY/x1JkeP
+ Y9sjkVdAHUU/FlXJkNFA6LcLzCwSdQQIA21jtUy0alPGVMrMi2hHLCr9JNMuBTT3uT1v/v99EcQmk2ODjmGOHhw+UGPj/KeUu5irTELD5IuLhyrwLVNaShxH
+ 7k3mMitORyfrI0YRnp0ViSmY5oeR+AQulcHYISeK74Q=
+Subject: [Buildroot] [PATCH 1/3] package/mali-driver: disable panfrost in
+ the kernel
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,40 +120,43 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The open source and the Arm kernel drivers support the same Mali GPUs, and
-only one of them can get the GPU. mali-driver and sunxi-mali-utgard-driver
-leave panfrost and lima enabled in the kernel, so the proprietary
-libraries may not work, depending on the kernel configuration. Disable
-them from the packages, and drop the kernel configuration fragment that
-two Olimex defconfigs use for that.
+The panfrost driver of the mainline kernel supports the same Midgard and
+Bifrost GPUs as mali-driver, and both match the same device tree
+compatible strings, such as "arm,mali-bifrost". The arm64 defconfig and
+the arm multi_v7_defconfig enable panfrost as a module, so either driver
+can be probed first. If it is panfrost, the GPU is no longer available
+to mali_kbase and the proprietary libraries can't work.
 
-The new Mali driver packages of this pending series already do the same,
-and patch 1 also applies on top of it:
-https://patchwork.buildroot.org/project/buildroot/list/?series=2759
+So disable CONFIG_DRM_PANFROST in the kernel configuration.
 
-Patch 2 has no Fixes tag, as the package is older than the lima driver.
-Patch 3 needs patch 2.
+Fixes: f3ecd9ea4a40 ("package/mali-driver: new package")
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+ package/mali-driver/mali-driver.mk | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Giulio Benetti (3):
-  package/mali-driver: disable panfrost in the kernel
-  package/sunxi-mali-utgard-driver: disable lima in the kernel
-  configs/olimex_a20_olinuxino_lime{,2}: drop the lima fragment
-
- board/olimex/a20_olinuxino/linux-disable-lima.fragment       | 2 --
- configs/olimex_a20_olinuxino_lime2_defconfig                 | 1 -
- configs/olimex_a20_olinuxino_lime_defconfig                  | 1 -
- package/mali-driver/mali-driver.mk                           | 5 +++++
- package/sunxi-mali-utgard-driver/sunxi-mali-utgard-driver.mk | 1 +
- 5 files changed, 6 insertions(+), 4 deletions(-)
- delete mode 100644 board/olimex/a20_olinuxino/linux-disable-lima.fragment
-
+diff --git a/package/mali-driver/mali-driver.mk b/package/mali-driver/mali-driver.mk
+index 9fde901bbd..2f85b35f66 100644
+--- a/package/mali-driver/mali-driver.mk
++++ b/package/mali-driver/mali-driver.mk
+@@ -11,5 +11,10 @@ MALI_DRIVER_LICENSE = GPL-2.0
+ MALI_DRIVER_LICENSE_FILES = LICENSE
+ MALI_DRIVER_MODULE_SUBDIRS = r8p0/drivers/gpu/arm/midgard
+ 
++# Panfrost drives the same GPUs
++define MALI_DRIVER_LINUX_CONFIG_FIXUPS
++	$(call KCONFIG_DISABLE_OPT,CONFIG_DRM_PANFROST)
++endef
++
+ $(eval $(kernel-module))
+ $(eval $(generic-package))
 -- 
 2.47.3
 
