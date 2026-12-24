@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6B8606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 10:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C8F606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 10:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=k52bugt4
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=CdN9a6SN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4C4E5811DD;
-	Thu, 24 Dec 2026 10:58:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D0EEA60B6D;
+	Thu, 24 Dec 2026 10:58:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6s12Y1jCZ1Or; Thu, 24 Dec 2026 10:58:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 53A5981182
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798109926;
-	b=X3CRVm0CgCQQugZHlGfBxNR7LLWzB7qeT46S99WgJOsTQzB82B7YIaLvWngTk4OlCb1e
-	 D7QGP2Q5N8hr496al1rr/COTK5k4JvUsK+bBjq0QCsfXQqZ0rJtHaxLZZw4L2Jk8sR+Fh
-	 sQUcop0K+ivMx/wotlxNIlZ/uVDJEPJ/02fuIb5nubE5B6Ur0Kvh5iVxf+SCKPGVVN5cU
-	 tuxBaqKGTzy6BQ+v0PeBhSFWv2c1gRDGvyTJTEoxEN5JTY30NFYqxiFR2GL0pnAIregaQ
-	 9egt60OCKKpO7+vH59DQkZRjeSd8NHnHPjA6RWaQrk+C6xHf73NbWl4RjBEHPEnGNTg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UvJxgKHsB4N2; Thu, 24 Dec 2026 10:58:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org F1FEB60BBC
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798109929;
+	b=jrjfLGgCYTXZ6myLqTphkB9p5Wm+hJd/gNqnQ1orl8DUgyQ5orGlUYIfiQk+2dn5RFBW
+	 1ahJ4gPE/2vFYFJ2hgYLLiWEseUj3JTm+8UGcC5y29+hz2owaUYUyQ5+kzjKbX9wQr3cv
+	 /4AKtKRCvU2bNNxJhPiddTebS8v+Ecb45gnRltcSGzP+gi6o4iXkEDnW9t2gcZe53RkqE
+	 UBuiXhQnHWmTOmA7l1gvD2H3a9HEQN3bMbyVWXrULSpWduOhR2NgAz3g38VYX2V97zrCs
+	 9U+1y8cV6NdSdnhur7EytP5KqWh6tBjojEvsFBjGRhmlCfs3HDWzhns71JHXkCJkYyA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109926;
+	c=relaxed/relaxed; t=1798109929;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=07q7hIQLVdc3DC1PI87TrlS8niwrHktzZU8L2+O2+Pg=;
-	b=p3SxWCFqYXYZpCDrU1+SMwj2SvSy1y+lOP1POlRPZ+PSjRZqf113VKXBdUynZpScU9es
-	 WARSlpPLi4Iyf/C0EOLmm+yFAHQDS27TaxtnExyA60kOBB3y/R/yvKSQ23C8umif3dPmT
-	 JCLuot3SvlRblVMKWbLJ4vq9sH3OqqmSPZnB9Cq9pB04GWeBpdFFUfxB3VtVNrMv4UiYM
-	 4PD2+BLGTfSOtRVtmp7IN2SsUERIs102Vc0HWg2o7eRUNnlDAQ9kWW2tW1dkWQ+QgkuP8
-	 gqBvlLmKbUEEd3GlXr5r4NgS9CX3M8jrADlk06QZsl5fESm2RhrJVMuHT9Px9OopwpQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=nSAoFKRCfRv2Bgr/uypZfPavzesNS3MeYQR4T1t/9D4=;
+	b=J2vQ2XzNcR0OcJl3MRbuiy561esgZdrKFI1DvOvBqmGTQLdjSsTD4qgEHPwQ4FvYRl0j
+	 1YufJh0FAf60CTnXrBtvP0B8xrym2/zFlmoqz2SjniLAC2OsfTwk5j0mmUzkjuwEnOSjQ
+	 eb4Fc+b0xs0YBgph3cVkDAqxx4Yw7LN9h1ECZwyiUzQOcAhqGq3/q7r3Z9rCN+Ap5YNr9
+	 PIKOrO1a2GHnBqE3LiT6TK64S74TlXKRMPaAHLEHXm5Y8rpVi/WLmHupFHVOFmTFxRQpe
+	 W5RePXasg7JEHZ9tr9kElvulvqVTtL075QMVW3doiuF1s6hPo6OzuqczACLL9LaU5bQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798109926;
-	bh=07q7hIQLVdc3DC1PI87TrlS8niwrHktzZU8L2+O2+Pg=;
+	s=default; t=1798109929;
+	bh=nSAoFKRCfRv2Bgr/uypZfPavzesNS3MeYQR4T1t/9D4=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=k52bugt4GiYgOCHCHJv+wX+2ncM84lmwUBcGUD02QcQIoarEbLKgXGoxk9AoMda/Q
-	 G3MK+4z8mmBBUtBza2YedpegcGPxZoFzUWFsHGs1I+ox3lY1LEtL3HmC2+g+9Idbd+
-	 bSFUevs4Iz3zcV2p+JgctfJNMR9BSq4W5DG7Y5fhVFocjVe+tkByCdFz95bKsc01F8
-	 vrFfyGxRvAfaRrHocwh0tdEK6lPQQRpNiDyR/1E6wzvy5SuQO68GEMf36j/4kAKwIJ
-	 WKOo2vChGj/q2jBKM4fwA7pt5vXq9k8/CxhfmQiQ5ePUqmcawh+RusI4Nh4c98aro9
-	 VBGydHEOBjviQ==
+	b=CdN9a6SNbBOhoTsd9df32oi8KzLrq6IlUxCLwpQ8lR8iqzYzAaK/KE36WcnTI9rDO
+	 Hv8ZFWVIYAyf7ENknTtblII8V1O6erZ0jnhN2Nv8zyDFkpVCvuscIW7Bfn+UAWGP2Y
+	 RafX/t+vpQhY/SPEvoEHJDGVSPuUYaRpIYN6pcyEl457OZ1LCV5rxc1KUHiPNr+G7J
+	 x58+ciEy25OF33Rl+tyqWTls98bxrb7sBe0aPdQu50i7BP056L1LnjatIfcePl62Ez
+	 QkhqZzrB7brhHEf1+obg1E3cNUt6TsWxNzutiMhZ5iX9FdPnhiRycmBn7DEdYSpqse
+	 esbVRqUWO6/ew==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 53A5981182;
-	Thu, 24 Dec 2026 10:58:46 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id C60ABD3
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id F1FEB60BBC;
+	Thu, 24 Dec 2026 10:58:48 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 875FBD3
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AC3C18115D
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:43 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 7769F405B8
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aPXOrjICkM6B for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 10:58:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 9B557810ED
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ChXotH7JGrQW for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 10:58:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 4CEC74008B
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com;
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com
- [IPv6:2a00:1450:4864:20::331])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9B557810ED
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:42 +0000 (UTC)
-Received: by mail-wm1-x331.google.com with SMTP id
- 5b1f17b1804b1-4bd46dde6e3so16474165e9.3
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 02:58:42 -0800 (PST)
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 4CEC74008B
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:45 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4f1416dd8a2so889835f8f.3
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 02:58:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798109920; x=1798714720;
+ d=1e100.net; s=20260707; t=1798109923; x=1798714723;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=X3BFRt2qtofkOvyWnixDo0KKNfRHFokKpaalmlopnYI=;
- b=tukUyau+nMJMWSBFP5bsGOj+9UOI7olNZqqKoLDS6FSimRwBPvyGqbNl8XSBCqCwJ0
- p6i9xFlTW5U2qcqvEb8WSiziBgAocr86Ykh/95CjzxVxUHfLJ+0QmKuNRoY9N4LRsnPh
- SKkzUCQBPMtRNpK5Ybm+53i/Pk8pC8NlCp2F7gwmkSGTivUng5MrkPiPcOo/CcwRqVMM
- eTxZ2DrAnRHMvCkI/ZdVWrBZb6bmpktQop+aNZqcPK0wmT6fIudsHP01DU9HoG2CXcr2
- nVI7Y2bq1OlVx4E7QCOckwatsO6Z8lXffoje5wHuPiw/NcG3iGRnrycFOrMxehzW/vzw
- h+Kw==
-X-Gm-Message-State: AB4q+uFftA/HAX1tEP0SnJ1kqhSTduceXNZm4SmBfhm+BccWQBBnBXpp
- mjqhnXIx+zA8MU2wzEph8uZvmzQ1Yznq1VrA6BQ8Jf8zp7e18D+lWQ2yKtz/62Qkn9zefjV+QKb
- NqwEgmYk=
-X-Gm-Gg: AZFdTZfwG8YQFJaESSBEb6+YhqMEraR2AohUcRMFxGHxe6bwb8vCNdSBauO7RFwEs6b
- IhlIKFtsuT5mLcU9KV84+UQ2XJ6T85OktiXArUSidlE5aZ2Px71Ky/E3XbzaaQf/3xXPaFbM8Jm
- bePJVeIi6WkKGRnf/tx86+/Nbfm6fkvGKrt2Kkz4+Hg1KA9vyzc/1nsQ6tR57XhRyHMlCWSGl+o
- M0cr2UlrhMhSRNHHyFFRHUriTbYs7IrEcmJR6Gz/fdycJTGyj7Zq/QMaz5DdyONPCeMvsgaoVtQ
- 7QkXiLCRENC3hftCFKvWHr1BWCw+h1yr5aTDvkmbT8Ub+YANW5CHHyd2KLsPlvU5oepIUrKU6M5
- wQY9/gjz3CK5W+tl/2kCoa74jqKtV0L1zLkNe41bb1rdMl3gQ4R4WlLxZYk0cavcz6tMqNCLTXe
- ObILBmTs1yl/cd5Hb3wbg+/KWe2R0fmEyLPNJ/VCbbmAOOGwaD7afuQJpwBaT4FVu8IZtrf+NMH
- hRSyumOZgEYpaP/EvMU7Z7kbGfD/NnRIV/dyzXXia7ASWsQxY3WEjKaU9+mydv9iw52AzIULE1Q
- I8tDnOCULc8A7cx5K6r7R5KGzhkxQONJ08x68ZfnM6LP478WuVKE
-X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id
- 5b1f17b1804b1-4bdcf8ecfb2mr135564395e9.33.1798109920578; 
- Thu, 24 Dec 2026 02:58:40 -0800 (PST)
+ bh=wFXHBreSHN/R0TKALhzT0GX6aYUneNFCPp3TLkApqMo=;
+ b=Z8ykH+DLsqOj3RhbpZYV1zQjfNRHxt98QD28LhKIhGWEEvg9xZe6jTMonCiBGaYl9F
+ Ge3ngIk026o8Rm3Atl6G+Igma/edDWBcpd28Rr2aJE+xgnAEpAEU/RLrvMIA7kRuV1WD
+ KPQD2RLCTAMiry35u3jIamm0lxAcS9PvUD7/KnGjZrPbrL+x2OxhkeEKkeTvwLRISIdx
+ fz4Lt99i5plk9zX6OeCb7gt3oNVBQIKuADuQOwNUzS1zW68ySWD05kbqvICXW80s1hh9
+ HY+WQHUIx3erNF8l4OGs0YyqDClRPiXPIZoteISKwszzZkOGj8x0LxA8V0dIsLkQsI3Z
+ /HcA==
+X-Gm-Message-State: AB4q+uEUMRhrteDczlNPJzTg+2ox1F9n57+coKuFD76SPW5aaLyKR8TC
+ +wI1mzQ32iAXoY+zCuhTyeLknVm5lZ7n0+8pUA/PB6L/sRgo59fkBK91hwMt54/0aLt8q5RqEkS
+ B2VrhhZc=
+X-Gm-Gg: AZFdTZeCbajx4Pm8saKAF+9WnT5Bxvl8ryKfN3PE0A+6nc74oAOkOICpkmv+w2Yf1DQ
+ bhKEbCpHNUMDZv+nAMqkDq0Nm7bw+F14qqhhoA+IMKI9YJlFKFlH+6+Yzqub5vZN9su0FWD5fJl
+ BcSRFPYxvZiOxLSy2vtzvPlOPkfdI1Kp42bAXs0paSQNkbdD5zuGwFNSnPc10lif2EGe4F816E3
+ sSwlNjtll4ajfIK1bxSdMNjGJDXl8EU1dXTyyF3GVUiuDlnHOLqOjIZTyYg+5U4hpAvdqjlgBE3
+ VnNiu8Uy3Sqxq2h3c/mlrQ10K7NUJ9bwIUzwGc+lq6AgCxTwm+6oU6KAqfeN87Vwd1guVsYlgss
+ WuCjBOjKVP8gb5T+LtNLiyWgpjKk2d3Q03W/Vdf6H7ZCwYsud505pnk0wHf7H7RG6HK7PiiA+Er
+ 2lBrwI7eAiYqb3t1yWLzv6+7yyc4q0CvZATCglnSgzfzSerguw5hrI8enp9XF3aQ/6H/ALEzxNW
+ Q9diyFYAx44Wm9CPPgsuMNjiecLHzO+0DwAN7+U5oQbCJJ+/JhGDD7WsoQ9ocZyaPOv1q0X7If7
+ gmok+9rmstWmvn4G0bxhHZSi5zdxBwjBbxmNf5SIL5AR3wmhF4ay
+X-Received: by 2002:adf:e005:0:10b0:4f1:37a7:7d54 with SMTP id
+ ffacd0b85a97d-4f137a77e04mr9762319f8f.5.1798109923403; 
+ Thu, 24 Dec 2026 02:58:43 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f74adsm421595695e9.14.2026.12.24.02.58.40
+ ffacd0b85a97d-4ef1efc1999sm39216312f8f.53.2026.12.24.02.58.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 02:58:40 -0800 (PST)
+ Thu, 24 Dec 2026 02:58:43 -0800 (PST)
 To: buildroot@buildroot.org,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
+	Michael Nosthoff <buildroot@heine.tech>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Thu, 24 Dec 2026 11:58:37 +0100
-Message-ID: <20261224105839.688382-1-raphael.melotte@mind.be>
+Date: Thu, 24 Dec 2026 11:58:40 +0100
+Message-ID: <20261224105842.688751-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215121546.3033960-1-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261215155757.737658-1-buildroot@heine.tech>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/wilc-driver: bump to version
- 2026-12-15
+Subject: Re: [Buildroot] [PATCH 1/6] package/boost: drop Timer dependency on
+ Chrono
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -137,50 +137,36 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> Bump to version 2026-12-15 to fix build failure with Linux 7.1, 7.2 and
-> 7.3.
+> Since Boost 1.83.0 Timer dropped its dependency on Chrono.
+> See:
+> https://www.boost.org/releases/1.83.0/
 > 
-> Fixes:
-> https://autobuild.buildroot.org/results/3fa6f79b20053cb7a86094b819918ece9bd92a93
-> 
-> Assisted-by: Claude Fable 5.2
-> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
 
-Applied to 2026.11.x. Thanks
+Applied to 2025.02.x, 2026.11.x. Thanks
 
 > ---
->  package/wilc-driver/wilc-driver.hash | 2 +-
->  package/wilc-driver/wilc-driver.mk   | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
+>  package/boost/Config.in | 1 -
+>  1 file changed, 1 deletion(-)
 > 
-> diff --git a/package/wilc-driver/wilc-driver.hash b/package/wilc-driver/wilc-driver.hash
-> index ff2f282eec..089467ac11 100644
-> --- a/package/wilc-driver/wilc-driver.hash
-> +++ b/package/wilc-driver/wilc-driver.hash
-> @@ -1,3 +1,3 @@
->  # Locally calculated
-> -sha256  3baad326c84b212e7ee960e6afc3e0f4c2f4a770a35c0990f040bd9d845ace8a  wilc-driver-2fe5db970acc0c0df1cfd6a49087ee87dfdd01f8.tar.gz
-> +sha256  f88e57610ea98ccee651c0d19cf4e222b9bd00da8a8707067f1c727815d8526e  wilc-driver-100206bb76ad8e40f7c46d3ed6e11f5fe1c54cbf.tar.gz
->  sha256  f6b78c087c3ebdf0f3c13415070dd480a3f35d8fc76f3d02180a407c1c812f79  LICENSE
-> diff --git a/package/wilc-driver/wilc-driver.mk b/package/wilc-driver/wilc-driver.mk
-> index f33cd49f02..99eb01a924 100644
-> --- a/package/wilc-driver/wilc-driver.mk
-> +++ b/package/wilc-driver/wilc-driver.mk
-> @@ -4,7 +4,7 @@
->  #
->  ################################################################################
+> diff --git a/package/boost/Config.in b/package/boost/Config.in
+> index 55de357beb..e3ff965253 100644
+> --- a/package/boost/Config.in
+> +++ b/package/boost/Config.in
+> @@ -364,7 +364,6 @@ comment "boost-thread needs a toolchain not affected by GCC bug 64735"
 >  
-> -WILC_DRIVER_VERSION = 2fe5db970acc0c0df1cfd6a49087ee87dfdd01f8
-> +WILC_DRIVER_VERSION = 100206bb76ad8e40f7c46d3ed6e11f5fe1c54cbf
->  WILC_DRIVER_SITE = $(call github,benetti-engineering,wilc3000-external-module,$(WILC_DRIVER_VERSION))
+>  config BR2_PACKAGE_BOOST_TIMER
+>  	bool "boost-timer"
+> -	select BR2_PACKAGE_BOOST_CHRONO
+>  	help
+>  	  Event timer, progress timer, and progress display classes.
 >  
->  WILC_DRIVER_LICENSE = GPL-2.0
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
