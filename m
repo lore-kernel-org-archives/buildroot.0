@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140C2606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 18:01:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3AF606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 18:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZeGPyhse;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=V7uBemxK
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=aOKaGIa1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Jih9mQOC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E5C7E60907;
-	Thu, 24 Dec 2026 18:01:58 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3835460AA8;
+	Thu, 24 Dec 2026 18:02:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f1ay4giMs5dr; Thu, 24 Dec 2026 18:01:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 6AB6B606CE
+ id hiOolRQB6Hsc; Thu, 24 Dec 2026 18:01:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 35E6560A7C
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135316;
-	b=nmQrdEqsIAEq4jNyaVkZRtTd9r8qxA3FtPtV10Vb2VxpKBJWb9bKy+zSJORt0lh+HVnI
-	 L3bYkyj9Y6nRbeZMbrXlnng3xXZiuNErM5VuRhj6IthtN2XB0kqati6mj1W74gXucvNVI
-	 UctA1pQ2XUlQ1H4ATQvoGEfL6ko6D7mw4xgAO3m8X0CQsKD+mCq0oInMyAXsjQbttVS9q
-	 REknlWo1tie88GZWYyudV8brgj6gykGETROpC9N+bbnFiOovFLWZRWLa57SVtZf3uNrYd
-	 t+ZLFDRCzTupxDzNQsE+UfbuGPeyCoJuNwWSzLvI3XBTtnuY4hvTjy6Kpo5xCIJstzg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135319;
+	b=RXH54SdxV3ORZ4kUEdChEt7PaII8BJ6bR3tyluiDXb3GwW1DD3P0qVdls688nd5qpPVF
+	 rc+qrqRH5RtJ/sRlvhK8hXlNf+2UuwjHmkRjAnQx4Dv7Vcb8UZwHjPhsAgCgJNGXo2omz
+	 5VO6JV9Xc1CM5p+LdJyjN4hagVPq6VrrK7T9klNdPHXqF3pCNYp0lCKgTkVy+eW77/sY/
+	 zD3SIkIiw2ttNLEnyD54oftBqw+Sj1eMkPoOlhqWWZ26qAnyAayf3EMpkImBqDJ1mbcPU
+	 V3O1u0zZQqgfCh1AXUPRqmTb9jdu1MWNp515EZHBfXkLbp2qneHMf4slUvC6mW96J1Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798135316;
+	c=relaxed/relaxed; t=1798135319;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,81 +32,83 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=0Q2SR59vGfQpHYqdv3t+sb4K0n7PvhTFxSafTAXf2gY=;
-	b=h16eJ2Nh6BByVtOXI3Ze93orH5ssbBS+A+QGp2de8zHrW9ZAQ0ETz3gkmI/E+Vhg9dtP
-	 ynbpp0aSWF02JY5OoBXbUP9Zd77yZQLnv2812nYi+0CWj5qb8AtWOHp2bFZ4zNy+CxcCR
-	 bX1wFMdp8hlxTcQsj0RVY7TkQGb1fTETEqZDVgi0Oa1OiI7gGAdpW/XKpwfHG36bz2+Yi
-	 5etQERv6qTv0wMn/UTaOhmqK2hRPNt52QBImoht1jybl392vZuSWwOOL48SNPaLuSuzi3
-	 ePLPzs3e2ZbuhonG1EaU5CgqWj3ITOI/lkkxjapYSAZzpuMQC18EplWAbYd9hw1Ocsg==
+	bh=VZOdEcL49rvtZFu8bEH1NRkNrn7PQxr8Cfik7nvB3aY=;
+	b=iDtW+nv05U6LUYes0WJnA0/cpUMOM6uqKILry8gtrvTo/w7aQNjQn6oXj0XyNtRKFsD+
+	 pkQl4yc+QucBGPjdshUvxOmQRdN30tXJ1Xnp+lS81TdjLbBIwVuTyg1HQ/qZjNCu7FyC+
+	 XlvSMl1mkT2nC9090uI4XdRngXBZ/1ZXT8Luxy/reRKlEgtf/dQWv3HjNE/KpTDTFSQaa
+	 ztACaIVr5jApz4m10r0RYP2cOyGus7SSpraCnMFU1C9n/iB6USk8XGeJ8uj0IgZeI/B0F
+	 uu7tcgvavTrDeKuXgZ0D7ENIcifvsDbOPVdnYGYdpwV5IJLsAKdgBS1/T1iyjEiPCLg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Jih9mQOC;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798135316;
-	bh=0Q2SR59vGfQpHYqdv3t+sb4K0n7PvhTFxSafTAXf2gY=;
+	s=default; t=1798135319;
+	bh=VZOdEcL49rvtZFu8bEH1NRkNrn7PQxr8Cfik7nvB3aY=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZeGPyhse0b/Pu3pVQ9t2QB93LCsrYC+QPVbr2vsBcSXb0TATSKX0NvYuRx/APe2Ng
-	 k0dGFY8wwdcBHutoAe1ogWTfKsK61eAOikMhkxmFg5DcFh2mdNjvXGmboHHgAWwgVR
-	 +TuDTNfuVE7BN5S4Iz4vvZ2zTlP+YaHT6aaSoCu29d7ZOkq4/ZRacrWwVslqNE5Iuh
-	 4Ubp5BjvfDxZk9JozXPaMuy6T/pnLlM6+3Ns2kGkrepdnImBB1uRb6pGQGMGe+X/kb
-	 SEH6E4XIOlRfgzQXGVZFmq0VmWXHAWehNfQ4NfKJ9H2ZZwySThXvSBU/9pcsTDSvAy
-	 RevlkJODMq28g==
+	b=aOKaGIa10RtY3/sN0eS/R1AdhRBeTrwvE5o3Q+wvrUbXRRxt0QW0OOYC64ai8fHIo
+	 BRUartKLb6dG1ZSGFhdlwyMAolWGRz12HAw4PCR/96JBZ2txv4inL5rdAYjYFlP0jz
+	 RqnoDnGbQCq5iZqqUB8CR85r1zbjs4QY57syay8QNyP0Rwm/Y1GAgzmljRARs+4zwh
+	 Y+anrAXyKLCi5Ykxc5EYNt7ui/FLkSIv/J/blnFgu8c80lpuIY7HrYta8HcApGkgMp
+	 QIbCUTU+3bfEfr10SmPALP8PfGHio5Z9Gnm/oAUSJJEvfo/mw/NldbVQ5Pz2RIuQ/j
+	 SwD0qzRFIKsVg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6AB6B606CE;
-	Thu, 24 Dec 2026 18:01:56 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6624D2F5
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 35E6560A7C;
+	Thu, 24 Dec 2026 18:01:59 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0CF912F5
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4C2F2402CB
+ by smtp3.osuosl.org (Postfix) with ESMTP id E71BF60A56
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6Yo430OrICrA for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 18:01:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 2EBB04019B
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jGRA9F9T3SIq for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 18:01:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7FE4A60AA2
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=62.149.155.101
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.101;
  helo=smtpdh16-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=V7uBemxK
+ header.a=rsa-sha256 header.s=a1 header.b=Jih9mQOC
 Received: from smtpdh16-2.aruba.it (smtpdh16-2.aruba.it [62.149.155.101])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2EBB04019B
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:52 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 7FE4A60AA2
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:01:53 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gn8SxRf5bFTWRgn8SxBSXZ; Thu, 24 Dec 2026 19:01:52 +0100
+ id gn8SxRf5bFTWRgn8TxBSXk; Thu, 24 Dec 2026 19:01:53 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798135312; bh=rUpJYdygKmUJ9BXepI3wTQ68amPwHeQkKfpKP01W998=;
+ t=1798135313; bh=e8Tli+dB1kXnfwitVlpq/c+/Ow+WZjEGfGj+h6aNVa8=;
  h=From:To:Subject:Date:MIME-Version;
- b=V7uBemxKsEEAnwfVG87nAh5HTLyVoHQBy3CiUWjz3d/+rxl0VRNtl0uSX3jZn0/Jl
- y+Ax3BsYWtGzLrYfjAOeF2Cej71jCw9D6gHTBtSWApK60gmc0U2AP7RmO1oueaY7V0
- VWuApqQ9Sb9/6w125SS3/gHZxRhBvFwYvPY55tCpJP+dXusreP9D2HDqsjog5Uokbl
- IWpru1Y7+0xMY7DLcguVaQIXM2atmgAUPXgbQnwCeyduXZov/x1azDNgrePYd4XYOg
- s5ndWXjC72lLeEkFJlsBR3k4ZWLM2qXKiiRDgNcaSGsbN8xSVKIRiODW/GG4ouSVqJ
- K14h5nRs/Ip0A==
+ b=Jih9mQOCm15+phKw78OKWB8X/hgHYggOoHXJPZasxgV9i5i0S/ec4kIemDjrsgItc
+ WWmpDOMZq8S2T/LM9w7aW3CpQO1kgwXRkFd2YtH3IPqP2R4K8zwRLsaMDG8Hd2euA+
+ YJ04gnslDHxaR3ssNTmXErF3DVijSCY6EIzp01ssdLqdNlASPmOARcAh8z4Dav/io/
+ T7CuVMfL1fGhIf2vl8HXISguYUqs8BGAtALQW/fO6Kes1j8fZF/XGfUyobmHLqmHT5
+ pB9V45kCh5Nz1wYllhgxuFjEyoVGLRyfpb4wtdPo5vlkRy/rILnl4OytpoJoHSaUIC
+ +GudHPl4t//qw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 24 Dec 2026 19:00:54 +0100
-Message-ID: <6db0ffe3a347f7cdf62b05c5d9e00ca069fd4be1.1798135259.git.giulio.benetti@benettiengineering.com>
+Date: Thu, 24 Dec 2026 19:00:58 +0100
+Message-ID: <8eca333cdc876494d5114d70f5013e4577b6464c.1798135259.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <8fd26d8872ffd07e88b05943b4143f858dbf24ef.1798135259.git.giulio.benetti@benettiengineering.com>
 References: <8fd26d8872ffd07e88b05943b4143f858dbf24ef.1798135259.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfG8u37KqBlJ44bKm9ykxsRZqSdnj5KwRywP+MXBDaNaqKdAtR4Zsa7ZAYRkiexesu4ex4wWv6HQ9KsZI4LnGG8EGuaka0OGh1VIFIBRswxvyR0ofNDHZ
- RvF8RLcbb459/D8zv/Hc1gwPQGJJrwTEUCnGJ/JGgeHu3Qixs973yHrVpv0snI5UH1FAD8Zmwrse56BKfRvW6fgqJB/Nq5iCeRTq00NNpZjaxrziVTKYU0oe
- /KR3m2pLzbnx1KAEvOlOCA==
-Subject: [Buildroot] [PATCH 06/11] package/sunxi-cedarx: use git for a
- reproducible download
+X-CMAE-Envelope: MS4xfBk4N4jrqZj1lbEcJpNL0R9B0Mr767VyGKIFRn5Cl+6e59LgdUB13sBPBDi9sZiIqYAEqGFjKZopE0pkBXG31+/yjVtRlm2EeAb5KWyrxhYQWt73brzL
+ IASrMt4/ZfQ/EChRAwheOZV150+qDGFuYL/yRTA6ctnYx2FOj3jffFJ02Rb8EMLOh+R2Nqhw5JzMd/ckbCxnbwj2f/cTcdUhObhsZRttBiwCPXX85uCAZFeY
+ k52/Ddpb037jkfVof1Y4YQ==
+Subject: [Buildroot] [PATCH 10/11] package/dahdi-linux: fix build with Linux
+ 7.4
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,47 +124,63 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GitHub regenerated the tarball for b8f52d913f73. All 505 files match the
-original archive but the tarball hash has changed. Fetch the same commit
-using the git backend to avoid depending on the GitHub archive format.
+Linux commit d6bfb4a05aff removed the inclusion of linux/umh.h from
+linux/kmod.h. Backport the proposed upstream fix to include the header
+declaring call_usermodehelper() directly in the XPP driver.
 
 Fixes:
-https://autobuild.buildroot.org/results/f5abaf128e717a97967b28a51be16941e8eafa2f
+https://autobuild.buildroot.org/results/3c4963669304734922ee4cf859e6c46f396f3ab5
 
-Fixes: ec128cc9323a ("package/sunxi-cedarx: add hash file")
+Fixes: b13b064aaa1d ("linux: bump latest version to 7.4")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/sunxi-cedarx/sunxi-cedarx.hash | 2 +-
- package/sunxi-cedarx/sunxi-cedarx.mk   | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ .../0010-xpp-Explicitly-include-umh.h.patch   | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 package/dahdi-linux/0010-xpp-Explicitly-include-umh.h.patch
 
-diff --git a/package/sunxi-cedarx/sunxi-cedarx.hash b/package/sunxi-cedarx/sunxi-cedarx.hash
-index 048b868982..d7b29239a8 100644
---- a/package/sunxi-cedarx/sunxi-cedarx.hash
-+++ b/package/sunxi-cedarx/sunxi-cedarx.hash
-@@ -1,2 +1,2 @@
- # locally computed
--sha256  ea7426f83325d247ba0d4734eaf1cb53bab178a81f935e2535ddb3069f70ba84  sunxi-cedarx-b8f52d913f73720e50d8f1b2f8610467b575dc45.tar.gz
-+sha256  7eef118a7df260ce762feb63d0a6a980335b6b0ea352d59bdddb8d5ddf274638  sunxi-cedarx-b8f52d913f73720e50d8f1b2f8610467b575dc45-git4.tar.gz
-diff --git a/package/sunxi-cedarx/sunxi-cedarx.mk b/package/sunxi-cedarx/sunxi-cedarx.mk
-index 5b99f04181..b2721c06cd 100644
---- a/package/sunxi-cedarx/sunxi-cedarx.mk
-+++ b/package/sunxi-cedarx/sunxi-cedarx.mk
-@@ -5,7 +5,8 @@
- ################################################################################
- 
- SUNXI_CEDARX_VERSION = b8f52d913f73720e50d8f1b2f8610467b575dc45
--SUNXI_CEDARX_SITE = $(call github,linux-sunxi,cedarx-libs,$(SUNXI_CEDARX_VERSION))
-+SUNXI_CEDARX_SITE = https://github.com/linux-sunxi/cedarx-libs.git
-+SUNXI_CEDARX_SITE_METHOD = git
- 
- SUNXI_CEDARX_INSTALL_STAGING = YES
- 
+diff --git a/package/dahdi-linux/0010-xpp-Explicitly-include-umh.h.patch b/package/dahdi-linux/0010-xpp-Explicitly-include-umh.h.patch
+new file mode 100644
+index 0000000000..f557622458
+--- /dev/null
++++ b/package/dahdi-linux/0010-xpp-Explicitly-include-umh.h.patch
+@@ -0,0 +1,32 @@
++From cc46223c834a9567cff69cefb7bc19bb0d02c530 Mon Sep 17 00:00:00 2001
++From: InterLinked1 <24227567+InterLinked1@users.noreply.github.com>
++Date: Sun, 27 Sep 2026 16:47:46 -0400
++Subject: [PATCH] xpp: Explicitly include umh.h
++
++Kernel commit d6bfb4a05affc8083a45feefe0bbf715968e0d9e
++removed many includes from kmod.h, including umh.h,
++which was originally split off in c1f3fa2a4fde2818623b42e3f749bd478be5dec7.
++
++Explicitly include the header ourselves to ensure we
++can build on newer kernels.
++
++Resolves: #113
++
++Upstream: https://github.com/asterisk/dahdi-linux/pull/114
++Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
++---
++ drivers/dahdi/xpp/card_global.c | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/drivers/dahdi/xpp/card_global.c b/drivers/dahdi/xpp/card_global.c
++index 064edbb3..852d8973 100644
++--- a/drivers/dahdi/xpp/card_global.c
+++++ b/drivers/dahdi/xpp/card_global.c
++@@ -23,6 +23,7 @@
++ #include <linux/module.h>
++ #include <linux/delay.h>
++ #include <linux/kmod.h>
+++#include <linux/umh.h>
++ #include "xdefs.h"
++ #include "xpd.h"
++ #include "xpp_dahdi.h"
 -- 
 2.47.3
 
