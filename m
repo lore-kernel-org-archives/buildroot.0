@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BE4606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 14:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91398606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 14:04:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=MqMrrRVr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=WpKJGD0Q
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=solI3c3r;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=ODoCmH28
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2FA0E40689;
-	Thu, 24 Dec 2026 14:04:20 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6FBFF80F52;
+	Thu, 24 Dec 2026 14:04:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id su2c89JU4Sq0; Thu, 24 Dec 2026 14:04:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 304E440A89
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798121059;
-	b=SWRhYbOtGr/hmy6LNZgvcA90z0iefkAYQsSgwt5JS9miiqZd1Hts5auPw8ISaDgEVeHM
-	 Y+CFapnHnhrLIvWhnvOezlSUBH0FshEHz3fhZJgfciCTnU59pN25LKcx1RAOY9qHs6DOw
-	 i2LAxXcXDxotITsWutbfI5LKEuMPbrGVPckJ7s8Q2nLkmbeSBce5h5dLtAsU4HbKgVtPx
-	 g7ajySpfusBy0B/v/0sUUURJa1IrgenFXVaOmjM/aFeUor0oK9zriRNE7Eceuwd/rTPhL
-	 AvRFCU1uVuPhLURFCTAJ9oUciGZv6fMGj6Sefa42RKilPrHYOyISdBAm4AkbiobD+Qg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SBrwCvE24tUQ; Thu, 24 Dec 2026 14:04:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 8F43280DAC
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798121060;
+	b=Fz42sU2534Zb3IZlcHiERjjwpeRNHjZlgNlmyV/2QEP4VHW+btFK2+3gr4r3ws++7Xp1
+	 utR/KnEyms6zBCIdGkOMJpsr5rwJp5Uk13uDjAQW+4R4Z3I6ec/iSnMssedCVAmUC4YFn
+	 GEtOHeQUx5wBgv+fW8X7QTjrTMhMKUSYtw54Oi1hIWNo/slxZxl3VJ7Uw9e1n+pFjLrbp
+	 XsK2xsMGZjFypYtYoSbrO1+BD3iD2kSHjKiFERLWMLGl0CNiXq4/EGTZU5LFhPq3aF6lO
+	 WsINQny9HEllPPJPrf9nH0invT2FZPotT64xiXAP5Qm5GngA9HqM/y9n8bmJcYETrhw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798121059;
+	c=relaxed/relaxed; t=1798121060;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,80 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=a3Z6cTY0ai+WllaxsWJcJrWA625G4xh79LbWoY/I2zE=;
-	b=FYCkxwl0fRM5qLKFQOE2b99KwBdFLrJKI3kOQCbmKEUL5nh11MJHUOqXAq+MogjdrzVu
-	 tb94U755rMFYhfWLtDMiBWSi/WtnFnvT3GemDrAZlgNXhoS/4G1HzVi/e/MaLI0vJSkve
-	 O8eYqCBlvdIDgOhwlrdezdCsJLhJuTU11CxiznOGot/fasyU1OddDE6kDdfM16eJHs6la
-	 HNpvF/MkVJRQtVnvEQQX8pvIO6oZDJnrLVSPRbY39lDHxjX3/pqkRCt2/WyLOQZgxfRZI
-	 8JUGRiM6ai+Myf2L3ybgreYbQO1RxyhwBhC+JxmKU2Mn+R93zR6TL6mYQd33SQYHzXA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=fuV2zn+8pdDjAe0x+j71vohfUxi1In3m61bOAl4nrz0=;
+	b=ME1bIjEi/qEHH8FBzd7mfHHHLFXmDq6KZ6qMYx8LFhX/VCV+DUqWAZcE7VYvE4GosYcg
+	 qwHzYMIshlnoJdZcMsMNWd5pK0e/1bJ8IMFwAIjd7mJEuy2ZGN246Sfgc4LZ77q/Rupbh
+	 ffCMEx9RtTmv+ywa/3RO3yiBmWIovk+UUez6Pi227gzZvP3TBjaRbDrjJVfc4PT4dnR2U
+	 tW0Zfslv2SUiWu6zrywRrndo+FKyOLpb2/RXKXvhlG1QBjLLe9PSjbXAy29Mj1nbeig6r
+	 vyjOyjS9LeRER+jBeERPwJ/fLzzD9XyZXngoH8sZzsHQM+NA59wDPHieyVkZ6gK8MPQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798121059;
-	bh=a3Z6cTY0ai+WllaxsWJcJrWA625G4xh79LbWoY/I2zE=;
+	s=default; t=1798121060;
+	bh=fuV2zn+8pdDjAe0x+j71vohfUxi1In3m61bOAl4nrz0=;
 	h=From:To:Cc:In-Reply-To:References:Date:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=MqMrrRVr8o0LpAUziRKpaX4/yIVnLHUEW4yijrUamuj6ja4Dxiql5Y2hTRhkQZpQJ
-	 Rwew8Mz1thBW+epDwV1QClmmVK9T+qjL2y2ahrDIvCrbJ8ZYQaKicgoBX6anXy7GOY
-	 yxk88UiQb12ZZ5UKYkYO7Fm8265bMQkSr/1RbySBnKc12LRtONfkKS4FMJn5R5F3e9
-	 4xO9ZWdaNPsetNduiLXtJYOLux/Oo5YKIXhimxH/Q4YGU+KAyr4o47Ie8vuIGMKRRc
-	 Z1xoHAuC6rSe5VCF1OI1OTtiM5XJf5R/zPLiDuEstje63YSASwR0azK50nvQJVVZtF
-	 85WUXV9UXT3BQ==
+	b=solI3c3rjNHQnmVTsOmw+bFc2PhS/cb+yviyf1376gNdoKZsz/Z5VLUdvwTGPJDrH
+	 XuQIHUrLnyk88cTBDcTNISlvWwihgqEUxsAZ7dP05gqAdhSkYlHCs7KjIPZUXBD89D
+	 nOJf8eXY3EQ1WJPZLNmhpd+qcQXvB71OZ6ZzMXN+2rkkMiMFp5HbcU3xO4gyHk9oTg
+	 PfrIkNjEJlueSzTT6WBym1VwoVGyD/eeniFm1RBVELwCWJ1rgDol6M3V/tXUlQVSkU
+	 ySoAAkepvo4Mat7AdzS6U5PY8dk965GJAVVqTELazqZZifkitWUojJVE8szmCiB6Lp
+	 ouC987DuACaIQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 304E440A89;
-	Thu, 24 Dec 2026 14:04:19 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 497933A4
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8F43280DAC;
+	Thu, 24 Dec 2026 14:04:20 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 65E0875
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:04:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2FF4160833
+ by smtp2.osuosl.org (Postfix) with ESMTP id 54F36403FB
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:04:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pbGzvhwYOj0U for <buildroot@buildroot.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wQ6m0h4p2fL4 for <buildroot@buildroot.org>;
  Thu, 24 Dec 2026 14:04:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 25A60606E5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=62.149.156.57
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 7CC7B40604
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=62.149.156.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.57;
  helo=smtpcmd0757.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=WpKJGD0Q
+ header.a=rsa-sha256 header.s=a1 header.b=ODoCmH28
 Received: from smtpcmd0757.aruba.it (smtpcmd0757.aruba.it [62.149.156.57])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 25A60606E5
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7CC7B40604
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:04:14 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gjQSxOobdiOfWgjQSxA8V5; Thu, 24 Dec 2026 15:04:12 +0100
+ id gjQSxOobdiOfWgjQSxA8VE; Thu, 24 Dec 2026 15:04:13 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798121052; bh=1wvzrH01duSXGRzoBCiVX34OGxILu0DCLUCpc9zSLB8=;
+ t=1798121053; bh=W5/MOa83xSQXnpYBm+4NABlPf8Mq2JYPp8UlbTiIZmw=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=WpKJGD0QybAgrsjQZ4bxuG8ZgDq/021ypL6AuNSAAKjQbjf7c1BBsCqqmhN7Zsl/j
- pF5U7PXg/eoH2IrUCGXJ92dU4xDacAoglNxyWvDor+l8cBtLovECYXyfdL/YP6a3xm
- CECRlae6rb7ANGH8ms3L7ayuN+v1PcYpFTt9My2FUQOnrPd/8HBVCvDi31+Faa5+5E
- SUDUPY5uAhu18URGIWKyXsj6XCs0Iu9cpq4wP+iZplldADXt27fTiyrx+UV/KLKV5K
- fQ7lHZo+Lkg8duHh80LcgmIWeevlUAq3cubcAF8WF3XI0aodKs/VE93IYk3iZwaHHl
- 92HYu7gS8eK5A==
+ b=ODoCmH28lzpHKVv6GEqpKR1kdgVU/D2PVINvykKtiylShBYhuCxzGPME2ceADhLB0
+ rf0MaIohIAMge+qMDFwvWOctQtBb8/VOI0y+6iETAOUTLSsx6KSqvVyqJQKqDc7OIS
+ mLPjzDST/BvTlZJCDPgvhg9TMdHOcDAsiKxU1HGxx2U+ej/ggAwMGAVW7viSWL6NNr
+ BYDduDnMHQOja8i2iaXBOMF2Ps3Eq70OvQ2wGBcfaS5FqeNsp68bpXRjMxzFnBiHOP
+ vBab4Xu7itBaJrnn+gr9Vm8ZU7Ln/FQhsB5w0TGiFxMSVaHJtNVgnUjXvqiNZ6T283
+ 3yKh7MWqpi8Uw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Adam Michaelis <adam.michaelis@collins.com>
+To: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 Cc: buildroot@buildroot.org
-In-Reply-To: <20241104-feature-linux-kmod-build-from-staging-sdk-v4-1-69dd47edc4ab@collins.com>
-References: <20241104-feature-linux-kmod-build-from-staging-sdk-v4-1-69dd47edc4ab@collins.com>
-Message-ID: <179812105257.3799525.8440180938762258350@benettiengineering.com>
+In-Reply-To: <20241112-extract-fw_fdt_path-v2-1-0239de112994@bootlin.com>
+References: <20241112-extract-fw_fdt_path-v2-1-0239de112994@bootlin.com>
+Message-ID: <179812105292.3799525.1992785179622210721@benettiengineering.com>
 Date: Thu, 24 Dec 2026 15:04:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfGPS3zjKiQfumx2c/W/t0uvuuS4mNxlFkQZOrghbv7Pvo/tl2UVR5H4aQDGg4lO8wBbwh0OSiacD/+4rtQ+Azb2OPAnRo135njQt4xbUknE1+Zbx4cJQ
- KHRGV6xlQv8TIUf7wYkbOyzP5VjPo3Dp5XR/jfin7uBrAyjQYJ7JEpEK8GeJJ9G+Fr+66GK50+mzhynvQ4IxoGM5LrbXnKf0PQc334oVNH1L/+VHgQG7QNEK
- gjAbl07d9wzfRsSgp9gkePmMQt27Lbh0b7gfO65M3Og=
-Subject: Re: [Buildroot] [PATCH RESEND v4] linux: Install artifacts to
- staging for kmod build
+X-CMAE-Envelope: MS4xfGB9ewpP1F9CpKA9VWV0e25PqtzUHqz5RiXPaIP7L6heMKwi0Si9qYTjoFsH4XohqUtgSyTqo/DEWqOa/op7qCxWlCkAlWPYe62FRXt6Kk6/d0t20YGj
+ Jyrwy7NbjnhDTWbhMxXD45elFfAQS/ydomFHa+3XRFBSUXIjgLp5ERyNFuvamgsG2dcf1HtYU5K6ISXe+WcZFfBkLl/RcIbwbqdKW1dnt/qZHhnoRXK3+oEn
+ mtPKyk/od7NvA8XQwk/e+52AE7cAPKle81bFm3g1qsTOANAMQWBKsErCvLOeONY4
+Subject: Re: [Buildroot] [PATCH v2] boot/opensbi: remove dependency on
+ fw_payload to pass FW_FDT_PATH
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,22 +125,21 @@ X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Adam,
+Hi Thomas,
 
-> +			"$(@D)/scripts" "$(@D)/certs" "$(@D)/Makefile" \
-> +			"$(@D)/Module.symvers" "$(@D)/.config" \
+> +	depends on BR2_TARGET_UBOOT
 
-I ran this install rule on a small CONFIG_MODULES=y fixture containing a
-dummy certs/signing_key.pem. It appeared verbatim under
-lib/modules/test/build/certs/ in staging. An SDK distributed to
-application developers could therefore include the kernel's private
-signing key.
+With generic riscv64 and no payload I got u-boot.dtb in FW_FDT_PATH as
+intended. I could also enable UBOOT_NEEDS_OPENSBI. In that case
+printvars showed uboot depending on opensbi and opensbi depending on
+uboot. I tested adding this line to BR2_TARGET_OPENSBI_FW_FDT_PATH.
 
-Please restrict the export to the files required for external modules
-and keep signing material out of the SDK. Could you verify that a
-relocated SDK builds a sample external module with CONFIG_MODULE_SIG=y
-and check that the generated private key stays out of the archive? My
-test covered the copy rule only.
+    depends on !BR2_TARGET_UBOOT_NEEDS_OPENSBI
+
+With the guard, olddefconfig dropped FW_FDT_PATH when U-Boot needed
+OpenSBI. In the other configuration UBOOT_FORMAT_DTB remained selected
+and the make environment still contained FW_FDT_PATH without
+FW_PAYLOAD_PATH. This can be folded in when applying.
 
 Best regards
 Giulio
