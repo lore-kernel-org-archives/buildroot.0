@@ -1,112 +1,108 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B1B606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 00:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748E4606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 00:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qM+he5d7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gnxEpGLq
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gzn59uGf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=b4tKgIyR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EF03E40B77;
-	Thu, 24 Dec 2026 00:05:35 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5058260B1A;
+	Thu, 24 Dec 2026 00:05:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8e8Rw3590QjE; Thu, 24 Dec 2026 00:05:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 10A8F40B9A
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798070735;
-	b=m9eIYw+ZrHh9VC8JT1BzlSQ5zfRqtqh/LZf6Ahhg9hbrVxPzekB5FzwBswd3ZJxGOnpg
-	 XMoMRiKcTvnxcGN5goYD1RCXd9Ot5WNTk4FgrJZCHv2OVuHH+PnF2hlgEG/nVARynMNCd
-	 cyxgIhBqlidKch9hCcvYAIvdLNvjaldPgF/uj5gzIf7VOnuyoPWyp4KbTJcBIQZMbxfGx
-	 NxDqdp1eFhooUnON6A2rRIFhGm4duTAJF67IFoJCe9uhWDpu71N8UC0ONBaLoZdoCCYKu
-	 R138fcjJZIFeSthL9asr0ie4FkvpdhsUBaUi1IkqdKKv7U23xn5di81GkPViscOpHmg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id S_nRxhXMvyHg; Thu, 24 Dec 2026 00:05:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5B38860BA4
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798070736;
+	b=ZLYU7xqKu2HyWpCrMskfku5197i6r2gJYc2qIOjcGgD6jtm8vUsHo2gfMQkecNcXxtVQ
+	 HZgVDwDVHS8AdOWnggPRxhwWqW3jpfhehWTPm6HtkIzwTdAbjwT5rjm/tc4gtODuclHW2
+	 cCg88wNNDcanApajG46iMjBtbQgwRKZfuAgzToQDS4ET2KV0X/eVG7dYAyld+LmC8miFm
+	 iDMVCgWrB7TeSeQ4y3Ju/VoegnfXJG7bqNcvHRjML0WmOzQSkMCSWfk/XyKQLLc3EuXFy
+	 0QYDadkEk5Yifc1e5/x0IyaInPOwN5M5L/wFuymHIp+nh3rmxYqf1LfRXwS2xrlZlMw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798070735;
+	c=relaxed/relaxed; t=1798070736;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=h0LyLWnJTbzCKe3xqghNvjXWYEYOGCCKabCuOaeI+vc=;
-	b=aPwZQnWR4xYd/RlxjlRS2Cy2knYnNxYy5vzt8x0pTDS/1/V4MliCAGsPTKiF8p8wt4Q4
-	 5S54v8r/NUGwSILcZFv+bAmJmQ+pQTrLBvHEcsY8ryOU4brLJNRvwYbOAPrugyBdnl0bc
-	 VIUjPtan/AsllPdUjF7pRHaJi3cdyDcQcLHNYYw4YOqyEt8D1JGfPAXDQ3+3lOKPd+8AI
-	 BNDIUFSslW6EToc5gwuSZmBowo3HpkSTxVyhZb0xFz/AYH7my+WTMwZxil/9yQ09Ar+wB
-	 Y87me0XIun0dRcifnH6Y7peP6reGiuMUEkZMjcp1HqB2sBhX/Qpxa9Y4FZau5DBts/g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=gnxEpGLq;
+	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=l3gb6vC0dxCA9E1ZpgjaTVh5n8GT/wR/UDxhJNrHwLY=;
+	b=dfdihMl8UpuJzShqpSJhujEY6D1nD4C3lNG59AIU+IvyMkAZGPZRvDLmeTTeu0hg3Ab0
+	 43L8DfZVfk/1r+ysrGxfVQ6r8h0D8Q758wKCiRLtmyg3yEYlkTwkrR7EY1KBSqTIuCaeK
+	 LcYnOBncTHYit1a7zm+qXn/Eb3cXh2QcoVWHtlHj25z8+FdFzAocdMm197Jk9QKnu3Ia4
+	 feh0yXa6CCGyBQDAF7XYpThhOYpajMXP/jXMSoWLHxDYhuaQSjMw3jLvo5CU80lPqzBpN
+	 /ycMI78qilcDcRda2uiFFaadvIOs2mvTJNCGcSHVF5nnBQpGw3DA4kOnJJPlHubimsg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798070735;
-	bh=h0LyLWnJTbzCKe3xqghNvjXWYEYOGCCKabCuOaeI+vc=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=qM+he5d76sI0/AxkRVRaq/osb49em7hQyIc4kLKMPS7hGtQy2Vh9/El4sHjvtbBrg
-	 UYyPJh7gDRB88C3nAg4pvzpbJ1IlLG2J09EpZsR/qip0rMd0/kyte4XdpI+bdScTbX
-	 McbeKKZuMrwZN9Rm7gPjkjzETqSG/bsbZLcA+QNWag5Dk2nT4cepq7ZdGA9uMIsth0
-	 M/Gvhgr1TatLIHlO55ySvnun4iZiiuf2RnXRIW41DI3MAkSske09l0Vl8SczY30YBM
-	 PnA7WcEaRMQcRyiyoUxqojj6bvlsZ7IjlYUyfbZ4m0CQh/Pa9QDiT1HkRMH+7uXcPC
-	 cGYFIKwcN+fIQ==
+	s=default; t=1798070736;
+	bh=l3gb6vC0dxCA9E1ZpgjaTVh5n8GT/wR/UDxhJNrHwLY=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=gzn59uGfTVCc0Ajbd1htMsw8+Y5D5GS0LGtzOtDypT3T+y9dU1pw1gXhq1q9iFJ2/
+	 md3dVmG9ej0bvTOBTYJA+rEWJiu6n5wGHInA8OiDzwSqAUjqIWVslK/CwCihh7n5GH
+	 if55BLjUXNASwkJsfs/xFBSfllIwZvcTvL3yQPD823CFwGTg1jMwP6xYVCcGRQAWwa
+	 PTj7+Sgor4ayvjvBYmKdsfHc8713DA4zx5yl86Vt4Fcq2OyJ1c1J2aGYwvGxf/Nla4
+	 0KR7eKRSTW/LMGZRWQxmW5IGIEByxWksVCWGMSTUqiw4rH+s6rqv8dg3OIBiAswzmo
+	 G2CqpjmnLbjUg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 10A8F40B9A;
-	Thu, 24 Dec 2026 00:05:35 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 4657B1A6
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5B38860BA4;
+	Thu, 24 Dec 2026 00:05:36 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id E51E32A8
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 376CA40B9A
+ by smtp2.osuosl.org (Postfix) with ESMTP id CB8D2400FF
  for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xsQK74E5yqoA for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 00:05:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 293CB40B77
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Lxww3cfHz3nt for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 00:05:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 7CFF14008F
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.102
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.102;
  helo=smtpcmd02102.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=gnxEpGLq
+ header.a=rsa-sha256 header.s=a1 header.b=b4tKgIyR
 Received: from smtpcmd02102.aruba.it (smtpcmd02102.aruba.it [62.149.158.102])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 293CB40B77
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:31 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7CFF14008F
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 00:05:32 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gWKoxqBHnkTaPgWKpxQvEf; Thu, 24 Dec 2026 01:05:31 +0100
+ id gWKoxqBHnkTaPgWKoxQvEZ; Thu, 24 Dec 2026 01:05:30 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798070731; bh=04x5E79T5TarUObM3DxCtVavSM/qRTuVxNYX56eXvAQ=;
+ t=1798070730; bh=D5Hbn6g+GW/SpdVQ1RlTsJzofWeqPW8OucpoJpKOgyM=;
  h=From:To:Subject:Date:MIME-Version;
- b=gnxEpGLqrbWIplqDa/jk97u99Zi+dKYlKzCERiWCjGquGcL07fVZubqqUhw0Pk2OY
- 2/8cxz08k8ycH1Y7olOSpMQg11AFa3Z/Pb3Tat0l4puRlwZXfcJ4JicojZpA/RVYxl
- DRuniq3I55Jaa9JFl8qdKDZnaDqQkNqVhv4mW/VcDWJWtHnTvV7LErgtLQDjtGySPo
- i5UdVKPx5+M7kidQ2HH/3oVEMtqyUECQ9KNTTE6XJJ8ylbQOQDccPk3DmIM8W+OgC1
- biumzn5pFuImY4X+gd7a11U2z6hLOEVU6ssquFG/UJ2GZY4nzyJ7UlvhWRf/iAzIWp
- TEzZoFauXH+fw==
+ b=b4tKgIyRmZOsf2C3tNVfkdxsmVg1E9tAmRJcicO0NSsKkqAbYG4lCE2p147L11ybS
+ Ex1q95a3jnMfIC3L2m6tGTS8WU6JWhNdog+hwr74MMvA8afGcOKgSZAs74La5du4Rs
+ KOTQEdbuoYgLSHMvMLobvrU3G+07PLHoTxIvvXbCBw5vfwen13K3ijFMqbLVtRdDON
+ D4KXVTghCnYkpw6OOZyUghFpb2L1ev91VNd3GCIwcRb+m1aUA4kk9sy+GsfrZCXNTJ
+ DqFuEUVGmFT8QcQHmZUSrbMlGBEmKDtc/zC/uvOPGvL3fSZBH0NDtI6UEk/rc1YFNq
+ 2KNUmtav7/Dyg==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 24 Dec 2026 01:05:19 +0100
-Message-ID: <959f9d68825345df2f27204185f17624c1e5c51f.1798070684.git.giulio.benetti@benettiengineering.com>
+Date: Thu, 24 Dec 2026 01:05:18 +0100
+Message-ID: <f5362e8da78003abbb8f03bd3c475f4ff821194a.1798070684.git.giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <f5362e8da78003abbb8f03bd3c475f4ff821194a.1798070684.git.giulio.benetti@benettiengineering.com>
-References: <f5362e8da78003abbb8f03bd3c475f4ff821194a.1798070684.git.giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfCC3jVRaXGmL4U7WZkaNg2G/mZmBI3i2gKEA2MOQvSlqRDqvDPEkfNCUwAqNUsL2ZPc+8ZGpE26oRbjSfhf53y+6yOsE0q2oUZPQbuPIbwbi7jEmjRDE
- ccFR9LF5eGrFoO9yBVQwgBG57R6IMfv5o8FGHM/O6Uh/6anTy5qAbuUYImPB/SKb3ZfCVkrLCUO4bntR52HxvJmnrND1qgnsYZCSZ8EqvVI+qYTA94ath4wO
-Subject: [Buildroot] [PATCH 02/10] package/luvi: link with libm
+X-CMAE-Envelope: MS4xfMStFvtFywjAvi5YrK8THrLoBxmlJnL9I5JqsaJhGI2qHgPckhN/9sY9Pvg4/jZgwEw71YBINxYQpNXzXf1hzWneC53AleWIz4H32rJpFayR6iOQopxm
+ GpyceD5uZsf/+oCR1Il2Ny/mbs9+9u8Z1a4VGxefuCcwxLzerziWfLddy5XW+p5U2creC+lX7xJpxBpzVZgnk7Dt4maVkyDc4PGAXhQ0ku0AaP7gYx+9mOwV
+Subject: [Buildroot] [PATCH 01/10] package/duma: fix build with glibc
+ fortification
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,38 +122,61 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since the update to 2.9.0, luvi_compat.c includes lstrlib.c from
-lua-compat-5.3. Its adddigit() calls floor(). With BR2_OPTIMIZE_0 this
-becomes a reference to floor in libm, which the linker cannot resolve
-via indirect dependencies.
+DUMA defines its own memcpy(). With _FORTIFY_SOURCE, glibc also provides
+an always_inline wrapper for the same function. GCC fails to inline it
+when compiling duma.c.
 
-Use the existing EXTRA_LIBS variable to link libm explicitly.
+Filter the fortify define out of the C flags. Pass the same flags to
+both install steps since the upstream makefile rebuilds objects during
+installation.
 
 Fixes:
-https://autobuild.buildroot.org/results/3df3ddf8cc82135ccc72e3882bb2e2ddc0b9eec2
+https://autobuild.buildroot.org/results/16685b70cc5563065efc50c269e60a628d4906aa
 
-Fixes: 040ab8155542 ("package/luvi: bump to version 2.9.0 to fix build with OpenSSL 1.1.1a")
+Fixes: 20a4583ebf7f ("security hardening: add RELFO, FORTIFY options")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- package/luvi/luvi.mk | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ package/duma/duma.mk | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/package/luvi/luvi.mk b/package/luvi/luvi.mk
-index 157d9a1401..8a9e7b4e49 100644
---- a/package/luvi/luvi.mk
-+++ b/package/luvi/luvi.mk
-@@ -38,8 +38,10 @@ endif
- LUVI_LUAJIT_MAJVER = `$(PKG_CONFIG_HOST_BINARY) --variable=majver luajit`
- LUVI_LUAJIT_MINVER = `$(PKG_CONFIG_HOST_BINARY) --variable=minver luajit`
+diff --git a/package/duma/duma.mk b/package/duma/duma.mk
+index 80fe8a5d64..7f01e25dd5 100644
+--- a/package/duma/duma.mk
++++ b/package/duma/duma.mk
+@@ -14,11 +14,16 @@ DUMA_INSTALL_STAGING = YES
+ DUMA_OPTIONS = \
+ 	$(if $(BR2_PACKAGE_DUMA_NO_LEAKDETECTION),-DDUMA_LIB_NO_LEAKDETECTION)
  
--# Bundled lua bindings have to be linked statically into the luvi executable
-+# Link bundled Lua bindings statically into the luvi executable.
-+# luvi_compat.c calls floor() when built without optimization.
- LUVI_CONF_OPTS = \
-+	-DEXTRA_LIBS=m \
- 	-DBUILD_SHARED_LIBS=OFF \
- 	-DWithSharedLibluv=ON \
- 	-DTARGET_ARCH=$(LUVI_TARGET_ARCH) \
++# DUMA provides its own memcpy(), which conflicts with the fortified
++# inline implementation in glibc.
++DUMA_CFLAGS = $(filter-out -D_FORTIFY_SOURCE=%,$(TARGET_CFLAGS))
++
+ # The dependency of some source files in duma_config.h, which is generated at
+ # build time, is not specified in the Makefile. Force non-parallel build.
+ define DUMA_BUILD_CMDS
+ 	$(TARGET_MAKE_ENV) $(MAKE1) $(TARGET_CONFIGURE_OPTS) \
+ 		OS=linux \
++		CFLAGS="$(DUMA_CFLAGS)" \
+ 		DUMA_OPTIONS="$(DUMA_OPTIONS)" \
+ 		HOST_CFLAGS="$(HOST_CFLAGS)" \
+ 		CPPFLAGS="$(TARGET_CXXFLAGS) -std=c++11" -C $(@D)
+@@ -26,12 +31,14 @@ endef
+ 
+ define DUMA_INSTALL_STAGING_CMDS
+ 	$(TARGET_MAKE_ENV) $(MAKE) $(TARGET_CONFIGURE_OPTS) \
+-		OS=linux prefix=$(STAGING_DIR)/usr install -C $(@D)
++		OS=linux CFLAGS="$(DUMA_CFLAGS)" \
++		prefix=$(STAGING_DIR)/usr install -C $(@D)
+ endef
+ 
+ define DUMA_INSTALL_TARGET_CMDS
+ 	$(TARGET_MAKE_ENV) $(MAKE) $(TARGET_CONFIGURE_OPTS) \
+-		OS=linux prefix=$(TARGET_DIR)/usr install -C $(@D)
++		OS=linux CFLAGS="$(DUMA_CFLAGS)" \
++		prefix=$(TARGET_DIR)/usr install -C $(@D)
+ endef
+ 
+ $(eval $(generic-package))
 -- 
 2.47.3
 
