@@ -1,112 +1,139 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8CA606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 18:02:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B1F606A321
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 19:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=VgNFx+LU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=WIpTQuga
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HuUTRJdj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pztB6IH8
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0B5BE605D4;
-	Thu, 24 Dec 2026 18:02:08 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xM0DV45K3cUF; Thu, 24 Dec 2026 18:02:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E0F5460A89
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135327;
-	b=rc8ac0P1u7Tho5VG2zfVNN/dAUiSSE48hNxCr+rOGp+HGqD1+uvIZq3knjJJXWTsVHGB
-	 ZdDDXo0Th4nP/Q6/6R9vqRUUs3YfjHfY7IP1tPFi5FT4fCNA822uX9WxF2pPwvOsmekD9
-	 moMb+y4vPvo6wSngZP3JZYTON62Cqn2pL+IMBPpGvTAYK0J6rbwz87dEDHzq1S4NPMnaN
-	 UVdDepNurl+qaE6fzWUhYsYRIJeOjQ/FoAgHp7NxikYPlcoOINaDSy/f/YFH6mpUP7l5p
-	 6Kflujm/j36QkRhDjr7z8Zm0+X1/UZoFugb+4sKjmMlrkKHqTuwAh6cnG7IBfldZFjw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798135327;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=ErvV/HuoDJ2KkKpfB7xEnFnnKfJcc5WrRvD+AECkNT4=;
-	b=K+HY9YFvqJXUj2tAduKznRFii2uh8u/VsepY9v9hvoKz+I19yNbg+JFO+dH4x2f+NMro
-	 St4vddWB9qCx/m8GzZNzYhXFki2nrhiMGqp7UyeQ8x/QjzvG1yxG8MnVasACWdZyEW001
-	 KHNq36uamP8qhAwAddfwhpIqEl65wSOKLKV5mcLosHm4NL0oJV2CmMiU7mMLvIANdRDWg
-	 oGlIkpeLiNT8L4GUrevBE9cPu8JFsYQr4eNixLHarEofeb0EnzDmVkLs6hUD7nwAao7UI
-	 TQarDy2PzbN6lJHdLkSv96d5dN/em7eEiadKwuEAal5YqRlJdJPEwm8cIRGMwFSNvYw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798135327;
-	bh=ErvV/HuoDJ2KkKpfB7xEnFnnKfJcc5WrRvD+AECkNT4=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=VgNFx+LUzb+cEMvGyO4PIN9w+d6VONFPkbA5GMjv1iUhnA6FXGGeptCqotfYW1GWG
-	 CqmUHj4VZ6ji5cjze2nZUEAtJlN2CeyRILgcfg+Ws0bypi6kJXi8eI8kvyvvdVUQSH
-	 c5FqLS1MDddABNDC0t7IKODjTaJ6CsVz3UfrKg7Hmex7MtOaYbDHCpZ0y3tjVjCMeE
-	 GTE2xioi/glcPA5Z0O7lZwdQkQEcEkm53ZXwUi6cDqW3qaYvBRvljplDEI4YGrWNQq
-	 JBJoN2AlA625srPrFGMibuscKKbXkbLCY1QDc4ritet3XoW/Lkv6QOH24fmhTZsGEp
-	 BTH5AKkzf7PdA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E0F5460A89;
-	Thu, 24 Dec 2026 18:02:06 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 2DF992F5
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:02:05 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 1438D408A5
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:02:05 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A04094051A;
+	Thu, 24 Dec 2026 19:58:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CmjQXAdbmKk8 for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 18:02:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C20EB4074A
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=62.149.155.101
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.101;
- helo=smtpdh16-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=WIpTQuga
-Received: from smtpdh16-2.aruba.it (smtpdh16-2.aruba.it [62.149.155.101])
- by smtp4.osuosl.org (Postfix) with ESMTPS id C20EB4074A
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:02:03 +0000 (UTC)
-Received: from beng-casa.benettiengineering.com ([87.2.175.133])
- by Aruba SMTP with ESMTPSA
- id gn8dxRfAIFTWRgn8dxBSZO; Thu, 24 Dec 2026 19:02:03 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798135323; bh=CSgcSM4Rr+X7ymALhMEgdPFa13kFLqNfldA2qN3oN58=;
- h=From:To:Subject:Date:MIME-Version;
- b=WIpTQuga8On/q1myh/KJ1rAXh/e+bOg/dF2sytqU7JgdKlg4wX9ShiZNYVBq/sT9y
- jCla3P58bc9ypDL1rfR/9Q52HlYJBcHlONhdswOfxEGYuZ9zwcBOaAN6w58h6/s+oC
- SzzJMtcO85iQW7q5FBN2OOossjiXYxV9ghDc7X/ROzf4Ubbn2bwZcauytqRonWgUSc
- epDA2hHJ+Mkn6IM6ha4yC27B2k6BYob0jrhZYm/minMbA2o2WtkyIhRu6NA0XoJamg
- Ddxm4uA700F2ZUjUVRhNEZR5STlhvRkJU8Wa83dlH5DmK3k+/5OWF7pQlhGlBOfST+
- x9v5Y+oHCp7Pw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+ id sFOJfwkXO7bZ; Thu, 24 Dec 2026 19:58:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C161940526
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798142331;
+	b=DZsn6zKkcu93lkgae/mnA1H/ngsBVypfUY/xs7+uK+ZCGQ5yzJfyPSUSKzgh6EFlSEsP
+	 n9QSstnlYCmoT9xuCEML35KRVOKo4annqJoiBOOFuYJ0JfUwgL6TXxxawHsBGGjHAojC2
+	 oi70R95IEamzQpvegNX+2Y9LP6DshbwAPtNwJZLO5PdZ61z10SuJrXFUZ+ZnhZcAiUBk+
+	 ZvA538pTlUQnENZ/0P1Qwixm9w2DXEmOcWFU70jaFLZANzIhQqOHyPHue9KWhkpxQ1Ea3
+	 Gy3weVAKzajKVtx7WQLQ/H/GodPfRkBtTURNW/zBtn/vZ5VRhIvs+xXmwltY6mY5XRg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798142331;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=tzkI2eiAgMT9eI3+L3N3DJGUH/xq6qaiB4VlfIkAL4E=;
+	b=P2p3JWJsNI/7PBM3eAg2cONF5NVEnIgSzVXLoPF9UR9HVhxeoTo0aiFpUlRrVfVBIust
+	 z2XkaaTlQYbzflHlTxZm66BPiekzwjje7KMiAYIh0WcfWaCwcq6XjjUNwnTCIMx+exotL
+	 LtxukF13XvxXX1+Oubw3j7L5XT7ysAv96MFnLa1HpglB+TS3296XNugkp7EiVh3c+hqPG
+	 tOFPL4bHxnI61Mkd4gaFaA1O/Axt3blUaVvydnGyAS+BMdJvcWUjVSic+8timUKiMuoKa
+	 s8cFl1o+rLK6q4egNZsWmtDsnwwBwJxDYdkYUKW11sTuIF1UsLUSupnPQ2YpW/JFi3w==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1798142331;
+	bh=tzkI2eiAgMT9eI3+L3N3DJGUH/xq6qaiB4VlfIkAL4E=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:From;
+	b=HuUTRJdjiHLUqb6jIhVwvzedeIq9VRu48BvQoDnZ2aoc/HG+ca4CrH05TB/WMq600
+	 QdkRPezO/SSHD2vv1cA62dB77TYXBwJ2jojuOJL345UnjdCDf3AsWn7zY/9yEHyXP8
+	 16tIoKGjLcCwZ/Ofen/AOrvSJ+tKnQ7S7o0rLUp3lK7waKr/fB571nNPqVx3RtOuBl
+	 Ouj2/HCBzorR2OC1PQ3JeupVi4VjZSi8j5obaAAmLYMSH2PQh9V0pKAllXHQywvhvs
+	 ARtyYgp2NtfnLTDQ2kJ8EepGV++s4Y4gs8Y7S6ciWnYz54ehgL92k2jwlhFJT74Wsg
+	 80TlHFxVaigJA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id C161940526;
+	Thu, 24 Dec 2026 19:58:51 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8C41E389
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 19:58:50 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id 72BE7606CE
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 19:58:50 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XxtPlFQbH5m6 for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 19:58:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 69D0F605C9
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::129"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::129; helo=mail-lf1-x129.google.com;
+ envelope-from=geomatsi@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=pztB6IH8
+Received: from mail-lf1-x129.google.com (mail-lf1-x129.google.com
+ [IPv6:2a00:1450:4864:20::129])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 69D0F605C9
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 19:58:49 +0000 (UTC)
+Received: by mail-lf1-x129.google.com with SMTP id
+ 2adb3069b0e04-5c5c022939aso1974441e87.3
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 11:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798142327; x=1798747127; darn=buildroot.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=rVKCogG/ls55u5svcyqryZhFAIEe2iGbdb52evB8CqM=;
+ b=pztB6IH8MTOvd/S7uU1eRLBhkoqenWoHFbOU08GhE/on7UOR2LrwFW8EgSXzZQ24gh
+ tZV3c998ru4HvxnSVj7k/0rTMn8zlW+klnntkuo/YurhtBv/Y4CNfOV9mlUrJK7Qgnzh
+ SXrSOgSN7j0qkqtjNznCoUDRK/fVUSZWJ1h8mM/edgEak3r5v/8mK1KuTsPj1exjX2uL
+ XdQqpOvH9MMz/FryIO76ozckDdUcMDsGRfNXlnjRZDy0+31k4L5Fr68ZKhcUwt6eKJh7
+ n5j2rtc03BA5/zSue1mDrtPoLIvlidjlDapUBJ1AdBOeXhc6nUx2yCJGFGLwzlnxFyKn
+ szeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798142327; x=1798747127;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rVKCogG/ls55u5svcyqryZhFAIEe2iGbdb52evB8CqM=;
+ b=kXeEsU+WFl5hyPtaojmN6HLwFyBRsCWjMTMHSJtHU+yCSiSkZJIHQOVvwZmQHnbONr
+ sAUvjmHa8Dom13hc+86pK3OAaqH8peNzo+QtDGBoxo3CWSg1EEoAGzLBB0Mh+LiJdpQ1
+ IjNBgoUFgMbkTlRRzl2keeftphgDcN3L+ULKr+dPbeLmeL23+403IqxHvnJdH1wJ9trc
+ EMjM1A10XqN1nCdq+wIFl9KWWdjH4qi1mT0S0/17QqAFNBj31Pt3g9gbk1a9yuYkVjuD
+ zKRo4qCN+FRFHekoW1EUHuX17wGtgFk1NKO/3BZjDgLWl0F+WKvn/H+vdBXqRFKuS2X6
+ iPpQ==
+X-Gm-Message-State: AB4q+uEZ5sqjGQHTFPGmarly7zGsjOyMeOSDH9PxVefOcOxK806iV5ZH
+ boVq010nhTiww7kt738dqWlyxQ9nC0kccgCGVkFhm/jyG/dautEDLfZTYXq+uyMM
+X-Gm-Gg: AZFdTZckxaIThHKVci5ZZSrklJ96AUUuwcpLxt7nrT4Va4hHxNkrcp7NMgeKhEGTprh
+ lob9IceHTKQHgPf4zDV7cGmY2EDbHTOLtWq+8FDOmSDVbhiakq0I76sG1CMTX362yycpfozNI8F
+ D5/REKYgPOx5jVsOfYHgMK569p7VLvEyP8It8z0B7M1r5wv9KAvjISR8fZrpda7p9OvLlhqCavP
+ UtltdxIdiFfkE4qnYXc1UglZFm4DN+JEsvt62WtgBFGp1R5l7EMt9/DMCRT3vzwHuMKUk5RyMnc
+ j98fcFaVHEua1bULHc8yZc+EOq750gxv8VIov40K+86OjeQbcaXqTZBIx+GKo5y+KLMweyRQNkX
+ 4GLPXT+y9FaHcW9hix3JRTbJJyG0HSaivYHgoPJFaYwfIgkJPGlfQ3pTlxxqmWofZrmHnggcwb/
+ QLGLywYR3NhGonDvUEby+B8K8gF1OVsv9g2Sg0681u+tFvm70DZMk/Z5wfIW7RVrBSu5WTTUQnT
+ qgFrbnIHp4OMxXOn0B+La1cafHjzTq2QNMF7tkw0O9lsqOkUJNA13/K14CNFTeyjWomMKRlq8pb
+ GW2Mf270QczRA9T6e5RjjIDqNpkeU9nsHXn+9yJWDZEK
+X-Received: by 2002:ac2:4e09:0:b0:5c5:ccbe:306e with SMTP id
+ 2adb3069b0e04-5c5ccbe324dmr1029674e87.2.1798142326558; 
+ Thu, 24 Dec 2026 11:58:46 -0800 (PST)
+Received: from curiosity ([5.188.167.245])
+ by smtp.googlemail.com with ESMTPSA id
+ 2adb3069b0e04-5c5af6b5226sm1424709e87.4.2026.12.24.11.58.45
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 11:58:45 -0800 (PST)
+From: Sergey Matyukevich <geomatsi@gmail.com>
 To: buildroot@buildroot.org
-Cc: Sergey Matyukevich <geomatsi@gmail.com>
-Date: Thu, 24 Dec 2026 19:00:59 +0100
-Message-ID: <3f8f5da5ec68ea39122aa85d90171e8cffbd153b.1798135259.git.giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <8fd26d8872ffd07e88b05943b4143f858dbf24ef.1798135259.git.giulio.benetti@benettiengineering.com>
-References: <8fd26d8872ffd07e88b05943b4143f858dbf24ef.1798135259.git.giulio.benetti@benettiengineering.com>
+Date: Thu, 24 Dec 2026 22:57:55 +0300
+Message-ID: <20261224195833.1740508-1-geomatsi@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfCth5H15eC0PSSTvDCfMYqvrEK8D01C6FRZ+8l62z5oaO9AkwXnGjtIYQQCGKxntYcPE0H3ephuAbRZ84yPgdn269X4e8Akcvwse7B5U8ynKyQa1bf3t
- KIwZxO7lo0T+J/kaXkoy6rK/FhKw5O0iJJ6QbfLN2dyhV7xV3cjIH0vtn5or14F61gS8a9B6WPR750tUlcubR3dihCa8YR3vgVv/21ZRQyzAvIxdDcTiWMzs
- mGG7LF8r1ZIGuPLkviAmcntvT1LeHlvPog+p5EMN27U=
-Subject: [Buildroot] [PATCH 11/11] package/rtl8189fs: fix build on PowerPC64
+Subject: [Buildroot] [PATCH 0/4] orangepi: bsp updates, part 2
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -116,151 +143,65 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+Cc: Sergey Matyukevich <geomatsi@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver defines get_ra(), which conflicts with the instruction
-decoder in asm/disassemble.h on PowerPC. Adapt the upstream RTL8189ES
-fix to the RTL8189FS branch and rename the helper to rtl_get_ra().
+Hi All,
 
-Fixes:
-https://autobuild.buildroot.org/results/6599c43a12128e240b8920c086cce18aac3fd6ab
+This is the second part of semi-irregular Christmas updates for several
+sunxi boards, mostly orangepi. This update suggests the following changes:
+- Linux kernel updated to the latest LTS v7.3
+- U-Boot updated to 2026.10
+- switch to stable Bootlin glibc toolchain
 
-Fixes: 90e829e0fdf3 ("rtl8189fs: new package")
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
- .../0001-Fix-build-failure-on-PowerPC64.patch | 112 ++++++++++++++++++
- 1 file changed, 112 insertions(+)
- create mode 100644 package/rtl8189fs/0001-Fix-build-failure-on-PowerPC64.patch
+Testing:
+- build all configurations in Buildroot default docker
+- boot all boards
+- check wired and wireless network connectivity
 
-diff --git a/package/rtl8189fs/0001-Fix-build-failure-on-PowerPC64.patch b/package/rtl8189fs/0001-Fix-build-failure-on-PowerPC64.patch
-new file mode 100644
-index 0000000000..e28d608bab
---- /dev/null
-+++ b/package/rtl8189fs/0001-Fix-build-failure-on-PowerPC64.patch
-@@ -0,0 +1,112 @@
-+From c7bf7590bc0d7252005fd0496898ad420a85e1ae Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Mon, 27 Feb 2023 09:12:39 +0100
-+Subject: [PATCH] Fix build failure on PowerPC64
-+
-+get_ra() is defined in Linux kernel for PowerPC64 architecture and it
-+conflicts with local get_ra() definition so let's rename local definition
-+as rtl_get_ra().
-+
-+Upstream: https://github.com/jwrdegoede/rtl8189ES_linux/commit/c7bf7590bc0d7252005fd0496898ad420a85e1ae
-+[Giulio: adapt to the rtl8189fs branch]
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ core/rtw_odm.c                | 6 +++---
-+ core/rtw_recv.c               | 4 ++--
-+ hal/hal_com.c                 | 2 +-
-+ include/wifi.h                | 2 +-
-+ os_dep/linux/ioctl_cfg80211.c | 2 +-
-+ 5 files changed, 8 insertions(+), 8 deletions(-)
-+
-+diff --git a/core/rtw_odm.c b/core/rtw_odm.c
-+index 54d3a12..a2b0f22 100644
-+--- a/core/rtw_odm.c
-++++ b/core/rtw_odm.c
-+@@ -273,7 +273,7 @@ void rtw_odm_parse_rx_phy_status_chinfo(union recv_frame *rframe, u8 *phys)
-+ 				RTW_PRINT("phys_t%u ta="MAC_FMT" %s, %s(band:%u, ch:%u, l_rxsc:%u)\n"
-+ 					, *phys & 0xf
-+ 					, MAC_ARG(get_ta(wlanhdr))
-+-					, is_broadcast_mac_addr(get_ra(wlanhdr)) ? "BC" : is_multicast_mac_addr(get_ra(wlanhdr)) ? "MC" : "UC"
-++					, is_broadcast_mac_addr(rtl_get_ra(wlanhdr)) ? "BC" : is_multicast_mac_addr(rtl_get_ra(wlanhdr)) ? "MC" : "UC"
-+ 					, HDATA_RATE(attrib->data_rate)
-+ 					, phys_t0->band, phys_t0->channel, phys_t0->rxsc
-+ 				);
-+@@ -389,7 +389,7 @@ type1_end:
-+ 				RTW_PRINT("phys_t%u ta="MAC_FMT" %s, %s(band:%u, ch:%u, rf_mode:%u, l_rxsc:%u, ht_rxsc:%u) => %u,%u\n"
-+ 					, *phys & 0xf
-+ 					, MAC_ARG(get_ta(wlanhdr))
-+-					, is_broadcast_mac_addr(get_ra(wlanhdr)) ? "BC" : is_multicast_mac_addr(get_ra(wlanhdr)) ? "MC" : "UC"
-++					, is_broadcast_mac_addr(rtl_get_ra(wlanhdr)) ? "BC" : is_multicast_mac_addr(rtl_get_ra(wlanhdr)) ? "MC" : "UC"
-+ 					, HDATA_RATE(attrib->data_rate)
-+ 					, phys_t1->band, phys_t1->channel, phys_t1->rf_mode, phys_t1->l_rxsc, phys_t1->ht_rxsc
-+ 					, pkt_cch, pkt_bw
-+@@ -407,7 +407,7 @@ type1_end:
-+ 				RTW_PRINT("phys_t%u ta="MAC_FMT" %s, %s(band:%u, ch:%u, l_rxsc:%u, ht_rxsc:%u)\n"
-+ 					, *phys & 0xf
-+ 					, MAC_ARG(get_ta(wlanhdr))
-+-					, is_broadcast_mac_addr(get_ra(wlanhdr)) ? "BC" : is_multicast_mac_addr(get_ra(wlanhdr)) ? "MC" : "UC"
-++					, is_broadcast_mac_addr(rtl_get_ra(wlanhdr)) ? "BC" : is_multicast_mac_addr(rtl_get_ra(wlanhdr)) ? "MC" : "UC"
-+ 					, HDATA_RATE(attrib->data_rate)
-+ 					, phys_t2->band, phys_t2->channel, phys_t2->l_rxsc, phys_t2->ht_rxsc
-+ 				);
-+diff --git a/core/rtw_recv.c b/core/rtw_recv.c
-+index 4c5a7ac..bbe8b42 100644
-+--- a/core/rtw_recv.c
-++++ b/core/rtw_recv.c
-+@@ -4663,7 +4663,7 @@ void rx_query_phy_status(
-+ 	wlanhdr = get_recvframe_data(precvframe);
-+ 
-+ 	ta = get_ta(wlanhdr);
-+-	ra = get_ra(wlanhdr);
-++	ra = rtl_get_ra(wlanhdr);
-+ 	is_ra_bmc = IS_MCAST(ra);
-+ 
-+ 	if (_rtw_memcmp(adapter_mac_addr(padapter), ta, ETH_ALEN) == _TRUE) {
-+@@ -4803,7 +4803,7 @@ s32 pre_recv_entry(union recv_frame *precvframe, u8 *pphy_status)
-+ {
-+ 	s32 ret = _SUCCESS;
-+ 	u8 *pbuf = precvframe->u.hdr.rx_data;
-+-	u8 *pda = get_ra(pbuf);
-++	u8 *pda = rtl_get_ra(pbuf);
-+ 	u8 ra_is_bmc = IS_MCAST(pda);
-+ 	_adapter *primary_padapter = precvframe->u.hdr.adapter;
-+ #ifdef CONFIG_CONCURRENT_MODE
-+diff --git a/hal/hal_com.c b/hal/hal_com.c
-+index 10d3853..5122a4d 100644
-+--- a/hal/hal_com.c
-++++ b/hal/hal_com.c
-+@@ -13218,7 +13218,7 @@ void rtw_store_phy_info(_adapter *padapter, union recv_frame *prframe)
-+ 
-+ 			/*RTW_INFO("=>%s WIFI_DATA_TYPE or WIFI_QOS_DATA_TYPE\n", __FUNCTION__);*/
-+ 			if (psta) {
-+-				if (IS_MCAST(get_ra(get_recvframe_data(prframe))))
-++				if (IS_MCAST(rtl_get_ra(get_recvframe_data(prframe))))
-+ 					psta_dframe_info = &psta->sta_dframe_info_bmc;
-+ 				else
-+ 					psta_dframe_info = &psta->sta_dframe_info;
-+diff --git a/include/wifi.h b/include/wifi.h
-+index cc67bb5..5f368dc 100644
-+--- a/include/wifi.h
-++++ b/include/wifi.h
-+@@ -456,7 +456,7 @@ __inline static int IS_MCAST(const u8 *da)
-+ 		return _FALSE;
-+ }
-+ 
-+-__inline static unsigned char *get_ra(unsigned char *pframe)
-++__inline static unsigned char *rtl_get_ra(unsigned char *pframe)
-+ {
-+ 	unsigned char	*ra;
-+ 	ra = GetAddr1Ptr(pframe);
-+diff --git a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
-+index 6549974..a7f6170 100644
-+--- a/os_dep/linux/ioctl_cfg80211.c
-++++ b/os_dep/linux/ioctl_cfg80211.c
-+@@ -6247,7 +6247,7 @@ void rtw_cfg80211_rx_p2p_action_public(_adapter *adapter, union recv_frame *rfra
-+ indicate:
-+ #endif
-+ 	#if defined(RTW_DEDICATED_P2P_DEVICE)
-+-	if (rtw_cfg80211_redirect_pd_wdev(dvobj_to_wiphy(dvobj), get_ra(frame), &wdev))
-++	if (rtw_cfg80211_redirect_pd_wdev(dvobj_to_wiphy(dvobj), rtl_get_ra(frame), &wdev))
-+ 		if (0)
-+ 			RTW_INFO("redirect to pd_wdev:%p\n", wdev);
-+ 	#endif
+Regards,
+Sergey
+
+
+Sergey Matyukevich (4):
+  configs/orangepi_one: update bsp versions
+  configs/linksprite_pcduino: update bsp versions
+  configs/orangepi_pc_plus: update bsp versions
+  configs/orangepi_zero: update bsp versions
+
+ .../pcduino/patches/linux-headers/linux-headers.hash      | 1 -
+ board/linksprite/pcduino/patches/linux/linux.hash         | 2 +-
+ board/linksprite/pcduino/patches/uboot/uboot.hash         | 2 +-
+ .../orangepi-one/patches/linux-headers/linux-headers.hash | 1 -
+ board/orangepi/orangepi-one/patches/linux/linux.hash      | 2 +-
+ board/orangepi/orangepi-one/patches/uboot/uboot.hash      | 2 +-
+ .../patches/linux-headers/linux-headers.hash              | 1 -
+ board/orangepi/orangepi-pc-plus/patches/linux/linux.hash  | 2 +-
+ board/orangepi/orangepi-pc-plus/patches/uboot/uboot.hash  | 2 +-
+ .../patches/linux-headers/linux-headers.hash              | 1 -
+ board/orangepi/orangepi-zero/patches/linux/linux.hash     | 2 +-
+ board/orangepi/orangepi-zero/patches/uboot/uboot.hash     | 2 +-
+ configs/linksprite_pcduino_defconfig                      | 8 +++++---
+ configs/orangepi_one_defconfig                            | 8 +++++---
+ configs/orangepi_pc_plus_defconfig                        | 8 +++++---
+ configs/orangepi_zero_defconfig                           | 8 +++++---
+ 16 files changed, 28 insertions(+), 24 deletions(-)
+ delete mode 120000 board/linksprite/pcduino/patches/linux-headers/linux-headers.hash
+ delete mode 120000 board/orangepi/orangepi-one/patches/linux-headers/linux-headers.hash
+ delete mode 120000 board/orangepi/orangepi-pc-plus/patches/linux-headers/linux-headers.hash
+ delete mode 120000 board/orangepi/orangepi-zero/patches/linux-headers/linux-headers.hash
+
 -- 
-2.47.3
+2.56.0
 
 _______________________________________________
 buildroot mailing list
