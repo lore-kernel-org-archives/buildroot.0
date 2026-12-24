@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A418606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 10:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A721606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 10:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=SloUtBxW
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Qr5Uo8Td
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8E74881119;
-	Thu, 24 Dec 2026 10:58:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6F21A40D61;
+	Thu, 24 Dec 2026 10:58:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0iA1np7r-33g; Thu, 24 Dec 2026 10:58:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org DC61680F6A
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798109896;
-	b=oKnh53Oe1Mr+WlECS9O46C+7D3LyqJ/f3dcNXen1xb2A/IzsXsKut72mTdkiIWruWkHJ
-	 jo9hrTwiaSLcR0j1BY3fCFe+h1mBWllBsX9e3WBP28unYtAKOcgOXkXsTSwzmFvSTDaGb
-	 GJ0p89ApXLZqNiu9k7DVmQIfkttAjRBXN/p5Aa2mbUA2+1rUnjghd6q9ZZhz7+LnPxpN9
-	 3922dhuzk4tmNI8df7Wf+t0Fp9rV7YrG/K18oB4RsZSs4qKFuDQc0eQPAcVZUAw18eO7R
-	 mKjcE4aq7cEoB/czXirwjH3J5TEGH/4tOE/hVDpL2ZBMF/yRepeLnx/j61rhQqqde+w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oEGiapHHyrAy; Thu, 24 Dec 2026 10:58:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 3C82B40CAA
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798109900;
+	b=Zmjfb6KvS+S8Zz35zB9k6xHleXxNbr6/O7TBA8bAVTKacWxV2LVyKt8bJi60S9YM+h+M
+	 tVvwjP8D9vfkjC1wqYhJQEKvbMdC7WmapOwhA4e0Xx1NW8Xuv0XBVQhuPGpJYz4nL9Qwd
+	 r5kmDeBrMuAIS7BCSeWtyve9ia83KlAg4Atoem0y46mCm9sXu9Mjme5uV/NbQ+zsNeu8J
+	 cBKv9BLwT3oK/UYbEj/El4sNawlDnIGlcu+XgDaRIcxCahmkFhv9qrg+D9bqhSlSZc9ub
+	 DqQrG8zfw1T5GR0hd08TdPk67f1VU2KVkWkYyhORBzqRyoxNhebwAi47ZCO86ayZlSw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109896;
+	c=relaxed/relaxed; t=1798109900;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,96 +31,96 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=55mNTFawiJmGQbXIfSYuwwXIeKV2DsUbORrTDLcQJ4w=;
-	b=JlMu1Q8kFsZFnIuyIqPQgn39wErrmwm5DrDUXj0F+snlLwloWoWxWslus/NeD1GnmMJt
-	 7vRxi8sN2k6P/7MaH+Y5VQoGursPRHHdoczoyPiJ4IzYuJvmRjtgeFnbMRuaolF9irqOr
-	 Nuyqc8G9PB4kHOAU8lpBzD2kU5sIsYWmrDYjw0AxarGFi3X/m/6qMPU5LokwDPDu2Z/Vk
-	 QChoQ7wvAsJYzWHBQIQaNZ+/HflqRA3SWhc58v19m5o+gzSUDE6Uw0jv9dJoSeYBd84b6
-	 tXUUazJU6pVGo2eSIsQ5rw49EGpQM91BXk7zibL4IVeipY18A0xg4a9B9XaeGci985w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=6Yb6fFXE4+WSs3j/vSdas+QJ2K3BT9RQtlGw4w28IUE=;
+	b=c4Atu+z96rvFG+1fOD6au/VS0QUV3kQZSz5bztnES4Zn6xM0Rmj4pjURI69iJp3gXe23
+	 zicQbTY1gQvenYGvaT7hVC0WhAcIvNjOjSKdGs76Z9yPI5xl0otEHDbi/pSD1pcK3ljl+
+	 0POSKmJrtkSbu/SGDBb5VYyLDnDpesEZHNRTbk/FQFmHmREvn0dQFPx20FajoUvtqSQ25
+	 Q3o7W8mfEcy+4xgmMFi7BbrTcpqhDPuLgAXiUcInI0gprv8lQ4dmyAuYB1P8nSmvrULG+
+	 RwMFV0+TSsOn5T34HCj9P7dh5RKD4wKf8euPNdoItF/FRG819ZDw7XxjcyAOX58Bwcw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798109895;
-	bh=55mNTFawiJmGQbXIfSYuwwXIeKV2DsUbORrTDLcQJ4w=;
+	s=default; t=1798109900;
+	bh=6Yb6fFXE4+WSs3j/vSdas+QJ2K3BT9RQtlGw4w28IUE=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=SloUtBxWXeCn6tJHd4Z5/JNjLy7wO+Sgaql3Vc5G44GWG5kOOGrj1+gj0sgx0gfUI
-	 y/lFKSHt+45FjprDdjPZ8aud26EKIWAZtzAYC821Z5ZZscpZ2WbzxP6CIkkKe65ENd
-	 +oIE6tGpqAQ6NWexcI5UATeVm+FEIt4c1OUjMgKcpMKTX0gy+4LdpogDoBMcMoTr+F
-	 A0/LL+HRlbEJ+P3zzuR6Ry/guY33JE+Ylu0FNVorZxOSdcesOGCWGBvr/Z+HiqbotO
-	 PuqIFTYCFXw92qj29w3qFEBE7NZ2+6smRRXE1nk+rNkCWfwzG0c0ka29xvWTMzcAEB
-	 GgHN7dKWigTXw==
+	b=Qr5Uo8TdVaCpYq9SiF9NYlsXfG7KhmSjv3me6zkq3fvk7L64OcLf4xpaIJEDXTRfM
+	 xPO8U5u5WO2rPCO13DFoqDJbyr/awXgLT4EMm4rn8HUEgJQFbFOpocwhh20AuLY4r2
+	 DIhXkBmAp9IIdbW4YLnXmwrRMPkN2vKPTWf2GBBs5ofiAL0DtX6MMTSwLfpP2OY4mF
+	 T5UCZogKDh82IG9HrtDKsG+xzr94DJR6RfMrrGYp0hNwfTLdkpgxaZehXkERwSJ595
+	 wqpkSVxBafizDCp74RLg2M45kD1/dP5a34NGfvcNazn7uxPA3voZxs3jRCJl97PM1o
+	 01dOqxZgM7PpA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DC61680F6A;
-	Thu, 24 Dec 2026 10:58:15 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id B9253D3
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:12 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3C82B40CAA;
+	Thu, 24 Dec 2026 10:58:20 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id E85B2D3
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id AB457606A9
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:12 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id CD5AB4008F
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XqbTzfm_A61t for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 10:58:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 383CE60689
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id r_PVGFo4CWir for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 10:58:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 4D5B34008B
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
+ client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
- [IPv6:2a00:1450:4864:20::32b])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 383CE60689
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:10 +0000 (UTC)
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4a1fbd52ab6so19049665e9.0
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 02:58:10 -0800 (PST)
+Received: from mail-wr1-x430.google.com (mail-wr1-x430.google.com
+ [IPv6:2a00:1450:4864:20::430])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 4D5B34008B
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:13 +0000 (UTC)
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4f13ac1b5e1so1637069f8f.2
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 02:58:13 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798109889; x=1798714689;
+ d=1e100.net; s=20260707; t=1798109892; x=1798714692;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ml4o3MxJQ4GGf5y12FLf3zT7MEyqy410lkPCVSzyz6E=;
- b=Rrt4RyI4ZJ3aN5EquLj/ittbRy8UYYEslTvtxsJo4hGGBjVEzTeiyaapmR+6Obzc/9
- M/gLHkGXlg7ZWL8c37P4v1lGLvlJvGSFcT/1eGfY2pnnUXwkgvte39+UZJmQnrSoTTdn
- LPpTbxpvl8WotC8oA/mNC+2hGbZVarownqdWIQuHVBX598bXPmbSt7iU5meDyCyfkYp4
- ejU2/7uK4H74dCm46CSaq9LhK8pLq71wSsPJCxWpmz4BtY3NfwJVejv1auW4A+yBDEDY
- G6dv0S8oglFRP8ZMcrApQTzFzlGTZpmEC8hcI86h/mNR4qvEnfsbgoDRP2MKOE/j2ewL
- JG8w==
-X-Gm-Message-State: AB4q+uFxowafk0AxfRQrjeyvrxTmqYPcu/Wz75P1/Y3+O8nvXbGBL8qP
- FiHgfOMkw1ez5rm41CI/cStaerC1UiEZiOQKPeQ/XuIU+FLL9Hg1yGmh1fYvuYx0d1yYDbGZgfJ
- 6wbzEZas=
-X-Gm-Gg: AZFdTZfE5F+NHLF6VdisWVKL9fABCHlH0o2wrTe7d+wD5trLTIFMfYhnD9sXL3q1mH+
- 9XK23mN2qIyH/rIicSIx4LCV7yunXwJxOa+nYOZDpN6JyNOJot8tU7aCIsjq1hUou7qxQt9sbXR
- G0n1cXY+oKYFTNO5FXFt4s8ro6pf9JSUhHTR3UndMEADxW4BMrkJOucEhEtW614vv4vIk1Y2Yfj
- YITR7prwscK0nbCEndYHx0NlWvJHuODZqTpEYhfv3ESXlRY3pVikUviH/K9v29rHB6fq8BLKyC4
- wVIc+aTFKFKREMYR4/gw/sGwSLa/Jj8AVDD9Iknz2Wg6GmfHFqYPhREAW23cYBHY3wVoF1gR88u
- iJ6h4O/mFOfRuzFmip32B8bbiMt/RIB6wIZw/SquPD2VZichwdP/ft4HbbgQZfOh1r6gvm7268y
- WCa75gNa6IS+V7nEfBMADwqsV6C0EQSJR/Fj4b3yz6kKxEZ6vkDwhUS4zMYlRY8T6cRNrbSGWHE
- GnK0pCCHhAfABR21xmY3RtRv2MaomoThdZjciQz0HQWN6Ys+eJzG0anYMpf+1aXppQ3lfmzsPgO
- VB5EQPtUehtIdC0f7LEJID5eoAeIeY8Z+XGy75GMyfLQ6MIlwyYpxR/n9AL/7lKj+zNRyhpsFQ=
+ bh=HURbed7uVM/Wb+TwvF6Gj+IEE/KdsPiRleR8cmQoVa4=;
+ b=IsBj+492pMiI1IkoBg48rXJfiGZOvdbW6/T+AUl3W2xz5k4SfrF9oCa3kI2EfoiFlR
+ ATO6UgOPWIIIoDD8cwZDRhBjt7h3VcFw9iLRksYiBy+bZhkaUi3Jh9MZh/qC+TzoNWy8
+ 3l2sSijWTcwTsGfJa9rnGA5hKq4vxqxRwfkI2ymIhopR5OHoy6BmAuUD3mxDOdW72eJG
+ X8zYh9kEj3vDjr1MdDgxOSEzDzflkfB7YcOp9e4n+HHwTjwQEkRSFtmwIyDzYlaxUjeG
+ tWm9ihoiLwG2nd88Fg57ty8qaHWrCHh1HtA7AezYTBgmg4IMUnonWDn9v15aGd535QjE
+ FtRA==
+X-Gm-Message-State: AB4q+uGn3KoqH0oVm1j4yK6tczLrPFeyt0XP3KN0DT7Kanx4f2lyEs34
+ 5hQvzniK6HIovg6BtLleOUd0u+1id32MDW/DU2l9QVhGWZwFdAY54AlCQ+v5aJqKfJ1Ix4MsuZO
+ hfoSbWqg=
+X-Gm-Gg: AZFdTZfu7zJpJ+3FBEpcVV0G+DeZgiSBnE+GbTc3PMmP0iyegZVPp3NneOF9F+DeP/o
+ c9gU/rD+0xJp4Bpsd+bufOBY5g9eiSQMw3VioFMlJFaxRrKxJodVdY5H0kN5yrGd5tfkZiBCf1z
+ J5B3VzDVu8thc/ruFucN39UqhDgP2UtkDaAJKJkFErXAJ8CmjHU/JNDbZFFyWMcU6vpMkjIMrFk
+ UurojRCxz5RKyiw/xZz7k62uf8+ME2OzdgFGqGyjN0f7Vy4+IShDPxgVZP0qflD7YKPUPsIHAuv
+ Vwe/8W71rywHEu9ZiB/NMWXx+NsIoVAAzJ7UDtQa217ASf03c5tBrYumblu6Gj9vHn8eD2rqu8Y
+ mOxfVxjkmK7JBFyqa32xddBPcWnz+sqcnmuU2DdadoqJEPW/XEs8tx2TuSLyUSRq1fyheMPdu7F
+ NGvqj1JZINtxK86Mtyr+aYtjSwWZt/82Zv87DEXrmW5SguNZS1RqiiXEel6Y/y750qmezZEp/zo
+ JZMARMO2wpDhXMKV4ldRNUum6V0/NU6oryp6LoBEeTveNa+N2Pebuvcw/O5nXFZr2zKkO6gjMPC
+ aRpnx6CzIzyKdZ30zxokQ1Qw9223eKYUazVOFWOt4lvbNSeI0SJcOTBaDPee7Bzb8tAyS+DJWQ=
  =
-X-Received: by 2002:a05:600c:34d6:b0:4bd:cc46:866b with SMTP id
- 5b1f17b1804b1-4bdcf896c32mr138941725e9.12.1798109889136; 
- Thu, 24 Dec 2026 02:58:09 -0800 (PST)
+X-Received: by 2002:a05:6000:1a8b:b0:4f1:3dd5:c475 with SMTP id
+ ffacd0b85a97d-4f13dd5c5fbmr9934498f8f.46.1798109892087; 
+ Thu, 24 Dec 2026 02:58:12 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff8a077ccsm20804800f8f.26.2026.12.24.02.58.08
+ ffacd0b85a97d-4efc12e8f12sm28699423f8f.37.2026.12.24.02.58.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 02:58:08 -0800 (PST)
+ Thu, 24 Dec 2026 02:58:11 -0800 (PST)
 To: buildroot@buildroot.org,
-	Michael Nosthoff <buildroot@heine.tech>
+	Yegor Yefremov <yegorslists@googlemail.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Thu, 24 Dec 2026 11:58:06 +0100
-Message-ID: <20261224105808.687819-1-raphael.melotte@mind.be>
+Date: Thu, 24 Dec 2026 11:58:09 +0100
+Message-ID: <20261224105811.687899-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20260206095423.3550198-1-buildroot@heine.tech>
+In-Reply-To: <20261209205515.3025811-1-yegorslists@googlemail.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH v2] package/resiprocate: drop dependency on
- Boost.System
+Subject: Re: [Buildroot] [PATCH] package/libffi: fix linking with glibc <
+ 2.34
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -136,40 +136,90 @@ Reply-To: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> when switching to the CMake build in 79adde0180e834f839c770caa14d5253544d9719
-> it was missed that the requirement for the Boost.System Library
-> was silently dropped.
+> Since libffi 3.8.3, closures.c calls pthread_atfork(). Before glibc
+> 2.34, this function is only provided by libpthread_nonshared.a, which
+> is pulled in by -lpthread. libffi isn't linked with it, so libffi.so
+> ends up with an undefined reference, and every program linking
+> against it fails, e.g. libglib2:
 > 
-> Signed-off-by: Michael Nosthoff <buildroot@heine.tech>
+>   [...]/sysroot/usr/lib64/libffi.so.8: undefined reference to `pthread_atfork'
+>   collect2: error: ld returned 1 exit status
+> 
+> Add a patch, submitted upstream, that searches for pthread_atfork()
+> in configure and adds -lpthread when libc doesn't provide it.
+> LIBFFI_AUTORECONF is already set.
+> 
+> This issue has been present since commit 07c0bc3755d7 ("package/libffi:
+> security bump version to 3.8.3"), which brought in the upstream
+> pthread_atfork() change. It only affects master, but should be
+> backported along with that commit.
+> 
+> Fixes: 07c0bc3755d7468380262401c2602ab65579355b ("package/libffi: security bump version to 3.8.3")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 
-Applied to 2026.11.x. Thanks
+Applied to 2025.02.x, 2026.11.x. Thanks
 
 > ---
-> V2: fix name in commit title
-> ---
->  package/resiprocate/Config.in | 1 -
->  1 file changed, 1 deletion(-)
+>  ...ith-lpthread-when-needed-for-pthread.patch | 41 +++++++++++++++++++
+>  1 file changed, 41 insertions(+)
+>  create mode 100644 package/libffi/0002-configure-link-with-lpthread-when-needed-for-pthread.patch
 > 
-> diff --git a/package/resiprocate/Config.in b/package/resiprocate/Config.in
-> index ba68ad8e59..6aaaf1b9c0 100644
-> --- a/package/resiprocate/Config.in
-> +++ b/package/resiprocate/Config.in
-> @@ -33,7 +33,6 @@ config BR2_PACKAGE_RESIPROCATE_DTLS_SUPPORT
->  config BR2_PACKAGE_RESIPROCATE_REND
->  	bool "resiprocate-rend"
->  	select BR2_PACKAGE_BOOST
-> -	select BR2_PACKAGE_BOOST_SYSTEM
->  	select BR2_PACKAGE_OPENSSL
->  	select BR2_PACKAGE_POPT
->  	help
+> diff --git a/package/libffi/0002-configure-link-with-lpthread-when-needed-for-pthread.patch b/package/libffi/0002-configure-link-with-lpthread-when-needed-for-pthread.patch
+> new file mode 100644
+> index 0000000000..0f04843593
+> --- /dev/null
+> +++ b/package/libffi/0002-configure-link-with-lpthread-when-needed-for-pthread.patch
+> @@ -0,0 +1,41 @@
+> +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+> +From: Yegor Yefremov <yegorslists@googlemail.com>
+> +Date: Wed, 9 Dec 2026 19:16:55 +0100
+> +Subject: [PATCH] configure: link with -lpthread when needed for
+> + pthread_atfork()
+> +
+> +Since aa9acfb6 ("closures: give a forked child a private copy of the
+> +dual-mapped heap"), closures.c calls pthread_atfork(). Before glibc
+> +2.34, it is only provided by libpthread_nonshared.a, which comes with
+> +-lpthread. libffi isn't linked with it, so libffi.so has an undefined
+> +reference, and programs linking against it fail:
+> +
+> +  libffi.so.8: undefined reference to `pthread_atfork'
+> +
+> +Search for pthread_atfork() and add -lpthread if libc doesn't have
+> +it. With glibc 2.34 and later, musl and uClibc-ng nothing changes.
+> +
+> +Upstream: https://github.com/libffi/libffi/pull/1204
+> +Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+> +Assisted-by: Claude:claude-opus-5-5
+> +---
+> + configure.ac | 3 +++
+> + 1 file changed, 3 insertions(+)
+> +
+> +diff --git a/configure.ac b/configure.ac
+> +index 5a2a16a4..9ed2d35a 100644
+> +--- a/configure.ac
+> ++++ b/configure.ac
+> +@@ -86,6 +86,9 @@ AM_MAINTAINER_MODE
+> + AC_CHECK_HEADERS(sys/memfd.h)
+> + AC_CHECK_FUNCS([memfd_create mkostemp])
+> + 
+> ++dnl Before glibc 2.34, pthread_atfork() is only available with -lpthread.
+> ++AC_SEARCH_LIBS([pthread_atfork], [pthread])
+> ++
+> + dnl The -no-testsuite modules omit the test subdir.
+> + AM_CONDITIONAL(TESTSUBDIR, test -d $srcdir/testsuite)
+> + 
+> +-- 
+> +2.34.1
+> +
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
