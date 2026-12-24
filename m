@@ -2,112 +2,107 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7ED606A320
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 17:58:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C97C606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 18:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=QcgSmvoh;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=OL/GjPOH
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hq7S7sYx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=GsACYvQl
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0A33160718;
-	Thu, 24 Dec 2026 17:58:57 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DBF5060718;
+	Thu, 24 Dec 2026 18:00:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ytDLHNM5rTuD; Thu, 24 Dec 2026 17:58:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 74DCD606EB
+ id rmYE2g6KhHDQ; Thu, 24 Dec 2026 18:00:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org ED1CC606EC
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135135;
-	b=CvncCNIQnFpm6jIzpW8cRJJ+rPyzIVdVspAXDdnqEE+h4HdZtyXF9qV6TGpLu2q0Mc6J
-	 09Ynp7iU7mDRyloL2VwOiB0sweBFYhL4UKQDJuDMoFArMdRPa9DKRBpgsjB8qn23/UZc8
-	 uwjqiO8ozPQiYFqMa1tZWeZQgn56ITT6PX5fM5TKxYFhTC2cZAtCD9QzDZLBw6bRLh5A4
-	 UPmxWzYOBKnbbCJQmSN93tGBhGbn76uUyoh4v8PQvFPQuf2tqq55P5zf1f7x5YArjbp/V
-	 gZGPjznRcFlVnBHHXi9IJVWePKcDfVsZIv6GNYAW6BAezYcvrtHV+YaaplfC1bQt9jg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798135248;
+	b=Y53K4TdZjtgEeg3u7zGH2g9DyxsczMHMYKqn9irqBM8D+oE9OjFhPKsOoE0AcHUwfKKX
+	 S6XGr56fV909p7N/OvP5HB5PbiLTXj7VaqAUZ6DHctESGHYoj3GoC5aOozw4XRdrLSlfV
+	 iAW6fx+Kihlmd+xeuuencFWSqtdFrjh2ZujnriyCCJoddeHg17OPaBDd/O2To5EA9C2jD
+	 Rtke4z8Bc9Zu0tssAIlcXxXsJNGuWjANVBqu3KDKUDBR1JBWYhmP/Yt6udrWFAJe9G92w
+	 /lvZKZBdfd57U15IqaY3Ixv8Paunexmdw9bcoBGwWXYKP0Yu4raFV42xGScGkLsn7bg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798135135;
+	c=relaxed/relaxed; t=1798135248;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Wge4YAQFk5l09qMfa5Lo1cdJUG/QSkbBt/Wh9gH5bdg=;
-	b=je8E3a3XW1Q7VWL6jJROyAO2sctJ/myfegHqmPdOYMUFwiuR3U9JekNHYp2JidvpFv+/
-	 uGhJd61klNkwcS+htelOWdqhRk5b+dRcFH+No7P8zQjUz8yi5Y4Jd7VI1itU4mjvoyNcq
-	 jAlbPoKyEw8Vmmyja7BAEWOBrC1NHBJli8IzgycheUkvs9RhpimnWuyYE1aF7MDE9Ut1c
-	 Xx5VZXT2v79RpNJivEh+vgnpEBfC+uGtXcwrltFRWu9qaLp6yz0ijJaANf+zwHnEQUCsv
-	 dCZs1SFivDPTW6ldeHO5H4l8SW3jtt8lIJtB1p0LW1YPILR9GjmEqOOMDvrSEdrGTXw==
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:MIME-Version:
+	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=FlnMo3yrf27GeafQdYSyWeAfUDVyjY4N6PlISvEOb6o=;
+	b=Z2Zryce/LEfe++uFJIuc3f7Ia5TKrHW4NnTsUIBnhnY7uYJ/fpP8KDowckcypOMsDKmC
+	 fn5QLxe34whqnXD9M0DOA0yVkYNkzOL51E6kVw92cX/z7I1u/nT1Eaw1SHNMKz8K1xIlk
+	 l3pLOahqFpXGdnYPOmuju28FVcSwoKS6vnvrIvpcx3rm6G+ONdANX4SHE504VfOfRbB83
+	 usoI9V8Wz6urH04Oh90ehW1XAl9ksRyA5xbL5uwiP9vh8oZwFRTng1ePbQUtpN+dyYuF2
+	 cSZINXyQTsfbLGQIIQekY5PQx9cJEnBKD1uJ6P1Jw75/HMF8yA/9RxVaQZ9+XYa+NMA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b="OL/GjPOH";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798135135;
-	bh=Wge4YAQFk5l09qMfa5Lo1cdJUG/QSkbBt/Wh9gH5bdg=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=QcgSmvohf25iVBQlv5nBHiU6h9Sik27Y0lrVh1dSdqNTYvYnDd/Lkbx9iBHCmd5Z1
-	 uUUb0IU9znzkheuxfUAgIhLyWMiNofHXBBzHxYdlX5oqxyCkQCy97Zwln5s/fPnWr3
-	 /DGDk4xOTl6JK6p7UfH55L3YwQ1UUoVZXfkQ8O+A+dwaxhsEIQ3JrQ+Y7KTTuZmJqc
-	 vyG19OosP4tdfq2vNYlSA6nMzxWNl0oCKIBVHjsVPaIKGHDX2ONb27uASi9IPP0i5l
-	 qrDecPzKxq6U66TkdmW4WVd2pV3gHGdet3WJznFBuijXncdN1ujGqd2FRdob7FNzf9
-	 HkwlRi4zR0msA==
+	s=default; t=1798135248;
+	bh=FlnMo3yrf27GeafQdYSyWeAfUDVyjY4N6PlISvEOb6o=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=hq7S7sYxXq0o1LFsFZDH+M/GuG0d5m02KhvPQHm7Kc1yRd5cT2j3y/N22LhEG4JJo
+	 b9Zvnzfo2nOfCI5OM6aLi2qCekQHDvWvxR12Orxw+pY7efV731yC/6KyCMCLioEPD+
+	 LRuiMSkN3FO6uvirm5E8UE8wefoSkLt2r+pB8cJOb7EY9O7sVQkNVJAPgI5M1LRUcR
+	 MXbII8bWUwkMI3NU2MliDkqg0O9qLh61sv4sLV6PyOYJ5dn4sRYGyEk8xjLr8s+Qgu
+	 8UQQeKaqR14t4ZU/4/1+grkURkospDMszoANvNX16qZHMdSl0lwrVbbT3OYJdmU5p9
+	 86L81e8x3x7rw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 74DCD606EB;
-	Thu, 24 Dec 2026 17:58:55 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 63E702F5
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 17:58:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id ED1CC606EC;
+	Thu, 24 Dec 2026 18:00:47 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5891B75
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:00:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 55E95606CE
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 17:58:54 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 49D6240609
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:00:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eLMR-vEFvMHT for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 17:58:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 74460606EB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=62.149.156.56
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.56;
- helo=smtpcmd0756.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vWafxAsB5T7I for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 18:00:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 1F7084019B
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=62.149.155.101
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.101;
+ helo=smtpdh16-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=OL/GjPOH
-Received: from smtpcmd0756.aruba.it (smtpcmd0756.aruba.it [62.149.156.56])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 74460606EB
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 17:58:50 +0000 (UTC)
+ header.s=a1 header.b=GsACYvQl
+Received: from smtpdh16-2.aruba.it (smtpdh16-2.aruba.it [62.149.155.101])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 1F7084019B
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 18:00:43 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id gn5TxRv3oiOfWgn5TxBygF; Thu, 24 Dec 2026 18:58:47 +0100
+ id gn7JxReZKFTWRgn7JxBSLD; Thu, 24 Dec 2026 19:00:41 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798135127; bh=7SpvfQ/1PaQG9RHRIUinxSpyq5/h9auoucJvlfcEU90=;
- h=From:To:Subject:Date:MIME-Version;
- b=OL/GjPOHWYNeL5FFP4ULV4kvEromI5yDyxlHS7MDi3fQ0Oia/gHtAAXAqDc3ETCqD
- c980ASs/ilfGxZ7g3fxDgDD8F2wAA15hthpIx6GYmYYEhsbiuXATf6ZXZFlw8dNDQ6
- cljL33uc41tZUB6zNlehD+8yEIoKV33NarJQvGNv9WFXLQuAtV5xcxQ9KdqYdQfLht
- 2AfPH3U7fyu+Q0+h+6gb9BfNlbWXlgPQtmTCqHiLhgejeeQaGOY4VR9Jwv898qzsX7
- nWFsH4L0Mx2B0aQ6TStiU3sNvm0qluZ299QDgyk844aEl03qzq1qqqu99epCYUSDC7
- xuNfTVhUxGrqg==
+ t=1798135241; bh=pVRTr3M09SfFBsfzk3vojU+yJ6kzv0aioVMsSYMn2Uc=;
+ h=From:To:Subject:Date:MIME-Version:Content-Type;
+ b=GsACYvQlxT7Rpmf4VGKDwH2t4ZgHmNrVApUvUGT+Xbwra6cnlgUq6qda1x/cu2J0c
+ /Ko2goaYBYXWFPoSXqLBHjRVbDZY4zeVEWAezBmvcaCUYkaR2bNY5HYAH8tHwC8l1J
+ GtbAt14Pvv6/NoOisfMFmffRzFMcGiDtE24NcoB+MJjdpK2lPjGaAKQNQczr2lN41w
+ 0C14FqNO7Q46qyLsuOGCM3fCRmpKc6WBmJKU1BvQUXxl6fE/TyPUu8vsjB/ZeQRc84
+ w4szFAqv0zZnM4bkO6/1BDB3n2Al2V+vFD8oCNsrXIYP0bXPuvmGKxK+7CUjcn/Bdl
+ FLDR7rMkoYMbQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 24 Dec 2026 18:58:47 +0100
-Message-ID: <20261224175847.2705677-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <ZsbXKHaE9TKpZjJz@waldemar-brodkorb.de>
-References: <ZsbXKHaE9TKpZjJz@waldemar-brodkorb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Thu, 24 Dec 2026 19:00:41 +0100
+Message-ID: <179813524120.2708924.7594430500839635286.br-v2-1@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfN4Mi1P7/C1v5aO2/uD9I4YJ9f5qsjilUWlrpxMNJTgDt+XHc8nuv5qL1uXvA9dHRw6Ms3/oYPE6rEdvswzECzFArMCBYgHO8Iws5UXYoAOCWtbwJvfn
- ll0UOIl2RMjH8N9zIm3MTVM6WMWNmVdRLw4GQhsLGVVi1ORNd2zxCkdBwSxtqCx3KR810JKagQqAW9R7BBd3O6eLD7HWlVmHJ741q26KH+kGJQs3CM//qcUL
- QCFkAFuBWrgyfeYoiJoAcTadByHxcAm2rhP60CJFsrQ=
-Subject: [Buildroot] [PATCH v3] package/libsepol: fix reallocarray detection
- on Xtensa
+X-CMAE-Envelope: MS4xfHD7n3qOWnD2n/jnotRaacYr4g0G7gn8Xd203kdYzoolBlPvTJZ59Vwhfb+rffAdJBpUzMBTQ3eOYcAWc2nGW7yJhMBWe4YuqiRfMzT8Bss7Ky+MU6Ob
+ Fh+rd1BrMe2Sz+aBi+YIFnVczdiOBOoxuVSHtCzpk+bzDyb/WHBbh8M6KpniM91Iq9nbTdrCO0Z7bbVFMUBBfc30WOWt5UPDjZs8vtpewRVCdUsxjTIuZKEw
+ 7t1BemOGtHaiwfhd9jiYTOdl43bF5qaZ9+q7jFhUt9gQh0C6AD/RTZRQV39Zgq2y
+Subject: [Buildroot] [PATCH v2] package/libtorrent: make openssl mandatory
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,106 +115,76 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Waldemar Brodkorb <wbx@openadk.org>
+Upstream commit 364b8f4edd5b (libtorrent 0.15.3) removed the
+--disable-openssl option. Configure warns about the unknown option
+and requires libcrypto even if Buildroot did not select openssl.
 
-GNU ld for Xtensa reads back part of the file it writes, so linking to
-/dev/null fails with:
-ld: final link failed: file truncated
+Select openssl, add the dependency and drop both obsolete options.
 
-libsepol links its reallocarray check to /dev/null. The check fails, so
-libsepol declares its own version, which conflicts with stdlib.h:
+https://github.com/rakshasa/libtorrent/commit/364b8f4edd5b9d0bbc57aa28fb74c1fca86816e4
 
-private.h:98:21: error: static declaration of 'reallocarray' follows
-non-static declaration
-
-Link the check to a temporary file instead.
-
-This is a workaround. The long-term fix belongs in binutils, which
-already fixed the same problem for hppa:
-https://sourceware.org/bugzilla/show_bug.cgi?id=19526
-
-Fixes:
-https://autobuild.buildroot.org/results/906b204e87e496dbe2b1481c312a404cfbac1f99
-
-Fixes: 5e960f272b24 ("package/libsepol: bump to version 3.5")
-Signed-off-by: Waldemar Brodkorb <wbx@openadk.org>
-[Giulio: rebase on 3.10, link to a temporary file instead of a.out,
-name the binutils bug]
+Fixes: https://autobuild.buildroot.org/results/0e27b614039a8be0c56005aa1f7e6fdbad13b35b
+Fixes: 234556893672 ("package/{libtorrent, rtorrent}: bump version to 0.15.3")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
-Changes v2 -> v3:
-- rebase on libsepol 3.10
-- link to a temporary file and remove it, so that no a.out is left behind
-- explain the binutils bug in the commit log
+Changes v1 -> v2:
+- Explain that upstream removed --disable-openssl in 0.15.3.
+  Keep the original dependency change.
 
-Tested with uClibc-ng and the Bootlin stable toolchains, building libsepol
-and libselinux:
-- Xtensa lx60: master fails, with this patch it builds
-- x86-64: still builds, reallocarray still detected
-Build only, nothing was run on a target.
+https://patchwork.buildroot.org/project/buildroot/patch/0c8afd4287dacc70711fee66910e7a8e39c786a5.1798102464.git.giulio.benetti@benettiengineering.com/
 
-I used an LLM (Claude) to investigate the linker bug and to prepare and
-test this version.
+ package/libtorrent/Config.in     | 3 ++-
+ package/libtorrent/libtorrent.mk | 9 +--------
+ 2 files changed, 3 insertions(+), 9 deletions(-)
 
- ...k-the-reallocarray-check-to-dev-null.patch | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 package/libsepol/0001-libsepol-src-do-not-link-the-reallocarray-check-to-dev-null.patch
-
-diff --git a/package/libsepol/0001-libsepol-src-do-not-link-the-reallocarray-check-to-dev-null.patch b/package/libsepol/0001-libsepol-src-do-not-link-the-reallocarray-check-to-dev-null.patch
-new file mode 100644
-index 0000000000..789febb811
---- /dev/null
-+++ b/package/libsepol/0001-libsepol-src-do-not-link-the-reallocarray-check-to-dev-null.patch
-@@ -0,0 +1,36 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Waldemar Brodkorb <wbx@openadk.org>
-+Date: Sat, 17 Aug 2024 19:05:42 +0200
-+Subject: [PATCH] libsepol/src: do not link the reallocarray check to /dev/null
-+
-+GNU ld for Xtensa reads back part of the file it writes, so linking to
-+/dev/null fails with:
-+ld: final link failed: file truncated
-+
-+The check then wrongly reports that reallocarray is missing. Link to a
-+temporary file instead and remove it afterwards.
-+
-+Upstream: https://github.com/SELinuxProject/selinux/pull/439 (closed, the bug is in GNU ld for Xtensa)
-+Signed-off-by: Waldemar Brodkorb <wbx@openadk.org>
-+[Giulio: rebase on 3.10, use a temporary file instead of a.out]
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ src/Makefile | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/Makefile b/src/Makefile
-+index bb2b7f5..03af0a0 100644
-+--- a/src/Makefile
-++++ b/src/Makefile
-+@@ -31,7 +31,7 @@ endif
-+ 
-+ # check for reallocarray(3) availability
-+ H := \#
-+-ifeq (yes,$(shell printf '${H}include <stdlib.h>\nint main(void){return reallocarray(NULL,0,0)==NULL;}' | $(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Werror=implicit-function-declaration -x c -o /dev/null - >/dev/null 2>&1 && echo yes))
-++ifeq (yes,$(shell tmp=$$(mktemp ./conftest.XXXXXX) || exit 1; trap 'rm -f "$$tmp"' EXIT; printf '${H}include <stdlib.h>\nint main(void){return reallocarray(NULL,0,0)==NULL;}' | $(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Werror=implicit-function-declaration -x c -o "$$tmp" - >/dev/null 2>&1 && echo yes))
-+ override CFLAGS += -DHAVE_REALLOCARRAY
-+ endif
-+ 
-+-- 
-+2.47.3
-+
-
-base-commit: c031ec3cbb7646c6296195b0b61f4ac6d293cd4d
--- 
-2.47.3
-
+diff --git a/package/libtorrent/Config.in b/package/libtorrent/Config.in
+index de6487a758..62bd9abc4e 100644
+--- a/package/libtorrent/Config.in
++++ b/package/libtorrent/Config.in
+@@ -3,8 +3,9 @@ config BR2_PACKAGE_LIBTORRENT
+ 	depends on BR2_INSTALL_LIBSTDCPP
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS
+ 	depends on BR2_TOOLCHAIN_HAS_SYNC_1 && BR2_TOOLCHAIN_HAS_SYNC_4
+-	select BR2_PACKAGE_ZLIB
++	select BR2_PACKAGE_OPENSSL
+ 	select BR2_PACKAGE_LIBOPENSSL_ENABLE_RC4 if BR2_PACKAGE_LIBOPENSSL
++	select BR2_PACKAGE_ZLIB
+ 	help
+ 	  BitTorrent library written in C++ for *nix
+ 
+diff --git a/package/libtorrent/libtorrent.mk b/package/libtorrent/libtorrent.mk
+index e4189ba957..c397f2227b 100644
+--- a/package/libtorrent/libtorrent.mk
++++ b/package/libtorrent/libtorrent.mk
+@@ -7,7 +7,7 @@
+ # When updating the version, please also update rtorrent
+ LIBTORRENT_VERSION = 0.15.3
+ LIBTORRENT_SITE = https://github.com/rakshasa/rtorrent/releases/download/v$(LIBTORRENT_VERSION)
+-LIBTORRENT_DEPENDENCIES = host-pkgconf zlib
++LIBTORRENT_DEPENDENCIES = host-pkgconf openssl zlib
+ LIBTORRENT_CONF_OPTS = --enable-aligned \
+ 	--disable-instrumentation \
+ 	--with-zlib=$(STAGING_DIR)/usr
+@@ -20,11 +20,4 @@ LIBTORRENT_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -lexecinfo"
+ LIBTORRENT_DEPENDENCIES += libexecinfo
+ endif
+ 
+-ifeq ($(BR2_PACKAGE_OPENSSL),y)
+-LIBTORRENT_CONF_OPTS += --enable-openssl
+-LIBTORRENT_DEPENDENCIES += openssl
+-else
+-LIBTORRENT_CONF_OPTS += --disable-openssl
+-endif
+-
+ $(eval $(autotools-package))
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
