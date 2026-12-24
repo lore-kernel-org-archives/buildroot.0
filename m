@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1C9606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 10:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84519606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 10:58:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KWuq0mSo
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sUnkW5xY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 28E0F81182;
-	Thu, 24 Dec 2026 10:58:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6094960BBC;
+	Thu, 24 Dec 2026 10:58:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wyIpzQQfQTDf; Thu, 24 Dec 2026 10:58:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org EE75B81154
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798109915;
-	b=JY1t5DlNSO1QXSAWs6RfXoB1EgUYTx5hKT/u1pZNECfPGPkaCEBPmxtTKtBUHRg6rbDy
-	 Sql6XfIWk5S5EEuRtodH9rJRe5qejGRJZdxF3Qq9LPERY2mwqwdB++y8MA57vTmUWcVFP
-	 6Z26cacGgODPoIyPNS/Hf+pEJLFOOoLW4+RqyjBc2ph7ngwjAfC8m5M2PLx1OMC8hvkNh
-	 9osie614v1TrQzAlJtXnudh5xO/BLLN80oY65oAj8g4B5bTQ6+jCZO+mvx2VxlVBlEWEy
-	 OIP1eDGCUUySUQjo712LbQXiEo8guQ/TTcn8RWc2WGfbWHYvk0kUmgc8nG7mRy3gEhA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2QDb0VRUPLUg; Thu, 24 Dec 2026 10:58:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7EA1C60BF7
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798109921;
+	b=MCoNg1bIRpDCxy3Ybqy6RsjoyzqdvnfLYcB5grZqsRsYrE/yvs0YI/ITg2oUcMaw0IhH
+	 IJJ8KaERru98VRlT8tP5/puJOzdi9yAxWHhGqpWA8ViVQN/VuHcuoSIDVhixKyUjfU+2f
+	 O3mktyxteR7CVEmZw+VzbPWtf84GGdf4ylyY/N9ajBeik4C10KN8wEwf9TNfBFBEuOrdu
+	 MmttPCoVkSyllmf4eGbHgBpay4asde7cGvBTU5zlSDZh28Z900+EPbu2BFix8ywJeorPN
+	 YhZ8YoJfAEAXlbDPwJboyuHDDuRmKLmn4OYgajkXZHZioS6ujnq1r5vH27p09lR6fNA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109915;
+	c=relaxed/relaxed; t=1798109921;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
 	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=HFajnpvKc7xacmVlLU/jx/iEot3qN+HwLultzpACJ5M=;
-	b=djwyWvhItjih9tdkbE2v+1lfkNrWkWIZHUWZVkSuf2h04v9doKDJxnHuJOmY9wdyNrpd
-	 7/d694Ty33NReYOyADeJ39MKOsqHwPl6PHr5hvFRSwFK7lc7oBFsjSB87L+AjY9bX5HH+
-	 USNdz31oCqsHfBaqzNmKiXAO2Bi6t6Eyli28ELWSqpkeb+21Rramrc3o1DZ7CdwAoHAVs
-	 FZh9v2AwgAAHRPPyRgGdzbIPk6HxHu9DgcOOCvdU3czFAjYCyeZdjnqLQXFLpW1u8+NW0
-	 eDXwf/0ZUtxcAFyvtJaYKWcCKdLenUpMH5g5p7n0IQH4qYCwvh8TIfjf2v0xmUKoZgQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=8kmEfWIJbiLQEaZxk5zDC3/2Bkeb361J93Ldsi6iSfw=;
+	b=Kik2Vn8RhOad4ALAJRBUvCdG9X0YGqyQS6hHMhMSAFB9MdwwYvFZBfz/lW6Xe0vUfgy1
+	 N495Gvtt2CzuEFnYGLyUwnHqBMJ7l0JwXYNhBFANbDFy+I4EMBQzffN6vwDh5BY7v6cwH
+	 Nu+ezlB/n2o5BZ+gXedu/IVUHTV+jxgsoXdn25Z35yA+FrxAThrbR6f4tFKpHufuFkGtL
+	 JJDlmr7QFl0aHv5qMZOgcdf/kHuT7oUNKGUY7+w8mR/o23Zuh/ZBr21i9sZfrtoiaN347
+	 HGhigFc8w5vvy4FvKCk8CbuyRqDlnkY3IygO98hRkCdzXPCYQpoq3ckxyBp1V3WLdcg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798109915;
-	bh=HFajnpvKc7xacmVlLU/jx/iEot3qN+HwLultzpACJ5M=;
+	s=default; t=1798109921;
+	bh=8kmEfWIJbiLQEaZxk5zDC3/2Bkeb361J93Ldsi6iSfw=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=KWuq0mSoFcpWDjPXllxLnwysiiuqGoPulz18Lp8igvqxExu6QGNIBL7nxI5tVue9S
-	 iLKEMPQXW1bXJwOQimmV9OMMBL9vtd78GloKszCCBoV/AF7Bi+SbSLzAUen7cJE7xx
-	 nmlIJdz+jsS69bgClhlYezEYX63TKMmL3yWK2ckKX1FFQROguVQZlB6q3f1wq9+qFg
-	 BDI2e6eUYifkUGD4sXEwxvIYZEvEgc0Jbg9WX51vcfhyelVLUvRszSpmub380sEbT1
-	 sLUKTr2u0wITUlxnCG+mxzHtvRLicoglLG5hjLLvMU8opomSmIpmuYaHE8dVFg5k+W
-	 i960cDs0v5Q2w==
+	b=sUnkW5xYHetTkYIm/a9He7mC1HNdJp6dLSLh+58ZPJEPmLmaNhc1Zku6v+V2omnPT
+	 KDZqEq0jB/1T5D++gr1GjfnPcccnjrcayLvuWFvbFAnE947RsHZGS9uYDzyn6dEAC8
+	 jThaY0uuQX4Tmg6LFuxjzOHpcfoWOdH5YdyEjrpE8QVciLS9qmq+zi4veBO6ZQY5oY
+	 Fd6Ti90xabeSKqkd1gxA0p7/0d90cjEwJDmPdxBBwzjpiZbdAVKAkro87hG5D2Vkbg
+	 BeIFkoOw5uuQETynqUXjVpobu9LCLT2hiR52m71t9CJ+d5KFj3IY5oIemlnM7J68+t
+	 Izh8v0ZoZhQAw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EE75B81154;
-	Thu, 24 Dec 2026 10:58:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7EA1C60BF7;
+	Thu, 24 Dec 2026 10:58:41 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id F3226D3
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:31 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 1159FD3
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id D975D81061
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:31 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id EBB55811B5
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rvOyRbRzx05K for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 10:58:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ECE24810CF
+ id LASZm6WBPg7s for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 10:58:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C368B8116E
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
  envelope-from=raphael.melotte@essensium.com; receiver=<UNKNOWN> 
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
- [IPv6:2a00:1450:4864:20::333])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ECE24810CF
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:28 +0000 (UTC)
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bdc09f8e68so25457335e9.1
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 02:58:28 -0800 (PST)
+Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
+ [IPv6:2a00:1450:4864:20::32b])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id C368B8116E
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 10:58:35 +0000 (UTC)
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bd8494ac86so25223155e9.1
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 02:58:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798109907; x=1798714707;
+ d=1e100.net; s=20260707; t=1798109914; x=1798714714;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=g0u3nf8G9iF/JrudBp83OBkjTucrEc+duYsuJ1aXn7k=;
- b=mO6t215BA/3SgQeOIwAyjsy6DZ582pzqQu8COfwP9wQlEfJhhNxaa7ol4iRr45AYyH
- rbdqkloNbSeNmWrT8HFvcYcwj+fKnIqrbYjhSogn4r+0Mu2bDlJBWjjYyZcvOBPiAGyA
- QyeEGGMDIxQI4y+mtmdSSXxzCX1hI/jZZ2duGiMa0FpcYiv0s0yi68IjE3RH4Z60MZvR
- ra4lDcsziwJZWOXe7E8uFojs5OQn7HmLSZyyiDD1HJwvpUZ0vLGAsrJJiAU0xHmgTUDC
- 1fMQsRpV14N+vGVsLhZBG7d2a6PJoqXyLy1i/CM37JVg+UPoOiBC0ALlCd0ofdiLm6uJ
- MucQ==
-X-Gm-Message-State: AB4q+uF7Kd681JPia7kncC6AKttXNpEOfDPa/3gLgSkt011xnYO+L5Mk
- 1LE+Q5m9x64WRm3lRlYJxCaaUaGtyJsUY0YDL8lhtGP8gP175KNySy0Xc/l0xm+zIVrGeP84G29
- uJ/FA3dg=
-X-Gm-Gg: AZFdTZeGjnSsMuPMQtIcxH1fKuOuopwlyd/fxcXpJmiwljDK/nJ/tppmlCnisgzN6kf
- sbKDc9fRv3LLfA3xTBV2MpDFHU/vKnJNQkrLzm6S3GN9zO27et2hEkrp80CG7MMHHwbm3g4j+x7
- k3pmjTnrqukFWRjKVHxZbF5I9hIBwA/yFhYEsqNAqk21wHLyGxk6tOBvtnrvJRuoWID+VEioRBd
- fd4Lk7pa8vh/MhXqGTpSNwOOGjJzAGFbQfRwPjaIh4j5E6RMU5J4RwipthfwRRPdvWOPn6ZMMnK
- /kP+PKfV1OsYFKUCCVpMKHXC10GXUPIT4QLcxcUcuG61+aD4/CIAF1HeQsjkjHAEiccFKj0hTI7
- Z5o+2DaRg9+oqOW/vmIy1p1NjLs0Reo0EIRqZBtP4nEwTWZD4HZ/VaOKY9GtrCUQ3PhVsz/KOoV
- 0cCrPw8YJ2hZeUYvoNhJWhtezmCbyR8N7CqVYfAoJ0ygfvkkSwI1vTnsNKTy9sEH2P38ca94Oqv
- LVGRaCU3Z+nLaQggQGeKx/GgF6jYCJYdmUZhI8Q+XWNTX8PGwb7HXroQ0kMZHId4bW4uzAGA8gV
- g8h+QQuuEGE6ISeCu8WfwUXhQ+w168QxS6C/ZDHsqI1BRpzJDRf94g==
-X-Received: by 2002:a05:600d:406e:b0:4bb:7757:fe6d with SMTP id
- 5b1f17b1804b1-4bdcf89557dmr145243955e9.11.1798109907133; 
- Thu, 24 Dec 2026 02:58:27 -0800 (PST)
+ bh=9Wa/fntrfWk094bIa1PvSN9GcCTRwjikeahzIGAQPV8=;
+ b=BYLkvw2YpEAqM0LsxDN2OGme5CnKKpdSYVOr4Bx8iIHMkBokd/JxeyS1No9ckjFHAk
+ llk2RAtKwOZMikuk6rWho4v90kXueRzH/Q6zp5JkvwNF8aUTJxffiqLXNMumdchz9b1v
+ DeDwBftooZZif+EE4f8qlDt3Q3iyu3EA8ZAtkArywJ4uhAWl8pS0SkKLh73LvtjWzu/B
+ 9HqRREeQSoUCrWsbh22x89wORkL2nTbLVJAtAYhQ8yYAc/jz5MPxiEu5XFehbe31zA3G
+ vMJ+o6pQX9+iOlYAFQRWX3WP/EatbmR+Hi3WtUQovuMsHH3U74Yv+TV0KEKoHVbhjlc2
+ TycA==
+X-Gm-Message-State: AB4q+uH3/cQW+dYLFMR9lm/OieS5hRjV5iH65SPRGlbkAJTrWx+pSn2x
+ QdIQEVTbg9G8KzevYZUccgXXZ+puMfRXmyA905XeUxoFvfyHZEJAX1tammJzkuP/OMxYg5flh9o
+ a9veldcI=
+X-Gm-Gg: AZFdTZdgDxfxP2hidYCif423+OO+j27tahVWfIhVHClFVXkpi2UpI3SNdMeu4D5mzRU
+ dYcZ9udveIVJQkKYqw5jdvb6hcNq1eJnRLVMhWIAt9SMhrsUQ0dAkSKt3O/H1QKg6XaWb8YRxRh
+ jZf0DFOn8l+agOLj77LE9Qa9S8saM2tk8/PDIwi/O3EMqkE9zAJnAD893Whq8wrEKs5X7IXcq7J
+ +7w4uc3Y34wwC/bimVzauT+ns4AukLQmeqHGdlJLT5TTPgTVxYuSOSZt4os/+6uXNOOwTB9hb1p
+ evnGAD4TD2TDjVm8ZpgyIOKcuqY5b1iQTwrR+LTwbGScfMS5CkUnS/o+qssa4NzLMn2SgY/HNtl
+ DXn+AC8J738rd/d8jJkiJ3W4Curu8CYLDN6fm+jVdL1krLFGBUZ2V7owpuPMx7+EKlwScA9y2zU
+ ekARJwSpGnqyU5uIbTZ0yAxpnck+NgkjWvGD7qy6EZwel6GVEBgf8l5QjLlS8XdX9QKXE7H1Kej
+ HIgL044+uT9n1AgaTFJdmmiF8+Nk/r/54Dry/7hBdpAk/is3+buHW1Xmj0mOGJUbCUqS9Mdgnuv
+ 8ctXdjy29jdd3rVgMLntUYwLXzVLgyMIPMaFpoP+3yBGxr7qrz6RiG3Nq1mU+VjbA2tgNfCfhw=
+ =
+X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id
+ 5b1f17b1804b1-4bdcf8abc58mr151067255e9.14.1798109913728; 
+ Thu, 24 Dec 2026 02:58:33 -0800 (PST)
 Received: from debian-hp-1 ([212.233.51.18]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae2a5171sm506773775e9.2.2026.12.24.02.58.26
+ ffacd0b85a97d-4effa7a9f11sm16910656f8f.15.2026.12.24.02.58.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 02:58:26 -0800 (PST)
+ Thu, 24 Dec 2026 02:58:33 -0800 (PST)
 To: buildroot@buildroot.org,
 	Peter Korsgaard <peter@korsgaard.com>
 Cc: =?UTF-8?q?Rapha=C3=ABl=20M=C3=A9lotte?= <raphael.melotte@mind.be>
-Date: Thu, 24 Dec 2026 11:58:24 +0100
-Message-ID: <20261224105825.688156-1-raphael.melotte@mind.be>
+Date: Thu, 24 Dec 2026 11:58:30 +0100
+Message-ID: <20261224105832.688227-1-raphael.melotte@mind.be>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261214165037.819616-1-peter@korsgaard.com>
+In-Reply-To: <20261214173542.902600-1-peter@korsgaard.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/{glibc,
- localedef}: security bump to version 2.44-101-g30ff431b19
+Subject: Re: [Buildroot] [PATCH] package/git: security bump to version 2.54.1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -143,88 +143,69 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In reply of:
-> Fixes the following security vulnerabilities:
+> Fixes the following security issues:
 > 
-> CVE-2026-124024: IBM1390/IBM1399 encoders may read past input
-> https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031
+> CVE-2026-111760: Recursive clones are susceptible to Remote Code Execution
+> https://github.com/git/git/security/advisories/GHSA-vp2w-7xxj-jvxr
 > 
-> CVE-2026-121757: CP949 decoder may read past input
-> https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0029
+> CVE-2026-113408: Path traversal in Git allows writing to arbitrary file via
+> cloning and committing to bad repository
+> https://gitlab.com/gitlab-org/git/-/work_items/809
 > 
-> CVE-2026-146838: Potential buffer overflow in wcrtomb and wcsrtombs with the
-> CP1255 charset
-> https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036
+> CVE-2026-114467: Out-of-bounds write possible in Git when git-merge(1) used
+> on tag with more than two GPG signatures
+> https://gitlab.com/gitlab-org/git/-/work_items/810
 > 
-> CVE-2026-136270: Privilege escalation in AT_SECURE programs using
-> OUTPUT_CHARSET environment variable
-> https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033
+> CVE-2026-114469: Out-of-bounds read can crash git-apply(1) when binary patch
+> inflates to very large size
+> https://gitlab.com/gitlab-org/git/-/work_items/811
+> 
+> CVE-2026-105437: Heap corruption during large merges
+> https://gitlab.com/gitlab-org/git/-/work_items/814
+> 
+> CVE-2026-114466: Arbitrary data can be read or written through
+> git-fast-import(1) and git-fast-export(1) features not marked unsafe
+> https://gitlab.com/gitlab-org/git/-/work_items/812
+> 
+> For details, see the Github writeup:
+> https://blog.github.com/open-source/git/git-security-vulnerabilities-announced-7/
+> 
+> Release notes:
+> https://lore.kernel.org/git/xmqqh5hosgw5.fsf@gitster.g/
 > 
 > Signed-off-by: Peter Korsgaard <peter@korsgaard.com>
 
-Applied to 2026.11.x. Thanks
+Applied to 2025.02.x, 2026.11.x. Thanks
 
 > ---
->  package/glibc/glibc.hash       |  2 +-
->  package/glibc/glibc.mk         | 14 +++++++++++++-
->  package/localedef/localedef.mk |  2 +-
->  3 files changed, 15 insertions(+), 3 deletions(-)
+>  package/git/git.hash | 2 +-
+>  package/git/git.mk   | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
 > 
-> diff --git a/package/glibc/glibc.hash b/package/glibc/glibc.hash
-> index dec3d5b4b5..4e58881fad 100644
-> --- a/package/glibc/glibc.hash
-> +++ b/package/glibc/glibc.hash
+> diff --git a/package/git/git.hash b/package/git/git.hash
+> index 0b927e5989..5bb03a8aad 100644
+> --- a/package/git/git.hash
+> +++ b/package/git/git.hash
 > @@ -1,5 +1,5 @@
->  # Locally calculated (fetched from git)
-> -sha256  5721806a1c59122cf9746a907381ebc73d32b82bf8b22a07d8345c61dd8e795f  glibc-2.44-92-gc7f65355ebd788c705ef6dddd6030bab679f7791-git4.tar.gz
-> +sha256  e9439d22243cecd710ebca1424ab271b415fda942b7b15d2c98a32a2215e9a06  glibc-2.44-101-g30ff431b19ff87d122dcfab5b6f44fca7361f053-git4.tar.gz
+>  # From: https://www.kernel.org/pub/software/scm/git/sha256sums.asc
+> -sha256  f689162364c10de79ef89aa8dbf48731eb057e34edbbd20aca510ce0154681a3  git-2.54.0.tar.xz
+> +sha256  ca988eb9af7d8770339df7cdc38106fec8244664ff886840767cb9be3ef0e16c  git-2.54.1.tar.xz
+>  # Locally calculated
+>  sha256  5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e  COPYING
+>  sha256  1922f45d2c49e390032c9c0ba6d7cac904087f7cec51af30c2b2ad022ce0e76a  LGPL-2.1
+> diff --git a/package/git/git.mk b/package/git/git.mk
+> index 10ef081223..e027fd017e 100644
+> --- a/package/git/git.mk
+> +++ b/package/git/git.mk
+> @@ -4,7 +4,7 @@
+>  #
+>  ################################################################################
 >  
->  # Hashes for license files
->  sha256  edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6  COPYINGv2
-> diff --git a/package/glibc/glibc.mk b/package/glibc/glibc.mk
-> index 7cc6e851be..62a15945c2 100644
-> --- a/package/glibc/glibc.mk
-> +++ b/package/glibc/glibc.mk
-> @@ -7,7 +7,7 @@
->  # Generate version string using:
->  #   git describe --match 'glibc-*' --abbrev=40 origin/release/MAJOR.MINOR/master | cut -d '-' -f 2-
->  # When updating the version, please also update localedef
-> -GLIBC_VERSION = 2.44-92-gc7f65355ebd788c705ef6dddd6030bab679f7791
-> +GLIBC_VERSION = 2.44-101-g30ff431b19ff87d122dcfab5b6f44fca7361f053
->  GLIBC_SITE = https://gitlab.com/gnutools/glibc.git
->  GLIBC_SITE_METHOD = git
->  
-> @@ -67,6 +67,18 @@ GLIBC_IGNORE_CVES += CVE-2026-121758
->  # Fixed by 2.44-87-g809fd7179d4391debd553459e58c414ef59a32c8
->  GLIBC_IGNORE_CVES += CVE-2026-126765
->  
-> +# Fixed by 2.44-93-g18d998ebe1af122188e5b08f6904f38a0d2ec217
-> +GLIBC_IGNORE_CVES += CVE-2026-124024
-> +
-> +# Fixed by 2.44-95-ga19add984c222ca8da3a788990126a05e358b97f
-> +GLIBC_IGNORE_CVES += CVE-2026-121757
-> +
-> +# Fixed by 2.44-97-g72f64a83d56c1cf5108b6d991d5750e00570944b
-> +GLIBC_IGNORE_CVES += CVE-2026-146838
-> +
-> +# Fixed by 2.44-98-gdbfe61f146a2360cae7c1a02f1b2df7cdb053269
-> +GLIBC_IGNORE_CVES += CVE-2026-136270
-> +
->  # This CVE is considered as not being security issues by
->  # upstream glibc:
->  #  https://security-tracker.debian.org/tracker/CVE-2010-4756
-> diff --git a/package/localedef/localedef.mk b/package/localedef/localedef.mk
-> index e0f1f0acb5..48eecbb30f 100644
-> --- a/package/localedef/localedef.mk
-> +++ b/package/localedef/localedef.mk
-> @@ -7,7 +7,7 @@
->  # Use the same VERSION, SITE, and LICENSE as target glibc
->  # As in glibc.mk, generate version string using:
->  #   git describe --match 'glibc-*' --abbrev=40 origin/release/MAJOR.MINOR/master | cut -d '-' -f 2-
-> -LOCALEDEF_VERSION = 2.44-92-gc7f65355ebd788c705ef6dddd6030bab679f7791
-> +LOCALEDEF_VERSION = 2.44-101-g30ff431b19ff87d122dcfab5b6f44fca7361f053
->  LOCALEDEF_SOURCE = glibc-$(LOCALEDEF_VERSION)$(BR_FMT_VERSION_git).tar.gz
->  LOCALEDEF_SITE = https://gitlab.com/gnutools/glibc.git
->  LOCALEDEF_SITE_METHOD = git
+> -GIT_VERSION = 2.54.0
+> +GIT_VERSION = 2.54.1
+>  GIT_SOURCE = git-$(GIT_VERSION).tar.xz
+>  GIT_SITE = $(BR2_KERNEL_MIRROR)/software/scm/git
+>  GIT_LICENSE = GPL-2.0, LGPL-2.1+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
