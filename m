@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB110606A31A
-	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 14:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B64606A31A
+	for <buildroot@archiver.kernel.org>; Thu, 24 Dec 2026 14:47:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Kj4RAqQG
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=IRfFGkym
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B9ECE40B59;
-	Thu, 24 Dec 2026 14:45:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7B3DF60627;
+	Thu, 24 Dec 2026 14:47:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SZ0uEVsqumCj; Thu, 24 Dec 2026 14:45:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D7B5340B64
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798123514;
-	b=bA0imv2alEcaIUFrsVz3P7oLiejoZp9BSgJF8CEOTQStWQC7c87zUn2pzVTWWoQqgho7
-	 TSHXJW20m5BRQAiGAFkO0AzQS2hY/0khPU9m4Z46igfrAg/7WJhw+ndIaanto8l61m/cu
-	 8f60aADC2gQzfDqsIvOqZtNMdXDAFrCKfq7Z8dS1qMlLrxCqhWtAyDv4AivDd6IXQSU+f
-	 q29ADMc5vaxI2UbSoR1C4SLDPXlDdYMLMACq/OPmxghduKYfzgsdUX1E1Sk8wkD7eBKr7
-	 Snp6Foi38BCH/hpqkS9cbP2d+VwqZ8agbO0pMWKzVNyXLT4rV/kRqNltbfEdju0RLQw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8bxMcozDPT4f; Thu, 24 Dec 2026 14:47:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 88705606D5
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798123663;
+	b=jBesGareESfsKDiWGfKQXbb2Di02BgckERBl9T45FyTK6Ty9z3MHxU2EyDzt09P0GAez
+	 xaLufs51HVKVj5QLRq9OGWPdUdbGSkVuaTQFn45hD4H/qV5rokDl04ji37loc7Ha2111P
+	 peUuItdEhRrm5kIjjeGY+l/Ijil4k6qAIVXSu/psqjcbVAv7g/ZgFwXW6++e62d8hd15m
+	 WtLU30VJBG+QWGHmOMjrcaTsGSLGWZbIacUYnypWqp/JX8m11Su+vVCzkN9sXDFvN4TXg
+	 OhHerhJrinLbke4AMh6+DmLkCbDKvKqsDy504ntYp9WccZyaCj8+7Xs015CRKZU1cCw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798123514;
+	c=relaxed/relaxed; t=1798123663;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=IV7mL/kp6RCxhbW+4UrNVASI8rl6mn7beiq1G+zzPLw=;
-	b=Ck6h5UMvlWmQiEFgd4BjD846bHKuUS+6SNafzfYEyQw9GzS0bjZp37lVkdYR0FxQNbZn
-	 WtQT10bSKJCKvlX7jSEqUUgt/GOMLlk7B5sZYUmAWCLghv7ndGdfGMUiSvkMd2EeuIqTB
-	 1ZCLgJ99bT4lNMnF+dzc7tBEfMS9i3DLvARNbrxUdUa0RzitY8ulsXj87m6FIKXIWJOP8
-	 myLUHR7+XtzwGTiVos2OIM/dGYmY79z4enWGyvB8WVATa3BR70zzKyDrnA1SYc3/L5dEc
-	 vZc0/xc3/29FA+xqt4VV3Z0knK3btRhgAq1+HGAwOuejNsaXNPg5IwHEFKm6Uz6oO9w==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=5drtsJnLRLc+KpCfZhAa2tNa0lgR8/bOPWCFI1xUa2w=;
+	b=kFpSPfN/4UuZypYoJS+voGCWZcfMeHjErVnzRcCRapQPwP27p/GyLpQ+3VATVoDoUhY6
+	 Am97QWaer3vFscTihxYjcF+uTr4fzQjFmZaYwxeT1PSnTN4j48QBjawiygLzoCXIcGCGm
+	 fXX/DHhDEdlxBbnU75gQQLDLzcI0J7CxLqEb9qlgaclOcbpu7Q2Qz+ehlZSuzYgZMoUU6
+	 gCRpsz2Bw57hLxxMT2Pr9Mcg0LFSNvi5u106sOpItr3deXMbV5HTJKTfxOgfX38Y9RwvE
+	 1uzj21tbAIuDBSXDYP1Pgg6ojq4nYYEj5XET/5Ce5tFOp7o1tpSmgTjSWk9ZuinPuNA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798123513;
-	bh=IV7mL/kp6RCxhbW+4UrNVASI8rl6mn7beiq1G+zzPLw=;
+	s=default; t=1798123663;
+	bh=5drtsJnLRLc+KpCfZhAa2tNa0lgR8/bOPWCFI1xUa2w=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=Kj4RAqQGuflr8sdx4rkGWCk6x9LJeQsFmG/awPiIvSJdb/DPwNDhKSuGZFzamU40e
-	 yEQxoRElSreIVuxjKREto+kmUir09/vTpt6Fq8ul85WApup4+/wNiPdXyh5fZ+dQ/P
-	 jA2zIF4KTWvOMzJrwIBFHDc0qH4hntM6/sEtGksTDDP6loF/36cVN0fk3MrBM/cH4O
-	 zybZOGxrz2qoBXvz1uuqbRN7MI3TNsGk4BIvsM//eCdkUW7VjLmAkEVmGe+Cd/TP9Y
-	 vtdr2REuGif4h2neDuemq93/WJaVvCwW35ud2I/2KSGxrPJ0Q4uRrec7/uFPrAOhg+
-	 FR4oca/5NwdMQ==
+	b=IRfFGkyma40uMY2m7YwHeGTea8hzdJQwNn5rolHkERWxk17F8VBJAdv4GL7111YEt
+	 IVpiul2qpGLgFYxAdfisVbHKk4QI+8TqtfWCwgXAdb6lhlXCZTGAz9k8bFORW3QM95
+	 nQ8wxcXfArmbvsxlsHXUi1s3r+/YQQh7c2JyzJaGKwMHVVK7ETqJSdUi1UNna1SYAT
+	 9qiof7FczkssxtQwZfl9lV6UCaXZtRZa1Y/5wNdo8VBZETx4K3TxpY2tyM30D2uhxu
+	 FA0oBNHK16Eip1Kq7HB0oYupaJYTqUBxkMenFdntGrmB2Krw+ABv8+1ZVDljqeg5fw
+	 SCeb4g0OLfvIg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D7B5340B64;
-	Thu, 24 Dec 2026 14:45:13 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C228F22B
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:45:12 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 88705606D5;
+	Thu, 24 Dec 2026 14:47:43 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id B5B8E22B
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:47:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B384A40B64
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:45:12 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id A6554405F2
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:47:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id S3_jR9SNXblE for <buildroot@buildroot.org>;
- Thu, 24 Dec 2026 14:45:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B9F6540B59
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GVT6LqlsLKEh for <buildroot@buildroot.org>;
+ Thu, 24 Dec 2026 14:47:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org E39BE403FB
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
  helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp4.osuosl.org (Postfix) with ESMTPS id B9F6540B59
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:45:11 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id E39BE403FB
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:47:39 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id A219B1A1BE6
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:45:09 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id DB64B1A1BE7
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 14:47:37 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 6EB36604ED;
- Thu, 24 Dec 2026 14:45:09 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 9613A604ED;
+ Thu, 24 Dec 2026 14:47:37 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 6E301102F1ED1; Thu, 24 Dec 2026 15:45:08 +0100 (CET)
-Date: Thu, 24 Dec 2026 15:45:07 +0100
-To: Bernd Kuhls <bernd@kuhls.net>
-Cc: buildroot@buildroot.org
-Message-ID: <ay0v2u94OhcMPPOc@windsurf>
-References: <20261023182805.474759-1-bernd@kuhls.net>
- <20261023182805.474759-2-bernd@kuhls.net>
+ with ESMTPSA id C81A8102F1ED1; Thu, 24 Dec 2026 15:47:33 +0100 (CET)
+Date: Thu, 24 Dec 2026 15:47:31 +0100
+To: Adam Michaelis <adam.michaelis@collins.com>
+Cc: buildroot@buildroot.org, brandon.maier@collins.com, 
+ neal.buchmeyer@collins.com, andriy.shevchenko@intel.com
+Message-ID: <ay0wNqDxVNPlO32z@windsurf>
+References: <20241104-feature-linux-kmod-build-from-staging-sdk-v4-1-69dd47edc4ab@collins.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261023182805.474759-2-bernd@kuhls.net>
+In-Reply-To: <20241104-feature-linux-kmod-build-from-staging-sdk-v4-1-69dd47edc4ab@collins.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH 2/2] package/exiv2: needs gcc >= 8
+Subject: Re: [Buildroot] [PATCH RESEND v4] linux: Install artifacts to
+ staging for kmod build
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,46 +108,38 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Oct 23, 2026 at 08:28:04PM +0200, Bernd Kuhls wrote:
-> Upstream started using std::string_view with commit
-> https://github.com/Exiv2/exiv2/commit/476a5e23f9d9126942d2cfd8436ce08787d1c275
-> first released in version 0.28.0 which was added to buildroot with
-> commit 5e99e8a38282dbd810450c4be0156ea77e4c6e04.
-> 
-> Building the package with the gcc6-based defconfig
-> bootlin-aarch64-glibc-old is broken as detected by the Gitlab pipelines:
-> 
-> In file included from /builds/bkuhls/buildroot/br-test-pkg/bootlin-aarch64-glibc-old/build/exiv2-0.28.9/src/canonmn_int.cpp:17:0:
-> /builds/bkuhls/buildroot/br-test-pkg/bootlin-aarch64-glibc-old/build/exiv2-0.28.9/src/utils.hpp:5:23:
->  fatal error: string_view: No such file or directory
-> 
-> The build error can be reproduced with this defconfig:
-> 
-> BR2_aarch64=y
-> BR2_TOOLCHAIN_EXTERNAL=y
-> BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
-> BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
-> BR2_TOOLCHAIN_EXTERNAL_URL="https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64--glibc--bleeding-edge-2017.05-toolchains-1-2.tar.bz2"
-> BR2_TOOLCHAIN_EXTERNAL_GCC_6=y
-> BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_9=y
-> BR2_TOOLCHAIN_EXTERNAL_CUSTOM_GLIBC=y
-> BR2_TOOLCHAIN_EXTERNAL_CXX=y
-> BR2_PACKAGE_EXIV2=y
-> 
-> Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+On Mon, Nov 04, 2024 at 08:03:32AM -0600, Adam Michaelis via buildroot wrote:
 
-Applied to master after adding a Fixes: tag pointing to the commit
-that introduced the regression. If you could do this systematically,
-it would be nice. Thanks!
+> +define LINUX_INSTALL_STAGING_CMDS
+> +	# Install artifacts needed for module builds into staging for SDK use
+> +	if grep -q "CONFIG_MODULES=y" $(@D)/.config; then \
+> +		install -d "$(STAGING_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/build/arch" && \
+> +		rsync --exclude "*.o" --exclude "*.a" --exclude "*.dtb" --exclude "*.dtbo" \
+> +			--exclude "Image*" --exclude "*.c" --exclude "*.S" \
+> +			-a "$(@D)/arch/$(KERNEL_ARCH)" \
+> +			"$(STAGING_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/build/arch/" && \
+> +		rsync --exclude "*.o" --exclude "*.a" -a "$(@D)/include" \
+> +			"$(@D)/scripts" "$(@D)/certs" "$(@D)/Makefile" \
+> +			"$(@D)/Module.symvers" "$(@D)/.config" \
+> +			"$(STAGING_DIR)/lib/modules/$(LINUX_VERSION_PROBED)/build/" ; \
+> +	fi
+> +endef
 
-Thomas Petazzoni
+I am still skeptical about this because it seems very fragile, and
+likely to break with different kernel versions. Considering that other
+distros have the same issue, what about contributing to upstream Linux
+a proper make target that installs what is needed to build out of tree
+modules, which we could then use in Buildroot?
+
+Best regards,
+
+Thomas
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
