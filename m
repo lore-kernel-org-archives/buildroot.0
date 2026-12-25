@@ -1,144 +1,146 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB13606A31F
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 00:27:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7343B606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 00:27:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PrsvBXCu;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BarBLssq
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Pdz0SYuT;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VV4D3luE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 254716066D;
-	Fri, 25 Dec 2026 00:27:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 39D06406D8;
+	Fri, 25 Dec 2026 00:27:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jpRZiLKrfanR; Fri, 25 Dec 2026 00:27:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 12BC16068A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798158457;
-	b=q5bWApOe4tN/nDvpe5/HaniDxkGZsgg6dbQxiNROm7VGbZcY/aQVOm/rcMwgZ8pwRSZs
-	 CApIhFc/MfyqQk63AWECjg2clGzl1jtvDtg+1wbL4vJXL1T2zizT26F+ZTYEhVg1iNh/f
-	 rVkhrMXzYMWqukVp+ErJAeBpLOdoL0e0ZDv3qzEYGBtiim8g5B7lU6wpxHiA51fHiC4Uq
-	 QK5pZnAn4xvhOoc9schprtphwVpK0XAlhevtjz5Bm8ZmsR8696OUMF9g+co4W/IJQ4Wt1
-	 tdsibvJoxh74WtbqJxglLIpGeL4ymsGGS6DPcwXltoj9VLbY+HH+wKnFXyg2ozkAA3Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pfNrY2I2PRur; Fri, 25 Dec 2026 00:27:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 431B34067D
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798158460;
+	b=OjLG7SZS/I6W4qRlNd56H6J45gRxK1EtjEla1tHh/wTAOR8uRY1q8fenJwrr2iGiKueO
+	 4CFW+W0sDY9q3S1da+AZBTuufIgrrp+foK/LDEeCLyKmpgaWAE+1NpN6x0FyoFczMmpLw
+	 luj6kGS0ILUV+flQXJh7LLuUV5hsjcA9FXCPgnTu3C7VVmfM5IS7bHbbp8DvaBnPLbAHx
+	 V6NW3qF5zDvkRYCZ8ivN/T78wmYclk2AbBMSJI14L+MUuu+VRLKnZheJ8lqQ34h5Hr9XZ
+	 uTeKOMEseqC+XaXsPuPwTajrQdtsSOCJFI2FUnz2NdlL1QwMMfgm9y+umkgCr/5LXcg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798158457;
+	c=relaxed/relaxed; t=1798158460;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-ID:MIME-Version:Subject:
+	 X-Received:Received:From:To:Cc:Date:Message-ID:MIME-Version:Subject:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Cc:Content-Type:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=ZPjl49zgm3FwiH7vQrojPX7SDLwSkwewcThMNDUuv1M=;
-	b=PQBcY8gVSCHn/XoMqcw28XpcfgM/Q3SUFfmxPpv2/uUbkq0D5ybKdMNpyu2mv9lrAvcj
-	 yOguidb4a2mXlAakK12l14Knq13WBDz3Fnv2mTH2+SrTH4PUHD1gpQsAWKHLgBQ4/6n3A
-	 eTdlzS+vP2NYQKlhd/f4VSv08G5qrjNGhF7Ib4bfym5pJma/YdTGoqYyXIDfEoIIhIJal
-	 Ch8eP3kVAwnDaGwmsqn1Hvx8BshDSYvgQJNunHUBsvwr1tE1XYSozE8+E0JXoehNpLW4A
-	 0RY8x9LOCd16xEZlf3xPjRLklYr/xd5hA5jkg6YFb8Vh+1WT7tEIHkiu9ju7COye0wg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=igcbJD6N4r76DlW4sXmItLUt5teWc0hWR0+e42AZP5o=;
+	b=Andt0xKn5nwtUBbphNShBH4Tdy7qKToXDXrlAETIxSWo1XnbYO/8o3///I/AVgexFq5I
+	 oFA8h881B7Oieceg9sIwgSPAgni2TP4VYjkkWcNMF0BE+6JUd45VpqYR6dCCECRAZed40
+	 mv6YKS6Oj+U6LNfdIY7PEtFHpHFXEw8Zcd2tPkWIFeBciw2vPScDxGXKzZGVNfnxfcEbM
+	 To2L5MTGl0Zenl3pWsTUY8Udo4kHtt/LwBUp9bxWatdgz0JQb7LXe8t2mFm3vhRmidgTA
+	 SQNIWhHv1UwZbLngxUigohUgFUXmOhns9+06osL0i4h3aK7YkuZoZW/u8q8+dZSusug==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VV4D3luE;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798158457;
-	bh=ZPjl49zgm3FwiH7vQrojPX7SDLwSkwewcThMNDUuv1M=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=PrsvBXCuKrfgyfZO1KMmgkPYsCKbhNLFas+b7MsE/dp+MBUSlXUTioLeXeMxcCHn5
-	 S3vjwpxQg/fMJU6BE/Llcxx2eg9CQUthCb1jl8Q72Lx7AHulM1fc8pbs7r4xaHaAT8
-	 DSNWprfdYFfoLWfql+w2Rm7kyPiAxVGIq0yUxZdKEilMZk1ObjjlRm26JRjCo6CD11
-	 ua4MBXtHmk7BHZ6Zxpiq5msc241eB19imvM7S5XoLImNhg6rfPsqNojqLiC74730P0
-	 3ZfN6t0F6CK4678VawE0mxlyObKlMm41x1GZgvOAlPJmTDDNGKpN8a3Q925ZWr1wZ3
-	 cU0LP+vlvyKcQ==
+	s=default; t=1798158460;
+	bh=igcbJD6N4r76DlW4sXmItLUt5teWc0hWR0+e42AZP5o=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=Pdz0SYuT1y3XBtuIRl/oa9KHTFtxUxOYKASv97GUWDHDkGs6wQmTEgI0dsquDLfE9
+	 awzXWUUEKgmbo56cfCd+mIqpIFisClKDUfqdIfA4gAnFJTRnQn5eaJgF1dyCpgE0ol
+	 vZyTb/mip5bZ6LYuxdg1kJKFj7VUUaAQjIH4q4Xaq6OFTo2T0Rs2DdwT3Ah925mX2N
+	 aCDgmxZnYyHZj88ZO2grAvD3fIauf8tJEnaTa9PgFACquDY6RuLP+6SWDq00HEsYda
+	 47NXRu7nwz0dQizo+N/7EaqoysuvZHrtveZExRF2fk/NINga9AeE3rm/2qq7HNbsHe
+	 nLjD1V+yceuxA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 12BC16068A;
-	Fri, 25 Dec 2026 00:27:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 431B34067D;
+	Fri, 25 Dec 2026 00:27:40 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id B33A3389
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:27:35 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id E86C02FE
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:27:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id A4BFA406CD
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:27:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id DA3F640674
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:27:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4mkJRdjNKOhG for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 00:27:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5138840674
+ id k8pRqD1ls5Ij for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 00:27:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org A0DD94067D
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::431"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com;
+ client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
  envelope-from=pepe.schlehofer@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=BarBLssq
-Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com
- [IPv6:2a00:1450:4864:20::42f])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 5138840674
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:27:33 +0000 (UTC)
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-4efc9afdbe8so2054512f8f.1
- for <buildroot@buildroot.org>; Thu, 24 Dec 2026 16:27:33 -0800 (PST)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=VV4D3luE
+Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
+ [IPv6:2a00:1450:4864:20::431])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A0DD94067D
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:27:35 +0000 (UTC)
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-4f156d4b91cso160608f8f.3
+ for <buildroot@buildroot.org>; Thu, 24 Dec 2026 16:27:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798158452; x=1798763252; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798158453; x=1798763253; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5l/14gO1PDZ7lP5GT91OkeCBchAurxdwLkCmCTLNcTY=;
- b=BarBLssqWpWc1mq7MLp7vakQi9bPAW0ME8beh9XLwUhlSyHNADzGrWwhZjM9TMt1y/
- opIE0m1K1eVmKPhpBZwN2UkC3uCtjtLfLh+aLBJ1IvwDvFzDsI+FI1nUbUeY5XUgYkIK
- M7QqE1DfXErS0I+oSzpcAgOCV+SAE5pi6hT2Vc4J/wOcVpGs039B18N6v3bsHuYzSDa8
- Q2KBGbRdRVbVbzymw5Un0JNI/EckZDCmwSPkDFnkvVpjFanYrTFaZ+8+OgHmtBCyYOh1
- 2wRiuTNm3Bw48L6DGMcJxROlHO6OBszwBWoU0z4K1e61hKrEdwi4DdWDAwHwpPWeQXLi
- /P8g==
+ bh=v/qhUs2xJJiG7sqLC0R3B0CCYdgiMofN85NDxg5Kr4s=;
+ b=VV4D3luEwJqO/jVzdpHMWAYT2pVsSC/bUGnWDwfMthmbT5CUHjdlh0x4sk06T4LBsb
+ mgJIV8QPU0VMJRLJkBOmgAigzI7p+FvmBRW3x8oMooztPB8NIcKWz2ZnUinJBMECFVIL
+ nniON59yWCxAlPBGVrmSszq+oUMDARIJKwiYzBCEbICCltsuyJN9apl4Jdm73J7b1asv
+ CZMaGe77uViTQ1KUBdNAfelbgZVR4b8XLoqBWHYlPN4qXo/GmoRk8c+/94O+Cw9BP8Kv
+ B4w/IILw4e3c/0AnC9KLTAPNf0dF1YrFSiqboe14lpfiaqLkCT/oksyC4MgcI03o4b4A
+ qsWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798158452; x=1798763252;
+ d=1e100.net; s=20260707; t=1798158453; x=1798763253;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5l/14gO1PDZ7lP5GT91OkeCBchAurxdwLkCmCTLNcTY=;
- b=O35A2kdoLN/wNes1S56Zb4xy6qJjZBSqyS3dtXZS6OuJ2CWEcqItd9NoIK3oVzYxam
- P6wMrcLQ3gPhD3asKtlp1AJ3Qc024dxai8lkKVCF3+F+eQGj/jr8jqcXcNQtUctxcktk
- bFgLLO47BJUJ11ttEPDo7f6Xu/nDDjq3MQca2RkDlgielNK/iiLAgAUNuiCbM/FOLQrh
- b2VxO4YXTKNL+467NVCn/6HjPgXqRH0x90rXtTM5Qoks7HuVLmjc9nbGvtP7u9CU2Uph
- ZnlTPAdWTjefx8E0mU2MZ/9QpqrjP+jyP2VEMDPJiFmd+PEiWSDitiKOODG0G1SRvGsm
- EFAg==
-X-Gm-Message-State: AB4q+uGnXLfcA81ty4ChF1mlHNCN9emCJ4zUu2RheG3SIRYMNbDPAT74
- XaG/DQ6EexodLOkegxeLl4Qt2JNNuPa1QRbElGo6/+th/WWQJEH/dTfFtiUEjBZNYo4=
-X-Gm-Gg: AZFdTZcIqM8T3wdRlZ0MjTSHfx5wgwoqL4geIhJWUjUqHnTqRXznJKtaSbrrD+hSjbQ
- 0rCh0IXur1jamIm+Q5X2h08NJC/yif/Q1BzbA4P3UG+Jhh3cON2oqDhBDypNq7usJSnukq7LTbw
- olyLv32cr54j/FgpR4S/IVYUvpqNZVpxviw7ZVN2x5L5DHak6XpZ5tebhVZT+dmICKRN7I851vC
- 6ve+vCPQH8CL5os6nKqxB1GZl+9igH3eqQlJobIdP2uD7C6YjtydQf0cRMtA3u9Ook/g3mDqTIA
- fqwaSD26iKc4z95eD3YFd3KOMLcC+fF1pY4geAgm9cEuy8x6RhUlNEmz0HtUF4KGg7bb8YLpdzB
- wWzON+wCGFa0kwUwmmk35Fp3MNMS0KPLG4L6BF53r4o3cb7hVYcXNw7gxV3Ao7T70nXmvarWgEs
- lUxvzFo8NBpj/oSjrQLqHjI7CFAt7KS72WgK0k4NBX0KkDoL2QeLUg6yZvZ4sZ7vFkoAtj9RSIK
- 6h3RobYEcJjrCW1PQjMZf60CVujGvWpdNWnyl9yIS++NX6B93dO35CAfzcrpXFwLV1FtSIdrYc7
- W1HmknVLdOZv2pqRCSLEzVb1CXZEuV+TLE75/4XK8MdDiEl2YkJH9/hnDPKAHweZpIzO12xPjzb
- iZlbmtygSCouXSDXwPyzCYzdkrnQYOnhb+jYK6uxT01UehUwT+63OptkkQYFgNxg68jsBAPuqN7
- lfBU8Br0hIX7FJGoqwk/072o7HjcZbtJ06F87a5mpcRkO7edYhW/lLFsTikLm0zpPSS0mDCRbRm
- zln
-X-Received: by 2002:a05:600d:82c4:b0:4bd:b66a:f585 with SMTP id
- 5b1f17b1804b1-4bdcf8cc7famr186538085e9.18.1798158451843; 
- Thu, 24 Dec 2026 16:27:31 -0800 (PST)
+ bh=v/qhUs2xJJiG7sqLC0R3B0CCYdgiMofN85NDxg5Kr4s=;
+ b=eCMT2LkBEqIO9ELAXg894NIw8j2lh4zEAOA4pqtZyrXR1VzuP7TKEvAvmpOD/SBwfS
+ KwL4uy2cm/pbdudk9AlNLBLEylTaYXZ0+Et4oCfIU0r52Cu6qxC246xDEvYvV78a82R7
+ 6m2P1bgIUKY2XAwUME8JueQhroQFl22tGFSmrrOni9IItRtdd3WekYz0TIupPC5wiiil
+ bYOb4GAThkHDjMNXZIrwz1DQuK3dWR46lHbGgB20mc9rLmV52wy7vJA6yWhmbCVpSs1n
+ cJKIBwUjYkK8Hp6tYF7MiXebFp5OuE1NQpvNHTHwyHoNqWaqJ64v3Ig4koGy3BS01t1M
+ 21JQ==
+X-Gm-Message-State: AB4q+uEVTro34nc2bQv+/DFNEFeNeANMfP55ElOpGBDvjjD8yeHCIYa5
+ MADxDt1TZT1aA7CE98n1I11RF6qYHlsvi6hR9YKYESilp+twP9sua/yn1FrP5/AtHTw=
+X-Gm-Gg: AZFdTZfFCnvVIraWeZdeWxIS/9c8PoJlaZnAWBOB4zShLpVgIH9JcmS/bYR1bEGiSIC
+ 3rg8nP2xWm5TnJm+8V43qyR+tAC4dgFdOgy3La/57STQrvvfrMAhXeTmBUGBFvQ1nUfJ5w/IeuW
+ FA2mpYY8SJHpZveg3u0GcAdMOOYelCxHeABL6rZNcvfa5pqVmovewNBt0+EzDaXvzi6eMLeSbnh
+ eThKQ7EGls5NQTwSMS20s6qmNentFr3nxu6h55ZHew5kMAh/6s7Oj4LHMPS99K3W8+Ms5mkfKFo
+ LCfBxT1Tu8vsTDEn5MuyMkOe0MZICjeifQcx0Y5iiC5Ch0fR5v0/BTXTNpULi5va4dAeuMYP0Qk
+ suK5FT//DIgeRCT532qE3x2OMUDYdlTCUC4NJH7ouOgQKEDhlnHLGUVzOwPDCfTQKunNoBWmx53
+ T9bdKyfwBQ7O6P7jpAwko8egemP+d5rTsAsdqKi8bCzCumocHIy6GsClI0Dp+7VYbaMv5F3YgnW
+ llL47Emzrklh9wLSXqOSZW1Ewvyrb4G6skxPklqHOhKZwNSUGGmhMkqYtaG0taqNwuRE8Tk4bJs
+ I/t0NVDxRT+t7O0HrBuVpimiWWRQIA3M7DJBxaHsXidSgG/7Aqgy3Ich54X0FALcYHs43jtYk5I
+ qvD/aMgHPEqkPhS9l60cUkaUFoZqsH48bMMz7lOunu6wSSvav5QCeiqSrJbh27TwvzzwgT7o3Pw
+ 4yRx+Uaro49GC/3L+AoY4umSm3CUhgVeNRADXMHIjpqzdoO7+JLg8vn8LwBaM9IQ7LWzXS5P1EA
+ B4=
+X-Received: by 2002:a05:6000:144f:b0:4f1:4fab:1c62 with SMTP id
+ ffacd0b85a97d-4f14fab1eedmr5071191f8f.21.1798158453264; 
+ Thu, 24 Dec 2026 16:27:33 -0800 (PST)
 Received: from localhost.localdomain
  (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz.
  [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdc9667de5sm194877285e9.3.2026.12.24.16.27.31
+ ffacd0b85a97d-4eff6109d84sm23385817f8f.48.2026.12.24.16.27.32
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Thu, 24 Dec 2026 16:27:31 -0800 (PST)
+ Thu, 24 Dec 2026 16:27:33 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: buildroot@buildroot.org
-Date: Fri, 25 Dec 2026 01:27:30 +0100
-Message-ID: <20261225002730.34852-1-pepe.schlehofer@gmail.com>
+Cc: Stefan Ott <stefan@ott.net>
+Date: Fri, 25 Dec 2026 01:27:32 +0100
+Message-ID: <20261225002732.34879-1-pepe.schlehofer@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/uhttpd: security bump version to git
- 93b05e0b65
+Subject: [Buildroot] [PATCH] package/unbound: security bump to version 1.26.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -148,76 +150,65 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Bernd Kuhls <bernd@kuhls.net>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fixes the following security issues:
+https://nlnetlabs.nl/projects/unbound/download/#unbound-1-26-3
+https://nlnetlabs.nl/projects/unbound/download/#unbound-1-26-2
 
-- CVE-2026-55612, CVE-2026-55613, CVE-2026-55614, CVE-2026-158325:
-  HTTP request smuggling
-- CVE-2026-102338, CVE-2026-158309: memory exhaustion
-- CVE-2026-158308: out-of-bounds write in POST /ubus/call
-- CVE-2026-158925: connections are never freed after /ubus/subscribe
-- GHSA-788h-w5m4-j5xv: heap corruption in the ubus list method, which
-  allows remote code execution
-- GHSA-3xm4-mpqv-q3wr: crash in the parser of chunked requests
-- GHSA-p2hf-3hpj-hfpc: unfinished requests block all scripts
-- GHSA-8m22-f4hp-hpp4: out-of-bounds read in the ubus list method
+Version 1.26.2 fixes CVE-2026-35501, CVE-2026-50106, CVE-2026-96405,
+CVE-2026-97206 and CVE-2026-109125.
 
-It also fixes a crash on aarch64 that came with the libubox bump in
-commit 815bf082f0. uhttpd died as soon as more script requests came at
-once than it runs in parallel, which is three by default.
-
-HTTP Basic Auth now also covers the Lua and ubus URL prefixes.
-
-The hash of uhttpd.h changed because of the code in it, the license
-text is the same.
+Version 1.26.3 fixes CVE-2026-129515, CVE-2026-129554, CVE-2026-131913,
+CVE-2026-133557, CVE-2026-133569, CVE-2026-133572, CVE-2026-134904,
+CVE-2026-134909, CVE-2026-134912, CVE-2026-134918 and CVE-2026-137154.
 
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
-Tested with utils/test-pkg on four toolchains and by hand on x86-64 and
-aarch64: static files, CGI, Lua, ubus, Basic Auth and HTTPS.
+Tested with utils/test-pkg on four toolchains. The runtime test
+tests.package.test_unbound passes as well (on a 6.18 kernel).
 
-The patch applies to 2026.11.x as well. It builds there and works with
-the older libubox.
+ package/unbound/unbound.hash | 6 +++---
+ package/unbound/unbound.mk   | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
- package/uhttpd/uhttpd.hash | 4 ++--
- package/uhttpd/uhttpd.mk   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/package/uhttpd/uhttpd.hash b/package/uhttpd/uhttpd.hash
-index 015a04af5a..6397042a62 100644
---- a/package/uhttpd/uhttpd.hash
-+++ b/package/uhttpd/uhttpd.hash
-@@ -1,3 +1,3 @@
+diff --git a/package/unbound/unbound.hash b/package/unbound/unbound.hash
+index 5a0a52a7c8..447a025894 100644
+--- a/package/unbound/unbound.hash
++++ b/package/unbound/unbound.hash
+@@ -1,8 +1,8 @@
+-# From https://nlnetlabs.nl/downloads/unbound/unbound-1.26.1.tar.gz.sha256
++# From https://nlnetlabs.nl/downloads/unbound/unbound-1.26.3.tar.gz.sha256
+ # After checking pgp signature from:
+-# https://nlnetlabs.nl/downloads/unbound/unbound-1.26.1.tar.gz.asc
++# https://nlnetlabs.nl/downloads/unbound/unbound-1.26.3.tar.gz.asc
+ # with key: 231018690C4D903EF419146AA144323DEAACDF45
+-sha256  35a6dc0e425a9282c3426d9a3043144011bf0534aed4b73ab62c52aee0af1503  unbound-1.26.1.tar.gz
++sha256  9a5d920d9bfbfda561a9e14fad286f3d76906d037c5a152c75c895539da5df04  unbound-1.26.3.tar.gz
+ 
  # Locally calculated
--sha256  5835ced5fd67358b95c07d41a3e2a5991719048f99b5d43bf191287524d8fabe  uhttpd-506e24987b97fbc866005bfb71316bd63601a1ef-git4.tar.gz
--sha256  b98de120bce554de7d205fbc5734c2b72973e55ce36ef6403510c4583cbe2e14  uhttpd.h
-+sha256  7c4073a41e3ebb0474719fcbe77bc622eb7ad22ea5646f2a96a1d0f9e38543bf  uhttpd-93b05e0b65d91c23c5aa8fdde378df1f174ec71d-git4.tar.gz
-+sha256  cbd046b4bd4607dc283444556cfd4409ff885c1e5b76a2b7f5d8212be97e11ed  uhttpd.h
-diff --git a/package/uhttpd/uhttpd.mk b/package/uhttpd/uhttpd.mk
-index 2adf409487..02f5015c81 100644
---- a/package/uhttpd/uhttpd.mk
-+++ b/package/uhttpd/uhttpd.mk
+ sha256  8eb9a16cbfb8703090bbfa3a2028fd46bb351509a2f90dc1001e51fbe6fd45db  LICENSE
+diff --git a/package/unbound/unbound.mk b/package/unbound/unbound.mk
+index d6886d4a5d..4956162429 100644
+--- a/package/unbound/unbound.mk
++++ b/package/unbound/unbound.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--UHTTPD_VERSION = 506e24987b97fbc866005bfb71316bd63601a1ef
-+UHTTPD_VERSION = 93b05e0b65d91c23c5aa8fdde378df1f174ec71d
- UHTTPD_SITE = https://git.openwrt.org/project/uhttpd.git
- UHTTPD_SITE_METHOD = git
- UHTTPD_LICENSE = ISC
+-UNBOUND_VERSION = 1.26.1
++UNBOUND_VERSION = 1.26.3
+ UNBOUND_SITE = https://nlnetlabs.nl/downloads/unbound
+ UNBOUND_INSTALL_STAGING = YES
+ UNBOUND_DEPENDENCIES = host-pkgconf expat libevent openssl
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
