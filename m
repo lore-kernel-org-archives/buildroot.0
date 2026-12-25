@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6EC2606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 17:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7250B606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 17:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XWcPo6ja;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=XgPsPKB7
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sAN4wsLI;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=F+Y0oBff
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 95C4680DA6;
-	Fri, 25 Dec 2026 17:34:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3EA6760AA5;
+	Fri, 25 Dec 2026 17:34:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7bp7HzNh5NWU; Fri, 25 Dec 2026 17:34:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 70B7B80EBA
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798220086;
-	b=XtwUMDE7V5ReqTMaozrx43Qx4CWs6LCzRBTR774QMZIp4muoOKPpQR4JlWAABPgRpJOy
-	 +ihELfLfDU0HHi01SXtRLgC/oV3g7mHDPTQz8RPJrTamgetapmTSoc+oddcU3KCxteOH5
-	 yy0tCkRp1hAOSQriRLywdGo1en8OT0tLUeM5VJW+ho50I02z4BXUlnbFCXeLHeNMxM4MY
-	 CZMNmfITNjjcGGvmjk3Qj5dJiR63DXLNJutQ+ymZiBEuAlGH/J/N9EtbG3MODu7n4qXVR
-	 6W4867lXhGmRq4oHLMWFTXOn6DIgAV5RcYBxY1t8yWnqTLOEZmf81b4FukoUc11Xz1g==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 7HbYzs4FUucR; Fri, 25 Dec 2026 17:34:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 44E3F6067E
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798220076;
+	b=qcF3B66rc2eXlIgwJwscv4dJYMi74VshwPvVRw7fGWObOKExwitrHiPdL6DfO9DG7uOh
+	 kIMO7Cn9PSvmtwlHb3TVVOt4d8a5MzCJizs6o1YnW6IzsCFSGdySrk8ARrgPxqnvXTjLG
+	 RUtPmOkr51bx9I4fnkB+zrKFqC/YOB0B5AvFOQ9TU1XlGdleLWnnNlq/X664xl6sYKVVa
+	 TKWU1F1WDwWMmIkMBzjS6OsQWXtdK2d/J4OU7/oEjG5GdKK9n7XsDvBIEA3/0pNm2reQN
+	 au7RQWlgyjFGJ0lWvGBaNtkZwixLy0gUhR0YXBQgTQ9NhVt+rj/bbq/hEcEMS3R4G+g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220086;
+	c=relaxed/relaxed; t=1798220076;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=jJR8+m7RMBQkqdJSShSk8pqxEExHlaA+UcZs+WMWUPs=;
-	b=sa7D8+yP+7yKARcnnA/GG6yeOII+1T52R8MYweD9pnEvKKO9FgAPonNAHYLFkjEFWd/k
-	 Dzi4XgXbZJ4wXD/GSLtO5etPI7CKjPDfscloITRu3h3WmlYEVpiA0S7Q0L8fuQDXsmkAG
-	 yNjyD4hkKf9dCzDQsbPWEgjUsiKXr1OIN3ZG9GoDH58nphsXm8rGTxTbv5qwti2WudRJ7
-	 NthzuEvZ4h60p1zbWQRV3ul6snIQFAdMNZ0BNJmcwWIL7nGoN0K9PzrY6nbg61KnWK1eK
-	 thqk1t2QCJfiYP/wXnd5qdetN18CGv//BpqUqJhdaOdTMGGg506Zni13Xrpm9l1SNtQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=5fnBz68q3J4SkA9dAHEI0o1vKKeNPebfiBOyQTPxKC4=;
+	b=FBwWiqsAJc5h16b5V+Yck92tjBI6L11Hk0oW4gs/oJJ5SRCZ0u7wyJXH8znmmhDo62KZ
+	 rA+bDkUTUp+6z9nZO3tMB75x7TRBbraNrQF5AKK4Ec0n9bAuPlpNtMJDt+XyAVpSZiozn
+	 RCSTfEz4AiDW/VnaCrxSkixToEhy99s1pZji3scC8ZfbHZPpbf0BijEPIQjgdSnxU2Zvh
+	 ZaMor0fAK84YDEBI485vCvimLV+EYvrhWvzvLcDZaP1gXM2tO2Tk4CBmletfI/3q9rwau
+	 l3yJAikFAam5IIpiyHwBCM8WfFewbT+o/eK2r2DVc7zKSfci3wFsIzFwHZoxZP8Njkw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=F+Y0oBff;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798220086;
-	bh=jJR8+m7RMBQkqdJSShSk8pqxEExHlaA+UcZs+WMWUPs=;
+	s=default; t=1798220076;
+	bh=5fnBz68q3J4SkA9dAHEI0o1vKKeNPebfiBOyQTPxKC4=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=XWcPo6jaWu++F/I5g30F5tdFHZ9wujDkZ95VEnuCIEgP9ybvrR8iX4MQ/w9KkTFbk
-	 vnclrYCzzE+/NNhS5ejSI8LppGgZuOeEqkr9XPgMsALb8PRCSbqBfL8J02bMJih5WA
-	 3u0nUmPE2pnhXwLm1EuCIxX+1/7aU0fNCuVMaPYVdaBE0Vog9JYeQZXmk5o8zLdQqP
-	 4weKZlNjuuT2M69zHKcKe7XsenrUxaZYzC7TwxzgMohCMW9PR9grAaGoVIIGvznW8O
-	 0bg5I7j1DF88N065s+Xfg+kGCOYpNmNhx/LewECdfTFZhv792/hpK5UkYdAoNLEh0a
-	 z8/1hTI4DeKqQ==
+	b=sAN4wsLIlB9Ihv6NM/J+AOeaQEte1On4ER2tSU+jfrmTbDVybfkop0tLoMLyUmzPO
+	 xSbrshnT2VfL3cqM/GkkROz3onuNGmL7G5lPJGm+TNx3bdV3l/Et7sZdDgCFDddiXs
+	 mnb7aptS3qTNBdWPeZZxay8oVLbNp/9X4LD9qlc136mx6sAqZIAZlsPIa8gOsksbkQ
+	 AJXeR+6IeQubKvQpND3H0p7LXoy5n5HGgK7RMO+8FXJsMg6DiVYpBFeQUmkVwtQDFs
+	 H3tccBYHWS/TS7FRglOn1Hr90ebcnw9ksZnbai9hR9r68pxckmvD33Jn70IgaYQUUF
+	 /WNtNrK/049Zw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 70B7B80EBA;
-	Fri, 25 Dec 2026 17:34:46 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 44E3F6067E;
+	Fri, 25 Dec 2026 17:34:36 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id C983B345
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:43 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 27CCE389
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id ADD486064D
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:43 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 19AA860A56
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Qwwb37xiHhLY for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 17:34:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org A05B660659
+ id bqdLNOMD0bNh for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 17:34:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 4925360882
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
+ client-ip=2a00:1450:4864:20::32d; helo=mail-wm1-x32d.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=XgPsPKB7
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A05B660659
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:37 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4ba013938d7so31189405e9.2
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 09:34:37 -0800 (PST)
+ header.b=F+Y0oBff
+Received: from mail-wm1-x32d.google.com (mail-wm1-x32d.google.com
+ [IPv6:2a00:1450:4864:20::32d])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 4925360882
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:27 +0000 (UTC)
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so34258675e9.2
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 09:34:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798220075; x=1798824875;
+ d=amarulasolutions.com; s=google; t=1798220066; x=1798824866;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=f+uXiVM93/+6rxs1I5r3rBlo5B0mGqkEKDxWJKMjKqY=;
- b=XgPsPKB7Z3/oblLVTY4HlgVAReIDOB4PA7/NcazERz/+ejX0V17jg18aJnr4twXl8K
- DJB5S8FL4d8OuJquoDLFw/Z8JmazFk9IZnr2XjTC2tcdOEZuqIrB1ERopl+jdoIwbQUd
- OvHijSSxGCZif9Z+4M7O96D2RTaIOp930BuNo=
+ bh=nG33y5KfSWaE6cqZxpcc7WSY+uunrO3dHeffpXGltEE=;
+ b=F+Y0oBffwz2T/649A9DW8kK9/+JUFi5SqgMV4obAOSWRvy8L9WIuOLGhOknZxlT39W
+ ZsmzfSvjLwxHIHyM80PSdv3gQsn9LHaoRJ3iOVnWq8Bve6+z8d9k8qJQVK6l6PrP4PnF
+ 0m7ToBpDPrGc/GbQB5Xna7XNkoqUhIAA7aBro=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798220075; x=1798824875;
+ d=1e100.net; s=20260707; t=1798220066; x=1798824866;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=f+uXiVM93/+6rxs1I5r3rBlo5B0mGqkEKDxWJKMjKqY=;
- b=O5eWtS5UcykalCq8bTuCWhVZtsnRkBPPBTCm42Nkzwnq5e9xlXOdtvAq4s33ZHdtPH
- BIU7VMMeB5pmlJB/iwGJzWmCZKiuAsUPwcE02mt87US8+VmhxWvAkNDN2mER7843QEuk
- rtMdnqV7G79DbWoRP4a0zNHkjniAzO5RyXM6Km3UQ7Kyk205AYIMIE58rlBtPKw3U6ad
- HTyZnn8QwAxB86sEucyxmnAuDrcJIOq/r3OPrvLvPopF7qz6tqw96TaZRv3lJrBHj35o
- UKGrk6b209AX+DpqMBGRSpaADube2XEzIJFO5PVhDE9eblYS3/dyvsEZxHrlvK5PoxZ+
- C/Jg==
-X-Gm-Message-State: AB4q+uHaN1yLdLL7Czq3Gb6hjClN52bjp1vcxclJU2GZ9LEF3u1YKv6z
- vIW2fhW9TGqi9B7UKBLkEwnEEEpuCzN72eVJ4ECgI1njJxvwDbHT928GnXhX6/3lZ61S5G+44Rb
- gKqD+cWI=
-X-Gm-Gg: AZFdTZcl6P3eCHnrt8eaTYe3Q5wN42lBdQ/rTKroUSAb+k8eENkMt1ybNjGzvj/9Kwf
- As2ln/1AS+yy9wNeGymuUsrgOVXii/wG7ndrqfsdHIswAfebrF71KI2z8L+2ujv4czCMNVxz6Zy
- wAD7qgRK0aXr1+jpx9bEyBbWddnRi6kO3aa22NCxv4zgkGeQ7V3yhXeQwMFSFkOeP1VsskYtHH1
- lwGP/oMa8wnpxAZfXOmxM6HyxLvH4ZP9dtUA8AutHucO9qos/jkUFJktXHsFD52gzu4eUnMyvpg
- tD27y6EAiAgmVhyZONKx8B5EzXK4nVN3aa256d/PEiNBcFFnfTeJy02cEgvreQkBm/GkKxtTUJe
- iTjvxRtFwZDtGo6Yr5q0VUpOfawrp4p2Y1HTZC6d+KuIPkcSfYnsCib7E11YcyLSYQM1lGFyfgw
- SH4QxemTFWGvGvmyRMsTFwciA+nlBlzfgoXjpw02Sw6CWXRTVlP508ZkX08HXGADleIX+q6Otbk
- i3OroPyDAEiQ7yLpZ+zZ45SmiypRu6aFYJNa5aqzq2xWKt45uMQ+fUFIfPzCDwUAdvKi4uo2qCo
- vWJnD7EqwpbFgzBSqbzX0pfuPOkcjwKVI1QtiKL5f2wZTvXN0gN+VmsXsCFOMix3pmDBQfW4iSe
- 2iek0UJbIIe1GgCP25LeiISEQGpytzEblyRRd34eZo4RdQlQgNHi2ir6F98UoAcYMTjOx8rLF
-X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id
- 5b1f17b1804b1-4bdcf85c8e6mr217413435e9.1.1798220075407; 
- Fri, 25 Dec 2026 09:34:35 -0800 (PST)
+ bh=nG33y5KfSWaE6cqZxpcc7WSY+uunrO3dHeffpXGltEE=;
+ b=gVRdUCA0Qbt67rkaC9ytEDgFUMR2xAwsQMGChQg2CvO9AB1E6DEzjYkgB6JCBAOoJG
+ WvvptC0NOaNzFt4GX92Dj8cWmiw9uoUk+prdRX4q7whHZTMjyj0PTfwumw81gQm57D4q
+ n/beY00LjD2o49tUFsi1FZVE8bM9wuWZvvNvyMMjtEi34b3tVJESHEm2Ygz6m96D5Psa
+ VnXwLJGbgxEA8wV7iftLHpNX/BfEGx4xLz+S8l8NozqrPesX8SGQUHOxL0+9b2VN1wuS
+ gSq8hmbgkIhkH5d0+ySr2gcjGn+GULJjUBqCMFVuMI5j0AENti0gBQmb3wUsV5glCWKv
+ 0C9g==
+X-Gm-Message-State: AB4q+uGlCPseRiGueL4yWTLaarlqi8G8wy7dKwUVNPjxt4lVqSDzEXAh
+ asV4852hpJdjUB6RAZ815RbkYkZT94utNFEe7lriO04qHnhI+XQXS5CvqCWKZOIAdA7lHrqLRYI
+ Z5wXf7m0=
+X-Gm-Gg: AZFdTZfZJEPIh39kT6fJIeVEW4hTp+F631qNalgX3wshGl2hJsWYw/cSQVa4GZjJtH1
+ nTsyrsf6dYU1CRLosU0kX8DJRb4sadfY38lP7SYCSvgWXbWRIiOUIiXFXFYm+w2THMYqypHI2Rn
+ BMgpQyDxU+vJzZBXf3ORPmzqTD4pYFgeoo4vOMlB+9P+HX1vALy2VW/cYAi47MBirfZBsp1yDNA
+ z9O0tvvijpbcBa9T71VpmRmVumuRRapNZPAKgw6T0gAQ2/ZzuiF2NUW5VOTyHqCxH/0+A5TK3Cx
+ mrdW5bNSz8GDxlmnFZhAlwFqvTSPRG0ZuvVIkJcaCNlYtPlxjXkklHnyAn5pdHSpR5Jf+GvPa+y
+ hAuZnVfD1CcjGFtHt0JzfL0sLUo0ZKWK6DZqie6116RpzM+VOyd9bznGGob9DEZAeJsT2KwUD5a
+ 4E37w3KEiPEgjkXrmRyfBrJXMYQxQu9+D7tFAEEQ3KYAEC1ROtCtHH8ZWV7p2KRmCXOdS6pzHqP
+ NLhCXG4olSQKW0sADhW9b5Ozo89C9li/d5OuQ0jBT/HxCbpCZpPiCvM4tkCUOs7vG5dKjspfApW
+ 6BLXvtCo+dpmosGcuuPp4c/juJIFEfc/NQ6qJCxN5CQPtVrIrxwtnxS4eVOtwIhjqzyPP3b6scM
+ SNCOCtT0sWKQi2RuFm2Or+qVu27HjSwp0+FGcfHGB6lRDB6eX7wnbHtfr1YsyZ1hgwbf/pudX
+X-Received: by 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id
+ 5b1f17b1804b1-4bdcf8b9332mr218263025e9.8.1798220065462; 
+ Fri, 25 Dec 2026 09:34:25 -0800 (PST)
 Received: from panicking.amarulasolutions.com
  (mob-31-26-99-80.net.vodafone.it. [31.26.99.80])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcc57fe06sm332784635e9.1.2026.12.25.09.34.33
+ 5b1f17b1804b1-4bdcc57fe06sm332784635e9.1.2026.12.25.09.34.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:34:34 -0800 (PST)
+ Fri, 25 Dec 2026 09:34:24 -0800 (PST)
 From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
  Michael Trimarchi <michael@amarulasolutions.com>
-Date: Fri, 25 Dec 2026 18:33:57 +0100
-Message-ID: <20261225173408.3993363-13-michael@amarulasolutions.com>
+Date: Fri, 25 Dec 2026 18:33:52 +0100
+Message-ID: <20261225173408.3993363-8-michael@amarulasolutions.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261225173408.3993363-1-michael@amarulasolutions.com>
 References: <20261225173408.3993363-1-michael@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 12/22] sstate-relocate: avoid recursive path
- replacement
+Subject: [Buildroot] [PATCH 07/22] support/scripts: add sstate-cache test
+ harness
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -163,71 +165,870 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-replace_paths() applied each old->new mapping sequentially to the value
-produced by the previous mapping. If a new output path contained an old
-path as a prefix (for example old /tmp/out and new /tmp/out2), later
-mappings rewrote the already-relocated path again, producing paths such
-as /tmp/out22.
+Add sstate-cache-test.sh with unit tests for state hashing, manifest and
+artifact helpers, relocation and capture/restore, plus smoke tests for
+cold, warm and cross-output builds, artifact corruption repair, recipe
+and configuration invalidation, explicit rebuilds, disabled and PPD
+behavior, concurrent shared-cache builds and sstate-clean.
 
-Process the original string from left to right against the sorted origin
-mappings instead, so replacement text is never re-scanned. For text
-files, use placeholders in two sed passes for the same reason.
+The smoke tests use the minimal external-toolchain
+configs/sstate-cache-test_defconfig and skip when the toolchain is not
+available.
 
 Assisted-By: LLM
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 ---
- support/scripts/sstate-relocate.sh | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ configs/sstate-cache-test_defconfig  |  18 +
+ support/scripts/sstate-cache-test.sh | 815 +++++++++++++++++++++++++++
+ 2 files changed, 833 insertions(+)
+ create mode 100644 configs/sstate-cache-test_defconfig
+ create mode 100755 support/scripts/sstate-cache-test.sh
 
-diff --git a/support/scripts/sstate-relocate.sh b/support/scripts/sstate-relocate.sh
-index 301aa64272..38143dc1fa 100755
---- a/support/scripts/sstate-relocate.sh
-+++ b/support/scripts/sstate-relocate.sh
-@@ -124,11 +124,24 @@ if [ ${#SORTED_OLD[@]} -eq 0 ]; then
- fi
- 
- replace_paths() {
--    local value="$1" i
--    for i in "${!SORTED_OLD[@]}"; do
--        value="${value//"${SORTED_OLD[$i]}"/"${SORTED_NEW[$i]}"}"
-+    local rest="$1" result="" i old matched
-+    while [ -n "$rest" ]; do
-+        matched=0
-+        for i in "${!SORTED_OLD[@]}"; do
-+            old="${SORTED_OLD[$i]}"
-+            if [[ "$rest" == "$old"* ]]; then
-+                result+="${SORTED_NEW[$i]}"
-+                rest="${rest#"$old"}"
-+                matched=1
+diff --git a/configs/sstate-cache-test_defconfig b/configs/sstate-cache-test_defconfig
+new file mode 100644
+index 0000000000..01b2f67057
+--- /dev/null
++++ b/configs/sstate-cache-test_defconfig
+@@ -0,0 +1,18 @@
++BR2_aarch64=y
++BR2_TOOLCHAIN_EXTERNAL=y
++BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
++BR2_TOOLCHAIN_EXTERNAL_PREINSTALLED=y
++BR2_TOOLCHAIN_EXTERNAL_PATH="/opt/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu"
++BR2_TOOLCHAIN_EXTERNAL_CUSTOM_PREFIX="aarch64-none-linux-gnu"
++BR2_TOOLCHAIN_EXTERNAL_GCC_9=y
++BR2_TOOLCHAIN_EXTERNAL_HEADERS_4_20=y
++BR2_TOOLCHAIN_EXTERNAL_CUSTOM_GLIBC=y
++BR2_TOOLCHAIN_EXTERNAL_CXX=y
++BR2_TOOLCHAIN_EXTERNAL_FORTRAN=y
++BR2_TOOLCHAIN_EXTERNAL_OPENMP=y
++BR2_INIT_BUSYBOX=y
++BR2_TARGET_GENERIC_GETTY_PORT="ttyAMA0"
++BR2_PACKAGE_BUSYBOX=y
++BR2_PACKAGE_ZLIB=y
++BR2_TARGET_ROOTFS_TAR=y
++BR2_SSTATE_CACHE=y
+diff --git a/support/scripts/sstate-cache-test.sh b/support/scripts/sstate-cache-test.sh
+new file mode 100755
+index 0000000000..49ffe5397b
+--- /dev/null
++++ b/support/scripts/sstate-cache-test.sh
+@@ -0,0 +1,815 @@
++#!/usr/bin/env bash
++# Test harness for the sstate-cache implementation.
++#
++# Usage:
++#   sstate-cache-test.sh unit    Run fast unit tests (hash + manifest + capture)
++#   sstate-cache-test.sh smoke   Build the minimal test config cold/warm/cross-O
++#   sstate-cache-test.sh all     Run unit tests and smoke tests
++#
++# Environment:
++#   JOBS                 parallelism for build tests (default: 8)
++#   SSTATE_TEST_KEEP=1   keep temporary directories and print their path
++#
++# The smoke test uses configs/sstate-cache-test_defconfig, which relies on a
++# pre-installed ARM GNU aarch64 external toolchain. It builds in temporary
++# output directories and uses a temporary cache, so it never touches the
++# normal output directory or user cache.
++
++set -euo pipefail
++
++TOPDIR=$(cd "$(dirname "$0")/../.." && pwd)
++HASH_SCRIPT="$TOPDIR/support/scripts/compute-hash.sh"
++CAPTURE_SCRIPT="$TOPDIR/support/scripts/capture-overlay.sh"
++RELOCATE_SCRIPT="$TOPDIR/support/scripts/sstate-relocate.sh"
++DEFCONFIG="$TOPDIR/configs/sstate-cache-test_defconfig"
++JOBS="${JOBS:-8}"
++
++WORK=""
++RECIPE_ORIG=""
++RECIPE_BACKUP=""
++cleanup() {
++    if [ -n "$RECIPE_ORIG" ] && [ -f "$RECIPE_BACKUP" ]; then
++        cp -a "$RECIPE_BACKUP" "$RECIPE_ORIG"
++    fi
++    if [ -n "$WORK" ] && [ -d "$WORK" ]; then
++        if [ "${SSTATE_TEST_KEEP:-0}" = "1" ]; then
++            echo "Kept test directory: $WORK"
++        else
++            rm -rf "$WORK"
++        fi
++    fi
++}
++trap cleanup EXIT
++
++backup_file() {
++    local path="$1"
++    RECIPE_ORIG="$path"
++    RECIPE_BACKUP="$WORK/backup.$(basename "$path")"
++    cp -a "$path" "$RECIPE_BACKUP"
++}
++
++restore_file() {
++    if [ -n "$RECIPE_ORIG" ]; then
++        cp -a "$RECIPE_BACKUP" "$RECIPE_ORIG"
++        RECIPE_ORIG=""
++        RECIPE_BACKUP=""
++    fi
++}
++
++hash_of() {
++    awk -v p="$2" '$1 == p { print $2; exit }' "$1"
++}
++
++fail() {
++    echo "FAIL: $*" >&2
++    exit 1
++}
++
++pass() {
++    echo "PASS: $*"
++}
++
++assert_eq() {
++    local a="$1" b="$2" msg="$3"
++    if [ "$a" != "$b" ]; then
++        fail "$msg (got '$a', expected '$b')"
++    fi
++}
++
++assert_ne() {
++    local a="$1" b="$2" msg="$3"
++    if [ "$a" = "$b" ]; then
++        fail "$msg (both '$a')"
++    fi
++}
++
++# ---------------------------------------------------------------------------
++# Unit tests
++# ---------------------------------------------------------------------------
++
++test_compute_hash_real() {
++    echo "== compute-hash unit tests"
++    local tmp="$WORK/hash"
++    mkdir -p "$tmp"
++    local root_a="$tmp/a" root_b="$tmp/b"
++    local state="$tmp/state" logs="$tmp/logs"
++    mkdir -p "$state" "$logs"
++    printf '1111111111111111111111111111111111111111111111111111111111111111\n' > "$state/depa.hash"
++    printf '2222222222222222222222222222222222222222222222222222222222222222\n' > "$state/depb.hash"
++
++    for r in "$root_a" "$root_b"; do
++        mkdir -p "$r/pkg" "$r/extra"
++        cat > "$r/pkg/demo.mk" <<'EOF'
++DEMO_VERSION = 1.0
++EOF
++        printf 'demo.hash\n' > "$r/pkg/demo.hash"
++        printf 'patch content\n' > "$r/extra/0001-demo.patch"
++        printf 'kconfig line\n' > "$r/extra/demo.config"
++        printf 'source payload\n' > "$r/demo-1.0.tar.gz"
++        cat > "$r/.config" <<'EOF'
++BR2_ARCH="aarch64"
++BR2_GCC_VERSION="15.3.0"
++BR2_PACKAGE_DEMO_ENABLE=y
++BR2_PACKAGE_DEMO_WITH_X="yes"
++BR2_PACKAGE_OTHER=y
++# BR2_PACKAGE_DEMO_DISABLED is not set
++EOF
++    done
++
++    run_hash() {
++        local r="$1" name="$2" state_dir="$3" out="$4"
++        shift 4
++        (cd "$r" && "$HASH_SCRIPT" \
++            --pkg-name "$name" \
++            --pkg-dir pkg \
++            --config .config \
++            --state-dir "$state_dir" \
++            --log-dir "$logs" \
++            --output "$out" \
++            "$@")
++    }
++
++    local h_a h_b
++    h_a=$(run_hash "$root_a" demo "$state" out-a \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    h_b=$(run_hash "$root_b" demo "$state" out-b \
++        --source "$root_b/demo-1.0.tar.gz" \
++        --patch "$root_b/extra/0001-demo.patch" \
++        --extra-file "$root_b/extra/demo.config" \
++        --dep depb --dep depa)
++    assert_eq "$h_a" "$h_b" "hash must be independent of checkout path and dependency argument order"
++    pass "hash is path-independent and deterministic"
++
++    # No absolute build path may leak into the hashed input
++    if grep -RFq "$root_a" "$logs" "$state"; then
++        fail "absolute checkout path leaked into hash log"
++    fi
++    pass "hash input contains no absolute checkout paths"
++
++    # Package-specific config must invalidate the hash
++    sed -i 's/BR2_PACKAGE_DEMO_ENABLE=y/BR2_PACKAGE_DEMO_ENABLE=n/' "$root_a/.config"
++    local h_cfg
++    h_cfg=$(run_hash "$root_a" demo "$state" out-cfg \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_ne "$h_a" "$h_cfg" "package-specific config change must change the hash"
++    pass "package-specific config invalidates the hash"
++
++    # Unrelated package config must not invalidate the hash
++    sed -i 's/BR2_PACKAGE_DEMO_ENABLE=n/BR2_PACKAGE_DEMO_ENABLE=y/' "$root_a/.config"
++    sed -i 's/BR2_PACKAGE_OTHER=y/BR2_PACKAGE_OTHER=n/' "$root_a/.config"
++    local h_other
++    h_other=$(run_hash "$root_a" demo "$state" out-other \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_eq "$h_a" "$h_other" "unrelated package config must not change the hash"
++    pass "unrelated package config does not invalidate the hash"
++
++    # Extra referenced files (kconfig/fragments) must invalidate the hash
++    printf 'kconfig line changed\n' > "$root_a/extra/demo.config"
++    local h_extra
++    h_extra=$(run_hash "$root_a" demo "$state" out-extra \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_ne "$h_a" "$h_extra" "extra config file content change must change the hash"
++    pass "extra referenced files invalidate the hash"
++
++    # Dependency state must be read from the current per-build map only,
++    # not from historical revisions.
++    local h_dep1 h_dep2
++    h_dep1=$(run_hash "$root_a" demo "$state" out-dep1 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    printf '3333333333333333333333333333333333333333333333333333333333333333\n' > "$state/depa.hash"
++    h_dep2=$(run_hash "$root_a" demo "$state" out-dep2 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_ne "$h_dep1" "$h_dep2" "dependency state change must change the hash"
++    # Add an unrelated historical-style file in the state directory; it must
++    # be ignored.
++    printf 'deadhbeef\n' > "$state/depa-deadbeef.hash"
++    local h_dep3
++    h_dep3=$(run_hash "$root_a" demo "$state" out-dep3 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_eq "$h_dep2" "$h_dep3" "historical dependency hash files must be ignored"
++    pass "dependency state is exact and history-independent"
++
++    # Source tarball, patch and override source content changes must change
++    # the hash.
++    local h_src1 h_src2 h_patch1 h_patch2 h_ovr1 h_ovr2
++    h_src1=$(run_hash "$root_a" demo "$state" out-src1 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    printf 'source payload changed\n' > "$root_a/demo-1.0.tar.gz"
++    h_src2=$(run_hash "$root_a" demo "$state" out-src2 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_ne "$h_src1" "$h_src2" "source content change must change the hash"
++    pass "source content invalidates the hash"
++
++    h_patch1=$(run_hash "$root_a" demo "$state" out-patch1 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    printf 'patch content changed\n' > "$root_a/extra/0001-demo.patch"
++    h_patch2=$(run_hash "$root_a" demo "$state" out-patch2 \
++        --source "$root_a/demo-1.0.tar.gz" \
++        --patch "$root_a/extra/0001-demo.patch" \
++        --extra-file "$root_a/extra/demo.config" \
++        --dep depa --dep depb)
++    assert_ne "$h_patch1" "$h_patch2" "patch content change must change the hash"
++    pass "patch content invalidates the hash"
++
++    mkdir -p "$root_a/ovr"
++    printf 'override file\n' > "$root_a/ovr/file.c"
++    h_ovr1=$(run_hash "$root_a" demo "$state" out-ovr1 \
++        --override-src "$root_a/ovr" --dep depa --dep depb)
++    printf 'override file changed\n' > "$root_a/ovr/file.c"
++    h_ovr2=$(run_hash "$root_a" demo "$state" out-ovr2 \
++        --override-src "$root_a/ovr" --dep depa --dep depb)
++    assert_ne "$h_ovr1" "$h_ovr2" "override source tree change must change the hash"
++    pass "override source tree content invalidates the hash"
++
++    # Missing dependency hash must fail clearly
++    if run_hash "$root_a" demo "$state" out-missing --dep missingdep >/dev/null 2>&1; then
++        fail "missing dependency hash should fail the hash computation"
++    fi
++    pass "missing dependency state is a hard error"
++
++    # Package token matching must use underscore boundaries: package 'acl'
++    # must not be invalidated by BR2_PACKAGE_LIBACL.
++    mkdir -p "$root_a/pkg2"
++    printf 'acl recipe\n' > "$root_a/pkg2/pkg2.mk"
++    cat > "$root_a/.config" <<'EOF'
++BR2_ARCH="aarch64"
++BR2_PACKAGE_ACL=y
++BR2_PACKAGE_LIBACL=y
++EOF
++    local h_acl1 h_acl2
++    h_acl1=$(cd "$root_a" && "$HASH_SCRIPT" --pkg-name acl --pkg-dir pkg2 \
++        --config .config --state-dir "$state" --log-dir "$logs" --output out-acl1)
++    sed -i 's/BR2_PACKAGE_LIBACL=y/BR2_PACKAGE_LIBACL=n/' "$root_a/.config"
++    h_acl2=$(cd "$root_a" && "$HASH_SCRIPT" --pkg-name acl --pkg-dir pkg2 \
++        --config .config --state-dir "$state" --log-dir "$logs" --output out-acl2)
++    assert_eq "$h_acl1" "$h_acl2" "package token must match at underscore boundaries"
++    pass "package config token matching uses underscore boundaries"
++}
++
++test_manifest() {
++    echo "== manifest helper unit tests"
++    local tmp="$WORK/manifest"
++    mkdir -p "$tmp"
++    printf 'target-data' > "$tmp/demo-abc-target.tar.gz"
++    printf 'host-data' > "$tmp/demo-abc-host.tar.gz"
++    printf './removed/file\n' > "$tmp/demo.deleted"
++
++    "$CAPTURE_SCRIPT" manifest-publish \
++        --dir "$tmp" --package demo --hash abc --phases "target host" \
++        --base-dir /old/base --host-dir /old/base/host \
++        --staging-dir /old/base/host/sysroot --target-dir /old/base/target \
++        --binaries-dir /old/base/images \
++        --deletions "target:$tmp/demo.deleted"
++    grep -qx 'sstate-manifest-v2' "$tmp/demo-abc.manifest" \
++        || fail "manifest version is not v2"
++    grep -qx 'origin-base-dir /old/base' "$tmp/demo-abc.manifest" \
++        || fail "manifest lacks origin base dir"
++    grep -qx 'deleted target ./removed/file' "$tmp/demo-abc.manifest" \
++        || fail "manifest lacks deletion record"
++    "$CAPTURE_SCRIPT" manifest-verify \
++        --manifest "$tmp/demo-abc.manifest" --package demo --hash abc \
++        --phases "target host" --dir "$tmp"
++    pass "manifest publish/verify succeeds with origin and deletion metadata"
++
++    if "$CAPTURE_SCRIPT" manifest-verify \
++        --manifest "$tmp/demo-abc.manifest" --package demo --hash abc \
++        --phases "target host staging" --dir "$tmp" 2>/dev/null; then
++        fail "manifest-verify accepted a missing expected phase"
++    fi
++    pass "manifest-verify rejects missing phase"
++
++    printf 'host-data-modified' > "$tmp/demo-abc-host.tar.gz"
++    if "$CAPTURE_SCRIPT" manifest-verify \
++        --manifest "$tmp/demo-abc.manifest" --package demo --hash abc \
++        --phases "target host" --dir "$tmp" 2>/dev/null; then
++        fail "manifest-verify accepted an artifact with wrong size"
++    fi
++    pass "manifest-verify rejects size-mismatched artifact"
++
++    if "$CAPTURE_SCRIPT" manifest-publish \
++        --dir "$tmp" --package demo --hash abc --phases "target missing" 2>/dev/null; then
++        fail "manifest-publish accepted a missing artifact"
++    fi
++    pass "manifest-publish rejects missing artifact"
++}
++
++test_relocate() {
++    echo "== relocation unit tests"
++    local tmp="$WORK/relocate"
++    local old_base="$tmp/old-base"
++    local old_host="$old_base/host"
++    local old_staging="$old_host/sysroot"
++    local old_target="$old_base/target"
++    local old_binaries="$old_base/images"
++    local new_base="$tmp/new-base"
++    local new_host="$new_base/host"
++    local new_staging="$new_host/sysroot"
++    local new_target="$new_base/target"
++    local new_binaries="$new_base/images"
++    local cache="$tmp/cache"
++
++    mkdir -p "$tmp/src/host/share" "$cache"
++    cat > "$tmp/src/host/share/demo.pc" <<EOF
++prefix=$old_host
++libdir=$old_staging/usr/lib
++target=$old_target/usr
++base=$old_base
++EOF
++    ln -s "$old_host/share/real" "$tmp/src/host/share/abs-link"
++    ln -s demo.pc "$tmp/src/host/share/rel-link"
++    ( cd "$tmp/src/host" && tar czf "$cache/demo-abc-host.tar.gz" \
++        ./share/demo.pc ./share/abs-link ./share/rel-link )
++    "$CAPTURE_SCRIPT" manifest-publish \
++        --dir "$cache" --package demo --hash abc --phases "host" \
++        --base-dir "$old_base" --host-dir "$old_host" \
++        --staging-dir "$old_staging" --target-dir "$old_target" \
++        --binaries-dir "$old_binaries"
++    "$CAPTURE_SCRIPT" restore --tarball "$cache/demo-abc-host.tar.gz" \
++        --dest "$new_host"
++    "$RELOCATE_SCRIPT" \
++        --manifest "$cache/demo-abc.manifest" \
++        --new-base-dir "$new_base" --new-host-dir "$new_host" \
++        --new-staging-dir "$new_staging" --new-target-dir "$new_target" \
++        --new-binaries-dir "$new_binaries" \
++        --patchelf "$tmp/nonexistent-patchelf"
++
++    local expected
++    expected=$(printf 'prefix=%s\nlibdir=%s/usr/lib\ntarget=%s/usr\nbase=%s' \
++        "$new_host" "$new_staging" "$new_target" "$new_base")
++    assert_eq "$(cat "$new_host/share/demo.pc")" "$expected" \
++        "text file paths were not relocated correctly"
++    assert_eq "$(readlink "$new_host/share/abs-link")" "$new_host/share/real" \
++        "absolute symlink target was not relocated"
++    assert_eq "$(readlink "$new_host/share/rel-link")" "demo.pc" \
++        "relative symlink target was changed"
++    pass "text paths and absolute symlinks relocate from manifest origin to new output"
++}
++
++test_capture() {
++    echo "== capture/restore helper unit tests"
++    local tmp="$WORK/capture"
++    mkdir -p "$tmp/dest/sub" "$tmp/restore"
++    printf 'file-a\n' > "$tmp/dest/sub/a.txt"
++    printf 'pkg,./sub/a.txt\n' > "$tmp/filelist.txt"
++    "$CAPTURE_SCRIPT" capture --file-list "$tmp/filelist.txt" \
++        --output "$tmp/out.tar.gz" --dest "$tmp/dest"
++    "$CAPTURE_SCRIPT" restore --tarball "$tmp/out.tar.gz" --dest "$tmp/restore"
++    assert_eq "$(cat "$tmp/restore/sub/a.txt")" "file-a" "filelist capture/restore roundtrip"
++    pass "filelist capture and restore roundtrip"
++
++    "$CAPTURE_SCRIPT" filelist --tarball "$tmp/out.tar.gz" \
++        --package pkg --output "$tmp/reconstructed.txt"
++    assert_eq "$(cat "$tmp/reconstructed.txt")" "pkg,./sub/a.txt" \
++        "filelist reconstruction from tarball"
++    pass "package file list reconstruction"
++
++    mkdir -p "$tmp/dest/empty" "$tmp/restore-dirs"
++    printf 'pkg,./sub/a.txt\npkg,./empty\n' > "$tmp/filelist-dirs.txt"
++    "$CAPTURE_SCRIPT" capture --file-list "$tmp/filelist-dirs.txt" \
++        --output "$tmp/out-dirs.tar.gz" --dest "$tmp/dest"
++    "$CAPTURE_SCRIPT" restore --tarball "$tmp/out-dirs.tar.gz" \
++        --dest "$tmp/restore-dirs"
++    [ -d "$tmp/restore-dirs/empty" ] \
++        || fail "directory entry was not restored from tarball"
++    "$CAPTURE_SCRIPT" filelist --tarball "$tmp/out-dirs.tar.gz" \
++        --package pkg --output "$tmp/reconstructed-dirs.txt"
++    assert_eq "$(cat "$tmp/reconstructed-dirs.txt")" "pkg,./sub/a.txt" \
++        "directory entries excluded from reconstructed file list"
++    pass "newly created directories are captured and restored without polluting file lists"
++
++    printf 'header-without-path\n' > "$tmp/filelist-empty.txt"
++    "$CAPTURE_SCRIPT" capture --file-list "$tmp/filelist-empty.txt" \
++        --output "$tmp/out-empty.tar.gz" --dest "$tmp/dest"
++    if [ -n "$(tar tzf "$tmp/out-empty.tar.gz")" ]; then
++        fail "empty filelist capture produced non-empty tarball"
++    fi
++    pass "empty filelist produces an empty valid tarball"
++
++    if "$CAPTURE_SCRIPT" check 2>/dev/null | grep -qx supported; then
++        mkdir -p "$tmp/ovl-dest" "$tmp/ovl-restore"
++        # Note: the install script runs inside the mount namespace and sees
++        # the overlay mounted on the destination; write to the destination
++        # path directly.
++        cat > "$tmp/install.sh" <<EOF
++#!/bin/bash
++echo captured > "$tmp/ovl-dest/hello.txt"
++EOF
++        "$CAPTURE_SCRIPT" overlay --dest "$tmp/ovl-dest" \
++            --output "$tmp/ovl.tar.gz" --script "$tmp/install.sh"
++        assert_eq "$(cat "$tmp/ovl-dest/hello.txt")" "captured" "overlay sync to real dest"
++        "$CAPTURE_SCRIPT" restore --tarball "$tmp/ovl.tar.gz" --dest "$tmp/ovl-restore"
++        assert_eq "$(cat "$tmp/ovl-restore/hello.txt")" "captured" "overlay restore"
++        pass "overlay capture and restore roundtrip"
++    else
++        echo "SKIP: overlayfs not supported in this environment"
++    fi
++}
++
++# ---------------------------------------------------------------------------
++# Smoke tests
++# ---------------------------------------------------------------------------
++
++snapshot_hashes() {
++    local out="$1"
++    (cd "$out/build" && for f in */.sstate-hash; do
++        [ -f "$f" ] || continue
++        local d
++        d=$(dirname "$f")
++        printf '%s %s\n' "$(tr -d '\n' < "$d/.sstate-pkgname")" "$(tr -d '\n' < "$f")"
++    done | LC_ALL=C sort) > "$2"
++}
++
++snapshot_filelists() {
++    local out="$1"
++    (cd "$out/build" && for f in */.files-list*.txt; do
++        [ -f "$f" ] || continue
++        printf '== %s\n' "$f"
++        LC_ALL=C sort "$f"
++    done) > "$2"
++}
++
++assert_hits_were_restore_only() {
++    local log="$1"
++    grep -aq "Skipping configure (sstate cache hit)" "$log" \
++        || fail "hit build did not skip configure"
++    grep -aq "Skipping building (sstate cache hit)" "$log" \
++        || fail "hit build did not skip build"
++    grep -aq "Skipping install to target (sstate cache hit)" "$log" \
++        || fail "hit build did not skip target install"
++    if grep -aqE '>>> .* (Configuring|Building|Installing to (target|host|staging|images))' "$log"; then
++        fail "hit build executed configure/build/install commands"
++    fi
++    if grep -aq "Fixing libtool files" "$log"; then
++        fail "hit build executed staging post-install fixups"
++    fi
++}
++
++verify_cache_manifests() {
++    local cache="$1"
++    local m pkg hash phases
++    local count=0
++    for m in "$cache"/*.manifest; do
++        [ -f "$m" ] || continue
++        pkg=$(awk '$1 == "package" { print $2; exit }' "$m")
++        hash=$(awk '$1 == "hash" { print $2; exit }' "$m")
++        phases=$(awk '$1 == "phase" { printf "%s ", $2 }' "$m")
++        [ -n "$pkg" ] && [ -n "$hash" ] || fail "malformed manifest: $m"
++        if grep -qE '^deleted [^ ]+ (\.git/|.*\.\./|/)' "$m"; then
++            fail "manifest contains suspicious deletion path: $m"
++        fi
++        "$CAPTURE_SCRIPT" manifest-verify --manifest "$m" \
++            --package "$pkg" --hash "$hash" --phases "$phases" --dir "$cache" \
++            || fail "manifest verification failed: $m"
++        count=$((count + 1))
++    done
++    [ "$count" -gt 0 ] || fail "no cache manifests were produced"
++    echo "$count"
++}
++
++build_config() {
++    local out="$1" log="$2" cache="${3:-$CACHE}" defconfig="${4:-$DEFCONFIG}"
++    make -s -C "$TOPDIR" O="$out" BR2_DEFCONFIG="$defconfig" defconfig \
++        > "$out.defconfig.log" 2>&1
++    if ! BR2_SSTATE_CACHE_DIR="$cache" make -C "$TOPDIR" O="$out" -j"$JOBS" \
++        > "$log" 2>&1; then
++        tail -60 "$log" >&2
++        fail "build failed for $out"
++    fi
++}
++
++clean_and_build() {
++    local out="$1" log="$2"
++    make -s -C "$TOPDIR" O="$out" clean > "$log.clean" 2>&1
++    if ! BR2_SSTATE_CACHE_DIR="$CACHE" make -C "$TOPDIR" O="$out" -j"$JOBS" \
++        > "$log" 2>&1; then
++        tail -60 "$log" >&2
++        fail "clean_and_build failed for $out"
++    fi
++}
++
++assert_relocated() {
++    local old="$1" new="$2"
++
++    local stale
++    stale=$(grep -RIlF -- "$old" "$new/host" "$new/target" 2>/dev/null | head -n1 || true)
++    if [ -n "$stale" ]; then
++        fail "restored text file still contains old build path: $stale"
++    fi
++
++    if command -v readelf >/dev/null 2>&1; then
++        local f bad=""
++        while IFS= read -r -d '' f; do
++            if readelf -d -W "$f" 2>/dev/null | \
++               grep -E 'RPATH|RUNPATH' | grep -Fq -- "$old"; then
++                bad="$f"
 +                break
 +            fi
-+        done
-+        if [ "$matched" -eq 0 ]; then
-+            result+="${rest:0:1}"
-+            rest="${rest:1}"
++        done < <(find "$new/host" "$new/target" -type f \
++                    \( -perm -111 -o -name '*.so*' \) -print0 2>/dev/null)
++        if [ -n "$bad" ]; then
++            fail "restored ELF still has old RPATH/build path: $bad"
 +        fi
-     done
--    printf '%s' "$value"
-+    printf '%s' "$result"
- }
- 
- escape_sed() {
-@@ -136,8 +149,14 @@ escape_sed() {
- }
- 
- declare -a SED_ARGS=()
-+declare -a RELOC_PLACEHOLDERS=()
-+for i in "${!SORTED_OLD[@]}"; do
-+    placeholder="__SSTATE_RELOC_PH_${i}_${BASHPID}__"
-+    RELOC_PLACEHOLDERS+=("$placeholder")
-+    SED_ARGS+=(-e "s|$(escape_sed "${SORTED_OLD[$i]}")|${placeholder}|g")
-+done
- for i in "${!SORTED_OLD[@]}"; do
--    SED_ARGS+=(-e "s|$(escape_sed "${SORTED_OLD[$i]}")|$(escape_sed "${SORTED_NEW[$i]}")|g")
-+    SED_ARGS+=(-e "s|${RELOC_PLACEHOLDERS[$i]}|$(escape_sed "${SORTED_NEW[$i]}")|g")
- done
- 
- is_elf() {
++    fi
++
++    "$new/host/bin/patchelf" --version >/dev/null 2>&1 \
++        || fail "restored patchelf does not execute"
++    "$new/host/bin/aarch64-none-linux-gnu-gcc" --version >/dev/null 2>&1 \
++        || fail "restored external toolchain wrapper does not execute"
++    pass "restored files relocated; host tools execute from the new output directory"
++}
++
++test_smoke() {
++    echo "== smoke tests (minimal config)"
++    [ -f "$DEFCONFIG" ] || fail "missing $DEFCONFIG"
++    if [ ! -x /opt/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc ]; then
++        echo "SKIP: preinstalled ARM GNU aarch64 toolchain not available"
++        return 0
++    fi
++
++    local tmp="$WORK/smoke"
++    mkdir -p "$tmp"
++    CACHE="$tmp/cache"
++    local out="$tmp/cfg1"
++    local out2="$tmp/cfg2"
++
++    echo "-- cold build"
++    build_config "$out" "$tmp/cold.log"
++    local n_manifests
++    n_manifests=$(verify_cache_manifests "$CACHE")
++    echo "   manifests: $n_manifests"
++    snapshot_hashes "$out" "$tmp/hashes-cold.txt"
++    snapshot_filelists "$out" "$tmp/filelists-cold.txt"
++    [ -s "$tmp/hashes-cold.txt" ] || fail "no package hashes recorded"
++    if grep -RFq "$tmp" "$CACHE/hashes"/*.log; then
++        fail "absolute test directory path leaked into hash logs"
++    fi
++    pass "cold build produced valid cache manifests and path-independent hashes"
++
++    echo "-- warm rebuild after make clean"
++    make -s -C "$TOPDIR" O="$out" clean > "$tmp/clean.log" 2>&1
++    BR2_SSTATE_CACHE_DIR="$CACHE" make -C "$TOPDIR" O="$out" -j"$JOBS" \
++        > "$tmp/warm.log" 2>&1
++    snapshot_hashes "$out" "$tmp/hashes-warm.txt"
++    diff -u "$tmp/hashes-cold.txt" "$tmp/hashes-warm.txt" \
++        || fail "package hashes changed between cold and warm builds"
++    snapshot_filelists "$out" "$tmp/filelists-warm.txt"
++    diff -u "$tmp/filelists-cold.txt" "$tmp/filelists-warm.txt" \
++        || fail "package file lists changed on cache hit"
++    assert_hits_were_restore_only "$tmp/warm.log"
++    [ -s "$out/build/packages-file-list.txt" ] \
++        || fail "packages-file-list.txt missing after warm build"
++    grep -q '^busybox,' "$out/build/packages-file-list.txt" \
++        || fail "busybox missing from packages-file-list.txt after warm build"
++    local hits
++    hits=$(grep -c "sstate cache hit - restoring artifacts" "$tmp/warm.log" || true)
++    [ "$hits" -gt 0 ] || fail "warm rebuild did not use the cache"
++    verify_cache_manifests "$CACHE" >/dev/null
++    pass "warm rebuild reused cache restore-only with identical signatures and file lists ($hits hits)"
++
++    echo "-- second output directory with the same cache"
++    # Move the origin output directory away so that stale absolute paths would
++    # actually be observable during the cross-output build.
++    mv "$out" "$out-retired"
++    build_config "$out2" "$tmp/cross.log"
++    snapshot_hashes "$out2" "$tmp/hashes-cross.txt"
++    diff -u "$tmp/hashes-cold.txt" "$tmp/hashes-cross.txt" \
++        || fail "package hashes differ across output directories"
++    snapshot_filelists "$out2" "$tmp/filelists-cross.txt"
++    diff -u "$tmp/filelists-cold.txt" "$tmp/filelists-cross.txt" \
++        || fail "package file lists differ across output directories"
++    assert_hits_were_restore_only "$tmp/cross.log"
++    if grep -aq "WARNING: sstate relocation failed" "$tmp/cross.log"; then
++        fail "sstate relocation reported an error in cross-output build"
++    fi
++    hits=$(grep -c "sstate cache hit - restoring artifacts" "$tmp/cross.log" || true)
++    [ "$hits" -gt 0 ] || fail "second output directory did not use the cache"
++    if grep -aqE 'Error [0-9]+$' "$tmp/cross.log"; then
++        fail "second output directory build logged an error"
++    fi
++    assert_relocated "$out" "$out2"
++    mv "$out-retired" "$out"
++    pass "cross-output build used cache restore-only with identical signatures and file lists ($hits hits)"
++
++    echo "-- corrupt artifact is detected and rebuilt"
++    # Pick a package with a non-empty target or host tarball and truncate it.
++    local -a all_manifests
++    all_manifests=("$CACHE"/*.manifest)
++    local victim_manifest victim_pkg victim_hash victim_phase victim_art
++    victim_manifest="${all_manifests[0]}"
++    victim_pkg=$(awk '$1 == "package" { print $2; exit }' "$victim_manifest")
++    victim_hash=$(awk '$1 == "hash" { print $2; exit }' "$victim_manifest")
++    victim_phase=$(awk '$1 == "phase" { print $2; exit }' "$victim_manifest")
++    victim_art="$CACHE/$victim_pkg-$victim_hash-$victim_phase.tar.gz"
++    printf 'truncated' > "$victim_art"
++    make -s -C "$TOPDIR" O="$out2" clean > "$tmp/clean2.log" 2>&1
++    BR2_SSTATE_CACHE_DIR="$CACHE" make -C "$TOPDIR" O="$out2" -j"$JOBS" \
++        > "$tmp/corrupt.log" 2>&1
++    verify_cache_manifests "$CACHE" >/dev/null
++    if [ "$(stat -c %s "$victim_art")" = "9" ]; then
++        fail "corrupted artifact was not republished"
++    fi
++    pass "corrupted artifact was detected, package rebuilt and manifest republished"
++
++    echo "-- missing manifest is treated as a cache miss"
++    local victim2_manifest victim2_pkg victim2_hash
++    victim2_manifest="${all_manifests[-1]}"
++    victim2_pkg=$(awk '$1 == "package" { print $2; exit }' "$victim2_manifest")
++    victim2_hash=$(awk '$1 == "hash" { print $2; exit }' "$victim2_manifest")
++    rm -f "$victim2_manifest"
++    make -s -C "$TOPDIR" O="$out" clean > "$tmp/clean3.log" 2>&1
++    BR2_SSTATE_CACHE_DIR="$CACHE" make -C "$TOPDIR" O="$out" -j"$JOBS" \
++        > "$tmp/missing.log" 2>&1
++    verify_cache_manifests "$CACHE" >/dev/null
++    [ -f "$CACHE/$victim2_pkg-$victim2_hash.manifest" ] \
++        || fail "missing manifest was not republished for $victim2_pkg"
++    pass "missing manifest caused a clean rebuild and republish"
++
++    echo "-- recipe change cascades to dependents only"
++    snapshot_hashes "$out" "$tmp/hashes-before-cascade.txt"
++    backup_file "$TOPDIR/package/skeleton-init-sysv/skeleton-init-sysv.mk"
++    printf '\n# sstate test cascade change\n' >> "$TOPDIR/package/skeleton-init-sysv/skeleton-init-sysv.mk"
++    clean_and_build "$out" "$tmp/cascade.log"
++    restore_file
++    snapshot_hashes "$out" "$tmp/hashes-cascade.txt"
++    local bb_old bb_new hm_old hm_new
++    bb_old=$(hash_of "$tmp/hashes-before-cascade.txt" busybox)
++    bb_new=$(hash_of "$tmp/hashes-cascade.txt" busybox)
++    hm_old=$(hash_of "$tmp/hashes-before-cascade.txt" host-makedevs)
++    hm_new=$(hash_of "$tmp/hashes-cascade.txt" host-makedevs)
++    assert_ne "$bb_old" "$bb_new" "dependent package hash must change after recipe change"
++    assert_eq "$hm_old" "$hm_new" "unrelated host package hash must not change"
++    grep -aq ">>> busybox .* Building" "$tmp/cascade.log" \
++        || fail "busybox was not rebuilt after recipe change"
++    if grep -aq ">>> busybox .* sstate cache hit" "$tmp/cascade.log"; then
++        fail "busybox unexpectedly hit cache after recipe change"
++    fi
++    grep -aq ">>> host-makedevs .* sstate cache hit" "$tmp/cascade.log" \
++        || fail "unrelated host package did not hit cache"
++    verify_cache_manifests "$CACHE" >/dev/null
++    pass "recipe change invalidated dependents and left unrelated packages cached"
++
++    echo "-- package config file change invalidates that package only"
++    snapshot_hashes "$out" "$tmp/hashes-before-cfg.txt"
++    backup_file "$TOPDIR/package/busybox/busybox.config"
++    printf '\n# sstate test config change\n' >> "$TOPDIR/package/busybox/busybox.config"
++    clean_and_build "$out" "$tmp/busybox-config.log"
++    restore_file
++    snapshot_hashes "$out" "$tmp/hashes-after-cfg.txt"
++    bb_old=$(hash_of "$tmp/hashes-before-cfg.txt" busybox)
++    bb_new=$(hash_of "$tmp/hashes-after-cfg.txt" busybox)
++    hm_old=$(hash_of "$tmp/hashes-before-cfg.txt" host-makedevs)
++    hm_new=$(hash_of "$tmp/hashes-after-cfg.txt" host-makedevs)
++    assert_ne "$bb_old" "$bb_new" "package config change must change package hash"
++    assert_eq "$hm_old" "$hm_new" "package config change must not change unrelated hash"
++    grep -aq ">>> busybox .* Building" "$tmp/busybox-config.log" \
++        || fail "busybox was not rebuilt after config change"
++    grep -aq ">>> host-makedevs .* sstate cache hit" "$tmp/busybox-config.log" \
++        || fail "unrelated package did not hit after busybox config change"
++    verify_cache_manifests "$CACHE" >/dev/null
++    pass "package config file change invalidated only the affected package"
++
++    echo "-- explicit package rebuild bypasses the cache"
++    BR2_SSTATE_CACHE_DIR="$CACHE" make -C "$TOPDIR" O="$out" \
++        libzlib-rebuild > "$tmp/rebuild.log" 2>&1
++    grep -aq ">>> libzlib .* Building" "$tmp/rebuild.log" \
++        || fail "libzlib-rebuild did not execute build"
++    if grep -aq ">>> libzlib .* Skipping building" "$tmp/rebuild.log"; then
++        fail "libzlib-rebuild took the cache-hit path"
++    fi
++    grep -aq ">>> libzlib .* Installing to target" "$tmp/rebuild.log" \
++        || fail "libzlib-rebuild did not execute install"
++    verify_cache_manifests "$CACHE" >/dev/null
++    pass "explicit package rebuild bypassed the cache and republished valid artifacts"
++
++    echo "-- sstate disabled retains original recipe behavior"
++    local offdef="$tmp/defconfig-off"
++    local offout="$tmp/cfg-off"
++    local offcache="$tmp/cache-off"
++    grep -v '^BR2_SSTATE_CACHE=y$' "$DEFCONFIG" > "$offdef"
++    build_config "$offout" "$tmp/off.log" "$offcache" "$offdef"
++    if grep -aq "sstate cache hit" "$tmp/off.log"; then
++        fail "sstate-disabled build used the cache"
++    fi
++    if [ -e "$offout/build/busybox-1.38.0/.stamp_sstate_checked" ]; then
++        fail "sstate checked stamp was created with sstate disabled"
++    fi
++    if compgen -G "$offcache/*.manifest" >/dev/null; then
++        fail "sstate-disabled build created cache manifests"
++    fi
++    grep -aq ">>> busybox 1.38.0 Building" "$tmp/off.log" \
++        || fail "sstate-disabled build did not build normally"
++    pass "sstate disabled restores original build behavior"
++
++    echo "-- sstate-cache is unavailable with per-package directories"
++    local ppddef="$tmp/defconfig-ppd"
++    local ppdout="$tmp/cfg-ppd"
++    { cat "$DEFCONFIG"; printf '\nBR2_PER_PACKAGE_DIRECTORIES=y\n'; } > "$ppddef"
++    make -s -C "$TOPDIR" O="$ppdout" BR2_DEFCONFIG="$ppddef" defconfig \
++        > "$tmp/ppd-defconfig.log" 2>&1
++    grep -q '^BR2_PER_PACKAGE_DIRECTORIES=y$' "$ppdout/.config" \
++        || fail "PPD test config did not enable per-package directories"
++    if grep -q '^BR2_SSTATE_CACHE=y$' "$ppdout/.config"; then
++        fail "sstate-cache remained enabled with per-package directories"
++    fi
++    pass "per-package directories disable sstate-cache through Kconfig"
++
++    echo "-- concurrent builds sharing a cache"
++    local concache="$tmp/cache-concurrent"
++    local conc1="$tmp/conc1"
++    local conc2="$tmp/conc2"
++    mkdir -p "$concache"
++    make -s -C "$TOPDIR" O="$conc1" BR2_DEFCONFIG="$DEFCONFIG" defconfig \
++        > "$conc1.defconfig.log" 2>&1
++    make -s -C "$TOPDIR" O="$conc2" BR2_DEFCONFIG="$DEFCONFIG" defconfig \
++        > "$conc2.defconfig.log" 2>&1
++    ( BR2_SSTATE_CACHE_DIR="$concache" make -C "$TOPDIR" O="$conc1" \
++        -j"$JOBS" > "$tmp/conc1.log" 2>&1 ) &
++    local conc_pid1=$!
++    ( BR2_SSTATE_CACHE_DIR="$concache" make -C "$TOPDIR" O="$conc2" \
++        -j"$JOBS" > "$tmp/conc2.log" 2>&1 ) &
++    local conc_pid2=$!
++    local conc_rc=0
++    wait "$conc_pid1" || conc_rc=1
++    wait "$conc_pid2" || conc_rc=1
++    [ "$conc_rc" -eq 0 ] || fail "concurrent cold build failed"
++    verify_cache_manifests "$concache" >/dev/null
++    pass "two concurrent cold builds shared the cache and published valid manifests"
++
++    echo "-- sstate-clean removes artifacts for the current configuration"
++    snapshot_hashes "$out" "$tmp/hashes-clean.txt"
++    BR2_SSTATE_CACHE_DIR="$CACHE" make -s -C "$TOPDIR" O="$out" sstate-clean \
++        > "$tmp/sstate-clean.log" 2>&1
++    while read -r pkg hash; do
++        [ -n "$pkg" ] && [ -n "$hash" ] || continue
++        if compgen -G "$CACHE/$pkg-$hash.manifest" >/dev/null || \
++           compgen -G "$CACHE/$pkg-$hash-*.tar.gz" >/dev/null; then
++            fail "sstate-clean left artifacts for $pkg ($hash)"
++        fi
++    done < "$tmp/hashes-clean.txt"
++    pass "sstate-clean removed artifacts for the current configuration"
++}
++
++# ---------------------------------------------------------------------------
++
++main() {
++    local mode="${1:-all}"
++    WORK=$(mktemp -d /tmp/sstate-cache-test.XXXXXX)
++    case "$mode" in
++        unit)
++            test_compute_hash_real
++            test_manifest
++            test_relocate
++            test_capture
++            ;;
++        smoke)
++            test_smoke
++            ;;
++        all)
++            test_compute_hash_real
++            test_manifest
++            test_relocate
++            test_capture
++            test_smoke
++            ;;
++        -h|--help)
++            sed -n '2,20p' "$0"
++            ;;
++        *)
++            echo "Usage: $0 {unit|smoke|all}" >&2
++            exit 1
++            ;;
++    esac
++    echo "All selected tests passed."
++}
++
++main "$@"
 -- 
 2.53.0
 
