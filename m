@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0A1606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 15:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C93E606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 15:15:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XT+KjfZO
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WS19krKo
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A4B8780E1D;
-	Fri, 25 Dec 2026 15:14:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3427140A76;
+	Fri, 25 Dec 2026 15:15:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xUiclJMUJ_g6; Fri, 25 Dec 2026 15:14:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org CDE9F80DFA
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798211664;
-	b=ETeMYD2stss8EcEeGGEW7g1XUxUG5thmjfIHUjRQkjTsgazETFm/C25WJEF/sYFCs8oJ
-	 MfD2ihXW639h6Dnb7CRvfJtXq2ujUxGQohSkJ4uJyo/EPp+3XRw63pRWu2mwSMB6KhRre
-	 sbPL0UzTySnbv+uSkV+3POcJShAQRdm/gWtver4WJW9h5OppOEKLfnWhgf2zNDDPB0ORT
-	 PJrVDbv6bg4+quHzd/5tFNqVtZOgoIuSiRhUrZVk1qBqfhzKvUmf2NPqt44bZc5Iiplkz
-	 LlqlsRd3Z91UXbPmVzOuk6qjbfSesKfHzXtb8VRa8leW6kImQ04qYwTurt1Oct4ciqQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Yve7E5oLNLX1; Fri, 25 Dec 2026 15:15:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4EC4640902
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798211712;
+	b=lDTg5Y5qajkebk0g9NtU8PkpAQVUPCTw1EiDWFSToBuZ38yuLCSQKGA5SvOv2D6ZQ40q
+	 Hl2LtqpkswnXI0BMAFeCAyeYkKrA9h2fB5PnHIGbhYWEsIbE0jck7Ek5KTfOGtG3BSVNi
+	 UL8BmWODr9q08ulxtouZYZ48q/7i2UMF+qmsJRbFhY0Qx0mL6KMEE0LwStWtGe0hupozd
+	 S4IhlDZ+Y0cscl8vMV8lf8jNPdPqBgoXDe+q7g7R5U2UHJ9OkKmPkQ9ME3EWiBuHiNakk
+	 y2vGq7nvJbyPjsievXrApLoZ4iqciBwmeDEi3j160zqNNJslugKG/j3OktOHWy+s8Qw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798211664;
+	c=relaxed/relaxed; t=1798211712;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,69 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=f0FcsO4cnspz83SmJ2fViV1ZdP/9erDjbt45BoUgi+c=;
-	b=NBe7hnh1PRrWnMFhT0V/1lFToqWTB1ojdFgZKbCJLDkHuCzzoAsvPwDkdzUhHaE7THqz
-	 qvVtZyLVcKKTfnccHb8aoREB4VkuEGcKOYUFdwIDl2FE//3i4OmHNGn3VJjSWX8tz8FAZ
-	 2zgSHvR0no5eDVB7ibZUOzwykyHd038AYutxX9MmpIwI63ZgKQ7XucTpc9aZujvZC0PAY
-	 R/Mgygfo1DXncf87dsOe/uZGxur51lsKZxOtYqvtCfIhuFoQHNOVMzFc57xH3J72iuYbL
-	 TSy6yQSnD5+vRyq/0ozck/ttYL2xkx19jdew+8fICBXol4boRdCfjghzOKdz77LO1sQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=iqbl/EQtWnJvQJ1tgFxBQcAXNmY0PbcslItrIeKaDsU=;
+	b=s46kLK7PEYV8CJVF5TmZdFNDHDvEho9ZftOs5Tfr/Ydwxjfw8waaU9ldv7R3F1/jdVbL
+	 1U6naXgn8UOatTIFb1vVzEFX61HQbp36cOPmYVRbUnARIzwU2F8ns6i4CHm1w5W9KA3/i
+	 3v37KtUfknHqNVokm7ncNvF7ofGm03aRJaBdqkihBAtDVMAiNUMG6cMAYnTjNrObhsOz+
+	 yAK3mT+nPKdJFfhoZumixyrVOA7od8uMJqzeswKwJonEo4tsZe0PuqTvgV//cMwNkGV9H
+	 SC7nBJLdfV9zvs5R8IoIjep/y+koVouRFs1bmE9GsAfopSFgr8YypnjP0lhVlcK7tgA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798211664;
-	bh=f0FcsO4cnspz83SmJ2fViV1ZdP/9erDjbt45BoUgi+c=;
+	s=default; t=1798211712;
+	bh=iqbl/EQtWnJvQJ1tgFxBQcAXNmY0PbcslItrIeKaDsU=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=XT+KjfZO6WYCzmXHeTzy+iqkKUpw/JknT/IhRToxt9no9GvN5OJOqTbb5EhGgU8gR
-	 eG4GLhVtuMciuo6nDQQP7+dZLw3rVBediG3lY7r85Nitkpe/nqtWi9Dd7gJ7NGTyon
-	 iZSTfZT/bDZ0ekkmVjUURzpzRa3Nyxa3jreFyaHI/6Ip2a1oNMDxQidi62vPL587hz
-	 C9yrPt5NO+xS6xYk0SrXL1lFvQXR2E8OeVAeA/x5o8GQZ+94/WkDF46NVLOpCO2Klm
-	 d6TvaHL2mffIcCyArDaQbjZWY6iqaHzeSH1i7tidMM0xgxxnIORN6qDuV6ocKx57K2
-	 530C8PIvsbEtw==
+	b=WS19krKoEnElgm/34Hq70y5C+YSswel1F3lJ5cQaUdQB//ZYkvAiQup4ZLnR4q3w/
+	 2Qct/ZuwCND4V67om3Mf9uAzXdAfHoAH5+UIgEo9LCzQnNGrqmML/TRBLgi3bXfXyw
+	 RpkE5rs5IaHX4GfKS9VLOyYaOyyC7TtIEyvloPF/x4vdOOxPXBu/TODA3Q+W7SkxKB
+	 kBWYndfnHevmXroNhym00PBfH6Zn7IpCVF9LhxkWePX+mVd4+o+sqPu0wjQ7iWofK2
+	 MVsl4ihnvmCWj90zT99Z5ogQvfqVOGaE5goBK2HGzvRURynwAae/eR6cPUDUmcH1oY
+	 UQMWbwOqsj5lg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CDE9F80DFA;
-	Fri, 25 Dec 2026 15:14:24 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D04346C
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:14:23 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4EC4640902;
+	Fri, 25 Dec 2026 15:15:12 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 435EE3A4
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:15:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C183180DFA
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:14:23 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 297BF40A37
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:15:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WBw3qqOdcSH1 for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 15:14:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ED1D780DF9
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wow0vEYUlNCR for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 15:15:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 3FD8640902
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
  helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ED1D780DF9
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:14:22 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3FD8640902
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:15:09 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 06F2FC0D634
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:14:20 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 7C95CC0D634
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 15:15:06 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id E2F87602EC;
- Fri, 25 Dec 2026 15:14:20 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 71B21602EC;
+ Fri, 25 Dec 2026 15:15:07 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id ADA5611550051; Fri, 25 Dec 2026 16:14:19 +0100 (CET)
-Date: Fri, 25 Dec 2026 16:14:19 +0100
+ with ESMTPSA id 77A3F11550051; Fri, 25 Dec 2026 16:15:06 +0100 (CET)
+Date: Fri, 25 Dec 2026 16:15:06 +0100
 To: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: buildroot@buildroot.org, Simon Dawson <spdawson@gmail.com>
-Message-ID: <ay6ISIW94zOWaPRX@windsurf>
+Cc: buildroot@buildroot.org, Gary Bisson <bisson.gary@gmail.com>
+Message-ID: <ay6Id6Ddd_L2UIFC@windsurf>
 References: <20261225102048.829656-1-giulio.benetti@benettiengineering.com>
- <20261225102048.829656-4-giulio.benetti@benettiengineering.com>
+ <20261225102048.829656-5-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261225102048.829656-4-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261225102048.829656-5-giulio.benetti@benettiengineering.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH 04/10] package/neard: fix parallel build
- with tools enabled
+Subject: Re: [Buildroot] [PATCH 05/10] package/libimxvpuapi: fix configure
+ with Python 3.14 or newer
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,15 +115,18 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 25, 2026 at 11:20:38AM +0100, Giulio Benetti wrote:
-> nciattach includes near.h but its object file can be compiled before the
-> include/near header links exist. Backport the upstream change that adds
-> the missing prerequisites.
+On Fri, Dec 25, 2026 at 11:20:39AM +0100, Giulio Benetti wrote:
+> Waf passes two optparse-style %default placeholders to argparse. Since
+> Python 3.14, argparse checks the help strings when registering the
+> options and aborts with "badly formed help string".
+> 
+> Drop the redundant defaults from the option help. Upstream removed these
+> options in version 2.0.0.
 > 
 > Fixes:
-> https://autobuild.buildroot.org/results/65e423ab89f75b8dcd0ab3959b96e723bfcdb995
+> https://autobuild.buildroot.org/results/c48262ff4945e4031878a51e1bcf3d6ee4647e57
 > 
-> Fixes: ab65f51ab80b ("package/neard: bump version to 0.16")
+> Fixes: a0a6abc8b193 ("package/python3: bump version to 3.14.2")
 > Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
 Applied to master, thanks!
