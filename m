@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF103606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3BA606A31F
 	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 17:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Gj521wIc;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ovWu3v2i
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=iMW581Iy;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=bWepg22x
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 005AB60659;
-	Fri, 25 Dec 2026 17:34:25 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BCA1E80DA6;
+	Fri, 25 Dec 2026 17:34:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ksbz4y0rlUuI; Fri, 25 Dec 2026 17:34:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E26EB606EB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798220064;
-	b=WHsz8pAo3zmOBXMV4e0BUqJwRNQ792QfUCnQFXZqutHTYSWfdWxydb4E3UgtiMokI5k5
-	 RJflucVLpS2mxblVAIHtcvCSYkA8UFGFzM95OUYJxpTg64eB5i0o/RADwAz3tOTWtAnbN
-	 Q/dJCToGYTRU/dy5I6tpGX5MOIjkIc3jcqPB7begL7GnusImgi2cCNNjC8K3rtqH9mLM1
-	 wgxS6SmfjW4GjF4KhXddFj01lD10tJH6DQuuWBf3fo7nkc+2yiitBkTzQznzEmPmR3C5O
-	 SkPsyi3ipzi9TPfQdF9t7F6kQVkCYdl+OMci145WhPrfHRuz4kwcvno13KMP6176gzQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BPn9K6pnVnhh; Fri, 25 Dec 2026 17:34:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 43CDE80DE7
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798220066;
+	b=TALg7Gf1dt3XJZ8xbBsMO2Rkt4Vv6fIdjN5tJg7lo26Ixb0HyYsZObqRCOaqzfvkzaRG
+	 hZImp59wvMEJSap4/uOCMv7z8V639iI4InmRo6PD5BJ0ZgELDoAkPw+xfxY5BcefmUU6Y
+	 G6be16OtVKVa3zPcHDSWptvYunSUWptJq0Q/afeHi4bKHwQiJiobyVVumPN/A76R9uD4W
+	 ymZleoQVhD/1Zc8ZXDUHCiyWqGBUZAw8o5WH+IyDZzHvZT6n1JfIIYK1Vm/QyD0Lr4idY
+	 EYtke3jS3Gt7AYPrPreRewfJrfWYitiqGzK2ObQVmgxkkagibDQUnrWtyGTmL7TL62w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220064;
+	c=relaxed/relaxed; t=1798220066;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,118 +33,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=CPU1Tu5opTVtU2KuGoCXxfAAFS9dpKtwSyKtewiDBwY=;
-	b=E+ZOXhfIqyBwpNFRiSkvpTJezYiXNVDiJup3r4DXBEZkuoNjj9gfpVCLujAn7Qp3jMXC
-	 zHYIV0E70abQoVd1Aqte4hXzt3DvrUExBLTg6tMd/r1wa1zUB6bXE3gLmAGtH6Ygf3+Zp
-	 CgWftlG9QxdAJ33MZ9wF4EB3i5W53tawv2l70kNXPuNrdE5cWxwad4MRo1FiKslJipCeR
-	 UEQoIZ9Wbdjmryl86PmvOLd4f1oryFGGIYGBlBEmpy8BIqmohKwtqXs5tQER9YesbkFul
-	 HOoQ7QATCBxY6ym0SWpobiOjoN9+2/sO5EYSLHf6ECiA+fWOwVuehCQoChzhVcLqjKQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=ngHhcJRRPccTtVTyFGwnGdbhI4sXkbyDBz3V7DNbak4=;
+	b=cFhCGdg7TDDKAShQCNrVIL7vhjP9+HugG/PAnJqb2Dymg6ws3QkFt3ZppRJfjDir1vR2
+	 KgutxNZa4nXusLj0dccE4FHnMcZ+TnD8F+UOTDYvr5LhRME81Lrj3LDf6cYBviR2/HEeM
+	 8Afe59fY06OANEhO2lSnmdGb7hLk4YCBrxNcmkoN5wBkiogf/dcq2R1Ld2hagDpEu5sUB
+	 vGAwnyjrE8lJxSG5qq9c8yBY/85jzWa8f7IwGJchT8ronU4oof6aFPFaUSOnK0OoNKuGW
+	 hf70GYpOpB1iA7cbXCJbh0IJ6ZiP2ONE+KHlSx6gpR/bMg3WHlwScu6vhIYoNr4U/Mw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798220064;
-	bh=CPU1Tu5opTVtU2KuGoCXxfAAFS9dpKtwSyKtewiDBwY=;
+	s=default; t=1798220066;
+	bh=ngHhcJRRPccTtVTyFGwnGdbhI4sXkbyDBz3V7DNbak4=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Gj521wIcbVwZob4ylTwfnPbjTvOwL5TVBl4n4fWtuXoFUA3I77obvpJBBF4/hapD0
-	 exFUGgiGsPLR3tqLihY5OUP0fKvcjpqcJUucWJNKKoEqtavqhNt9E5cW1TXDJnNja3
-	 Z5ims5oiQw4SG7X9jBiMUR7nEidya31Ovm7aA6scNLapstZlOzT+SG9kuXQVnDyXTM
-	 B2jLVGTvTOlLokOWawCF+dqbQlrwPIROxRHmRQ6y2/igpdnlEBlXcxfeVSYTx5vvAK
-	 8LXNXAKOElOX83Kj67B70nyU0OYHF8uJOjPpSSbdpN4BurLgo5cyc23db6Cd/g7nV3
-	 gfsx5QFFTtzzA==
+	b=iMW581Iy1t+G7Zaa2rOl4CqNiiTLDfBz1gBWeJNqZN5IVPNAUwCaz6gz/+icoOpSp
+	 1lGrsIBHXb3S3YAtEqhJb8UGjcXh4ibnVhhwtYr1L7Jr8EYAfBMKPj+8RscF0TZAp8
+	 Kr08W5hjnBXKue4Xc7AvGdxIP+d2fp3Wbb5mSfsmHVek8cbxMN4x1i76Ue9nJVcVOo
+	 0UfsQjlAquDmGRgy7PQQgufplw5gf3dyh/8LJ5bFSp+YbgDYCmuJt5VczMoSwY9Sjr
+	 OWJeZTkfaQwOZqfk6e4EBJYauAeUVWjuFimocW9MaGVpxXZyuf6s7C3lSNVL/fBsaL
+	 vTayPrK70l4uA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E26EB606EB;
-	Fri, 25 Dec 2026 17:34:23 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 512A23C4
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 43CDE80DE7;
+	Fri, 25 Dec 2026 17:34:26 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id EBCD9389
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 425CE400F9
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:21 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id DD5346067E
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id F9HeiUpG-I37 for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 17:34:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org DEAD440068
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MS2SxyQHqMXg for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 17:34:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 2D2F360608
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
+ client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (1024-bit key) header.d=amarulasolutions.com
- header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=ovWu3v2i
-Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
- [IPv6:2a00:1450:4864:20::32c])
- by smtp2.osuosl.org (Postfix) with ESMTPS id DEAD440068
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:19 +0000 (UTC)
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bd92ae9808so27301395e9.0
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 09:34:19 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=bWepg22x
+Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
+ [IPv6:2a00:1450:4864:20::32e])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2D2F360608
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:20 +0000 (UTC)
+Received: by mail-wm1-x32e.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a14so33706665e9.1
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 09:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798220057; x=1798824857;
+ d=amarulasolutions.com; s=google; t=1798220059; x=1798824859;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=7OB5WQKOLdyIZIZ+ln2c/L0quV6HyjG1V7bDa2G4Zi8=;
- b=ovWu3v2imzQawxh+/+eArRW0kkUMu2rtLyeJBK6gvJz3I/KViozq+P8KuUB1PC4I2A
- KYGB0ymmp4Yiw0tkQd+7k6pQK98xYYIx/V5Khjmlduu9FyB5quvzAAV/zEVQsJKLOqtZ
- 3QMFpHUtC7yH4V6COU3hsIUYMycHHche+xV6k=
+ bh=OKBJH4Na4qaNW1GQX9wq5XcINQnEzpybPYx38TFCI0c=;
+ b=bWepg22x9cyaAvA6g9EQ2pzZTjFgowwDUpEdcIcJ2D2sG2lnuXxReXHf/fFUbgtwXk
+ H8Ak5Xtdt/E7MTperbwO6H4LJN74WVGFirKXaGXROCzzKcyqE0G9KXPRm53IWwaxHBKi
+ 6dxxrWiGonO6ivDSZ1CM4pCXXisF/98veDZPM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798220057; x=1798824857;
+ d=1e100.net; s=20260707; t=1798220059; x=1798824859;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=7OB5WQKOLdyIZIZ+ln2c/L0quV6HyjG1V7bDa2G4Zi8=;
- b=uqnJjqaUJXX2xLkp8mrbZXTbnfzJ+YRE6LnUB+T+EoBaOicux8MdZql3JxRmybOveR
- KQt109bpOJbchPXRPoY2dBFjRGRh0KrZzfgaHRaXc5eShnpO9xelT8bejY5Aup1ISvue
- 1YY408o4bTdXkXweM89WDhPgRehQQ3KinnELZ9uLhMb2OaLC+ngvncq+OHwBQa8ioBjU
- OM1lxknRZAM/LOK3ti3VlIau6azkWubTyCLtM03pajNT8xkbahYoQzfmk5Srt+lBFzCK
- oha4P4V4vgbpGSi2PsPp0/4IKF2glQSW4incegRfq708Gcj8WuBqGigBmSmPL4vL0MsP
- JcuA==
-X-Gm-Message-State: AB4q+uGUAUkCkRscw4ElSO9wtTvW5CrVCsH9ANnQDivfRNmIqEbvvp+e
- T00X6jep0IktyQhGncXX6Zmy+78p5Dg4JrxoAKYgpKoaPWfb55CvykGCjOkU296lg/wxMgfjpUC
- JoxR3HjE=
-X-Gm-Gg: AZFdTZez0Ym/jLsWOemP0/VzWyEM1MdBSwbY5LpAx6PL+PcbN/KjE9AE/QRhDkSy5eI
- vN4cifeo26TqzGSdSOwamSqXLLOy1KGJo3xnt53+I1niNpbX8M97E9txzJGr0hVsgV8+hv5ZIWm
- cOcfs42PjyYj+F3pA/c1L95wecJIq/1lbjAcjJ9r0ZQFRfN4z+6eifgp3QfMQ706fpxQSRJscvQ
- EfAYJOvZtDDSdvBCTvP2LQnsh85P/QWg9kDmZsQKmlL/8lPasuKIE/wpJWcuolhwjwTniGPOJ1J
- 1nTkMtG4nj9+M5DW9rfNRaqihxoR5w5xNm7nypOGPsFXDeO3Uzv6sk6xquKklB4x72Kppf1gaf4
- CSHLGKPKlQmm8mW595Z31+2MmmF4xCcbHC+Zc3ETjVxFbn8ZusLRyLadejA2hjgQQXX5SLkqjb4
- TAuSfJwHPgNu9XAeLGHk5h230V/bT3nS0KqlWMkABX8foakz1/R6z+J7UFQUfYc1ia/1CRsnv5Z
- d9LGfzRQ19t/RlpyL1QqrLRMFK1ZCkQAKSP/7XOpzPnCi95wo5yxQU3te03fcH+2z2hrivT73fK
- 8qyHVl4e+g4hh7lB4Q0z92QOdbb8FZrFTogKPygNFzNkBqHp/vPk6LDTc6Rw7XaIfuwae8jaTac
- AG7a87rMM83/VHjFLSuMJpHNZZ1p0ZYRcWkXj3DGVH6I/lsWq7wrDaKx+HMQGm66aZgrCPcSgi/
- Ty8EnQ4rQUtBa5r4QRxw==
-X-Received: by 2002:a05:600c:c4a7:b0:4bd:b54d:318e with SMTP id
- 5b1f17b1804b1-4bdcf8d71c0mr206940925e9.21.1798220056937; 
- Fri, 25 Dec 2026 09:34:16 -0800 (PST)
+ bh=OKBJH4Na4qaNW1GQX9wq5XcINQnEzpybPYx38TFCI0c=;
+ b=uC83D0UyawR+Bn4MPt+/mmlrJU8jsc9pUojyBKMK3f85ex/uGM5UcnjpUkvyaDlkLG
+ L7sOYYL7UocfsGaQgo4YSg4bJxMSGo7Za3bCHLkb70qxN0d9t0iLmxDxu4P5J8d/ZuBI
+ fdvE7TcTR3yCtol6+RVXgN1TZAOfjcOgqj018DPlRtUGKNJxZ8YDSjZQVgKUJ3l6Alzk
+ gDNsSe2JqIFFBh5WlKqNaALeSOY5wUdbX8/sPU46480aTWi96MywiiP+8tH9BY09lh97
+ x6BbMppQJceHIs0l1aJHoLWev5MtHPA7Es1yYB/2Fi6SimnNlmTMFP2jI7gnma5QHvv6
+ 0TtA==
+X-Gm-Message-State: AB4q+uHTjIRx+uVVo5nnEfj3Ye64e13SMAWBJWmPAEcX51qLzbH7tMD6
+ SFx0mPiUd5sXaWTBpQ+Lwk1gO5vqK3jnNGN41SNhiHI8f1IRFsY0nOYm5DVCW4NNug6z78LZqmg
+ TCbUAyQ0=
+X-Gm-Gg: AZFdTZeOJ6VPMn+JJM+MHkYL21N9UZps6zv4ysNAcQtXPG/dPLBgdyihwWBB2LL5KVw
+ KR38SZmWhf1b5Ptp7wyK9EtkvOfpZGQGVMcKK6joeqx3tsuIVJAfhNxGTsPpaSQQu8KT3iGlKwA
+ li4B+kTJoWWSO6ww3rBzMrSLOaVvJIMIulljeTlHx5/nCv2Lfjxz4LBhzipaZlyHYbM2UK5MEp1
+ ukBcpSQuS75WC5V+PxDl9O9QhdOFQUWEaAP2dOQqiu1ObRGznPqfkY7lmbwpFdYdDB0G/vrRFWQ
+ 81eA1yUOep1bTbOkZtWL4tMAfX6X14nl+wtcNIIJbPwOzUf6LIXKvhmgW1Efwu0rUKEiigfj3IU
+ r5+l32pvTSiGKMQHV++POH/UuleR1xjHendibxpEhqnzgXy/ByN5MR7eWkeH6KsXsZcS3XfOHyD
+ DuOUJGEmygQK07tmT5K14GSWd3vfr526oig9WH0U9O8Lio75L4S+MNCLaGeD1mNKDrdkEE8XFmd
+ hRVISOvIY/NlJqrCCRTRIx07XVLRZhFqtVmDb8yxi9jyVRi+d9lxH7kxrDfGGydHheuNs0kEFvK
+ VXR6q9kxq3CYyV3atD4yvWWkPNiC1qfNgbCZ+dtdzS6BDsSE4VOKsyBugjZPtrpRz4PCnyucl0U
+ rNrMhHtZNHDfRXMN3MoX2i5PSQ6C7Hka5jHzpuBo3PjVSwmDg90F2wwRSra3qoYaAH+uU+0Pi
+X-Received: by 2002:a05:600d:6504:20b0:4bd:d38b:41be with SMTP id
+ 5b1f17b1804b1-4bdd38b46famr127889565e9.24.1798220058784; 
+ Fri, 25 Dec 2026 09:34:18 -0800 (PST)
 Received: from panicking.amarulasolutions.com
  (mob-31-26-99-80.net.vodafone.it. [31.26.99.80])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcc57fe06sm332784635e9.1.2026.12.25.09.34.15
+ 5b1f17b1804b1-4bdcc57fe06sm332784635e9.1.2026.12.25.09.34.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:34:16 -0800 (PST)
+ Fri, 25 Dec 2026 09:34:18 -0800 (PST)
 From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
  Michael Trimarchi <michael@amarulasolutions.com>
-Date: Fri, 25 Dec 2026 18:33:47 +0100
-Message-ID: <20261225173408.3993363-3-michael@amarulasolutions.com>
+Date: Fri, 25 Dec 2026 18:33:48 +0100
+Message-ID: <20261225173408.3993363-4-michael@amarulasolutions.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261225173408.3993363-1-michael@amarulasolutions.com>
 References: <20261225173408.3993363-1-michael@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 02/22] sstate-cache: add deterministic package
- state signature script
+Subject: [Buildroot] [PATCH 03/22] sstate-cache: add artifact capture,
+ restore and manifest helper
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -164,395 +162,495 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add compute-hash.sh, which computes a canonical SHA256 signature for a
-package from its recipe, patches, extra referenced files, a targeted set
-of Buildroot configuration values, source tarball or override tree, and
-the exact signatures of all recursive dependencies.
-
-The hash inputs use logical paths and content checksums only, so the same
-inputs produce the same signature across output directories and build
-machines. Dependency signatures are read from a per-build state directory
-and missing dependencies are treated as an error.
+Add capture-overlay.sh with helpers to capture install outputs from
+tracked file and directory lists (or optional rootless OverlayFS),
+restore phase tarballs, reconstruct file lists, and publish and verify
+completion manifests. Manifests record artifact checksums and sizes,
+origin output paths, and paths deleted by the package.
 
 Assisted-By: LLM
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 ---
- support/scripts/compute-hash.sh | 366 ++++++++++++++++++++++++++++++++
- 1 file changed, 366 insertions(+)
- create mode 100755 support/scripts/compute-hash.sh
+ support/scripts/capture-overlay.sh | 470 +++++++++++++++++++++++++++++
+ 1 file changed, 470 insertions(+)
+ create mode 100755 support/scripts/capture-overlay.sh
 
-diff --git a/support/scripts/compute-hash.sh b/support/scripts/compute-hash.sh
+diff --git a/support/scripts/capture-overlay.sh b/support/scripts/capture-overlay.sh
 new file mode 100755
-index 0000000000..a789ee5ec2
+index 0000000000..8d47213bde
 --- /dev/null
-+++ b/support/scripts/compute-hash.sh
-@@ -0,0 +1,366 @@
++++ b/support/scripts/capture-overlay.sh
+@@ -0,0 +1,470 @@
 +#!/usr/bin/env bash
-+# Compute a package state signature (SHA256 hash) for sstate-cache.
++# sstate-cache artifact capture, restore and manifest helper.
 +#
-+# The hash is computed from a canonical, machine-independent description of
-+# the package inputs:
-+#   - the package recipe (.mk files) and top-level .hash files
-+#   - all patches applied to the package
-+#   - extra files referenced by the package configuration (kconfig files,
-+#     fragments, DTS files, ...)
-+#   - a targeted subset of the Buildroot .config (global build settings plus
-+#     package-specific options)
-+#   - the source tarball, or the content of an override source directory
-+#   - the state signatures of the package dependencies
++# v2 adds OverlayFS-based capture (kernel intercepts writes during install),
++# with file-list-based tar as fallback for systems without user namespaces.
 +#
-+# Only content hashes and logical (usually repository-relative) file names are
-+# written to the hashed stream; absolute build paths are deliberately kept out
-+# so that the same inputs produce the same signature on different machines or
-+# in different output directories.
++# Subcommands:
++#   check                          Test if OverlayFS capture is supported
++#   restore --tarball --dest       Extract cached artifact to destination
++#   capture --file-list --output --dest  File-list-based tarball creation
++#   overlay --dest --output --script     OverlayFS-based capture
++#   overlay --dest --script --no-artifact  OverlayFS run/sync without tarball
++#   filelist --tarball --package --output
++#                                  Reconstruct a pkg_size file list from a tarball
++#   manifest-publish --dir --package --hash --phases --base-dir --host-dir \
++#       --staging-dir --target-dir --binaries-dir [--deletions <phase>:<file>]
++#                                  Atomically publish the completion manifest
++#   manifest-verify --manifest --package --hash --phases --dir
++#                                  Verify a cache entry is complete
 +#
 +# Usage:
-+#   compute-hash.sh --pkg-name <name> --pkg-dir <dir> --config <file> \
-+#       --state-dir <dir> --output <file> [--log-dir <dir>] \
-+#       [--source <file>] [--override-src <dir>] \
-+#       [--patch <file> ...] [--extra-file <file> ...] [--dep <name> ...]
-+#
-+# Outputs:
-+#   - Writes hex hash to --output file (in package build dir)
-+#   - Writes hex hash to --state-dir/<pkg-name>.hash (for dependents in this
-+#     build)
-+#   - If --log-dir is given, writes <pkg-name>-<hash>.log and .hash there
-+#   - Echoes hex hash to stdout
++#   capture-overlay.sh check
++#   capture-overlay.sh restore --tarball <file> --dest <dir>
++#   capture-overlay.sh capture --file-list <file> --output <file> --dest <dir>
++#   capture-overlay.sh overlay --dest <dir> --output <file> --script <file>
++#   capture-overlay.sh manifest-publish --dir <dir> --package <name> \
++#       --hash <hash> --phases "<phase> ..." --base-dir <dir> --host-dir <dir> \
++#       --staging-dir <dir> --target-dir <dir> --binaries-dir <dir> \
++#       [--deletions <phase>:<file> ...]
++#   capture-overlay.sh manifest-verify --manifest <file> --package <name> \
++#       --hash <hash> --phases "<phase> ..." --dir <dir>
 +
-+set -euo pipefail
++set -e
 +
-+SSTATE_HASH_SCHEMA="sstate-hash-v4"
++CMD="${1:-}"
++[ $# -gt 0 ] && shift
 +
-+PKG_NAME=""
-+PKG_DIR=""
-+CONFIG_FILE=""
-+STATE_DIR=""
-+LOG_DIR=""
-+OUTPUT_FILE=""
-+SOURCE_FILE=""
-+OVERRIDE_SRC=""
-+PATCH_FILES=()
-+EXTRA_FILES=()
-+EXTRA_SOURCES=()
-+DEPS=()
++sstate_restore() {
++    local tarball="$1" dest="$2"
 +
-+# Sorted list of BR2_ config key prefixes that affect binary build output.
-+# Only variables matching these prefixes are hashed globally. Package-specific
-+# options are added separately based on the package name.
-+#
-+# Categories:
-+#   Architecture:   BR2_ARCH, BR2_ENDIAN, BR2_BINFMT
-+#   Compiler:       BR2_GCC_*, BR2_BINUTILS_*, BR2_EXTRA_*_CONFIG_OPTIONS
-+#   Toolchain:      BR2_TOOLCHAIN_BUILDROOT_*, BR2_TOOLCHAIN_EXTERNAL_*,
-+#                   BR2_TOOLCHAIN_USES_*, BR2_TOOLCHAIN_HEADERS_*,
-+#                   BR2_KERNEL_HEADERS_*
-+#   Optimization:   BR2_OPTIMIZE_*
-+#   PIC/SSP/RELRO:  BR2_PIC_PIE, BR2_SSP_*, BR2_FORTIFY_*, BR2_RELRO_*
-+#   Shared/static:  BR2_SHARED_LIBS, BR2_SHARED_STATIC_LIBS, BR2_STATIC_LIBS
-+#   Debug/strip:    BR2_ENABLE_DEBUG, BR2_DEBUG_*, BR2_STRIP_*
-+#   Init system:    BR2_INIT_* (package install scripts are init-dependent)
-+#   Build options:  BR2_REPRODUCIBLE, BR2_PER_PACKAGE_DIRECTORIES,
-+#                   BR2_TARGET_OPTIMIZATION
-+#   Global patches: BR2_GLOBAL_PATCH_DIR
-+#
-+# NOTE: the trailing '=' or prefix match ensures we match the resolved value
-+# line (e.g. BR2_GCC_VERSION="15.3.0"), not the choice menu entry
-+# (BR2_GCC_VERSION_15_X=y).
-+CONFIG_KEY_PREFIXES=(
-+    "BR2_ARCH="
-+    "BR2_ENDIAN="
-+    "BR2_BINFMT_"
-+    "BR2_GCC_"
-+    "BR2_BINUTILS_"
-+    "BR2_EXTRA_GCC_CONFIG_OPTIONS="
-+    "BR2_EXTRA_BINUTILS_CONFIG_OPTIONS="
-+    "BR2_TOOLCHAIN_BUILDROOT_"
-+    "BR2_TOOLCHAIN_EXTERNAL_"
-+    "BR2_TOOLCHAIN_USES_"
-+    "BR2_TOOLCHAIN_HEADERS_"
-+    "BR2_KERNEL_HEADERS_"
-+    "BR2_OPTIMIZE_"
-+    "BR2_PIC_PIE"
-+    "BR2_SSP_"
-+    "BR2_FORTIFY_"
-+    "BR2_RELRO_"
-+    "BR2_SHARED_LIBS"
-+    "BR2_SHARED_STATIC_LIBS"
-+    "BR2_STATIC_LIBS"
-+    "BR2_ENABLE_DEBUG"
-+    "BR2_DEBUG_"
-+    "BR2_STRIP_"
-+    "BR2_INIT_"
-+    "BR2_REPRODUCIBLE"
-+    "BR2_PER_PACKAGE_DIRECTORIES"
-+    "BR2_TARGET_OPTIMIZATION="
-+    "BR2_GLOBAL_PATCH_DIR="
-+)
-+
-+canonical_path() {
-+    local p="$1"
-+    p="${p#./}"
-+    case "$p" in
-+        "$PWD"/*)
-+            printf '%s\n' "${p#"$PWD"/}"
-+            ;;
-+        /*)
-+            printf '%s\n' "$(basename "$p")"
-+            ;;
-+        *)
-+            printf '%s\n' "$p"
-+            ;;
-+    esac
-+}
-+
-+sha256_file() {
-+    sha256sum -- "$1" | awk '{print $1}'
-+}
-+
-+escape_ere() {
-+    printf '%s' "$1" | sed 's/[][\.^$*+?(){}|]/\\&/g'
-+}
-+
-+hash_tree() {
-+    local root="$1" prefix="$2"
-+    if [ ! -d "$root" ]; then
-+        printf 'missing-dir %s\n' "$prefix" >> "$INPUT_FILE"
-+        return
++    if [ ! -f "$tarball" ]; then
++        # Package declared this phase but produced no files. Skip.
++        return 0
 +    fi
-+    while IFS= read -r rel; do
-+        [ -n "$rel" ] || continue
-+        local path="$root/$rel"
-+        if [ -L "$path" ]; then
-+            printf 'link %s/%s -> %s\n' "$prefix" "$rel" "$(readlink "$path")" >> "$INPUT_FILE"
-+        elif [ -f "$path" ]; then
-+            printf 'file %s/%s %s\n' "$prefix" "$rel" "$(sha256_file "$path")" >> "$INPUT_FILE"
-+        fi
-+    done < <(cd "$root" && find . \( -name .git -o -name .svn -o -name .hg \) -prune -o \( -type f -o -type l \) -print | sed 's#^\./##' | LC_ALL=C sort)
++
++    if [ ! -s "$tarball" ]; then
++        # Empty tarball: nothing to restore
++        return 0
++    fi
++
++    mkdir -p "$dest"
++    if ! tar xzf "$tarball" -C "$dest"; then
++        echo "ERROR: failed to extract sstate tarball: $tarball" >&2
++        echo "The cache artifact may be corrupted. Rebuilding package." >&2
++        rm -f "$tarball"
++        return 1
++    fi
 +}
 +
-+# Parse arguments
-+while [ $# -gt 0 ]; do
-+    case "$1" in
-+        --pkg-name)
-+            PKG_NAME="$2"; shift 2 ;;
-+        --pkg-dir)
-+            PKG_DIR="$2"; shift 2 ;;
-+        --config)
-+            CONFIG_FILE="$2"; shift 2 ;;
-+        --state-dir)
-+            STATE_DIR="$2"; shift 2 ;;
-+        --log-dir|--hash-dir)
-+            LOG_DIR="$2"; shift 2 ;;
-+        --output)
-+            OUTPUT_FILE="$2"; shift 2 ;;
-+        --source)
-+            SOURCE_FILE="$2"; shift 2 ;;
-+        --override-src)
-+            OVERRIDE_SRC="$2"; shift 2 ;;
-+        --patch)
-+            PATCH_FILES+=("$2"); shift 2 ;;
-+        --extra-file)
-+            EXTRA_FILES+=("$2"); shift 2 ;;
-+        --extra-source)
-+            EXTRA_SOURCES+=("$2"); shift 2 ;;
-+        --dep)
-+            DEPS+=("$2"); shift 2 ;;
-+        *)
-+            echo "ERROR: unknown argument: $1" >&2
-+            exit 1 ;;
-+    esac
-+done
++sstate_filelist() {
++    local tarball="$1" pkg="$2" output="$3"
++    local tmpout list
 +
-+# Validate required arguments
-+if [ -z "$PKG_NAME" ] || [ -z "$PKG_DIR" ] || [ -z "$CONFIG_FILE" ] || \
-+   [ -z "$STATE_DIR" ] || [ -z "$OUTPUT_FILE" ]; then
-+    echo "ERROR: missing required arguments" >&2
-+    echo "Usage: $0 --pkg-name <name> --pkg-dir <dir> --config <file> --state-dir <dir> --output <file> [--log-dir <dir>] [--source <file>] [--override-src <dir>] [--patch <file> ...] [--extra-file <file> ...] [--dep <name> ...]" >&2
++    mkdir -p "$(dirname "$output")"
++    tmpout=$(mktemp "${output}.tmp.XXXXXX")
++    # shellcheck disable=SC2064
++    trap 'rm -f "$tmpout"' EXIT
++
++    if [ ! -f "$tarball" ]; then
++        echo "ERROR: sstate tarball not found: $tarball" >&2
++        return 1
++    fi
++
++    list=$(mktemp /tmp/sstate-tar-list.XXXXXX)
++    # shellcheck disable=SC2064
++    trap 'rm -f "$tmpout" "$list"' EXIT
++
++    if ! tar tzf "$tarball" > "$list"; then
++        echo "ERROR: failed to list sstate tarball: $tarball" >&2
++        return 1
++    fi
++
++    if ! awk -v p="$pkg" '$0 !~ /\/$/ { print p "," $0 }' "$list" > "$tmpout"; then
++        echo "ERROR: failed to write file list: $output" >&2
++        return 1
++    fi
++
++    mv -f "$tmpout" "$output"
++}
++
++sstate_capture_filelist() {
++    local file_list="$1" output="$2" dest="$3"
++
++    mkdir -p "$(dirname "$output")"
++    local output_abs
++    output_abs="$(cd "$(dirname "$output")" && pwd)/$(basename "$output")"
++
++    local tmpfile
++    tmpfile=$(mktemp "${output_abs}.tmp.XXXXXX")
++    # shellcheck disable=SC2064
++    trap 'rm -f "$tmpfile"' EXIT
++
++    if [ ! -f "$file_list" ] || [ ! -s "$file_list" ]; then
++        tar czf "$tmpfile" --files-from /dev/null
++        mv -f "$tmpfile" "$output_abs"
++        return 0
++    fi
++
++    local paths
++    paths=$(mktemp /tmp/sstate-filelist.XXXXXX)
++    # shellcheck disable=SC2064
++    trap 'rm -f "$tmpfile" "$paths"' EXIT
++
++    sed -n 's/^[^,]*,//p' "$file_list" > "$paths"
++
++    if [ ! -s "$paths" ]; then
++        tar czf "$tmpfile" --files-from /dev/null
++        mv -f "$tmpfile" "$output_abs"
++        return 0
++    fi
++
++    # Tar from within DEST so relative paths resolve correctly. Explicit
++    # directory entries must not recurse (files are listed separately).
++    if ( cd "$dest" && tar czf "$tmpfile" --no-recursion --files-from "$paths" ); then
++        mv -f "$tmpfile" "$output_abs"
++    else
++        rm -f "$tmpfile"
++        echo "ERROR: failed to create sstate tarball: $output" >&2
++        return 1
++    fi
++}
++
++sstate_overlay_capture() {
++    local dest="$1" output="$2" script="$3"
++
++    if [ ! -f "$script" ] || [ ! -s "$script" ]; then
++        echo "ERROR: install script not found or empty: $script" >&2
++        return 1
++    fi
++
++    mkdir -p "$dest"
++
++    # Create temp dirs for overlay upper and work layers
++    local tmpdir upper work
++    tmpdir=$(mktemp -d /tmp/sstate-overlay.XXXXXX)
++    upper="$tmpdir/upper"
++    work="$tmpdir/work"
++    mkdir -p "$upper" "$work"
++
++    # The install script runs inside a user+mount namespace where
++    # OverlayFS is mounted over $dest, intercepting all writes to $upper.
++    local rc=0
++    if ! unshare -Urm bash -c '
++        dest="$1"; upper="$2"; work="$3"; script="$4"
++        mount -t overlay overlay -o lowerdir="$dest",upperdir="$upper",workdir="$work" "$dest" || exit 1
++        bash "$script"
++        ret=$?
++        umount "$dest" 2>/dev/null || true
++        exit $ret
++    ' _ "$dest" "$upper" "$work" "$script"; then
++        rc=1
++    fi
++
++    # Package the captured files and sync them to the real destination
++    if [ "$rc" -eq 0 ]; then
++        # OverlayFS represents deletions as character device whiteouts in the
++        # upper layer. Apply those deletions to the real destination and strip
++        # the whiteout nodes before creating the tarball.
++        local whiteout rel
++        while IFS= read -r -d '' whiteout; do
++            rel="${whiteout#"$upper"/}"
++            case "$rel" in
++                ""|/*|*..*) continue ;;
++            esac
++            rm -rf -- "${dest:?}/${rel:?}"
++            rm -f -- "$whiteout"
++        done < <(find "$upper" -type c -print0 2>/dev/null)
++
++        local out_abs="" tmpout=""
++        if [ -n "$output" ]; then
++            mkdir -p "$(dirname "$output")"
++            out_abs="$(cd "$(dirname "$output")" && pwd)/$(basename "$output")"
++            tmpout=$(mktemp "${out_abs}.tmp.XXXXXX")
++
++            # Create tarball from upper layer (atomic via tempfile+rename).
++            # Empty upper layers produce a valid empty tarball so that the
++            # package's expected phase set is still complete.
++            if [ -n "$(ls -A "$upper" 2>/dev/null)" ]; then
++                if ! ( cd "$upper" && tar czf "$tmpout" . ); then
++                    rm -f "$tmpout"
++                    echo "ERROR: failed to create OverlayFS sstate tarball: $output" >&2
++                    rc=1
++                fi
++            else
++                if ! tar czf "$tmpout" --files-from /dev/null; then
++                    rm -f "$tmpout"
++                    echo "ERROR: failed to create empty OverlayFS sstate tarball: $output" >&2
++                    rc=1
++                fi
++            fi
++        fi
++
++        # Sync captured files to the real destination
++        # --no-owner --no-group avoids chown/chgrp failures in user namespaces
++        if [ "$rc" -eq 0 ] && [ -n "$(ls -A "$upper" 2>/dev/null)" ]; then
++            if ! rsync -rlptDH --no-owner --no-group "$upper/" "$dest/"; then
++                echo "ERROR: failed to sync OverlayFS files to $dest" >&2
++                rc=1
++            fi
++        fi
++
++        if [ "$rc" -eq 0 ] && [ -n "$tmpout" ]; then
++            mv -f "$tmpout" "$out_abs"
++        fi
++        if [ "$rc" -ne 0 ] && [ -n "$tmpout" ]; then
++            rm -f "$tmpout"
++        fi
++    fi
++
++    rm -rf "$tmpdir" 2>/dev/null || true
++    return $rc
++}
++
++sstate_manifest_publish() {
++    local dir="$1" pkg="$2" hash="$3" phases="$4"
++    shift 4
++    local manifest="$dir/$pkg-$hash.manifest"
++    local tmp="$manifest.tmp.$$"
++
++    local base_dir="" host_dir="" staging_dir="" target_dir="" binaries_dir=""
++    local -a deletions=()
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --base-dir)     base_dir="$2"; shift 2 ;;
++            --host-dir)     host_dir="$2"; shift 2 ;;
++            --staging-dir)  staging_dir="$2"; shift 2 ;;
++            --target-dir)   target_dir="$2"; shift 2 ;;
++            --binaries-dir) binaries_dir="$2"; shift 2 ;;
++            --deletions)    deletions+=("$2"); shift 2 ;;
++            *) echo "ERROR: unknown manifest-publish option: $1" >&2; return 1 ;;
++        esac
++    done
++
++    mkdir -p "$dir"
++    {
++        printf 'sstate-manifest-v2\n'
++        printf 'package %s\n' "$pkg"
++        printf 'hash %s\n' "$hash"
++        printf 'origin-base-dir %s\n' "$base_dir"
++        printf 'origin-host-dir %s\n' "$host_dir"
++        printf 'origin-staging-dir %s\n' "$staging_dir"
++        printf 'origin-target-dir %s\n' "$target_dir"
++        printf 'origin-binaries-dir %s\n' "$binaries_dir"
++    } > "$tmp"
++
++    local phase
++    for phase in $phases; do
++        local file="$dir/$pkg-$hash-$phase.tar.gz"
++        if [ ! -f "$file" ]; then
++            echo "ERROR: missing sstate artifact for phase '$phase': $file" >&2
++            rm -f "$tmp"
++            return 1
++        fi
++        local sha size
++        sha=$(sha256sum -- "$file" | awk '{print $1}')
++        size=$(stat -c %s -- "$file")
++        printf 'phase %s %s %s %s-%s-%s.tar.gz\n' \
++            "$phase" "$sha" "$size" "$pkg" "$hash" "$phase" >> "$tmp"
++    done
++
++    local item del_phase del_file path
++    for item in "${deletions[@]}"; do
++        del_phase="${item%%:*}"
++        del_file="${item#*:}"
++        [ -f "$del_file" ] || continue
++        while IFS= read -r path; do
++            [ -n "$path" ] || continue
++            printf 'deleted %s %s\n' "$del_phase" "$path" >> "$tmp"
++        done < "$del_file"
++    done
++
++    mv -f "$tmp" "$manifest"
++}
++
++sstate_manifest_verify() {
++    local manifest="$1" pkg="$2" hash="$3" phases="$4" dir="$5"
++
++    [ -f "$manifest" ] || return 1
++    grep -qx 'sstate-manifest-v2' "$manifest" || return 1
++    grep -qx "package $pkg" "$manifest" || return 1
++    grep -qx "hash $hash" "$manifest" || return 1
++    grep -q '^origin-base-dir ' "$manifest" || return 1
++    grep -q '^origin-host-dir ' "$manifest" || return 1
++    grep -q '^origin-staging-dir ' "$manifest" || return 1
++    grep -q '^origin-target-dir ' "$manifest" || return 1
++    grep -q '^origin-binaries-dir ' "$manifest" || return 1
++
++    local phase line
++    for phase in $phases; do
++        line=$(awk -v p="$phase" '$1 == "phase" && $2 == p { print; exit }' "$manifest")
++        [ -n "$line" ] || return 1
++        # shellcheck disable=SC2086
++        set -- $line
++        [ "$1" = "phase" ] || return 1
++        [ "$2" = "$phase" ] || return 1
++        [ -n "$3" ] || return 1
++        [ -n "$4" ] || return 1
++        [ "$5" = "$pkg-$hash-$phase.tar.gz" ] || return 1
++        local file="$dir/$5"
++        [ -f "$file" ] || return 1
++        local size
++        size=$(stat -c %s -- "$file")
++        [ "$size" = "$4" ] || return 1
++    done
++    return 0
++}
++
++case "$CMD" in
++
++check)
++    if ! unshare -Urm true 2>/dev/null; then
++        echo "unsupported"
++        exit 0
++    fi
++    tmpcheck=$(mktemp -d /tmp/sstate-overlay-check.XXXXXX)
++    mkdir -p "$tmpcheck/lower" "$tmpcheck/upper" "$tmpcheck/work" "$tmpcheck/merged"
++    if unshare -Urm bash -c '
++        mount -t overlay overlay \
++            -o lowerdir="$1",upperdir="$2",workdir="$3" "$4" 2>/dev/null || exit 1
++        umount "$4" 2>/dev/null || exit 1
++    ' _ "$tmpcheck/lower" "$tmpcheck/upper" "$tmpcheck/work" "$tmpcheck/merged" 2>/dev/null; then
++        echo "supported"
++    else
++        echo "unsupported"
++    fi
++    rm -rf "$tmpcheck"
++    ;;
++
++restore)
++    TARBALL=""
++    DEST=""
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --tarball) TARBALL="$2"; shift 2 ;;
++            --dest)    DEST="$2"; shift 2 ;;
++            *) echo "ERROR: unknown restore arg: $1" >&2; exit 1 ;;
++        esac
++    done
++    [ -z "$TARBALL" ] && { echo "ERROR: --tarball required" >&2; exit 1; }
++    [ -z "$DEST" ] && { echo "ERROR: --dest required" >&2; exit 1; }
++    sstate_restore "$TARBALL" "$DEST"
++    ;;
++
++capture)
++    FILE_LIST=""
++    OUTPUT=""
++    DEST=""
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --file-list) FILE_LIST="$2"; shift 2 ;;
++            --output)    OUTPUT="$2"; shift 2 ;;
++            --dest)      DEST="$2"; shift 2 ;;
++            *) echo "ERROR: unknown capture arg: $1" >&2; exit 1 ;;
++        esac
++    done
++    [ -z "$FILE_LIST" ] && { echo "ERROR: --file-list required" >&2; exit 1; }
++    [ -z "$OUTPUT" ] && { echo "ERROR: --output required" >&2; exit 1; }
++    [ -z "$DEST" ] && { echo "ERROR: --dest required" >&2; exit 1; }
++    sstate_capture_filelist "$FILE_LIST" "$OUTPUT" "$DEST"
++    ;;
++
++overlay)
++    DEST=""
++    OUTPUT=""
++    SCRIPT=""
++    NO_ARTIFACT=0
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --dest)   DEST="$2"; shift 2 ;;
++            --output) OUTPUT="$2"; shift 2 ;;
++            --script) SCRIPT="$2"; shift 2 ;;
++            --no-artifact) NO_ARTIFACT=1; shift ;;
++            *) echo "ERROR: unknown overlay arg: $1" >&2; exit 1 ;;
++        esac
++    done
++    [ -z "$DEST" ] && { echo "ERROR: --dest required" >&2; exit 1; }
++    [ -z "$SCRIPT" ] && { echo "ERROR: --script required" >&2; exit 1; }
++    if [ "$NO_ARTIFACT" -eq 0 ]; then
++        [ -z "$OUTPUT" ] && { echo "ERROR: --output required" >&2; exit 1; }
++    else
++        OUTPUT=""
++    fi
++    sstate_overlay_capture "$DEST" "$OUTPUT" "$SCRIPT"
++    ;;
++
++filelist)
++    TARBALL=""
++    PACKAGE=""
++    OUTPUT=""
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --tarball) TARBALL="$2"; shift 2 ;;
++            --package) PACKAGE="$2"; shift 2 ;;
++            --output)  OUTPUT="$2"; shift 2 ;;
++            *) echo "ERROR: unknown filelist arg: $1" >&2; exit 1 ;;
++        esac
++    done
++    [ -z "$TARBALL" ] && { echo "ERROR: --tarball required" >&2; exit 1; }
++    [ -z "$PACKAGE" ] && { echo "ERROR: --package required" >&2; exit 1; }
++    [ -z "$OUTPUT" ] && { echo "ERROR: --output required" >&2; exit 1; }
++    sstate_filelist "$TARBALL" "$PACKAGE" "$OUTPUT"
++    ;;
++
++manifest-publish)
++    DIR=""
++    PACKAGE=""
++    HASH=""
++    PHASES=""
++    PUBLISH_OPTS=()
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --dir)          DIR="$2"; shift 2 ;;
++            --package)      PACKAGE="$2"; shift 2 ;;
++            --hash)         HASH="$2"; shift 2 ;;
++            --phases)       PHASES="$2"; shift 2 ;;
++            --base-dir|--host-dir|--staging-dir|--target-dir|--binaries-dir|--deletions)
++                            PUBLISH_OPTS+=("$1" "$2"); shift 2 ;;
++            *) echo "ERROR: unknown manifest-publish arg: $1" >&2; exit 1 ;;
++        esac
++    done
++    [ -z "$DIR" ] && { echo "ERROR: --dir required" >&2; exit 1; }
++    [ -z "$PACKAGE" ] && { echo "ERROR: --package required" >&2; exit 1; }
++    [ -z "$HASH" ] && { echo "ERROR: --hash required" >&2; exit 1; }
++    if [ ${#PUBLISH_OPTS[@]} -eq 0 ]; then
++        sstate_manifest_publish "$DIR" "$PACKAGE" "$HASH" "$PHASES"
++    else
++        sstate_manifest_publish "$DIR" "$PACKAGE" "$HASH" "$PHASES" \
++            "${PUBLISH_OPTS[@]}"
++    fi
++    ;;
++
++manifest-verify)
++    MANIFEST=""
++    PACKAGE=""
++    HASH=""
++    PHASES=""
++    DIR=""
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --manifest) MANIFEST="$2"; shift 2 ;;
++            --package)  PACKAGE="$2"; shift 2 ;;
++            --hash)     HASH="$2"; shift 2 ;;
++            --phases)   PHASES="$2"; shift 2 ;;
++            --dir)      DIR="$2"; shift 2 ;;
++            *) echo "ERROR: unknown manifest-verify arg: $1" >&2; exit 1 ;;
++        esac
++    done
++    [ -z "$MANIFEST" ] && { echo "ERROR: --manifest required" >&2; exit 1; }
++    [ -z "$PACKAGE" ] && { echo "ERROR: --package required" >&2; exit 1; }
++    [ -z "$HASH" ] && { echo "ERROR: --hash required" >&2; exit 1; }
++    [ -z "$DIR" ] && { echo "ERROR: --dir required" >&2; exit 1; }
++    sstate_manifest_verify "$MANIFEST" "$PACKAGE" "$HASH" "$PHASES" "$DIR"
++    ;;
++
++*)
++    echo "ERROR: unknown subcommand: $CMD" >&2
++    echo "Usage: $0 {check|restore|capture|overlay|filelist|manifest-publish|manifest-verify}" >&2
 +    exit 1
-+fi
-+
-+# Create temp directory for intermediate files
-+TMPDIR=$(mktemp -d /tmp/compute-hash.XXXXXX)
-+trap 'rm -rf "$TMPDIR"' EXIT
-+
-+# Collect all input data into a single file for hashing
-+INPUT_FILE="$TMPDIR/input-data"
-+: >"$INPUT_FILE"  # Create/truncate
-+
-+printf 'schema %s\n' "$SSTATE_HASH_SCHEMA" >> "$INPUT_FILE"
-+
-+# 1. Recipe: all top-level .mk and .hash files in the package directory
-+echo "=== Recipe: .mk/.hash files ===" >> "$INPUT_FILE"
-+printf 'section recipe\n' >> "$INPUT_FILE"
-+if [ -d "$PKG_DIR" ]; then
-+    while IFS= read -r f; do
-+        [ -n "$f" ] || continue
-+        printf 'file %s %s\n' "$(canonical_path "$f")" "$(sha256_file "$f")" >> "$INPUT_FILE"
-+    done < <(find "$PKG_DIR" -maxdepth 1 \( -name '*.mk' -o -name '*.hash' \) -type f | LC_ALL=C sort)
-+else
-+    printf 'missing_pkg_dir %s\n' "$(canonical_path "$PKG_DIR")" >> "$INPUT_FILE"
-+fi
-+
-+# 2. Patches (sorted for determinism)
-+echo "=== Patches ===" >> "$INPUT_FILE"
-+printf 'section patches\n' >> "$INPUT_FILE"
-+if [ ${#PATCH_FILES[@]} -gt 0 ]; then
-+    while IFS= read -r patch; do
-+        [ -n "$patch" ] || continue
-+        logical="$(canonical_path "$patch")"
-+        if [ -f "$patch" ]; then
-+            printf 'patch %s %s\n' "$logical" "$(sha256_file "$patch")" >> "$INPUT_FILE"
-+        elif [ -L "$patch" ]; then
-+            printf 'patch-link %s -> %s\n' "$logical" "$(readlink "$patch")" >> "$INPUT_FILE"
-+        else
-+            printf 'patch-missing %s\n' "$logical" >> "$INPUT_FILE"
-+        fi
-+    done < <(printf '%s\n' "${PATCH_FILES[@]}" | LC_ALL=C sort)
-+fi
-+
-+# 3. Extra files referenced by the package configuration
-+#    (kconfig file/fragments, DTS files, board config, ...)
-+echo "=== Extra files ===" >> "$INPUT_FILE"
-+printf 'section extra-files\n' >> "$INPUT_FILE"
-+if [ ${#EXTRA_FILES[@]} -gt 0 ]; then
-+    while IFS= read -r extra; do
-+        [ -n "$extra" ] || continue
-+        logical="$(canonical_path "$extra")"
-+        if [ -d "$extra" ]; then
-+            hash_tree "$extra" "$logical"
-+        elif [ -L "$extra" ]; then
-+            printf 'link %s -> %s\n' "$logical" "$(readlink "$extra")" >> "$INPUT_FILE"
-+        elif [ -f "$extra" ]; then
-+            printf 'file %s %s\n' "$logical" "$(sha256_file "$extra")" >> "$INPUT_FILE"
-+        else
-+            printf 'missing %s\n' "$logical" >> "$INPUT_FILE"
-+        fi
-+    done < <(printf '%s\n' "${EXTRA_FILES[@]}" | LC_ALL=C sort)
-+fi
-+
-+# 4. Hash targeted Buildroot config variables (global + package-specific).
-+#    This is a targeted subset rather than the entire .config, so that
-+#    adding or removing unrelated packages does not invalidate the cache.
-+echo "=== Buildroot config (targeted) ===" >> "$INPUT_FILE"
-+printf 'section config\n' >> "$INPUT_FILE"
-+if [ -f "$CONFIG_FILE" ]; then
-+    PATTERNS=()
-+    for prefix in "${CONFIG_KEY_PREFIXES[@]}"; do
-+        PATTERNS+=("$(escape_ere "$prefix")")
-+    done
-+
-+    # Add package-specific config variables. Config keys are matched at
-+    # underscore boundaries so e.g. package "acl" matches BR2_PACKAGE_ACL and
-+    # BR2_PACKAGE_ACL_FOO, but not BR2_PACKAGE_LIBACL.
-+    RAWNAME="${PKG_NAME#host-}"
-+    TOKEN="$(printf '%s' "$RAWNAME" | tr '[:lower:]' '[:upper:]' | sed 's/[^A-Z0-9]/_/g')"
-+    if [ -n "$TOKEN" ]; then
-+        PATTERNS+=("BR2_[A-Z0-9_]*_${TOKEN}(_|=)")
-+        PATTERNS+=("BR2_${TOKEN}(_|=)")
-+    fi
-+
-+    GREP_PATTERN="^("
-+    first=1
-+    for pattern in "${PATTERNS[@]}"; do
-+        if [ "$first" -eq 1 ]; then
-+            GREP_PATTERN="${GREP_PATTERN}${pattern}"
-+            first=0
-+        else
-+            GREP_PATTERN="${GREP_PATTERN}|${pattern}"
-+        fi
-+    done
-+    GREP_PATTERN="${GREP_PATTERN})"
-+
-+    if ! { grep -E "$GREP_PATTERN" "$CONFIG_FILE" || true; } | LC_ALL=C sort -u > "$TMPDIR/config-filtered"; then
-+        echo "ERROR: failed to filter config variables" >&2
-+        exit 1
-+    fi
-+    if [ -s "$TMPDIR/config-filtered" ]; then
-+        cat "$TMPDIR/config-filtered" >> "$INPUT_FILE"
-+        echo "  ($(wc -l < "$TMPDIR/config-filtered") config variables)" >> "$INPUT_FILE"
-+    else
-+        echo "EMPTY_TARGETED_CONFIG" >> "$INPUT_FILE"
-+    fi
-+else
-+    echo "WARNING: config file not found: $CONFIG_FILE" >&2
-+    echo "NO_CONFIG" >> "$INPUT_FILE"
-+fi
-+
-+# 5. Source: main tarball, additional source files, or override source tree
-+echo "=== Source ===" >> "$INPUT_FILE"
-+printf 'section source\n' >> "$INPUT_FILE"
-+if [ -n "$SOURCE_FILE" ]; then
-+    if [ -f "$SOURCE_FILE" ]; then
-+        printf 'source %s %s\n' "$(basename "$SOURCE_FILE")" "$(sha256_file "$SOURCE_FILE")" >> "$INPUT_FILE"
-+    else
-+        printf 'source-missing %s\n' "$(basename "$SOURCE_FILE")" >> "$INPUT_FILE"
-+    fi
-+fi
-+if [ ${#EXTRA_SOURCES[@]} -gt 0 ]; then
-+    while IFS= read -r extra; do
-+        [ -n "$extra" ] || continue
-+        if [ -f "$extra" ]; then
-+            printf 'extra-source %s %s\n' "$(basename "$extra")" "$(sha256_file "$extra")" >> "$INPUT_FILE"
-+        elif [ -L "$extra" ]; then
-+            printf 'extra-source-link %s -> %s\n' "$(basename "$extra")" "$(readlink "$extra")" >> "$INPUT_FILE"
-+        else
-+            printf 'extra-source-missing %s\n' "$(basename "$extra")" >> "$INPUT_FILE"
-+        fi
-+    done < <(printf '%s\n' "${EXTRA_SOURCES[@]}" | LC_ALL=C sort)
-+fi
-+if [ -n "$OVERRIDE_SRC" ]; then
-+    hash_tree "$OVERRIDE_SRC" "@OVERRIDE_SRC@"
-+fi
-+if [ -z "$SOURCE_FILE" ] && [ ${#EXTRA_SOURCES[@]} -eq 0 ] && [ -z "$OVERRIDE_SRC" ]; then
-+    printf 'NO_SOURCE\n' >> "$INPUT_FILE"
-+fi
-+
-+# 6. Dependency states (cascading invalidation). Dependencies are looked up in
-+#    the per-build state directory and must have been hashed already
-+#    (pkg-generic orders the dependency hash steps before this one).
-+echo "=== Dependencies ===" >> "$INPUT_FILE"
-+printf 'section deps\n' >> "$INPUT_FILE"
-+if [ ${#DEPS[@]} -gt 0 ]; then
-+    while IFS= read -r dep; do
-+        [ -n "$dep" ] || continue
-+        dep_file="$STATE_DIR/${dep}.hash"
-+        if [ ! -f "$dep_file" ]; then
-+            echo "ERROR: state hash for dependency '$dep' not found: $dep_file" >&2
-+            echo "ERROR: dependencies must be hashed before '$PKG_NAME'" >&2
-+            exit 1
-+        fi
-+        dep_hash="$(tr -d '[:space:]' < "$dep_file")"
-+        if ! [[ "$dep_hash" =~ ^[0-9a-f]{64}$ ]]; then
-+            echo "ERROR: invalid state hash for dependency '$dep' in $dep_file" >&2
-+            exit 1
-+        fi
-+        printf 'dep %s %s\n' "$dep" "$dep_hash" >> "$INPUT_FILE"
-+    done < <(printf '%s\n' "${DEPS[@]}" | LC_ALL=C sort -u)
-+else
-+    printf 'NO_DEPENDENCIES\n' >> "$INPUT_FILE"
-+fi
-+
-+# Compute final SHA256 hash
-+FINAL_HASH=$(sha256sum "$INPUT_FILE" | awk '{print $1}')
-+
-+# Write hash to output file (atomic: write to tmp, then rename)
-+mkdir -p "$(dirname "$OUTPUT_FILE")" "$STATE_DIR"
-+printf '%s\n' "$FINAL_HASH" > "${OUTPUT_FILE}.tmp.$$"
-+mv -f "${OUTPUT_FILE}.tmp.$$" "$OUTPUT_FILE"
-+
-+# Save per-build dependency state (atomic)
-+printf '%s\n' "$FINAL_HASH" > "${STATE_DIR}/${PKG_NAME}.hash.tmp.$$"
-+mv -f "${STATE_DIR}/${PKG_NAME}.hash.tmp.$$" "${STATE_DIR}/${PKG_NAME}.hash"
-+
-+# Save debug log and record in the shared cache hash directory
-+if [ -n "$LOG_DIR" ]; then
-+    mkdir -p "$LOG_DIR"
-+    cp "$INPUT_FILE" "${LOG_DIR}/${PKG_NAME}-${FINAL_HASH}.log"
-+    printf '%s\n' "$FINAL_HASH" > "${LOG_DIR}/${PKG_NAME}-${FINAL_HASH}.hash.tmp.$$"
-+    mv -f "${LOG_DIR}/${PKG_NAME}-${FINAL_HASH}.hash.tmp.$$" "${LOG_DIR}/${PKG_NAME}-${FINAL_HASH}.hash"
-+fi
-+
-+echo "$FINAL_HASH"
++    ;;
++esac
 -- 
 2.53.0
 
