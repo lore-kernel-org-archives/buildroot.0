@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E3B606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 23:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454B0606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 23:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cKYCy9l5
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UDPbDTZq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DCCAE80D01;
-	Fri, 25 Dec 2026 23:19:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 10FED605F7;
+	Fri, 25 Dec 2026 23:22:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FpRAudBwgKa5; Fri, 25 Dec 2026 23:19:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org F0E8B80CB2
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798240761;
-	b=NWx05Xkb5JF362fbV6JqngXTLtHqYLyk7v9US5VkooaEJAps+4UBoH0EaK1oMNhb3wSx
-	 zjASTFyK9bUsRegYJJyJV7btsFHXxEQf0l9TQ85TAeey9S56QakQcSHYvGTOM91YE5J84
-	 qn+6TPtj2gmzotVEw+sz7hRTEfQ3tTbPe6GwQfFwpHdQGntkYUdqV6zxD8IzeeXLtuDJz
-	 hc/W4H7QkVUc41eJxdwz/wSAWKlGZYqUQ5zkTUszH/pVSoRMMyTLHWC09lODAmciidY5u
-	 P+fJggfXMAdmU6A6WNg/lijzU5WU8vefs56H5+bWoIMh9hJnyWfTh7aeyPZ7leaO9sw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OuanOmVaN4PD; Fri, 25 Dec 2026 23:22:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1C5AD60651
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798240944;
+	b=OU25FdR7nYbg+6RuaKTAd4PZP7/Gcj7/35r0PHclBxgMCKQPO6KPTwfaqa9bUbGpYb5G
+	 W2Pl0zZl1etVqcrNchWsydkHTDuTE47qcC4/B6j8djHEfLnHiLVfYXx85wyJi/grZDeNB
+	 WRc0K8tfdyA2GUH2U9YmI1qZYhk1KNwQKxTYciHcEX5kuZjC40uTzZuKl0nvjkMBP3cOn
+	 pIxkALt3UYsfUzXcEP2USz1S5hXnZpDuW44Tc/ivJRiNHys8Z1ZAIiBdxYDOJe60FGc6G
+	 ybFpqzZX05uMGs3gGHYLvzeCLwRlHYSHOAMWtuX4FGvOY5B5eQSsL7wkthKtN+er4ow==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798240761;
+	c=relaxed/relaxed; t=1798240944;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=zlKq/Cus7SHKny1DCLLwNyPQ9h0yu1hZPfBGNQzu+bw=;
-	b=RXpsaMLdu0RW8MNaHyKsi/nqYlhoJMJswRAqx/f2yux1x6/lC47AAizbQkQNtkEjkEwh
-	 3m1q5GwA7ZV6Tb+xCMb60ZZYFtoHtgdzH95/39S9QbmVkNRMZ6wLVFJDZbTnVVaTSwMN7
-	 5IzIiIOn4DV5MBZ6gY3/g2+uz0Wd2kDRVpJRSmLRXdc5HftjBW2nSYzd2v0m629K2p0WX
-	 tKefAbGS/Jkp7B/qnpmCqA1EKKI0psUYIvYEzvpybIzcezNtAtqYnpeAOhShvb0CtfSOb
-	 KVA5Agb1ow4837R0w+cVvy42Aa9uPIR6vDND7svCcdopSScdBCmFmtdhhM6SEyzRp5A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=bwQu2wstRYfGaKHy7bZybX0Q4FVNhsFUc7p/1IN7fKw=;
+	b=NnZbpUC7vSqffbuHFYCZMvA9JrlDA3wAhKQ2jZPd1AqqVRYuYdcrgOqMsGIKTVPbqbMy
+	 F2ldIA6b7FzUOds81u1KhzrtKd7vi7inkIEIYoGRaKo550whXFTPNwM2d54om1d0Z4L/v
+	 AFDTB+s4l8atRuMEJAmw3ciwjXJeU84AFKENJC5ESn0sGTKAKcWV+AGwxvbvklPkzxXUA
+	 0ycGylOnfKM+UA1OinRaZp/tVokJdKNdG7n1Vn8i60/GrBOzXH8AXa0R7viKo/XdNYBH5
+	 YHFTZrs+PtYyz64vyPxGDmsbW3UpEC97uGDBbLxAQUn4KBjfn4L63HzTIk27O7vOHUw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798240761;
-	bh=zlKq/Cus7SHKny1DCLLwNyPQ9h0yu1hZPfBGNQzu+bw=;
+	s=default; t=1798240944;
+	bh=bwQu2wstRYfGaKHy7bZybX0Q4FVNhsFUc7p/1IN7fKw=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=cKYCy9l5TAtuBTcfN3nPWpRhguSVSgFjHUk2xLrnGUMCOCToXmx5/SubvSVUw+Xx8
-	 mcZcE0MlmTEeL3ek3szUW/QYDAYmP/cuzcIpxc5dMaRSB3pYhTsW3nIDL+to1by3TG
-	 ILaLGYCYs+62lBe1sPpVWFMl5m0XzdX51LyTE7/MnxZS7hKcQMYTcl9fd+w4L3t7TP
-	 otQuR+Qybe0shyYHmT3e+cOEniqHIUDfetTrVHZ0hjpsyhynhjRniwk4IGUbs2Reqf
-	 1b06xU6io8TYnARwieYscEXdM0vLD+1/Mde3vU7qruIyyzV+rNPIz+o9EAYXwl0ijm
-	 EmsxdzE+Sx5jQ==
+	b=UDPbDTZqVSYxQAvorg6acHU5zjuuFaw/YZuBDVAKujRstGnpMH+ZpPjehgPNc2hwT
+	 jzdc+PhMsD8o/o/zTYpj4+rGai0MDZL7WsoBMxx4avEKFLVozYnFKK8v0LXDS13YCm
+	 sh7vq02gtvEb1MViZsogJPHydyJ0u06g2AApzTxvl1GUWiseR4urp8eiVGuRiH081o
+	 u3nf4/yQEZP7ZbOuMt4AVeDfYv+e/qiFpiUVYHRi4VVEFyVirMwo4fnCRd7ZRlCDA6
+	 g4tNH1TePlQntElajWCN0FQrNP8DaQxVRzkf0Rs8dz0ArNCnR9YwXR6WNdE3Joo4f6
+	 e973ighSUpGAQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id F0E8B80CB2;
-	Fri, 25 Dec 2026 23:19:20 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id EB03F6C
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:19:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1C5AD60651;
+	Fri, 25 Dec 2026 23:22:24 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 09EDF6C
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:22:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id DC95E406BE
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:19:19 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id EFF40400A9
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:22:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KGtNCLGzSzJ5 for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 23:19:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org E87DF40672
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KJZcmfW_93wJ for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 23:22:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org A2E8F40042
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
+ helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id E87DF40672
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:19:18 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A2E8F40042
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:22:20 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id B8871C0D63B
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 23:19:15 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 7C6E41A1C27;
+ Fri, 25 Dec 2026 23:22:19 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 998DD602EC;
- Fri, 25 Dec 2026 23:19:16 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3862E602EC;
+ Fri, 25 Dec 2026 23:22:19 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id C328C11550051; Sat, 26 Dec 2026 00:19:15 +0100 (CET)
-Date: Sat, 26 Dec 2026 00:19:15 +0100
-To: Yegor Yefremov <yegorslists@googlemail.com>
-Cc: buildroot@buildroot.org
-Message-ID: <ay75tjk-gvHZhoKV@windsurf>
-References: <20261214134929.2966536-1-yegorslists@googlemail.com>
+ with ESMTPSA id 4A7591155006C; Sat, 26 Dec 2026 00:22:15 +0100 (CET)
+Date: Sat, 26 Dec 2026 00:22:15 +0100
+To: Cherniaev Andrei <dungeonlords789@naver.com>
+Cc: buildroot@buildroot.org, adam.duskett@amarulasolutions.com, 
+ Aduskett@gmail.com, Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Message-ID: <ay76JdF2aqLCfRI0@windsurf>
+References: <20261215022635.3586265-1-dungeonlords789@naver.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261214134929.2966536-1-yegorslists@googlemail.com>
+In-Reply-To: <20261215022635.3586265-1-dungeonlords789@naver.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/can-utils: work around GCC >= 15
- ICE on m68k
+Subject: Re: [Buildroot] [PATCH 1/1] board/mender: switch to edk2 from
+ buildroot
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,56 +108,156 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,WEIRD_PORT autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 02:49:29PM +0100, Yegor Yefremov via buildroot wrote:
-> With GCC 15.x (and 16.x), building can-utils for m68k fails with an
-> internal compiler error in asc2log.c:
-> 
-> asc2log.c: In function 'main':
-> asc2log.c:963:1: error: insn does not satisfy its constraints:
-> (insn 874 1693 1692 91 (set (mem:QI (post_inc:SI (reg:SI 8 %a0)) ...)
->         (ior:QI (mem:QI (reg:SI 9 %a1) ...)
->             (reg:QI 0 %d0 [orig:603 ctmp ] [603]))) ... {iorqi3}
-> during RTL pass: postreload
-> asc2log.c:963:1: internal compiler error: in extract_constrain_insn, at recog.cc:2787
-> 
-> It happens at -O2, -O3 and -Os on all 680x0 CPU variants, with or
-> without stack protection, but not at -O0, -Og or -O1. Disabling the
-> late-combine pass, which was added in GCC 15, avoids it, so pass
-> -fno-late-combine-instructions on m68k when GCC >= 15 is used. GCC 14
-> does not know this option.
-> 
-> The ICE is not the one of GCC PR 122438 (also an m68k
-> extract_constrain_insn ICE in GCC 15), as -fno-ext-dce does not help
-> here.
-> 
-> This issue has been present since commit 75891397abe6 ("package/gcc:
-> add support for GCC 15.x"), which made GCC 15.x available. It
-> therefore affects 2025.08 and later, including all maintained
-> branches except 2025.02.x. Since 2026.08, GCC 15.x is the default.
-> 
-> Fixes:
-> https://autobuild.buildroot.org/results/a89f5b7b040127d239d07c8d8f4b148ec8b418af
-> 
-> Fixes: 75891397abe60dbe3d82a1ec39654ff81d1b1406 ("package/gcc: add support for GCC 15.x")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+Hello,
 
-Thanks a lot for the investigation, but can we instead get a bug
-reported to gcc, and then a BR2_TOOLCHAIN_HAS_GCC_BUG_xyz option?
+Adam, or perhaps Angelo, could you comment on the below patch?
 
-In your gcc bug report, make sure to include a preprocessed C file
-test case so that the gcc developers can easily reproduce the problem.
+Thomas
 
-Thanks a lot!
+On Tue, Dec 15, 2026 at 11:26:35AM +0900, Cherniaev Andrei wrote:
+> Tested on the host machine
+> ```
+> a@Linux:~/buildroot/output/images$ lsb_release -ds
+> Ubuntu 26.04.1 LTS
+> a@Linux:~/buildroot/output/images$ qemu-system-x86_64 --version
+> QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+> Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+> ```
+> Prepare for the test. Install the virtual environment package (if not already present)
+> ```
+> sudo apt update && sudo apt install -y python3-venv python3-pip
+> ```
+> Create and activate a virtual environment
+> ```
+> python3 -m venv myenv
+> source myenv/bin/activate
+> ```
+> Install pexpect via pip
+> ```
+> pip install pexpect
+> ```
+> To test the script was created
+> ```
+> (myenv) a@Linux:~/buildroot$ cat << 'EOF' > test_qemu.py
+> import pexpect
+> import sys
+> 
+> qemu_args = [
+>     "-M", "pc",
+>     "-bios", "output/images/OVMF.fd",
+>     "-drive", "file=output/images/disk.img,if=virtio,format=raw",
+>     "-net", "nic,model=virtio",
+>     "-net", "user",
+>     "-serial", "stdio",
+>     "-display", "none"
+> ]
+> 
+> child = pexpect.spawn("qemu-system-x86_64", args=qemu_args, timeout=60, encoding="utf-8")
+> 
+> # Uncomment the line below to watch the UEFI & kernel boot logs live:
+> # child.logfile = sys.stdout
+> 
+> try:
+>     # Wait for Buildroot login prompt
+>     child.expect("buildroot login:")
+>     child.sendline("root")
+> 
+>     # Wait for root shell prompt (Buildroot default root has no password)
+>     child.expect(r"# ")
+> 
+>     # Run uname -a
+>     child.sendline("uname -a")
+>     child.expect(r"# ")
+> 
+>     # Extract and print the output
+>     output_lines = child.before.strip().splitlines()
+>     uname_result = output_lines[-1] if output_lines else ""
+>     print(f"\nCaptured output:\n{uname_result}\n")
+> 
+>     # Cleanly shut down the guest
+>     child.sendline("poweroff")
+>     child.expect(pexpect.EOF)
+> 
+> except pexpect.EOF:
+>     print("\n--- QEMU exited unexpectedly! Output before exit: ---")
+>     print(child.before)
+> except pexpect.TIMEOUT:
+>     print("\n--- Timed out waiting for prompt! Last output seen: ---")
+>     print(child.before)
+> EOF
+> ```
+> Run the script while your virtual environment is still active
+> ```
+> python test_qemu.py
+> ```
+> The result of the test
+> ```
+> (myenv) a@Linux:~/mystorage/buildroot_qemu/buildroot$ python3 test_qemu.py
+> 
+> Captured output:
+> Linux buildroot 6.18.59 #1 SMP PREEMPT_DYNAMIC Tue Dec 15 02:13:25 KST 2026 x86_64 GNU/Linux
+> ```
+> It means the qemu can boot the image.
+> 
+> Signed-off-by: Cherniaev Andrei <dungeonlords789@naver.com>
+> ---
+>  board/mender/x86_64/readme.txt      | 11 ++++++-----
+>  configs/mender_x86_64_efi_defconfig |  1 +
+>  2 files changed, 7 insertions(+), 5 deletions(-)
+> 
+> diff --git a/board/mender/x86_64/readme.txt b/board/mender/x86_64/readme.txt
+> index 01cf4077b7..ddd73d3094 100644
+> --- a/board/mender/x86_64/readme.txt
+> +++ b/board/mender/x86_64/readme.txt
+> @@ -36,15 +36,16 @@ Run the emulation with:
+>  
+>  qemu-system-x86_64 \
+>      -M pc \
+> +    -bios output/images/OVMF.fd \
+>      -drive file=output/images/disk.img,if=virtio,format=raw \
+>      -net nic,model=virtio \
+>      -net user \
+> -    -serial stdio \
+> -    -bios </path/to/OVMF_CODE.fd>
+> +    -serial stdio
+>  
+> -Note that </path/to/OVMF.fd> needs to point to a valid x86_64 UEFI
+> -firmware image for qemu. It may be provided by your distribution as an
+> -edk2 or OVMF package, in a path such as /usr/share/edk2/ovmf/OVMF_CODE.fd.
+> +Note that OVMF.fd needs to be a valid x86_64 UEFI firmware image for qemu. The 
+> +easiest way is to generate it during the Buildroot build by set 
+> +BR2_TARGET_EDK2. Alternatively it may be provided by your distribution as a 
+> +edk2 or OVMF package, in path such as /usr/share/edk2/ovmf/OVMF_CODE.fd .
+>  
+>  Optional arguments:
+>   - -enable-kvm to speed up qemu. This requires a loaded kvm module on the host
+> diff --git a/configs/mender_x86_64_efi_defconfig b/configs/mender_x86_64_efi_defconfig
+> index 9cd68e5f62..7a3796768c 100644
+> --- a/configs/mender_x86_64_efi_defconfig
+> +++ b/configs/mender_x86_64_efi_defconfig
+> @@ -43,6 +43,7 @@ BR2_TARGET_ROOTFS_EXT2=y
+>  BR2_TARGET_ROOTFS_EXT2_4=y
+>  BR2_TARGET_ROOTFS_EXT2_SIZE="256M"
+>  # BR2_TARGET_ROOTFS_TAR is not set
+> +BR2_TARGET_EDK2=y
+>  BR2_TARGET_GRUB2=y
+>  BR2_TARGET_GRUB2_X86_64_EFI=y
+>  BR2_TARGET_GRUB2_BUILTIN_MODULES_EFI="boot linux ext2 fat squash4 part_msdos part_gpt normal efi_gop loadenv hashsum echo halt gcry_sha256 test regexp sleep"
+> -- 
+> 2.53.0
+> 
+> _______________________________________________
+> buildroot mailing list
+> buildroot@buildroot.org
+> https://lists.buildroot.org/mailman/listinfo/buildroot
 
-Thomas Petazzoni
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
