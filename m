@@ -2,139 +2,112 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F049E606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 08:17:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67522606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 10:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=rfRlGgyG;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=OlR6DJha
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=I51RMYvP;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=FPIN0mc7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CEC3040A93;
-	Fri, 25 Dec 2026 08:17:44 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A19A340A77;
+	Fri, 25 Dec 2026 10:21:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HbxIgbNjkM8v; Fri, 25 Dec 2026 08:17:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org CD10040AA8
+ id VIydccMnlIlG; Fri, 25 Dec 2026 10:21:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org E1F9E406D8
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798186663;
-	b=HFcOOYSELRG9jNxYCOQIHhms8Txlh2nM0WSKzJpPX5/e0LzLOYYGFEuYsIxYbG4zNW3Y
-	 8Gzh3aaYrDSj0+q0RO4Cw75RmIDzjkytwBb8fCRCo2WBiPgIOHi2zdsgOWeYudeLTb8Q3
-	 2oqFfO3xyciZQ4GszPcK7S8xJFkTdxsV2XSuz7qKU2/iWfvhJWH77KE4jusjKtB+WWIrv
-	 oJ4SBN3bjuvCtsl0j2gEtqFivlL5j3FkeYoha4dZ61rlFnqyGHJ3joWiOrsUVmDNHzDSs
-	 oCgFe92opXvP9e0VVOAZodjovGj8WVuZ5CV5Hb75XvabfjCHfF/fRRgDHdOwtfI6KfQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798194078;
+	b=RYfP/qvyvZO3nj6zRcgQ3qZ+EMGnyn1H84k7OC+2APcR31j+QTloCBm5ayI2g6HxY8FE
+	 1iyb8U91rs2LG3kz9Ya9x2/ZO0A60wZzrvs11R1AUCeqwMjBck+L6RQr72NQYTkRbAuke
+	 kx7/2p884myjZI3HUPE2gfxOyTHEuXTy5ZrqbK4Qn2PIeTIa4C7LHkIg8XZy3R+bTCkWJ
+	 70TP8CUS10LAeGY8RT0rQraZAltrBFo9YRaEGUHjJgmeEXRSUDgGDPXEhq9uKbkIVBNNO
+	 uNWwbq+fyfUzEo1X2MtqmUJ2C8i7H+hrrOR5WPlGJZQJu3sr7xmY3Njc1ZFYjySYf0w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798186663;
+	c=relaxed/relaxed; t=1798194078;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:To:Cc:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=mNMX/1MGnjntqo8CZPKysFilMoy/sHu80h+397ggOCo=;
-	b=XDHXIfWETjLkt6E10BsXSDSqWrFnBRXuFHMwMMPcVlfuhJJexnmzF4ehTGZ5i3N1xvVI
-	 MgeaXAJwy90jm5cqEl8rHkWh3sVuehd9UENwwdvUIW9WD4o0uj+Vhs4uhskCI3/f+HikI
-	 +k2x2E9E3jmY/OUJAGdyisYF4dH4HEn4a/9xZBjA4ZDiKIQG27hl7FgFDcu62aaudkG/3
-	 NJmBqtSq8F5w8G1b5DKMV1ubaAxSc9m3wAJxV1mR0pEemNr4++rKwwSacp5hJaIcUZkh5
-	 /u+s1rS4eUS+1IAhLPbIbp1l1P1eryq1lKD4pRQmxRK+i2hkXag70+pXS3Ph75VzvKg==
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=aqBiqHK/TZqy2vzAF4f8t3A38TzoJmCXdCbSqZjW13A=;
+	b=qmNOootFo1m0mUJSkernRy7Xl38T/nSE4Ps0kJBW5fJIAW59A7PJUTGZjKvoVRRbPjxg
+	 NUGxLxOO4XSfN0xGkjMSWvmJ9W+NOwSSPYFRI4oJ3r8RXGMg+uSdq9umEyWr8oaGv14QA
+	 nmEAUVdQq/o/Jn/7+P87wH5hTtqsYUgcV8VCQb8s5SucSCQirUgncMLLtnkLPSjJjcE+k
+	 YOTC38LV2PnL4QhbzoK+BfmGwoB1bSlh9JsfvMvbaMfWEo+e2b++4Sdzvsnl20++6yW7I
+	 RFLJ/bsJo3LKu2/+tMFCxz/2O2YMPrbN3//y3er25eiqFC0yd74I/s7Qc6vdD4XyM4g==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798186663;
-	bh=mNMX/1MGnjntqo8CZPKysFilMoy/sHu80h+397ggOCo=;
-	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
+	s=default; t=1798194078;
+	bh=aqBiqHK/TZqy2vzAF4f8t3A38TzoJmCXdCbSqZjW13A=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rfRlGgyGqB4Vj0HXaYL77CLjtjUrw0RDURjb5DpagJMHBWli5qr9IXj5O+FfMcV1X
-	 U8hwdG1awf7o2J6WaE8DJyXwZWH9XPKiWmb0PBMWIiRMKVxL85YSAVyw/Wwl6HqJ96
-	 OlwPHplWOqKtCHnYDmrYSz2g3eP85p3kbfWmEjsOgqXHEk2jQQ6wFaJlnYEoDnBkEo
-	 5E/eSO92FiJNrmMscdcFh6mqzspZIyAZ68xF5fcuoAjcmosrHymvE3x1bgkPosNXkD
-	 EFBmVR88a9OqsQYxU5ubiVf3WdHMktzA8l8AMSZsjSRc7g7LYakiGm40nG+iD1b5vr
-	 wyL2dEuYzrxSw==
+	b=I51RMYvPfx6cmECuH1+xTD9fTOlXPEFoM7noru4gP/I2R8i8fTs60X/mYPcivfm/A
+	 7UN1k7ZST3AWbE3jFRR7Dcr2yPJR7mq6i6wwO9I+kl+3Vmfb1ofjwcJIlsZXqacuWi
+	 hUrV8XPkF76NszbY//wecfe9yj15IaAO1TJFsVgbjM26Ek0CKC43tRB0W+Cyx741CD
+	 ekwsF1oXcBmgQfUtyVh5hjrcKDIqF4Q/MNKa2T4/AahldyiPNOU0YAYCHs6gk01H4+
+	 VoW5BHDELOPSt6U/0czt0Cvi3raKaYLFvO8RzKK8eCIIaFPdHArZn/NkPI1QGVWLsJ
+	 K3SfFqiiVaXxg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CD10040AA8;
-	Fri, 25 Dec 2026 08:17:43 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 294AE1A6
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 08:17:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E1F9E406D8;
+	Fri, 25 Dec 2026 10:21:17 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3D813345
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 10:21:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 26D484005F
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 08:17:42 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 3AEF880DFA
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 10:21:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eQDE1gnmZkIE for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 08:17:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org D07D040070
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::633"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::633; helo=mail-ej1-x633.google.com;
- envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=googlemail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com
- header.a=rsa-sha256 header.s=20260707 header.b=OlR6DJha
-Received: from mail-ej1-x633.google.com (mail-ej1-x633.google.com
- [IPv6:2a00:1450:4864:20::633])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D07D040070
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 08:17:40 +0000 (UTC)
-Received: by mail-ej1-x633.google.com with SMTP id
- a640c23a62f3a-c5690bc00e9so567890966b.3
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 00:17:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20260707; t=1798186659; x=1798791459; darn=buildroot.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=9h99xyzygfmO/UDsYTJglD7BBy0YzPGrUxNb+xTwh8w=;
- b=OlR6DJha7AL0/t81vFtwpbGjZiXeul7l+dN9x/uZCfqO/HJ+c+tbAhmwxKR+aekgMR
- DMJT/4pxiL7oMlzBG8ktY0e0tue3YF2tAaJHz9qmed9zdbrqA+kbJxhbPUoqG26XUDRy
- BS8BUDodK3u73xv6ZYlHoJlwuNa3hnugNyHbATDD5Dz9K/ot9tkZZwY7boXpZfafLugq
- 6QZacVdNnGotfZtdh50gI4hjny+qFgtw3b1nfphY7e2FbOd64ViUNY0WExmqh8RiccwC
- QCy2O0F7/MA1A53Gr3xq4XIxh03Neo5+xhOMUy/MJc7fEZO6N0TJZYtZ7/jXXPlV20Hj
- je9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798186659; x=1798791459;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9h99xyzygfmO/UDsYTJglD7BBy0YzPGrUxNb+xTwh8w=;
- b=LRfWPqpN5jC8Gu5XIKIFT7YHKxyywg/3fg3rWAjO3Zv4smQHIVKHPjbQrU4rTLSyeJ
- sCIIHBxAef9xChAriv3fZ3Iah0padtjg4Os9bISl10l6a4nhlLgijU5KVWzDhe7WbOW7
- CbXQiMD+Ke6S7Yw0AKbdQnsdu7RnYHaKeHMkQEqdybruYq6LQU0ljXYba8RRj1e4LF62
- BxLnvrw2UI1nK2QxQI44HUVZwLXEo7i1okAXSrcwki2dBrF8n/WRPxZ/2HMhLAVexuRC
- vdh7ZAg1XwfmNKLPgpAQBYLJQz1CCm3xOFVzU5vq+09KZcAC+WdajuSrJ9NEZeplr4kV
- H8jQ==
-X-Gm-Message-State: AB4q+uHyK6vjTeSfDbxD0AePG5Fh2GPAq10dlxBu8kCD0XMPzQfz6+9g
- gA9rv9Esk0X3QZLKN2zuK5R3hpBz9S6r2BQ2rWWbkNjaXeAQNhtHMNyxbNs0rbZadozb2gxvt1C
- fsrzYeyD7tn/gsTSjMvca2b+5rHifylk=
-X-Gm-Gg: AZFdTZePr4QteJhWoPPr9jWmPxpctW9mf96OHXaK3rtWFhwBjQ+QJNsIt8sSElu0fYi
- XczDSGLZlcSfuW5UJZOaW8w6GDxGfQBVdlK4xhGYMXjJP+UML8S+GBjH0mU2IqKWDnkaYVngWfK
- 6Ox3XTVsBEq4kyeSTdXNpMLJ5dCCyGdPZhoFrWCyU6Qo6xqZ0JbrTG3K+GdVpIzTKMjV3p5UXAX
- y3bnSPI/UTFGQEhJX8okM4FvCF4KIMKxznZQnGxnl+K8lI9mLsuJGp0lXkIOIrOBF9NT4CrhnT8
- gLshVWJ/dyCV3KygKMNfGiiO4WRiARGEUWenxerj3cOGFz9+UqUl7kpGzhKzdT7IqlnhqmKGDwQ
- 03tLydkMDtmoxsQNuQ//J5FUpbUDf+2rhSQgjJEDrI6dgXueA/aokpuE9Whwn
-X-Received: by 2002:a17:907:1ca7:b0:c55:9daa:8e5f with SMTP id
- a640c23a62f3a-c59ea92e37amr736863066b.49.1798186658678; Fri, 25 Dec 2026
- 00:17:38 -0800 (PST)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h0llwFC1p2ze for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 10:21:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 21AEF80DEC
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.147
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.147;
+ helo=smtpcmd13147.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=FPIN0mc7
+Received: from smtpcmd13147.aruba.it (smtpcmd13147.aruba.it [62.149.156.147])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 21AEF80DEC
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 10:21:13 +0000 (UTC)
+Received: from beng-casa.benettiengineering.com ([87.2.175.133])
+ by Aruba SMTP with ESMTPSA
+ id h2QAxvmm7ct6mh2QAxEiYX; Fri, 25 Dec 2026 11:21:10 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1798194070; bh=KGRF6sQAd7SKuqOIcBcaw7ZKnhZ9fAIqp3tchtYEOVE=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=FPIN0mc7fMfHChU9kPiEdYaj8TcUq3lPUG3FSH7qkGqrCsiCC2YRvCA8vRhhGe6WN
+ dUkOVZK3ZPyKPhbsn8npny+l2XqN7iENtDiPD1go5wu8HuIIB6y0wrOiPq8rQD2Pao
+ dUOja273+UP1YgVF8/KhI9pJdhzJ4oI/Re+3fX+GTQkqJsZG5SOw7xl4aoDbxcOtlz
+ p6hJUkHfbCGSDj/ZtlIO5hQ13N+mVJMP4U6ik78lwlGuEUAeZsmzUbyBqeuTDRc2AO
+ vnVe35kSrt3NIV8e/Th52WXQevszKkVv9KgXMi0aIwApYllmTC+Bq3kM16/ds5URzK
+ Agx4IutmKtFuQ==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: buildroot@buildroot.org
+Cc: Francois Perrad <francois.perrad.86@gmail.com>
+Date: Fri, 25 Dec 2026 11:20:37 +0100
+Message-ID: <20261225102048.829656-3-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261225102048.829656-1-giulio.benetti@benettiengineering.com>
+References: <20261225102048.829656-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261225002730.34852-1-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261225002730.34852-1-pepe.schlehofer@gmail.com>
-From: Yegor Yefremov <yegorslists@googlemail.com>
-Date: Fri, 25 Dec 2026 09:18:32 +0100
-X-Gm-Features: Aa3M54qDXhOkkV2KB8msJKAKkxeFfjKBSrN2pMUXL9DWEWWdA2dlFKoldzpPFuM
-Message-ID: <CAGm1_ksrk_Bvw0QKRQyhgpFZeQJhmpj95NXB_1tF7f6CvdxmRg@mail.gmail.com>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: buildroot@buildroot.org, Bernd Kuhls <bernd@kuhls.net>
-Subject: Re: [Buildroot] [PATCH] package/uhttpd: security bump version to
- git 93b05e0b65
+X-CMAE-Envelope: MS4xfIQ6aAdEW+NtZswSmCpmvR+hZaXwRkV6gxTxFbMgbJoCbFayVdJGNNd862zziSNuhsKHsEJsd1+plksAvgCnNwiJ2O8QBNn2kcB8cdP/vOPGKp2AVSqK
+ 3aIas568oPTwkAufZpZYxxWToO1gOXDqIXjEDKqEW0SmDEfzV6+yy5oP7b8//xKLZpKbOfsjFVoOiskzrzhcKbApGFh+y0RZoqluI2Nxy/XS7ebFs9iEiOBh
+ 4Szj1+Rpj96A1F2SkOLH9PPsl1jRcmqvaZRRFjGXvvXiOgQ3qyuXiCspe1c2Nj+v
+Subject: [Buildroot] [PATCH 03/10] package/lsb-release-minimal: propagate
+ coreutils dependencies
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,66 +117,56 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpLCBEZWMgMjUsIDIwMjYgYXQgMToyN+KAr0FNIEpvc2VmIFNjaGxlaG9mZXIKPHBlcGUu
-c2NobGVob2ZlckBnbWFpbC5jb20+IHdyb3RlOgo+Cj4gRml4ZXMgdGhlIGZvbGxvd2luZyBzZWN1
-cml0eSBpc3N1ZXM6Cj4KPiAtIENWRS0yMDI2LTU1NjEyLCBDVkUtMjAyNi01NTYxMywgQ1ZFLTIw
-MjYtNTU2MTQsIENWRS0yMDI2LTE1ODMyNToKPiAgIEhUVFAgcmVxdWVzdCBzbXVnZ2xpbmcKPiAt
-IENWRS0yMDI2LTEwMjMzOCwgQ1ZFLTIwMjYtMTU4MzA5OiBtZW1vcnkgZXhoYXVzdGlvbgo+IC0g
-Q1ZFLTIwMjYtMTU4MzA4OiBvdXQtb2YtYm91bmRzIHdyaXRlIGluIFBPU1QgL3VidXMvY2FsbAo+
-IC0gQ1ZFLTIwMjYtMTU4OTI1OiBjb25uZWN0aW9ucyBhcmUgbmV2ZXIgZnJlZWQgYWZ0ZXIgL3Vi
-dXMvc3Vic2NyaWJlCj4gLSBHSFNBLTc4OGgtdzVtNC1qNXh2OiBoZWFwIGNvcnJ1cHRpb24gaW4g
-dGhlIHVidXMgbGlzdCBtZXRob2QsIHdoaWNoCj4gICBhbGxvd3MgcmVtb3RlIGNvZGUgZXhlY3V0
-aW9uCj4gLSBHSFNBLTN4bTQtbXBxdi1xM3dyOiBjcmFzaCBpbiB0aGUgcGFyc2VyIG9mIGNodW5r
-ZWQgcmVxdWVzdHMKPiAtIEdIU0EtcDJoZi0zaHBqLWhmcGM6IHVuZmluaXNoZWQgcmVxdWVzdHMg
-YmxvY2sgYWxsIHNjcmlwdHMKPiAtIEdIU0EtOG0yMi1mNGhwLWhwcDQ6IG91dC1vZi1ib3VuZHMg
-cmVhZCBpbiB0aGUgdWJ1cyBsaXN0IG1ldGhvZAo+Cj4gSXQgYWxzbyBmaXhlcyBhIGNyYXNoIG9u
-IGFhcmNoNjQgdGhhdCBjYW1lIHdpdGggdGhlIGxpYnVib3ggYnVtcCBpbgo+IGNvbW1pdCA4MTVi
-ZjA4MmYwLiB1aHR0cGQgZGllZCBhcyBzb29uIGFzIG1vcmUgc2NyaXB0IHJlcXVlc3RzIGNhbWUg
-YXQKPiBvbmNlIHRoYW4gaXQgcnVucyBpbiBwYXJhbGxlbCwgd2hpY2ggaXMgdGhyZWUgYnkgZGVm
-YXVsdC4KPgo+IEhUVFAgQmFzaWMgQXV0aCBub3cgYWxzbyBjb3ZlcnMgdGhlIEx1YSBhbmQgdWJ1
-cyBVUkwgcHJlZml4ZXMuCj4KPiBUaGUgaGFzaCBvZiB1aHR0cGQuaCBjaGFuZ2VkIGJlY2F1c2Ug
-b2YgdGhlIGNvZGUgaW4gaXQsIHRoZSBsaWNlbnNlCj4gdGV4dCBpcyB0aGUgc2FtZS4KPgo+IFNp
-Z25lZC1vZmYtYnk6IEpvc2VmIFNjaGxlaG9mZXIgPHBlcGUuc2NobGVob2ZlckBnbWFpbC5jb20+
-CgpSZXZpZXdlZC1ieTogWWVnb3IgWWVmcmVtb3YgPHllZ29yc2xpc3RzQGdvb2dsZW1haWwuY29t
-PgoKPiAtLS0KPiBUZXN0ZWQgd2l0aCB1dGlscy90ZXN0LXBrZyBvbiBmb3VyIHRvb2xjaGFpbnMg
-YW5kIGJ5IGhhbmQgb24geDg2LTY0IGFuZAo+IGFhcmNoNjQ6IHN0YXRpYyBmaWxlcywgQ0dJLCBM
-dWEsIHVidXMsIEJhc2ljIEF1dGggYW5kIEhUVFBTLgo+Cj4gVGhlIHBhdGNoIGFwcGxpZXMgdG8g
-MjAyNi4xMS54IGFzIHdlbGwuIEl0IGJ1aWxkcyB0aGVyZSBhbmQgd29ya3Mgd2l0aAo+IHRoZSBv
-bGRlciBsaWJ1Ym94Lgo+Cj4gIHBhY2thZ2UvdWh0dHBkL3VodHRwZC5oYXNoIHwgNCArKy0tCj4g
-IHBhY2thZ2UvdWh0dHBkL3VodHRwZC5tayAgIHwgMiArLQo+ICAyIGZpbGVzIGNoYW5nZWQsIDMg
-aW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkKPgo+IGRpZmYgLS1naXQgYS9wYWNrYWdlL3Vo
-dHRwZC91aHR0cGQuaGFzaCBiL3BhY2thZ2UvdWh0dHBkL3VodHRwZC5oYXNoCj4gaW5kZXggMDE1
-YTA0YWY1YS4uNjM5NzA0MmE2MiAxMDA2NDQKPiAtLS0gYS9wYWNrYWdlL3VodHRwZC91aHR0cGQu
-aGFzaAo+ICsrKyBiL3BhY2thZ2UvdWh0dHBkL3VodHRwZC5oYXNoCj4gQEAgLTEsMyArMSwzIEBA
-Cj4gICMgTG9jYWxseSBjYWxjdWxhdGVkCj4gLXNoYTI1NiAgNTgzNWNlZDVmZDY3MzU4Yjk1YzA3
-ZDQxYTNlMmE1OTkxNzE5MDQ4Zjk5YjVkNDNiZjE5MTI4NzUyNGQ4ZmFiZSAgdWh0dHBkLTUwNmUy
-NDk4N2I5N2ZiYzg2NjAwNWJmYjcxMzE2YmQ2MzYwMWExZWYtZ2l0NC50YXIuZ3oKPiAtc2hhMjU2
-ICBiOThkZTEyMGJjZTU1NGRlN2QyMDVmYmM1NzM0YzJiNzI5NzNlNTVjZTM2ZWY2NDAzNTEwYzQ1
-ODNjYmUyZTE0ICB1aHR0cGQuaAo+ICtzaGEyNTYgIDdjNDA3M2E0MWUzZWJiMDQ3NDcxOWZjYmU3
-N2JjNjIyZWI3YWQyMmVhNTY0NmYyYTk2YTFkMGY5ZTM4NTQzYmYgIHVodHRwZC05M2IwNWUwYjY1
-ZDkxYzIzYzVhYThmZGRlMzc4ZGYxZjE3NGVjNzFkLWdpdDQudGFyLmd6Cj4gK3NoYTI1NiAgY2Jk
-MDQ2YjRiZDQ2MDdkYzI4MzQ0NDU1NmNmZDQ0MDlmZjg4NWMxZTViNzZhMmI3ZjVkODIxMmJlOTdl
-MTFlZCAgdWh0dHBkLmgKPiBkaWZmIC0tZ2l0IGEvcGFja2FnZS91aHR0cGQvdWh0dHBkLm1rIGIv
-cGFja2FnZS91aHR0cGQvdWh0dHBkLm1rCj4gaW5kZXggMmFkZjQwOTQ4Ny4uMDJmNTAxNWM4MSAx
-MDA2NDQKPiAtLS0gYS9wYWNrYWdlL3VodHRwZC91aHR0cGQubWsKPiArKysgYi9wYWNrYWdlL3Vo
-dHRwZC91aHR0cGQubWsKPiBAQCAtNCw3ICs0LDcgQEAKPiAgIwo+ICAjIyMjIyMjIyMjIyMjIyMj
-IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
-IyMjIyMjIwo+Cj4gLVVIVFRQRF9WRVJTSU9OID0gNTA2ZTI0OTg3Yjk3ZmJjODY2MDA1YmZiNzEz
-MTZiZDYzNjAxYTFlZgo+ICtVSFRUUERfVkVSU0lPTiA9IDkzYjA1ZTBiNjVkOTFjMjNjNWFhOGZk
-ZGUzNzhkZjFmMTc0ZWM3MWQKPiAgVUhUVFBEX1NJVEUgPSBodHRwczovL2dpdC5vcGVud3J0Lm9y
-Zy9wcm9qZWN0L3VodHRwZC5naXQKPiAgVUhUVFBEX1NJVEVfTUVUSE9EID0gZ2l0Cj4gIFVIVFRQ
-RF9MSUNFTlNFID0gSVNDCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fCmJ1aWxkcm9vdCBtYWlsaW5nIGxpc3QKYnVpbGRyb290QGJ1aWxkcm9vdC5vcmcKaHR0
-cHM6Ly9saXN0cy5idWlsZHJvb3Qub3JnL21haWxtYW4vbGlzdGluZm8vYnVpbGRyb290Cg==
+Without BusyBox, lsb-release-minimal selects coreutils and the
+util-linux binaries. Both require an MMU and coreutils also needs wchar.
+Selecting it without wchar breaks the build in gnulib's wcrtomb
+replacement.
+
+Keep lsb-release-minimal available when BusyBox supplies the applets.
+
+Fixes:
+https://autobuild.buildroot.org/results/7b2f8c9f137f8fa5d5b27e1105d86e284a75b8e3
+
+Fixes: dda14242c8b5 ("package/lsb-release-minimal: new package")
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+ package/lsb-release-minimal/Config.in | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/package/lsb-release-minimal/Config.in b/package/lsb-release-minimal/Config.in
+index 9e8da4d447..f47273604a 100644
+--- a/package/lsb-release-minimal/Config.in
++++ b/package/lsb-release-minimal/Config.in
+@@ -1,5 +1,7 @@
+ config BR2_PACKAGE_LSB_RELEASE_MINIMAL
+ 	bool "lsb-release-minimal"
++	depends on BR2_PACKAGE_BUSYBOX || BR2_USE_MMU # coreutils, util-linux binaries
++	depends on BR2_PACKAGE_BUSYBOX || BR2_USE_WCHAR # coreutils
+ 	select BR2_PACKAGE_COREUTILS if !BR2_PACKAGE_BUSYBOX # runtime (cat, cut, tr)
+ 	select BR2_PACKAGE_UTIL_LINUX if !BR2_PACKAGE_BUSYBOX
+ 	select BR2_PACKAGE_UTIL_LINUX_BINARIES if !BR2_PACKAGE_BUSYBOX # runtime (getopt)
+@@ -7,3 +9,7 @@ config BR2_PACKAGE_LSB_RELEASE_MINIMAL
+ 	  Minimal fake lsb-release that uses os-release.
+ 
+ 	  https://codeberg.org/gioele/lsb-release-minimal
++
++comment "lsb-release-minimal needs a toolchain w/ wchar"
++	depends on !BR2_PACKAGE_BUSYBOX && BR2_USE_MMU
++	depends on !BR2_USE_WCHAR
+-- 
+2.47.3
+
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
