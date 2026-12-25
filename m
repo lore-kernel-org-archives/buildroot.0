@@ -2,27 +2,27 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E5E606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 20:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6555D606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 21:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=B7o1T/hh
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=g6KDw+dC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EB4D1409F1;
-	Fri, 25 Dec 2026 20:55:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3451B40680;
+	Fri, 25 Dec 2026 21:04:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3gaocW_DUef3; Fri, 25 Dec 2026 20:55:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 3544B406ED
+ id YceXZSwFWB-m; Fri, 25 Dec 2026 21:04:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 72ADE40689
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798232150;
-	b=X/BvrGzsFuaoQI3/vJjhlQG9X11ijjXZ0V2iPu3xZIHGKl6sHinIiNU7lrJjUtwUJSK/
-	 r4zXilnLeLkt2T5FKZb//K+JKVKvtKphJB2M9JMF/2Zane3IWGX1ju8ENKcPinRHofAbI
-	 JSUvipFpM8TsYAslDAh1sjMGc9xAvgFretOeYSTn6dd0uHkaTHG4npxEKrvSREUZKlfrI
-	 iBTLq+9pCKRuObtLgdUvNFdC49PZUPfGwO4tl7K6V0pJ3EVxUy79XrGSPeQmEAMC2opNI
-	 Ts8vIw095EHrv7gGFdrXA41wsWyf0buSF0T89zOHAs0GcOLBW6KwnGw3715AU/NyetQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798232691;
+	b=Oz3/Ra0d2+qCxfkGHugsinPh4TXv+PgkjO9lZMHSkLNGHOkK7Zyt6VHfWSm0TC4odbOi
+	 bJqGG6P/cJT2VfIM5An794nW6UMNNj9hQdKuPzPZ6OUSZq2TLwNNxqZKHCR9dQMI8M/Dx
+	 DdsSPOpIKdi6ABfnkrBoYZRwYX9kiSZW9GmJh2JERSXiCOggmd75rpsD1VnMMG+LmHMAq
+	 PGU5JrbdPBbwp41Dy0R0Vd9t1397wp8sP6epvrjAmZSRGVVS56bzFijH22GFPJ6BkwqRj
+	 SFLgjj+De3YSghvScf/PBMjZupMybygW+1FGARqY6rRLd1s0LXGiUo75vhFTxl2eVWA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798232150;
+	c=relaxed/relaxed; t=1798232691;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=rJRspqUD4lmaDznrtqCKKg9OYBSNVxoplq1VE9jk4+E=;
-	b=sEPyJb+/rk6hHlJQTQv8dBvband2S668MWAozLRW5t8lt5OtylixY6+IH18+PG91accy
-	 dSwrNqobXK0cOp+Awcn1iTRqP8ihCCo6z5M4fQjprn5vi0f3Uvm7w54TxTNFE+PfgHsln
-	 ++9YB8i9I5KL/GHMkVilZ1YxFGgR9RwNvG69vDe81xD4wwjjxBs+rxtOaiicTFjl1VB0L
-	 G2nFARDSasgWyVzUzBMT4wx1tolRm0jcRLs/kCkexnX0Uvty19rcZQMvNjdgsj/JX2e3a
-	 axNVhZNiJmnivuQwgY1pgWFDo19NSX4/vW8jjZgqdcVqmS+PXXudA7L7zxYcmUJaVUw==
+	bh=nx9kOdMSo49J2MnVFtYszhb7c81KDPJrS6bBQIsirLs=;
+	b=QrTONT122t0+N0bIQpGEew9be3FVscekpLhSdMhecjYJdT/1FmDrFbdxvXFPgW+Tg+hz
+	 pHedlvix99waHNGiRDtBCHwS/tN6Bw7vOt8dLfNkqNkJmvco3uTIqSK/Vc7Haj2xEq8H7
+	 akHHHwqhtgjjHrnSd7ZJt1NXkhcS8xLx1J91RLGdaBQ+f+11HrqSJl+fmWu9ZDqe+hxMz
+	 /MyXnpecOvkqEawopXf/RHmjhRYtCZ84LRMQrZcdXlAxD57a9q6HuIfuxr7JII2vECTqz
+	 WcvkWiahuGeckKQ0J5BoKh/TVQR0RQh9WG/O4Cb1QjAKjBYJYsrTU8EtLIQcQ/SCHyQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798232150;
-	bh=rJRspqUD4lmaDznrtqCKKg9OYBSNVxoplq1VE9jk4+E=;
+	s=default; t=1798232691;
+	bh=nx9kOdMSo49J2MnVFtYszhb7c81KDPJrS6bBQIsirLs=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=B7o1T/hhemiX9YiBc09T4TwoTIgmlklascaU26v2qutN5daY7fl+IpMW164O4sH32
-	 cl91IDZpNCACpFk90fE/wxRE8XDCFiymietxJDJBY173+SQ258n+dIdZ2/pil+AY7R
-	 3mwRs1xTNO9wBZkOCTDcc/sKYNU4eH552LAcfZHJcIgYK+2blyuc2Ew24U1EeXTDuP
-	 K+p2Am96umlj82oCe5Fe8DWVfhEEB5xKSUgqYyIqL3YgtsYZ5g504jkiQ7EKqyZgEE
-	 3quTsUPgLopdfNLRck/OHJhgAsJ6pSmsRGTicnBxyIos0ngvJAHLSSkJmzOpvY3Ffo
-	 sNLE74WGN8enQ==
+	b=g6KDw+dCnucbktVal/UQKlniqbh6Xeb3puF0hklzM8t9KDjqUGeolpyGKk9Xko/BK
+	 f/VQRLYtnOa1zLA3AvSSqbGh7FmWLX58Vekp6TRJ56XUH8SyYh4trz2fh/QWPvDAX8
+	 0dKQdPjFgEUsvWvwrNHU5/RLmciXA1V+ZinXUuAQOxHcike5ul5hI62F0IayD0uMV8
+	 p6rblCInXAmeRW2+PvXgf+ZWlunWVhB/mN1Xh/v7E4Jq+QA9kcNmC4gX9jtEL+yiFC
+	 UxH2RY/NqmIKS3R36mLqwEMvWScfLjLZ4qNQ9PCKGuvCoFmUM2HPnO9oIWgEeKUGCA
+	 iSFD6zHUrpweQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3544B406ED;
-	Fri, 25 Dec 2026 20:55:50 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 08A56389
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 20:55:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 72ADE40689;
+	Fri, 25 Dec 2026 21:04:51 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 41BF73A4
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 21:04:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E3C4560649
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 20:55:47 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 3EF2E400E9
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 21:04:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ecFTRzGcOIft for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 20:55:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0AF006063E
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AAZi9H_o-ufO for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 21:04:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 077A540042
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 0AF006063E
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 20:55:44 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 077A540042
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 21:04:48 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 480061A1C15
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 20:55:43 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 3F26FC0D63A;
+ Fri, 25 Dec 2026 21:04:45 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 0EE1C602EC;
- Fri, 25 Dec 2026 20:55:43 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 10D65602EC;
+ Fri, 25 Dec 2026 21:04:46 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id F204E11550051; Fri, 25 Dec 2026 21:55:41 +0100 (CET)
-Date: Fri, 25 Dec 2026 21:55:40 +0100
-To: Andreas Mohr <and@gmx.li>
-Cc: buildroot@buildroot.org
-Message-ID: <ay7Xa6W74AWcO6ZB@windsurf>
-References: <20261225182204.10120-1-and@gmx.li>
+ with ESMTPSA id E1F0611550051; Fri, 25 Dec 2026 22:04:43 +0100 (CET)
+Date: Fri, 25 Dec 2026 22:04:42 +0100
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: buildroot@buildroot.org, Eric Le Bihan <eric.le.bihan.dev@free.fr>, 
+ Bernd Kuhls <bernd@kuhls.net>, Julien Olivain <ju.o@free.fr>, 
+ James Hilliard <james.hilliard1@gmail.com>
+Message-ID: <ay7aYTZy3CmfjzIQ@windsurf>
+References: <20261210151022.2419640-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261225182204.10120-1-and@gmx.li>
+In-Reply-To: <20261210151022.2419640-1-angelo.compagnucci@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH/next v4 1/1] package/cryptsetup: add argon2
- implementation choice
+Subject: Re: [Buildroot] [PATCH 1/2] package/libraqm: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,82 +108,27 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 25, 2026 at 06:22:04PM +0000, Andreas Mohr via buildroot wrote:
-> Support argon2 implementation choice for less dependency and lightweight builds.
+On Thu, Dec 10, 2026 at 04:10:21PM +0100, Angelo Compagnucci wrote:
+> Raqm is a library for complex text layout: bidirectional text,
+> shaping and script itemization. It uses FriBiDi, HarfBuzz and
+> FreeType.
+> 
+> python-matplotlib needs it since version 3.11, for text layout.
+> 
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-Could you provide some numbers? libargon2 has no dependency, it's a
-generic-package, so it doesn't even need to build anything in terms of
-build system.
+Thanks a lot, series applied!
 
-So what is the actual motivation for this? Do you see a sizable size
-difference? Build-time difference? Performance difference?
+Best regards,
 
-Indeed, we generally try to avoid using bundled libraries, so there
-must be a strong argument/justification for us to use a bundled
-library, and even more so to provide the choice between bundled and
-unbundled.
-
-> diff --git a/package/cryptsetup/Config.in b/package/cryptsetup/Config.in
-> index 50fa2540ad..90e2fa4f09 100644
-> --- a/package/cryptsetup/Config.in
-> +++ b/package/cryptsetup/Config.in
-> @@ -10,13 +10,38 @@ config BR2_PACKAGE_CRYPTSETUP
->  	select BR2_PACKAGE_UTIL_LINUX_LIBUUID
->  	select BR2_PACKAGE_UTIL_LINUX_LIBBLKID
->  	select BR2_PACKAGE_JSON_C
-> -	select BR2_PACKAGE_LIBARGON2
->  	help
->  	  This tool helps manipulate dm-crypt and luks partitions for
->  	  on-disk encryption.
->  
->  	  https://gitlab.com/cryptsetup/cryptsetup
->  
-> +if BR2_PACKAGE_CRYPTSETUP
-> +
-> +choice
-> +	prompt "argon2 support"
-> +	default BR2_PACKAGE_CRYPTSETUP_SUPPORT_ARGON2_SYSTEM
-> +	help
-> +	  Use cryptsetup internal reference implementation to save space on embedded systems.
-> +
-> +config BR2_PACKAGE_CRYPTSETUP_SUPPORT_ARGON2_SYSTEM
-> +	bool "system library (default)"
-> +	select BR2_PACKAGE_LIBARGON2
-> +
-> +config BR2_PACKAGE_CRYPTSETUP_SUPPORT_ARGON2_INTERNAL
-> +	bool "internal reference implementation"
-> +
-> +config BR2_PACKAGE_CRYPTSETUP_SUPPORT_ARGON2_INTERNAL_OPTIMIZE
-> +	bool "internal optimized implementation"
-> +	depends on BR2_X86_CPU_HAS_SSE2
-> +
-> +config BR2_PACKAGE_CRYPTSETUP_SUPPORT_ARGON2_NONE
-> +	bool "none (not recommended for LUKS2)"
-
-So apparently, libargon2 could be made an optional dependency, so that
-would perhaps be relevant, i.e:
-
-- Drop select BR2_PACKAGE_LIBARGON2
-
-- In the .mk file, put:
-
-ifeq ($(BR2_PACKAGE_LIBARGON2),y)
-CRYPTSETUP_DEPENDENCIES += libargon2
-CRYPTSETUP_CONF_OPTS += --enable-libargon2
-else
-CRYPTSETUP_CONF_OPTS += --disable-libargon2 --with-luks2-pbkdf=pbkdf2
-endif
-
-Thanks!
-
-Thomas
+Thomas Petazzoni
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
