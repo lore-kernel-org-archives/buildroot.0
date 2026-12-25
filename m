@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63855606A31A
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 18:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0539606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 18:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=a5dSAFbM
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dsbfNB5F
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3A9A680D36;
-	Fri, 25 Dec 2026 18:23:48 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 89E8E6062C;
+	Fri, 25 Dec 2026 18:25:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V2mMVmWBvgbu; Fri, 25 Dec 2026 18:23:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 481FB80CED
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798223027;
-	b=b3eeY27ACwQcdAWzKrTuN5g/7vVceHRcxtEOHkQtcwBzxcVXJhMbZPyBAIrhvNmyfkBk
-	 BQ/1om18tvs5zzQAawRsgbiueIDoEabwjC1ERntCQI5UGDP7OCD4otZLbOOagaEccL+Dm
-	 I3ZtieQ8nKJnmkcnV6FMkQG2TsYnG/HnHSZbhtYgqZLY58QzWHMoC/hU3vl8KzKmOJuPJ
-	 YMjahR1q72+tnpuhEo6QIsClQI/SytWn5j3sSLLXmjSzQ+CWEx2X+ub6oMJku8pJ58vH3
-	 ei80A/vH90HG8DFIL74KBDEMZiJHVRC6ey4BSkFlssjwEb/Gx8xPp3F9DqrLB1mGhBA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tq29P_yEueOk; Fri, 25 Dec 2026 18:25:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org AC26D60639
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798223140;
+	b=SdQ6omipkw1uGoLn2GsjzA+xjJ6gzEpF6s7Q6WGCnw9qNl5YuwlqBQ1FCfdJG9VsZXc8
+	 A96ftahQ8JtgZN9eFLhk8zNPDBiX4g7+qvEn9S0Ny5nl5ZSiT5e/T4wU9lhc63aggsKrr
+	 I08Ze6a6PX0qcmaCjbIFtA5LItFMoTIvcy0MXxhImgOGU8tBJIpWZAMvspNZC8Rwg7A3M
+	 iiUNzWs+xDIdLTQ3TrVX8daMz1O/o7E8jBRgGwTQFz9KasLO6f76g4WBx7W4d/lTbAr3d
+	 dgUpAu+F1E1AwS4szKnj8y0GfGYhThJVxMsY4H3i3DaHaBfz9jG/7XGbaUaimE3wLPw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798223027;
+	c=relaxed/relaxed; t=1798223140;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,69 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=N1HhWn0f0rHn8OtuB+GNx2gB+JljYwggb/OBSheD3aw=;
-	b=oaXD5Kmdau+Z1RjFPZVZX/XOso+MRRKzIMKP7Y8Ixq9Jw6N1OMBBbnAXAvPPBT2FhIIE
-	 SYbF5wNibbwtNSo/z6FXMpgIurGcpcZcQsFxnuWNKVeZyCMesvo4fnvLPMjEeaN311xhQ
-	 P4+b/0spfeuOgdLsRps8gzFrscWOVUTGu/SggJZ0jamC5/yJ+rZLB6ECrWAyMnMQpxGg6
-	 oTy4nFZEoTagur/1drlPe0Mk+3PrlOphP9xm2mPSwqRjfiYSk9LPU4maNwQfYH5oyaMM3
-	 AKRHmiNJLrsHDlTx3PDuDXzBsiUgN4PrLu29Kgn9eSDnU897CMVXekpcu3PcDvibeGQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=3Y8lvyYuut0y2R3Ja7JsDgsI1AhGlSktNc1wPbflvAk=;
+	b=VgT7kBIQPGkkGGXBHl3TqzqyF1pTaeAbCd8/VtvR2l2Uwc+D4+BFiYig/MmJ0WihTY7R
+	 SlJ5kHumHNGqeFgI9jhauSSh6Fdl5V7UvpzDopMo3X3ebZfb0svP6LC385QCVV7RZFiBP
+	 haFRrDHir5+nT8lBNcn4Pjx6+bMOF8/YQHLR+GjFcsVP4TKkQ2DoXcZWnloHxDajZ+lnh
+	 P8HMTXaDrvDr4gPu9Pi+GAv8rLVzmsQhCHJyMFhX3bUH9DulaGiHX77k7okZMB3L17/Ph
+	 aO6rvqLx09DuOr0Ebnob4hwasry9BfaHEF0ajEWhTaCCTF+CbFLRVtzcKobRG0d3Y0g==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798223027;
-	bh=N1HhWn0f0rHn8OtuB+GNx2gB+JljYwggb/OBSheD3aw=;
+	s=default; t=1798223140;
+	bh=3Y8lvyYuut0y2R3Ja7JsDgsI1AhGlSktNc1wPbflvAk=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=a5dSAFbMsRnxh7e3vZCwa3qy/kOYvwLrJ69A5iOtcw7BDvxOABuEGVJVnnzRtSCei
-	 LWQmMsp4r+22DhZeUEyrNhIGn7tCXmpXYkTQIwpMdb8K0RXLbSSFCQym7AgWjDs8zx
-	 J9/GecyyS3chDACTjbN4P/rTndXlbmYJd2SzHSYrJluHi869F55kShnByQaaqu9ZGX
-	 LNOMZL5uVNyaNb9kVvbmw/jQz5/TYA3kiWs1BqgaBY8jQVCrqO5cA4WvDIU8mJO4cy
-	 YXDPljnrW51zrIWarljscWcFQs1p9/KA9VFbi7wbyYgDjD0Vanywgxsk2/oaHJTcJK
-	 Y9fhL3RWweD2Q==
+	b=dsbfNB5F4N4bF0JRl3PpnnYJEW046qDBMwlqKQXS7x1Xk8Yy+bXFsLozcpYWl18gG
+	 1hFDtD1oT5FKgMHEg6zV1/7nQkK4x+m/ZK5xl+aJqiiVtxkKAF330jy5TEGlftdmbL
+	 xJBBExvM/Jm1tUhziNnb8fgmS+C34WLTmhZgr9ZnVJMutUeK7wgNM3Ho2kJgXShuZW
+	 jPL2bHAj1gaDpDyVQCf7vEuU86IaWBVgLSluiQXkLr2DBn0L/aPeRrQaz7gd5JLkH4
+	 g53C3l3CllcBfm4o76MFl1CpEdorLup+S4psIlj5LlZemzR1X3/dhvQ6NYYjuTDmMP
+	 Gsy7VNASAUrlQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 481FB80CED;
-	Fri, 25 Dec 2026 18:23:47 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D96F23C4
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:23:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AC26D60639;
+	Fri, 25 Dec 2026 18:25:40 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D252D266
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:25:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3694A6063E
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:23:45 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id C32C980CED
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:25:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Z1-45yBUVMvU for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 18:23:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0D9006062C
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8SohjgmbqOjz for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 18:25:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 06B5780AD0
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 0D9006062C
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:23:42 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 06B5780AD0
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:25:37 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 49B6AC0D639
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:23:39 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 7CA434E41ABC
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 18:25:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 14B1B602EC;
- Fri, 25 Dec 2026 18:23:40 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 40B9C602EC;
+ Fri, 25 Dec 2026 18:25:35 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 1111D11550051; Fri, 25 Dec 2026 19:23:37 +0100 (CET)
-Date: Fri, 25 Dec 2026 19:23:36 +0100
-To: Vladimir Oltean <leo.denieul.yoshino@gmail.com>
+ with ESMTPSA id 0FCD31155006C; Fri, 25 Dec 2026 19:25:33 +0100 (CET)
+Date: Fri, 25 Dec 2026 19:25:33 +0100
+To: =?utf-8?Q?L=C3=A9o?= DENIEUL <leo.denieul.yoshino@gmail.com>
 Cc: buildroot@buildroot.org, Vladimir Oltean <olteanv@gmail.com>, 
  Maxime Leroy <maxime@leroys.fr>, Vincent Jardin <vjardin@free.fr>
-Message-ID: <ay60Ey0y2_9mErLz@windsurf>
+Message-ID: <ay60shw_bS-JVwlk@windsurf>
 References: <auIW8EW-9Qo0NFXv@skbuf>
- <auyijJkgbV87YT38@leo-ThinkPad-P16s-Gen-4-AMD>
+ <auyinlA6m22X6x6P@leo-ThinkPad-P16s-Gen-4-AMD>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <auyijJkgbV87YT38@leo-ThinkPad-P16s-Gen-4-AMD>
+In-Reply-To: <auyinlA6m22X6x6P@leo-ThinkPad-P16s-Gen-4-AMD>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH v8 1/2] board/lx2160ardb: new platform
+Subject: Re: [Buildroot] [PATCH v8 2/2] configs/lx2160a-rdb: new defconfig
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -105,97 +105,41 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
 From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
 Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On Thu, Nov 05, 2026 at 04:37:02PM +0100, L=E9o DENIEUL wrote:
+>  DEVELOPERS                                    |  2 +
+>  board/freescale/lx2160a-rdb/extlinux.conf     |  1 +
+>  board/freescale/lx2160a-rdb/genimage.cfg      | 40 +++++++++++++
 
-On Thu, Nov 05, 2026 at 04:36:44PM +0100, Vladimir Oltean wrote:
-> Add Buildroot support for the NXP LX2160A-RDB (reference design board).
-> This is configured here to boot from the SD card. To my surprise, NXP
-> RCWs for LX2160A rev2 silicon don't have a pre-existing example for SD
-> boot, so until one is available, include the RCW through board files.
-> 
-> The boot uses U-Boot's bootstd framework with extlinux.conf. The DPAA2
-> Management Complex firmware is loaded from the filesystem during U-Boot
-> board init. EFI boot support is disabled since we use extlinux.
-> 
-> Signed-off-by: Vladimir Oltean <olteanv@gmail.com>
-> Reviewed-by: Vincent Jardin <vjardin@free.fr>
-> Tested-by: Maxime Leroy <maxime@leroys.fr>
-> Signed-off-by: Maxime Leroy <maxime@leroys.fr>
-> Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
-> Tested-by: Vladimir Oltean <olteanv@gmail.com>
-> Signed-off-by: Leo DENIEUL <leo.denieul.yoshino@gmail.com>
+I really makes no sense to have board/freescale/lx2160ardb and
+board/freescale/lx2160a-rdb side by side, it's impossible to
+understand whether those are different boards or not.
 
-I have finally applied this, but after doing some changes. I fixed up
-the From: field, as noted by Vlad. I also fixed the commit title to
-"configs/freescale_lx2160ardb: new defconfig".
+I assume that if you did that, it's because you really cannot use the
+same extlinux.conf and genimage.cfg between upstream and vendor BSPs?
 
-> diff --git a/DEVELOPERS b/DEVELOPERS
-> index 1f86c777c3..659c748db9 100644
-> --- a/DEVELOPERS
-> +++ b/DEVELOPERS
-> @@ -2175,6 +2175,9 @@ F:	package/petitboot/
->  N:	Lee Jones <lee.jones@linaro.org>
->  F:	boot/afboot-stm32/
->  
-> +N:	Leo Denieul <leo.denieul.yoshino@gmail.com>
-> +F:	configs/freescale_lx2160ardb_defconfig
+If so, then perhaps board/freescale/lx2160ardb-upstream/ or something
+like this, which at least makes sense. Right now have just lx2160ardb
+vs lx2160a-rdb is super unclear.
 
-I've added all files/directories here.
+Also, while at it, could you migrate both defconfigs to use Bootlin
+external toolchains? This is the new "standard" for Buildroot
+defconfigs.
 
-> +
->  N:	Leon Anavi <leon.anavi@konsulko.com>
->  F:	board/olimex/a10_olinuxino
->  F:	configs/olimex_a10_olinuxino_lime_defconfig
-> @@ -3499,6 +3502,8 @@ N:	Vinicius Tinti <viniciustinti@gmail.com>
->  F:	package/python-thrift/
->  
->  N:	Vladimir Oltean <olteanv@gmail.com>
-> +F:	board/freescale/lx2160ardb
-
-Added missing final / here.
-
-> diff --git a/board/freescale/common/env-dpaa2.txt b/board/freescale/common/env-dpaa2.txt
-> new file mode 100644
-> index 0000000000..e60bcdeac0
-> --- /dev/null
-> +++ b/board/freescale/common/env-dpaa2.txt
-
-Moved to:
-
-board/freescale/common/layerscape/env-dpaa2.txt
-
-because it is not at all common to all Freescale platforms, and we
-already had other platform directories in board/freescale/common (imx,
-mxs).
-
-> +mcmemsize=0x70000000
-> diff --git a/board/freescale/common/rootfs_overlay/etc/udev/rules.d/74-dpaa2-networking.rules b/board/freescale/common/rootfs_overlay/etc/udev/rules.d/74-dpaa2-networking.rules
-
-Also moved to board/freescale/common/layerscape/, and renamed to
-rootfs-overlay instead of rootfs_overlay.
-
-> diff --git a/board/freescale/lx2160ardb/genimage.cfg b/board/freescale/lx2160ardb/genimage.cfg
-> new file mode 100644
-> index 0000000000..f895a5ab5e
-> --- /dev/null
-> +++ b/board/freescale/lx2160ardb/genimage.cfg
-
-This file was causing 4 check-package warnings, so I fixed them up.
-
-Applied with those fixes. Thanks!
+Thanks a lot!
 
 Thomas
--- 
+-- =
+
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
 https://bootlin.com
