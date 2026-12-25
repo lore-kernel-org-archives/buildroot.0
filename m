@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B9A606A31F
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 17:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6EC2606A31A
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 17:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=p1KzQy9p;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=W0uvbHfl
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XWcPo6ja;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=XgPsPKB7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 842A380DE1;
-	Fri, 25 Dec 2026 17:34:38 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 95C4680DA6;
+	Fri, 25 Dec 2026 17:34:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4oRuquNUrQxt; Fri, 25 Dec 2026 17:34:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 808A380DE7
+ id 7bp7HzNh5NWU; Fri, 25 Dec 2026 17:34:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 70B7B80EBA
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798220077;
-	b=X9d92hLXpbm7QgVndany2YlIaXmVwYnpbgSPdBz1vd6bVO+kax2Vt/Zh15dHiFJ7ABCV
-	 HxucxbKhtsL3lpXyzxg7/4kOuKzu+svs3/CmZq78N9ikUjbM+iGPsUOswzqc8db1U92bg
-	 JBNFChfurSq+iSQq+sEh2GHYpO9hrAcltfl/xRvTDyKNq49nORsJ0W8slbMDxFK5g2X2O
-	 OAnEs9JTf81iU+BuBgpoSA/0dgkh9CjnDCEnA2aK8Jk8or/NJF57pwPSK7XQimRil9myW
-	 669cXHTg5spjqThCMoIBr6R97GsvogjsoKHHbAyxujWdzXpu/c+H8y6Hm8MhWp6a5zg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798220086;
+	b=XtwUMDE7V5ReqTMaozrx43Qx4CWs6LCzRBTR774QMZIp4muoOKPpQR4JlWAABPgRpJOy
+	 +ihELfLfDU0HHi01SXtRLgC/oV3g7mHDPTQz8RPJrTamgetapmTSoc+oddcU3KCxteOH5
+	 yy0tCkRp1hAOSQriRLywdGo1en8OT0tLUeM5VJW+ho50I02z4BXUlnbFCXeLHeNMxM4MY
+	 CZMNmfITNjjcGGvmjk3Qj5dJiR63DXLNJutQ+ymZiBEuAlGH/J/N9EtbG3MODu7n4qXVR
+	 6W4867lXhGmRq4oHLMWFTXOn6DIgAV5RcYBxY1t8yWnqTLOEZmf81b4FukoUc11Xz1g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220077;
+	c=relaxed/relaxed; t=1798220086;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=IF1zOqwbWsbQO9BrEmE6Qed5mEsjjMTiyBZ+naLLyKI=;
-	b=dtmEoD992Yzlsu7a3AsWXDij72eRwZz0YNhcjl/GUS4hbC31N7LmYGBRPf7J8ll4ojTS
-	 FCjkZsV9tj3sNl1tgP20TU8SPTdmLyObJsS7WyXEpzN5qSmRMZwJe1loK4/YxPNweciAC
-	 v1zyfoXBVoLDsAQQJ8YPt0i7YUBVN1QqX/ty3OwL0AewgRZa06NFAZvQhTY8DZy2uPg/R
-	 +8nZom9uGx9CMef67vE5DaO1dmK7zHIOp8TrOFYwU3mn6od5oGtnXjWjBOaE/A0/xQhSj
-	 Ho8ND5w88g0F9vA2ahAVJE6pBzUJKV+rPCfnQLSFcl70W5LvXMyYxMgOdUs0tCAs5Fw==
+	bh=jJR8+m7RMBQkqdJSShSk8pqxEExHlaA+UcZs+WMWUPs=;
+	b=sa7D8+yP+7yKARcnnA/GG6yeOII+1T52R8MYweD9pnEvKKO9FgAPonNAHYLFkjEFWd/k
+	 Dzi4XgXbZJ4wXD/GSLtO5etPI7CKjPDfscloITRu3h3WmlYEVpiA0S7Q0L8fuQDXsmkAG
+	 yNjyD4hkKf9dCzDQsbPWEgjUsiKXr1OIN3ZG9GoDH58nphsXm8rGTxTbv5qwti2WudRJ7
+	 NthzuEvZ4h60p1zbWQRV3ul6snIQFAdMNZ0BNJmcwWIL7nGoN0K9PzrY6nbg61KnWK1eK
+	 thqk1t2QCJfiYP/wXnd5qdetN18CGv//BpqUqJhdaOdTMGGg506Zni13Xrpm9l1SNtQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798220077;
-	bh=IF1zOqwbWsbQO9BrEmE6Qed5mEsjjMTiyBZ+naLLyKI=;
+	s=default; t=1798220086;
+	bh=jJR8+m7RMBQkqdJSShSk8pqxEExHlaA+UcZs+WMWUPs=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=p1KzQy9p9lqJPycrpph7Y2A/P3FU0Oa0bWM+5bqmsEjAwTbOJlTJgUDAhQchiT8gp
-	 wIUK5J8YzesgWB02r9bNQyQ+sS27gdQnx3sDpZvSwqIMFjpNBLXvEtut9CQqnxvvOl
-	 ogXfc/TrwNj4fj3tSwFcDyeiUPwpZPU/tbkzBMQwcZundOt3Fa+dgk8Z8/JhbwQUXM
-	 wf/Fn5WkyWuC4ZS7jP6FSUDHiSSQkiP9jb6ieDrRJV6Xvr5lUXndHz1uqeWtQhLRfn
-	 Di99UYafN4QNlRwu89yZCjFyqne6NrTDmdxc2AxVYz++6IeqNoyk2gstyOfkgDz58x
-	 aaszf4M3i5MOw==
+	b=XWcPo6jaWu++F/I5g30F5tdFHZ9wujDkZ95VEnuCIEgP9ybvrR8iX4MQ/w9KkTFbk
+	 vnclrYCzzE+/NNhS5ejSI8LppGgZuOeEqkr9XPgMsALb8PRCSbqBfL8J02bMJih5WA
+	 3u0nUmPE2pnhXwLm1EuCIxX+1/7aU0fNCuVMaPYVdaBE0Vog9JYeQZXmk5o8zLdQqP
+	 4weKZlNjuuT2M69zHKcKe7XsenrUxaZYzC7TwxzgMohCMW9PR9grAaGoVIIGvznW8O
+	 0bg5I7j1DF88N065s+Xfg+kGCOYpNmNhx/LewECdfTFZhv792/hpK5UkYdAoNLEh0a
+	 z8/1hTI4DeKqQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 808A380DE7;
-	Fri, 25 Dec 2026 17:34:37 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 4E19F345
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 70B7B80EBA;
+	Fri, 25 Dec 2026 17:34:46 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id C983B345
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 33BD6406BE
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:35 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id ADD486064D
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YmpEq93SPmYJ for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 17:34:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1791740698
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::330"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Qwwb37xiHhLY for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 17:34:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org A05B660659
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::334"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com;
+ client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=W0uvbHfl
-Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com
- [IPv6:2a00:1450:4864:20::330])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1791740698
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:33 +0000 (UTC)
-Received: by mail-wm1-x330.google.com with SMTP id
- 5b1f17b1804b1-4bdd1aca78bso22748955e9.3
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 09:34:33 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (1024-bit key) header.d=amarulasolutions.com
+ header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
+ header.b=XgPsPKB7
+Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
+ [IPv6:2a00:1450:4864:20::334])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A05B660659
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 17:34:37 +0000 (UTC)
+Received: by mail-wm1-x334.google.com with SMTP id
+ 5b1f17b1804b1-4ba013938d7so31189405e9.2
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 09:34:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798220072; x=1798824872;
+ d=amarulasolutions.com; s=google; t=1798220075; x=1798824875;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=IEBYeVJ28sUzSGEzF+KCyL6O8Mh/U4mOAzykDIY0AI4=;
- b=W0uvbHfl61V4ar8+II911QNSK89Ke5c1ppGA0P0t1PZ0f9BWJqCrmvlsMj1roGKsJV
- JUPlm0GC28RvA/oQ4jTiIlr03GVgbOqdIxjbOqDMBXCRzJ40EJeILlqx42+LqjRmfcsV
- bBndu03Scbnqh6+SLFTcyjlaY/iR8zAPYyJ38=
+ bh=f+uXiVM93/+6rxs1I5r3rBlo5B0mGqkEKDxWJKMjKqY=;
+ b=XgPsPKB7Z3/oblLVTY4HlgVAReIDOB4PA7/NcazERz/+ejX0V17jg18aJnr4twXl8K
+ DJB5S8FL4d8OuJquoDLFw/Z8JmazFk9IZnr2XjTC2tcdOEZuqIrB1ERopl+jdoIwbQUd
+ OvHijSSxGCZif9Z+4M7O96D2RTaIOp930BuNo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798220072; x=1798824872;
+ d=1e100.net; s=20260707; t=1798220075; x=1798824875;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=IEBYeVJ28sUzSGEzF+KCyL6O8Mh/U4mOAzykDIY0AI4=;
- b=cx2kMTZoz4zlvBK4H96PlHBUcW2F69A9Lw1U/qbRaVnB8JWdnWCIsiPtreGk34gs5T
- OqnbLYNbFr7s5/bZqGxV0cysMOa1NoGk2V4E0GQKarfBycUZvJnRibvAUepHucaQbxLC
- fHcneGI9ohILVa5UeqYQl7xnrKIG5+3wOD93d3xZie5wIVHIE9fLYZG250AHDVCBipyM
- Ju1ajEZd07/sWETxZEtX3c+JDoQRuE4vB4Yeml7qlMJmglwC6Pi95O0RXnEkVsxpjCNO
- fXNYeMg0gZwvmLGNd4XGJc+/JTvntUPSQbetoGMDR6UhMXZq2g1dW5qahIUrUYfagEtp
- cb3A==
-X-Gm-Message-State: AB4q+uHeGdE0enS7GEXlcgsqixAhK62gWk/CtlvPHRAzK8ODIYXV6X9y
- 3P3S3KELQmKffBTQ24ZBnwwOoEnpCWTJY2skLnd0kPubbDesLqO6AaEneFyZTQvaHDUwfRmYQCw
- BJ3m60A4=
-X-Gm-Gg: AZFdTZeKI+QWatWgLYkAv9NYSZNuOLVSOFqU5vbLgAFS4qpyAWifa18k0cjW6kodfCf
- 7nmjsLeid9C/Huwm6/HDh0Mu8Y6S3XSwYlUjBhH8ETu2j3cDR/iDR4yYVFDVPB2RMa/KiSnsCg1
- Rpvwnn5gWVAmun2WIUu9vLN/AyXA15pncvWyKR3w6mwktuRHhUaPCadL0k8PLqcZ0XHcFkcSUgU
- RQKMTvhNB+zCLY17JTmk1tj/VMrmR+h+mThv+jz2r5SofTx1f+wWw+VpY9bOnpV8X6JcoPgO/YZ
- p2luzQaAtSi0GqFzuRDb4k9HNXqfZEC3zdlWXpudnllkvC7iEmjitycV1PtYnfpAcvEC2uo86Rx
- Ho/tGvqZP9TZBhnb1Yn+OhFeA9hwGrSSkY5anlX5co8+FFptq/FxpfG6WZIO7h8k090lVsbK3bS
- Imo97pKzv9pVIHdTZlS7rYZAAp8RNbAsNwdN0oHXGmfy1e8Qx036I20/0K7FDMEZ5+tIQ6NzAZZ
- 82bnhwDCehAE2HpNICp5BQTGOVYVxB8zJs1yAFCH+cHDTxNKwsgK1fI54doNaiORijGxlXAklAn
- v2aItdIZnLNVYw1hX38l/r3Cbu53reS3ALZv9r85O2yh1Tzb9mmxig0a7ExHp4zoJP74rOCotoX
- r6i8mJawPgvTUDMzK6qxUAV5j/oHV8anwYDc+qdK5M4t20IAojE9RUYrjeEh8g77Xvs8W2amWPw
- ==
-X-Received: by 2002:a05:600c:3b99:b0:4bc:2433:520c with SMTP id
- 5b1f17b1804b1-4bdcf8dc7f9mr161947155e9.25.1798220071720; 
- Fri, 25 Dec 2026 09:34:31 -0800 (PST)
+ bh=f+uXiVM93/+6rxs1I5r3rBlo5B0mGqkEKDxWJKMjKqY=;
+ b=O5eWtS5UcykalCq8bTuCWhVZtsnRkBPPBTCm42Nkzwnq5e9xlXOdtvAq4s33ZHdtPH
+ BIU7VMMeB5pmlJB/iwGJzWmCZKiuAsUPwcE02mt87US8+VmhxWvAkNDN2mER7843QEuk
+ rtMdnqV7G79DbWoRP4a0zNHkjniAzO5RyXM6Km3UQ7Kyk205AYIMIE58rlBtPKw3U6ad
+ HTyZnn8QwAxB86sEucyxmnAuDrcJIOq/r3OPrvLvPopF7qz6tqw96TaZRv3lJrBHj35o
+ UKGrk6b209AX+DpqMBGRSpaADube2XEzIJFO5PVhDE9eblYS3/dyvsEZxHrlvK5PoxZ+
+ C/Jg==
+X-Gm-Message-State: AB4q+uHaN1yLdLL7Czq3Gb6hjClN52bjp1vcxclJU2GZ9LEF3u1YKv6z
+ vIW2fhW9TGqi9B7UKBLkEwnEEEpuCzN72eVJ4ECgI1njJxvwDbHT928GnXhX6/3lZ61S5G+44Rb
+ gKqD+cWI=
+X-Gm-Gg: AZFdTZcl6P3eCHnrt8eaTYe3Q5wN42lBdQ/rTKroUSAb+k8eENkMt1ybNjGzvj/9Kwf
+ As2ln/1AS+yy9wNeGymuUsrgOVXii/wG7ndrqfsdHIswAfebrF71KI2z8L+2ujv4czCMNVxz6Zy
+ wAD7qgRK0aXr1+jpx9bEyBbWddnRi6kO3aa22NCxv4zgkGeQ7V3yhXeQwMFSFkOeP1VsskYtHH1
+ lwGP/oMa8wnpxAZfXOmxM6HyxLvH4ZP9dtUA8AutHucO9qos/jkUFJktXHsFD52gzu4eUnMyvpg
+ tD27y6EAiAgmVhyZONKx8B5EzXK4nVN3aa256d/PEiNBcFFnfTeJy02cEgvreQkBm/GkKxtTUJe
+ iTjvxRtFwZDtGo6Yr5q0VUpOfawrp4p2Y1HTZC6d+KuIPkcSfYnsCib7E11YcyLSYQM1lGFyfgw
+ SH4QxemTFWGvGvmyRMsTFwciA+nlBlzfgoXjpw02Sw6CWXRTVlP508ZkX08HXGADleIX+q6Otbk
+ i3OroPyDAEiQ7yLpZ+zZ45SmiypRu6aFYJNa5aqzq2xWKt45uMQ+fUFIfPzCDwUAdvKi4uo2qCo
+ vWJnD7EqwpbFgzBSqbzX0pfuPOkcjwKVI1QtiKL5f2wZTvXN0gN+VmsXsCFOMix3pmDBQfW4iSe
+ 2iek0UJbIIe1GgCP25LeiISEQGpytzEblyRRd34eZo4RdQlQgNHi2ir6F98UoAcYMTjOx8rLF
+X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id
+ 5b1f17b1804b1-4bdcf85c8e6mr217413435e9.1.1798220075407; 
+ Fri, 25 Dec 2026 09:34:35 -0800 (PST)
 Received: from panicking.amarulasolutions.com
  (mob-31-26-99-80.net.vodafone.it. [31.26.99.80])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdcc57fe06sm332784635e9.1.2026.12.25.09.34.30
+ 5b1f17b1804b1-4bdcc57fe06sm332784635e9.1.2026.12.25.09.34.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 09:34:30 -0800 (PST)
+ Fri, 25 Dec 2026 09:34:34 -0800 (PST)
 From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
  Michael Trimarchi <michael@amarulasolutions.com>
-Date: Fri, 25 Dec 2026 18:33:55 +0100
-Message-ID: <20261225173408.3993363-11-michael@amarulasolutions.com>
+Date: Fri, 25 Dec 2026 18:33:57 +0100
+Message-ID: <20261225173408.3993363-13-michael@amarulasolutions.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261225173408.3993363-1-michael@amarulasolutions.com>
 References: <20261225173408.3993363-1-michael@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 10/22] support/scripts: add version bump cascade
- regression test
+Subject: [Buildroot] [PATCH 12/22] sstate-relocate: avoid recursive path
+ replacement
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -158,175 +158,76 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend the smoke test matrix with a scenario that builds libarchive
-(which depends on the virtual zlib provider libzlib), bumps libzlib from
-1.4 to 1.3.2, rebuilds from the cache, and verifies that:
+replace_paths() applied each old->new mapping sequentially to the value
+produced by the previous mapping. If a new output path contained an old
+path as a prefix (for example old /tmp/out and new /tmp/out2), later
+mappings rewrote the already-relocated path again, producing paths such
+as /tmp/out22.
 
-- libzlib, the virtual zlib package and libarchive signatures change and
-  rebuild
-- unrelated busybox and host-makedevs restore from cache
-- only the expected package set is invalidated
-- new cache manifests remain valid
-
-Allow backup_file/restore_file to track multiple files and accept an
-explicit cache directory in clean_and_build.
+Process the original string from left to right against the sorted origin
+mappings instead, so replacement text is never re-scanned. For text
+files, use placeholders in two sed passes for the same reason.
 
 Assisted-By: LLM
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 ---
- support/scripts/sstate-cache-test.sh | 108 +++++++++++++++++++++++----
- 1 file changed, 95 insertions(+), 13 deletions(-)
+ support/scripts/sstate-relocate.sh | 29 ++++++++++++++++++++++++-----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/support/scripts/sstate-cache-test.sh b/support/scripts/sstate-cache-test.sh
-index 49ffe5397b..9afde16270 100755
---- a/support/scripts/sstate-cache-test.sh
-+++ b/support/scripts/sstate-cache-test.sh
-@@ -25,11 +25,16 @@ DEFCONFIG="$TOPDIR/configs/sstate-cache-test_defconfig"
- JOBS="${JOBS:-8}"
+diff --git a/support/scripts/sstate-relocate.sh b/support/scripts/sstate-relocate.sh
+index 301aa64272..38143dc1fa 100755
+--- a/support/scripts/sstate-relocate.sh
++++ b/support/scripts/sstate-relocate.sh
+@@ -124,11 +124,24 @@ if [ ${#SORTED_OLD[@]} -eq 0 ]; then
+ fi
  
- WORK=""
--RECIPE_ORIG=""
--RECIPE_BACKUP=""
-+RECIPE_ORIG=()
-+RECIPE_BACKUP=()
- cleanup() {
--    if [ -n "$RECIPE_ORIG" ] && [ -f "$RECIPE_BACKUP" ]; then
--        cp -a "$RECIPE_BACKUP" "$RECIPE_ORIG"
-+    local i
-+    if [ "${#RECIPE_ORIG[@]}" -gt 0 ]; then
-+        for i in "${!RECIPE_ORIG[@]}"; do
-+            if [ -f "${RECIPE_BACKUP[$i]}" ]; then
-+                cp -a "${RECIPE_BACKUP[$i]}" "${RECIPE_ORIG[$i]}"
+ replace_paths() {
+-    local value="$1" i
+-    for i in "${!SORTED_OLD[@]}"; do
+-        value="${value//"${SORTED_OLD[$i]}"/"${SORTED_NEW[$i]}"}"
++    local rest="$1" result="" i old matched
++    while [ -n "$rest" ]; do
++        matched=0
++        for i in "${!SORTED_OLD[@]}"; do
++            old="${SORTED_OLD[$i]}"
++            if [[ "$rest" == "$old"* ]]; then
++                result+="${SORTED_NEW[$i]}"
++                rest="${rest#"$old"}"
++                matched=1
++                break
 +            fi
 +        done
-     fi
-     if [ -n "$WORK" ] && [ -d "$WORK" ]; then
-         if [ "${SSTATE_TEST_KEEP:-0}" = "1" ]; then
-@@ -43,16 +48,21 @@ trap cleanup EXIT
- 
- backup_file() {
-     local path="$1"
--    RECIPE_ORIG="$path"
--    RECIPE_BACKUP="$WORK/backup.$(basename "$path")"
--    cp -a "$path" "$RECIPE_BACKUP"
-+    local backup
-+    backup="$WORK/backup.$(basename "$path").${#RECIPE_ORIG[@]}"
-+    cp -a "$path" "$backup"
-+    RECIPE_ORIG+=("$path")
-+    RECIPE_BACKUP+=("$backup")
- }
- 
- restore_file() {
--    if [ -n "$RECIPE_ORIG" ]; then
--        cp -a "$RECIPE_BACKUP" "$RECIPE_ORIG"
--        RECIPE_ORIG=""
--        RECIPE_BACKUP=""
-+    local i
-+    if [ "${#RECIPE_ORIG[@]}" -gt 0 ]; then
-+        for i in "${!RECIPE_ORIG[@]}"; do
-+            cp -a "${RECIPE_BACKUP[$i]}" "${RECIPE_ORIG[$i]}"
-+        done
-+        RECIPE_ORIG=()
-+        RECIPE_BACKUP=()
-     fi
- }
- 
-@@ -508,9 +518,9 @@ build_config() {
- }
- 
- clean_and_build() {
--    local out="$1" log="$2"
-+    local out="$1" log="$2" cache="${3:-$CACHE}"
-     make -s -C "$TOPDIR" O="$out" clean > "$log.clean" 2>&1
--    if ! BR2_SSTATE_CACHE_DIR="$CACHE" make -C "$TOPDIR" O="$out" -j"$JOBS" \
-+    if ! BR2_SSTATE_CACHE_DIR="$cache" make -C "$TOPDIR" O="$out" -j"$JOBS" \
-         > "$log" 2>&1; then
-         tail -60 "$log" >&2
-         fail "clean_and_build failed for $out"
-@@ -777,6 +787,78 @@ test_smoke() {
-         fi
-     done < "$tmp/hashes-clean.txt"
-     pass "sstate-clean removed artifacts for the current configuration"
-+
-+    echo "-- package version bump cascades to dependents only"
-+    local alt_ver="1.3.2"
-+    local alt_tar="$TOPDIR/dl/libzlib/zlib-$alt_ver.tar.xz"
-+    if [ ! -f "$alt_tar" ]; then
-+        echo "SKIP: alternate source tarball not available: $alt_tar"
-+    else
-+        local bumpdef="$tmp/defconfig-bump"
-+        local bumpout="$tmp/cfg-bump"
-+        local bumpcache="$tmp/cache-bump"
-+        { cat "$DEFCONFIG"; printf '\nBR2_PACKAGE_LIBARCHIVE=y\n'; } > "$bumpdef"
-+        build_config "$bumpout" "$tmp/bump-cold.log" "$bumpcache" "$bumpdef"
-+        snapshot_hashes "$bumpout" "$tmp/bump-hashes-before.txt"
-+
-+        local alt_sha
-+        alt_sha=$(sha256sum "$alt_tar" | awk '{print $1}')
-+        backup_file "$TOPDIR/package/libzlib/libzlib.mk"
-+        backup_file "$TOPDIR/package/libzlib/libzlib.hash"
-+        sed -i "s/^LIBZLIB_VERSION = .*/LIBZLIB_VERSION = $alt_ver/" \
-+            "$TOPDIR/package/libzlib/libzlib.mk"
-+        sed -i "s|^sha256  .*  zlib-[^ ]*\\.tar\\.xz|sha256  $alt_sha  zlib-$alt_ver.tar.xz|" \
-+            "$TOPDIR/package/libzlib/libzlib.hash"
-+        clean_and_build "$bumpout" "$tmp/bump-rebuild.log" "$bumpcache"
-+        restore_file
-+        snapshot_hashes "$bumpout" "$tmp/bump-hashes-after.txt"
-+
-+        local lz_old lz_new zl_old zl_new la_old la_new bb_old bb_new hm_old hm_new
-+        lz_old=$(hash_of "$tmp/bump-hashes-before.txt" libzlib)
-+        lz_new=$(hash_of "$tmp/bump-hashes-after.txt" libzlib)
-+        zl_old=$(hash_of "$tmp/bump-hashes-before.txt" zlib)
-+        zl_new=$(hash_of "$tmp/bump-hashes-after.txt" zlib)
-+        la_old=$(hash_of "$tmp/bump-hashes-before.txt" libarchive)
-+        la_new=$(hash_of "$tmp/bump-hashes-after.txt" libarchive)
-+        bb_old=$(hash_of "$tmp/bump-hashes-before.txt" busybox)
-+        bb_new=$(hash_of "$tmp/bump-hashes-after.txt" busybox)
-+        hm_old=$(hash_of "$tmp/bump-hashes-before.txt" host-makedevs)
-+        hm_new=$(hash_of "$tmp/bump-hashes-after.txt" host-makedevs)
-+        assert_ne "$lz_old" "$lz_new" \
-+            "libzlib hash must change after version bump"
-+        assert_ne "$zl_old" "$zl_new" \
-+            "virtual zlib hash must change after provider version bump"
-+        assert_ne "$la_old" "$la_new" \
-+            "libarchive hash must change after zlib version bump"
-+        assert_eq "$bb_old" "$bb_new" \
-+            "unrelated busybox hash must not change after version bump"
-+        assert_eq "$hm_old" "$hm_new" \
-+            "unrelated host-makedevs hash must not change after version bump"
-+
-+        local changed
-+        changed=$(join "$tmp/bump-hashes-before.txt" "$tmp/bump-hashes-after.txt" | \
-+            awk '$2 != $3 { print $1 }' | LC_ALL=C sort | tr '\n' ' ' | \
-+            sed 's/ $//')
-+        assert_eq "$changed" "libarchive libzlib zlib" \
-+            "version bump invalidated the wrong package set"
-+
-+        grep -aq ">>> libzlib .* Building" "$tmp/bump-rebuild.log" \
-+            || fail "libzlib was not rebuilt after version bump"
-+        grep -aq ">>> libarchive .* Building" "$tmp/bump-rebuild.log" \
-+            || fail "libarchive was not rebuilt after zlib version bump"
-+        if grep -aq ">>> libzlib .* sstate cache hit" "$tmp/bump-rebuild.log"; then
-+            fail "libzlib unexpectedly hit cache after version bump"
++        if [ "$matched" -eq 0 ]; then
++            result+="${rest:0:1}"
++            rest="${rest:1}"
 +        fi
-+        if grep -aq ">>> libarchive .* sstate cache hit" "$tmp/bump-rebuild.log"; then
-+            fail "libarchive unexpectedly hit cache after zlib version bump"
-+        fi
-+        grep -aq ">>> busybox .* sstate cache hit" "$tmp/bump-rebuild.log" \
-+            || fail "unrelated busybox did not hit cache after version bump"
-+        grep -aq ">>> host-makedevs .* sstate cache hit" "$tmp/bump-rebuild.log" \
-+            || fail "unrelated host-makedevs did not hit cache after version bump"
-+        verify_cache_manifests "$bumpcache" >/dev/null
-+        pass "version bump rebuilt libzlib, virtual zlib and libarchive; unrelated packages stayed cached"
-+    fi
+     done
+-    printf '%s' "$value"
++    printf '%s' "$result"
  }
  
- # ---------------------------------------------------------------------------
+ escape_sed() {
+@@ -136,8 +149,14 @@ escape_sed() {
+ }
+ 
+ declare -a SED_ARGS=()
++declare -a RELOC_PLACEHOLDERS=()
++for i in "${!SORTED_OLD[@]}"; do
++    placeholder="__SSTATE_RELOC_PH_${i}_${BASHPID}__"
++    RELOC_PLACEHOLDERS+=("$placeholder")
++    SED_ARGS+=(-e "s|$(escape_sed "${SORTED_OLD[$i]}")|${placeholder}|g")
++done
+ for i in "${!SORTED_OLD[@]}"; do
+-    SED_ARGS+=(-e "s|$(escape_sed "${SORTED_OLD[$i]}")|$(escape_sed "${SORTED_NEW[$i]}")|g")
++    SED_ARGS+=(-e "s|${RELOC_PLACEHOLDERS[$i]}|$(escape_sed "${SORTED_NEW[$i]}")|g")
+ done
+ 
+ is_elf() {
 -- 
 2.53.0
 
