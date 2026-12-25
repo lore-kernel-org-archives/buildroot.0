@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2564A606A320
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 16:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7913B606A320
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 16:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BHYz6bKL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=GuGdj9Iv
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gDYyYTa4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=bpveY4ql
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DB18E60657;
-	Fri, 25 Dec 2026 16:03:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 52FBA80DCA;
+	Fri, 25 Dec 2026 16:03:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WHJXpsFxgLUe; Fri, 25 Dec 2026 16:03:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org EA0F160614
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798214597;
-	b=H+2oBalDsUT10PvtkHAbn4xynVDUvkxzTQW+rIm3ByYWVKAXeKJZjOaNtOmAdc/6X+Zq
-	 wbtjZ7ypnE62hGI8cc402a6LGjwLSrviVg8McqcfmCTbME4pEmqJIZmV7TV4mUZ+zZdKH
-	 mZDbSV4oVhVl4cg6xpQAICsS0LABYpwmMpG2bVcxfog23mwQ0gNGFDIMv9EB7JzOmw1Hh
-	 3uEcqXMUchVZMYuss4S8VKKPFTzj3KG87ABAPREGgvBJ6408ARdn/XdSoJg7WaefSK39w
-	 VWHZ0y+ddFhBtEmLKMoj2KxPcxbgX4bWZByR5DO4wvjAncLWO/xuQiJQMeTqmZrDM/w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id M6X2nWVc4G99; Fri, 25 Dec 2026 16:03:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 70F5280C12
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798214600;
+	b=h8pDKlhCTdpYq4j95Be2LjIY9pUEscLHYmH7UEk4JKCwAcW0BBbjjae4IS/w2MtWLCjI
+	 7vJ/IobRZkgSOv7z8WmZLl9QVGPC3tKtX6wEHpbGpUcX5j1lhBlPdWpiYWlXNXK4K/uHG
+	 oCa7fp+OUoBCzd7PiL4P2Qk/4vxN4xzpfrWR2YgQusCzJOHgopQkOJqbrztwG8XHHQnHH
+	 eb8GJNNHS7BIn8Gb+tScDcO+LtmCNYFP/bqLLTxBWtBy17tRgDYpsBCOqNtXqrnPv91tE
+	 9kmSyIHyOHCISi3wdJqCmK9MgbAdtU5ekIdR430Fhq0pMEbK4JKsEg31ciW/eK0TSrQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798214597;
+	c=relaxed/relaxed; t=1798214600;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,78 +32,77 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=sBiOSj94/SDVVjJli/j33iYO4WbtN2s8o86WdOeS1r0=;
-	b=c+h5eca8UT5wv0xA88SeMh/ta+wO5D1vrgDy9a1P+8Onh8R15flz90bmJOfLH4dbaLwt
-	 nje82oyvJjbvGZhAnREYs1f8TGbYdTl+v8qqkwnn2hD7yMW8MmtPMFHQO4HMaOMEr327L
-	 09vuVxl2/m4AtT7L6jPrXl++Nhg7l7w3fw/IjWwvaZJ1baXGotaS7f/jJHysuEHWJh54L
-	 Ilf5H7qDIeZzszxM8SsSCbTCeqr9QOcq8+XI5U+1Kl123Uvo39IRcPsFtnHSYcnsjZA3z
-	 JfNqavqyROJEVhm83N/a1VFNmIN5N9OUB+WLcPiG5q8UGBxcN2nwk7n8ogJN1jTD2LQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=R/BtN2870vZh/8WtqRQHWc/wwp4Ax3vcyw7acwKu2nA=;
+	b=AsJhO2r3bXA0onRyL4PSh/g4jk4Kj1YkqG/PwvclbiGmztMEyHpbrg4RgloQff0THena
+	 QnLKTTctom6gGim7YotkQ68spUuzEzILc+UpC/XisHn2sKdwL/nQJQ4EKMfyMacR1bGy4
+	 ugGJn1rmLIowX1bD/HDmzxLOOqEtBwIHPm465RclVdqIPEWtpLa1GgOtdLJKfg5qPnFU8
+	 uSLKYAZXV4vB21RwzbvtNWB/i4ox3SwFTzf06gjWIndUxUK9W2EYt02w54pNZLFHjcqzU
+	 UBgEkRPdx0CdIZTiFJyEKbZ2/cGSbAMK7qjqPEEDDYgW/BLQqiCtTY43ddkmZxEwCdg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798214597;
-	bh=sBiOSj94/SDVVjJli/j33iYO4WbtN2s8o86WdOeS1r0=;
+	s=default; t=1798214600;
+	bh=R/BtN2870vZh/8WtqRQHWc/wwp4Ax3vcyw7acwKu2nA=;
 	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=BHYz6bKLpTEvUZRAMQDQv9TBrSzOg/aw44PTCHE9hSVSdOUnciAnjUQXiZZmdAddt
-	 Nhqgr+ibUOSxlsgVI39H9zf1q9Ly3fLlbykIrCa7g6/yAvoNKyf5zUiz7lAZZCrSIg
-	 BwGd6tJ2QlCp65jCGXaUmx+ybwPoap0vSMOO6x13YpCczKUhkzX3U3s1Dl9vEO2dPv
-	 mGdQ4jhAk90qO5xstuTb95dL2859aRz5OLEjOCrSQXD0Vcc+2YoMuP0LlLnv5VAnGY
-	 rRSLz/xKZnWi/+6WpWQBcLyUivNpKEXImBo67rWON1uItBv+BJZaGw6kAyrl4eYXG3
-	 xm6yn/fjfWsKQ==
+	b=gDYyYTa4uKnWD9S2ZW+9Ky+f0a8t/CWaNcvcnNaJcZsIHRNfAmX1v7xz7FDCViMmc
+	 WDfqK0VmbPcLpQAVgRbFdRAipCIeI3srQGNOyAANWc2MpR5Dq+VbY+dDtlP4kE4J/0
+	 IMs69OJBEBeAjgqnO/r9z/MUu0Fm7N3uy10nUQD7+K8Dmd3zC7mkVRDAc/LqgyFqtp
+	 LBkDa2obNMnqkvFdttwK420LsZ21eCixQEbF6ODrCMqf4gkQBWH6yKoHOwwQtnsgV6
+	 SJvaN7QNnUL70NeEGwpxNmsutFlW066eEPSHrmsQ9rfLXseFNDZBRTfGZUqpi8ggjt
+	 pWshua0guyJXQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EA0F160614;
-	Fri, 25 Dec 2026 16:03:16 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id C62BD6C
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 70F5280C12;
+	Fri, 25 Dec 2026 16:03:20 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3A67C2FE
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AC89E80C12
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:15 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 2C03A400A9
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tMi8Tsb4bjMY for <buildroot@buildroot.org>;
- Fri, 25 Dec 2026 16:03:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C4A8980A9A
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.218
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.218;
- helo=smtpcmd01-sp1.aruba.it;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id b-A9_E6pebiK for <buildroot@buildroot.org>;
+ Fri, 25 Dec 2026 16:03:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org A487A400E2
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.147
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.147;
+ helo=smtpcmd13147.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=GuGdj9Iv
-Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
- by smtp1.osuosl.org (Postfix) with ESMTPS id C4A8980A9A
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:12 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=bpveY4ql
+Received: from smtpcmd13147.aruba.it (smtpcmd13147.aruba.it [62.149.156.147])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A487A400E2
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:14 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id h7l8xra3ZLOpzh7l8xrDtL; Fri, 25 Dec 2026 17:03:11 +0100
+ id h7lBxyNpTct6mh7lBxFbg2; Fri, 25 Dec 2026 17:03:13 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798214591; bh=5QeOWrl4fIGB/sfK640TSJc3RHaiPHxKrKJVrMNF0uo=;
+ t=1798214593; bh=fQRmrtedxntgEwRRDV+/uqN1l3oWl1BSvQFjuOuesgc=;
  h=From:Subject:To:Date:MIME-Version:Content-Type;
- b=GuGdj9IvlLpkbDbM4sXV3iOcl40RQwyhtr/4OHEDeGqAerSvQB6hIrOW2khhFZNV5
- E3ovXsSF9c0CmLiA9jSyxV1e4JjCwZMT0oTFrMUk87CdGNRvQwHtvaRaITTTeSJAWO
- an5aImj0VHyjKvzlX4nzdwrbKCkxAplusjjjkN7iq3RFt4N7/A41+3b9/DzKYyqC0P
- /quldjc+rgSGtyilMcmBI5j5dW/LidiyVQYP6uGOjSYV2MzP18ik0nbxPdEYjn1avu
- e+OSjpi3IIZxp5EXtnvJ9rdY7vXmAumhg83/zyif5iKRbOuY82WE4y2CM7yxOLNkkQ
- UWsEl5IohnbUw==
+ b=bpveY4qlgb3IU2sXXo7WWDJvgv+Bxuqm5a+5kx1tzUuOeLYE6OYzYf6RJk90XDeb8
+ VDVRe5+7jWcSUns5k0DD2lFwT+vL6YN7rbz4byYofcEI5bTwkAMfQ9HxqjLZBN5Vtr
+ 3N0leGxlZfGJYV6hLCu+7wT68IU+RhvPFTz33BINENi8ZTCdE4rVMEw5ojyIm0UJV9
+ Ah+HGy9ZzVwjHCxSh7XbTGr/FYUrN2UBL7iLciZWY57Gh24S0bhGmK47Lws1evImU7
+ wWEbkrDE+d69g3EleIZACyRLr4OgqvijZBT2XSn8I3a3/Fl0bt4/NVNmEaaoFgJcrJ
+ rFcaEo2UCCNjQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Fri, 25 Dec 2026 17:03:10 +0100
-Message-ID: <179821459089.2182616.11078385478627532297.br-v2-1@benettiengineering.com>
+Date: Fri, 25 Dec 2026 17:03:13 +0100
+Message-ID: <179821459310.2182616.16868857570571122643.br-v2-4@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfNWcqrDP7Qz0w10TE9GfYSqN27jUICuGFpum/1Kb5IQy/QgCuMxqpkH5LyaUW+g7EwN/U22JekBKQ1Xmy0hUJa+5ST7im5rp+U2wO08PhKAxg7cOFAa6
- AByWVgs5MsDho7GYchJKPZBfXoutInMX3wERlJPrGrDAid/RPL1Gk8jtdb39K2fTTgBPbVPOv/DjozIFovVsD3f6nMhN5VagsLec2O3Pc12pqluCEH0B0Cdx
- 7ntOIYNyGHgx169GhIl7mPIHtqKLfW0rDjhoHxNZK2H7CBe3LlwJH8FGjamehQS4
-Subject: [Buildroot] [PATCH v2] package/trinity: fix x86-64 build without
- optimization
+X-CMAE-Envelope: MS4xfDD6BTbwXQs3TFX4mzs4FLMxGTP+g5uZeg2jM7rYNawO3qi7tYdO5Izw8av0J8ZwC/NMOdRud2LwFZvYppGp6g8LPpqXSFjsb1szYvKt8GqgJANvZ8sl
+ UTtLUrOlrsbKqtEw2AN67KJzm4TZpun9bS+62stcZLO+jo0BFteQ9mU2kRfuOXN50771jId863mWNAK63nUc9x8fnmfUJKDrTONAxfx81xrrwUJQh1Y0hoqw
+ QnGP9p464cPTv8gcni8mWOPVD9oswFVzM39Su2uLkLP21+iOAFBn5EzYFstW4k94
+Subject: [Buildroot] [PATCH v2] support/testing: add a host-sunxi-tools test
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -116,90 +115,123 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With BR2_OPTIMIZE_0, GCC uses %rbp as the frame pointer. The 32-bit
-syscall wrapper needs the same register for its sixth argument, so
-GCC rejects the inline assembly.
+Use the host tools to convert a board description to script.bin and
+back, and check that sunxi-fexc produces the same binary on stdout.
 
-Allow GCC to omit the frame pointer only for syscall.o on x86-64.
-Upstream has since moved the wrapper to dispatch/syscall-exec.c.
+Build a NAND image and check the page and spare area sizes. Also
+check that the tools reject a malformed section header and an
+unsupported ECC strength.
 
-The same source is used on 2025.02.x and 2026.02.x.
-
-Fixes:
-https://autobuild.buildroot.org/results/fcaa2bec4d4d47d3fa730f6330759c2ac97f29c7
-
-Fixes: 092a4955cea8 ("trinity: bump to version 1.8")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 Changes in v2:
-- Fix the upstream Makefile instead of changing CFLAGS in trinity.mk.
-  The affected object is syscall.o in the version packaged here.
-- Correct the Fixes tag. Version 1.7 still appended -O2 to CFLAGS.
+- Use BRHostPkgTest and run the installed host tools directly.
+- Check the exact NAND image size and the diagnostics for invalid input.
 
-Tested on x86-64 with BR2_OPTIMIZE_0 on master and 2025.02.x. Both
-failed in syscall32 before the patch and now build and install.
+Tested with tests.package.test_sunxi_tools.TestHostSunxiTools.
 
- ...-frame-pointer-for-the-x86-64-compat.patch | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch
+ DEVELOPERS                                    |  2 +
+ .../testing/tests/package/test_sunxi_tools.py | 44 +++++++++++++++++++
+ .../tests/package/test_sunxi_tools/board.fex  | 19 ++++++++
+ 3 files changed, 65 insertions(+)
+ create mode 100644 support/testing/tests/package/test_sunxi_tools.py
+ create mode 100644 support/testing/tests/package/test_sunxi_tools/board.fex
 
-diff --git a/package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch b/package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 4b1dd996de..456872db5b 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -1417,6 +1417,8 @@ F:	support/testing/tests/package/test_python_libconf.py
+ F:	support/testing/tests/package/test_qt5.py
+ F:	support/testing/tests/package/test_qt5/
+ F:	support/testing/tests/package/test_rtla.py
++F:	support/testing/tests/package/test_sunxi_tools.py
++F:	support/testing/tests/package/test_sunxi_tools/
+ F:	support/testing/tests/package/test_swugenerator.py
+ F:	support/testing/tests/package/test_swupdate.py
+ F:	support/testing/tests/package/test_swupdate/
+diff --git a/support/testing/tests/package/test_sunxi_tools.py b/support/testing/tests/package/test_sunxi_tools.py
 new file mode 100644
-index 0000000000..fc15c7c9b0
+index 0000000000..cbb9502f38
 --- /dev/null
-+++ b/package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch
-@@ -0,0 +1,43 @@
-+From dd70f9c718814b1390ac44d2ea9645229eb01fc3 Mon Sep 17 00:00:00 2001
-+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Fri, 25 Dec 2026 16:49:35 +0100
-+Subject: [PATCH] build: omit the frame pointer for the x86-64 compat syscall
-+ wrapper
++++ b/support/testing/tests/package/test_sunxi_tools.py
+@@ -0,0 +1,44 @@
++from pathlib import Path
++import subprocess
 +
-+With CFLAGS=-O0, GCC reserves %rbp for the frame pointer and rejects
-+the clobber in DO_32_SYSCALL:
++import infra.basetest
 +
-+  error: bp cannot be used in 'asm' here
 +
-+Allow GCC to use %rbp for the sixth argument when compiling
-+syscall.o. Leave the other objects and architectures alone.
++class TestHostSunxiTools(infra.basetest.BRHostPkgTest):
++    hostpkgs = ["host-sunxi-tools"]
++    config = infra.basetest.BRHostPkgTest.config + """
++        BR2_PACKAGE_HOST_SUNXI_TOOLS=y
++        """
 +
-+[Giulio: use syscall.o as this version predates the split into
-+dispatch/syscall-exec.c.]
++    def test_run(self):
++        bindir = Path(self.builddir) / "host/bin"
++        board = Path(infra.filepath("tests/package/test_sunxi_tools/board.fex"))
++        script = Path(self.builddir) / "script.bin"
++        output = Path(self.builddir) / "board.fex"
 +
-+Fixes: 85e96c85f3ab ("support user CFLAGS in Makefiles")
-+Upstream: https://github.com/kernelslacker/trinity/pull/66
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ Makefile | 5 +++++
-+ 1 file changed, 5 insertions(+)
++        # bin2fex adds a blank line after the last section.
++        subprocess.run([bindir / "fex2bin", board, script], check=True)
++        subprocess.run([bindir / "bin2fex", script, output], check=True)
++        self.assertEqual(output.read_text().rstrip(), board.read_text().rstrip())
 +
-+diff --git a/Makefile b/Makefile
-+index 88520a9..507b517 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -109,6 +109,11 @@ trinity: test $(OBJS) $(HEADERS)
-+ 
-+ df = $(DEPDIR)/$(*D)/$(*F)
-+ 
-++# The x86-64 compat syscall wrapper needs %rbp for the sixth argument.
-++ifneq ($(filter x86_64%,$(MACHINE)),)
-++syscall.o: private CFLAGS += -fomit-frame-pointer
-++endif
-++
-+ %.o : %.c | $(VERSION_H)
-+ 	$(QUIET_CC)$(CC) $(CFLAGS) -o $@ -c $<
-+ 	@mkdir -p $(DEPDIR)/$(*D)
-+-- 
-+2.47.3
++        binary = subprocess.check_output([bindir / "sunxi-fexc", "-O", "bin"],
++                                         input=board.read_bytes())
++        self.assertEqual(binary, script.read_bytes())
++        bad = subprocess.run([bindir / "fex2bin"], input=b"[target\n",
++                             capture_output=True)
++        self.assertNotEqual(bad.returncode, 0)
++        self.assertIn(b"incomplete section", bad.stderr)
 +
++        # Each 16 KiB page is followed by 1280 bytes of out-of-band data.
++        data = Path(self.builddir) / "data.bin"
++        image = Path(self.builddir) / "nand.img"
++        data.write_bytes(bytes(range(256)) * 256)
++        cmd = [bindir / "sunxi-nand-image-builder", "-p", "16384",
++               "-o", "1280", "-e", "0x400000", "-c"]
++        subprocess.run(cmd + ["40/1024", data, image], check=True)
++        self.assertEqual(image.stat().st_size, 4 * (16384 + 1280))
++
++        # The controller does not support 20-bit ECC.
++        bad = subprocess.run(cmd + ["20/1024", data, image], capture_output=True)
++        self.assertNotEqual(bad.returncode, 0)
++        self.assertIn(b"Invalid ECC strength", bad.stderr)
+diff --git a/support/testing/tests/package/test_sunxi_tools/board.fex b/support/testing/tests/package/test_sunxi_tools/board.fex
+new file mode 100644
+index 0000000000..bb6760ec62
+--- /dev/null
++++ b/support/testing/tests/package/test_sunxi_tools/board.fex
+@@ -0,0 +1,19 @@
++[product]
++version = "100"
++machine = "buildroot"
++
++[target]
++boot_clock = 1008
++dcdc2_vol = 1400
++power_start = 0
++
++[uart_para]
++uart_debug_port = 0
++uart_debug_tx = port:PB22<2><1><default><default>
++uart_debug_rx = port:PB23<2><1><default><default>
++
++[dram_para]
++dram_baseaddr = 0x40000000
++dram_clk = 408
++dram_type = 3
++dram_size = 512
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
