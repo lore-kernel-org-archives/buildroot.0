@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E86606A31F
-	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 16:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2564A606A320
+	for <buildroot@archiver.kernel.org>; Fri, 25 Dec 2026 16:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=e5BO5jZB;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=B04WEi/z
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BHYz6bKL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=GuGdj9Iv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id ACC314064C;
-	Fri, 25 Dec 2026 16:03:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DB18E60657;
+	Fri, 25 Dec 2026 16:03:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PUP23sXc7rRn; Fri, 25 Dec 2026 16:03:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 41AF840651
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798214598;
-	b=N9wxXR3xAwLQnnRqLYPuiQThITF8MXVjupCaiuj1mCRPzg/2L2ckqNLpsTPZaSanQalB
-	 VOkyZijQejtrTSdb1KKhV6qB/SwGBPcMje37wJAODROK2BM4POUPasGPvMJOod3LOV4rG
-	 F4et2cDfMI00xJ9omT1G87+6cwR1FZVOF7HBDVvdlD1ld6x4NWcpnOaJ+Vj/305pPCOTa
-	 dxm0Izgnq6cv28PL1vgfETibnSC8Ffuc2VGkY4j6e3cbt9vbJxAfUzWlJcYuH/a0dAnFE
-	 CI0NAL9aSgWByLWQTS/+3Yf/YqOlxXfGAGoZWEr6/pgnb4EXKqeqorWYD5oOctV/onw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WHJXpsFxgLUe; Fri, 25 Dec 2026 16:03:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org EA0F160614
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798214597;
+	b=H+2oBalDsUT10PvtkHAbn4xynVDUvkxzTQW+rIm3ByYWVKAXeKJZjOaNtOmAdc/6X+Zq
+	 wbtjZ7ypnE62hGI8cc402a6LGjwLSrviVg8McqcfmCTbME4pEmqJIZmV7TV4mUZ+zZdKH
+	 mZDbSV4oVhVl4cg6xpQAICsS0LABYpwmMpG2bVcxfog23mwQ0gNGFDIMv9EB7JzOmw1Hh
+	 3uEcqXMUchVZMYuss4S8VKKPFTzj3KG87ABAPREGgvBJ6408ARdn/XdSoJg7WaefSK39w
+	 VWHZ0y+ddFhBtEmLKMoj2KxPcxbgX4bWZByR5DO4wvjAncLWO/xuQiJQMeTqmZrDM/w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798214598;
+	c=relaxed/relaxed; t=1798214597;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,79 +32,78 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=AlzVHDQt/Qwahei+sjekw0PFWzCyXLcwsxEwNp16q0w=;
-	b=IMjVLWIPoMg9prnkDbJXHZDOOej1PNAVtJLXOB+6V8Pzi6GGMvIfuuOjmm8+mm77wEZD
-	 T9NhlHN5eoyWoaAJLCBJqmq0BVDPmSoD7zMefrglmzZve1VC2rtMAd9CfkgAN2seo0tuD
-	 XQ/2h+D6vPRT3XDDHbYF9ZL2NvBhZ7FY5QpOXD55nfkwdPSREEn9upU/pvjYXfXDAD0st
-	 9xGBGxRkp2YuHfeDzPJfdOpfkLFd27NFA1HBt7GqQhZaoWckveTPy1eYH1nhl6/sv3Hdo
-	 TyVuVy2cCwoC20OtbdZij0Q1ulb4H+2dcCtuw13q2hKFZ2iO1ucWRdQLa0nfOBbG8pA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=sBiOSj94/SDVVjJli/j33iYO4WbtN2s8o86WdOeS1r0=;
+	b=c+h5eca8UT5wv0xA88SeMh/ta+wO5D1vrgDy9a1P+8Onh8R15flz90bmJOfLH4dbaLwt
+	 nje82oyvJjbvGZhAnREYs1f8TGbYdTl+v8qqkwnn2hD7yMW8MmtPMFHQO4HMaOMEr327L
+	 09vuVxl2/m4AtT7L6jPrXl++Nhg7l7w3fw/IjWwvaZJ1baXGotaS7f/jJHysuEHWJh54L
+	 Ilf5H7qDIeZzszxM8SsSCbTCeqr9QOcq8+XI5U+1Kl123Uvo39IRcPsFtnHSYcnsjZA3z
+	 JfNqavqyROJEVhm83N/a1VFNmIN5N9OUB+WLcPiG5q8UGBxcN2nwk7n8ogJN1jTD2LQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798214598;
-	bh=AlzVHDQt/Qwahei+sjekw0PFWzCyXLcwsxEwNp16q0w=;
+	s=default; t=1798214597;
+	bh=sBiOSj94/SDVVjJli/j33iYO4WbtN2s8o86WdOeS1r0=;
 	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=e5BO5jZBZ37z4YrZTnPPJzSy/Z2Nid+wS+OBp277ph2T+T369E6b0Jxe0pN2MofTB
-	 n85BT2M6PxPIpkiTiYu8f5sIx7+yL6/R5igDL8JVwpVMxwZApwNZKdYxmjUNVtiNNT
-	 TNND1/buhpM3s4G2brmtZoNxPBBX8ojBZsth8W75VtS31UDnQ3cplCWrQHy2pr/z/4
-	 d66JhS8xNhXCdLQz3kHSHn7AlARJ+mXJxzRMtav5jHVeeVXB6xeUnp/SzADY6WITLn
-	 QPBpEl6nrak92T0lXuLFXJu08YOkrweUqBFeyG/owLYVWCfzoP5EdvD1B05A9Jf+0O
-	 dGfDYgvGqdx2Q==
+	b=BHYz6bKLpTEvUZRAMQDQv9TBrSzOg/aw44PTCHE9hSVSdOUnciAnjUQXiZZmdAddt
+	 Nhqgr+ibUOSxlsgVI39H9zf1q9Ly3fLlbykIrCa7g6/yAvoNKyf5zUiz7lAZZCrSIg
+	 BwGd6tJ2QlCp65jCGXaUmx+ybwPoap0vSMOO6x13YpCczKUhkzX3U3s1Dl9vEO2dPv
+	 mGdQ4jhAk90qO5xstuTb95dL2859aRz5OLEjOCrSQXD0Vcc+2YoMuP0LlLnv5VAnGY
+	 rRSLz/xKZnWi/+6WpWQBcLyUivNpKEXImBo67rWON1uItBv+BJZaGw6kAyrl4eYXG3
+	 xm6yn/fjfWsKQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 41AF840651;
-	Fri, 25 Dec 2026 16:03:18 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id F29086C
+	by smtp3.osuosl.org (Postfix) with ESMTP id EA0F160614;
+	Fri, 25 Dec 2026 16:03:16 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id C62BD6C
  for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E2F69605D6
+ by smtp1.osuosl.org (Postfix) with ESMTP id AC89E80C12
  for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HjdcPU8-Zpn8 for <buildroot@buildroot.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tMi8Tsb4bjMY for <buildroot@buildroot.org>;
  Fri, 25 Dec 2026 16:03:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org C4BB4605D1
-Authentication-Results: smtp3.osuosl.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C4A8980A9A
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.158.218
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.218;
  helo=smtpcmd01-sp1.aruba.it;
  envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=B04WEi/z
+ header.s=a1 header.b=GuGdj9Iv
 Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C4BB4605D1
- for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:13 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id C4A8980A9A
+ for <buildroot@buildroot.org>; Fri, 25 Dec 2026 16:03:12 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id h7l9xra4OLOpzh7l9xrDtg; Fri, 25 Dec 2026 17:03:11 +0100
+ id h7l8xra3ZLOpzh7l8xrDtL; Fri, 25 Dec 2026 17:03:11 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798214591; bh=IUY+zSLhVMkTnzOlKyq1vcVU+A+2MyXJ+vahlXGCDug=;
+ t=1798214591; bh=5QeOWrl4fIGB/sfK640TSJc3RHaiPHxKrKJVrMNF0uo=;
  h=From:Subject:To:Date:MIME-Version:Content-Type;
- b=B04WEi/zhTbhCpoLhP4pwPz0dXeBYsUnL1vuzWJsyRnLg7nkeYoSIMiNsSGpx8QUC
- VQf+S7emYnZjt093HUhRREWcWmvyOi3C2sI/M3tCZKKfZBp0fu2XfMWd0dKQN6OQsK
- rOMjjp9JLTuI2fIimYspsqGBi6tFZ8CoXUahIJI8vBEl/nwdcUaFnWintQ3V2N6hyk
- c+IUb5NA5z90vJJ8q+NgnhwBrORK+bFP3lcHwBSwJRTxoyWge1ok+MvQ6ZorSi+mAk
- akmPK+ShHgIXTpaREDn0P2vF0p9uowk290Urc3mIm6YU94o8o+EKO9VBAISHfKa6+2
- 53NiK78knXnag==
+ b=GuGdj9IvlLpkbDbM4sXV3iOcl40RQwyhtr/4OHEDeGqAerSvQB6hIrOW2khhFZNV5
+ E3ovXsSF9c0CmLiA9jSyxV1e4JjCwZMT0oTFrMUk87CdGNRvQwHtvaRaITTTeSJAWO
+ an5aImj0VHyjKvzlX4nzdwrbKCkxAplusjjjkN7iq3RFt4N7/A41+3b9/DzKYyqC0P
+ /quldjc+rgSGtyilMcmBI5j5dW/LidiyVQYP6uGOjSYV2MzP18ik0nbxPdEYjn1avu
+ e+OSjpi3IIZxp5EXtnvJ9rdY7vXmAumhg83/zyif5iKRbOuY82WE4y2CM7yxOLNkkQ
+ UWsEl5IohnbUw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Adrian Perez de Castro <aperez@igalia.com>
-Date: Fri, 25 Dec 2026 17:03:11 +0100
-Message-ID: <179821459170.2182616.11072490523694072989.br-v2-2@benettiengineering.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Fri, 25 Dec 2026 17:03:10 +0100
+Message-ID: <179821459089.2182616.11078385478627532297.br-v2-1@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CMAE-Envelope: MS4xfNWcqrDP7Qz0w10TE9GfYSqN27jUICuGFpum/1Kb5IQy/QgCuMxqpkH5LyaUW+g7EwN/U22JekBKQ1Xmy0hUJa+5ST7im5rp+U2wO08PhKAxg7cOFAa6
- AByWVgs5MsDho7GYchJKPZBfXoutInMX3wERlJPrGrDAid/RPL1Gk8jt6S8b1UNcnDoLKk4dZRp5muNPiT5BVcwvGz/6EfFBLKoSh3byxB8G9nVJ9keCGo/D
- T5gZxdBXJTOuwnkfQCwaooiDWMTGlcXnZrbsslzufJGyPkuIGoYRPI0tYqVitdwFCf5qwY4X8LgeLqjIPa5Icw==
-Subject: [Buildroot] [PATCH v2] package/libwpe: fix the shared library link
- with BR2_SHARED_STATIC_LIBS
+ AByWVgs5MsDho7GYchJKPZBfXoutInMX3wERlJPrGrDAid/RPL1Gk8jtdb39K2fTTgBPbVPOv/DjozIFovVsD3f6nMhN5VagsLec2O3Pc12pqluCEH0B0Cdx
+ 7ntOIYNyGHgx169GhIl7mPIHtqKLfW0rDjhoHxNZK2H7CBe3LlwJH8FGjamehQS4
+Subject: [Buildroot] [PATCH v2] package/trinity: fix x86-64 build without
+ optimization
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,110 +124,79 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In Meson's "both" mode, libwpe builds both libraries with
-loader-static.c. This leaves _wpe_loader_interface undefined when
-linking the shared library. Only a statically linked backend provides
-that symbol at link time.
+With BR2_OPTIMIZE_0, GCC uses %rbp as the frame pointer. The 32-bit
+syscall wrapper needs the same register for its sixth argument, so
+GCC rejects the inline assembly.
 
-Use loader.c for the shared object and loader-static.c for the
-archive. This also affects 2025.02.x and 2026.02.x.
+Allow GCC to omit the frame pointer only for syscall.o on x86-64.
+Upstream has since moved the wrapper to dispatch/syscall-exec.c.
+
+The same source is used on 2025.02.x and 2026.02.x.
 
 Fixes:
-https://autobuild.buildroot.org/results/a325c8437e9d16acc1c98935107719fa1d4fa669
+https://autobuild.buildroot.org/results/fcaa2bec4d4d47d3fa730f6330759c2ac97f29c7
 
-Fixes: f40757781ffc ("package/pkg-meson: support building both libraries")
+Fixes: 092a4955cea8 ("trinity: bump to version 1.8")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 Changes in v2:
-- Fix the loader selection in libwpe instead of forcing a shared-only
-  build. Keep both libraries when requested.
+- Fix the upstream Makefile instead of changing CFLAGS in trinity.mk.
+  The affected object is syscall.o in the version packaged here.
+- Correct the Fixes tag. Version 1.7 still appended -O2 to CFLAGS.
 
-Tested with BR2_SHARED_STATIC_LIBS on AArch64. The shared link failed
-before the patch. Both libraries now install in staging. I also tested
-the two loaders with a small backend on x86-64.
+Tested on x86-64 with BR2_OPTIMIZE_0 on master and 2025.02.x. Both
+failed in syscall32 before the patch and now build and install.
 
- ...-appropriate-loader-for-each-library.patch | 75 +++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 package/libwpe/0001-meson-use-the-appropriate-loader-for-each-library.patch
+ ...-frame-pointer-for-the-x86-64-compat.patch | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch
 
-diff --git a/package/libwpe/0001-meson-use-the-appropriate-loader-for-each-library.patch b/package/libwpe/0001-meson-use-the-appropriate-loader-for-each-library.patch
+diff --git a/package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch b/package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch
 new file mode 100644
-index 0000000000..33e647111e
+index 0000000000..fc15c7c9b0
 --- /dev/null
-+++ b/package/libwpe/0001-meson-use-the-appropriate-loader-for-each-library.patch
-@@ -0,0 +1,75 @@
-+From b93ea70b9c68325eecff1c00f2c6a900462f4834 Mon Sep 17 00:00:00 2001
++++ b/package/trinity/0001-build-omit-the-frame-pointer-for-the-x86-64-compat.patch
+@@ -0,0 +1,43 @@
++From dd70f9c718814b1390ac44d2ea9645229eb01fc3 Mon Sep 17 00:00:00 2001
 +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+Date: Fri, 25 Dec 2026 16:48:24 +0100
-+Subject: [PATCH] meson: use the appropriate loader for each library in both
-+ mode
++Date: Fri, 25 Dec 2026 16:49:35 +0100
++Subject: [PATCH] build: omit the frame pointer for the x86-64 compat syscall
++ wrapper
 +
-+With -Ddefault_library=both, the shared library also gets
-+loader-static.c. Linking it fails because _wpe_loader_interface
-+is provided by the backend only when linking statically.
++With CFLAGS=-O0, GCC reserves %rbp for the frame pointer and rejects
++the clobber in DO_32_SYSCALL:
 +
-+Build the archive with loader-static.c and the shared object with
-+loader.c. Keep the shared library as the dependency for subproject
-+users when both are built.
++  error: bp cannot be used in 'asm' here
 +
-+Fixes: 064bd78c534d ("Allow libwpe to be built statically")
-+Upstream: https://github.com/WebPlatformForEmbedded/libwpe/pull/140
++Allow GCC to use %rbp for the sixth argument when compiling
++syscall.o. Leave the other objects and architectures alone.
++
++[Giulio: use syscall.o as this version predates the split into
++dispatch/syscall-exec.c.]
++
++Fixes: 85e96c85f3ab ("support user CFLAGS in Makefiles")
++Upstream: https://github.com/kernelslacker/trinity/pull/66
 +Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 +---
-+ meson.build | 33 ++++++++++++++++++++++++---------
-+ 1 file changed, 24 insertions(+), 9 deletions(-)
++ Makefile | 5 +++++
++ 1 file changed, 5 insertions(+)
 +
-+diff --git a/meson.build b/meson.build
-+index 38a71a8..5d5ca58 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -86,7 +86,7 @@ if pkg_cflags.length() > 0
-+ 	add_project_arguments(pkg_cflags, language: ['c', 'cpp'])
-+ endif
++diff --git a/Makefile b/Makefile
++index 88520a9..507b517 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -109,6 +109,11 @@ trinity: test $(OBJS) $(HEADERS)
 + 
-+-libwpe = library('wpe-' + api_version,
-++wpe_sources = [
-+ 	'src/alloc.c',
-+ 	'src/gamepad.c',
-+ 	'src/input-xkb.c',
-+@@ -99,14 +99,29 @@ libwpe = library('wpe-' + api_version,
-+ 	'src/renderer-host.c',
-+ 	'src/version.c',
-+ 	'src/view-backend.c',
-+-	get_option('default_library') == 'shared' ? 'src/loader.c' : 'src/loader-static.c',
-+-	install: true,
-+-	dependencies: dependencies,
-+-	version: soversion,
-+-	soversion: soversion_major,
-+-	gnu_symbol_visibility: 'hidden',
-+-	include_directories: include_directories('include'),
-+-)
-++]
-++
-++wpe_kwargs = {
-++	'install': true,
-++	'dependencies': dependencies,
-++	'gnu_symbol_visibility': 'hidden',
-++	'include_directories': include_directories('include'),
-++}
-++
-++# Only the static library gets its loader interface from the linked backend.
-++if get_option('default_library') != 'shared'
-++	libwpe = static_library('wpe-' + api_version, wpe_sources, 'src/loader-static.c',
-++		kwargs: wpe_kwargs,
-++	)
++ df = $(DEPDIR)/$(*D)/$(*F)
++ 
+++# The x86-64 compat syscall wrapper needs %rbp for the sixth argument.
+++ifneq ($(filter x86_64%,$(MACHINE)),)
+++syscall.o: private CFLAGS += -fomit-frame-pointer
 ++endif
 ++
-++if get_option('default_library') != 'static'
-++	libwpe = shared_library('wpe-' + api_version, wpe_sources, 'src/loader.c',
-++		version: soversion,
-++		soversion: soversion_major,
-++		kwargs: wpe_kwargs,
-++	)
-++endif
-+ 
-+ subdir('include')
-+ import('pkgconfig').generate(
++ %.o : %.c | $(VERSION_H)
++ 	$(QUIET_CC)$(CC) $(CFLAGS) -o $@ -c $<
++ 	@mkdir -p $(DEPDIR)/$(*D)
 +-- 
 +2.47.3
 +
