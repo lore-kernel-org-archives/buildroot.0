@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F97606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 14:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0648D606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 14:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=dodVTT/r;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=CpwZI648
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=d4MBT7PP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nn7HXDl+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E9A6180C8B;
-	Sat, 26 Dec 2026 14:04:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ACBBB80DA8;
+	Sat, 26 Dec 2026 14:04:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OWwGOWpLkYJ0; Sat, 26 Dec 2026 14:04:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 277C180CC5
+ id d6uCejSHKHwn; Sat, 26 Dec 2026 14:04:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ED4EF80DCA
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798293858;
-	b=LuUCsp4te0fhD/E4VREtmBYLk6+8jWR6oXRGT58XVEsoT5JYWLV7Nei0MdRlqMffXhNQ
-	 difSl1JBbAVu0xFl0MN2oXg2d8LCZeL5j7tQw5NKPbGcnmbkoa50cZK8F5Lox3WLK5ElV
-	 oeNqXownJSA6svxTdGUWogN1DauIkEQ73oJfdGJA3z5LVcuzaJUF0b2odTORS2Bv4vvby
-	 k28rqRfehOiOBr++tDHOg/kD4ru7bjtVCzIXXUWOzQFXGFbQlt9tyfPob/PdTiqMIfQEC
-	 kvKaizhxbV1n18Chp7BK2l4YCsnQ3MvLDr9ibttQ66PvM67mPEG7HUxXWm8CW9ve1+w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798293860;
+	b=ZE+bIuL71kH9O9C5zpjVwYFa2Cxpx/xVS3j2RjjVJYM/j6L5jQB8G5BUtzOK1eqNZLgt
+	 3Jv6eOBp3nfTSLRpqYGPE0GkuWqthJbTwahr/5iXpcekzeMuOkqdIdFUVAVczHIclvY61
+	 vZa9ufuLYVcZseyl4iMGPY+l/irlhgk4+6ripqiytNq/qtdPGJX2N41iyKvGnsz7M6e0t
+	 9mB2u5JqsidVeVo9CXNQM65ga0maZ9oCV78qzf+KG7xyoQrF8O7HO6FB6rWOhiVR/7vMN
+	 L7+lkTufzKjN2FupHFJAcsuR9KGeuYHbqf8StSUFjJ+/pQeHKBycubE0v6H2L6WiZsg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798293858;
+	c=relaxed/relaxed; t=1798293860;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,81 +32,83 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=wfYQUL3soeozmxCy69hlWPlQ5hGsmry1Hh5JE9j/i3s=;
-	b=TQpBhrNt8bj0s786jxl4E8syENoNPCO4gU2l1Z09PQlAFQVHV1VAqRMUXFxrngyMSz5a
-	 fnHvShMnDLvshIAfNkzlOmm7Wi6EzB0fsnB0/zl93hjXWjRxcD/x53prWaial54bCi4e5
-	 ium6UfeHWVv7AIsJXSwWzyd/oFeusJSiKePC8DXgwvrgvAxmRSKOmG1JUMlOvECXVKKrR
-	 8R29uB37P7/bFvKCXpKzeDzu8ba3a72xe5a44ZkbWSNCCt3l7hXKIK2gEdCdOjLweaAF9
-	 RUjxzk/+D7llCHhwSRAbusqWLrKSebp8KmwOJW4HK1HrXH91YdrWsjBrzFDNA4I/Qjw==
+	bh=ayU63toBKQWM6R1/uTL6iPjq7OyDZUnvJycEZIUsf+A=;
+	b=EC88pZ0Tsd22diWz24cqPyUoaNn/SXA9KwHzaYxq2WXUGOTFrfHetqFLFDNj/EVop9fU
+	 qDv9lSLBPvbhLgfVE97nyu9alb3Z3bWreyi7dKlUTvYcHPUkn0sAznu0TA58GVfMDtqOG
+	 4QpcBRatPK2gfGwU4OHhwjnlwrk7PAm5GMZV2MrNIEmJOkE2+uM/sYh3OUZLhzu/hxHBO
+	 eHZaNrVcFTbdZBW9UnVvFoFTpTBa+D2DjwuQidXaGjfcM/UayGMjB/JefLxrb4s+Xcdj5
+	 3RhRXyJ+bhmEc9AA/K98umeUdtTTmxapwzODZ8Tnr0qzly2EFCjkHf9RKJssTrPOPYw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=nn7HXDl+;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798293858;
-	bh=wfYQUL3soeozmxCy69hlWPlQ5hGsmry1Hh5JE9j/i3s=;
+	s=default; t=1798293860;
+	bh=ayU63toBKQWM6R1/uTL6iPjq7OyDZUnvJycEZIUsf+A=;
 	h=From:To:Cc:In-Reply-To:References:Date:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=dodVTT/rFOW+QXM57WoVqHnTLSVKSYlHllcganHCL+ZC8ftFfqI7uZ9NtTTxJiy+h
-	 zdE3Kc5pCee1Xs6uIodFCVonHqjDnlfMc795FI5tasa8xCZyIdKrMRCMKTTVdQgMPx
-	 r04YijTCeXw45B/UaOH+2TEZCJnx4ceyRW3jJDkIAejjJGYFgEQCpkt8cXaRf0/SQN
-	 h9x0MyteIi+JBm1MIbx0x+1+u3os+I58qVOEyWAqXhtaf+2uDf7GFEtlaGRNlf9/Db
-	 o78uMfkyfQ7qu6x7ECtK5DkQlTFV5G+Vg+socbh4M1fCKWw7dGMVj38TOOPEOFjsSg
-	 zV4ZsOKLhvxpg==
+	b=d4MBT7PPUnbp1KgWl87vW2Wtvb/kh5F06nk69dfpo3CRrYPeObFi8MWmIctujy8wg
+	 VcGW5RlqGKNYGvn9W5NefpGfKaBDtEW8pUWxS0K9j7nhHhOIXsDZw4ON5f17nJRGwn
+	 0+CtQeG1ePqllvKVAZhizltT0UD3yzw6Br6NOWE8DDcJ0ePbACfUqaS2M+kPIx1TpO
+	 t5TkS+xfVhC/vDMsup9wKgOLw5TxT5SrOBAd4PWelNI902UjHuY3LswMo7YIGi0Flq
+	 TPZxN+BBvMr1JwYWX5+bV3x89FzhjgsbmOOGlZiE2oQvveh6z2Gs7Jk1rOP0ejaUjS
+	 S6/2abhEZrZbA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 277C180CC5;
-	Sat, 26 Dec 2026 14:04:18 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5F1531A6
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 14:04:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ED4EF80DCA;
+	Sat, 26 Dec 2026 14:04:19 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 631AAD3
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 14:04:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 5CE7D60606
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 14:04:12 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 54F6C80C4D
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 14:04:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lKwwYJ7Us4OC for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 14:04:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5C16060602
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PToKfwYjAM_h for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 14:04:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 7B33A80BDD
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=62.149.155.149
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.149;
  helo=smtpdh19-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=CpwZI648
+ header.s=a1 header.b=nn7HXDl+
 Received: from smtpdh19-2.aruba.it (smtpdh19-2.aruba.it [62.149.155.149])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5C16060602
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 14:04:09 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 7B33A80BDD
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 14:04:11 +0000 (UTC)
 Received: from beng-casa.benettiengineering.com ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id hSNSxFUJXbYILhSNTxh29E; Sat, 26 Dec 2026 15:04:07 +0100
+ id hSNSxFUJXbYILhSNVxh29q; Sat, 26 Dec 2026 15:04:09 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798293847; bh=fifV5dE40Y5f7V93tY5nsH1uTghUVNPxmw/DKobJSME=;
+ t=1798293849; bh=R87zn3CbtL0k7aPTN4OeAwqnv9NKKBqcQiv0JKrDAxM=;
  h=From:To:Subject:Date:Content-Type:MIME-Version;
- b=CpwZI648/keGYc/5yJ5JFo0loAOmtkMUWvDZTBquExUdTz0hBr5rR+SuHgQ1SNYPV
- i2nmC4BdBCLDg3Dps91AJU8K283KJFjtLXMGKgbreLxn2ZQzFbhjCgGTvtLbxQMmx8
- yGNw78/5WuAhbXwsGI0399JJ8W3iccoG1Z7KcPwZfmalg4aW1oeyCNnJ0VuDMTtZW2
- L18BnK78WwG8iPX4vT+nI3hKZ7ivn2fChPZOmCVXUCqvgtx1adps+XoPYkQPgMIg7z
- DWgXvuqA7Ert4fayFZLV/czeIm0492c1pE+gQKE811M1coH+6+Cf9ekQHpmHK3JVOU
- XdFBh9AsscO8Q==
+ b=nn7HXDl+wspYwhOKokWghwyOTxyhDptlhSbZ84egl4llCoRk1V4TdfP+JleU58aOT
+ b/SKedcSneIV5D+nA8PvGcRnIpdg+MqwjA1c757r2fvoJFvF1VJtKzItqwD3X0+PEj
+ HPxe5fDxQ9xdG9lU4imvCdb6FtuRdrlvDEulg/WHCvgGt5tR5HGwEXVReI5PZ7bGJe
+ YHSfdNYmvnapMXXEB22IhlEpp3hRgLnwsa1TWigA+JxYQCk98ymoSVAIpbgW5jXRxg
+ YPkPUYzoUvVmzgXY79SOMUnZb4cGLLXokGZHL8L/flToF+p1V3GQ+TlGpdDzTJYypU
+ mD3upZVGQqV+g==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Michael Nosthoff <buildroot@heine.tech>
+To: Yegor Yefremov <yegorslists@googlemail.com>
 Cc: buildroot@buildroot.org
-In-Reply-To: <20261106135416.1844554-2-buildroot@heine.tech>
-References: <20261106135416.1844554-2-buildroot@heine.tech>
-Message-ID: <179829384729.2885404.13867519957466062958@benettiengineering.com>
-Date: Sat, 26 Dec 2026 15:04:07 +0100
+In-Reply-To: <20261106152052.3856860-2-yegorslists@googlemail.com>
+References: <20261106152052.3856860-1-yegorslists@googlemail.com>
+ <20261106152052.3856860-2-yegorslists@googlemail.com>
+Message-ID: <179829384946.2885404.14974292834721276421@benettiengineering.com>
+Date: Sat, 26 Dec 2026 15:04:09 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfMdvWvCtnNZ91Xtz5AO6/CeiKDTUm/zquVSThGnOU2T11j0dUa0gCTuOmDYdSIaVC1Qq+zN4dVf5RvwNDyMtpA/y2qN8NTkodl1Tnl7SYpchs3Azum/g
- d6BSUZekmqShd3y6Rtm/cEs9rdDECn88bUaSwOwzYvA2XCED7irbhMyuBvGZ+SgfZFANen0/Jed6xUOC9d+Dyfg68u7LHwMvy4SgSCK+XrgKcBXeM5zFtqiN
- C1l3wU30GWTmUtOfwAgX/j7VSbQ5Fdb0pcAHAChwg8c=
-Subject: Re: [Buildroot] [PATCH] package/harfbuzz: fix race during
- compilation
+X-CMAE-Envelope: MS4xfP2Rx5QS7u8fk/8jS7PDWYbXRGYn3kQ0bp2ANyUrnxT8B+blm++3/g4ZTiLYBkfj0NIKe+PU7TDvS3v/q74qsMMDOUZh1vKZgUt+7IhS9kgs7/YXHsT+
+ Fn9UNINKJHG/zdu8uVaarPtIX72JQS5vAhlERVlhyaXwJn5GPZkCSpcJ1u8s4+tlNZfcvFUbHtzkSwwUe58auzfSyWeAcPdg4IZNn3RKbtx3fJn8vnwuwIMZ
+ X9mgwXQOpnLv/GCrsJwZcBwF4JeG4Av7rVS9bikZnSI=
+Subject: Re: [Buildroot] [PATCH 2/2] package/xz: work around GCC bug 127142
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,22 +123,22 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michael,
+Hi Yegor,
 
-> ++hb_gpu_shader_headers = []
+> +XZ_CONF_ENV += CFLAGS="$(TARGET_CFLAGS) -O0"
 
-Master already has this dependency in HarfBuzz 15.2.0. In
-src/meson.build the custom targets go into hb_gpu_shader_headers
-and the GPU library takes that list as an input.
+On HPPA with 1/2 applied, I get -O2 -g0 -D_FORTIFY_SOURCE=1 -O0
+in XZ_CONF_ENV with GCC 16.2. GCC 15.3 keeps the original flags.
 
-I ran make harfbuzz-patch on both trees. It passes on master and
-rejects both hunks of 0002 as already applied with this patch.
-I think we can mark this one superseded.
+This also turns off optimization for liblzma, although the ICE
+is in the xz command's coder.c. Does -O1 still trigger the ICE with
+the same non-PIE configuration? If it works, it would also keep
+glibc's fortified checks active. I only checked the expanded flags.
 
 Best regards
 Giulio
