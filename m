@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD9B606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 22:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1780B606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 22:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=feH5J3Ih
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mWihTvUV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5024980A8C;
-	Sat, 26 Dec 2026 22:49:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E13706067A;
+	Sat, 26 Dec 2026 22:50:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nIpTeItcQBfi; Sat, 26 Dec 2026 22:49:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org E16CF808C9
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798325375;
-	b=dCus0I9imCDeoo3ce8JCAJFTAgkGP9YBjplFucd+L0iyjPPQZkpMbJXEvaKAWB9ZsUEw
-	 zGt7r/CvSqdw31HKvnJP8ntsdrsFb9KOAkQzVm5bjGIAgz5CJZEEH6k8rgjRLsTFigH3p
-	 ARtJfyt4afZ4k0D/575Y7rfeTLh89049LRfDEYWtx4lbtEdQcvu5ssCMnBzM7l4T332/R
-	 iOkqPZf4GVdp0SA/llEYGW4MG7WhCgwXwllw4BAyt9rVcmQxpqPw+H14PfYl6D5AsNYlF
-	 MMvETQs/scDqEqr5e3r6LsqkRW0aqW4AcrE3acKdqaD/6jWfomvs2HA60UVVnJzNK4w==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OhivGN2qcKDR; Sat, 26 Dec 2026 22:50:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 922E7605FF
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798325413;
+	b=H/ulPK2deCKBPn1si9EYD90xBEzg2s3JlB/XpbY1xPSYI8YpQBoKjAlyv5au9bwUinkA
+	 DGXZZfx3CLeklQhVtHO7vgWRvj/1EYYXIVar6ERDnzGxCx8wa78RIYyY0H465MDvLOb8v
+	 PdLZs6hzlMzIqX7sFrzyVMyWsn3GiHWTgupId4JYRLH93PKFMHyIXa/xzCuM+cPsrAAuN
+	 n95MDO5xRKwgPBd8Wam+Yaw1SPAQokyIeCuKVKCgUviUTAQks7lznA2aG6EDGkA7SSgEx
+	 NIcESpGemXHYVu7Tx7KLZKEnH3aaOhkZVMRtp5OebfClMAX3YPp3c/kI7pACyek/7Lw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798325375;
+	c=relaxed/relaxed; t=1798325413;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,69 +31,68 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=vYUI7z2jzXHLpgXTE5D4O1O/iqaeQYZticvimqczPWE=;
-	b=FLRxaq83kuRxMqn5hZN163m40UvAbMqnZ0aLrcCJwIQBjWkP6FAM0TnJm9wVS4KelILk
-	 Evz204/KwapuSXpQesC3ecHTTmi94+SzgX1sXkghbMJeKYwmPbqFCPr1HsgsAnAy4dlgp
-	 LSAh1BZRhXKjfrnB2qSnwAv2swBnM6XmpzfDaNTCgyHSDLtGoNrslvZDmdGx/sMegd1bN
-	 F1me8QSaMtju3CFF7hHGOoH0pYvACAwVfGQmeEZiPJjN20KqAAi3hj/vdXdTnVGViyH2e
-	 ZBZNp6ymQ3/Z0hF3O+Wo4n8RCU84pgYdj/IvDpsFcTPsjmxwTvVHZbbwELFzXBKIXJA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=gWVNiC0olNQiey95CtsgROYHQjPxK++Qg4oihHoC4uY=;
+	b=Ip/XoVQElOZ9tM7g5zPKgWts9HjN69hetCunFEzhFsPD6kIO4spUSeh9FoDFf5HkhNda
+	 BPe8BE3/E+38/PrlRsocJa15S5ryCOO5I8AdoOYLUmVHfr/pwAVBe4pdBf/rfXPaaeoFx
+	 eR6lRs08F9HIVvLfLzKU15qiX9u+3h72UfEHL41zgqXxJjXZn+yGULLEjBEWku9z2BnNN
+	 4YYGQsPTrWhzyAgry9KHcJxdgUvYR3sJVdrWKTkF/k2yxXxHtRcUrfRWhmVFPEL6T3+j6
+	 0vFOigM7uedonGe0SpKZ8BhmD8GgODoGYA3HP7l82hb2V0wz/LO3aMjDTpLDFe9XOTA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798325375;
-	bh=vYUI7z2jzXHLpgXTE5D4O1O/iqaeQYZticvimqczPWE=;
+	s=default; t=1798325413;
+	bh=gWVNiC0olNQiey95CtsgROYHQjPxK++Qg4oihHoC4uY=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=feH5J3IhP8+OIuUhl8cjTmCM08/Kkoa/fCjwJBgKB4jADDBwHLcf8YKIFIdCjKJ4W
-	 GwQYq874TxFboKUvks9xt+1Z5fDduRdf0N9pL6EBuyHWl0a8UrrUcykwsgwiQFwS5t
-	 AAuqJHxNAAyDvbFyRMlCrFaz+GG2aMROJPlEuyvifx2qEP10Dr0OoqOCJvh97U1tX2
-	 TpSdtT1VqOzjWB/Jcm2ulQauJbrOnI5qGHNa4Yy8Y2bFdzpz8T/RVG1ZKDcRcfPmU8
-	 Iktxp/Q/baV8M27z8cmsf63CO+bUCKu+ZV05287jliM4VT+L2rSP81/rB9KitwXtBh
-	 f/tNzjD9AXRgQ==
+	b=mWihTvUVI6zFt+ZL4Lw2nSnInPztfdC5Fd5yMnoWzST5UcUvRKU+AB4XX/COlFq5P
+	 1VpFXH5xvhNoY3Z/DbEqPxWQbgEsFxrgkc3we8xg2qcPg/qTBtMxgo9z/2X0t1Nmxa
+	 MU7K8xRilMS3nyIrJoidEUT+GSztNGlZj+m8SclwHcTEHE+so854iF/uJnwZ7jz46j
+	 +kGIqok7ZRdMEspB6rH/knzpAh+9XhWvIq9Hh3gQj3/vb+U0QrTL3hWDUi9H/iEW/s
+	 c4HHCNPgLTazTiAo5OPPRm94BidQSHu9+MXW9SLhK/X2to5G6ESV8wABkD3O4zADt4
+	 sNyRMV8K+93pw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E16CF808C9;
-	Sat, 26 Dec 2026 22:49:34 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0742643
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:49:33 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 922E7605FF;
+	Sat, 26 Dec 2026 22:50:13 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 72A2743
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:50:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id E1D2740087
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:49:32 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 641F940540
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:50:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ehQon1Spygzg for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 22:49:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org CE2F340068
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OBNOlMNyB-JC for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 22:50:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org DE86340547
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp2.osuosl.org (Postfix) with ESMTPS id CE2F340068
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:49:31 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id DE86340547
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:50:10 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 000AE1A1C3F
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:49:29 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 1AF02C072AF
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:50:07 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id B2DC8608A6;
- Sat, 26 Dec 2026 22:49:29 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 2E3A8608A6;
+ Sat, 26 Dec 2026 22:50:08 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 86AC911550051; Sat, 26 Dec 2026 23:49:28 +0100 (CET)
-Date: Sat, 26 Dec 2026 23:49:28 +0100
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
- Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: buildroot@buildroot.org
-Message-ID: <azBD-mkdjke3Quvq@windsurf>
-References: <20250818140518.964728-1-angelo.compagnucci@gmail.com>
+ with ESMTPSA id 1F46711550051; Sat, 26 Dec 2026 23:50:06 +0100 (CET)
+Date: Sat, 26 Dec 2026 23:50:05 +0100
+To: Yegor Yefremov <yegorslists@googlemail.com>
+Cc: buildroot@buildroot.org, Robert Rose <robertroyrose@gmail.com>
+Message-ID: <azBEmddA8Qg0ERND@windsurf>
+References: <20261111105616.1040501-1-yegorslists@googlemail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20250818140518.964728-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261111105616.1040501-1-yegorslists@googlemail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/mono: remove mono and related
- packages
+Subject: Re: [Buildroot] [PATCH] package/grpc: install utf8_range_lib for
+ host-grpc
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -115,38 +114,45 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Angelo, Hello Giulio,
-
-On Mon, Aug 18, 2025 at 04:05:18PM +0200, Angelo Compagnucci wrote:
-> Microsoft maintains a modern fork of Mono runtime in the dotnet/runtime repo and
-> has been progressively moving workloads to that fork. That work is now complete,
-> and we recommend that active Mono users and maintainers of Mono-based app
-> frameworks migrate to .NET which includes work from this fork.
+On Wed, Nov 11, 2026 at 11:56:16AM +0100, Yegor Yefremov via buildroot wrote:
+> On build hosts whose linker does not default to --as-needed (e.g. Arch
+> Linux), packages using the host grpc_cpp_plugin fail to build:
 > 
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+>   PROTOC   collectd.grpc.pb.cc
+>   .../host/bin/grpc_cpp_plugin: error while loading shared libraries: libutf8_range_lib.so.56: cannot open shared object file: No such file or directory
+>   --grpc_out: protoc-gen-grpc: Plugin failed with status code 127.
+> 
+> Since grpc 1.76.0, grpc_plugin_support links with grpc's bundled
+> utf8_range_lib. Our patch adding the gRPC_BUILD_PLUGIN_SUPPORT_ONLY
+> option, used for host-grpc, was updated accordingly to build
+> utf8_range_lib, but kept its installation disabled in this mode, while
+> grpc_plugin_support and grpc_cpp_plugin are installed. As host-grpc is
+> built as shared libraries, the installed libgrpc_plugin_support.so then
+> depends on a library missing from $(HOST_DIR)/lib. With --as-needed,
+> the dependency is dropped as the symbols are also provided by
+> protobuf's libutf8_range, which hides the issue on most distributions.
+> 
+> Update the patch to also install utf8_range_lib in plugin support only
+> mode, like grpc_plugin_support.
+> 
+> This issue has been present since commit 656fc0f78e ("package/grpc:
+> bump to version 1.76.0"), which made the patch build utf8_range_lib
+> without installing it. It therefore affects 2026.02 and later,
+> including the 2026.02.x LTS branch.
+> 
+> Fixes:
+> https://autobuild.buildroot.org/results/0b105f951e923ac1c8292a1655f6b87e73cb19de
+> https://autobuild.buildroot.org/results/cdb4dba11d1cb2854184da3ebe2f5d82a4745e56
+> 
+> Fixes: 656fc0f78e9f225136a0161998b328902ca514d2 ("package/grpc: bump to version 1.76.0")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 
-I'm a bit confused now with what to do with Mono.
+Applied to master, thanks!
 
-- In August 2025, Angelo you proposed to remove mono:
-  https://patchwork.buildroot.org/project/buildroot/patch/20250818140518.964728-1-angelo.compagnucci@gmail.com/
+Best regards,
 
-- In October 2026, you proposed to bump mono:
-  https://patchwork.buildroot.org/project/buildroot/patch/20261030120402.3171912-1-angelo.compagnucci@gmail.com/
-
-- And even to add another Mono "library":
-  https://patchwork.buildroot.org/project/buildroot/patch/20261030120402.3171912-2-angelo.compagnucci@gmail.com/
-
-- And then Giulio proposes a patch to be able to selectively decide
-  what to install:
-  https://patchwork.buildroot.org/project/buildroot/patch/20261216153235.3468475-1-giulio.benetti@benettiengineering.com/
-
-And in parallel Giulio is working on the official .NET integration.
-
-So, in the end, should we keep Mono or not?
-
-Thanks!
-
-Thomas
+Thomas Petazzoni
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
