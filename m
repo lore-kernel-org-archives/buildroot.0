@@ -1,139 +1,145 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534FC606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 17:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138D7606A31F
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 17:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Ljgp4UWE;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=swBqRJcX
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=G9NGiXd/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moh8mdqB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1A5B940302;
+	by smtp3.osuosl.org (Postfix) with ESMTP id E49C5605D0;
 	Sat, 26 Dec 2026 17:48:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ARPJ3yWuT2Ja; Sat, 26 Dec 2026 17:48:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1F561405FB
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798307286;
-	b=Ct5VuEttgG0SzorXXEEPF4DdM/+PP/6g7F2kjZcc5e0n6X307tayJaxJwHgChJlwmaNV
-	 Kog9UcpUie+GBUeFjKZsnwqjU4ShhlETfd8Oa11M6ZVkHbiEx/E6PM5QsDZpbXfjwq3oU
-	 43HAum69ffdVd29hfb9ehKfEo2/yQcoMopvk62YWDDjovFuUkEiJ0N/QzZDQpOsawG1qG
-	 1aq7iDWY5TR/ABKmclSdA8A+tUIyN8/qB0q+XxGLnIgYK1PK7uTgca/i29jfjVnD/g3vZ
-	 RZ/lCOOpNqkRGMY8IE8pMr5vKoLUZydrVqx6Heuy4ZK8kLAq2EqFgPXaAYSIpOLRzIw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Yz5BwCLjGW4C; Sat, 26 Dec 2026 17:48:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 6B749605F3
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798307287;
+	b=eunHTm5e5k9h8xVXKQKWz0FGPizlGe7SaJ+KqnvkH+X5WDhSfTgGIXUJ6nJvqSpE4NxC
+	 siuXCmCBgzSCwhOskDY9CN4ypGZWPxhmrNqf6/ul3If3tLa7wi8GwA4TAnKYkJ4CEoVi1
+	 dQAWQmkPS+3wTUOMAA0pQnZiVLubGed/DOEf7zt7qNr+qatqrX/xt2P70P1v/LuUdFKg0
+	 p1lgvf+/bKLLmODiZmgYVEBaMTk30oKcUaKlgve85LAy3hsh5folRUvBuIS7CGHu1Uf65
+	 pz1aE4RRuTJ1KmldajRITJwTabT+QRoHKWJf3t/ZP65g1QnpcMg0Kl4SHIUrbDnfgKA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798307286;
+	c=relaxed/relaxed; t=1798307287;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=e2hcZm4O9+9IxlqYpE+dZmTXdUe1yzYiJxGMkCwg/x4=;
-	b=mdHiuFb6kuMBUpGTXW3gBGMmRPOnLn6DEP8X1IARzuXMCHpytdD8ekAT7zcpXBn89wvd
-	 KACquUaBuQggfjzZNhoCRW684pHELHHcB1wz3eSNywIRhQkKOHwXIuQHuNul+Alpa8Xdj
-	 C6oTjBJas8IlPSN/dR4zrhFAD2r+q/RnOlk8uxjlwExOTxecVsqetWMv2X6QeuM+y+DX3
-	 pJTCTLnXcmxRam57eMUxzrU//o/FVlwsemHtS8GwI/eTPl6MSoCGkj+JXFbgz/qhxaIOo
-	 aYoy/lH/6AVGU0T9leUjlWqoMkdLGpleuoDgTpnAjiUHzf6seUgkBuB8fqKRga7cdCA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=QY6/H5YdA4lyuSxfDLnzWCfaYeXiNX+z0WHOZFQK8vI=;
+	b=UCfRO3tmx65nHTLezfup1LnYZUrepNYwncyxy6eGuBgkr9/tQq2Rv3yjV7m4rnl20EFT
+	 mLYdEVS056wb8pHh6goLHQ/M9i5an7HOYpTCDnSIrFRII5ITMLZKt/2py6sXk3Ej7QKxP
+	 qkJjOO/cCkyt+P2LR9kJGFLR9MpTwAyFn25O3wyjiZy0AIokMD/CJiM8PHuUSH4dgIKvh
+	 nYAVEX5GpE7HUHD7459aaxyIJ8JL5XX6lZHqfB6gKqscbv9Dd+1CgFYRp+OcyvbE+mB+q
+	 6bK86DyTEoRtNFjRVWMSeW+4Vz8eQSEV1Z48SKFQBUhtm/RF+fAz+TfZwxLOzWv+7Pg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798307286;
-	bh=e2hcZm4O9+9IxlqYpE+dZmTXdUe1yzYiJxGMkCwg/x4=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:From;
-	b=Ljgp4UWEGq+xsbb5EBA9mFVGxj3I5lP3oCN8nKdH0hZQY5ZL9QaqL4r974S+IJh+E
-	 t8x/jzdLvHJ9qT5AcuWgpUnekAQB9y+9fEsw4CX5gibg1bEKZIcN67PM6Sf+YK2ZOt
-	 77S6NYgi1pR40p3rUt1M/2tLNEtMnXJdRMU7PR0GQ84Fh9AhEwuKtqLvgFCT8KMO+y
-	 rJ6YJnYsYB9bvmZ73F/hYKG0SlTG/ITIQRhOTAc5rXolG/1xgq5r+d0mVmk+5b3e3Y
-	 M5W5oOUKbWBPhz9VYIR8PUDTQMtugWSzF7qEKapbn+YIjFu+jRNYAhoB5IJ0apsxkg
-	 591H4LHh+ck2Q==
+	s=default; t=1798307287;
+	bh=QY6/H5YdA4lyuSxfDLnzWCfaYeXiNX+z0WHOZFQK8vI=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Cc:From;
+	b=G9NGiXd/0wNm9fhNafa2FMAImAsZrNz9IUQpzCoS6tDhO69oyXAK84PK7jzHwZZjd
+	 ggI2MlS+fm/+InP3QGk+ZZqbdYs3zC0EbWGfqzGQe8pIWGYMM4gJWEbRD9Zm+V4d3Q
+	 HFJXt0SwKQmEYDDEy1pkom2JmgM3EKkGbrX/arBskik2K2xvLrX5o46ILq7fyEUrQJ
+	 3pS+mSqFY/gN1pjb6Nf8hbqGngDtaL7DnJLncEbHuC1PEiQHOKe/RxrnA4XlQc/e2G
+	 Ymak0tVGxuOisTq8uo38uKwDp5uxgCRnhjW2WgapXbel/wPA9DkU3Iozxq0F6glvlH
+	 mOtAd9MNdSOSQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1F561405FB;
-	Sat, 26 Dec 2026 17:48:06 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id E83C32A8
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 17:48:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6B749605F3;
+	Sat, 26 Dec 2026 17:48:07 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 85B4922B
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 17:48:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E546B605F3
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 17:48:03 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6B50D405FB
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 17:48:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ilp4j0tuvjZH for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 17:48:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 8D98D605D0
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AlrtmK5MgL-b for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 17:48:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org EE09F405F6
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip="2a00:1450:4864:20::432"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=swBqRJcX
+ header.a=rsa-sha256 header.s=20260707 header.b=moh8mdqB
 Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
  [IPv6:2a00:1450:4864:20::432])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8D98D605D0
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 17:47:59 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id EE09F405F6
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 17:48:00 +0000 (UTC)
 Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4f13ac1b5e1so2751157f8f.2
+ ffacd0b85a97d-4f1579078b9so1027735f8f.1
  for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:47:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798307277; x=1798912077; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=+bzFlC+8IVDPC58M+RhTXqQ2+8nUH9b5BE7NzxamRdk=;
- b=swBqRJcXaMEdDFzH9C/l0aRw4p0a5zXnKD2TCF4IVnHws2QatOTu+y55NF0LkWEOWK
- pDVxflZhBmooFBUqxVJxDejyW7mdEk6ZDYfOM8zmG8XiD7XPdHjydzWzdbNCa8pI/wsv
- jxoT8ew5r+3ulMHM3Y5soHdmmV6KrRfXTkR6VUxyL3MyYyeHIfb7LpBTL9dbZ3ocAFaP
- /jZdAtLkNIB16q71i6aMxPoicivYy7kP4p3ARbeiupwnrQAcU/IJ2cQbpFv4ej36NrSB
- 064kszeHDHK8ci5VgD1Pfya00CDALYB6zViT3wyPx50n1fhhXLlhEc0CW/vKYMZ6de6w
- DjFg==
+ d=gmail.com; s=20260707; t=1798307278; x=1798912078; darn=buildroot.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=zsR4ecdiQmYO31YE1U9xmKsp+D7nUXSti8vbUewJYlM=;
+ b=moh8mdqBjtLsq6+8IIKu+DK8MbR3xBYgLoaOWlL40jcuxmce+NWInEFGzlY1OkSRx6
+ QFD/DM3DGPeqBKy7vk8wvl3IsQ4wA9XwOmq2M2BH9XFFJMO0oT7ZZh+lCAF72bX6wnPA
+ LTwSRQM29oILelTHkTX65XNfePBZXiuDrf2nnC98zPiQQ+KaBFjNm+P8+tYvS9SCVZ9g
+ n7f4hVOPKLh82sqSLTOLG3IqGRAi2L+2eWGbJEiCvSe6hiMP92NSBuWTtGV6bFg+Q4tR
+ fusjH/ENH9KdF2L4z5v+UWtPaJ+tqhcPtCxkM5M/kXCDth/6n7ZbC52HCwL/D6G1B6+7
+ ZY4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798307277; x=1798912077;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=+bzFlC+8IVDPC58M+RhTXqQ2+8nUH9b5BE7NzxamRdk=;
- b=rIjs1nBUBMz4YpqQUOMTQjWWs2uwsH7yvVymjzsd3CuTpYgRaLG1Ykwm0UcYAZMvY+
- ey6Wu8BOVX7odIiyGak+KhcLUEQEmD6bxSxxk+1waOS5SDo2II/AfwRxOtqpg7e9LCDc
- e+uwTbF3SJE8G3e4FXZBEVHP2ZwrWZGy+YbqXWhkmZ4vDyrzF2z0t0WFjdOAFq6GBnr8
- ShSNtV/6tWeE6DYNjlYzpP3FodPJ1BThJzH3ExmmnEVDPKPCOXWCWgtTSJRdUbLlGgSU
- DUfbheCNGk/caKGpojmHMLTaLOQ+fqTVtwVAuiLkjZ9Xz/yPYqiCh+VuGoB480NeZi+u
- ywiw==
-X-Gm-Message-State: AB4q+uHRWPgKKPyrWjZpk0Fj7/VYbqmS1ms/qiCBR/cO8M7XcROEzshF
- BsXU2gjvJXInQ0Br9YsF1eJuOhJry13WcdBfqeMtK0thomAohgVArFWMn7D/hLsS
-X-Gm-Gg: AZFdTZflb6S3n8Av32pW9JB5z1iVfdf+Q9LLNnRlJaeDKGjuiElXNfiY2pdpYxmGw4D
- XUXR/Emc0TCOxRG+hD1lEj60CcVUBduuQKNJOVF2IpOGVDq+JZJI/1g254BsiE7/Nzby4975Sc7
- fx5BXcvFu+yLL4R5YibCPI/uXbFc4a7l1HTZjB2T015d1J16h8/8DsRTUe8qOjkHkP/emmfiDZc
- d+MupMfA+bShv71Pp/ERZ1X2QWSPUOkShrsBGA8ygCNRR1PR9fX2bk3N5sidDECh+q8q6LBdTp8
- m9G1wLAn57TdFbxtMbMvo+LbLdjew3AkBoqMw47mihY4QA/9HktdVRzjuY1xdYSKHFJkOoqB962
- muLx4Nhbers7rYoxfkDxNCC9mA4zpru98mE4mgvbHyX0oXlsBJj4cUmLwXFeAOkIAOD1S29cG7k
- TwUT90o+6w48fmwp9JsVCjpKGKnunoz/s2Z4OsWF6zDHlFAOI89/EtB1EkL0A7Roq2Gaogowf9d
- 594Wvjf2JQ4KLFidQzF18X/ol11eyjvw6xiaZ4bG1IkZIoBcq0X/jWpdE2J+CXILWi1nU7VGIbm
- MGZYCVwqOd52E0RFUT+vZe35YZhMZTJivzGXjU32GXFzC7+pUJJtGBwO5ZM8S9Ds81Ci1ppJ
-X-Received: by 2002:a5d:5d87:0:b0:48e:3ebc:d242 with SMTP id
- ffacd0b85a97d-4f00dc04243mr26579118f8f.37.1798307276878; 
- Sat, 26 Dec 2026 09:47:56 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798307278; x=1798912078;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=zsR4ecdiQmYO31YE1U9xmKsp+D7nUXSti8vbUewJYlM=;
+ b=P9TLQdSgsapUMBAxJ079x0vhKeka9XgodFoJLp8A1nyNtS+6ehGfNHeCCVRKkOb91A
+ HusWXiKCo2UmKvovUEHl4EljVnZ388pePQPhhBwO9p9W8xJvampwyvHo1bUFDAdGvUcM
+ YlbZAvx69iLNXnFSwRhIU5MvS1U9rqcPftka/Eyhz5DwwxvxRp4QE8E5WaKYDaUyAlBp
+ xpr60WGhrh8aloF1miThjHTZVqhMErkUVoW9Jgl+BKAjna1mVRGvmgSefptQtkood8R2
+ QHIPqlVT6JvQwmy5tDUAz2bnief4H6ku/ydbumMHFu913Y4lfJBOkJciWWZ9XMiFvPMz
+ xr5g==
+X-Gm-Message-State: AB4q+uGdcBAltVIbwo1kz+7SYeN//VUSLOR2KpgEiKTUXdqGpbkE5hl3
+ YmjTDgirx1hwROTJnRSY09sNZYiOZmnk0UOqVH/eNQfJzilf0gzZSDmzK7RZB3ux
+X-Gm-Gg: AZFdTZdOzPKJ7KTW9htLCsoqqF4ZpjFHNFqkdoVUZkWqdysFYx3Jl0SKepz+x7S8Hef
+ k8vfAPMCg1M1kYPqa0u7z9J/BgZ8LQ8PNIS0+18aaEMHUYPCA9SQ7bxWXnLEMhW1lyuIDm6J3GX
+ gxasWp0tQ/9wfpocgalXghCJYGq0vmCBoZceJrC62R0jNQ1JG7yZilGnP2H8psoY7XZOhUYkSs8
+ 710lEGrjja7K51156+uWl847b5YvT2FetWToinsCMwX6zJftPIRX0N7Ujg5qj/3RwzCjFhB7L+K
+ 27TKVbmGqlPcYto4UQlhjgwTYAiqAD9N0y/BYqN5e44RIGrSLzcQgVaQl9LK0vBqt7AB7ktwtRo
+ +9AVBfXqhKMjLOL27r7P9olxs4LA2OjjAx1xkLsMCx2m8ioCMrq7A7Ba9Rops5/1ja3rt52opU8
+ vG5kLOEk4O7dHjk7juWmyE/WJsi3R48ZCsrCggVSRQDiFikCTvKF7jkxov5NdrowtkOtGPjzi7V
+ M24mcGlxhKINeCjDPdM2pg8Z56KRFnukZ8MwwEJIPmAUtEK7E6bPixzNJ7pKqN5e9ASzEzV6FvR
+ nLwvkLvy0Smq7bk0wJRfsdCFnE1ebJYLwKfQBDLH4aWhfd6WzU5KflpivyTK3LxaVi7gjjfX
+X-Received: by 2002:a05:6000:260e:b0:4f1:3775:15d6 with SMTP id
+ ffacd0b85a97d-4f13775189cmr24529792f8f.10.1798307277930; 
+ Sat, 26 Dec 2026 09:47:57 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f1379f6f89sm26564839f8f.52.2026.12.26.09.47.54
+ ffacd0b85a97d-4f1379f6f89sm26564839f8f.52.2026.12.26.09.47.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 09:47:55 -0800 (PST)
+ Sat, 26 Dec 2026 09:47:57 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Sat, 26 Dec 2026 18:47:46 +0100
-Message-ID: <20261226174753.581875-1-angelo.compagnucci@gmail.com>
+Date: Sat, 26 Dec 2026 18:47:47 +0100
+Message-ID: <20261226174753.581875-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226174753.581875-1-angelo.compagnucci@gmail.com>
+References: <20261226174753.581875-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 0/7] Board pages and a Markdown manual
+Subject: [Buildroot] [PATCH 1/7] utils/docs-to-markdown: new script
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -145,772 +151,674 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
 Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series does the "board documentation" item of the Buildroot ideas
-list on elinux.org. It follows the RFC of December 13 [1], with the
-conversion in a few big patches, as Thomas asked.
-
-What it does:
-- Convert the board readmes and the manual to Markdown, with a script
-  that stays in the tree.
-- Build the manual with Sphinx and the Read the Docs theme: one page per
-  chapter, with a sidebar and a search box.
-- Add a "Boards" section to the HTML manual, with a page per board
-  readme and the defconfigs that use it.
-
-A preview is here:
-https://buildroot-temp.readthedocs.io/en/latest/
-
-The patches:
-- 1 to 3: the script and the board readmes. They do not need the rest,
-  and can be applied first.
-- 4: the manual, script output only. The manual cannot be built in this
-  commit.
-- 5 to 7: the Sphinx build, the board pages, and the documentation.
-
-Patches 2, 3 and 4 are big. They can be made again on a newer master
-with the commands in their commit messages.
-
-How it was checked:
-- The 231 board readmes have the same words before and after. Only the
-  markup changes.
-- start-qemu.sh runs the same command for the 48 qemu defconfigs.
-- The HTML, text and ePub manuals build with no warning. The PDF was
-  built with pdflatex, not with latexmk, which "make manual-pdf" uses.
-
-Still to do:
-- The project has to be created on readthedocs.org, from the GitLab
-  repository. Its GitLab webhook then builds the manual on each push. No
-  CI job is needed.
-- The links to the manual on the website change after that. "make
-  manual-html" now gives a directory instead of a single manual.html.
-
-[1] https://lists.buildroot.org/pipermail/buildroot/2026-December/818540.html
-
-Angelo Compagnucci (7):
-  utils/docs-to-markdown: new script
-  board/qemu: convert readme.txt files to Markdown
-  board: convert readme.txt files to Markdown
-  docs/manual: convert to Markdown
-  docs/manual: build with Sphinx
-  docs/manual: add the board pages
-  docs/manual: document board readmes
-
- .gitignore                                    |   3 +
- .readthedocs.yaml                             |  21 +
- DEVELOPERS                                    |   7 +-
- Makefile                                      |   4 +-
- board/aarch64-efi/{readme.txt => readme.md}   |  52 +-
- .../acqua-a5/{readme.txt => readme.md}        |  27 +-
- .../arietta-g25/{readme.txt => readme.md}     |  27 +-
- .../altera/agilex5/{readme.txt => readme.md}  |  55 +-
- board/amarula/vyasa/{readme.txt => readme.md} |  31 +-
- board/andes/ae350/{readme.txt => readme.md}   | 138 +--
- .../{readme.txt => readme.md}                 |  85 +-
- .../ppc-ucp1020/{readme.txt => readme.md}     |  89 +-
- .../foundation-v8/{readme.txt => readme.md}   |  42 +-
- board/arm/fvp-ebbr/{readme.txt => readme.md}  |  98 +-
- board/armadeus/{readme.txt => readme.md}      |  69 +-
- .../arrow/avenger96/{readme.txt => readme.md} |  40 +-
- .../ast2500-evb/{readme.txt => readme.md}     |  90 +-
- .../ast2600-evb/{readme.txt => readme.md}     |  90 +-
- board/asus/tinker-s/{readme.txt => readme.md} |  39 +-
- board/asus/tinker/{readme.txt => readme.md}   |  39 +-
- board/atmel/{readme.txt => readme.md}         | 199 ++--
- .../rzboard_v2l/{readme.txt => readme.md}     |  51 +-
- .../{readme.txt => readme.md}                 |  25 +-
- .../{readme.txt => readme.md}                 |  25 +-
- .../{readme.txt => readme.md}                 |  25 +-
- .../beaglebone/{readme.txt => readme.md}      |  75 +-
- .../beagleboneai/{readme.txt => readme.md}    |  23 +-
- .../beagleboneai64/{readme.txt => readme.md}  |  23 +-
- .../beagleplay/{readme.txt => readme.md}      |  30 +-
- .../beaglev_fire/{README.txt => readme.md}    | 143 +--
- .../beagley-ai/{readme.txt => readme.md}      |  23 +-
- .../common/{readme.txt => readme.md}          |  15 +-
- .../northstar/{readme.txt => readme.md}       |  28 +-
- .../{readme.txt => readme.md}                 |  53 +-
- .../{readme.txt => readme.md}                 |  70 +-
- .../{readme.txt => readme.md}                 |  70 +-
- board/canaan/kd233/{readme.txt => readme.md}  |  12 +-
- .../chromebook/elm/{readme.txt => readme.md}  |  46 +-
- board/ci20/{readme.txt => readme.md}          |  33 +-
- .../{readme.txt => readme.md}                 | 107 +-
- .../coolpi-4b/{readme.txt => readme.md}       |  39 +-
- .../cubieboard1/{readme.txt => readme.md}     |  30 +-
- .../turris-omnia/{readme.txt => readme.md}    |  64 +-
- .../px30core/{readme.txt => readme.md}        |  34 +-
- .../roc-rk3399-pc/{readme.txt => readme.md}   |  24 +-
- .../imx23evk/{readme.txt => readme.md}        |  40 +-
- .../imx28evk/{readme.txt => readme.md}        |  47 +-
- .../imx51evk/{readme.txt => readme.md}        |  45 +-
- .../imx6-sabresd/{readme.txt => readme.md}    |  73 +-
- .../imx6sabre/{readme.txt => readme.md}       | 161 +--
- .../imx6slevk/{readme.txt => readme.md}       |   7 +-
- .../imx6sxsdb/{readme.txt => readme.md}       |   7 +-
- .../imx6ulevk/{readme.txt => readme.md}       |  55 +-
- .../imx6ull-evk/{readme.txt => readme.md}     |  59 +-
- .../imx6ullevk/{readme.txt => readme.md}      |  59 +-
- .../imx7dsdb/{readme.txt => readme.md}        |  45 +-
- .../imx8dxlevk/{readme.txt => readme.md}      |  75 +-
- .../imx8mm-evk/{readme.txt => readme.md}      |  23 +-
- .../imx8mmevk/{readme.txt => readme.md}       |  75 +-
- .../imx8mn-evk/{readme.txt => readme.md}      |  23 +-
- .../imx8mnevk/{readme.txt => readme.md}       |  81 +-
- .../imx8mp-evk/{readme.txt => readme.md}      |  23 +-
- .../imx8mpevk/{readme.txt => readme.md}       |  77 +-
- .../imx8mqevk/{readme.txt => readme.md}       |  82 +-
- .../imx8qmmek/{readme.txt => readme.md}       |  83 +-
- .../imx8qxpmek/{readme.txt => readme.md}      |  71 +-
- .../imx91evk/{readme.txt => readme.md}        |  85 +-
- .../imx91frdm/{readme.txt => readme.md}       |  54 +-
- .../imx93-evk/{readme.txt => readme.md}       |  23 +-
- .../imx93evk/{readme.txt => readme.md}        |  81 +-
- .../imx93frdm/{readme.txt => readme.md}       |  54 +-
- .../{readme.txt => readme.md}                 |  44 +-
- .../imxrt1050evk/{readme.txt => readme.md}    |  15 +-
- .../ls1028ardb/{readme.txt => readme.md}      | 102 +-
- .../ls1043a-rdb/{readme.txt => readme.md}     |  95 +-
- .../ls1046a-frwy/{readme.txt => readme.md}    | 106 +-
- .../ls1046a-rdb/{readme.txt => readme.md}     |  93 +-
- .../lx2160ardb/{readme.txt => readme.md}      | 111 ++-
- .../p1025twr/{readme.txt => readme.md}        |  17 +-
- .../t1040_t2080/{readme.txt => readme.md}     |  43 +-
- .../nanopi-neo-air/{readme.txt => readme.md}  | 103 +-
- .../nanopi-neo/{readme.txt => readme.md}      |  34 +-
- .../nanopi-r2s/{readme.txt => readme.md}      |  33 +-
- .../nanopi-r3s/{readme.txt => readme.md}      |  28 +-
- board/globalscale/espressobin/genimage.cfg    |   2 +-
- .../espressobin/{readme.txt => readme.md}     |  81 +-
- .../chiliboard/{readme.txt => readme.md}      |  53 +-
- .../grinn/liteboard/{readme.txt => readme.md} |  49 +-
- .../odroidc2/{readme.txt => readme.md}        |  71 +-
- board/hp/9000/{readme.txt => readme.md}       |  41 +-
- board/khadas/vim3/{readme.txt => readme.md}   | 105 +-
- board/kontron/bl-imx8mm/readme.md             |  86 ++
- board/kontron/bl-imx8mm/readme.txt            |  85 --
- .../smarc-sal28/{readme.txt => readme.md}     |  57 +-
- board/lego/ev3/{readme.txt => readme.md}      |  90 +-
- .../lafrite/{readme.txt => readme.md}         |  28 +-
- .../pcduino/{readme.txt => readme.md}         |  30 +-
- .../loongarch64-efi/{readme.txt => readme.md} |  36 +-
- .../pico-mini/{readme.txt => readme.md}       |  74 +-
- .../mangopi/mq1rdw2/{readme.txt => readme.md} |  25 +-
- board/mender/x86_64/{readme.txt => readme.md} |  63 +-
- .../mpfs_icicle/{README.txt => readme.md}     |  65 +-
- board/minnowboard/readme.md                   |  33 +
- board/minnowboard/readme.txt                  |  28 -
- board/nexbox/a95x/{readme.txt => readme.md}   |  30 +-
- board/nezha/{readme.txt => readme.md}         |  15 +-
- board/nvidia/bf3/{readme.txt => readme.md}    |  53 +-
- .../osd32mp1-brk/{readme.txt => readme.md}    |  34 +-
- board/octavo/osd32mp1-red/readme.md           |  37 +
- board/octavo/osd32mp1-red/readme.txt          |  37 -
- .../a10_olinuxino/{readme.txt => readme.md}   |  60 +-
- .../a13_olinuxino/{readme.txt => readme.md}   |  30 +-
- .../a20_olinuxino/{readme.txt => readme.md}   |  76 +-
- .../a33_olinuxino/{readme.txt => readme.md}   |  33 +-
- .../a64-olinuxino/{readme.txt => readme.md}   |  29 +-
- .../{readme.txt => readme.md}                 |  26 +-
- .../stmp1_olinuxino/{readme.txt => readme.md} |  54 +-
- board/olpc/{readme.txt => readme.md}          |  69 +-
- board/openblocks/a6/{readme.txt => readme.md} |  61 +-
- .../orangepi-5-plus/{readme.txt => readme.md} |  33 +-
- .../orangepi-lite/{readme.txt => readme.md}   |  23 +-
- .../orangepi-one/{readme.txt => readme.md}    |  23 +-
- .../{readme.txt => readme.md}                 |  23 +-
- .../orangepi-pc/{readme.txt => readme.md}     |  23 +-
- .../orangepi-pc2/{readme.txt => readme.md}    |  29 +-
- .../orangepi-r1/{readme.txt => readme.md}     |  23 +-
- .../{readme.txt => readme.md}                 |  25 +-
- .../{readme.txt => readme.md}                 |  29 +-
- .../orangepi-zero/{readme.txt => readme.md}   |  23 +-
- .../orangepi-zero2w/{readme.txt => readme.md} |  26 +-
- .../orangepi-zero3/{readme.txt => readme.md}  |  25 +-
- board/pc/readme.md                            |  84 ++
- board/pc/readme.txt                           |  74 --
- board/phyxbe/tess/{readme.txt => readme.md}   |  48 +-
- board/pine64/pine64/{readme.txt => readme.md} |  29 +-
- .../pine64/pinecube/{readme.txt => readme.md} |  25 +-
- .../rockpro64-ebbr/{readme.txt => readme.md}  | 100 +-
- .../rockpro64/{readme.txt => readme.md}       |  42 +-
- board/pine64/star64/{readme.txt => readme.md} |  20 +-
- .../debix-model-a/{readme.txt => readme.md}   |  70 +-
- .../aarch64-ebbr/{readme.txt => readme.md}    | 109 +-
- .../aarch64-sbsa/{readme.txt => readme.md}    |  39 +-
- board/qemu/aarch64-virt/readme.md             |   7 +
- board/qemu/aarch64-virt/readme.txt            |   5 -
- board/qemu/arm-ebbr/{readme.txt => readme.md} |  65 +-
- .../arm-versatile/{readme.txt => readme.md}   |   4 +-
- .../arm-vexpress-tz/{readme.txt => readme.md} | 126 ++-
- .../arm-vexpress/{readme.txt => readme.md}    |   4 +-
- .../qemu/hppa-b160l/{readme.txt => readme.md} |  37 +-
- .../{readme.txt => readme.md}                 |  35 +-
- .../m68k-mcf5208/{readme.txt => readme.md}    |   4 +-
- .../qemu/m68k-q800/{readme.txt => readme.md}  |   4 +-
- .../{readme.txt => readme.md}                 |   4 +-
- .../{readme.txt => readme.md}                 |   4 +-
- .../mips32r2-malta/{readme.txt => readme.md}  |   4 +-
- .../{readme.txt => readme.md}                 |   4 +-
- board/qemu/mips32r6-malta/readme.md           |   7 +
- board/qemu/mips32r6-malta/readme.txt          |   5 -
- board/qemu/mips32r6el-malta/readme.md         |   7 +
- board/qemu/mips32r6el-malta/readme.txt        |   5 -
- .../mips64-malta/{readme.txt => readme.md}    |   4 +-
- .../mips64el-malta/{readme.txt => readme.md}  |   4 +-
- board/qemu/mips64r6-malta/readme.md           |   7 +
- board/qemu/mips64r6-malta/readme.txt          |   5 -
- board/qemu/mips64r6el-malta/readme.md         |   7 +
- board/qemu/mips64r6el-malta/readme.txt        |   5 -
- board/qemu/or1k/{readme.txt => readme.md}     |   4 +-
- board/qemu/post-image.sh                      |   4 +-
- .../qemu/ppc-bamboo/{readme.txt => readme.md} |   0
- board/qemu/ppc-e500mc/readme.md               |   7 +
- .../ppc-g3beige/{readme.txt => readme.md}     |   4 +-
- board/qemu/ppc-mac99/readme.md                |   5 +
- board/qemu/ppc-mac99/readme.txt               |   3 -
- .../ppc-mpc8544ds/{readme.txt => readme.md}   |   4 +-
- .../readme.txt => ppc64-e5500/readme.md}      |   4 +-
- board/qemu/ppc64-e5500/readme.txt             |   5 -
- board/qemu/ppc64-pseries/readme.md            |   7 +
- board/qemu/ppc64-pseries/readme.txt           |   5 -
- .../{readme.txt => readme.md}                 |   2 +
- .../{readme.txt => readme.md}                 |   2 +
- .../{readme.txt => readme.md}                 |   0
- .../ppc64le-pseries/{readme.txt => readme.md} |   0
- board/qemu/riscv32-virt/readme.md             |   9 +
- board/qemu/riscv32-virt/readme.txt            |   7 -
- .../{readme.txt => readme.md}                 |  41 +-
- board/qemu/riscv64-virt/readme.md             |   9 +
- board/qemu/riscv64-virt/readme.txt            |   7 -
- board/qemu/s390x/readme.md                    |  10 +
- board/qemu/s390x/readme.txt                   |   8 -
- .../readme.txt => sh4-r2d/readme.md}          |   4 +-
- .../readme.txt => sh4eb-r2d/readme.md}        |   4 +-
- board/qemu/sparc-ss10/readme.md               |   7 +
- board/qemu/sparc-ss10/readme.txt              |   5 -
- board/qemu/sparc64-sun4u/readme.md            |   7 +
- board/qemu/sparc64-sun4u/readme.txt           |   5 -
- .../qemu/{x86_64/readme.txt => x86/readme.md} |   4 +-
- .../qemu/x86_64-efi/{readme.txt => readme.md} |  33 +-
- .../qemu/{x86/readme.txt => x86_64/readme.md} |   4 +-
- board/qemu/xtensa-lx60/readme.md              |   9 +
- board/qemu/xtensa-lx60/readme.txt             |   7 -
- board/radxa/rock4se/{readme.txt => readme.md} |  33 +-
- board/radxa/rock5b/{readme.txt => readme.md}  |  49 +-
- board/raspberrypi/{readme.txt => readme.md}   | 287 +++---
- board/seeed/stm32mp157c-odyssey/readme.md     |  38 +
- board/seeed/stm32mp157c-odyssey/readme.txt    |  38 -
- board/sheevaplug/{readme.txt => readme.md}    |  27 +-
- .../{readme.txt => readme.md}                 | 102 +-
- .../{readme.txt => readme.md}                 |  80 +-
- .../lichee_rv/{readme.txt => readme.md}       |  15 +-
- .../lichee_rv_dock/{readme.txt => readme.md}  |  31 +-
- .../licheepi_4a/{readme.txt => readme.md}     |  88 +-
- .../licheepi_nano/{readme.txt => readme.md}   |  67 +-
- .../licheepi_zero/{readme.txt => readme.md}   |  60 +-
- .../sipeed/maix-bit/{readme.txt => readme.md} |  24 +-
- .../maix-dock/{readme.txt => readme.md}       |  24 +-
- .../sipeed/maix-go/{readme.txt => readme.md}  |  24 +-
- .../maixduino/{readme.txt => readme.md}       |  24 +-
- .../clearfog/{readme.txt => readme.md}        |  42 +-
- .../clearfog_gt_8k/{readme.txt => readme.md}  |  46 +-
- .../macchiatobin/{readme.txt => readme.md}    |  50 +-
- .../mx6cubox/{readme.txt => readme.md}        |  14 +-
- .../{riscv64/readme.txt => riscv32/readme.md} |  28 +-
- .../{riscv32/readme.txt => riscv64/readme.md} |  27 +-
- .../stm32f429-disco/{readme.txt => readme.md} |  37 +-
- .../stm32f469-disco/{readme.txt => readme.md} |  42 +-
- .../{readme_xip.txt => readme_xip.md}         |  19 +-
- .../stm32f746-disco/{readme.txt => readme.md} |  28 +-
- .../stm32f769-disco/{readme.txt => readme.md} |  29 +-
- .../stm32h747-disco/{readme.txt => readme.md} |  29 +-
- .../stm32mp135f-dk/{readme.txt => readme.md}  |  36 +-
- .../stm32mp157a-dk1/{readme.txt => readme.md} |  38 +-
- .../stm32mp157c-dk2/{readme.txt => readme.md} |  38 +-
- board/synopsys/hsdk/{readme.txt => readme.md} |  28 +-
- board/synopsys/nsim/readme.md                 |  54 +
- board/synopsys/nsim/readme.txt                |  43 -
- .../imx6ulpico/{readme.txt => readme.md}      |  50 +-
- .../imx7dpico/{readme.txt => readme.md}       |  71 +-
- .../imx8mmpico/{readme.txt => readme.md}      |  72 +-
- .../{readme.txt => readme.md}                 |  25 +-
- board/ti/am574x-idk/{readme.txt => readme.md} |  25 +-
- board/ti/am62ax-sk/{readme.txt => readme.md}  |  21 +-
- board/ti/am62px-sk/{readme.txt => readme.md}  |  21 +-
- board/ti/am62x-sk/{readme.txt => readme.md}   |  31 +-
- board/ti/am64x-sk/{readme.txt => readme.md}   |  31 +-
- board/ti/tda4vm-sk/{readme.txt => readme.md}  |  23 +-
- board/udoo/mx6qdl/{readme.txt => readme.md}   |  14 +-
- board/udoo/neo/{readme.txt => readme.md}      |  53 +-
- board/uevm5432/{readme.txt => readme.md}      |  33 +-
- board/versal/{readme.txt => readme.md}        | 115 ++-
- board/versal2/{readme.txt => readme.md}       | 202 ++--
- board/visionfive/{readme.txt => readme.md}    |  20 +-
- board/visionfive2/{readme.txt => readme.md}   |  41 +-
- board/wandboard/{readme.txt => readme.md}     |  10 +-
- board/warp7/{readme.txt => readme.md}         |  63 +-
- board/zynq/{readme.txt => readme.md}          |  98 +-
- board/zynqmp/kria/{readme.txt => readme.md}   | 102 +-
- board/zynqmp/{readme.txt => readme.md}        | 111 ++-
- docs/manual/_static/buildroot.css             |   4 +
- ...d-support.adoc => adding-board-support.md} |  62 +-
- ...iidoc.adoc => adding-packages-asciidoc.md} |  98 +-
- ...ools.adoc => adding-packages-autotools.md} | 113 ++-
- ...es-cargo.adoc => adding-packages-cargo.md} |  71 +-
- ...es-cmake.adoc => adding-packages-cmake.md} | 110 ++-
- ...ion.adoc => adding-packages-conclusion.md} |   8 +-
- ...tory.adoc => adding-packages-directory.md} | 800 ++++++++-------
- ...eneric.adoc => adding-packages-generic.md} | 743 +++++++-------
- docs/manual/adding-packages-gettext.adoc      |  62 --
- docs/manual/adding-packages-gettext.md        |  59 ++
- ...-golang.adoc => adding-packages-golang.md} | 121 ++-
- ...ages-hare.adoc => adding-packages-hare.md} |  63 +-
- ...es-hooks.adoc => adding-packages-hooks.md} | 106 +-
- ...config.adoc => adding-packages-kconfig.md} |  63 +-
- ....adoc => adding-packages-kernel-module.md} |  97 +-
- ...dding-packages-linux-kernel-spec-infra.md} | 124 +--
- ...rocks.adoc => adding-packages-luarocks.md} |  75 +-
- ...es-meson.adoc => adding-packages-meson.md} | 103 +-
- ...ages-perl.adoc => adding-packages-perl.md} |  88 +-
- ...-python.adoc => adding-packages-python.md} | 197 ++--
- ...es-qmake.adoc => adding-packages-qmake.md} |  65 +-
- ...es-rebar.adoc => adding-packages-rebar.md} |  95 +-
- ...ages-tips.adoc => adding-packages-tips.md} | 245 ++---
- ...irtual.adoc => adding-packages-virtual.md} | 121 ++-
- ...ckages-waf.adoc => adding-packages-waf.md} |  61 +-
- docs/manual/adding-packages.adoc              |  60 --
- docs/manual/adding-packages.md                |  39 +
- docs/manual/advanced.adoc                     |  16 -
- docs/manual/advanced.md                       |  11 +
- docs/manual/appendix.adoc                     |   6 -
- ...ond-buildroot.adoc => beyond-buildroot.md} |  53 +-
- ...{ccache-support.adoc => ccache-support.md} |  48 +-
- .../{common-usage.adoc => common-usage.md}    | 402 ++++----
- docs/manual/conf.py                           | 390 ++++++++
- docs/manual/configure-other-components.adoc   |  60 --
- docs/manual/configure-other-components.md     |  54 +
- docs/manual/{configure.adoc => configure.md}  | 497 +++++-----
- .../manual/{contribute.adoc => contribute.md} | 541 +++++-----
- ...ration.adoc => customize-configuration.md} |  68 +-
- ... => customize-device-permission-tables.md} |  28 +-
- ....adoc => customize-directory-structure.md} |  52 +-
- ...utside-br.adoc => customize-outside-br.md} | 262 ++---
- ...ze-packages.adoc => customize-packages.md} |  58 +-
- ...mize-patches.adoc => customize-patches.md} |  87 +-
- ...ost-image.adoc => customize-post-image.md} |  30 +-
- docs/manual/customize-quick-guide.adoc        |  66 --
- docs/manual/customize-quick-guide.md          |  87 ++
- docs/manual/customize-rootfs.adoc             | 168 ----
- docs/manual/customize-rootfs.md               | 179 ++++
- docs/manual/customize-users-tables.adoc       |  18 -
- docs/manual/customize-users-tables.md         |  16 +
- docs/manual/{customize.adoc => customize.md}  |  88 +-
- docs/manual/debugging-buildroot.adoc          |  44 -
- docs/manual/debugging-buildroot.md            |  55 ++
- .../manual/{developers.adoc => developers.md} |  38 +-
- docs/manual/download-infra.adoc               |   8 -
- docs/manual/download-infra.md                 |   5 +
- ...oad-location.adoc => download-location.md} |  25 +-
- docs/manual/faq-troubleshooting.adoc          | 273 ------
- docs/manual/faq-troubleshooting.md            | 289 ++++++
- docs/manual/{getting.adoc => getting.md}      |  20 +-
- ...root-works.adoc => how-buildroot-works.md} |  46 +-
- docs/manual/index.md                          |  55 ++
- ...c => integration-configurable-packages.md} |  12 +-
- ...rt.adoc => integration-selinux-support.md} |  86 +-
- ...on-systemd.adoc => integration-systemd.md} |  20 +-
- .../{integration.adoc => integration.md}      |  19 +-
- .../{introduction.adoc => introduction.md}    |  13 +-
- docs/manual/known-issues.adoc                 |  11 -
- docs/manual/known-issues.md                   |   8 +
- .../{legal-notice.adoc => legal-notice.md}    |  78 +-
- docs/manual/{make-tips.adoc => make-tips.md}  | 112 ++-
- ...{makedev-syntax.adoc => makedev-syntax.md} | 105 +-
- ...eusers-syntax.adoc => makeusers-syntax.md} | 147 +--
- docs/manual/manual.adoc                       |  75 --
- docs/manual/manual.mk                         |  55 +-
- docs/manual/{migrating.adoc => migrating.md}  | 268 ++---
- docs/manual/package-make-target.adoc          | 100 --
- docs/manual/package-make-target.md            | 106 ++
- .../{patch-policy.adoc => patch-policy.md}    | 145 +--
- docs/manual/prerequisite.adoc                 | 103 --
- docs/manual/prerequisite.md                   | 140 +++
- .../manual/{quickstart.adoc => quickstart.md} |  90 +-
- ...g-packages.adoc => rebuilding-packages.md} | 163 ++-
- ...ngineering.adoc => release-engineering.md} |  33 +-
- docs/manual/requirements.txt                  |   3 +
- docs/manual/resources.adoc                    |  71 --
- docs/manual/resources.md                      |  69 ++
- ...ugger.adoc => using-buildroot-debugger.md} |  41 +-
- ...nt.adoc => using-buildroot-development.md} | 105 +-
- ...hain.adoc => using-buildroot-toolchain.md} |  41 +-
- docs/manual/writing-rules.adoc                | 239 -----
- docs/manual/writing-rules.md                  | 234 +++++
- support/dependencies/check-host-asciidoc.sh   |   2 +-
- utils/docs-to-markdown                        | 928 ++++++++++++++++++
- 353 files changed, 12427 insertions(+), 9997 deletions(-)
- create mode 100644 .readthedocs.yaml
- rename board/aarch64-efi/{readme.txt => readme.md} (57%)
- rename board/acmesystems/acqua-a5/{readme.txt => readme.md} (72%)
- rename board/acmesystems/arietta-g25/{readme.txt => readme.md} (78%)
- rename board/altera/agilex5/{readme.txt => readme.md} (60%)
- rename board/amarula/vyasa/{readme.txt => readme.md} (53%)
- rename board/andes/ae350/{readme.txt => readme.md} (32%)
- rename board/arcturus/aarch64-ucls1012a/{readme.txt => readme.md} (38%)
- rename board/arcturus/ppc-ucp1020/{readme.txt => readme.md} (30%)
- rename board/arm/foundation-v8/{readme.txt => readme.md} (45%)
- rename board/arm/fvp-ebbr/{readme.txt => readme.md} (45%)
- rename board/armadeus/{readme.txt => readme.md} (54%)
- rename board/arrow/avenger96/{readme.txt => readme.md} (34%)
- rename board/aspeed/ast2500-evb/{readme.txt => readme.md} (41%)
- rename board/aspeed/ast2600-evb/{readme.txt => readme.md} (41%)
- rename board/asus/tinker-s/{readme.txt => readme.md} (59%)
- rename board/asus/tinker/{readme.txt => readme.md} (60%)
- rename board/atmel/{readme.txt => readme.md} (53%)
- rename board/avnet/rzboard_v2l/{readme.txt => readme.md} (65%)
- rename board/bananapi/bananapi-m2-berry/{readme.txt => readme.md} (70%)
- rename board/bananapi/bananapi-m2-ultra/{readme.txt => readme.md} (71%)
- rename board/bananapi/bananapi-m2-zero/{readme.txt => readme.md} (73%)
- rename board/beagleboard/beaglebone/{readme.txt => readme.md} (54%)
- rename board/beagleboard/beagleboneai/{readme.txt => readme.md} (63%)
- rename board/beagleboard/beagleboneai64/{readme.txt => readme.md} (70%)
- rename board/beagleboard/beagleplay/{readme.txt => readme.md} (69%)
- rename board/beagleboard/beaglev_fire/{README.txt => readme.md} (40%)
- rename board/beagleboard/beagley-ai/{readme.txt => readme.md} (70%)
- rename board/boundarydevices/common/{readme.txt => readme.md} (86%)
- rename board/broadcom/northstar/{readme.txt => readme.md} (71%)
- rename board/bsh/imx6ulz-bsh-smm-m2/{readme.txt => readme.md} (68%)
- rename board/bsh/imx8mn-bsh-smm-s2-pro/{readme.txt => readme.md} (55%)
- rename board/bsh/imx8mn-bsh-smm-s2/{readme.txt => readme.md} (60%)
- rename board/canaan/kd233/{readme.txt => readme.md} (97%)
- rename board/chromebook/elm/{readme.txt => readme.md} (61%)
- rename board/ci20/{readme.txt => readme.md} (66%)
- rename board/compulab/iot-gate-imx8-ebbr/{readme.txt => readme.md} (58%)
- rename board/coolpi/coolpi-4b/{readme.txt => readme.md} (68%)
- rename board/cubietech/cubieboard1/{readme.txt => readme.md} (51%)
- rename board/cznic/turris-omnia/{readme.txt => readme.md} (74%)
- rename board/engicam/px30core/{readme.txt => readme.md} (66%)
- rename board/firefly/roc-rk3399-pc/{readme.txt => readme.md} (53%)
- rename board/freescale/imx23evk/{readme.txt => readme.md} (58%)
- rename board/freescale/imx28evk/{readme.txt => readme.md} (61%)
- rename board/freescale/imx51evk/{readme.txt => readme.md} (62%)
- rename board/freescale/imx6-sabresd/{readme.txt => readme.md} (69%)
- rename board/freescale/imx6sabre/{readme.txt => readme.md} (54%)
- rename board/freescale/imx6slevk/{readme.txt => readme.md} (86%)
- rename board/freescale/imx6sxsdb/{readme.txt => readme.md} (86%)
- rename board/freescale/imx6ulevk/{readme.txt => readme.md} (67%)
- rename board/freescale/imx6ull-evk/{readme.txt => readme.md} (60%)
- rename board/freescale/imx6ullevk/{readme.txt => readme.md} (59%)
- rename board/freescale/imx7dsdb/{readme.txt => readme.md} (62%)
- rename board/freescale/imx8dxlevk/{readme.txt => readme.md} (49%)
- rename board/freescale/imx8mm-evk/{readme.txt => readme.md} (64%)
- rename board/freescale/imx8mmevk/{readme.txt => readme.md} (50%)
- rename board/freescale/imx8mn-evk/{readme.txt => readme.md} (62%)
- rename board/freescale/imx8mnevk/{readme.txt => readme.md} (46%)
- rename board/freescale/imx8mp-evk/{readme.txt => readme.md} (63%)
- rename board/freescale/imx8mpevk/{readme.txt => readme.md} (50%)
- rename board/freescale/imx8mqevk/{readme.txt => readme.md} (59%)
- rename board/freescale/imx8qmmek/{readme.txt => readme.md} (42%)
- rename board/freescale/imx8qxpmek/{readme.txt => readme.md} (51%)
- rename board/freescale/imx91evk/{readme.txt => readme.md} (53%)
- rename board/freescale/imx91frdm/{readme.txt => readme.md} (67%)
- rename board/freescale/imx93-evk/{readme.txt => readme.md} (64%)
- rename board/freescale/imx93evk/{readme.txt => readme.md} (54%)
- rename board/freescale/imx93frdm/{readme.txt => readme.md} (67%)
- rename board/freescale/imx95-15x15-frdm/{readme.txt => readme.md} (69%)
- rename board/freescale/imxrt1050evk/{readme.txt => readme.md} (80%)
- rename board/freescale/ls1028ardb/{readme.txt => readme.md} (57%)
- rename board/freescale/ls1043a-rdb/{readme.txt => readme.md} (60%)
- rename board/freescale/ls1046a-frwy/{readme.txt => readme.md} (59%)
- rename board/freescale/ls1046a-rdb/{readme.txt => readme.md} (60%)
- rename board/freescale/lx2160ardb/{readme.txt => readme.md} (68%)
- rename board/freescale/p1025twr/{readme.txt => readme.md} (64%)
- rename board/freescale/t1040_t2080/{readme.txt => readme.md} (43%)
- rename board/friendlyarm/nanopi-neo-air/{readme.txt => readme.md} (30%)
- rename board/friendlyarm/nanopi-neo/{readme.txt => readme.md} (63%)
- rename board/friendlyarm/nanopi-r2s/{readme.txt => readme.md} (72%)
- rename board/friendlyarm/nanopi-r3s/{readme.txt => readme.md} (64%)
- rename board/globalscale/espressobin/{readme.txt => readme.md} (58%)
- rename board/grinn/chiliboard/{readme.txt => readme.md} (42%)
- rename board/grinn/liteboard/{readme.txt => readme.md} (43%)
- rename board/hardkernel/odroidc2/{readme.txt => readme.md} (53%)
- rename board/hp/9000/{readme.txt => readme.md} (68%)
- rename board/khadas/vim3/{readme.txt => readme.md} (35%)
- create mode 100644 board/kontron/bl-imx8mm/readme.md
- delete mode 100644 board/kontron/bl-imx8mm/readme.txt
- rename board/kontron/smarc-sal28/{readme.txt => readme.md} (77%)
- rename board/lego/ev3/{readme.txt => readme.md} (61%)
- rename board/librecomputer/lafrite/{readme.txt => readme.md} (70%)
- rename board/linksprite/pcduino/{readme.txt => readme.md} (69%)
- rename board/loongarch64-efi/{readme.txt => readme.md} (54%)
- rename board/luckfox/pico-mini/{readme.txt => readme.md} (73%)
- rename board/mangopi/mq1rdw2/{readme.txt => readme.md} (77%)
- rename board/mender/x86_64/{readme.txt => readme.md} (39%)
- rename board/microchip/mpfs_icicle/{README.txt => readme.md} (55%)
- create mode 100644 board/minnowboard/readme.md
- delete mode 100644 board/minnowboard/readme.txt
- rename board/nexbox/a95x/{readme.txt => readme.md} (74%)
- rename board/nezha/{readme.txt => readme.md} (72%)
- rename board/nvidia/bf3/{readme.txt => readme.md} (58%)
- rename board/octavo/osd32mp1-brk/{readme.txt => readme.md} (33%)
- create mode 100644 board/octavo/osd32mp1-red/readme.md
- delete mode 100644 board/octavo/osd32mp1-red/readme.txt
- rename board/olimex/a10_olinuxino/{readme.txt => readme.md} (42%)
- rename board/olimex/a13_olinuxino/{readme.txt => readme.md} (61%)
- rename board/olimex/a20_olinuxino/{readme.txt => readme.md} (41%)
- rename board/olimex/a33_olinuxino/{readme.txt => readme.md} (60%)
- rename board/olimex/a64-olinuxino/{readme.txt => readme.md} (64%)
- rename board/olimex/imx233_olinuxino/{readme.txt => readme.md} (60%)
- rename board/olimex/stmp1_olinuxino/{readme.txt => readme.md} (47%)
- rename board/olpc/{readme.txt => readme.md} (66%)
- rename board/openblocks/a6/{readme.txt => readme.md} (50%)
- rename board/orangepi/orangepi-5-plus/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-lite/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-one/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-pc-plus/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-pc/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-pc2/{readme.txt => readme.md} (63%)
- rename board/orangepi/orangepi-r1/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-zero-plus/{readme.txt => readme.md} (66%)
- rename board/orangepi/orangepi-zero-plus2/{readme.txt => readme.md} (61%)
- rename board/orangepi/orangepi-zero/{readme.txt => readme.md} (69%)
- rename board/orangepi/orangepi-zero2w/{readme.txt => readme.md} (63%)
- rename board/orangepi/orangepi-zero3/{readme.txt => readme.md} (67%)
- create mode 100644 board/pc/readme.md
- delete mode 100644 board/pc/readme.txt
- rename board/phyxbe/tess/{readme.txt => readme.md} (71%)
- rename board/pine64/pine64/{readme.txt => readme.md} (67%)
- rename board/pine64/pinecube/{readme.txt => readme.md} (61%)
- rename board/pine64/rockpro64-ebbr/{readme.txt => readme.md} (54%)
- rename board/pine64/rockpro64/{readme.txt => readme.md} (66%)
- rename board/pine64/star64/{readme.txt => readme.md} (64%)
- rename board/polyhex/debix-model-a/{readme.txt => readme.md} (68%)
- rename board/qemu/aarch64-ebbr/{readme.txt => readme.md} (44%)
- rename board/qemu/aarch64-sbsa/{readme.txt => readme.md} (49%)
- create mode 100644 board/qemu/aarch64-virt/readme.md
- delete mode 100644 board/qemu/aarch64-virt/readme.txt
- rename board/qemu/arm-ebbr/{readme.txt => readme.md} (49%)
- rename board/qemu/arm-versatile/{readme.txt => readme.md} (30%)
- rename board/qemu/arm-vexpress-tz/{readme.txt => readme.md} (56%)
- rename board/qemu/arm-vexpress/{readme.txt => readme.md} (44%)
- rename board/qemu/hppa-b160l/{readme.txt => readme.md} (34%)
- rename board/qemu/loongarch64-virt-efi/{readme.txt => readme.md} (48%)
- rename board/qemu/m68k-mcf5208/{readme.txt => readme.md} (42%)
- rename board/qemu/m68k-q800/{readme.txt => readme.md} (31%)
- rename board/qemu/microblazebe-mmu/{readme.txt => readme.md} (40%)
- rename board/qemu/microblazeel-mmu/{readme.txt => readme.md} (37%)
- rename board/qemu/mips32r2-malta/{readme.txt => readme.md} (43%)
- rename board/qemu/mips32r2el-malta/{readme.txt => readme.md} (42%)
- create mode 100644 board/qemu/mips32r6-malta/readme.md
- delete mode 100644 board/qemu/mips32r6-malta/readme.txt
- create mode 100644 board/qemu/mips32r6el-malta/readme.md
- delete mode 100644 board/qemu/mips32r6el-malta/readme.txt
- rename board/qemu/mips64-malta/{readme.txt => readme.md} (40%)
- rename board/qemu/mips64el-malta/{readme.txt => readme.md} (40%)
- create mode 100644 board/qemu/mips64r6-malta/readme.md
- delete mode 100644 board/qemu/mips64r6-malta/readme.txt
- create mode 100644 board/qemu/mips64r6el-malta/readme.md
- delete mode 100644 board/qemu/mips64r6el-malta/readme.txt
- rename board/qemu/or1k/{readme.txt => readme.md} (50%)
- rename board/qemu/ppc-bamboo/{readme.txt => readme.md} (100%)
- create mode 100644 board/qemu/ppc-e500mc/readme.md
- rename board/qemu/ppc-g3beige/{readme.txt => readme.md} (35%)
- create mode 100644 board/qemu/ppc-mac99/readme.md
- delete mode 100644 board/qemu/ppc-mac99/readme.txt
- rename board/qemu/ppc-mpc8544ds/{readme.txt => readme.md} (38%)
- rename board/qemu/{ppc-e500mc/readme.txt => ppc64-e5500/readme.md} (74%)
- delete mode 100644 board/qemu/ppc64-e5500/readme.txt
- create mode 100644 board/qemu/ppc64-pseries/readme.md
- delete mode 100644 board/qemu/ppc64-pseries/readme.txt
- rename board/qemu/ppc64le-powernv10/{readme.txt => readme.md} (98%)
- rename board/qemu/ppc64le-powernv11/{readme.txt => readme.md} (98%)
- rename board/qemu/ppc64le-powernv8/{readme.txt => readme.md} (100%)
- rename board/qemu/ppc64le-pseries/{readme.txt => readme.md} (100%)
- create mode 100644 board/qemu/riscv32-virt/readme.md
- delete mode 100644 board/qemu/riscv32-virt/readme.txt
- rename board/qemu/riscv64-virt-efi/{readme.txt => readme.md} (42%)
- create mode 100644 board/qemu/riscv64-virt/readme.md
- delete mode 100644 board/qemu/riscv64-virt/readme.txt
- create mode 100644 board/qemu/s390x/readme.md
- delete mode 100644 board/qemu/s390x/readme.txt
- rename board/qemu/{sh4eb-r2d/readme.txt => sh4-r2d/readme.md} (33%)
- rename board/qemu/{sh4-r2d/readme.txt => sh4eb-r2d/readme.md} (64%)
- create mode 100644 board/qemu/sparc-ss10/readme.md
- delete mode 100644 board/qemu/sparc-ss10/readme.txt
- create mode 100644 board/qemu/sparc64-sun4u/readme.md
- delete mode 100644 board/qemu/sparc64-sun4u/readme.txt
- rename board/qemu/{x86_64/readme.txt => x86/readme.md} (36%)
- rename board/qemu/x86_64-efi/{readme.txt => readme.md} (35%)
- rename board/qemu/{x86/readme.txt => x86_64/readme.md} (68%)
- create mode 100644 board/qemu/xtensa-lx60/readme.md
- delete mode 100644 board/qemu/xtensa-lx60/readme.txt
- rename board/radxa/rock4se/{readme.txt => readme.md} (61%)
- rename board/radxa/rock5b/{readme.txt => readme.md} (58%)
- rename board/raspberrypi/{readme.txt => readme.md} (38%)
- create mode 100644 board/seeed/stm32mp157c-odyssey/readme.md
- delete mode 100644 board/seeed/stm32mp157c-odyssey/readme.txt
- rename board/sheevaplug/{readme.txt => readme.md} (56%)
- rename board/sifive/hifive-unleashed/{readme.txt => readme.md} (70%)
- rename board/sifive/hifive-unmatched/{readme.txt => readme.md} (71%)
- rename board/sipeed/lichee_rv/{readme.txt => readme.md} (80%)
- rename board/sipeed/lichee_rv_dock/{readme.txt => readme.md} (72%)
- rename board/sipeed/licheepi_4a/{readme.txt => readme.md} (55%)
- rename board/sipeed/licheepi_nano/{readme.txt => readme.md} (66%)
- rename board/sipeed/licheepi_zero/{readme.txt => readme.md} (56%)
- rename board/sipeed/maix-bit/{readme.txt => readme.md} (97%)
- rename board/sipeed/maix-dock/{readme.txt => readme.md} (97%)
- rename board/sipeed/maix-go/{readme.txt => readme.md} (97%)
- rename board/sipeed/maixduino/{readme.txt => readme.md} (97%)
- rename board/solidrun/clearfog/{readme.txt => readme.md} (65%)
- rename board/solidrun/clearfog_gt_8k/{readme.txt => readme.md} (72%)
- rename board/solidrun/macchiatobin/{readme.txt => readme.md} (70%)
- rename board/solidrun/mx6cubox/{readme.txt => readme.md} (50%)
- rename board/spike/{riscv64/readme.txt => riscv32/readme.md} (49%)
- rename board/spike/{riscv32/readme.txt => riscv64/readme.md} (48%)
- rename board/stmicroelectronics/stm32f429-disco/{readme.txt => readme.md} (44%)
- rename board/stmicroelectronics/stm32f469-disco/{readme.txt => readme.md} (56%)
- rename board/stmicroelectronics/stm32f469-disco/{readme_xip.txt => readme_xip.md} (66%)
- rename board/stmicroelectronics/stm32f746-disco/{readme.txt => readme.md} (56%)
- rename board/stmicroelectronics/stm32f769-disco/{readme.txt => readme.md} (56%)
- rename board/stmicroelectronics/stm32h747-disco/{readme.txt => readme.md} (56%)
- rename board/stmicroelectronics/stm32mp135f-dk/{readme.txt => readme.md} (31%)
- rename board/stmicroelectronics/stm32mp157a-dk1/{readme.txt => readme.md} (30%)
- rename board/stmicroelectronics/stm32mp157c-dk2/{readme.txt => readme.md} (30%)
- rename board/synopsys/hsdk/{readme.txt => readme.md} (67%)
- create mode 100644 board/synopsys/nsim/readme.md
- delete mode 100644 board/synopsys/nsim/readme.txt
- rename board/technexion/imx6ulpico/{readme.txt => readme.md} (68%)
- rename board/technexion/imx7dpico/{readme.txt => readme.md} (80%)
- rename board/technexion/imx8mmpico/{readme.txt => readme.md} (68%)
- rename board/terasic/de10nano_cyclone5/{readme.txt => readme.md} (64%)
- rename board/ti/am574x-idk/{readme.txt => readme.md} (52%)
- rename board/ti/am62ax-sk/{readme.txt => readme.md} (79%)
- rename board/ti/am62px-sk/{readme.txt => readme.md} (79%)
- rename board/ti/am62x-sk/{readme.txt => readme.md} (60%)
- rename board/ti/am64x-sk/{readme.txt => readme.md} (60%)
- rename board/ti/tda4vm-sk/{readme.txt => readme.md} (67%)
- rename board/udoo/mx6qdl/{readme.txt => readme.md} (61%)
- rename board/udoo/neo/{readme.txt => readme.md} (58%)
- rename board/uevm5432/{readme.txt => readme.md} (70%)
- rename board/versal/{readme.txt => readme.md} (46%)
- rename board/versal2/{readme.txt => readme.md} (49%)
- rename board/visionfive/{readme.txt => readme.md} (62%)
- rename board/visionfive2/{readme.txt => readme.md} (49%)
- rename board/wandboard/{readme.txt => readme.md} (74%)
- rename board/warp7/{readme.txt => readme.md} (75%)
- rename board/zynq/{readme.txt => readme.md} (45%)
- rename board/zynqmp/kria/{readme.txt => readme.md} (53%)
- rename board/zynqmp/{readme.txt => readme.md} (59%)
- create mode 100644 docs/manual/_static/buildroot.css
- rename docs/manual/{adding-board-support.adoc => adding-board-support.md} (55%)
- rename docs/manual/{adding-packages-asciidoc.adoc => adding-packages-asciidoc.md} (58%)
- rename docs/manual/{adding-packages-autotools.adoc => adding-packages-autotools.md} (60%)
- rename docs/manual/{adding-packages-cargo.adoc => adding-packages-cargo.md} (58%)
- rename docs/manual/{adding-packages-cmake.adoc => adding-packages-cmake.md} (59%)
- rename docs/manual/{adding-packages-conclusion.adoc => adding-packages-conclusion.md} (77%)
- rename docs/manual/{adding-packages-directory.adoc => adding-packages-directory.md} (43%)
- rename docs/manual/{adding-packages-generic.adoc => adding-packages-generic.md} (41%)
- delete mode 100644 docs/manual/adding-packages-gettext.adoc
- create mode 100644 docs/manual/adding-packages-gettext.md
- rename docs/manual/{adding-packages-golang.adoc => adding-packages-golang.md} (42%)
- rename docs/manual/{adding-packages-hare.adoc => adding-packages-hare.md} (50%)
- rename docs/manual/{adding-packages-hooks.adoc => adding-packages-hooks.md} (40%)
- rename docs/manual/{adding-packages-kconfig.adoc => adding-packages-kconfig.md} (59%)
- rename docs/manual/{adding-packages-kernel-module.adoc => adding-packages-kernel-module.md} (60%)
- rename docs/manual/{adding-packages-linux-kernel-spec-infra.adoc => adding-packages-linux-kernel-spec-infra.md} (53%)
- rename docs/manual/{adding-packages-luarocks.adoc => adding-packages-luarocks.md} (51%)
- rename docs/manual/{adding-packages-meson.adoc => adding-packages-meson.md} (48%)
- rename docs/manual/{adding-packages-perl.adoc => adding-packages-perl.md} (53%)
- rename docs/manual/{adding-packages-python.adoc => adding-packages-python.md} (48%)
- rename docs/manual/{adding-packages-qmake.adoc => adding-packages-qmake.md} (45%)
- rename docs/manual/{adding-packages-rebar.adoc => adding-packages-rebar.md} (44%)
- rename docs/manual/{adding-packages-tips.adoc => adding-packages-tips.md} (63%)
- rename docs/manual/{adding-packages-virtual.adoc => adding-packages-virtual.md} (42%)
- rename docs/manual/{adding-packages-waf.adoc => adding-packages-waf.md} (49%)
- delete mode 100644 docs/manual/adding-packages.adoc
- create mode 100644 docs/manual/adding-packages.md
- delete mode 100644 docs/manual/advanced.adoc
- create mode 100644 docs/manual/advanced.md
- delete mode 100644 docs/manual/appendix.adoc
- rename docs/manual/{beyond-buildroot.adoc => beyond-buildroot.md} (51%)
- rename docs/manual/{ccache-support.adoc => ccache-support.md} (58%)
- rename docs/manual/{common-usage.adoc => common-usage.md} (51%)
- create mode 100644 docs/manual/conf.py
- delete mode 100644 docs/manual/configure-other-components.adoc
- create mode 100644 docs/manual/configure-other-components.md
- rename docs/manual/{configure.adoc => configure.md} (32%)
- rename docs/manual/{contribute.adoc => contribute.md} (61%)
- rename docs/manual/{customize-configuration.adoc => customize-configuration.md} (40%)
- rename docs/manual/{customize-device-permission-tables.adoc => customize-device-permission-tables.md} (40%)
- rename docs/manual/{customize-directory-structure.adoc => customize-directory-structure.md} (81%)
- rename docs/manual/{customize-outside-br.adoc => customize-outside-br.md} (67%)
- rename docs/manual/{customize-packages.adoc => customize-packages.md} (35%)
- rename docs/manual/{customize-patches.adoc => customize-patches.md} (41%)
- rename docs/manual/{customize-post-image.adoc => customize-post-image.md} (56%)
- delete mode 100644 docs/manual/customize-quick-guide.adoc
- create mode 100644 docs/manual/customize-quick-guide.md
- delete mode 100644 docs/manual/customize-rootfs.adoc
- create mode 100644 docs/manual/customize-rootfs.md
- delete mode 100644 docs/manual/customize-users-tables.adoc
- create mode 100644 docs/manual/customize-users-tables.md
- rename docs/manual/{customize.adoc => customize.md} (35%)
- delete mode 100644 docs/manual/debugging-buildroot.adoc
- create mode 100644 docs/manual/debugging-buildroot.md
- rename docs/manual/{developers.adoc => developers.md} (51%)
- delete mode 100644 docs/manual/download-infra.adoc
- create mode 100644 docs/manual/download-infra.md
- rename docs/manual/{download-location.adoc => download-location.md} (48%)
- delete mode 100644 docs/manual/faq-troubleshooting.adoc
- create mode 100644 docs/manual/faq-troubleshooting.md
- rename docs/manual/{getting.adoc => getting.md} (71%)
- rename docs/manual/{how-buildroot-works.adoc => how-buildroot-works.md} (56%)
- create mode 100644 docs/manual/index.md
- rename docs/manual/{integration-configurable-packages.adoc => integration-configurable-packages.md} (69%)
- rename docs/manual/{integration-selinux-support.adoc => integration-selinux-support.md} (34%)
- rename docs/manual/{integration-systemd.adoc => integration-systemd.md} (67%)
- rename docs/manual/{integration.adoc => integration.md} (30%)
- rename docs/manual/{introduction.adoc => introduction.md} (83%)
- delete mode 100644 docs/manual/known-issues.adoc
- create mode 100644 docs/manual/known-issues.md
- rename docs/manual/{legal-notice.adoc => legal-notice.md} (69%)
- rename docs/manual/{make-tips.adoc => make-tips.md} (61%)
- rename docs/manual/{makedev-syntax.adoc => makedev-syntax.md} (49%)
- rename docs/manual/{makeusers-syntax.adoc => makeusers-syntax.md} (31%)
- delete mode 100644 docs/manual/manual.adoc
- rename docs/manual/{migrating.adoc => migrating.md} (55%)
- delete mode 100644 docs/manual/package-make-target.adoc
- create mode 100644 docs/manual/package-make-target.md
- rename docs/manual/{patch-policy.adoc => patch-policy.md} (60%)
- delete mode 100644 docs/manual/prerequisite.adoc
- create mode 100644 docs/manual/prerequisite.md
- rename docs/manual/{quickstart.adoc => quickstart.md} (61%)
- rename docs/manual/{rebuilding-packages.adoc => rebuilding-packages.md} (34%)
- rename docs/manual/{release-engineering.adoc => release-engineering.md} (47%)
- create mode 100644 docs/manual/requirements.txt
- delete mode 100644 docs/manual/resources.adoc
- create mode 100644 docs/manual/resources.md
- rename docs/manual/{using-buildroot-debugger.adoc => using-buildroot-debugger.md} (53%)
- rename docs/manual/{using-buildroot-development.adoc => using-buildroot-development.md} (49%)
- rename docs/manual/{using-buildroot-toolchain.adoc => using-buildroot-toolchain.md} (49%)
- delete mode 100644 docs/manual/writing-rules.adoc
- create mode 100644 docs/manual/writing-rules.md
- create mode 100755 utils/docs-to-markdown
-
--- 
-2.53.0
-
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+QWRkIGEgc2NyaXB0IHRvIGNvbnZlcnQgdGhlIEJ1aWxkcm9vdCBkb2N1bWVudGF0aW9uIHRvIE1h
+cmtkb3duLiBJdAppcyBtZWFudCBmb3IgdGhlIG1vdmUgb2YgdGhlIGRvY3VtZW50YXRpb24gdG8g
+U3BoaW54LCBidXQgaXQgc3RheXMKYXZhaWxhYmxlIGZvciBsYXRlciB1c2U6Ci0gcGF0Y2hlcyB0
+aGF0IHN0aWxsIGFkZCBhIHBsYWluIHRleHQgYm9hcmQgcmVhZG1lLAotIGJvYXJkIHJlYWRtZXMg
+YW5kIEFzY2lpRG9jIGRvY3VtZW50cyBpbiBicjItZXh0ZXJuYWwgdHJlZXMuCgpJdCBoYXMgdHdv
+IG1vZGVzOgotICJyZWFkbWUiIGNvbnZlcnRzIHBsYWluIHRleHQgYm9hcmQgcmVhZG1lcyB0byBD
+b21tb25NYXJrLiBJdCBvbmx5CiAgbmVlZHMgUHl0aG9uLgotICJhc2NpaWRvYyIgY29udmVydHMg
+QXNjaWlEb2MgZG9jdW1lbnRzIHRvIE15U1QgTWFya2Rvd24uIEl0IG5lZWRzCiAgYXNjaWlkb2Mg
+YW5kIHBhbmRvYy4KCkZpbGVzIGFyZSBjb252ZXJ0ZWQgaW4gcGxhY2UuIEluIGEgZ2l0IHRyZWUs
+IHRoZXkgYXJlIHJlbmFtZWQgd2l0aAoiZ2l0IG12Iiwgc28gdGhlIGhpc3RvcnkgZm9sbG93cyB0
+aGVtLiBXaXRoIC0tc3Rkb3V0LCB0aGUgcmVzdWx0IGlzCnByaW50ZWQgYW5kIG5vdGhpbmcgaXMg
+Y2hhbmdlZC4KClRoZSByZWFkbWUgbW9kZSBrZWVwcyB0aGUgdGV4dCBhcyBpdCBpcyBhbmQgb25s
+eSBhZGRzIG1hcmt1cDoKLSB0aXRsZSBsaW5lcywgYm94ZWQgdGl0bGVzIGFuZCB1bmRlcmxpbmVk
+IHRpdGxlcyBiZWNvbWUgaGVhZGluZ3MsCi0gaW5kZW50ZWQgYmxvY2tzLCBzaGVsbCBwcm9tcHRz
+IGFuZCBkcmF3aW5ncyBiZWNvbWUgY29kZSBibG9ja3MsCi0gbGlzdHMgYmVjb21lIE1hcmtkb3du
+IGxpc3RzLAotIFVSTHMgYmVjb21lIGxpbmtzLAotIG90aGVyIGNoYXJhY3RlcnMgdGhhdCBtZWFu
+IHNvbWV0aGluZyBpbiBNYXJrZG93biBhcmUgZXNjYXBlZC4KClRoZSBhc2NpaWRvYyBtb2RlIHJ1
+bnMgYXNjaWlkb2MgdG8gZ2V0IERvY0Jvb2ssIHRoZW4gcGFuZG9jIHRvIGdldApNYXJrZG93biwg
+YW5kIGZpeGVzIHRoZSByZXN1bHQgZm9yIE15U1Q6Ci0gYW5jaG9ycyBiZWNvbWUgTXlTVCB0YXJn
+ZXRzLAotIGluY2x1ZGVzIG9mIG90aGVyIGRvY3VtZW50cyBiZWNvbWUgdG9jdHJlZXMsCi0gb3Ro
+ZXIgaW5jbHVkZXMgYmVjb21lIGxpdGVyYWxpbmNsdWRlcywKLSBhZG1vbml0aW9ucyBiZWNvbWUg
+TXlTVCBhZG1vbml0aW9ucy4KYXNjaWlkb2MncyB0eXBvZ3JhcGhpYyByZXBsYWNlbWVudHMgYXJl
+IHR1cm5lZCBvZmYsIHNvICItLSIgb3IgIi4uLiIKc3RheSBhcyB0aGV5IGFyZS4KClNpZ25lZC1v
+ZmYtYnk6IEFuZ2VsbyBDb21wYWdudWNjaSA8YW5nZWxvLmNvbXBhZ251Y2NpQGdtYWlsLmNvbT4K
+LS0tCiBERVZFTE9QRVJTICAgICAgICAgICAgIHwgICAxICsKIHV0aWxzL2RvY3MtdG8tbWFya2Rv
+d24gfCA5MjggKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKIDIgZmls
+ZXMgY2hhbmdlZCwgOTI5IGluc2VydGlvbnMoKykKIGNyZWF0ZSBtb2RlIDEwMDc1NSB1dGlscy9k
+b2NzLXRvLW1hcmtkb3duCgpkaWZmIC0tZ2l0IGEvREVWRUxPUEVSUyBiL0RFVkVMT1BFUlMKaW5k
+ZXggZmIyM2RkNjM2YS4uODg1ODY4NzgxYSAxMDA2NDQKLS0tIGEvREVWRUxPUEVSUworKysgYi9E
+RVZFTE9QRVJTCkBAIC0yODMsNiArMjgzLDcgQEAgRjoJcGFja2FnZS91dGhhc2gvCiBGOglzdXBw
+b3J0L21pc2MvVmFncmFudGZpbGUKIEY6CXN1cHBvcnQvdGVzdGluZy90ZXN0cy9wYWNrYWdlL3Rl
+c3RfcXQ2LnB5CiBGOglzdXBwb3J0L3Rlc3RpbmcvdGVzdHMvcGFja2FnZS90ZXN0X3F0Ni8KK0Y6
+CXV0aWxzL2RvY3MtdG8tbWFya2Rvd24KIAogTjoJQW5keSBTaGV2Y2hlbmtvIDxhbmR5LnNoZXZj
+aGVua29AZ21haWwuY29tPgogRjoJcGFja2FnZS9mYi10ZXN0LWFwcC8KZGlmZiAtLWdpdCBhL3V0
+aWxzL2RvY3MtdG8tbWFya2Rvd24gYi91dGlscy9kb2NzLXRvLW1hcmtkb3duCm5ldyBmaWxlIG1v
+ZGUgMTAwNzU1CmluZGV4IDAwMDAwMDAwMDAuLjAzMDAwZDM1ODIKLS0tIC9kZXYvbnVsbAorKysg
+Yi91dGlscy9kb2NzLXRvLW1hcmtkb3duCkBAIC0wLDAgKzEsOTI4IEBACisjIS91c3IvYmluL2Vu
+diBweXRob24zCisKKyIiIkNvbnZlcnQgQnVpbGRyb290IGRvY3VtZW50YXRpb24gdG8gTWFya2Rv
+d24uCisKK1R3byBraW5kcyBvZiBpbnB1dCBhcmUgc3VwcG9ydGVkOgorCistIHJlYWRtZTogcGxh
+aW4gdGV4dCBib2FyZCByZWFkbWVzIChib2FyZC8qL3JlYWRtZS50eHQpIGFyZSB0dXJuZWQKKyAg
+aW50byBDb21tb25NYXJrIGZpbGVzIChyZWFkbWUubWQpLgorLSBhc2NpaWRvYzogQXNjaWlEb2Mg
+ZG9jdW1lbnRzIChkb2NzL21hbnVhbC8qLmFkb2MpIGFyZSB0dXJuZWQgaW50bworICBNeVNUIE1h
+cmtkb3duIGZpbGVzLCB0aGUgZm9ybWF0IHVzZWQgdG8gYnVpbGQgdGhlIG1hbnVhbC4KKworRmls
+ZXMgYXJlIGNvbnZlcnRlZCBpbiBwbGFjZS4gSW4gYSBnaXQgdHJlZSwgdGhlIGZpbGUgaXMgcmVu
+YW1lZCB3aXRoCisiZ2l0IG12IiBzbyB0aGF0IHRoZSBoaXN0b3J5IGZvbGxvd3MgaXQuCisiIiIK
+KworaW1wb3J0IGFyZ3BhcnNlCitpbXBvcnQganNvbgoraW1wb3J0IG9zCitpbXBvcnQgcmUKK2lt
+cG9ydCBzdWJwcm9jZXNzCitpbXBvcnQgc3lzCitpbXBvcnQgdGVtcGZpbGUKKworCitkZWYgd2Fy
+bihwYXRoLCBsaW5lbm8sIG1zZyk6CisgICAgcHJpbnQoZiJ7cGF0aH06e2xpbmVub306IHdhcm5p
+bmc6IHttc2d9IiwgZmlsZT1zeXMuc3RkZXJyKQorCisKKyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMK
+KyMgUGxhaW4gdGV4dCByZWFkbWVzCisjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjCisKKyMgQ2hhcmFj
+dGVycyB0aGF0IGNhbiBkcmF3IGEgaGVhZGluZyB1bmRlcmxpbmUgb3IgYSBib3ggYXJvdW5kIGEg
+dGl0bGUKK1VOREVSTElORV9SRSA9IHJlLmNvbXBpbGUocideKFs9XC1+XiorI10pXDF7Mix9JCcp
+CitCT1hfVElUTEVfUkUgPSByZS5jb21waWxlKHInXlwqXHMrKC4qPylccytcKiQnKQorIyBMaXN0
+IGl0ZW0gbWFya2VyczogIi0iLCAiKiIsICIrIiwgIm8iLCAiMS4iLCAiMSkiLCAiKDEpIiwgImEp
+IiwgIihhKSIKK01BUktFUl9SRSA9IHJlLmNvbXBpbGUocideKCAqKShbLSorb118XGR7MSwyfVsu
+KV18XChcZHsxLDJ9XCl8XCg/W2Etel1bLildKSggKykoXFMuKikkJykKKyMgQSBzaGVsbCBwcm9t
+cHQgYXQgdGhlIHN0YXJ0IG9mIGEgbGluZTogIiQgY21kIiBvciAiIyBjbWQiCitQUk9NUFRfUkUg
+PSByZS5jb21waWxlKHInXihcJHwjKykgJykKKyMgQSBmZW5jZWQgY29kZSBibG9jaywgaW4gcmVh
+ZG1lcyB0aGF0IGFscmVhZHkgdXNlIE1hcmtkb3duCitGRU5DRV9SRSA9IHJlLmNvbXBpbGUocide
+ICooYGBgfH5+fiknKQorVVJMX1JFID0gcmUuY29tcGlsZShyJyg/Omh0dHBzP3xmdHApOi8vW15c
+czw+IlwnYF0rJykKKyMgQSBsaW5lIHRoYXQgb25seSBkcmF3cyBhIHJ1bGUsIGUuZy4gIi0tLS0t
+IiBvciAiKioqKioiCitSVUxFX1JFID0gcmUuY29tcGlsZShyJ15ccyooWy09Kl9+I10pXDF7Mix9
+XHMqJCcpCisKKworZGVmIGluZGVudF9vZihsaW5lKToKKyAgICByZXR1cm4gbGVuKGxpbmUpIC0g
+bGVuKGxpbmUubHN0cmlwKCcgJykpCisKKworZGVmIGlzX2FydChsaW5lKToKKyAgICAiIiJUZWxs
+IGlmIGEgbGluZSBpcyBwYXJ0IG9mIGEgZHJhd2luZyBvciBhIHRhYmxlLiIiIgorICAgIHMgPSBs
+aW5lLnN0cmlwKCkKKyAgICBpZiByZS5zZWFyY2gocidb4pSALeKVv10nLCBzKToKKyAgICAgICAg
+cmV0dXJuIFRydWUKKyAgICBpZiByZS5tYXRjaChyJ15bfCtdLipbfCtdJCcsIHMpIGFuZCBsZW4o
+cykgPiAyOgorICAgICAgICByZXR1cm4gVHJ1ZQorICAgIGlmIHJlLnNlYXJjaChyJy17Myx9XCt8
+XCstezMsfXxfezQsfXxcfC4qXHwnLCBzKToKKyAgICAgICAgcmV0dXJuIFRydWUKKyAgICByZXR1
+cm4gRmFsc2UKKworCitkZWYgaXNfdGFibGUobGluZXMpOgorICAgICIiIlRlbGwgaWYgYSBibG9j
+ayBvZiBsaW5lcyBpcyBhIGRyYXdpbmcgb3IgYSB0YWJsZS4iIiIKKyAgICBpZiBhbnkoaXNfYXJ0
+KGxpbmUpIGZvciBsaW5lIGluIGxpbmVzKToKKyAgICAgICAgcmV0dXJuIFRydWUKKyAgICAjIEFs
+aWduZWQgY29sdW1ucyBvbiBtb3JlIHRoYW4gb25lIGxpbmUKKyAgICByZXR1cm4gc3VtKDEgZm9y
+IGxpbmUgaW4gbGluZXMgaWYgcmUuc2VhcmNoKHInXFMgezMsfVxTJywgbGluZS5zdHJpcCgpKSkg
+PiAxCisKKworZGVmIHRyaW1fdXJsKHVybCk6CisgICAgIiIiUmVtb3ZlIHRoZSBwdW5jdHVhdGlv
+biB0aGF0IGVuZHMgYSBzZW50ZW5jZSBhZnRlciBhIFVSTC4iIiIKKyAgICB3aGlsZSB1cmwgYW5k
+IHVybFstMV0gaW4gJy4sOzohPyc6CisgICAgICAgIHVybCA9IHVybFs6LTFdCisgICAgd2hpbGUg
+dXJsLmVuZHN3aXRoKCcpJykgYW5kIHVybC5jb3VudCgnKScpID4gdXJsLmNvdW50KCcoJyk6Cisg
+ICAgICAgIHVybCA9IHVybFs6LTFdCisgICAgcmV0dXJuIHVybAorCisKK2RlZiBlc2NhcGVfdGV4
+dCh0ZXh0KToKKyAgICAiIiJFc2NhcGUgYSBwaWVjZSBvZiB0ZXh0IHNvIHRoYXQgQ29tbW9uTWFy
+ayBzaG93cyBpdCBhcyBpdCBpcy4iIiIKKyAgICBvdXQgPSBbXQorICAgIGZvciBpLCBjIGluIGVu
+dW1lcmF0ZSh0ZXh0KToKKyAgICAgICAgcHJldiA9IHRleHRbaSAtIDFdIGlmIGkgPiAwIGVsc2Ug
+JyAnCisgICAgICAgIG54dCA9IHRleHRbaSArIDFdIGlmIGkgKyAxIDwgbGVuKHRleHQpIGVsc2Ug
+JyAnCisgICAgICAgIGlmIGMgaW4gJ1xcKjxgJzoKKyAgICAgICAgICAgIG91dC5hcHBlbmQoJ1xc
+JyArIGMpCisgICAgICAgIGVsaWYgYyA9PSAnXycgYW5kIG5vdCAocHJldi5pc2FsbnVtKCkgYW5k
+IG54dC5pc2FsbnVtKCkpOgorICAgICAgICAgICAgb3V0LmFwcGVuZCgnXFxfJykKKyAgICAgICAg
+ZWxpZiBjID09ICcmJyBhbmQgcmUubWF0Y2gocicmIz9cdys7JywgdGV4dFtpOl0pOgorICAgICAg
+ICAgICAgb3V0LmFwcGVuZCgnXFwmJykKKyAgICAgICAgZWxpZiBjID09ICdbJyBhbmQgcmUubWF0
+Y2gocidcW1teXF1dKlxdWyhcWzpdJywgdGV4dFtpOl0pOgorICAgICAgICAgICAgb3V0LmFwcGVu
+ZCgnXFxbJykKKyAgICAgICAgZWxzZToKKyAgICAgICAgICAgIG91dC5hcHBlbmQoYykKKyAgICBy
+ZXR1cm4gJycuam9pbihvdXQpCisKKworZGVmIGlubGluZSh0ZXh0KToKKyAgICAiIiJDb252ZXJ0
+IHRoZSBpbmxpbmUgY29udGVudCBvZiBhIGxpbmUgb2YgdGV4dC4iIiIKKyAgICAjIEtlZXAgdGhl
+IGNvZGUgc3BhbnMgb2YgcmVhZG1lcyB0aGF0IGFscmVhZHkgdXNlIGJhY2t0aWNrcywgd2hlbgor
+ICAgICMgdGhleSBhcmUgYmFsYW5jZWQgb24gdGhlIGxpbmUKKyAgICBpZiB0ZXh0LmNvdW50KCdg
+JykgYW5kIHRleHQuY291bnQoJ2AnKSAlIDIgPT0gMDoKKyAgICAgICAgcGFydHMgPSByZS5zcGxp
+dChyJyhgW15gXStgKScsIHRleHQpCisgICAgZWxzZToKKyAgICAgICAgcGFydHMgPSBbdGV4dF0K
+KyAgICBvdXQgPSBbXQorICAgIGZvciBwYXJ0IGluIHBhcnRzOgorICAgICAgICBpZiBwYXJ0LnN0
+YXJ0c3dpdGgoJ2AnKSBhbmQgcGFydC5lbmRzd2l0aCgnYCcpIGFuZCBsZW4ocGFydCkgPiAxOgor
+ICAgICAgICAgICAgb3V0LmFwcGVuZChwYXJ0KQorICAgICAgICAgICAgY29udGludWUKKyAgICAg
+ICAgcG9zID0gMAorICAgICAgICBmb3IgbSBpbiBVUkxfUkUuZmluZGl0ZXIocGFydCk6CisgICAg
+ICAgICAgICB1cmwgPSB0cmltX3VybChtLmdyb3VwKDApKQorICAgICAgICAgICAgb3V0LmFwcGVu
+ZChlc2NhcGVfdGV4dChwYXJ0W3BvczptLnN0YXJ0KCldKSkKKyAgICAgICAgICAgIG91dC5hcHBl
+bmQoJzwnICsgdXJsICsgJz4nKQorICAgICAgICAgICAgcG9zID0gbS5zdGFydCgpICsgbGVuKHVy
+bCkKKyAgICAgICAgb3V0LmFwcGVuZChlc2NhcGVfdGV4dChwYXJ0W3BvczpdKSkKKyAgICBsaW5l
+ID0gJycuam9pbihvdXQpCisgICAgIyBDaGFyYWN0ZXJzIHRoYXQgaGF2ZSBhIG1lYW5pbmcgYXQg
+dGhlIHN0YXJ0IG9mIGEgbGluZQorICAgIGlmIHJlLm1hdGNoKHInI3w+fFstKypdIHxcZCtbLild
+IHw9KyR8LSskfH5+fnxcfCcsIGxpbmUpOgorICAgICAgICBsaW5lID0gJ1xcJyArIGxpbmUKKyAg
+ICByZXR1cm4gbGluZQorCisKK2RlZiBmZW5jZShsaW5lcywgbGFuZz0nJyk6CisgICAgIiIiUHV0
+IGxpbmVzIGluIGEgZmVuY2VkIGNvZGUgYmxvY2ssIHJlbW92aW5nIHRoZWlyIGNvbW1vbiBpbmRl
+bnQuIiIiCisgICAgd2lkdGggPSBtaW4oaW5kZW50X29mKGxpbmUpIGZvciBsaW5lIGluIGxpbmVz
+IGlmIGxpbmUuc3RyaXAoKSkKKyAgICBib2R5ID0gW2xpbmVbd2lkdGg6XSBmb3IgbGluZSBpbiBs
+aW5lc10KKyAgICB3aGlsZSBib2R5IGFuZCBub3QgYm9keVstMV0uc3RyaXAoKToKKyAgICAgICAg
+Ym9keS5wb3AoKQorICAgIHRpY2tzID0gJ2BgYCcKKyAgICB3aGlsZSBhbnkodGlja3MgaW4gbGlu
+ZSBmb3IgbGluZSBpbiBib2R5KToKKyAgICAgICAgdGlja3MgKz0gJ2AnCisgICAgcmV0dXJuIFt0
+aWNrcyArIGxhbmddICsgYm9keSArIFt0aWNrc10KKworCitkZWYgY29kZV9sYW5nKGxpbmVzKToK
+KyAgICBmaXJzdCA9IG5leHQobGluZSBmb3IgbGluZSBpbiBsaW5lcyBpZiBsaW5lLnN0cmlwKCkp
+LnN0cmlwKCkKKyAgICByZXR1cm4gJ2NvbnNvbGUnIGlmIFBST01QVF9SRS5tYXRjaChmaXJzdCkg
+ZWxzZSAnJworCisKK2NsYXNzIFJlYWRtZUNvbnZlcnRlcjoKKyAgICBkZWYgX19pbml0X18oc2Vs
+ZiwgcGF0aCwgdGV4dCk6CisgICAgICAgIHNlbGYucGF0aCA9IHBhdGgKKyAgICAgICAgbGluZXMg
+PSB0ZXh0LmV4cGFuZHRhYnMoOCkucmVwbGFjZSgnXHJcbicsICdcbicpLnNwbGl0KCdcbicpCisg
+ICAgICAgIHNlbGYubGluZXMgPSBbbGluZS5yc3RyaXAoKSBmb3IgbGluZSBpbiBsaW5lc10KKyAg
+ICAgICAgd2hpbGUgc2VsZi5saW5lcyBhbmQgbm90IHNlbGYubGluZXNbLTFdOgorICAgICAgICAg
+ICAgc2VsZi5saW5lcy5wb3AoKQorICAgICAgICB3aGlsZSBzZWxmLmxpbmVzIGFuZCBub3Qgc2Vs
+Zi5saW5lc1swXToKKyAgICAgICAgICAgIHNlbGYubGluZXMucG9wKDApCisgICAgICAgIHNlbGYu
+d3JhcCA9IHNlbGYud3JhcF93aWR0aCgpCisKKyAgICBkZWYgd3JhcF93aWR0aChzZWxmKToKKyAg
+ICAgICAgIiIiR3Vlc3MgdGhlIHdpZHRoIHRoZSB0ZXh0IHdhcyB3cmFwcGVkIGF0LiIiIgorICAg
+ICAgICBsZW5ndGhzID0gc29ydGVkKGxlbihsaW5lKSBmb3IgbGluZSBpbiBzZWxmLmxpbmVzCisg
+ICAgICAgICAgICAgICAgICAgICAgICAgaWYgbGluZSBhbmQgbm90IGxpbmUuc3RhcnRzd2l0aCgn
+ICcpKQorICAgICAgICBpZiBub3QgbGVuZ3RoczoKKyAgICAgICAgICAgIHJldHVybiA3MgorICAg
+ICAgICByZXR1cm4gbWF4KDYwLCBsZW5ndGhzW2ludChsZW4obGVuZ3RocykgKiAwLjkpXSkKKwor
+ICAgICMgSGVhZGluZ3MgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tCisKKyAgICBkZWYgZmluZF9oZWFkaW5ncyhzZWxmKToKKyAg
+ICAgICAgIiIiUmV0dXJuIHtsaW5lIGluZGV4OiAoc3R5bGUsIHRpdGxlLCBudW1iZXIgb2YgbGlu
+ZXMpfS4iIiIKKyAgICAgICAgaGVhZGluZ3MgPSB7fQorICAgICAgICBsaW5lcyA9IHNlbGYubGlu
+ZXMKKyAgICAgICAgaSA9IDAKKyAgICAgICAgbiA9IGxlbihsaW5lcykKKyAgICAgICAgd2hpbGUg
+aSA8IG46CisgICAgICAgICAgICBsaW5lID0gbGluZXNbaV0KKyAgICAgICAgICAgIGlmIEZFTkNF
+X1JFLm1hdGNoKGxpbmUpOgorICAgICAgICAgICAgICAgIGkgKz0gMQorICAgICAgICAgICAgICAg
+IHdoaWxlIGkgPCBuIGFuZCBub3QgRkVOQ0VfUkUubWF0Y2gobGluZXNbaV0pOgorICAgICAgICAg
+ICAgICAgICAgICBpICs9IDEKKyAgICAgICAgICAgICAgICBpICs9IDEKKyAgICAgICAgICAgICAg
+ICBjb250aW51ZQorICAgICAgICAgICAgbnh0ID0gbGluZXNbaSArIDFdIGlmIGkgKyAxIDwgbiBl
+bHNlICcnCisgICAgICAgICAgICBhZnRlciA9IGxpbmVzW2kgKyAyXSBpZiBpICsgMiA8IG4gZWxz
+ZSAnJworICAgICAgICAgICAgbSA9IFVOREVSTElORV9SRS5tYXRjaChsaW5lKQorICAgICAgICAg
+ICAgaWYgbSBhbmQgbnh0LnN0cmlwKCkgYW5kIFVOREVSTElORV9SRS5tYXRjaChhZnRlcikgXAor
+ICAgICAgICAgICAgICAgICAgICBhbmQgYWZ0ZXJbMF0gPT0gbGluZVswXToKKyAgICAgICAgICAg
+ICAgICB0aXRsZSA9IG54dC5zdHJpcCgpCisgICAgICAgICAgICAgICAgYm94ID0gQk9YX1RJVExF
+X1JFLm1hdGNoKHRpdGxlKQorICAgICAgICAgICAgICAgIGlmIGJveDoKKyAgICAgICAgICAgICAg
+ICAgICAgdGl0bGUgPSBib3guZ3JvdXAoMSkKKyAgICAgICAgICAgICAgICBoZWFkaW5nc1tpXSA9
+ICgnb3ZlcicgKyBsaW5lWzBdLCB0aXRsZSwgMykKKyAgICAgICAgICAgICAgICBpICs9IDMKKyAg
+ICAgICAgICAgICAgICBjb250aW51ZQorICAgICAgICAgICAgbSA9IFVOREVSTElORV9SRS5tYXRj
+aChueHQuc3RyaXAoKSkgaWYgbnh0LnN0cmlwKCkgPT0gbnh0IGVsc2UgTm9uZQorICAgICAgICAg
+ICAgaWYgbSBhbmQgbGluZS5zdHJpcCgpIGFuZCBpbmRlbnRfb2YobGluZSkgPCA0IFwKKyAgICAg
+ICAgICAgICAgICAgICAgYW5kIG5vdCBNQVJLRVJfUkUubWF0Y2gobGluZSkgXAorICAgICAgICAg
+ICAgICAgICAgICBhbmQgbGVuKG54dCkgPj0gbWluKDMsIGxlbihsaW5lLnN0cmlwKCkpKSBcCisg
+ICAgICAgICAgICAgICAgICAgIGFuZCAoaSA9PSAwIG9yIG5vdCBsaW5lc1tpIC0gMV0uc3RyaXAo
+KSBvciBpIC0gMSBpbiBoZWFkaW5ncyk6CisgICAgICAgICAgICAgICAgaGVhZGluZ3NbaV0gPSAo
+bnh0WzBdLCBsaW5lLnN0cmlwKCksIDIpCisgICAgICAgICAgICAgICAgaSArPSAyCisgICAgICAg
+ICAgICAgICAgY29udGludWUKKyAgICAgICAgICAgIGkgKz0gMQorICAgICAgICAjIEEgc2hvcnQg
+Zmlyc3QgYmxvY2sgYmVmb3JlIGFueSBoZWFkaW5nIGlzIHRoZSB0aXRsZQorICAgICAgICBpZiAw
+IG5vdCBpbiBoZWFkaW5nczoKKyAgICAgICAgICAgIGVuZCA9IDAKKyAgICAgICAgICAgIHdoaWxl
+IGVuZCA8IG4gYW5kIGxpbmVzW2VuZF0uc3RyaXAoKToKKyAgICAgICAgICAgICAgICBlbmQgKz0g
+MQorICAgICAgICAgICAgZmlyc3QgPSBsaW5lc1swXSBpZiBsaW5lcyBlbHNlICcnCisgICAgICAg
+ICAgICBpZiAxIDw9IGVuZCA8PSAyIGFuZCBlbmQgPCBuIGFuZCBsZW4oZmlyc3QpIDw9IDYwIFwK
+KyAgICAgICAgICAgICAgICAgICAgYW5kIG5vdCBmaXJzdC5zdGFydHN3aXRoKCcgJykgXAorICAg
+ICAgICAgICAgICAgICAgICBhbmQgZmlyc3RbLTE6XSBub3QgaW4gJy46LDshPycgXAorICAgICAg
+ICAgICAgICAgICAgICBhbmQgbm90IE1BUktFUl9SRS5tYXRjaChmaXJzdCkgXAorICAgICAgICAg
+ICAgICAgICAgICBhbmQgbm90IFBST01QVF9SRS5tYXRjaChmaXJzdCkgXAorICAgICAgICAgICAg
+ICAgICAgICBhbmQgbm90IGlzX2FydChmaXJzdCk6CisgICAgICAgICAgICAgICAgaGVhZGluZ3Nb
+MF0gPSAoJ3RpdGxlJywgZmlyc3Quc3RyaXAoKSwgMSkKKyAgICAgICAgcmV0dXJuIGhlYWRpbmdz
+CisKKyAgICAjIEJsb2NrcyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQorCisgICAgZGVmIGNvbnZlcnQoc2VsZik6CisgICAg
+ICAgIGhlYWRpbmdzID0gc2VsZi5maW5kX2hlYWRpbmdzKCkKKyAgICAgICAgIyBBIGJveGVkIGhl
+YWRpbmcgYWZ0ZXIgdGhlIHRpdGxlIGhhcyB0aGUgbGV2ZWwgb2YgdGhlIHNhbWUKKyAgICAgICAg
+IyBjaGFyYWN0ZXIgdXNlZCBhcyBhbiB1bmRlcmxpbmUKKyAgICAgICAgZm9yIGlkeCBpbiBzb3J0
+ZWQoaGVhZGluZ3MpWzE6XToKKyAgICAgICAgICAgIHN0eWxlLCB0aXRsZSwgY291bnQgPSBoZWFk
+aW5nc1tpZHhdCisgICAgICAgICAgICBpZiBzdHlsZS5zdGFydHN3aXRoKCdvdmVyJyk6CisgICAg
+ICAgICAgICAgICAgaGVhZGluZ3NbaWR4XSA9IChzdHlsZVs0Ol0sIHRpdGxlLCBjb3VudCkKKyAg
+ICAgICAgbGV2ZWxzID0gW10KKyAgICAgICAgZm9yIGlkeCBpbiBzb3J0ZWQoaGVhZGluZ3MpOgor
+ICAgICAgICAgICAgc3R5bGUgPSBoZWFkaW5nc1tpZHhdWzBdCisgICAgICAgICAgICBpZiBzdHls
+ZSBub3QgaW4gbGV2ZWxzOgorICAgICAgICAgICAgICAgIGxldmVscy5hcHBlbmQoc3R5bGUpCisg
+ICAgICAgIG91dCA9IFtdCisgICAgICAgIGkgPSAwCisgICAgICAgIHN0YXJ0ID0gMAorICAgICAg
+ICBuID0gbGVuKHNlbGYubGluZXMpCisgICAgICAgIHdoaWxlIGkgPD0gbjoKKyAgICAgICAgICAg
+IGlmIGkgPT0gbiBvciBpIGluIGhlYWRpbmdzOgorICAgICAgICAgICAgICAgIG91dCArPSBzZWxm
+LmJsb2NrcyhzZWxmLmxpbmVzW3N0YXJ0OmldLCBzdGFydCkKKyAgICAgICAgICAgICAgICBpZiBp
+ID09IG46CisgICAgICAgICAgICAgICAgICAgIGJyZWFrCisgICAgICAgICAgICAgICAgc3R5bGUs
+IHRpdGxlLCBjb3VudCA9IGhlYWRpbmdzW2ldCisgICAgICAgICAgICAgICAgbGV2ZWwgPSBsZXZl
+bHMuaW5kZXgoc3R5bGUpICsgMQorICAgICAgICAgICAgICAgIGlmIGxldmVsID4gNjoKKyAgICAg
+ICAgICAgICAgICAgICAgd2FybihzZWxmLnBhdGgsIGkgKyAxLCAnaGVhZGluZyBkZWVwZXIgdGhh
+biA2IGxldmVscycpCisgICAgICAgICAgICAgICAgICAgIGxldmVsID0gNgorICAgICAgICAgICAg
+ICAgIG91dCArPSBbJycsICcjJyAqIGxldmVsICsgJyAnICsgaW5saW5lKHRpdGxlKSwgJyddCisg
+ICAgICAgICAgICAgICAgaSArPSBjb3VudAorICAgICAgICAgICAgICAgIHN0YXJ0ID0gaQorICAg
+ICAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICBpICs9IDEKKyAgICAgICAgIyBDbGVh
+biB1cCBibGFuayBsaW5lcworICAgICAgICByZXN1bHQgPSBbXQorICAgICAgICBmb3IgbGluZSBp
+biBvdXQ6CisgICAgICAgICAgICBpZiBub3QgbGluZS5zdHJpcCgpIGFuZCAobm90IHJlc3VsdCBv
+ciBub3QgcmVzdWx0Wy0xXS5zdHJpcCgpKToKKyAgICAgICAgICAgICAgICBjb250aW51ZQorICAg
+ICAgICAgICAgcmVzdWx0LmFwcGVuZChsaW5lKQorICAgICAgICB3aGlsZSByZXN1bHQgYW5kIG5v
+dCByZXN1bHRbLTFdLnN0cmlwKCk6CisgICAgICAgICAgICByZXN1bHQucG9wKCkKKyAgICAgICAg
+cmV0dXJuICdcbicuam9pbihyZXN1bHQpICsgJ1xuJworCisgICAgZGVmIGJsb2NrcyhzZWxmLCBs
+aW5lcywgb2Zmc2V0KToKKyAgICAgICAgIiIiQ29udmVydCBhIHJ1biBvZiBsaW5lcyB0aGF0IGhv
+bGRzIG5vIGhlYWRpbmcuIiIiCisgICAgICAgIG91dCA9IFtdCisgICAgICAgIGkgPSAwCisgICAg
+ICAgIG4gPSBsZW4obGluZXMpCisgICAgICAgIHdoaWxlIGkgPCBuOgorICAgICAgICAgICAgbGlu
+ZSA9IGxpbmVzW2ldCisgICAgICAgICAgICBpZiBub3QgbGluZS5zdHJpcCgpOgorICAgICAgICAg
+ICAgICAgIG91dC5hcHBlbmQoJycpCisgICAgICAgICAgICAgICAgaSArPSAxCisgICAgICAgICAg
+ICAgICAgY29udGludWUKKyAgICAgICAgICAgIGlmIEZFTkNFX1JFLm1hdGNoKGxpbmUpOgorICAg
+ICAgICAgICAgICAgICMgVGhlIHJlYWRtZSBhbHJlYWR5IGhhcyBhIGZlbmNlZCBjb2RlIGJsb2Nr
+OiBrZWVwIGl0CisgICAgICAgICAgICAgICAgaiA9IGkgKyAxCisgICAgICAgICAgICAgICAgd2hp
+bGUgaiA8IG4gYW5kIG5vdCBGRU5DRV9SRS5tYXRjaChsaW5lc1tqXSk6CisgICAgICAgICAgICAg
+ICAgICAgIGogKz0gMQorICAgICAgICAgICAgICAgIGJsb2NrID0gbGluZXNbaTpqICsgMV0KKyAg
+ICAgICAgICAgICAgICB3aWR0aCA9IGluZGVudF9vZihsaW5lKQorICAgICAgICAgICAgICAgIG91
+dCArPSBbJyddICsgW2Jbd2lkdGg6XSBpZiBpbmRlbnRfb2YoYikgPj0gd2lkdGggZWxzZSBiLmxz
+dHJpcCgpCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZm9yIGIgaW4gYmxvY2tdICsg
+WycnXQorICAgICAgICAgICAgICAgIGkgPSBqICsgMQorICAgICAgICAgICAgICAgIGNvbnRpbnVl
+CisgICAgICAgICAgICBtID0gTUFSS0VSX1JFLm1hdGNoKGxpbmUpCisgICAgICAgICAgICBpZiBt
+IGFuZCBub3QgKG0uZ3JvdXAoMikgPT0gJ28nIGFuZCBub3Qgc2VsZi5pc19vX2xpc3QobGluZXMs
+IGkpKToKKyAgICAgICAgICAgICAgICBqLCBpdGVtcyA9IHNlbGYubGlzdF9pdGVtcyhsaW5lcywg
+aSkKKyAgICAgICAgICAgICAgICBvdXQgKz0gc2VsZi5yZW5kZXJfbGlzdChpdGVtcywgb2Zmc2V0
+ICsgaSkKKyAgICAgICAgICAgICAgICBpID0gagorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisg
+ICAgICAgICAgICBpZiBpbmRlbnRfb2YobGluZSkgPiAwIG9yIFBST01QVF9SRS5tYXRjaChsaW5l
+KSBvciBzZWxmLmNvbnRpbnVlZChsaW5lcywgaSk6CisgICAgICAgICAgICAgICAgaiA9IHNlbGYu
+Y29kZV9lbmQobGluZXMsIGkpCisgICAgICAgICAgICAgICAgYmxvY2sgPSBsaW5lc1tpOmpdCisg
+ICAgICAgICAgICAgICAgdXJscyA9IFtiLnN0cmlwKCkgZm9yIGIgaW4gYmxvY2sgaWYgYi5zdHJp
+cCgpXQorICAgICAgICAgICAgICAgIGlmIGFsbChVUkxfUkUuZnVsbG1hdGNoKHUpIGZvciB1IGlu
+IHVybHMpOgorICAgICAgICAgICAgICAgICAgICAjIEluZGVudGVkIFVSTHMgYXJlIGxpbmtzLCBv
+bmUgcGVyIGxpbmUKKyAgICAgICAgICAgICAgICAgICAgb3V0ICs9IFsnJ10gKyBbaW5saW5lKHUp
+ICsgJ1xcJyBmb3IgdSBpbiB1cmxzWzotMV1dICsgW2lubGluZSh1cmxzWy0xXSksICcnXQorICAg
+ICAgICAgICAgICAgIGVsc2U6CisgICAgICAgICAgICAgICAgICAgIG91dCArPSBbJyddICsgZmVu
+Y2UoYmxvY2ssIGNvZGVfbGFuZyhibG9jaykpICsgWycnXQorICAgICAgICAgICAgICAgIGkgPSBq
+CisgICAgICAgICAgICAgICAgY29udGludWUKKyAgICAgICAgICAgIGogPSBpCisgICAgICAgICAg
+ICB3aGlsZSBqIDwgbiBhbmQgbGluZXNbal0uc3RyaXAoKSBhbmQgaW5kZW50X29mKGxpbmVzW2pd
+KSA9PSAwIFwKKyAgICAgICAgICAgICAgICAgICAgYW5kIG5vdCBGRU5DRV9SRS5tYXRjaChsaW5l
+c1tqXSkgXAorICAgICAgICAgICAgICAgICAgICBhbmQgbm90IChqID4gaSBhbmQgc2VsZi5jb250
+aW51ZWQobGluZXMsIGopKSBcCisgICAgICAgICAgICAgICAgICAgIGFuZCBub3QgKGogPiBpIGFu
+ZCAoTUFSS0VSX1JFLm1hdGNoKGxpbmVzW2pdKQorICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgIG9yIFBST01QVF9SRS5tYXRjaChsaW5lc1tqXSkpKToKKyAgICAgICAgICAg
+ICAgICBqICs9IDEKKyAgICAgICAgICAgIGJsb2NrID0gbGluZXNbaTpqXQorICAgICAgICAgICAg
+aWYgaXNfdGFibGUoYmxvY2spOgorICAgICAgICAgICAgICAgIG91dCArPSBbJyddICsgZmVuY2Uo
+YmxvY2spICsgWycnXQorICAgICAgICAgICAgZWxpZiBhbGwoUlVMRV9SRS5tYXRjaChsaW5lKSBm
+b3IgbGluZSBpbiBibG9jayk6CisgICAgICAgICAgICAgICAgb3V0ICs9IFsnJ10gKyBbaW5saW5l
+KGxpbmUuc3RyaXAoKSkgZm9yIGxpbmUgaW4gYmxvY2tdICsgWycnXQorICAgICAgICAgICAgZWxz
+ZToKKyAgICAgICAgICAgICAgICBvdXQgKz0gWycnXSArIHNlbGYucGFyYWdyYXBoKGJsb2NrKSAr
+IFsnJ10KKyAgICAgICAgICAgIGkgPSBqCisgICAgICAgIHJldHVybiBvdXQKKworICAgIEBzdGF0
+aWNtZXRob2QKKyAgICBkZWYgY29udGludWVkKGxpbmVzLCBpKToKKyAgICAgICAgIiIiVGVsbCBp
+ZiBhIGxpbmUgaXMgYSBjb21tYW5kIGNvbnRpbnVlZCBvbiB0aGUgbmV4dCBsaW5lcy4iIiIKKyAg
+ICAgICAgcmV0dXJuIGxpbmVzW2ldLmVuZHN3aXRoKCcgXFwnKSBhbmQgaSArIDEgPCBsZW4obGlu
+ZXMpIFwKKyAgICAgICAgICAgIGFuZCBsaW5lc1tpICsgMV0uc3RyaXAoKSAhPSAnJworCisgICAg
+ZGVmIGlzX29fbGlzdChzZWxmLCBsaW5lcywgaSk6CisgICAgICAgICIiIlRlbGwgaWYgYSBsaW5l
+IHN0YXJ0aW5nIHdpdGggIm8gIiBpcyBhIGxpc3QgaXRlbS4iIiIKKyAgICAgICAgaW5kID0gaW5k
+ZW50X29mKGxpbmVzW2ldKQorICAgICAgICBmb3IgbGluZSBpbiBsaW5lc1tpICsgMTpdOgorICAg
+ICAgICAgICAgaWYgbm90IGxpbmUuc3RyaXAoKSBvciBpbmRlbnRfb2YobGluZSkgPiBpbmQ6Cisg
+ICAgICAgICAgICAgICAgY29udGludWUKKyAgICAgICAgICAgIG0gPSBNQVJLRVJfUkUubWF0Y2go
+bGluZSkKKyAgICAgICAgICAgIHJldHVybiBib29sKG0gYW5kIG0uZ3JvdXAoMikgPT0gJ28nIGFu
+ZCBpbmRlbnRfb2YobGluZSkgPT0gaW5kKQorICAgICAgICByZXR1cm4gRmFsc2UKKworICAgIGRl
+ZiBjb2RlX2VuZChzZWxmLCBsaW5lcywgaSk6CisgICAgICAgICIiIkZpbmQgdGhlIGVuZCBvZiB0
+aGUgY29kZSBibG9jayBzdGFydGluZyBhdCBsaW5lIGkuIiIiCisgICAgICAgIG4gPSBsZW4obGlu
+ZXMpCisgICAgICAgIGJhc2UgPSBpbmRlbnRfb2YobGluZXNbaV0pCisgICAgICAgICMgQSBjb21t
+YW5kIGF0IGNvbHVtbiAwIGNhbiBiZSBmb2xsb3dlZCBieSBvdXRwdXQgYXQgY29sdW1uIDAKKyAg
+ICAgICAgcHJvbXB0ID0gYmFzZSA9PSAwCisgICAgICAgIGogPSBpICsgMQorICAgICAgICB3aGls
+ZSBqIDwgbjoKKyAgICAgICAgICAgIGxpbmUgPSBsaW5lc1tqXQorICAgICAgICAgICAgaWYgRkVO
+Q0VfUkUubWF0Y2gobGluZSk6CisgICAgICAgICAgICAgICAgYnJlYWsKKyAgICAgICAgICAgIGlm
+IGxpbmUuc3RyaXAoKToKKyAgICAgICAgICAgICAgICBpbmQgPSBpbmRlbnRfb2YobGluZSkKKyAg
+ICAgICAgICAgICAgICBpZiBwcm9tcHQ6CisgICAgICAgICAgICAgICAgICAgICMgTGluZXMgYXQg
+Y29sdW1uIDAgdGhhdCBmb2xsb3cgYSBwcm9tcHQgYXJlIG91dHB1dAorICAgICAgICAgICAgICAg
+ICAgICBpZiBpbmQgPT0gMCBhbmQgbm90IGxpbmVzW2ogLSAxXS5zdHJpcCgpOgorICAgICAgICAg
+ICAgICAgICAgICAgICAgYnJlYWsKKyAgICAgICAgICAgICAgICBlbGlmIGluZCA9PSAwOgorICAg
+ICAgICAgICAgICAgICAgICBicmVhaworICAgICAgICAgICAgZWxzZToKKyAgICAgICAgICAgICAg
+ICAjIFN0b3AgYXQgYSBibGFuayBsaW5lIGZvbGxvd2VkIGJ5IHRleHQgYXQgY29sdW1uIDAKKyAg
+ICAgICAgICAgICAgICBrID0gagorICAgICAgICAgICAgICAgIHdoaWxlIGsgPCBuIGFuZCBub3Qg
+bGluZXNba10uc3RyaXAoKToKKyAgICAgICAgICAgICAgICAgICAgayArPSAxCisgICAgICAgICAg
+ICAgICAgaWYgayA9PSBuIG9yIGluZGVudF9vZihsaW5lc1trXSkgPT0gMCBhbmQgbm90IFBST01Q
+VF9SRS5tYXRjaChsaW5lc1trXSk6CisgICAgICAgICAgICAgICAgICAgIGJyZWFrCisgICAgICAg
+ICAgICAgICAgaWYgcHJvbXB0IGFuZCBpbmRlbnRfb2YobGluZXNba10pID4gMDoKKyAgICAgICAg
+ICAgICAgICAgICAgYnJlYWsKKyAgICAgICAgICAgIGogKz0gMQorICAgICAgICByZXR1cm4gagor
+CisgICAgZGVmIGxpc3RfaXRlbXMoc2VsZiwgbGluZXMsIGkpOgorICAgICAgICAiIiJDb2xsZWN0
+IHRoZSBpdGVtcyBvZiB0aGUgbGlzdCBzdGFydGluZyBhdCBsaW5lIGkuCisKKyAgICAgICAgUmV0
+dXJuIHRoZSBpbmRleCBhZnRlciB0aGUgbGlzdCBhbmQgYSBsaXN0IG9mCisgICAgICAgIChtYXJr
+ZXIsIGl0ZW0gbGluZXMpIHR1cGxlcywgaXRlbSBsaW5lcyBiZWluZyByZWxhdGl2ZSB0byB0aGUK
+KyAgICAgICAgaXRlbSB0ZXh0IGNvbHVtbi4KKyAgICAgICAgIiIiCisgICAgICAgIG4gPSBsZW4o
+bGluZXMpCisgICAgICAgIG0gPSBNQVJLRVJfUkUubWF0Y2gobGluZXNbaV0pCisgICAgICAgIGlu
+ZCA9IGxlbihtLmdyb3VwKDEpKQorICAgICAgICBpdGVtcyA9IFtdCisgICAgICAgIHdoaWxlIGkg
+PCBuOgorICAgICAgICAgICAgbSA9IE1BUktFUl9SRS5tYXRjaChsaW5lc1tpXSkKKyAgICAgICAg
+ICAgIGlmIG5vdCBtIG9yIGxlbihtLmdyb3VwKDEpKSAhPSBpbmQ6CisgICAgICAgICAgICAgICAg
+YnJlYWsKKyAgICAgICAgICAgIGNvbCA9IGluZCArIGxlbihtLmdyb3VwKDIpKSArIGxlbihtLmdy
+b3VwKDMpKQorICAgICAgICAgICAgYm9keSA9IFttLmdyb3VwKDQpXQorICAgICAgICAgICAgaiA9
+IGkgKyAxCisgICAgICAgICAgICB3aGlsZSBqIDwgbjoKKyAgICAgICAgICAgICAgICBsaW5lID0g
+bGluZXNbal0KKyAgICAgICAgICAgICAgICBpZiBub3QgbGluZS5zdHJpcCgpOgorICAgICAgICAg
+ICAgICAgICAgICBrID0gagorICAgICAgICAgICAgICAgICAgICB3aGlsZSBrIDwgbiBhbmQgbm90
+IGxpbmVzW2tdLnN0cmlwKCk6CisgICAgICAgICAgICAgICAgICAgICAgICBrICs9IDEKKyAgICAg
+ICAgICAgICAgICAgICAgaWYgayA8IG4gYW5kIGluZGVudF9vZihsaW5lc1trXSkgPiBpbmQgXAor
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFuZCBub3QgKE1BUktFUl9SRS5tYXRjaChsaW5l
+c1trXSkKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhbmQgaW5kZW50X29m
+KGxpbmVzW2tdKSA8PSBpbmQpOgorICAgICAgICAgICAgICAgICAgICAgICAgYm9keSArPSBbJydd
+ICogKGsgLSBqKQorICAgICAgICAgICAgICAgICAgICAgICAgaiA9IGsKKyAgICAgICAgICAgICAg
+ICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICAgICAgICAgIGJyZWFrCisgICAgICAgICAg
+ICAgICAgbGluZCA9IGluZGVudF9vZihsaW5lKQorICAgICAgICAgICAgICAgIGxtID0gTUFSS0VS
+X1JFLm1hdGNoKGxpbmUpCisgICAgICAgICAgICAgICAgaWYgbG0gYW5kIGxpbmQgPD0gaW5kOgor
+ICAgICAgICAgICAgICAgICAgICBicmVhaworICAgICAgICAgICAgICAgIGlmIGxpbmQgPj0gY29s
+OgorICAgICAgICAgICAgICAgICAgICBib2R5LmFwcGVuZChsaW5lW2NvbDpdKQorICAgICAgICAg
+ICAgICAgIGVsaWYgbGluZCA+IGluZCBvciBub3QgbGluZXNbaiAtIDFdLnN0cmlwKCk6CisgICAg
+ICAgICAgICAgICAgICAgIGJvZHkuYXBwZW5kKGxpbmUuc3RyaXAoKSkKKyAgICAgICAgICAgICAg
+ICBlbHNlOgorICAgICAgICAgICAgICAgICAgICAjIEEgbGluZSBhdCB0aGUgbGlzdCBpbmRlbnQg
+dGhhdCBpcyBub3QgYW4gaXRlbQorICAgICAgICAgICAgICAgICAgICAjIHN0YXlzIGluIHRoZSBp
+dGVtLCBvbiBpdHMgb3duIGxpbmUKKyAgICAgICAgICAgICAgICAgICAgaWYgbGluZCA8IGluZCBv
+ciBQUk9NUFRfUkUubWF0Y2gobGluZSk6CisgICAgICAgICAgICAgICAgICAgICAgICBicmVhawor
+ICAgICAgICAgICAgICAgICAgICBib2R5LmFwcGVuZCgnXHgwMCcgKyBsaW5lLnN0cmlwKCkpCisg
+ICAgICAgICAgICAgICAgaiArPSAxCisgICAgICAgICAgICBpdGVtcy5hcHBlbmQoKG0uZ3JvdXAo
+MiksIGJvZHkpKQorICAgICAgICAgICAgaSA9IGoKKyAgICAgICAgICAgICMgQSBibGFuayBsaW5l
+IGJldHdlZW4gdHdvIGl0ZW1zIG9mIHRoZSBzYW1lIGxpc3QKKyAgICAgICAgICAgIGsgPSBpCisg
+ICAgICAgICAgICB3aGlsZSBrIDwgbiBhbmQgbm90IGxpbmVzW2tdLnN0cmlwKCk6CisgICAgICAg
+ICAgICAgICAgayArPSAxCisgICAgICAgICAgICBpZiBrIDwgbiBhbmQgayA+IGk6CisgICAgICAg
+ICAgICAgICAga20gPSBNQVJLRVJfUkUubWF0Y2gobGluZXNba10pCisgICAgICAgICAgICAgICAg
+aWYga20gYW5kIGxlbihrbS5ncm91cCgxKSkgPT0gaW5kOgorICAgICAgICAgICAgICAgICAgICBp
+dGVtc1stMV1bMV0uYXBwZW5kKCcnKQorICAgICAgICAgICAgICAgICAgICBpID0gaworICAgICAg
+ICByZXR1cm4gaSwgaXRlbXMKKworICAgIGRlZiByZW5kZXJfbGlzdChzZWxmLCBpdGVtcywgbGlu
+ZW5vKToKKyAgICAgICAgb3V0ID0gWycnXQorICAgICAgICBmb3IgbWFya2VyLCBib2R5IGluIGl0
+ZW1zOgorICAgICAgICAgICAgbnVtID0gcmUubWF0Y2gocidcKD8oXGQrKVsuKV0/XCk/JCcsIG1h
+cmtlcikKKyAgICAgICAgICAgIGlmIG51bToKKyAgICAgICAgICAgICAgICBwcmVmaXggPSBudW0u
+Z3JvdXAoMSkgKyAnLiAnCisgICAgICAgICAgICBlbGlmIG1hcmtlciBpbiAnLSorbyc6CisgICAg
+ICAgICAgICAgICAgcHJlZml4ID0gJy0gJworICAgICAgICAgICAgZWxzZToKKyAgICAgICAgICAg
+ICAgICBwcmVmaXggPSAnLSAnCisgICAgICAgICAgICAgICAgYm9keSA9IFttYXJrZXIgKyAnICcg
+KyBib2R5WzBdXSArIGJvZHlbMTpdCisgICAgICAgICAgICBsb29zZSA9IGJvb2woYm9keSkgYW5k
+IGJvZHlbLTFdID09ICcnCisgICAgICAgICAgICBzdWIgPSBzZWxmLmJsb2NrcyhbYi5sc3RyaXAo
+J1x4MDAnKSBpZiBiLnN0YXJ0c3dpdGgoJ1x4MDAnKSBlbHNlIGIKKyAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICBmb3IgYiBpbiBzZWxmLm1hcmtfYnJlYWtzKGJvZHkpXSwgbGluZW5vKQor
+ICAgICAgICAgICAgd2hpbGUgc3ViIGFuZCBub3Qgc3ViWzBdLnN0cmlwKCk6CisgICAgICAgICAg
+ICAgICAgc3ViLnBvcCgwKQorICAgICAgICAgICAgd2hpbGUgc3ViIGFuZCBub3Qgc3ViWy0xXS5z
+dHJpcCgpOgorICAgICAgICAgICAgICAgIHN1Yi5wb3AoKQorICAgICAgICAgICAgcGFkID0gJyAn
+ICogbGVuKHByZWZpeCkKKyAgICAgICAgICAgIGZvciBrLCBsaW5lIGluIGVudW1lcmF0ZShzdWIp
+OgorICAgICAgICAgICAgICAgIGlmIGsgPT0gMDoKKyAgICAgICAgICAgICAgICAgICAgb3V0LmFw
+cGVuZChwcmVmaXggKyBsaW5lKQorICAgICAgICAgICAgICAgIGVsc2U6CisgICAgICAgICAgICAg
+ICAgICAgIG91dC5hcHBlbmQocGFkICsgbGluZSBpZiBsaW5lLnN0cmlwKCkgZWxzZSAnJykKKyAg
+ICAgICAgICAgIGlmIGxvb3NlOgorICAgICAgICAgICAgICAgIG91dC5hcHBlbmQoJycpCisgICAg
+ICAgIG91dC5hcHBlbmQoJycpCisgICAgICAgIHJldHVybiBvdXQKKworICAgIGRlZiBtYXJrX2Jy
+ZWFrcyhzZWxmLCBib2R5KToKKyAgICAgICAgIiIiSm9pbiB0aGUgbGluZXMga2VwdCBvbiB0aGVp
+ciBvd24gbGluZSB0byB0aGUgcHJldmlvdXMgb25lLgorCisgICAgICAgIFRoZXkgYXJlIHJlbmRl
+cmVkIHdpdGggYSBoYXJkIGxpbmUgYnJlYWsuCisgICAgICAgICIiIgorICAgICAgICBvdXQgPSBb
+XQorICAgICAgICBmb3IgbGluZSBpbiBib2R5OgorICAgICAgICAgICAgaWYgbGluZS5zdGFydHN3
+aXRoKCdceDAwJykgYW5kIG91dCBhbmQgb3V0Wy0xXS5zdHJpcCgpOgorICAgICAgICAgICAgICAg
+IG91dFstMV0gPSBvdXRbLTFdICsgJ1x4MDEnCisgICAgICAgICAgICAgICAgb3V0LmFwcGVuZChs
+aW5lWzE6XSkKKyAgICAgICAgICAgIGVsc2U6CisgICAgICAgICAgICAgICAgb3V0LmFwcGVuZChs
+aW5lKQorICAgICAgICByZXR1cm4gb3V0CisKKyAgICBkZWYgcGFyYWdyYXBoKHNlbGYsIGJsb2Nr
+KToKKyAgICAgICAgb3V0ID0gW10KKyAgICAgICAgZm9yIGssIGxpbmUgaW4gZW51bWVyYXRlKGJs
+b2NrKToKKyAgICAgICAgICAgIGZvcmNlZCA9IGxpbmUuZW5kc3dpdGgoJ1x4MDEnKQorICAgICAg
+ICAgICAgbGluZSA9IGxpbmUucnN0cmlwKCdceDAxJykKKyAgICAgICAgICAgIHRleHQgPSBpbmxp
+bmUobGluZSkKKyAgICAgICAgICAgIGlmIGsgKyAxIDwgbGVuKGJsb2NrKToKKyAgICAgICAgICAg
+ICAgICBueHQgPSBibG9ja1trICsgMV0ucnN0cmlwKCdceDAxJykKKyAgICAgICAgICAgICAgICB3
+b3JkID0gbnh0LnNwbGl0KClbMF0gaWYgbnh0LnNwbGl0KCkgZWxzZSAnJworICAgICAgICAgICAg
+ICAgIGlmIGZvcmNlZCBvciBzZWxmLmlzX2JyZWFrKGxpbmUsIG54dCwgd29yZCk6CisgICAgICAg
+ICAgICAgICAgICAgIHRleHQgKz0gJ1xcJworICAgICAgICAgICAgb3V0LmFwcGVuZCh0ZXh0KQor
+ICAgICAgICByZXR1cm4gb3V0CisKKyAgICBkZWYgaXNfYnJlYWsoc2VsZiwgbGluZSwgbnh0LCB3
+b3JkKToKKyAgICAgICAgIiIiVGVsbCBpZiB0aGUgbGluZSBicmVhayBiZXR3ZWVuIHR3byBsaW5l
+cyBtdXN0IGJlIGtlcHQuIiIiCisgICAgICAgIGlmIHJlLm1hdGNoKHInXFtcdytcXTo/XHMrXFMr
+Oi8vJywgbnh0KToKKyAgICAgICAgICAgIHJldHVybiBUcnVlCisgICAgICAgIGlmIHJlLm1hdGNo
+KHInKG5vdGV8d2FybmluZ3xpbXBvcnRhbnQpXGInLCBueHQsIHJlLkkpOgorICAgICAgICAgICAg
+cmV0dXJuIFRydWUKKyAgICAgICAgaWYgbGluZS5lbmRzd2l0aCgnOicpOgorICAgICAgICAgICAg
+cmV0dXJuIFRydWUKKyAgICAgICAgcmV0dXJuIGxlbihsaW5lKSArIDEgKyBsZW4od29yZCkgPD0g
+c2VsZi53cmFwIC0gOAorCisKK2RlZiByZWFkbWVfdGFyZ2V0KHBhdGgpOgorICAgIGQsIGJhc2Ug
+PSBvcy5wYXRoLnNwbGl0KHBhdGgpCisgICAgbmFtZSA9IGJhc2UubG93ZXIoKQorICAgIGlmIG5h
+bWUuZW5kc3dpdGgoJy50eHQnKToKKyAgICAgICAgbmFtZSA9IG5hbWVbOi00XQorICAgIHJldHVy
+biBvcy5wYXRoLmpvaW4oZCwgbmFtZSArICcubWQnKQorCisKKyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMKKyMgQXNjaWlEb2MgZG9jdW1lbnRzCisjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjCisKK2RlZiBh
+c2NpaWRvY190YXJnZXQocGF0aCk6CisgICAgcmV0dXJuIG9zLnBhdGguc3BsaXRleHQocGF0aClb
+MF0gKyAnLm1kJworCisKK0FET0NfVElUTEVfUkUgPSByZS5jb21waWxlKHInXig9KykgKyhcUy4q
+PylccyokJykKK0FET0NfSU5DTFVERV9SRSA9IHJlLmNvbXBpbGUocideaW5jbHVkZTo6KFteXFtd
+KylcW1xdXHMqJCcpCitBRE9DX0FOQ0hPUl9SRSA9IHJlLmNvbXBpbGUocideXFtcWyhbXlxdLF0r
+KVxdXF0kJykKK0FET0NfREVMSU1fUkUgPSByZS5jb21waWxlKHInXigtezQsfXxcLns0LH18XCt7
+NCx9fC97NCx9fF97NCx9fFwqezQsfXw9ezQsfXxcfD17Myx9KSQnKQorIyBBdHRyaWJ1dGVzIHdo
+b3NlIHZhbHVlIGlzIGNvbXB1dGVkIHdoZW4gdGhlIGRvY3VtZW50IGlzIGJ1aWx0CitBRE9DX0RZ
+TkFNSUNfUkUgPSByZS5jb21waWxlKHInKD88IVxcKVx7KHN5c1syM10/OltefV0qfGxvY2FsZGF0
+ZXxsb2NhbHRpbWV8ZG9jZGF0ZXxkb2N0aW1lKVx9JykKK0FETU9OSVRJT05TID0gWydub3RlJywg
+J3RpcCcsICdpbXBvcnRhbnQnLCAnd2FybmluZycsICdjYXV0aW9uJ10KKworIyBhc2NpaWRvYyBz
+ZXR0aW5ncyBmb3IgdGhlIGNvbnZlcnNpb246IHRoZSB0eXBvZ3JhcGhpYyByZXBsYWNlbWVudHMK
+KyMgZ2l2ZSBiYWNrIHRoZSB0ZXh0IHRoZXkgbWF0Y2gsIHNvIHRoYXQgIi0tIiwgIi4uLiIsICIt
+PiIgb3IgIihDKSIgc3RheQorIyBhcyB0aGV5IGFyZSBpbiB0aGUgc291cmNlcworQURPQ19DT05G
+ID0gciIiIgorW3JlcGxhY2VtZW50c10KKyg/PCFcXClcKENcKT0oQykKKyg/PCFcXClcKFJcKT0o
+UikKKyg/PCFcXClcKFRNXCk9KFRNKQorKF4tLSApPVwxCisoXG4tLSApfCggLS0gKXwoIC0tXG4p
+PVwxXDJcMworKFx3KS0tKFx3KT1cMS0tXDIKKyhcdyknKFx3KT1cMSdcMgorKD88IVxcKVwuXC5c
+Lj0uLi4KKyg/PCFcXCktJmd0Oz0tJmd0OworKD88IVxcKVw9Jmd0Oz09Jmd0OworKD88IVxcKSZs
+dDstPSZsdDstCisoPzwhXFwpJmx0O1w9PSZsdDs9CisiIiIKKworCitkZWYgYWRvY19saW5lcyh0
+ZXh0KToKKyAgICAiIiJZaWVsZCAobGluZSwgaW5fYmxvY2spIGZvciBlYWNoIGxpbmUgb2YgYW4g
+QXNjaWlEb2MgZG9jdW1lbnQuIiIiCisgICAgZGVsaW0gPSBOb25lCisgICAgZm9yIGxpbmUgaW4g
+dGV4dC5zcGxpdCgnXG4nKToKKyAgICAgICAgbSA9IEFET0NfREVMSU1fUkUubWF0Y2gobGluZSkK
+KyAgICAgICAgaWYgZGVsaW06CisgICAgICAgICAgICB5aWVsZCBsaW5lLCBUcnVlCisgICAgICAg
+ICAgICBpZiBtIGFuZCBsaW5lID09IGRlbGltOgorICAgICAgICAgICAgICAgIGRlbGltID0gTm9u
+ZQorICAgICAgICBlbGlmIG06CisgICAgICAgICAgICBkZWxpbSA9IGxpbmUKKyAgICAgICAgICAg
+IHlpZWxkIGxpbmUsIFRydWUKKyAgICAgICAgZWxzZToKKyAgICAgICAgICAgIHlpZWxkIGxpbmUs
+IEZhbHNlCisKKworZGVmIGFkb2NfaW5jbHVkZV9vbmx5KHBhdGgpOgorICAgICIiIlJldHVybiB0
+aGUgaW5jbHVkZXMgb2YgYSBmaWxlIHRoYXQgaGFzIG5vIHRpdGxlIGFuZCBubyB0ZXh0LiIiIgor
+ICAgIHRyeToKKyAgICAgICAgd2l0aCBvcGVuKHBhdGgsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6
+CisgICAgICAgICAgICB0ZXh0ID0gZi5yZWFkKCkKKyAgICBleGNlcHQgT1NFcnJvcjoKKyAgICAg
+ICAgcmV0dXJuIE5vbmUKKyAgICBpbmNsdWRlcyA9IFtdCisgICAgZm9yIGxpbmUgaW4gdGV4dC5z
+cGxpdCgnXG4nKToKKyAgICAgICAgbSA9IEFET0NfSU5DTFVERV9SRS5tYXRjaChsaW5lKQorICAg
+ICAgICBpZiBtOgorICAgICAgICAgICAgaW5jbHVkZXMuYXBwZW5kKG0uZ3JvdXAoMSkpCisgICAg
+ICAgIGVsaWYgbGluZS5zdHJpcCgpIGFuZCBub3QgbGluZS5zdGFydHN3aXRoKCcvLycpOgorICAg
+ICAgICAgICAgcmV0dXJuIE5vbmUKKyAgICByZXR1cm4gaW5jbHVkZXMKKworCitkZWYgYWRvY19l
+eHBhbmRfaW5jbHVkZShwYXRoLCBuYW1lKToKKyAgICAiIiJMaXN0IHRoZSBkb2N1bWVudHMgYW4g
+aW5jbHVkZSBzdGFuZHMgZm9yLiIiIgorICAgIGNoaWxkID0gb3MucGF0aC5qb2luKG9zLnBhdGgu
+ZGlybmFtZShwYXRoKSwgbmFtZSkKKyAgICBpbmNsdWRlcyA9IGFkb2NfaW5jbHVkZV9vbmx5KGNo
+aWxkKSBpZiBuYW1lLmVuZHN3aXRoKCcuYWRvYycpIGVsc2UgTm9uZQorICAgIGlmIGluY2x1ZGVz
+IGlzIE5vbmU6CisgICAgICAgIHJldHVybiBbbmFtZV0KKyAgICBvdXQgPSBbXQorICAgIGZvciBp
+bmMgaW4gaW5jbHVkZXM6CisgICAgICAgIG91dCArPSBhZG9jX2V4cGFuZF9pbmNsdWRlKGNoaWxk
+LCBpbmMpCisgICAgcmV0dXJuIG91dAorCisKK2NsYXNzIEFzY2lpZG9jQ29udmVydGVyOgorICAg
+IGRlZiBfX2luaXRfXyhzZWxmLCBwYXRoLCB0ZXh0KToKKyAgICAgICAgc2VsZi5wYXRoID0gcGF0
+aAorICAgICAgICBzZWxmLnRleHQgPSB0ZXh0CisgICAgICAgIHNlbGYuY2FwdGlvbiA9IE5vbmUK
+KworICAgIGRlZiBwcmVwcm9jZXNzKHNlbGYpOgorICAgICAgICAiIiJQcmVwYXJlIHRoZSBzb3Vy
+Y2UgZm9yIHRoZSBjb252ZXJzaW9uLgorCisgICAgICAgIEluY2x1ZGVzIGJlY29tZSBtYXJrZXJz
+IHRoYXQgYXJlIHR1cm5lZCBpbnRvIHRvY3RyZWVzIGxhdGVyLgorICAgICAgICBQYXJ0IHRpdGxl
+cyBvZiBhIGJvb2sgKCI9IFBhcnQiKSBiZWNvbWUgdG9jdHJlZSBjYXB0aW9ucy4KKyAgICAgICAg
+IiIiCisgICAgICAgIG91dCA9IFtdCisgICAgICAgIGxldmVscyA9IFtdCisgICAgICAgIGRvY190
+aXRsZSA9IFRydWUKKyAgICAgICAgbGluZXMgPSBsaXN0KGFkb2NfbGluZXMoc2VsZi50ZXh0KSkK
+KyAgICAgICAgZm9yIGxpbmVubywgKGxpbmUsIGluX2Jsb2NrKSBpbiBlbnVtZXJhdGUobGluZXMs
+IDEpOgorICAgICAgICAgICAgbSA9IEFET0NfSU5DTFVERV9SRS5tYXRjaChsaW5lKQorICAgICAg
+ICAgICAgaWYgbToKKyAgICAgICAgICAgICAgICBmb3IgbmFtZSBpbiBhZG9jX2V4cGFuZF9pbmNs
+dWRlKHNlbGYucGF0aCwgbS5ncm91cCgxKSk6CisgICAgICAgICAgICAgICAgICAgIGlmIGluX2Js
+b2NrOgorICAgICAgICAgICAgICAgICAgICAgICAgb3V0LmFwcGVuZChmJ0JSSU5DTFVERSB7bmFt
+ZX0nKQorICAgICAgICAgICAgICAgICAgICBlbHNlOgorICAgICAgICAgICAgICAgICAgICAgICAg
+b3V0ICs9IFsnJywgZidCUklOQ0xVREUge25hbWV9JywgJyddCisgICAgICAgICAgICAgICAgY29u
+dGludWUKKyAgICAgICAgICAgIGlmIGluX2Jsb2NrOgorICAgICAgICAgICAgICAgIG91dC5hcHBl
+bmQobGluZSkKKyAgICAgICAgICAgICAgICBjb250aW51ZQorICAgICAgICAgICAgbSA9IEFET0Nf
+QU5DSE9SX1JFLm1hdGNoKGxpbmUpCisgICAgICAgICAgICBpZiBtIGFuZCBub3Qgc2VsZi5iZWZv
+cmVfdGl0bGUobGluZXMsIGxpbmVubyk6CisgICAgICAgICAgICAgICAgIyBBbiBhbmNob3Igb24g
+YSBibG9jazogRG9jQm9vayBkcm9wcyBpdCwga2VlcCBpdCBhc2lkZS4KKyAgICAgICAgICAgICAg
+ICAjIFJpZ2h0IGFmdGVyIGEgdGl0bGUsIGl0IGlzIG1lYW50IGZvciB0aGUgc2VjdGlvbi4KKyAg
+ICAgICAgICAgICAgICBhbmNob3IgPSBbJycsICdCUkFOQ0hPUiAnICsgbS5ncm91cCgxKSwgJydd
+CisgICAgICAgICAgICAgICAgbGFzdCA9IGxlbihvdXQpIC0gMQorICAgICAgICAgICAgICAgIHdo
+aWxlIGxhc3QgPj0gMCBhbmQgbm90IG91dFtsYXN0XS5zdHJpcCgpOgorICAgICAgICAgICAgICAg
+ICAgICBsYXN0IC09IDEKKyAgICAgICAgICAgICAgICBpZiBsYXN0ID49IDAgYW5kIEFET0NfVElU
+TEVfUkUubWF0Y2gob3V0W2xhc3RdKToKKyAgICAgICAgICAgICAgICAgICAgaWYgbGFzdCA+IDAg
+YW5kIEFET0NfQU5DSE9SX1JFLm1hdGNoKG91dFtsYXN0IC0gMV0pOgorICAgICAgICAgICAgICAg
+ICAgICAgICAgbGFzdCAtPSAxCisgICAgICAgICAgICAgICAgICAgIG91dFtsYXN0Omxhc3RdID0g
+YW5jaG9yCisgICAgICAgICAgICAgICAgZWxzZToKKyAgICAgICAgICAgICAgICAgICAgb3V0ICs9
+IGFuY2hvcgorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICBtID0gQURPQ19U
+SVRMRV9SRS5tYXRjaChsaW5lKQorICAgICAgICAgICAgaWYgbSBhbmQgbGVuKG0uZ3JvdXAoMSkp
+ID09IDE6CisgICAgICAgICAgICAgICAgaWYgZG9jX3RpdGxlOgorICAgICAgICAgICAgICAgICAg
+ICAjIFRoZSBkb2N1bWVudCB0aXRsZSBpcyBhIGxldmVsIDEgaGVhZGluZworICAgICAgICAgICAg
+ICAgICAgICBvdXQuYXBwZW5kKCc9PSAnICsgbS5ncm91cCgyKSkKKyAgICAgICAgICAgICAgICAg
+ICAgbGV2ZWxzLmFwcGVuZCgyKQorICAgICAgICAgICAgICAgICAgICBkb2NfdGl0bGUgPSBGYWxz
+ZQorICAgICAgICAgICAgICAgIGVsc2U6CisgICAgICAgICAgICAgICAgICAgIG91dCArPSBbJycs
+ICdCUlBBUlQgJyArIG0uZ3JvdXAoMiksICcnXQorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisg
+ICAgICAgICAgICBpZiBtOgorICAgICAgICAgICAgICAgIGxldmVscy5hcHBlbmQobGVuKG0uZ3Jv
+dXAoMSkpKQorICAgICAgICAgICAgICAgIGRvY190aXRsZSA9IEZhbHNlCisgICAgICAgICAgICBp
+ZiBBRE9DX0RZTkFNSUNfUkUuc2VhcmNoKGxpbmUpOgorICAgICAgICAgICAgICAgIHdhcm4oc2Vs
+Zi5wYXRoLCBsaW5lbm8sICdhdHRyaWJ1dGUgY29tcHV0ZWQgYXQgYnVpbGQgdGltZSBrZXB0IGFz
+IHRleHQnKQorICAgICAgICAgICAgICAgIGxpbmUgPSBBRE9DX0RZTkFNSUNfUkUuc3ViKHInXFx7
+XDF9JywgbGluZSkKKyAgICAgICAgICAgIG91dC5hcHBlbmQobGluZSkKKyAgICAgICAgIyBUaGUg
+Zmlyc3QgaGVhZGluZyBsZXZlbCBvZiB0aGUgZmlsZSBiZWNvbWVzIGEgbGV2ZWwgMSBoZWFkaW5n
+CisgICAgICAgIHNlbGYub2Zmc2V0ID0gMiAtIG1pbihsZXZlbHMpIGlmIGxldmVscyBlbHNlIDAK
+KyAgICAgICAgcmV0dXJuICdcbicuam9pbihvdXQpCisKKyAgICBAc3RhdGljbWV0aG9kCisgICAg
+ZGVmIGJlZm9yZV90aXRsZShsaW5lcywgc3RhcnQpOgorICAgICAgICAiIiJUZWxsIGlmIHRoZSBu
+ZXh0IGJsb2NrIGFmdGVyIGEgbGluZSBpcyBhIHNlY3Rpb24gdGl0bGUuIiIiCisgICAgICAgIGZv
+ciBsaW5lLCBpbl9ibG9jayBpbiBsaW5lc1tzdGFydDpdOgorICAgICAgICAgICAgaWYgbGluZS5z
+dHJpcCgpOgorICAgICAgICAgICAgICAgIHJldHVybiBub3QgaW5fYmxvY2sgYW5kIGJvb2woQURP
+Q19USVRMRV9SRS5tYXRjaChsaW5lKSkKKyAgICAgICAgcmV0dXJuIEZhbHNlCisKKyAgICBkZWYg
+cnVuKHNlbGYsIGNtZCwgZGF0YSk6CisgICAgICAgIHRyeToKKyAgICAgICAgICAgIHJldHVybiBz
+dWJwcm9jZXNzLnJ1bihjbWQsIGlucHV0PWRhdGEsIGNhcHR1cmVfb3V0cHV0PVRydWUsCisgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdGV4dD1UcnVlLCBjaGVjaz1UcnVlKS5zdGRv
+dXQKKyAgICAgICAgZXhjZXB0IEZpbGVOb3RGb3VuZEVycm9yOgorICAgICAgICAgICAgc3lzLmV4
+aXQoZiJ7Y21kWzBdfSBpcyBuZWVkZWQgdG8gY29udmVydCBBc2NpaURvYyBkb2N1bWVudHMiKQor
+ICAgICAgICBleGNlcHQgc3VicHJvY2Vzcy5DYWxsZWRQcm9jZXNzRXJyb3IgYXMgZToKKyAgICAg
+ICAgICAgIHN5cy5leGl0KGYie3NlbGYucGF0aH06IHtjbWRbMF19IGZhaWxlZDpcbntlLnN0ZGVy
+cn0iKQorCisgICAgZGVmIGNvbnZlcnQoc2VsZik6CisgICAgICAgIGlmIGFkb2NfaW5jbHVkZV9v
+bmx5KHNlbGYucGF0aCkgaXMgbm90IE5vbmU6CisgICAgICAgICAgICByZXR1cm4gTm9uZQorICAg
+ICAgICBzb3VyY2UgPSBzZWxmLnByZXByb2Nlc3MoKQorICAgICAgICB3aXRoIHRlbXBmaWxlLk5h
+bWVkVGVtcG9yYXJ5RmlsZSgndycsIHN1ZmZpeD0nLmNvbmYnKSBhcyBjb25mOgorICAgICAgICAg
+ICAgY29uZi53cml0ZShBRE9DX0NPTkYpCisgICAgICAgICAgICBjb25mLmZsdXNoKCkKKyAgICAg
+ICAgICAgIGRvY2Jvb2sgPSBzZWxmLnJ1bihbJ2FzY2lpZG9jJywgJy1iJywgJ2RvY2Jvb2snLCAn
+LWQnLCAnYm9vaycsCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICctZicsIGNvbmYu
+bmFtZSwgJy1hJywgZidsZXZlbG9mZnNldD17c2VsZi5vZmZzZXR9JywKKyAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgJy1vJywgJy0nLCAnLSddLCBzb3VyY2UpCisgICAgICAgIGFzdCA9
+IGpzb24ubG9hZHMoc2VsZi5ydW4oWydwYW5kb2MnLCAnLWYnLCAnZG9jYm9vaycsICctdCcsICdq
+c29uJ10sIGRvY2Jvb2spKQorICAgICAgICBhc3RbJ2Jsb2NrcyddID0gc2VsZi5ibG9ja3MoYXN0
+WydibG9ja3MnXSkKKyAgICAgICAgbWQgPSBzZWxmLnJ1bihbJ3BhbmRvYycsICctZicsICdqc29u
+JywgJy10JywgJ2NvbW1vbm1hcmtfeC10ZXhfbWF0aF9kb2xsYXJzLXNtYXJ0JywKKyAgICAgICAg
+ICAgICAgICAgICAgICAgJy0td3JhcD1wcmVzZXJ2ZSddLCBqc29uLmR1bXBzKGFzdCkpCisgICAg
+ICAgICMgTXlTVCBhZG1vbml0aW9ucworICAgICAgICBtZCA9IHJlLnN1YihyJ14oICo6ezMsfSkg
+XHtcLignICsgJ3wnLmpvaW4oQURNT05JVElPTlMpICsgcicpXH0kJywKKyAgICAgICAgICAgICAg
+ICAgICAgcidcMXtcMn0nLCBtZCwgZmxhZ3M9cmUuTSkKKyAgICAgICAgcmV0dXJuIG1kCisKKyAg
+ICAjIEFTVCBoZWxwZXJzIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLQorCisgICAgQHN0YXRpY21ldGhvZAorICAgIGRlZiByYXcodGV4
+dCk6CisgICAgICAgIHJldHVybiB7J3QnOiAnUmF3QmxvY2snLCAnYyc6IFsnbWFya2Rvd24nLCB0
+ZXh0XX0KKworICAgIEBzdGF0aWNtZXRob2QKKyAgICBkZWYgdGV4dF9vZihpbmxpbmVzKToKKyAg
+ICAgICAgb3V0ID0gW10KKyAgICAgICAgZm9yIGkgaW4gaW5saW5lczoKKyAgICAgICAgICAgIGlm
+IGlbJ3QnXSA9PSAnU3RyJzoKKyAgICAgICAgICAgICAgICBvdXQuYXBwZW5kKGlbJ2MnXSkKKyAg
+ICAgICAgICAgIGVsaWYgaVsndCddIGluICgnU3BhY2UnLCAnU29mdEJyZWFrJywgJ0xpbmVCcmVh
+aycpOgorICAgICAgICAgICAgICAgIG91dC5hcHBlbmQoJyAnKQorICAgICAgICAgICAgZWxpZiBp
+Wyd0J10gaW4gKCdDb2RlJywgJ01hdGgnKToKKyAgICAgICAgICAgICAgICBvdXQuYXBwZW5kKGlb
+J2MnXVsxXSkKKyAgICAgICAgICAgIGVsaWYgaXNpbnN0YW5jZShpLmdldCgnYycpLCBsaXN0KToK
+KyAgICAgICAgICAgICAgICBjID0gaVsnYyddCisgICAgICAgICAgICAgICAgaWYgYyBhbmQgaXNp
+bnN0YW5jZShjWzBdLCBkaWN0KToKKyAgICAgICAgICAgICAgICAgICAgb3V0LmFwcGVuZChBc2Np
+aWRvY0NvbnZlcnRlci50ZXh0X29mKGMpKQorICAgICAgICAgICAgICAgIGZvciBzdWIgaW4gYzoK
+KyAgICAgICAgICAgICAgICAgICAgaWYgaXNpbnN0YW5jZShzdWIsIGxpc3QpIGFuZCBzdWIgYW5k
+IGlzaW5zdGFuY2Uoc3ViWzBdLCBkaWN0KToKKyAgICAgICAgICAgICAgICAgICAgICAgIG91dC5h
+cHBlbmQoQXNjaWlkb2NDb252ZXJ0ZXIudGV4dF9vZihzdWIpKQorICAgICAgICByZXR1cm4gJycu
+am9pbihvdXQpCisKKyAgICBkZWYgdGFyZ2V0KHNlbGYsIGlkZW50KToKKyAgICAgICAgIiIiUmV0
+dXJuIGEgTXlTVCB0YXJnZXQgZm9yIGFuIGFuY2hvciBzZXQgaW4gdGhlIHNvdXJjZXMuIiIiCisg
+ICAgICAgICMgYXNjaWlkb2MgbWFrZXMgdXAgaWRzIHN0YXJ0aW5nIHdpdGggIl8iIGZvciBldmVy
+eSBzZWN0aW9uCisgICAgICAgIGlmIGlkZW50IGFuZCBub3QgaWRlbnQuc3RhcnRzd2l0aCgnXycp
+OgorICAgICAgICAgICAgcmV0dXJuIFtzZWxmLnJhdyhmJyh7aWRlbnR9KT0nKV0KKyAgICAgICAg
+cmV0dXJuIFtdCisKKyAgICBkZWYgd2FsayhzZWxmLCBvYmopOgorICAgICAgICAiIiJDb252ZXJ0
+IHRoZSBibG9ja3MgaW4gYWxsIHRoZSBjb250YWluZXJzIG9mIGEgbm9kZS4iIiIKKyAgICAgICAg
+aWYgaXNpbnN0YW5jZShvYmosIGxpc3QpOgorICAgICAgICAgICAgaWYgb2JqIGFuZCBhbGwoaXNp
+bnN0YW5jZShvLCBkaWN0KSBhbmQgby5nZXQoJ3QnKSBpbiBCTE9DS19UWVBFUyBmb3IgbyBpbiBv
+YmopOgorICAgICAgICAgICAgICAgIHJldHVybiBzZWxmLmJsb2NrcyhvYmopCisgICAgICAgICAg
+ICByZXR1cm4gW3NlbGYud2FsayhvKSBmb3IgbyBpbiBvYmpdCisgICAgICAgIGlmIGlzaW5zdGFu
+Y2Uob2JqLCBkaWN0KToKKyAgICAgICAgICAgIGlmIG9iai5nZXQoJ3QnKSA9PSAnTGluayc6Cisg
+ICAgICAgICAgICAgICAgYXR0ciwgY29udGVudCwgKHVybCwgdGl0bGUpID0gb2JqWydjJ10KKyAg
+ICAgICAgICAgICAgICAjIExpbmtzIHRvIHRhcmdldHMgb2Ygb3RoZXIgZG9jdW1lbnRzIGhhdmUg
+bm8gdGV4dDoKKyAgICAgICAgICAgICAgICAjIFNwaGlueCB1c2VzIHRoZSB0aXRsZSBvZiB0aGUg
+dGFyZ2V0CisgICAgICAgICAgICAgICAgaWYgdXJsLnN0YXJ0c3dpdGgoJyMnKSBhbmQgc2VsZi50
+ZXh0X29mKGNvbnRlbnQpID09ICc/Pz8nOgorICAgICAgICAgICAgICAgICAgICBjb250ZW50ID0g
+W10KKyAgICAgICAgICAgICAgICBpZiB1cmwuc3RhcnRzd2l0aCgnIycpIGFuZCBzZWxmLmlzX2Rv
+Y3VtZW50KHVybFsxOl0pOgorICAgICAgICAgICAgICAgICAgICAjIFRoZSB0YXJnZXQgaGFzIHRo
+ZSBuYW1lIG9mIGEgZG9jdW1lbnQ6IHNheSB0aGF0CisgICAgICAgICAgICAgICAgICAgICMgdGhl
+IGxpbmsgZ29lcyB0byB0aGUgdGFyZ2V0CisgICAgICAgICAgICAgICAgICAgIHRleHQgPSBzZWxm
+LnRleHRfb2YoY29udGVudCkKKyAgICAgICAgICAgICAgICAgICAgcm9sZSA9IGYne3tyZWZ9fWB7
+dGV4dH0gPHt1cmxbMTpdfT5gJyBpZiB0ZXh0IGVsc2UgZid7e3JlZn19YHt1cmxbMTpdfWAnCisg
+ICAgICAgICAgICAgICAgICAgIHJldHVybiB7J3QnOiAnUmF3SW5saW5lJywgJ2MnOiBbJ21hcmtk
+b3duJywgcm9sZV19CisgICAgICAgICAgICAgICAgb2JqWydjJ10gPSBbYXR0ciwgc2VsZi53YWxr
+KGNvbnRlbnQpLCBbdXJsLCB0aXRsZV1dCisgICAgICAgICAgICAgICAgcmV0dXJuIG9iagorICAg
+ICAgICAgICAgaWYgJ2MnIGluIG9iajoKKyAgICAgICAgICAgICAgICBvYmpbJ2MnXSA9IHNlbGYu
+d2FsayhvYmpbJ2MnXSkKKyAgICAgICAgcmV0dXJuIG9iagorCisgICAgZGVmIGlzX2RvY3VtZW50
+KHNlbGYsIG5hbWUpOgorICAgICAgICBkID0gb3MucGF0aC5kaXJuYW1lKHNlbGYucGF0aCkKKyAg
+ICAgICAgcmV0dXJuIGFueShvcy5wYXRoLmV4aXN0cyhvcy5wYXRoLmpvaW4oZCwgbmFtZSArIGV4
+dCkpIGZvciBleHQgaW4gKCcuYWRvYycsICcubWQnKSkKKworICAgIGRlZiBhbmNob3JzKHNlbGYs
+IGlubGluZXMpOgorICAgICAgICAiIiJUYWtlIHRoZSBhbmNob3JzIG91dCBvZiBhIGxpc3Qgb2Yg
+aW5saW5lcy4iIiIKKyAgICAgICAgZm91bmQgPSBbXQorICAgICAgICBrZXB0ID0gW10KKyAgICAg
+ICAgZm9yIGkgaW4gaW5saW5lczoKKyAgICAgICAgICAgIGlmIGlbJ3QnXSA9PSAnU3BhbicgYW5k
+IGlbJ2MnXVswXVswXSBhbmQgbm90IGlbJ2MnXVsxXToKKyAgICAgICAgICAgICAgICBmb3VuZC5h
+cHBlbmQoaVsnYyddWzBdWzBdKQorICAgICAgICAgICAgZWxzZToKKyAgICAgICAgICAgICAgICBr
+ZXB0LmFwcGVuZChpKQorICAgICAgICB3aGlsZSBrZXB0IGFuZCBrZXB0WzBdWyd0J10gaW4gKCdT
+cGFjZScsICdTb2Z0QnJlYWsnKToKKyAgICAgICAgICAgIGtlcHQucG9wKDApCisgICAgICAgIHJl
+dHVybiBmb3VuZCwga2VwdAorCisgICAgZGVmIHRvY3RyZWUoc2VsZiwgbmFtZXMpOgorICAgICAg
+ICBsaW5lcyA9IFsnYGBge3RvY3RyZWV9J10KKyAgICAgICAgaWYgc2VsZi5jYXB0aW9uOgorICAg
+ICAgICAgICAgbGluZXMuYXBwZW5kKCc6Y2FwdGlvbjogJyArIHNlbGYuY2FwdGlvbikKKyAgICAg
+ICAgICAgIHNlbGYuY2FwdGlvbiA9IE5vbmUKKyAgICAgICAgbGluZXMuYXBwZW5kKCcnKQorICAg
+ICAgICBsaW5lcyArPSBbb3MucGF0aC5zcGxpdGV4dChuKVswXSBmb3IgbiBpbiBuYW1lc10KKyAg
+ICAgICAgbGluZXMuYXBwZW5kKCdgYGAnKQorICAgICAgICByZXR1cm4gc2VsZi5yYXcoJ1xuJy5q
+b2luKGxpbmVzKSkKKworICAgIGRlZiBibG9ja3Moc2VsZiwgYmxvY2tzKToKKyAgICAgICAgb3V0
+ID0gW10KKyAgICAgICAgaW5jbHVkZXMgPSBbXQorICAgICAgICBmb3IgYiBpbiBibG9ja3M6Cisg
+ICAgICAgICAgICB0ID0gYlsndCddCisgICAgICAgICAgICBpZiB0ID09ICdQYXJhJyBhbmQgc2Vs
+Zi50ZXh0X29mKGJbJ2MnXSkuc3RhcnRzd2l0aCgnQlJJTkNMVURFICcpOgorICAgICAgICAgICAg
+ICAgIGluY2x1ZGVzLmFwcGVuZChzZWxmLnRleHRfb2YoYlsnYyddKS5zcGxpdCgnICcsIDEpWzFd
+KQorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICBpZiBpbmNsdWRlczoKKyAg
+ICAgICAgICAgICAgICBvdXQuYXBwZW5kKHNlbGYudG9jdHJlZShpbmNsdWRlcykpCisgICAgICAg
+ICAgICAgICAgaW5jbHVkZXMgPSBbXQorICAgICAgICAgICAgaWYgdCA9PSAnUGFyYScgYW5kIHNl
+bGYudGV4dF9vZihiWydjJ10pLnN0YXJ0c3dpdGgoJ0JSQU5DSE9SICcpOgorICAgICAgICAgICAg
+ICAgIG91dCArPSBzZWxmLnRhcmdldChzZWxmLnRleHRfb2YoYlsnYyddKS5zcGxpdCgnICcsIDEp
+WzFdKQorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICBpZiB0ID09ICdQYXJh
+JyBhbmQgc2VsZi50ZXh0X29mKGJbJ2MnXSkuc3RhcnRzd2l0aCgnQlJQQVJUICcpOgorICAgICAg
+ICAgICAgICAgIHNlbGYuY2FwdGlvbiA9IHNlbGYudGV4dF9vZihiWydjJ10pLnNwbGl0KCcgJywg
+MSlbMV0KKyAgICAgICAgICAgICAgICBjb250aW51ZQorICAgICAgICAgICAgaWYgdCBpbiAoJ1Bh
+cmEnLCAnUGxhaW4nKToKKyAgICAgICAgICAgICAgICBmb3VuZCwgYlsnYyddID0gc2VsZi5hbmNo
+b3JzKGJbJ2MnXSkKKyAgICAgICAgICAgICAgICBmb3IgaWRlbnQgaW4gZm91bmQ6CisgICAgICAg
+ICAgICAgICAgICAgIG91dCArPSBzZWxmLnRhcmdldChpZGVudCkKKyAgICAgICAgICAgICAgICBp
+ZiBub3QgYlsnYyddOgorICAgICAgICAgICAgICAgICAgICBjb250aW51ZQorICAgICAgICAgICAg
+aWYgdCA9PSAnSGVhZGVyJzoKKyAgICAgICAgICAgICAgICBsZXZlbCwgYXR0ciwgY29udGVudCA9
+IGJbJ2MnXQorICAgICAgICAgICAgICAgIGZvdW5kLCBjb250ZW50ID0gc2VsZi5hbmNob3JzKGNv
+bnRlbnQpCisgICAgICAgICAgICAgICAgZm9yIGlkZW50IGluIFthdHRyWzBdXSArIGZvdW5kOgor
+ICAgICAgICAgICAgICAgICAgICBvdXQgKz0gc2VsZi50YXJnZXQoaWRlbnQpCisgICAgICAgICAg
+ICAgICAgYlsnYyddID0gW2xldmVsLCBbJycsIFtdLCBbXV0sIHNlbGYud2Fsayhjb250ZW50KV0K
+KyAgICAgICAgICAgICAgICBvdXQuYXBwZW5kKGIpCisgICAgICAgICAgICAgICAgY29udGludWUK
+KyAgICAgICAgICAgIGlmIHQgPT0gJ0NvZGVCbG9jayc6CisgICAgICAgICAgICAgICAgYXR0ciwg
+Y29kZSA9IGJbJ2MnXQorICAgICAgICAgICAgICAgIG91dCArPSBzZWxmLnRhcmdldChhdHRyWzBd
+KQorICAgICAgICAgICAgICAgIG91dC5hcHBlbmQoc2VsZi5jb2RlKGF0dHIsIGNvZGUpKQorICAg
+ICAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICBpZiB0ID09ICdEaXYnOgorICAgICAg
+ICAgICAgICAgIG91dCArPSBzZWxmLmRpdihiKQorICAgICAgICAgICAgICAgIGNvbnRpbnVlCisg
+ICAgICAgICAgICBpZiB0ID09ICdGaWd1cmUnOgorICAgICAgICAgICAgICAgICMgQSBwbGFpbiBN
+YXJrZG93biBpbWFnZSB3b3JrcyB3aXRoIGFsbCBTcGhpbnggYnVpbGRlcnMKKyAgICAgICAgICAg
+ICAgICBhdHRyLCBjYXB0aW9uLCBjb250ZW50ID0gYlsnYyddCisgICAgICAgICAgICAgICAgb3V0
+ICs9IHNlbGYudGFyZ2V0KGF0dHJbMF0pCisgICAgICAgICAgICAgICAgb3V0ICs9IFt7J3QnOiAn
+UGFyYScsICdjJzogY1snYyddfSBpZiBjWyd0J10gPT0gJ1BsYWluJyBlbHNlIGMKKyAgICAgICAg
+ICAgICAgICAgICAgICAgIGZvciBjIGluIHNlbGYuYmxvY2tzKGNvbnRlbnQpXQorICAgICAgICAg
+ICAgICAgIGNvbnRpbnVlCisgICAgICAgICAgICBvdXQuYXBwZW5kKHNlbGYud2FsayhiKSkKKyAg
+ICAgICAgaWYgaW5jbHVkZXM6CisgICAgICAgICAgICBvdXQuYXBwZW5kKHNlbGYudG9jdHJlZShp
+bmNsdWRlcykpCisgICAgICAgIHJldHVybiBvdXQKKworICAgIGRlZiBjb2RlKHNlbGYsIGF0dHIs
+IGNvZGUpOgorICAgICAgICBtID0gcmUubWF0Y2gocideQlJJTkNMVURFIChcUyspJCcsIGNvZGUu
+c3RyaXAoKSkKKyAgICAgICAgaWYgbToKKyAgICAgICAgICAgIHJldHVybiBzZWxmLnJhdygnYGBg
+e2xpdGVyYWxpbmNsdWRlfSAnICsgbS5ncm91cCgxKSArICdcbmBgYCcpCisgICAgICAgIGlmICdC
+UklOQ0xVREUgJyBpbiBjb2RlOgorICAgICAgICAgICAgd2FybihzZWxmLnBhdGgsIDAsICdpbmNs
+dWRlIGluIGEgY29kZSBibG9jayB3aXRoIG90aGVyIHRleHQ6IGtlcHQgYXMgdGV4dCcpCisgICAg
+ICAgIGxhbmcgPSBhdHRyWzFdWzBdIGlmIGF0dHJbMV0gZWxzZSAnJworICAgICAgICB0aWNrcyA9
+ICdgYGAnCisgICAgICAgIHdoaWxlIHRpY2tzIGluIGNvZGU6CisgICAgICAgICAgICB0aWNrcyAr
+PSAnYCcKKyAgICAgICAgcmV0dXJuIHNlbGYucmF3KGYne3RpY2tzfXtsYW5nfVxue2NvZGV9XG57
+dGlja3N9JykKKworICAgIGRlZiBkaXYoc2VsZiwgYik6CisgICAgICAgIGF0dHIsIGNvbnRlbnQg
+PSBiWydjJ10KKyAgICAgICAgb3V0ID0gc2VsZi50YXJnZXQoYXR0clswXSkKKyAgICAgICAgY2xh
+c3NlcyA9IGF0dHJbMV0KKyAgICAgICAgdGl0bGUgPSBOb25lCisgICAgICAgIHRpdGxlX2lubGlu
+ZXMgPSBbXQorICAgICAgICBpZiBjb250ZW50IGFuZCBjb250ZW50WzBdWyd0J10gPT0gJ0Rpdicg
+YW5kICd0aXRsZScgaW4gY29udGVudFswXVsnYyddWzBdWzFdOgorICAgICAgICAgICAgaWYgY29u
+dGVudFswXVsnYyddWzFdOgorICAgICAgICAgICAgICAgIHRpdGxlX2lubGluZXMgPSBzZWxmLndh
+bGsoY29udGVudFswXVsnYyddWzFdWzBdWydjJ10pCisgICAgICAgICAgICB0aXRsZSA9IHNlbGYu
+dGV4dF9vZih0aXRsZV9pbmxpbmVzKQorICAgICAgICAgICAgY29udGVudCA9IGNvbnRlbnRbMTpd
+CisgICAgICAgIGNvbnRlbnQgPSBzZWxmLmJsb2Nrcyhjb250ZW50KQorICAgICAgICBraW5kID0g
+bmV4dCgoYyBmb3IgYyBpbiBjbGFzc2VzIGlmIGMgaW4gQURNT05JVElPTlMpLCBOb25lKQorICAg
+ICAgICBpZiBraW5kIGlzIE5vbmUgYW5kIHRpdGxlIGFuZCB0aXRsZS5sb3dlcigpIGluIEFETU9O
+SVRJT05TOgorICAgICAgICAgICAga2luZCA9IHRpdGxlLmxvd2VyKCkKKyAgICAgICAgICAgIHRp
+dGxlID0gTm9uZQorICAgICAgICBpZiBraW5kOgorICAgICAgICAgICAgaWYgdGl0bGUgYW5kIHRp
+dGxlLmxvd2VyKCkgIT0ga2luZDoKKyAgICAgICAgICAgICAgICBjb250ZW50ID0gW3sndCc6ICdQ
+YXJhJywgJ2MnOiBbeyd0JzogJ1N0cm9uZycsICdjJzogdGl0bGVfaW5saW5lc31dfV0gKyBjb250
+ZW50CisgICAgICAgICAgICByZXR1cm4gb3V0ICsgW3sndCc6ICdEaXYnLCAnYyc6IFtbJycsIFtr
+aW5kXSwgW11dLCBjb250ZW50XX1dCisgICAgICAgIGlmIHRpdGxlOgorICAgICAgICAgICAgb3V0
+LmFwcGVuZCh7J3QnOiAnUGFyYScsICdjJzogW3sndCc6ICdTdHJvbmcnLCAnYyc6IHRpdGxlX2lu
+bGluZXN9XX0pCisgICAgICAgIHJldHVybiBvdXQgKyBjb250ZW50CisKKworQkxPQ0tfVFlQRVMg
+PSB7J1BsYWluJywgJ1BhcmEnLCAnTGluZUJsb2NrJywgJ0NvZGVCbG9jaycsICdSYXdCbG9jaycs
+ICdCbG9ja1F1b3RlJywKKyAgICAgICAgICAgICAgICdPcmRlcmVkTGlzdCcsICdCdWxsZXRMaXN0
+JywgJ0RlZmluaXRpb25MaXN0JywgJ0hlYWRlcicsCisgICAgICAgICAgICAgICAnSG9yaXpvbnRh
+bFJ1bGUnLCAnVGFibGUnLCAnRmlndXJlJywgJ0Rpdid9CisKKworZGVmIGNvbnZlcnRfYXNjaWlk
+b2MocGF0aCwgdGV4dCk6CisgICAgcmV0dXJuIEFzY2lpZG9jQ29udmVydGVyKHBhdGgsIHRleHQp
+LmNvbnZlcnQoKQorCisKKyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMKKyMgTWFpbgorIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMj
+IyMjIyMjIyMjIyMjIworCitkZWYgaW5fZ2l0KHBhdGgpOgorICAgIHJldHVybiBzdWJwcm9jZXNz
+LnJ1bihbJ2dpdCcsICdscy1maWxlcycsICctLWVycm9yLXVubWF0Y2gnLCBvcy5wYXRoLmJhc2Vu
+YW1lKHBhdGgpXSwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgY3dkPW9zLnBhdGguZGlybmFt
+ZShwYXRoKSBvciAnLicsCisgICAgICAgICAgICAgICAgICAgICAgICAgIHN0ZG91dD1zdWJwcm9j
+ZXNzLkRFVk5VTEwsCisgICAgICAgICAgICAgICAgICAgICAgICAgIHN0ZGVycj1zdWJwcm9jZXNz
+LkRFVk5VTEwpLnJldHVybmNvZGUgPT0gMAorCisKK2RlZiBjb252ZXJ0KGtpbmQsIHBhdGgpOgor
+ICAgICIiIlJldHVybiB0aGUgdGFyZ2V0IHBhdGggYW5kIHRoZSBjb252ZXJ0ZWQgdGV4dCBvZiBh
+IGZpbGUuCisKKyAgICBUaGUgdGV4dCBpcyBOb25lIHdoZW4gdGhlIGZpbGUgaGFzIG5vdGhpbmcg
+dG8gY29udmVydC4KKyAgICAiIiIKKyAgICB3aXRoIG9wZW4ocGF0aCwgZW5jb2Rpbmc9J3V0Zi04
+JykgYXMgZjoKKyAgICAgICAgdGV4dCA9IGYucmVhZCgpCisgICAgaWYga2luZCA9PSAncmVhZG1l
+JzoKKyAgICAgICAgcmV0dXJuIHJlYWRtZV90YXJnZXQocGF0aCksIFJlYWRtZUNvbnZlcnRlcihw
+YXRoLCB0ZXh0KS5jb252ZXJ0KCkKKyAgICByZXR1cm4gYXNjaWlkb2NfdGFyZ2V0KHBhdGgpLCBj
+b252ZXJ0X2FzY2lpZG9jKHBhdGgsIHRleHQpCisKKworZGVmIHdyaXRlKHBhdGgsIHRhcmdldCwg
+cmVzdWx0KToKKyAgICBnaXQgPSBpbl9naXQocGF0aCkKKyAgICBjd2QgPSBvcy5wYXRoLmRpcm5h
+bWUocGF0aCkgb3IgJy4nCisgICAgc3JjID0gb3MucGF0aC5iYXNlbmFtZShwYXRoKQorICAgIGlm
+IHJlc3VsdCBpcyBOb25lOgorICAgICAgICBwcmludChmIntwYXRofTogbm90aGluZyBsZWZ0IG9u
+Y2UgaXRzIGluY2x1ZGVzIGFyZSBsaXN0ZWQgYnkgaXRzIHBhcmVudCwgcmVtb3ZlZCIsCisgICAg
+ICAgICAgICAgIGZpbGU9c3lzLnN0ZGVycikKKyAgICAgICAgaWYgZ2l0OgorICAgICAgICAgICAg
+c3VicHJvY2Vzcy5ydW4oWydnaXQnLCAncm0nLCAnLXEnLCAnLWYnLCBzcmNdLCBjd2Q9Y3dkLCBj
+aGVjaz1UcnVlKQorICAgICAgICBlbHNlOgorICAgICAgICAgICAgb3MudW5saW5rKHBhdGgpCisg
+ICAgICAgIHJldHVybgorICAgIGlmIGdpdDoKKyAgICAgICAgc3VicHJvY2Vzcy5ydW4oWydnaXQn
+LCAnbXYnLCBzcmMsIG9zLnBhdGguYmFzZW5hbWUodGFyZ2V0KV0sIGN3ZD1jd2QsIGNoZWNrPVRy
+dWUpCisgICAgZWxzZToKKyAgICAgICAgb3MucmVuYW1lKHBhdGgsIHRhcmdldCkKKyAgICB3aXRo
+IG9wZW4odGFyZ2V0LCAndycsIGVuY29kaW5nPSd1dGYtOCcpIGFzIGY6CisgICAgICAgIGYud3Jp
+dGUocmVzdWx0KQorCisKK2RlZiBtYWluKCk6CisgICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1l
+bnRQYXJzZXIoCisgICAgICAgIGRlc2NyaXB0aW9uPSdDb252ZXJ0IEJ1aWxkcm9vdCBkb2N1bWVu
+dGF0aW9uIHRvIE1hcmtkb3duLicpCisgICAgcGFyc2VyLmFkZF9hcmd1bWVudCgna2luZCcsIGNo
+b2ljZXM9WydyZWFkbWUnLCAnYXNjaWlkb2MnXSwKKyAgICAgICAgICAgICAgICAgICAgICAgIGhl
+bHA9J3JlYWRtZTogcGxhaW4gdGV4dCBib2FyZCByZWFkbWVzOyAnCisgICAgICAgICAgICAgICAg
+ICAgICAgICAnYXNjaWlkb2M6IEFzY2lpRG9jIGRvY3VtZW50cycpCisgICAgcGFyc2VyLmFkZF9h
+cmd1bWVudCgnZmlsZXMnLCBuYXJncz0nKycsIG1ldGF2YXI9J0ZJTEUnLAorICAgICAgICAgICAg
+ICAgICAgICAgICAgaGVscD0nZmlsZXMgdG8gY29udmVydCcpCisgICAgcGFyc2VyLmFkZF9hcmd1
+bWVudCgnLXMnLCAnLS1zdGRvdXQnLCBhY3Rpb249J3N0b3JlX3RydWUnLAorICAgICAgICAgICAg
+ICAgICAgICAgICAgaGVscD0ncHJpbnQgdGhlIHJlc3VsdCBpbnN0ZWFkIG9mIGNvbnZlcnRpbmcg
+aW4gcGxhY2UnKQorICAgIGFyZ3MgPSBwYXJzZXIucGFyc2VfYXJncygpCisgICAgIyBDb252ZXJ0
+IGFsbCB0aGUgZmlsZXMgYmVmb3JlIGNoYW5naW5nIGFueTogYSBkb2N1bWVudCBsb29rcyBhdAor
+ICAgICMgdGhlIGZpbGVzIGl0IGluY2x1ZGVzCisgICAgcmVzdWx0cyA9IFtdCisgICAgZm9yIHBh
+dGggaW4gYXJncy5maWxlczoKKyAgICAgICAgdGFyZ2V0LCByZXN1bHQgPSBjb252ZXJ0KGFyZ3Mu
+a2luZCwgcGF0aCkKKyAgICAgICAgaWYgYXJncy5zdGRvdXQ6CisgICAgICAgICAgICBzeXMuc3Rk
+b3V0LndyaXRlKHJlc3VsdCBvciAnJykKKyAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgIGlm
+IG9zLnBhdGguZXhpc3RzKHRhcmdldCkgYW5kIHRhcmdldCAhPSBwYXRoOgorICAgICAgICAgICAg
+c3lzLmV4aXQoZiJ7dGFyZ2V0fTogYWxyZWFkeSBleGlzdHMiKQorICAgICAgICByZXN1bHRzLmFw
+cGVuZCgocGF0aCwgdGFyZ2V0LCByZXN1bHQpKQorICAgIGZvciBwYXRoLCB0YXJnZXQsIHJlc3Vs
+dCBpbiByZXN1bHRzOgorICAgICAgICB3cml0ZShwYXRoLCB0YXJnZXQsIHJlc3VsdCkKKworCitp
+ZiBfX25hbWVfXyA9PSAnX19tYWluX18nOgorICAgIG1haW4oKQotLSAKMi41My4wCgpfX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpidWlsZHJvb3QgbWFpbGlu
+ZyBsaXN0CmJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnCmh0dHBzOi8vbGlzdHMuYnVpbGRyb290Lm9y
+Zy9tYWlsbWFuL2xpc3RpbmZvL2J1aWxkcm9vdAo=
