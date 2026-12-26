@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1AE606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 21:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2F5606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 22:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=N1lrRnlR
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=rfcaM+DG
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E66E5405B5;
-	Sat, 26 Dec 2026 21:59:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 137E8605F3;
+	Sat, 26 Dec 2026 22:00:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dNYLEByhFvMp; Sat, 26 Dec 2026 21:59:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org E4E3B405F1
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798322345;
-	b=UgS1AhwpIJShY3wuDb7hUagTvmDSgaa6cXXnXnlxCJl9P8f335yOd9AYsVoC/0LlUpyG
-	 gulWIjZsYrNkGcc5dh+XFgCYFibNj7SNw3O3lPDhwiCu8tIZG+eu2YoS6SxSBE2RmfG90
-	 cgSz7Flc5Oq2sri9RDtyuR7ZfQ7epuWU8PzRz/Iu/tt3kXf/uMf1py7uFYXV6K2OifAmE
-	 pRCJFI8I17rtnColm3ZwqYWH6rW3jBTJAQQ54ya8XZfyrzgKu+3pItkjl2LbMDOgdAgoA
-	 84T1OzRss0Jb8sT1dX29ypjZtcK576d5CmD2oKj5FgdGlApC0I7FeARsAF6B0yE/qdw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id iuEdw8EiWzHW; Sat, 26 Dec 2026 22:00:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D8EF0605FA
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798322445;
+	b=kS2MrLsiqeABEoKSdsjEGil5Z6/7mJfxmr2YpA7Nuvl4T98JfW5FeuTFuOh5lQyaz/kb
+	 S9ktgt2+qSEA3/O0zRr1l+cP2siH/xx5G0Sd+RSgWnY9zs4Z46N7r8006ihU1CRuAMp2T
+	 fu8myBp4R3hfNOT/s579DAxNpLxXsXKau6VPHIeb45H3ip5i4IGDMd9xxmDnlPGBKiW8t
+	 QgCqznSaJquye55CyY4VCUIOuFt7R2+iKmyrw2RFBv+bFnSUOZMlUZPz47FCOU64QxmdU
+	 EycZUQjLqUdn0+W30i9XvFw86PCdXIvwn0jwhIzt6ienJoqFPqi3NxVLiRNQIkTDYRg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798322345;
+	c=relaxed/relaxed; t=1798322445;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,67 +31,70 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=2RrRf2jfkKdJYRflaHsf0AFBVi7uslsXvMceFo55JPI=;
-	b=ll/5lIpfFsb4mpSylTMExaJTzFRdx07Buq2sTb3rwSRO2zy2Mg89pdwbRWC50ru7Qqql
-	 kfN3KavtyFT2cUi5GZRfvSnWhibDplXpu9j+gxR7fQ0En1bli4KojrPwVmmWBQ+pm20gZ
-	 20Kpiyk0W2YOqEtXSRS9M8JQOMC2qxQUyxKcjc88sT+js9xNS6nLz1rC/3Y5W0lU8Y+x+
-	 SsDo81t6oV2ZCsaA7hZE1qTxfz3abdIIDooih2gARJMYiedj12Kn7YRGqq5DYg5gQgR/e
-	 AeLJPdxScF8GVS0zMQxsDvZKQLyC1ZU1nknT5N4KvaJUpjx+faxWjKej+5Owsx2vkTQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=JQ+9RE6eR8acAeiMVfQ131ahvVmXlH0SXvNWE+GHyXc=;
+	b=qRUMIUsquu5BHov/Mawjzum3khXWOD47bD8WtSbzNKNmlgb9BaNlZeWaEMTrvnWSapbM
+	 1Np91jnE0TVbitQgDg8WM+E+KPDe7AY4GGs9tFpYB1RXoFCmoieVWJuGQo+8B8yPa1evf
+	 Nxfxr8z3ci7SgC9UM6RzcM8OllBW/x6og5PgPjzPZnOjypAFTLPDtqre0xE/f9PTln+ba
+	 UI4G60cgv6cwEy5prBnilkjg5wfhwEytv8ZDunIpLjbh8j9kHNmYvQWycxtIuuoHIiKav
+	 zSNPXSPQMsYvq3AzIy6u4qEBfGFEZq96XKYFVaazW1+uBeGxWFIkQuZa3lOsZSs83fQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798322345;
-	bh=2RrRf2jfkKdJYRflaHsf0AFBVi7uslsXvMceFo55JPI=;
+	s=default; t=1798322444;
+	bh=JQ+9RE6eR8acAeiMVfQ131ahvVmXlH0SXvNWE+GHyXc=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=N1lrRnlRO8IKf3cXa1vf92d8n/2unrCGu77bWvEmPsgVrzkq5eR3bb9XK+5e0pUtr
-	 26iCGFJC8s9wMAaZwc0KwYlqSnTWzdDG5F6unHACcd2EjaXDjTqQnUvS1QfEuNywpQ
-	 r4gAb4XnwWGI+PPsCebiWwCkx2gzWS2iG6BCy9PbL9l81OJsNN8Qit3C1cG6dfAktj
-	 bU992wPZOdvuZb8j6f0z+BeB8bAkFGlf9+H7BGK1WJKwWiGNDXvM9RDmKSe65kfIT8
-	 nBcNjS11+cdCoc7N13YtPKaxtlXdhtERNSAPhywfSHr2f65sjPaV95VkMi/OiLa3bp
-	 BMaS5DFsTN9dQ==
+	b=rfcaM+DGpNcCN6e8pwWY/8vVVkSwaUuWaDWVCEQc/AO65F4xTxInOtDE7su51dVFn
+	 kH7UKGVE8CWQnoppndlWSs8d2kmMtt3SiymQgoOY6lcuAZF3567MmSxfEpki1sNX2P
+	 6MY94xNbk6WVUkb/hPUBrkVlLGr+SwB4b+I47waK9nOZ5uJoLYaNTBQS4U/rNGvjB7
+	 QRKoypN7m24bAGivc0U6ILnhyDIjKyX2kfnPelWt6bVctf02wcZK+V1/KY+2OJ99xE
+	 iUmE/bWooVH1r+A0pQdvjczxSSvqLgSAL1cYbg24Vt+ExCkFe3JbkRsaKYAhJMfZDA
+	 JxbKfAyaCRH+Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E4E3B405F1;
-	Sat, 26 Dec 2026 21:59:04 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id A91B949D
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:59:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D8EF0605FA;
+	Sat, 26 Dec 2026 22:00:44 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 20056266
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:00:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 99C55405F1
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:59:03 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 11B7D80BEC
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:00:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OzQX0n2KtTa5 for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 21:59:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 98153405FB
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9THyjQACgT-V for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 22:00:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 28A0D80AC2
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 98153405FB
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:59:01 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 28A0D80AC2
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 22:00:41 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 38BAA1A1C4F
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:58:59 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 425C74E41AD5;
+ Sat, 26 Dec 2026 22:00:40 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 0744F608A6;
- Sat, 26 Dec 2026 21:58:59 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 023D8608A6;
+ Sat, 26 Dec 2026 22:00:39 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 26E8411550051; Sat, 26 Dec 2026 22:58:58 +0100 (CET)
-Date: Sat, 26 Dec 2026 22:58:57 +0100
+ with ESMTPSA id 8285111550051; Sat, 26 Dec 2026 23:00:38 +0100 (CET)
+Date: Sat, 26 Dec 2026 23:00:38 +0100
 To: Yegor Yefremov <yegorslists@googlemail.com>
-Cc: buildroot@buildroot.org
-Message-ID: <azA4nZrVk9847T9c@windsurf>
-References: <20261111092555.840672-1-yegorslists@googlemail.com>
+Cc: buildroot@buildroot.org, 
+ Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ Romain Naour <romain.naour@gmail.com>
+Message-ID: <azA5ALHteUBDO6-x@windsurf>
+References: <20261111131926.1182237-1-yegorslists@googlemail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261111092555.840672-1-yegorslists@googlemail.com>
+In-Reply-To: <20261111131926.1182237-1-yegorslists@googlemail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/libmad: bump to version 0.16.5
+Subject: Re: [Buildroot] [PATCH] package/binutils: fix target build with
+ static-only uClibc-ng
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -113,46 +116,35 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 11, 2026 at 10:25:55AM +0100, Yegor Yefremov wrote:
-> The original libmad upstream has been dead since the 0.15.1b release in
-> 2004. Switch to the fork maintained by the Tenacity project, which is
-> packaged by most distributions:
+On Wed, Nov 11, 2026 at 02:19:26PM +0100, Yegor Yefremov via buildroot wrote:
+> Since binutils 2.46, ld/plugin.c is built unconditionally, even with
+> --disable-plugins (which Buildroot passes when BR2_STATIC_LIBS=y). It
+> uses dlopen(), dlsym() and dlclose(), but uClibc-ng does not install
+> <dlfcn.h> when built without shared library support, so the target
+> binutils build fails:
 > 
-> https://codeberg.org/tenacityteam/libmad
+> plugin.c: In function 'plugin_opt_plugin':
+> plugin.c:252:23: error: implicit declaration of function 'dlopen'; did you mean 'open'? [-Wimplicit-function-declaration]
+>   252 |   newplug->dlhandle = dlopen (plugin, RTLD_NOW);
+>       |                       ^~~~~~
+> plugin.c:252:39: error: 'RTLD_NOW' undeclared (first use in this function)
 > 
-> This fork uses CMake instead of autotools, so:
-> - convert the package to cmake-package;
-> - drop the hand-written mad.pc, as upstream installs its own;
-> - drop all patches: the MIPS and CVE-2017-8372/8373/8374 fixes are
->   included upstream, and the configure.ac ones are no longer needed.
->   The CVEs only apply to 0.15.1b, so the IGNORE_CVES entries go too.
+> Backport upstream commit 2de4446d9090 ("PR 34985, ld fails to build on
+> hosts without <dlfcn.h>"), using its cherry-picks to the 2.46 and 2.47
+> branches. It wraps the plugin code in ld/plugin.c in
+> #if BFD_SUPPORTS_PLUGINS again and provides no-op stubs otherwise.
 > 
-> Add two patches:
-> - a backport of upstream commit 9dd96b40c5ca ("CMake: case of AND
->   test"), without which CMake fails to configure on 32-bit ARM:
+> This issue has been present since commit 101997e334ef ("package/binutils:
+> add support for binutils 2.46.0"), as upstream commit 7e432e93f8aa
+> ("Limit BFD_SUPPORTS_PLUGINS check to plugin.h and targets.c"), first
+> released in 2.46, removed the BFD_SUPPORTS_PLUGINS guard around the
+> contents of ld/plugin.c. It therefore affects 2026.05 and later. The
+> 2026.02.x LTS branch only provides binutils <= 2.45 and is not affected.
 > 
->     CMake Error at CMakeLists.txt:86 (if):
->       if given arguments:
->         "ASO" "and" "FALSE"
->       Unknown arguments specified
+> Fixes:
+> https://autobuild.buildroot.org/results/ee94fc7c8d5d76a8f359ee35fb03bc6dfc82986c
 > 
-> - a pending upstream fix for the PowerPC detection, without which
->   PowerPC falls back to the generic, less accurate, fixed-point math.
-> 
-> The CMake build only offers a speed vs. accuracy choice and the
-> architecture-specific optimizations, so:
-> - the "Default" optimization choice is removed, as CMake always
->   selects speed or accuracy; speed is the new default, as upstream;
-> - the subband synthesis optimization option is removed, as it is
->   implied by the speed optimization;
-> - the strict ISO/IEC interpretations option is removed.
-> Add legacy entries for these options.
-> 
-> The ARM assembly optimizations are disabled upstream, so the ASO option
-> no longer needs to depend on the CPU supporting the ARM instruction
-> set. The FPM_ARM inline assembly still needs ARM mode, so keep forcing
-> -marm on Thumb builds.
-> 
+> Fixes: 101997e334efcbfd9bde3100ae75400177cfa56f ("package/binutils: add support for binutils 2.46.0")
 > Assisted-by: Claude:claude-opus-5-5
 > Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 
