@@ -2,27 +2,27 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8564B606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 21:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB5A8606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 21:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=iK9/IMKQ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=SmWdHiKz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 64939406C1;
-	Sat, 26 Dec 2026 21:46:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7471240623;
+	Sat, 26 Dec 2026 21:48:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aIdB6eves9Yq; Sat, 26 Dec 2026 21:46:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B026440600
+ id 0LzltRszZc-c; Sat, 26 Dec 2026 21:48:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 122814051C
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798321588;
-	b=cEihVD0nIcx2AyzJvgcj0h+W6fhXe0grywPLom6dDNHXONmg8tUh/xH4trIG9BpOs83K
-	 Wb0ddxKc3ff+NYYSExSFhJ0i27+gkjqsotcer7Y3CZHiOpjfi97V5y/NXta4XyFqTPi9U
-	 dmFVUbGPOxfaoPSnzLq2c6EDZqGXg2SQTjCO3yWU0F/lQZkW3prabqNihkJ6SPSrAu+ht
-	 YwLay2cbQPmzzWToF69uoMLrYJkCfx3akEzmcBoWyWtuUUUEbpQvqpwHno2dVUcjMxqdH
-	 B8iu8OL1owRuAKr0rRYjh2fXlI0Cd+eJ/ZkhUFgArv9twGO+cqTEAJVmiUUVnpVBNkw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798321691;
+	b=EqRYkw2zeByBxmgCJ+5VKunx8jNY8kupCjufE70r8CvFqE6FRLQ0FJCDVWfb2RJN+0CU
+	 C6xJNOIyuv+x0TWp/Q6UWFFXUfHG8Hjx6UIbtgoToU6FZtNk65ORg58Szkm3QK47fVhuB
+	 eXne4ccAVNh85e2m9Q06EedDgJkKaobodvyi9Y/XhMnqLoNyXXUSebx527xnAgczQ+saa
+	 7ouTWJpahaaIor48PT1aTlxjZTcdw/SSG2gZFpmB3A1gQ/lxwfiRSrBA+4g+n8ujCM4NH
+	 Pr/nz3eofPCWDD+9DXrirfd4lt4V242ARVpxugNGE72WLcXbUNjxI3t/LIIcvMst6IA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798321588;
+	c=relaxed/relaxed; t=1798321691;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,67 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=VLZ74syFZjELOf9jbAo2+z5ZmBQygDCLuqwesZv/oEg=;
-	b=Hng8K3oS+gd93Gy6K2SudiMrj/o12Sjy0/1YZJwccwJIBW6WHKlfHD2hO8w0WimkeLyc
-	 keN6p2eRYyDB1bGG+/4FfqWcufufJpxuBQPbMWIUDeF/bYCmJRdVsvqCal+MGOT56encB
-	 gH+aMF9dVvcYRsJoKPWGdsNdJ2V7wKUbodcMuhlupf6EuQ3/e2xpA1kJ04Ux4Grc3C8JU
-	 naHr6sdaVUHGzBXCctdKlVhcG4yAmOyHV55s6YXY5888V1MKwR32TVGkoU+h+12sD2in2
-	 puo31N9GhMKWCs6Gy5bEF5VbzNQzfvFvdcdp1Fi9rPgjANsItJbfSg3mbYjtpDHc2Rg==
+	bh=NmYZhumMoiTpUgY9WhOV8XRuts+wKaL0t2Rg4hQVZsY=;
+	b=Izibn/ZiVGqAQB9TFhScm6d9oCHn8keJqRJxcLnmW+CItPEajuK6cruq8MxOatNPYPya
+	 wSKxoXSy2uHMAjf7PiT1iJTDwwYM3g20g+nbcEb5iqk5g18xR1vvIPH3TTXdVGQZPLw0+
+	 FcSJJyHN+zXRQM8RW8tt+7VZ52SE4RjdhDoOj8dX6EZaWwi7cKj9Ejk7J5uL+ijnpoDZS
+	 816gwqZJ9Pnwgl9ywHnBs+AkQJC53lJViNPTles4M+6JtYYVEoK7YRBpDk7lYbDfAocDh
+	 qcp0fOweL2JCNd/yQFHfreTDbdF+pp/3Kq2DdzY3W4saBtpUoUfGnOGILumEM2FirZw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798321588;
-	bh=VLZ74syFZjELOf9jbAo2+z5ZmBQygDCLuqwesZv/oEg=;
+	s=default; t=1798321691;
+	bh=NmYZhumMoiTpUgY9WhOV8XRuts+wKaL0t2Rg4hQVZsY=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=iK9/IMKQVbN+JFES8UBjShya6Hm+Yn8I0g1OQI6qLe3IxsXpRFc0eGWJgv8kUQV10
-	 dub1dFYgzFxyHLjAcu5g//zc+xhFBT8CNV/+102tvFMqO3NJp4YoTJHbeUz99p7LuP
-	 SNvi0lUBW8/x7MKwjVNihx0spQfLitwmTzV+njL7YETrxMNt8gna2rT7b3Nw857C0m
-	 J+82pA1+FCxW0iuAt8CgimMy6rWZU3Sng/hC1yGb7p4qZBpEOwKRgVHncqwNc+d9US
-	 vP7dXbOa/zBSL+Lt4VHWAKE5xy+x3yWpS4SiaKXWoFr139h3jKuijRPKwcR+SQm9c0
-	 lOluWMINW6K9w==
+	b=SmWdHiKzwX7cLdjWtCA0rF6r23c1uNnFFZKPDVzeBKjU2ZSjXPS4grsNQT7/KB9la
+	 Eg2aEM4L7M4U4VSK7FELOLyh+kK0dKdpm0cDKSkRdgajkz5BF1fN+RzC3WDWfmFHeu
+	 230yOwtX02x/myuekzSx9GfoPiuApoiZ4vZOYb/ZmCmn3l8A2NZBqod9kWXcpULxiu
+	 X147EjlBhLpjEP1qqJBT9WpRm0OCDCQz1XDerYUFwg6Sg4k1iFjiTEk6zno6ZYy8Hw
+	 UBbluagkN8U4tvGnSiblgeWV4epj+5iikBXUPSv4/TmxqR6HQwqelBC7xGZP08LsAh
+	 yPpeQVYViJ2Yw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B026440600;
-	Sat, 26 Dec 2026 21:46:28 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 55D312A8
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:46:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 122814051C;
+	Sat, 26 Dec 2026 21:48:11 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9637E2A8
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:48:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 3BAA580C2D
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:46:27 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 88189605FA
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:48:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 98e-V2KaY0Ct for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 21:46:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 4ED1480C13
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3vtPrDfL7fNZ for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 21:48:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 4FBA2605F9
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 4ED1480C13
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:46:25 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 4FBA2605F9
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:48:08 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 43E16C072AF
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:46:23 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id D46624E41AD5
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 21:48:06 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 5547E608A6;
- Sat, 26 Dec 2026 21:46:24 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id A17DF608A6;
+ Sat, 26 Dec 2026 21:48:06 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 88E8C1155006D; Sat, 26 Dec 2026 22:46:23 +0100 (CET)
-Date: Sat, 26 Dec 2026 22:46:23 +0100
+ with ESMTPSA id C244C11550051; Sat, 26 Dec 2026 22:48:05 +0100 (CET)
+Date: Sat, 26 Dec 2026 22:48:05 +0100
 To: Yegor Yefremov <yegorslists@googlemail.com>
 Cc: buildroot@buildroot.org
-Message-ID: <azA1qwOsjdsRuheD@windsurf>
-References: <20261104084006.1431-1-yegorslists@googlemail.com>
+Message-ID: <azA10ikN8NA1lGJG@windsurf>
+References: <20261117083825.2359598-1-yegorslists@googlemail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261104084006.1431-1-yegorslists@googlemail.com>
+In-Reply-To: <20261117083825.2359598-1-yegorslists@googlemail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/open62541: fix OpenSSL build
- without CHACHA
+Subject: Re: [Buildroot] [PATCH] package/openntpd: bump to version 7.9p1
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,46 +106,33 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 04, 2026 at 09:40:06AM +0100, Yegor Yefremov wrote:
-> Since the 1.5 series, the OpenSSL security policies of open62541
-> (EccNistP256 ChaChaPoly, EccCurve25519, EccCurve448) unconditionally
-> use ChaCha20-Poly1305, so the build fails when libopenssl is built with
-> BR2_PACKAGE_LIBOPENSSL_ENABLE_CHACHA disabled:
+On Tue, Nov 17, 2026 at 09:38:25AM +0100, Yegor Yefremov wrote:
+> Release notes:
+> https://ftp.openbsd.org/pub/OpenBSD/OpenNTPD/ChangeLog
 > 
-> plugins/crypto/openssl/securitypolicy_common.c:2630:36: error: implicit declaration of function 'EVP_chacha20_poly1305'; did you mean 'SN_chacha20_poly1305'? [-Wimplicit-function-declaration]
+> This version includes upstream commit 8e4fdc1c2794 ("fix incompatible
+> check for libc compat"), which fixes the static build with GCC >= 14:
+> the configure check for __progname failed, so compat/progname.c
+> defined its own __progname, clashing with the one from the static C
+> library:
 > 
-> Select BR2_PACKAGE_LIBOPENSSL_ENABLE_CHACHA, as other packages
-> using ChaCha20 do. libopenssl is already forced by
-> BR2_PACKAGE_OPENSSL_FORCE_LIBOPENSSL, so no condition is needed.
-> 
-> ECX (X25519, X448) is not needed to build: without it, the default
-> server configuration only logs that the EccCurve25519/EccCurve448
-> policies could not be added.
-> 
-> This issue has been present since commit 84ab6812ac66
-> ("package/open62541: bump to version 1.5.10"), which updated from
-> 1.3.15, which didn't use ChaCha20-Poly1305. It therefore only affects
-> master.
-> 
-> Fixes:
-> https://autobuild.buildroot.org/results/f33c46fda88dae2c217082e35593c20208af0111
-> 
-> Fixes: 84ab6812ac661e0f4aaf0a2ab00b54ea8f50ae40 ("package/open62541: bump to version 1.5.10")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+>   libc.a(__uClibc_main.os):(.data.rel.local.__progname+0x0): multiple definition of `__progname'; ../compat/.libs/libcompat.a(progname.o):(.bss+0x0): first defined here
 
-Applied to master, thanks!
+It is a bit annoying to mix the fix for a build failure that affects
+LTS with a significant version bump. Indeed, I'm not sure we want such
+a big version bump in LTS, but we do want the build fix. Is the build
+fix easily backportable, to have one patch with the build fix
+backport, and another patch for the version bump?
 
-Best regards,
+Thanks!
 
-Thomas Petazzoni
+Thomas
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
