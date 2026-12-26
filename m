@@ -2,148 +2,138 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B617606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 09:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6747C606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 09:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HWswxOoe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7YV+blp
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=oicOGaHb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkF4PqSI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4C7E280CEE;
-	Sat, 26 Dec 2026 09:05:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3744D80966;
+	Sat, 26 Dec 2026 09:37:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8V1cTRC-GU4W; Sat, 26 Dec 2026 09:05:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 66AC280CB1
+ id 9NrOW67wfQCq; Sat, 26 Dec 2026 09:37:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 155A480872
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798275948;
-	b=J9RgXZCCmYS0d1jglobtcjbkZg67TAaQZBP7dKBGX5KF6Meifi3+FDZhoauJByzR5HJe
-	 TmLk6l3fxd+hzjtYGvq6unoGAcSNH3iVJ6I4hza0DOjQgnC0aWXNs3aC9RaM2EgOis2XP
-	 j3jGTHvnAKk2QxN7uVnlTrV3O1RPFHGouSedF9lH+YHrM+0+esXxKdyN3bxj5o9zl042c
-	 WsS3dT/kY30Uc73tq4NnlnQOIMEUmyvzDzXZOjhF424PWGiKH9IMrWDQTueb3l3p9Kgky
-	 uXPwacRnpx8APN9v/mOGSOVEuEZtmzFbJRaJTvMQ1YF7O7hQcRucZzeOwGuTENQbknA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798277823;
+	b=q80TQ5zpgfGyKxFGdWz2slDjU1z8/C+W/oCQElivdahQqI+jr0Kc4Zs49h/wVjTndM9B
+	 OVXDw0W4ZYu4lr/62ok0AYA2/vDljFaAQ5XtOG2eByuEpgcPFY1HhLMQW8UJuDLnn5b6X
+	 keaiGrxsnjp1PcTftAzqH7hf7ah1iGUNu5H5BPYZmRAG/DGfIQKluyDzFqPSdLvt7aqoY
+	 GoCmqR1Jl7qyau0IuPsV9wbOzA4+g1ooUB80pQDmgDWECY63cpC2laAl9Pb4TmOstUL2Y
+	 RY02vj2PanTPAZUm8ApH5jKT1VYHw8uw1rEJgPUpxG5x/q/aC4B6RXkl6md7EIigAWQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798275948;
+	c=relaxed/relaxed; t=1798277823;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:To:Cc:Subject:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=ZMTXSaEoQ4ycX1gh2I33DRDCJEaUgX3SVHGkWBMeMF8=;
-	b=S8iRSI+pOT6mOBOMKMv25pt2ibzNn5Qt0t/QK5lDmnGrR2tddxJ7Jua3wbGH19XPAIhr
-	 sDgeJqL/6mhBHuz3U1i8MZIDl1NFyVnXDVZJ+kI54fBqLt9WK3k+MSID+wivT5/x5DdPJ
-	 JPXPooLRV94HRJ0OwODoBhyglvkaqgmiEBFZw6xuvyLjGwhJ/FRES7L2Nhif9i8R8WId0
-	 f862p98vXFsbVJ9S2eg+um1fWqd2XCyp1M82Qmb+SM/rwICUO6B+PiFdIcwtLR3lyINWd
-	 P4O3IdUofQrqkiZxlIuMIWIP5ccXQ7KbGFPv5aHkXubt2JAkm7GG5gDgYeZ5PKD2BkQ==
+	 List-Subscribe:Content-Type:Errors-To:Sender;
+	bh=OpSRUkBcvt/UtdUuPghPc3T+V1yCgmSN78hn9upm8NU=;
+	b=V9Tqn0xm+zs8SAkIbTwWBJ3ffG7OyW7KynZuxPffijPI3obS7ojr4ZZT4FXlS0n6Vxip
+	 TnYNtBcz1mnbHwes5gQKklmWJ2El8kyu58HD6w6Yl0mV406yWIn+yYsCAg1ihr+spTIxB
+	 H4/VvLGT6k0qpNsuDtu4+5ZsMTFJ4cUR7pE+RP1YV4qmploxK6Yud1ZIwARi1nSVE1940
+	 WZWBLz/5J63z0/qrjN1qScmODG78ih1d1Z82dz2YnG0x8KFa6iQO1NQNF6KersiGsBSLi
+	 5IBf9KJGRLyRp/rzVHdJgs7FCBatjsEMIxI9771m9lCpMneYZN4eHb8flUTw2o6hlpw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798275948;
-	bh=ZMTXSaEoQ4ycX1gh2I33DRDCJEaUgX3SVHGkWBMeMF8=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1798277823;
+	bh=OpSRUkBcvt/UtdUuPghPc3T+V1yCgmSN78hn9upm8NU=;
+	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=HWswxOoe17SyETKFQYHpAnt5NTc6bnU2RwRbbtLV8VKzby0/gVrWkUXp75yvoBEnC
-	 IuC1BAcfUJFOTLUbbNLCK7YYtW73DdsSfyx+LA+ljcQYT1pP2OejpKJVNKF0uWanc/
-	 REkqCWHJit6RwNzBk70Pi7Sss5xbStGLVVl5N8RPWGaeMDzK4ZOMyyY+bQqi2dtAGj
-	 PBh3ZLB0i71YXQ9xW+MAXBF6e9RTADWMe3eibO45/jb8CjDW5te3ou4C/3Y0vMuLgC
-	 bYPpgthI4KGUz8oBy4k6GrEA2syiH+wDRG8TrzUWjtFfA/lj8qneCby6ATAkvT4eE5
-	 W3a+6iWq3VuMw==
+	b=oicOGaHbbyzMLSzp7Y4yP9/UJ8CwX62cM7SpgARZTzwOz/KAt/ji1a9kyKwM7Kq5w
+	 fsLpCw3tL6FmdmII9NjYWrLn6qrHeP1uiwToTWTcrM+riO1Bi+sWWkZskSAetfIiEf
+	 JXvQxTFyj0TyB1QIqWy7R/T0lSRVpxapCk6t6oDxmaD927qVnhU1yTZ8YJN59xW0VE
+	 3JKH+OhB/oNo+45tagcLmSW4ZT4s8PJ5eXeVC50KgGEqcUdR2qA7ayI8fueB1gueTn
+	 Qc7LeipIPHo8+1S3RbhuRnObxat6wZQwvCQLqtmAHmdfe3M4tmEWNqdYWe1hpEq6jl
+	 1vzRx8PUkA5Fg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 66AC280CB1;
-	Sat, 26 Dec 2026 09:05:48 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id D899B22B
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:05:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 155A480872;
+	Sat, 26 Dec 2026 09:37:03 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9ED2AD3
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:37:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id CAA2060616
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:05:46 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9096340604
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:37:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id peIjM2u_DtaG for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 09:05:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org CE31060601
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::332"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 30vGeA6tjAVz for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 09:37:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 2E2C6405DC
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::232"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::332; helo=mail-wm1-x332.google.com;
+ client-ip=2607:f8b0:4864:20::232; helo=mail-oi1-x232.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=n7YV+blp
-Received: from mail-wm1-x332.google.com (mail-wm1-x332.google.com
- [IPv6:2a00:1450:4864:20::332])
- by smtp3.osuosl.org (Postfix) with ESMTPS id CE31060601
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:05:45 +0000 (UTC)
-Received: by mail-wm1-x332.google.com with SMTP id
- 5b1f17b1804b1-4bdc09f8e68so35898525e9.1
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 01:05:45 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=FkF4PqSI
+Received: from mail-oi1-x232.google.com (mail-oi1-x232.google.com
+ [IPv6:2607:f8b0:4864:20::232])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 2E2C6405DC
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 09:36:59 +0000 (UTC)
+Received: by mail-oi1-x232.google.com with SMTP id
+ 5614622812f47-4b190cdc9feso2297003b6e.0
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 01:36:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798275944; x=1798880744; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=gFkIUok2qG9sOapUwpZvju2ArG7uP3d/lGJ5FHyDCj8=;
- b=n7YV+blpR/hKFfutAqrRmxeVK3fxWNnpXonhCKFjm+gm8w7+FLssnJempcW2DaSbef
- Ymn4WrJhLq93c8sVX1CLsiPvVKCrnCkFHTSBoWo1VpP+qcn3StV3etUxxVngz5CoViae
- lQ1fO3Z4LP2SZU0YKyA3WBXkxtfPrwinh6H77PrkZU055uwhAe8kunlK9q9dFmOnSn+0
- 7fMAsE1Y3sG5wbGUUhVD2GNBGvPfJ3QlsiiTIGEkMTD1XXgbPnBZRT7rGK0KhvRcieSf
- nl+oCQcw7XHUzF/oXIKnk5BBfBqwSXZG8fnvSa0/Kx8/yNVQCUqZUZVTwNupVCsPoPVo
- Xo+g==
+ d=gmail.com; s=20260707; t=1798277819; x=1798882619; darn=buildroot.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Nt6Y1FoNalVrcB4OlZPvh6jWIxgj3+XluTThP9dIHHA=;
+ b=FkF4PqSIFH0xtYVWBqohZs/aHSBLtDx7XZkm8Bc03ugy6M0wqOYrFbZx6PxBKdtAKn
+ 9mHR1b8h4CzYJ+/riylTSwehQf5CEW6MNS1WMfci7hJeJ9Ls/6/BPXXOCE2TaM0tCas+
+ i+MRMrG3/anm6sYGpTITrQkVyN1jnaO/uTAro8S8U3YzBX+9AGYVJfMFuWg5iMNHY9bd
+ x6u0KbPOM/UWzpUWKwd7VRRt2CJXH2SJcPftUTVMV40GvIM8D7J3pXYHfUsww/3SGAfS
+ ij5h4A5XB1uRwtJDrU/fnO1MDTZj1AK4oae2QMajXmNwPMSu4I90PFb6O3lpIkTtV007
+ e9WA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798275944; x=1798880744;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gFkIUok2qG9sOapUwpZvju2ArG7uP3d/lGJ5FHyDCj8=;
- b=jiWSsvgN0IR/UO2Fa2mPZ5MFHQJB9B67Cl5qMlNdYqzIYEp63pMmIae+Hf1nf5EK36
- KWI+8hSDs45yiR8gHIOUz8yKNVbw/Shi37b6lugtMw8HwWd9Nl7MVgK0XUygIPfcJy0D
- 4gYAe2tQAGgjtXqI2TMF4HlR16Sl+/NbS4b88UXVYXEYCB72/lfH4arUUsCedXInxBpk
- I+OwIOW1I4E92rtj6XeDf96hkh6NpP0N0yYcsA/3bZZfY5bdB1DE8iGO2T+7fg8M+rww
- qCGKJIQF8Qx203yS36MiP9gM386Zb1nYH57HQB+3L9Ws744FTVIqBZJf/oY5VbV7RYKt
- Oy0Q==
-X-Gm-Message-State: AB4q+uHDfSLPPna1XNYTvpFACIB4k3wZxXLm1ZjzUaof54YfhovWg4KJ
- 79jCVK7sY5pAQsgL5MAbQ9E1glmhio1Cs5lgrfKcz7pCpTbxE3QSOs9UX7bwQvNT
-X-Gm-Gg: AZFdTZdCocAr9/A7NNFaGwAq4K7MaXSkiYIyjRBCfh0vTes+Lpx8j6xAYr9UVtwNEBn
- uWK26/zhGW+W7eX7SzMRsU0lQlXb1S0hgW7IBgsQhEgFNQQ+Y1AwA1ZBoARl2Paxv68AD/00XxL
- YDvuSORhjNkecJdxm1VfXEAwBi/Wl56ytfpR577mVmCzTZg4xFC93xcCvBHsGm5/3S6Q/mxIkYu
- 9vfrW5DwKHlYFnQQMqjZ+AQ1spld3kbgfRD3N2jxlfZ2ydtX4dn9qYRegj87ssSF1EOY+OcGP7P
- NZS0pv2D09hi5dXIBZKy16cnBU2ApU/ES4TN41nAtkf92V8LTalNc7XCz3L+ui+gZ/UgVLAyWFL
- cNO7qovZSaS8vxYSeTnoDzWi98HWBDxMZSaMZ+eb4QoRWwTmSdi47zLpMb8sTuwqh0PYvKJ41qy
- XHcGZRe8FUQSHE9gCgap0gIQooCMsaGcCFJYCy1MrUtF5Yk6zNV4Xse4+DEAv3lb5QLyJmg4mhL
- 98HVpNXyZFNmSbVWkrhXVVizl3m7K/JADlY9IL0x3w1O5JGrKs9kV0RxGwjRztSGy9fIhtsCr+u
- GnbuXvSY3lxoqBhNqe2I93Dxuo5yRwJwMr1+2XF8amZMjn6WACH7duqg89j3qaU3ly8LXXW1
-X-Received: by 2002:a05:600c:45c3:b0:4bd:ab80:92f5 with SMTP id
- 5b1f17b1804b1-4bdcf8aa30bmr217752425e9.15.1798275943451; 
- Sat, 26 Dec 2026 01:05:43 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2bab3baesm122933115e9.9.2026.12.26.01.05.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 01:05:42 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: buildroot@buildroot.org
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- Jean-Paul Etienne <fractalclone@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Sat, 26 Dec 2026 10:05:41 +0100
-Message-ID: <20261226090541.861416-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208-rock-pi-4b-v5-1-d7b535efcf14@gmail.com>
-References: <20261208-rock-pi-4b-v5-0-d7b535efcf14@gmail.com>
- <20261208-rock-pi-4b-v5-1-d7b535efcf14@gmail.com>
+ d=1e100.net; s=20260707; t=1798277819; x=1798882619;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Nt6Y1FoNalVrcB4OlZPvh6jWIxgj3+XluTThP9dIHHA=;
+ b=IKshrI1RgsNGyeJKkE+zgDeQyDnwOGbS8BnrPKzE5gfgZV43cpucVQZXC7cSKgT9KO
+ QrMxAt+mm7xJ9n8lKuXBRfHUMSnXfNqGbGIvbS/j6q4H8/Wz3qeRPPmrAC/KJXbbLP0g
+ rcyPftD13ccoJYXHQpaLkgCpHRShQ2+bT/BYm2EtGQc3/canwTLngKYJeeY2zaZgGHhe
+ 9qfxOC+bFg50Ibt3anLx04YFtkRz9vUgc2+w442/yDJb/k4D/gyzJLyJIy2zSsLEUlej
+ JcagCM7odU8tb9zSXarKTC9xNT6V3v9k7lBGND1eXRVBm7B4mAHtKh96v4UUGC5X6iKg
+ LboA==
+X-Gm-Message-State: AB4q+uGI8pX+E9ceiPpRBZ21KbPvjK/t1HNMiHv0BnvHut/KDjhR3BVg
+ B7odKogkrN9B44bkJCPC7C1UdI+xx2BgIHHrL3FZDaPrkdE1SSZKOHDewjh9wYjbFGB74yLJNhD
+ OnDJlhTQwAHRNXvDXSKYHNg3FJQFO4easLZj6
+X-Gm-Gg: AZFdTZc+CUSGBm5DvLINasZ4xruEummDClfSu7wHCswHXglVP1ZgEV5l9I+teVdl0wr
+ N263GZlGtTxX0KawQPNRdF5N+MKnEkp80XbItSl3F1FBnWHeRUJ2ymQyWJvbPO7TebvlbTv8iNp
+ 68ZmjssJNBAwN+FdcbzgmLsmR1NsYcNCQi6ke8940jHt+a706qltXc8ibfyvwBn4XS7LQLwgZZW
+ ZvbvK2YiAldX6gKN6ZPBRuq8O5/BDhjgdPhKQ+Yzi6WfY0QU0tzqjRZfTkUS9hPZonomsFV0aDK
+ iGC3Kxc9R3MAmJbn6HNQvb8rjvN9UMY3BOwB+7jzvHZNdplrz0DVvNeoh8e6TcBngbWooW/Xiad
+ nHNBcEFdVwKCXBHKAYsr7vgyg9jlf5KCDLXbjFFWQecBBTOdL/DCMfi2b
+X-Received: by 2002:a05:6808:238a:b0:580:4804:544d with SMTP id
+ 5614622812f47-589a3ea29a8mr12025024b6e.56.1798277818985; Sat, 26 Dec 2026
+ 01:36:58 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH v5 1/3] package/rockchip-rkdeveloptool: new
- host package
+References: <20261207151938.3109010-1-angelo.compagnucci@gmail.com>
+ <ay7jOvU9EBpvetTf@windsurf>
+In-Reply-To: <ay7jOvU9EBpvetTf@windsurf>
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Date: Sat, 26 Dec 2026 10:36:47 +0100
+X-Gm-Features: Aa3M54rem8SwOUAgv5jLP-aJGKYGcPMYDIyuE1Cee_JdJOIUegyOJH_FDU9ke6E
+Message-ID: <CA+TH9Vm3cfgnkszKfsLsdbe3SAxwbXyZ+vwen96WuFN6b8Jnag@mail.gmail.com>
+To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: buildroot <buildroot@buildroot.org>, 
+ Giulio Benetti <giulio.benetti@benettiengineering.com>
+Subject: Re: [Buildroot] [PATCH] package/esp-hosted: add a firmware build
+ script
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,35 +143,255 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============3817570747034789541=="
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 08/12/26 20:34, Jean-Paul Etienne wrote:
-> rkdeveloptool is an open-source command-line tool
-> used to communicate with Rockchip devices over USB
-> for flashing firmware, reading and writing flash storage
-> and debugging.
+--===============3817570747034789541==
+Content-Type: multipart/alternative; boundary="0000000000009bb0100663862e7a"
+
+--0000000000009bb0100663862e7a
+Content-Type: text/plain; charset="UTF-8"
+
+Profile: http://it.linkedin.com/in/compagnucciangelo
+
+Il ven 25 dic 2026, 22:44 Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+ha scritto:
+
+> Hello,
 >
-> Signed-off-by: Jean-Paul Etienne <fractalclone@gmail.com>
+> On Mon, Dec 07, 2026 at 04:19:38PM +0100, Angelo Compagnucci wrote:
+> > The driver works only with the ESP firmware of the same esp-hosted
+> > version: it checks the firmware version at startup. Espressif
+> > publishes prebuilt firmware only for releases, and Buildroot
+> > packages a later commit, so the firmware must be built from it.
+> >
+> > Add build-firmware.sh, which builds the firmware for a given chip
+> > and host interface (SDIO or SPI):
+> > - it downloads the esp-hosted-linux source of ESP_HOSTED_VERSION;
+> > - it runs ESP-IDF in Espressif's docker image, at the version
+> >   pinned in esp/esp_driver/.env;
+> > - it runs esp/esp_driver/setup.sh there, then idf.py build;
+> > - it copies the binaries and the esptool flash arguments to the
+> >   output directory.
+> >
+> > Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+>
+> Giulio: you maintain this package, what do you think of this patch?
+>
+> > diff --git a/package/esp-hosted/Config.in b/package/esp-hosted/Config.in
+> > index 42e1afa8c5..22cbb8f327 100644
+> > --- a/package/esp-hosted/Config.in
+> > +++ b/package/esp-hosted/Config.in
+> > @@ -12,6 +12,11 @@ config BR2_PACKAGE_ESP_HOSTED
+> >         busses that is selectable. It is compatible with recent Linux
+> >         kernels (>= 5.4).
+> >
+> > +       The driver works only with the ESP firmware of the same
+> > +       esp-hosted version. build-firmware.sh, in the package
+> > +       directory, builds it with ESP-IDF in Espressif's docker
+> > +       image.
+> > +
+> >  if BR2_PACKAGE_ESP_HOSTED
+> >
+> >  choice
+> > diff --git a/package/esp-hosted/build-firmware.sh
+> b/package/esp-hosted/build-firmware.sh
+> > new file mode 100755
+> > index 0000000000..d0e1d382b9
+> > --- /dev/null
+> > +++ b/package/esp-hosted/build-firmware.sh
+> > @@ -0,0 +1,68 @@
+> > +#!/bin/sh
+> > +#
+> > +# Build the ESP-Hosted-NG firmware for an ESP chip, from the
+> > +# esp-hosted version of this package. The driver works only with the
+> > +# firmware of its own version.
+> > +#
+> > +# It runs ESP-IDF in Espressif's docker image, so it needs docker.
+> > +#
+> > +# Usage: build-firmware.sh <chip> <output-dir> [sdio|spi]
+> > +#   chip: esp32, esp32c6, ... (see esp/esp_driver/network_adapter)
+> > +#   sdio|spi: the host interface, sdio by default
+> > +#
+> > +# Then flash the firmware from <output-dir>:
+> > +#   esptool.py --chip <chip> write_flash @flash_args
+>
+> Curious how do you typically flash it from your build machine? Isn't
+> the ESP chip connected to the SoC on the embedded board? Or do you
+> typically have a side connection to it that allows your build machine
+> to connect directly to the ESP chip to reflash its firmware?
+>
 
-Reviewed-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Tested-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+It really depends on how you engineered your board, but the most basic
+thing to do is let esp-hosted flash the driver by itself.
+This requires having the esp-hosted firmware already flashed on the esp
+module, and this can be done in several ways.
+The easiest is having a programming header on the board which you can use
+with a fixture.
+The other option is to have a UART connect to the chip serial port.
 
-Thomas: my patch f50e325e2b ("package/rockchip-rkdeveloptool: fix
-RV1106 packing") depends on this one. I only said it in the cover
-letter, not in the patch itself. As this one is not applied yet,
-package/rockchip-rkdeveloptool/ in master has only my three patches, no
-.mk and no Config.in.host. This patch applies on master as is and adds
-the missing files.
+
+> Have you considered/checked whether it would be possible for Buildroot
+> to generate this firmware, instead of having a separate script that
+> downloads random stuff, runs things in a Docker container, etc. Or
+> maybe the tooling needed is really too much hassle to package in
+> Buildroot?
+>
+
+It's not random stuff: is exactly the IDF tooling needed for building that
+version of the esp hosted firmware.
+I wouldn't think having that machinery in builroot actually is a good idea.
+Esp IDF is a complex machinery and you'll need it seldomly.
+
+I'm using it exactly like that and I couldn't find any discomfort honestly.
+
+
+> Thomas
+> --
+> Thomas Petazzoni, co-owner and CEO, Bootlin
+> Embedded Linux and Kernel engineering and training
+> https://bootlin.com
+>
+
+--0000000000009bb0100663862e7a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><div><br></div><div><br></div><div data-smartmail=3D=
+"gmail_signature">Profile: <a href=3D"http://it.linkedin.com/in/compagnucci=
+angelo" target=3D"_blank">http://it.linkedin.com/in/compagnucciangelo</a></=
+div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" c=
+lass=3D"gmail_attr">Il ven 25 dic 2026, 22:44 Thomas Petazzoni &lt;<a href=
+=3D"mailto:thomas.petazzoni@bootlin.com">thomas.petazzoni@bootlin.com</a>&g=
+t; ha scritto:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0=
+ 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hello,<br>
+<br>
+On Mon, Dec 07, 2026 at 04:19:38PM +0100, Angelo Compagnucci wrote:<br>
+&gt; The driver works only with the ESP firmware of the same esp-hosted<br>
+&gt; version: it checks the firmware version at startup. Espressif<br>
+&gt; publishes prebuilt firmware only for releases, and Buildroot<br>
+&gt; packages a later commit, so the firmware must be built from it.<br>
+&gt; <br>
+&gt; Add build-firmware.sh, which builds the firmware for a given chip<br>
+&gt; and host interface (SDIO or SPI):<br>
+&gt; - it downloads the esp-hosted-linux source of ESP_HOSTED_VERSION;<br>
+&gt; - it runs ESP-IDF in Espressif&#39;s docker image, at the version<br>
+&gt;=C2=A0 =C2=A0pinned in esp/esp_driver/.env;<br>
+&gt; - it runs esp/esp_driver/setup.sh there, then idf.py build;<br>
+&gt; - it copies the binaries and the esptool flash arguments to the<br>
+&gt;=C2=A0 =C2=A0output directory.<br>
+&gt; <br>
+&gt; Signed-off-by: Angelo Compagnucci &lt;<a href=3D"mailto:angelo.compagn=
+ucci@gmail.com" target=3D"_blank" rel=3D"noreferrer">angelo.compagnucci@gma=
+il.com</a>&gt;<br>
+<br>
+Giulio: you maintain this package, what do you think of this patch?<br>
+<br>
+&gt; diff --git a/package/esp-hosted/Config.in b/package/esp-hosted/Config.=
+in<br>
+&gt; index 42e1afa8c5..22cbb8f327 100644<br>
+&gt; --- a/package/esp-hosted/Config.in<br>
+&gt; +++ b/package/esp-hosted/Config.in<br>
+&gt; @@ -12,6 +12,11 @@ config BR2_PACKAGE_ESP_HOSTED<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0busses that is selectable. It is comp=
+atible with recent Linux<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0kernels (&gt;=3D 5.4).<br>
+&gt;=C2=A0 <br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0The driver works only with the ESP firmwar=
+e of the same<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0esp-hosted version. build-firmware.sh, in =
+the package<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0directory, builds it with ESP-IDF in Espre=
+ssif&#39;s docker<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0image.<br>
+&gt; +<br>
+&gt;=C2=A0 if BR2_PACKAGE_ESP_HOSTED<br>
+&gt;=C2=A0 <br>
+&gt;=C2=A0 choice<br>
+&gt; diff --git a/package/esp-hosted/build-firmware.sh b/package/esp-hosted=
+/build-firmware.sh<br>
+&gt; new file mode 100755<br>
+&gt; index 0000000000..d0e1d382b9<br>
+&gt; --- /dev/null<br>
+&gt; +++ b/package/esp-hosted/build-firmware.sh<br>
+&gt; @@ -0,0 +1,68 @@<br>
+&gt; +#!/bin/sh<br>
+&gt; +#<br>
+&gt; +# Build the ESP-Hosted-NG firmware for an ESP chip, from the<br>
+&gt; +# esp-hosted version of this package. The driver works only with the<=
+br>
+&gt; +# firmware of its own version.<br>
+&gt; +#<br>
+&gt; +# It runs ESP-IDF in Espressif&#39;s docker image, so it needs docker=
+.<br>
+&gt; +#<br>
+&gt; +# Usage: build-firmware.sh &lt;chip&gt; &lt;output-dir&gt; [sdio|spi]=
+<br>
+&gt; +#=C2=A0 =C2=A0chip: esp32, esp32c6, ... (see esp/esp_driver/network_a=
+dapter)<br>
+&gt; +#=C2=A0 =C2=A0sdio|spi: the host interface, sdio by default<br>
+&gt; +#<br>
+&gt; +# Then flash the firmware from &lt;output-dir&gt;:<br>
+&gt; +#=C2=A0 =C2=A0esptool.py --chip &lt;chip&gt; write_flash @flash_args<=
+br>
+<br>
+Curious how do you typically flash it from your build machine? Isn&#39;t<br=
+>
+the ESP chip connected to the SoC on the embedded board? Or do you<br>
+typically have a side connection to it that allows your build machine<br>
+to connect directly to the ESP chip to reflash its firmware?<br></blockquot=
+e></div></div><div dir=3D"auto"><br></div><div dir=3D"auto">It really depen=
+ds on how you engineered your board, but the most basic thing to do is let =
+esp-hosted flash the driver by itself.</div><div dir=3D"auto">This requires=
+ having the esp-hosted firmware already flashed on the esp module, and this=
+ can be done in several ways.</div><div dir=3D"auto">The easiest is having =
+a programming header on the board which you can use with a fixture.</div><d=
+iv dir=3D"auto">The other option is to have a UART connect to the chip seri=
+al port.</div><div dir=3D"auto"><br></div><div dir=3D"auto"><div class=3D"g=
+mail_quote gmail_quote_container"><blockquote class=3D"gmail_quote" style=
+=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+Have you considered/checked whether it would be possible for Buildroot<br>
+to generate this firmware, instead of having a separate script that<br>
+downloads random stuff, runs things in a Docker container, etc. Or<br>
+maybe the tooling needed is really too much hassle to package in<br>
+Buildroot?<br></blockquote></div></div><div dir=3D"auto"><br></div><div dir=
+=3D"auto">It&#39;s not random stuff: is exactly the IDF tooling needed for =
+building that version of the esp hosted firmware.</div><div dir=3D"auto">I =
+wouldn&#39;t think having that machinery in builroot actually is a good ide=
+a. Esp IDF is a complex machinery and you&#39;ll need it seldomly.</div><di=
+v dir=3D"auto"><br></div><div dir=3D"auto">I&#39;m using it exactly like th=
+at and I couldn&#39;t find any discomfort honestly.</div><div dir=3D"auto">=
+<br></div><div dir=3D"auto"><div class=3D"gmail_quote gmail_quote_container=
+"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:=
+1px #ccc solid;padding-left:1ex">
+<br>
+Thomas<br>
+-- <br>
+Thomas Petazzoni, co-owner and CEO, Bootlin<br>
+Embedded Linux and Kernel engineering and training<br>
+<a href=3D"https://bootlin.com" rel=3D"noreferrer noreferrer" target=3D"_bl=
+ank">https://bootlin.com</a><br>
+</blockquote></div></div></div>
+
+--0000000000009bb0100663862e7a--
+
+--===============3817570747034789541==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
+
+--===============3817570747034789541==--
