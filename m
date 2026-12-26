@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEDF606A31F
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 18:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA9C606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 18:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=AbSNYtUw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H4KDNEbf
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ja3sF+z4;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgeYrVm2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8971960612;
-	Sat, 26 Dec 2026 18:23:45 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C8712405B4;
+	Sat, 26 Dec 2026 18:23:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7eDtnChyKlTA; Sat, 26 Dec 2026 18:23:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7A30E60653
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798309424;
-	b=kHvBNyTRFKerWbycpE99IVbU/UghEVPfzpMS1iACrc5PEHyDtH8sF2JVg5RwzusBSeeE
-	 JBY8uogGkaZgSwYtnnOu/3M/sMZrKmf2XPoOjdyymfO5ZjyjJtIn2waCQbFtSQ8SX06LT
-	 SkRhndLyd3t0uv1U96exv24HypUjRglC6qAV1f4rV4pwTlVvLtdTg+0sG9WAg9pxT8Zom
-	 kR/2kXSh0tWYiFXUG//MoeDYAU6GUiSQZWo31lW2yIHAGjrEGpIGmBS6MrqKW60mYru7w
-	 SK+RbX1tyfLleRF6YWn+bX37c9WdBQRXja+tqc5rgayqLGO24onQKDqzcV3i7Y7Zs3A==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id huvRFaGmsdYu; Sat, 26 Dec 2026 18:23:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org CAFE6405B7
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798309427;
+	b=prhK1GGhgxqaD6n3QoHmX3LT+14XsOhwBXTFs6MNpwehT1jJK9BlJ6JrN4vHM02orRxn
+	 MLyoq0J+R1efeA9YU441+224TzqA6b+QtcUonpU6KjcT9xKM6MFaj1cVaqOefNA1Ill+X
+	 dJTdQigbxBu0lFLFRTekfDuki55VEVC/hI/Oe+JNDd23dc4pxWQQXM59sARak3IC64ett
+	 kqBDMb/A0LoVzQ6+IwTBEMmZNo6cE8slSnWZcBVCy3d4Iy9ebPtghw12tz2slTlZalogH
+	 LAwnup1caRAHlNe2hGzL9ehHXWIY1t8AqTgkH8CmVhwMmumETeXoZtAZK+8APvBv2jw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798309424;
+	c=relaxed/relaxed; t=1798309427;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=aQgmIjZ/mx7nhLbjVBzesa+juOCKVa3788pB5wLI0uE=;
-	b=DXkfy0B7OEeN48wa9sSOY+rUdBMN0S3tZ27oeuIJH/XbruT0iPvTBGormEofIsZOYENm
-	 Av2wx4Wv0iuursMyyb0uOgqHt1iBA+4Ko3O2NqzePkkiqcbgGQ31LxSp2rxDn5jKii2Xl
-	 ZGxHzfidxH4I+V0YIwCQ3mhf6Q6mE+SuqemOFfUic8TvLeXvDji0KT/wbrg8/TOvoVKYw
-	 kq3K/0f64Fyh3t1FD/dYPZAJNIRTCRW7nxPz1eJHL/pzH40YmFGEX8Pf7RB/s9wnPEgiv
-	 lSeSVX3qGovjugeD3JS0eDs0UuGoufDzbFsU3eO8edgJBYr9QqebkBQ2nQP44RBUUAg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=3BI5y1l7e0t6AAT/N0VdSsoEoWQ0lEDXeo/yP5Nal+k=;
+	b=d7ZEDMucXkrHwVRcCZbHESncy49wbjGrh1lDEVc+a99a2N+6xYmx+OvPdAqkHQXUJ/ez
+	 cczFBi1bKUIEQPMWH8skMc/Eyjmb903UIMctohur5ogQhyjnRBUjBLJTxDx6RQFwrV05f
+	 ZjNBeu3eMsastdf2aaBPsUWZQU4vEefPIXYyCBVK+vPBeqbyVhOo3ApWWwsx7bU8HcQdy
+	 d/vTXGZAJIhWTEzDZL4CiQlX/O+uSN6l3s1pMZICT/ybqcst2w2bLSEW/tzwv6/erommO
+	 sKTbqx/y9jIq9yByw0pkuLJgWWOVQwbmFB/Bgb7zgE4DyXxkfcoZz9ylkURXVXn17YA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LgeYrVm2;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798309424;
-	bh=aQgmIjZ/mx7nhLbjVBzesa+juOCKVa3788pB5wLI0uE=;
+	s=default; t=1798309427;
+	bh=3BI5y1l7e0t6AAT/N0VdSsoEoWQ0lEDXeo/yP5Nal+k=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=AbSNYtUw0u/wwTIxu+CGr/XPi//5t1OY+S1UT734MAMM+bNXE7fl7yvsP0Z8gstFJ
-	 g/pjHEQ3cv30kA9NRtJwb2+Bbm7k8N6VY528eEBqURhRlgepx7wMe+M2qTY/zgCw1G
-	 f3UF5mLOVJCE2FYKlxcACQKm4bpkrnKFS2PxnAingFuZUFh+Gzgl7xVfE2w9nYgg4m
-	 H6xu3+dYhrgnes9ckIHWL+2CIjVuiqw7eGyC2c7OTxsaBby0bWg4POdBmZWMOXQlK5
-	 yncMYhB5fbkhxcQjtZ49hBX6fcHS5doYBkGzbwWXk3AZgzgoUtArNKPPAeyapIEDNQ
-	 hg/auqSHTF6zg==
+	b=ja3sF+z4NQl62VVKxjZHgmvvjelHp18ZqN6qaISPhoM+M06Q2lmoBqSbKsl/mMENV
+	 Zj04U/PBWfoxjdh2pPuE+ur95N4MQI4DkHY3eEAxU19YLfwDTYd1pLaF5LGbCXMXKn
+	 jucIbuYCUbTq5kjFczYKDpK8a6tQ81onmBL9A5OKbQB2fZf2KIjj0WtXmLJHQaGIa5
+	 7oGQF01I5tmBEXVoxZEH/Fmax5bHDGeydAHAn74T+A0O7//N+xEhXplOwCef+iLq2t
+	 R79+9mO2Pt0k59IZ1HrFgWmyNOUSiicZ8TfX8Oz5gaXcI9YCte1YtfCPwl09HZ4An4
+	 dmwzPPrKzu98w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7A30E60653;
-	Sat, 26 Dec 2026 18:23:44 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id DDBD222B
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 18:23:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CAFE6405B7;
+	Sat, 26 Dec 2026 18:23:47 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 019CA2F5
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 18:23:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id CF0E5405B7
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 18:23:42 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id DBA92405B7
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 18:23:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SJ4qwULwdI2F for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 18:23:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org A1F04405B4
+ id B0nrYefcVmvk for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 18:23:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9FD20405B4
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::431"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
+ client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=H4KDNEbf
-Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
- [IPv6:2a00:1450:4864:20::431])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A1F04405B4
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 18:23:41 +0000 (UTC)
-Received: by mail-wr1-x431.google.com with SMTP id
- ffacd0b85a97d-4ef5f92842eso3057900f8f.3
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 10:23:41 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=LgeYrVm2
+Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com
+ [IPv6:2a00:1450:4864:20::42a])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 9FD20405B4
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 18:23:44 +0000 (UTC)
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-4efb90d8790so2619729f8f.0
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 10:23:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798309419; x=1798914219; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798309422; x=1798914222; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ph+3tDbUF4rl/0SzRRJXHGUbd8uwbMmAgNtuWKv464o=;
- b=H4KDNEbfpHcdtenXmNT3ZDXUAjYpgAEcZV/ZnTxzB8DahBJ9B76+3mQCo1Zw0vMdXl
- EC4Sg0/re0kRpAmROag/C12mO9qEMnXE0PaiFR9WQdRkwFGFluR40z4B3zoACZ5bIwky
- 18kfVPn0de9+8RbXU/wPyQWJMYUIitNBD/e/uJheLfrV7+Y1cnMc/z4W6NrmQvbI12jA
- fogPL1ujy1BoNgDlFcO9RNSD+cjV9Hq1Ftif1yUFIvG6WC7xGFzmb5yRp4UvwC3C5SpC
- qaEB0hX9PjZwdDnOYa6M5AB4cI+aTm2bQE9bkgu9rFlPsm/SrbZ8eUGyEwxN4tElpj9R
- O7AA==
+ bh=h83HC/RadRnswZ58nKX73na0iKkeFjwcSadbg0zqT8Y=;
+ b=LgeYrVm2lAuVv+e1C7DJJBXtEvbt3U8r4X2sM4Qm17lvfe3PlEfn6NSLALg1NT+OEW
+ dl8x9HHQENSGv5R7j6ua24pjqh7CfzJZTkcWqirB0ZWnEjmPInftHgwnmHPYjPOBHXNw
+ EDigWO3YQI2iJW/gjTUJpSCU0oU0ptKhiEezYTa25qqsu1AnAAuHCWDinBuC0GQKMQtT
+ YdiUSZQYcxDW0bpM4N60CwmFofBxAEttOr53ixe/Km32BW8beGNh68/rsQ+oWa8IyCS2
+ cIUD1VYF2B2YLnhqlMEQqxllVSce/wzqLRoPaac7Zo4uR6OhsCC4MiDnVZasKrw117gC
+ UsTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798309419; x=1798914219;
+ d=1e100.net; s=20260707; t=1798309422; x=1798914222;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ph+3tDbUF4rl/0SzRRJXHGUbd8uwbMmAgNtuWKv464o=;
- b=NYd0XKIN4TS0AU3yo/dG56lMrqAuNbNd5478oxcRbXEJoyHVOJquLp3/5WdETerR6/
- aHKmjhIWGrvbKirYSS1NEvCCSV+SphXS27NvuZ52Rnq9fb12Xyxhsu+CfVsZAO8wOoI5
- RwMzmeVoBOSB8yCnUzocbLM+NKud0Rc4/JagQ/9p7yz1+4cJDl+bKzX/iQIB/zkIiuFr
- kRnCW+nQY+XWlDJjuVrmiSTp59f3l1DSrYQaj/flCZukWamqEM+ROUEI5QOn39gsWs/E
- lGaNFmjLm8UhdW0bucQxIXY6I07OIxA7SedxXF/6lzYelaMApGK+w6Ih+GzfTMXfz8xF
- W/AA==
-X-Gm-Message-State: AB4q+uF1uPjdokENOpR8GH/tRTsdAV0mdQOMjpyeDUVcO7deeN9rXYza
- TvHQ0NwEV+96N74p/vTtN3BbbJKsqGh8XTVbsLg80GGiEY/4M33Jq9V+yuDycBXk
-X-Gm-Gg: AZFdTZegjox7NGTif1t/euADLnTmN56Tf3I+1uid9vR8K6s70CKJ4EL7FmhLzpepIcT
- urUfhZjj4qoLNvoH3ERoDIbA/uT6dpJkWrMjCPwinx/JgDPUymvtGT+VpvdsMMoRLmqI1UuJnwH
- e9uVCqmw8yQFR8QOufpMYo8Pyl3mgbyiU4UZufCFl97BxJH8FvTvt0mjTeAQBYXsxOmh2NTGUWv
- XhbHtL3eneSPutcJ9fyICPpNyc1I4SIOe08lmM7KE/5VZuNxfmYkcboGw+JfHsjt3D2uJMVJUrZ
- hy6keDZ0PZdV1Vtlis/J4YZP2qhEYr0FF9jseeuvhoI2UeWY5heZUdWcp0j1oIMKN4kTNZm1GUw
- lmV4C+mgMU8l5+7vmp+6GLf6wFizDK6sGhum6rDcyMX8LlvazPIOd3eWhWm6wJX+FAkKC4sSeSx
- EXouDpQeXwHTAVwP4dbKgrLDr6nh/yEE42f+F0MVRUc5lZAqwHWZcXWw+k24CBOiM9KIUwJLjcy
- xX2vi1wOFZoxXasLhlBE32oAlMGmkSfww50exVTMEQ6VofyZfNADSugkA6kb9eL5WarYLC9gwVZ
- X1rnaQ//jdTg1TE/5etBgYhMah19kGmrTOe/hnGgblRxYMGtNYEtro+KzugHyjdI0gKH3FJH
-X-Received: by 2002:a05:6000:29d4:b0:4ec:278:9e1f with SMTP id
- ffacd0b85a97d-4f005e1266fmr15948718f8f.12.1798309419358; 
- Sat, 26 Dec 2026 10:23:39 -0800 (PST)
+ bh=h83HC/RadRnswZ58nKX73na0iKkeFjwcSadbg0zqT8Y=;
+ b=B+HN4wRnJ8HqquoOaK3/Fy4segYG0m10lUd92ZnfrgyURSlbo2hsnVqC97aOXgEaQX
+ Lkr1gPZcbwRTVU6DsI/9JhCeazBi3WXX0DXTfo7QWwToPGn8sSz/Z4ocojFiPylK2rpN
+ VwCgL/cHSKlf6kPj0+mLkuhU1Xx1pTFHheRax+Njqkoz2NURYeDx/N+hQgK0uoUPgDYe
+ NuB1xv1Tz/SNj50tvid8fZ+U87bMQz+R/3gIcWgcylXJzKd7XJzGut78m3WByvNz7Hju
+ LAfaJUtOhZffKaUf8UeldhtlIzGjwAZpNOiNPGVjXEBQr1jhTbkQzatWLV2Vj6qXXsuw
+ Ff1w==
+X-Gm-Message-State: AB4q+uGgjwy1mG+R40MKWoNPDhZnAUvsv221IKtWsSDZeU38pjnmNANy
+ KFxBhJKqxE5JyS7YDi2W6+jbdWSdwIkI/W5otGpOM5JziTiq4CdxXlGZxUdLmCoQ
+X-Gm-Gg: AZFdTZfw5KiekNEuXOG5V6mecGJqcRmucgHy30qV2Jt8wtHMCBKLdiV1YTKYQ72XSTT
+ OS7BNQko3UvuhRw0Q8oDc2nadNCLgKGkMKokZqid2zmc7c7F5efndcB92dAKQulQUxPLHVNJ6DS
+ tX1RqkqVRMVVjtFn29wD9s8rgrKcdMGtDFykMucq1wk2FOBsLeWlKfcCmcd9CQrK+ZKXnJxnR5V
+ 9RqGTW6lyMX1+uTjcL4xPxArUmMJUOlnfiEjC+EXH0Ni9eb3rMvz/OzyFDIGxA4OwypHl/DIjm+
+ 0G5L/U1TbgVq/s2cT9UvlfMlcnNx8GB/9a6nvLNKTeBmcb3kKASyDo3NqNCHG3ouqfcaBDFQJk2
+ 1TUG0SX/WFuFUTrOHafMcSelxVEWxB+O/LC8OVLrQuvBDZ+FjHTzPlQ04IxZqooDfI4Finr0BQ5
+ uIGY/YVLlIFsaiUlOneSpTKx6hOtEgKdpDmY1EbwNIsmk3o/rFg5aJenawAVWTbVVpTanAI5FIj
+ odDuYbzv9BuORxVnk/xbORszUOeBCAzuc2vy0wt3rGCqUeqXuHPxbo1iuu/nWh40eD6cyKrzWqG
+ 3HTaWwNSOdQfz4wNpFBA9+hbYEo9/LSrw2u7rPndqJS8uKYKGp3hf4JH+LCirqGyLLWEYe1N
+X-Received: by 2002:a05:6000:178a:b0:4f1:3630:f725 with SMTP id
+ ffacd0b85a97d-4f13630f810mr25784148f8f.47.1798309422257; 
+ Sat, 26 Dec 2026 10:23:42 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef56b43259sm47872303f8f.30.2026.12.26.10.23.36
+ ffacd0b85a97d-4ef56b43259sm47872303f8f.30.2026.12.26.10.23.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 10:23:38 -0800 (PST)
+ Sat, 26 Dec 2026 10:23:41 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Sat, 26 Dec 2026 19:23:15 +0100
-Message-ID: <20261226182332.679010-2-angelo.compagnucci@gmail.com>
+Date: Sat, 26 Dec 2026 19:23:16 +0100
+Message-ID: <20261226182332.679010-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226182332.679010-1-angelo.compagnucci@gmail.com>
 References: <20261226182332.679010-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 02/19] system: add an option to set up Wi-Fi
- at boot
+Subject: [Buildroot] [PATCH v2 03/19] docs/manual: document Wi-Fi support in
+ defconfigs
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -165,111 +167,86 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BR2_SYSTEM_DHCP configures a wired interface at boot. For Wi-Fi, every
-board needs its own /etc/network/interfaces in an overlay, always with
-the same content.
+The boards with Wi-Fi set it up in different ways: some connect at boot,
+some have commands to type in the readme, some explain nothing.
 
-Add BR2_SYSTEM_DHCP_WIFI, which does the same for a Wi-Fi interface: it
-waits for the interface, starts wpa_supplicant and gets the address
-through DHCP. It can be used together with BR2_SYSTEM_DHCP. If both name
-the same interface, only the Wi-Fi setup is used, as ifup refuses an
-interface declared twice.
-
-It is only for BusyBox init and SysV init.
+Document one way to do it: BR2_SYSTEM_DHCP_WIFI starts Wi-Fi at boot, and
+the user adds the network with wpa_cli.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
 Changes v1 -> v2:
-- the option needs BusyBox or ifupdown [Giulio Benetti]
-- when both DHCP options name the same interface, use only the Wi-Fi
-  setup [Giulio Benetti]
+- fix the order: the DHCP client starts before wpa_supplicant
+  [Giulio Benetti]
+- say that the option needs BusyBox init or SysV init [Giulio Benetti]
+- say where the network number comes from [Giulio Benetti]
+- say that /etc must be kept across reboots [Giulio Benetti]
 
-Superseded: https://patchwork.buildroot.org/project/buildroot/patch/20261226163840.397707-3-angelo.compagnucci@gmail.com/
+Depends on:
+  - package/wpa_supplicant: let wpa_cli save the config
+  - system: add an option to set up Wi-Fi at boot
 
- package/ifupdown-scripts/ifupdown-scripts.mk | 17 +++++++++++++++-
- system/Config.in                             | 21 ++++++++++++++++++++
- 2 files changed, 37 insertions(+), 1 deletion(-)
+Superseded: https://patchwork.buildroot.org/project/buildroot/patch/20261226163840.397707-4-angelo.compagnucci@gmail.com/
 
-diff --git a/package/ifupdown-scripts/ifupdown-scripts.mk b/package/ifupdown-scripts/ifupdown-scripts.mk
-index d7d5244ffc..6e681351d6 100644
---- a/package/ifupdown-scripts/ifupdown-scripts.mk
-+++ b/package/ifupdown-scripts/ifupdown-scripts.mk
-@@ -20,8 +20,10 @@ define IFUPDOWN_SCRIPTS_LOCALHOST
- endef
- 
- IFUPDOWN_SCRIPTS_DHCP_IFACE = $(call qstrip,$(BR2_SYSTEM_DHCP))
-+IFUPDOWN_SCRIPTS_WIFI_IFACE = $(call qstrip,$(BR2_SYSTEM_DHCP_WIFI))
- 
--ifneq ($(IFUPDOWN_SCRIPTS_DHCP_IFACE),)
-+# An interface can only be declared once: the Wi-Fi setup also does DHCP
-+ifneq ($(filter-out $(IFUPDOWN_SCRIPTS_WIFI_IFACE),$(IFUPDOWN_SCRIPTS_DHCP_IFACE)),)
- define IFUPDOWN_SCRIPTS_DHCP
- 	( \
- 		echo ; \
-@@ -40,6 +42,18 @@ define IFUPDOWN_SCRIPTS_DHCP_OPENRC
- endef
- endif
- 
-+ifneq ($(IFUPDOWN_SCRIPTS_WIFI_IFACE),)
-+define IFUPDOWN_SCRIPTS_WIFI
-+	( \
-+		echo ; \
-+		echo "auto $(IFUPDOWN_SCRIPTS_WIFI_IFACE)"; \
-+		echo "iface $(IFUPDOWN_SCRIPTS_WIFI_IFACE) inet dhcp"; \
-+		echo "  wait-delay 15"; \
-+		echo "  wpa-conf /etc/wpa_supplicant.conf"; \
-+	) >> $(TARGET_DIR)/etc/network/interfaces
-+endef
-+endif
+ docs/manual/adding-board-support.adoc | 43 +++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+diff --git a/docs/manual/adding-board-support.adoc b/docs/manual/adding-board-support.adoc
+index 0f7d534603..6990e15681 100644
+--- a/docs/manual/adding-board-support.adoc
++++ b/docs/manual/adding-board-support.adoc
+@@ -71,3 +71,46 @@ COPY ...
+ The current version _YYYYMMDD.HHMM_ can be found in the +.gitlab-ci.yml+
+ file at the top of the Buildroot source tree; all past versions are
+ listed in the aforementioned registry as well.
 +
- define IFUPDOWN_SCRIPTS_INSTALL_TARGET_CMDS
- 	$(INSTALL) -m 0755 -D $(IFUPDOWN_SCRIPTS_PKGDIR)/nfs_check \
- 		$(TARGET_DIR)/etc/network/nfs_check
-@@ -58,6 +72,7 @@ define IFUPDOWN_SCRIPTS_INSTALL_INIT_SYSV
- 	$(IFUPDOWN_SCRIPTS_PREAMBLE)
- 	$(IFUPDOWN_SCRIPTS_LOCALHOST)
- 	$(IFUPDOWN_SCRIPTS_DHCP)
-+	$(IFUPDOWN_SCRIPTS_WIFI)
- endef
- 
- # ifupdown-scripts can not be selected when systemd-networkd is
-diff --git a/system/Config.in b/system/Config.in
-index 05095cd3f9..6836fd3012 100644
---- a/system/Config.in
-+++ b/system/Config.in
-@@ -533,6 +533,27 @@ comment "automatic network configuration via DHCP needs ifupdown or busybox or n
- 	depends on !(BR2_PACKAGE_BUSYBOX || BR2_PACKAGE_IFUPDOWN || \
- 		BR2_PACKAGE_SYSTEMD_NETWORKD || BR2_PACKAGE_NETIFRC)
- 
-+config BR2_SYSTEM_DHCP_WIFI
-+	string "Wi-Fi interface to configure through DHCP"
-+	default ""
-+	depends on BR2_INIT_BUSYBOX || BR2_INIT_SYSV
-+	depends on BR2_PACKAGE_BUSYBOX || BR2_PACKAGE_IFUPDOWN
-+	depends on BR2_PACKAGE_IFUPDOWN_SCRIPTS
-+	depends on BR2_PACKAGE_WPA_SUPPLICANT
-+	help
-+	  Enter here the name of the Wi-Fi interface (E.G. wlan0) to
-+	  automatically configure at bootup, with wpa_supplicant and
-+	  DHCP.
++[[board-support-wifi]]
++=== Wi-Fi support
 +
-+	  The networks are read from /etc/wpa_supplicant.conf.
++All the _defconfigs_ of boards with Wi-Fi should set it up in the same way:
 +
-+	  If left empty, no Wi-Fi interface is configured.
++* Enable +BR2_PACKAGE_WPA_SUPPLICANT+ and
++  +BR2_PACKAGE_WPA_SUPPLICANT_CLI+.
 +
-+comment "automatic Wi-Fi configuration needs ifupdown or busybox, ifupdown scripts and wpa_supplicant"
-+	depends on BR2_INIT_BUSYBOX || BR2_INIT_SYSV
-+	depends on !(BR2_PACKAGE_BUSYBOX || BR2_PACKAGE_IFUPDOWN) || \
-+		!BR2_PACKAGE_IFUPDOWN_SCRIPTS || !BR2_PACKAGE_WPA_SUPPLICANT
++* Set +BR2_SYSTEM_DHCP_WIFI+ to the name of the Wi-Fi interface, usually
++  +wlan0+. It needs BusyBox init or SysV init. At boot, the network
++  scripts wait up to 15 seconds for the interface to appear, then start the
++  DHCP client and +wpa_supplicant+.
 +
- endif # BR2_ROOTFS_SKELETON_DEFAULT
- 
- config BR2_SYSTEM_DEFAULT_PATH
++* If the Wi-Fi driver is a module, use _mdev_ or _eudev_ for the +/dev+
++  management, so that it is loaded at boot. _eudev_ renames +wlan0+, unless
++  the kernel command line has +net.ifnames=0+.
++
++* Do not add an +/etc/network/interfaces+ file, a +wpa_supplicant.conf+ file
++  nor other scripts to the root filesystem overlay. The default
++  +wpa_supplicant.conf+ file has no network, the user adds it on the board.
++
++* In the +readme.txt+ file of the board, point to this section.
++
++To connect the board to a network, run +wpa_cli+ on the board.
+++add_network+ prints the number of the new network, here +0+:
++
++----
++# wpa_cli -i wlan0
++> add_network
++0
++> set_network 0 ssid "YOURSSID"
++> set_network 0 psk "YOURPASSWD"
++> enable_network 0
++> save_config
++> quit
++----
++
++For an open network, use +set_network 0 key_mgmt NONE+ instead of the +psk+
++line. For a hidden network, also add +set_network 0 scan_ssid 1+.
++
++The network is saved in +/etc/wpa_supplicant.conf+, so the board connects to
++it at every boot. This needs a writable +/etc+ that is kept across reboots.
 -- 
 2.53.0
 
