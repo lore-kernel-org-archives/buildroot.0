@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F6A606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 16:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67FE606A31A
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 16:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=JCWM6kLA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d4ZxjANE
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UZ+zU0W7;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvFZ1hMc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 11B6160686;
-	Sat, 26 Dec 2026 16:39:21 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 915B260703;
+	Sat, 26 Dec 2026 16:39:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1ccgPEUf20yu; Sat, 26 Dec 2026 16:39:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1D5E260643
+ id SoJe49h5M_Wk; Sat, 26 Dec 2026 16:39:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 629AF6063A
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798303160;
-	b=hUMGYhNQoAO1JnOtPvyMdA9E/IozPuHgQlul+Pd/DnG3Gnj2kKCP2VE1lpgX+ifBSeY/
-	 7JPN0ppJujrZyAudpjjAOHH8Lc9vNPV3McsXi9empD9Vf82B0uO0qPTp+DSMKmuu38Btv
-	 bXfy1lTQWhI6e+sbJ9fgebwr/QDQOqKGXTZf98sMpDjD+vZ4KnM+ewP3VhqWEi8+JDZIp
-	 H1qc6m1ir80Q8/c+sQP5Hn3XW6nP36b91yd0dEGlmQff9njeLVrEBBGM9pxpSMUFBL2Yv
-	 bbdYhKeTSvzLK93d/apjBk9XFAmcaaPsLioKiaz/W1QHGRF+s6bizPO5DE3sGsMdKxA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798303161;
+	b=H3fZG5PTe5EZlb5UekKmhRSA+Du1YkJSyK+bxiXDkTlzeKKimIFk4KgVldff5oeCSsce
+	 LMgMtAwZlRG4vY7wct5oW0Hpt4oBFlTUJfhehEQXKuIY8xFkdN0AvaSt0gVZeSD90Vrih
+	 BM+43KUmbOXm5z8NGH0hKyqSB3gAXZbwp0JNscjtp7vKd4zm5240OJ4XQMjQQyHRK47Qb
+	 sRK/sRssImEfq22/c/t94h0QCXhgwoVJUgd7hqo7UTSsE42yHBjImti5EZt88reCnRTr2
+	 HMOfwzxHxneI/XN+PePCrh8yos54vxKJMYXh7CqDDzsi2gy28XrHlNIw0VneheKnYmg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798303160;
+	c=relaxed/relaxed; t=1798303161;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=//jNIKu1GIr9IwT9AF+aI9a8aTM2Msmab687UHhWb5Q=;
-	b=q6YYpk65Hd0BR48/eRbX1pRw1WIlAYFrTjA8f+4Jp45ZkCSLLpdzBsKWiDdiM2avZVTO
-	 hZvN/+Uzm1QWpRFUSroOTiDda1prtrYcU0XUh7/g7XQVF3FRP0KuOPdzn4jjODuRfklZz
-	 qsMIVpAqGDsFIdqwPh+1ie4iY/YFJvazOYJlmiOG3xVKQ4QbLY/PNBm9kUILykbtRu37o
-	 oiRRQhjUuwJFIW5MhF3EAmBy4kz+wUVxh9P6iX4DM2VVl+NS443HpbcRJc9252MkKMwB/
-	 oAh98REpgUf4TvSz5BqgqrlEmIqbEbKuggKpnwuc+6eAt5jtQcIM5DRkRB9U9iYrovw==
+	bh=5lXYLfB+mm32M7cnDrubXlgJz2z2ntKelWMwpcsBlg0=;
+	b=HUKFOR09znZrlDCHZzdMrIwZN4Nqwmiw15FVVBnCyy8jPCIC0BkoBWuFT+MJ8XXdfzrW
+	 4rBTCBGWA5RS/ENHFCkfQqU7e0VL85cABPEtebhDb3jCwzpU8v1Gr6moftOL9+9GegEpy
+	 WLn/NtlQIMys2L2JGiMpaXVASbCuWHoBBpmyCKGRbPcaXR3SG/0w9chb22VL34kXH8ZW+
+	 MkPG1HpSbn2m8pWZZU81re/2Hzf+K/SJQEFP+uMbQcA009FR2pKfUV+mvNZaC09qwTJaR
+	 xsL9D2tBy625XI5+Y1Gis7ajrmzYHM7giHKP2oKKbZkjkNirLfRejKgLxzXOpNbN69w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d4ZxjANE;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvFZ1hMc;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798303160;
-	bh=//jNIKu1GIr9IwT9AF+aI9a8aTM2Msmab687UHhWb5Q=;
+	s=default; t=1798303161;
+	bh=5lXYLfB+mm32M7cnDrubXlgJz2z2ntKelWMwpcsBlg0=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=JCWM6kLAbG7NuIROGEjXkjR2M9n6UQL2v7vbnW+9y2gI4jGvc5Pye8ttrcQ7DOo+7
-	 D7Ch6j4V2wUar6vFf76WZ5dsxo9lAzHYuAkwzxQttu4LVQ0Bwm1MpwYHwMg3M/dpzJ
-	 u5Op77C7FXuAKfhCUmAXRfFBC4k7etDCGe3HjF0ofYLqX5Mozk+CRkWoMUw4hWdM0R
-	 9JjH9GBR0WVr8uopMesv6ERwSR9LeO2qq3kOz9+xSKtWKPEViL1H40HTk5n4xU9G4x
-	 muPR2o34FpwN3UqpTRAfDDGFoxuy/MnsphUMg6f7KHHVyCgJdf51IYCX9dJIFqoicf
-	 J1Fdiy6iFB2XQ==
+	b=UZ+zU0W7uSi64aD6qQWHfiOd2ulkbuAl9vmTYKkyInte/WUUhJUECzJrxOdSBGqvw
+	 id7N+/lXBfknVns2rS4gjLDqNgBWh72aWSB/j4H/Bz1yMiw7HPlOiEOAHGF9GtGLZi
+	 RIv0SEn/FQ4j3u1RXbkdoEigQXB2RWgcuwxo+Y3+s7LUDsNPwmkD4ROYAN4J9uCiUd
+	 a2fNwMLDXncYO/J12if56tx3g0R1q7n01kQcuqSM2bt14IfiivmEPA0QFDnTSqxcFR
+	 iLaXPYYdlZ+M+UBR47OLyrwXbfcbNvGyr+aVe1bKCuMPPiZ1Z0fSz9m5fqmNQNJjIF
+	 Ut47NxlYE4y/w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1D5E260643;
-	Sat, 26 Dec 2026 16:39:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 629AF6063A;
+	Sat, 26 Dec 2026 16:39:21 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 76CC449D
+ by lists1.osuosl.org (Postfix) with ESMTP id 9063922B
  for <buildroot@buildroot.org>; Sat, 26 Dec 2026 16:39:18 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 656BD60699
+ by smtp3.osuosl.org (Postfix) with ESMTP id 74DB160686
  for <buildroot@buildroot.org>; Sat, 26 Dec 2026 16:39:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id D2eCHBV0mBw0 for <buildroot@buildroot.org>;
+ id sHogNSndNMWK for <buildroot@buildroot.org>;
  Sat, 26 Dec 2026 16:39:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 294FF60686
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 15B0C606A5
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::335"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
+ client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=d4ZxjANE
-Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
- [IPv6:2a00:1450:4864:20::32e])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 294FF60686
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 16:39:16 +0000 (UTC)
-Received: by mail-wm1-x32e.google.com with SMTP id
- 5b1f17b1804b1-4bdb24bdafbso28973575e9.0
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 08:39:15 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=yvFZ1hMc
+Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com
+ [IPv6:2a00:1450:4864:20::335])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 15B0C606A5
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 16:39:13 +0000 (UTC)
+Received: by mail-wm1-x335.google.com with SMTP id
+ 5b1f17b1804b1-4a2000d5fb1so21714845e9.1
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 08:39:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798303154; x=1798907954; darn=buildroot.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=71KGh0ThbJIv0qdTKuRYKn/PVdE5ZzfoXrP+aU34MT0=;
- b=d4ZxjANEsDGNWJEx1ejMWDvVkJvZXElmnrBSFPP2duwAjV1nxoMYAPOdfbFjugaelF
- 4+m/SoBCpwV8ZO9VYImq/jc0OFa22SEXQFSpwNDjVJktYpgtrwoaQWlzzpFqJrUHcWXX
- vrTULj+mKCTz/KetX76occq1OF8v0dXsSKMr5TEXCHkDz9IhljHeglsRB+kp6iX42MFZ
- XRe+5AH7spm6hXX3Qr2NkS3hrVR+rHSLIIf9Ju7mP9Yxdh8uMd42ESbEbsosAdfTGohu
- CnzmXehAgo4EmH0Qir9pClSXAqeZGDalhyYOqFVB3x2YnxfylWKo+liongiZaYNO1mkG
- ihPw==
+ d=gmail.com; s=20260707; t=1798303152; x=1798907952; darn=buildroot.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=/0GQwJ3Pq+W8MPpEpsb2CLbGRkYR8iijCl6W0EI6zo8=;
+ b=yvFZ1hMcgIGNOm/TXss/xNYfStwRNaB2Fex8r8cn/4NCkLRKNsNWWinEb7XcM8Zu4d
+ eYOZoB5+LASgg5sQbXobH/UtS+YRkbuOGZGkDo/zcE2u9Y39sX6UqrCNpzQotgYxYcT4
+ HvxfWmn4DGcXY8eTPz/i47jPJuMxI+6eikkmLZWM/f/6AKXuvcbuFqtPHuDp2awOC4Mr
+ F0qL+zIGoCy0sHCDKhiOBvIQ4ejIM4brRNko1JOpJhILfGWNcTLcYFtofx+QRHWTe/8v
+ 0Et1akl6PMjAnAZIk71vKZgsIkLkOVlpMgCL1WtM5OroUdHvlAGVhBd8DFb2dccmGky0
+ qblQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798303154; x=1798907954;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=71KGh0ThbJIv0qdTKuRYKn/PVdE5ZzfoXrP+aU34MT0=;
- b=q6ArPev8jTXQb16XBfHRUiWnK5q9Pwk7OitIyUusKC/M8k4VW62sjOxmqAVjyWybbl
- 40DG1NUhNvUUssg6NWfsXo0oUtSukwidwedAQpXIwrlp+htwZSj5Y8sHc0tyKX6fkPLG
- fB5siTXGxZSUBAGRK2yDYvGJVSdyrx/2MD5ti5DD/+79r6j6ad6/akX6867/69AH+QTl
- Dxt90BW84SOV4CBFdHHnReRLg9Tb1xsSEXrM1zhafoTxS1PsT23JVsYKdMlRoXT36LtP
- kGyMAjtPneaD+AtJeX9566TME0nLNiFYvANrkscLA5YUcsiLMRNU5A6r1BFDEv2Ue83A
- B8Hg==
-X-Gm-Message-State: AB4q+uFGLTcN4rRC4AZzqXZ/HsNP72LG9I2LoU/X3sJI/EMwnGFoL2Br
- BP5MVtwpJbteSQKNm7HJyhBGEEKNa/X78SVCnLoV7YjZaQxLHzu++/AsKFO7Gq09
-X-Gm-Gg: AZFdTZcrK63GT8vkDZHNZ3Snzu7SFGWryh3g76RO2c8TR0S2GymR6AhTkK/ZKGZrLuw
- Jxu5CEvx+Anfn1ucl4hLBCYdf8nFv0JBSVQ3PONv+THLYJc1V7HfIyG2BtSpHUTNHexIPvzjHMM
- 584usKz4vsCAFMNiDOlduKFAP9AoRH5brplQjDl4lwbxxwEArXUWdL1rL5wJadavec1d4xSDubW
- pXYfmNayGqk6g95UyLeOMvuu2Cjz/wDaz+/aYqbfjiN/UW3ARZ/DKlA82nXYhor9TfxSMHOihvB
- tXqLqunsttA9H5yRRSxZCTLuikVBSZ2mm+yW7s50ht46bZ8jijgvWqorplXlK9E8qAv6uA//Cej
- y2/LEnK5QKlx5e5KqBldmFiDQDb8K/RlsJ4ZtzPyQAQv+4j9970N4Nw9N2ULJUdH3ZaOWtTNfPR
- 2BccSw80Xl/RXIvT90gep58tGiIptqIgnAwv6ImRt9+JTE32JThspTj423NJeJYjjUzopybfLyf
- CoqpqWuUQJmy8I7HrNAAIBwNpeU2B3oKGy6Tz556LCL3UT+yWhogg0vv/2Nle68KacaE7j0wD31
- ORDtYwv9SmtFSHPXhr6yEK2hzs3mKWq6Yx8v3JlNoCMDCsJxYNNIrlj5So75cLeBbgeJKCfYqQ=
- =
-X-Received: by 2002:a05:600c:3ba9:b0:4bd:d2be:c89c with SMTP id
- 5b1f17b1804b1-4bdd2beca89mr205466375e9.0.1798303154338; 
- Sat, 26 Dec 2026 08:39:14 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798303152; x=1798907952;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=/0GQwJ3Pq+W8MPpEpsb2CLbGRkYR8iijCl6W0EI6zo8=;
+ b=EaWbIhr+va1DauZA01QMebpGGwtpD3a4fOnMzkeV4ll/oG0L+BoouVCgfp2zN3tMSG
+ Kah2LNjplq5eV/lcB6KEw0TVXZaX8us7/Vleh3V3guBl01O7zPSzWGxaCM4He/3qRur5
+ 0zB/YHOi8A5SzJ9wDjKPJkciBv/b3f64A/4hbP0ZJXtTCqnvDi8L6ZWtIHC5CYfkgGyF
+ voSGE+wvBVyHWIg2m1ouZm18wR+H8YgFbNcjMJALjW1zks50B5MpGMbB7mURfWjyGRjI
+ aNXyR+VmV1YEcpRA61vAODj3luKy/Hjd886PniGZqK7oBt5qIuIH7qBFoDb1/3TnoK7v
+ 1HDQ==
+X-Gm-Message-State: AB4q+uEV50wDTTtidCo0sWqBK6fuAS5yJjGvVr5jC0NuqmO0XMLaK3ej
+ x1skfZBLG1nFbQn3pBsD6YHwhTEmAEFIBFy44plFo0NDNK4MLGm6eRRDWwx1Np/x
+X-Gm-Gg: AZFdTZcMXGIynGM6AEl/Y2UQp4s/zwG3bUKrKT7TtQ41PC/zaLaLoqT33i3dBtcjMa5
+ 7VPttubYjmmC3MDoe49qArg7earzXOpRvV4pcrez3iOR5700JpTv0p6GNY9BmKXZd2w3ONBUI5r
+ CH1fyxPIgE2NQzcjPCD/d7rj64WnaIP4ASUB6WNQSgDPG4+OfsdXn4QUHkkh5/j84zePDyE4asX
+ vAfO4GxG2lC+lqkaZ72a1R7aSC6Xvp5YmrPWf/7OqghoiXxKRbjj2/ctFMWZ4M1SvSGk4gV4QKy
+ CrORWvn8OM/DErYm6PkyVhjnbdX/Z3wHSpA2j+Q8uO/B8PUOEkbHXutcA+yqIk/J4na3cIozdMI
+ zsDvN/s/rfyHa7SL3mYuYKUtEOnBeBoTRRclGzmUYOcRikFhvwGBkvSkLXs2ijE6/2HYlhXFmTu
+ GC1hlyvIPxqxcvqpnDjQQnZ4NjW0LGkv9cGbfMb7hj5GoKGKVE4X049u56aYPT3i7Ohr55YpiAl
+ EnNjBVLRqPbY0Th0OoOwpWxbmuQT/NKorIvmtZLmd6QndIT0nVVoSr5W+6yQpjhcxL/LgVQjAdr
+ kZI8DCwaU6PXsRuY4t2DfCR5ePQ/LjZ+0gdvsmscYk3R+vGqhyepcQ6rfIx/DDnY0nqKLEVR
+X-Received: by 2002:a05:600c:6610:b0:4bd:c1d2:ef1c with SMTP id
+ 5b1f17b1804b1-4bdcf8c0573mr225701985e9.32.1798303151662; 
+ Sat, 26 Dec 2026 08:39:11 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2a0125d5sm177394965e9.0.2026.12.26.08.39.11
+ 5b1f17b1804b1-4bf2a0125d5sm177394965e9.0.2026.12.26.08.39.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 08:39:13 -0800 (PST)
+ Sat, 26 Dec 2026 08:39:11 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Sat, 26 Dec 2026 17:38:36 +0100
-Message-ID: <20261226163840.397707-16-angelo.compagnucci@gmail.com>
+Date: Sat, 26 Dec 2026 17:38:35 +0100
+Message-ID: <20261226163840.397707-15-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226163840.397707-1-angelo.compagnucci@gmail.com>
 References: <20261226163840.397707-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 15/19] configs/sipeed_licheepi_4a: fix OpenSBI
- with gcc 15
+Subject: [Buildroot] [PATCH 14/19] configs/olpc_xo{1,
+ 175}: use common Wi-Fi setup
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -163,62 +161,98 @@ Cc: Sergey Matyukevich <geomatsi@gmail.com>, Lubomir Rintel <lkundrak@v3.sk>,
  Giulio Benetti <giulio.benetti@benettiengineering.com>,
  Fabio Estevam <festevam@gmail.com>, Bert Outtier <outtierbert@gmail.com>,
  Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhlIGRlZmNvbmZpZyB1c2VzIGdjYyAxNSwgd2hlcmUgQzIzIGlzIHRoZSBkZWZhdWx0LiBUaGUg
-dmVuZG9yIE9wZW5TQkkKZGVmaW5lcyBpdHMgb3duIGJvb2wgdHlwZSwgd2hpY2ggaXMgYW4gZXJy
-b3Igd2l0aCBDMjMuCgpCYWNrcG9ydCB0aGUgdXBzdHJlYW0gcGF0Y2ggdGhhdCBzZXRzIHRoZSBD
-IHN0YW5kYXJkIHRvIGdudTExLgoKRml4ZXM6CgogIGluY2x1ZGUvc2JpL3NiaV90eXBlcy5oOjQ3
-OjMzOiBlcnJvcjog4oCYYm9vbOKAmSBjYW5ub3QgYmUgZGVmaW5lZCB2aWEg4oCYdHlwZWRlZuKA
-mQoKU2lnbmVkLW9mZi1ieTogQW5nZWxvIENvbXBhZ251Y2NpIDxhbmdlbG8uY29tcGFnbnVjY2lA
-Z21haWwuY29tPgotLS0KTm90IHJ1biBvbiB0aGUgcmVhbCBib2FyZCwgYSB0ZXN0IGlzIHdlbGNv
-bWUuCgogLi4uLWRlZmluZS1DLWxhbmd1YWdlLXN0YW5kYXJkLXRvLWdudTExLnBhdGNoIHwgMzYg
-KysrKysrKysrKysrKysrKysrKwogMSBmaWxlIGNoYW5nZWQsIDM2IGluc2VydGlvbnMoKykKIGNy
-ZWF0ZSBtb2RlIDEwMDY0NCBib2FyZC9zaXBlZWQvbGljaGVlcGlfNGEvcGF0Y2hlcy9vcGVuc2Jp
-LzAwMDEtTWFrZWZpbGUtZGVmaW5lLUMtbGFuZ3VhZ2Utc3RhbmRhcmQtdG8tZ251MTEucGF0Y2gK
-CmRpZmYgLS1naXQgYS9ib2FyZC9zaXBlZWQvbGljaGVlcGlfNGEvcGF0Y2hlcy9vcGVuc2JpLzAw
-MDEtTWFrZWZpbGUtZGVmaW5lLUMtbGFuZ3VhZ2Utc3RhbmRhcmQtdG8tZ251MTEucGF0Y2ggYi9i
-b2FyZC9zaXBlZWQvbGljaGVlcGlfNGEvcGF0Y2hlcy9vcGVuc2JpLzAwMDEtTWFrZWZpbGUtZGVm
-aW5lLUMtbGFuZ3VhZ2Utc3RhbmRhcmQtdG8tZ251MTEucGF0Y2gKbmV3IGZpbGUgbW9kZSAxMDA2
-NDQKaW5kZXggMDAwMDAwMDAwMC4uNjAyOWM4NjEyMQotLS0gL2Rldi9udWxsCisrKyBiL2JvYXJk
-L3NpcGVlZC9saWNoZWVwaV80YS9wYXRjaGVzL29wZW5zYmkvMDAwMS1NYWtlZmlsZS1kZWZpbmUt
-Qy1sYW5ndWFnZS1zdGFuZGFyZC10by1nbnUxMS5wYXRjaApAQCAtMCwwICsxLDM2IEBACitGcm9t
-IDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAgTW9uIFNlcCAxNyAwMDow
-MDowMCAyMDAxCitGcm9tOiBWbGFkaW1pciBLb25kcmF0aWV2IDx2bGFkaW1pci5rb25kcmF0aWV2
-QG1vYmlsZXllLmNvbT4KK0RhdGU6IFRodSwgMTMgTm92IDIwMjUgMTA6MTY6NDggKzAyMDAKK1N1
-YmplY3Q6IFtQQVRDSF0gTWFrZWZpbGU6IGRlZmluZSBDIGxhbmd1YWdlIHN0YW5kYXJkIHRvICJn
-bnUxMSIKKworQyBsYW5ndWFnZSBzdGFuZGFyZCB3YXMgbm90IHNwZWNpZmllZCwgaW1wbHlpbmcg
-ZGVmYXVsdCB0aGF0IGlzCitkZXBlbmRpbmcgb24gdGhlIGNvbXBpbGVyIHZlcnNpb24uIEZvcmNl
-ICJnbnUxMSIsIHNhbWUgYXMgZm9yIHRoZQorTGludXgga2VybmVsCisKK1NpZ25lZC1vZmYtYnk6
-IFZsYWRpbWlyIEtvbmRyYXRpZXYgPHZsYWRpbWlyLmtvbmRyYXRpZXZAbW9iaWxleWUuY29tPgor
-UmV2aWV3ZWQtYnk6IEFudXAgUGF0ZWwgPGFudXBAYnJhaW5mYXVsdC5vcmc+CitMaW5rOiBodHRw
-czovL2xvcmUua2VybmVsLm9yZy9yLzIwMjUxMTEzMDgxNjQ4LjI3MDg5OTAtMS12bGFkaW1pci5r
-b25kcmF0aWV2QG1vYmlsZXllLmNvbQorU2lnbmVkLW9mZi1ieTogQW51cCBQYXRlbCA8YW51cEBi
-cmFpbmZhdWx0Lm9yZz4KKworVXBzdHJlYW06IGh0dHBzOi8vZ2l0aHViLmNvbS9yaXNjdi1zb2Z0
-d2FyZS1zcmMvb3BlbnNiaS9jb21taXQvODI1ZDBlOTE4YTllNDFjYzU3MDk3YThjYjkxM2YyNjU1
-MDY5OTkxMQorW0FuZ2VsbzogcmViYXNlIG9uIHRoZSB2ZW5kb3IgdmVyc2lvbl0KK1NpZ25lZC1v
-ZmYtYnk6IEFuZ2VsbyBDb21wYWdudWNjaSA8YW5nZWxvLmNvbXBhZ251Y2NpQGdtYWlsLmNvbT4K
-Ky0tLQorIE1ha2VmaWxlIHwgMSArCisgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspCisK
-K2RpZmYgLS1naXQgYS9NYWtlZmlsZSBiL01ha2VmaWxlCitpbmRleCA5YWQ1OTliLi5lZDE0MzQz
-IDEwMDY0NAorLS0tIGEvTWFrZWZpbGUKKysrKyBiL01ha2VmaWxlCitAQCAtMjEyLDYgKzIxMiw3
-IEBAIEdFTkZMQUdTCSs9CSQoZmlybXdhcmUtZ2VuZmxhZ3MteSkKKyAKKyBDRkxBR1MJCT0JLWcg
-LVdhbGwgLVdlcnJvciAtZmZyZWVzdGFuZGluZyAtbm9zdGRsaWIgLWZuby1zdGFjay1wcm90ZWN0
-b3IgLWZuby1zdHJpY3QtYWxpYXNpbmcgLU8yCisgQ0ZMQUdTCQkrPQktZm5vLW9taXQtZnJhbWUt
-cG9pbnRlciAtZm5vLW9wdGltaXplLXNpYmxpbmctY2FsbHMKKytDRkxBR1MJCSs9CS1zdGQ9Z251
-MTEKKyBDRkxBR1MJCSs9CS1tbm8tc2F2ZS1yZXN0b3JlIC1tc3RyaWN0LWFsaWduCisgQ0ZMQUdT
-CQkrPQktbWFiaT0kKFBMQVRGT1JNX1JJU0NWX0FCSSkgLW1hcmNoPSQoUExBVEZPUk1fUklTQ1Zf
-SVNBKQorIENGTEFHUwkJKz0JLW1jbW9kZWw9JChQTEFURk9STV9SSVNDVl9DT0RFX01PREVMKQor
-LS0gCisyLjUzLjAKKwotLSAKMi41My4wCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fXwpidWlsZHJvb3QgbWFpbGluZyBsaXN0CmJ1aWxkcm9vdEBidWlsZHJv
-b3Qub3JnCmh0dHBzOi8vbGlzdHMuYnVpbGRyb290Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2J1aWxk
-cm9vdAo=
+Use the common Wi-Fi setup described in the manual: the board connects at
+boot, and the network is added with wpa_cli.
+
+Use mdev, so that the Wi-Fi driver is loaded at boot.
+
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+Depends on:
+  - package/wpa_supplicant: let wpa_cli save the config
+  - system: add an option to set up Wi-Fi at boot
+  - docs/manual: document Wi-Fi support in defconfigs
+
+Not run on the real boards, a test is welcome.
+
+ board/olpc/readme.txt        | 8 ++++++++
+ configs/olpc_xo175_defconfig | 3 +++
+ configs/olpc_xo1_defconfig   | 3 +++
+ 3 files changed, 14 insertions(+)
+
+diff --git a/board/olpc/readme.txt b/board/olpc/readme.txt
+index f1110c82cb..2b8d2793be 100644
+--- a/board/olpc/readme.txt
++++ b/board/olpc/readme.txt
+@@ -96,3 +96,11 @@ Booting the machine
+ Once your machine is unlocked, it will automatically boot from your media
+ wherever it will detect it attached to the USB bus or the SD card slot,
+ otherwise it will proceed booting from the internal flash.
++
++Wi-Fi
++=====
++
++The Wi-Fi interface is wlan0. To connect it to your network, see "Wi-Fi
++support" in the Buildroot manual:
++
++  https://buildroot.org/downloads/manual/manual.html#board-support-wifi
+diff --git a/configs/olpc_xo175_defconfig b/configs/olpc_xo175_defconfig
+index f4ef283e00..bafa09a611 100644
+--- a/configs/olpc_xo175_defconfig
++++ b/configs/olpc_xo175_defconfig
+@@ -1,6 +1,8 @@
+ BR2_arm=y
+ BR2_pj4=y
+ BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_6_13=y
++BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_MDEV=y
++BR2_SYSTEM_DHCP_WIFI="wlan0"
+ BR2_ROOTFS_POST_BUILD_SCRIPT="board/olpc/post-build.sh"
+ BR2_ROOTFS_POST_IMAGE_SCRIPT="support/scripts/genimage.sh"
+ BR2_ROOTFS_POST_SCRIPT_ARGS="-c board/olpc/genimage.cfg"
+@@ -21,6 +23,7 @@ BR2_PACKAGE_LINUX_FIRMWARE_MWIFIEX_SD8797=y
+ BR2_PACKAGE_LINUX_FIRMWARE_MWIFIEX_SD8887=y
+ BR2_PACKAGE_LINUX_FIRMWARE_MWIFIEX_SD8897=y
+ BR2_PACKAGE_WPA_SUPPLICANT=y
++BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
+ BR2_TARGET_ROOTFS_EXT2=y
+ BR2_TARGET_ROOTFS_EXT2_4=y
+ BR2_TARGET_ROOTFS_EXT2_LABEL="XO175"
+diff --git a/configs/olpc_xo1_defconfig b/configs/olpc_xo1_defconfig
+index ea7f3df0ef..e1d6c1e0d4 100644
+--- a/configs/olpc_xo1_defconfig
++++ b/configs/olpc_xo1_defconfig
+@@ -1,6 +1,8 @@
+ BR2_i386=y
+ BR2_x86_geode=y
+ BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_5_7=y
++BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_MDEV=y
++BR2_SYSTEM_DHCP_WIFI="wlan0"
+ BR2_ROOTFS_POST_BUILD_SCRIPT="board/olpc/post-build.sh"
+ BR2_ROOTFS_POST_IMAGE_SCRIPT="support/scripts/genimage.sh"
+ BR2_ROOTFS_POST_SCRIPT_ARGS="-c board/olpc/genimage.cfg"
+@@ -17,6 +19,7 @@ BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB8388_V9=y
+ BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB8388_OLPC=y
+ BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB_THINFIRM=y
+ BR2_PACKAGE_WPA_SUPPLICANT=y
++BR2_PACKAGE_WPA_SUPPLICANT_CLI=y
+ BR2_TARGET_ROOTFS_EXT2=y
+ BR2_TARGET_ROOTFS_EXT2_4=y
+ BR2_TARGET_ROOTFS_EXT2_LABEL="XO1"
+-- 
+2.53.0
+
+_______________________________________________
+buildroot mailing list
+buildroot@buildroot.org
+https://lists.buildroot.org/mailman/listinfo/buildroot
