@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFBA606A31A
-	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 10:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A838606A322
+	for <buildroot@archiver.kernel.org>; Sat, 26 Dec 2026 11:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=hnJwUDPq
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Hiv7P5JE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 16D646062B;
-	Sat, 26 Dec 2026 10:54:08 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0F1F94064C;
+	Sat, 26 Dec 2026 11:10:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HP-iG1T0cyY3; Sat, 26 Dec 2026 10:54:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 8F89360615
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798282445;
-	b=k1R9FsiO3s/hB0sF+w6iF+cQseVC4GQp1GGXc8oysg9d46P/b3tn+mp0UbVUf6V9optY
-	 TgiunBNkxpueZpDalLfLe6IGm3cAubMsf+Y7CkdGjJbpcJczQoY1jXQ/VZNT9V595CpXd
-	 DFOernNXqBPX7LHCmzGTKe+YK3BuCiifDgIbv65Dtr/lAiaK8YunIusNZao5u9IYsU5mo
-	 yk46eYGabntzkB0Rb3w2LIWuRTp6ulX7BCs9KDXdcofH2wwoS8jyhifJ3212zXQr4opqO
-	 dijpZceRmDZ/4zM/Lfp4h+aNP9M4mMXp2YmUpcDoTno+XdFLt3JkKVTZQfm1JoCB+lQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h79WCYpsWUgy; Sat, 26 Dec 2026 11:10:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 334F140637
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798283427;
+	b=BNvDeKVv0CoAbK042plVBp3dRUzt2XNXA6vN83/DdEQG6Y3YgAl/KSI6DqgSj7dqDJvv
+	 7kz/6Qj4gymZPpY2U9xr8QNwjSaewSmIvrkAzMqqOb6mfJq+QbsvOgOyxMk64QDCP9+/i
+	 9Skf/AAwAmu9/nQUzaGNDSuPX3Kbmpt6x1X1g5ULtn2MVQV5ABeH8+u/o/gjJr3i8+eJG
+	 jgB0xf8Lrxd4vGmifEx3RKkX0Tk5v0zU2tPpSiiM1VAG91Bz7/kPAnENd+B5WkDt0oEM9
+	 esEi9qcRKi+GSK6TSmbWT7mTQ43X/OvpjbFPNXyzaZaEd0cI1Xxl5wBXlAYYtgP375w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798282445;
+	c=relaxed/relaxed; t=1798283427;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,71 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=fq/7qWUFbrq5GjPkg1ErxCENCyA4MAyB1ZZcb71MKsQ=;
-	b=msbe/BWDdJLIis7mls2plaYZAc3NNJoPfJzG/IRSzb7kbz2V8REiELDYyrppwht0EPdo
-	 EgIRq708zM9eVcKekyGJBbqbS1fWu/ivytvNpo5TO1XjpgeLW8oEp/MJuGsRnrxL2454L
-	 o3LDyBeifT6jJihoG9SarKC9vDPhsEP9SjGj0BtNgwoDtyAR3kxPXChhAZ+E33JTE0Mjr
-	 qQdNceUC5k96TfOGOZUJ6h1H/2wOrveguYHQpVlnl5ZQb0JRd7bX3b3d3Lys3nAKUr30o
-	 zcgJWOnL41OF66kFl8N/6YGxbuBzE9RFj1xFEgEWRyT1w1Kv973PO4lY+zeV3jvhNeQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=LsDDhNHIZh1sOwbyByKU+pnhUs8DEkmMcqvsI0saYVE=;
+	b=OtYVO188DrhJD3wW0q/GIm2Biw9dzejurBtCxoiM5Qph0eNL/XvuQeqpRzWW6rb95oNJ
+	 3sVoWg4h4V7NJgF0ZA0slG7X5cj8neT7fpwz4T866tOzF9fqhJwC8NjIeDit5XD39dCZ2
+	 3GQW8ArG+DLibDVdyQWUgZS1CWALbymiQUqK/fgqhoGB+au1vd9p8ru8wMb+wkCyhf/U2
+	 mOJcjRbg1aqVFPUnlJNbVOTRnQ3WOH+cSNQYomr8sqNP0n9Kv176Xu9XlX0H4V6MmQect
+	 Wmsv/eEiFOJ4pllO+uvIBTJs055B35FpZsDR5bmZ1SBNdIPk2m2gkHCvgJGn0BjXkiw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798282445;
-	bh=fq/7qWUFbrq5GjPkg1ErxCENCyA4MAyB1ZZcb71MKsQ=;
+	s=default; t=1798283427;
+	bh=LsDDhNHIZh1sOwbyByKU+pnhUs8DEkmMcqvsI0saYVE=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=hnJwUDPqJGAgTI/VsrqpPHznD+ydYk9DhNGqndMmMDvjhFZFBCvxPFDDiRxn38ECM
-	 foTc0vvTNcq7jKhdSKk6AsIF2MaUckuZpT7ZyAEeT74gxbqlUSWT7mPwMeyhLSU/hU
-	 OdZXgWDJocY6EOODs5sl9yJ5ZMbMi7kwZx6EMWcM8p/t2mUq0K7hji6sjjafFjcVly
-	 Qe4k20eA/95a7Dy6tH5HIra9GcGH2Gma6KO6G417dmw4eH3FKYgUTjzgwUivn9adY7
-	 zMHbxV0uuueXFaUkrS0lccYZNQ+jP0/9S8OvETCxGydmVTu6nABbQMh/V+Q97Tcvgw
-	 BNCePlSKfuxzw==
+	b=Hiv7P5JExBG26nOdjKPdsIEdBjQNqG3K6Kf7J+burrNF93pQIX5Ry29CWO/A/abpL
+	 rjOt6ZjFBnS4nISNlqPIE/jZt45a/gnTTWebZXEyXy0cb+L0vQcQs7V31lw4ajM1XY
+	 EEjMe5hfsPboPCwArEk3srxLoKBeXgWQFJkADVelgvWK/lKJoAZyTA8J07h9mwrx1Q
+	 nMEicTn9Pvbz3mIqw7LvJ7ZbMS+GhSy8RZEFiflfNQM7HOvtrNdkTVcMgWaITPwpH6
+	 IK24XxrgeKf20tKY+rFFhniuj/KiadAFL/875tlo4ovvkmA6uFq0/Ah0/bUuHPaoH1
+	 9UeLg0uVFMY9Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8F89360615;
-	Sat, 26 Dec 2026 10:54:05 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id C1C3E2F5
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 10:54:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 334F140637;
+	Sat, 26 Dec 2026 11:10:27 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 43FE82FE
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 11:10:26 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A73A680B88
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 10:54:04 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 29D3D400E3
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 11:10:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kjgwEX0_tDGY for <buildroot@buildroot.org>;
- Sat, 26 Dec 2026 10:54:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 146E380B7D
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
- helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id P5apWaWzbz75 for <buildroot@buildroot.org>;
+ Sat, 26 Dec 2026 11:10:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 1732A40048
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
+ helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 146E380B7D
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 10:54:02 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 1732A40048
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 11:10:24 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 220D64E41AB9
- for <buildroot@buildroot.org>; Sat, 26 Dec 2026 10:54:00 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id D36561A1C09
+ for <buildroot@buildroot.org>; Sat, 26 Dec 2026 11:10:22 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id EAB62608A6;
- Sat, 26 Dec 2026 10:53:59 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id A19EB608A6;
+ Sat, 26 Dec 2026 11:10:22 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 9FE951155006C; Sat, 26 Dec 2026 11:53:57 +0100 (CET)
-Date: Sat, 26 Dec 2026 11:53:57 +0100
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: buildroot@buildroot.org, Edgar Bonet <bonet@grenoble.cnrs.fr>, 
- Ludovic Desroches <ludovic.desroches@microchip.com>,
- Simon Dawson <spdawson@gmail.com>
-Message-ID: <ay-cu3OE5OzK0foH@windsurf>
-References: <20261111183756.2235235-1-angelo.compagnucci@gmail.com>
- <20261226101546.1825605-1-angelo.compagnucci@gmail.com>
+ with ESMTPSA id D17E611550051; Sat, 26 Dec 2026 12:10:21 +0100 (CET)
+Date: Sat, 26 Dec 2026 12:10:20 +0100
+To: Jean-Paul Etienne <fractalclone@gmail.com>
+Cc: buildroot@buildroot.org
+Message-ID: <ay-gcc-pNEr4cqgA@windsurf>
+References: <20261208-rock-pi-4b-v5-0-d7b535efcf14@gmail.com>
+ <20261208-rock-pi-4b-v5-1-d7b535efcf14@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261226101546.1825605-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261208-rock-pi-4b-v5-1-d7b535efcf14@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH v4 1/4] configs/acmesystems_acqua_a5_*: bump
- AT91Bootstrap to 3.10.4
+Subject: Re: [Buildroot] [PATCH v5 1/3] package/rockchip-rkdeveloptool: new
+ host package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,15 +115,16 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 26, 2026 at 11:15:42AM +0100, Angelo Compagnucci wrote:
-> Bump the pinned AT91Bootstrap version from 3.10.3 to 3.10.4, the
-> latest 3.x release.
+On Tue, Dec 08, 2026 at 08:34:00PM +0100, Jean-Paul Etienne wrote:
+> rkdeveloptool is an open-source command-line tool
+> used to communicate with Rockchip devices over USB
+> for flashing firmware, reading and writing flash storage
+> and debugging.
 > 
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> Tested-by: Edgar Bonet <bonet@grenoble.cnrs.fr>
-> Acked-by: Edgar Bonet <bonet@grenoble.cnrs.fr>
+> Signed-off-by: Jean-Paul Etienne <fractalclone@gmail.com>
+> 
 
-Series applied to master, thanks!
+Applied to master, thanks!
 
 Best regards,
 
