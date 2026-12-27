@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C960606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 14:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC08606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 14:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=G1hvCAXZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=dVVjOo9N
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=XhbUHDgQ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=j5qo63S1
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5820940670;
-	Sun, 27 Dec 2026 14:09:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E997240586;
+	Sun, 27 Dec 2026 14:09:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pdrl9yCjEQwR; Sun, 27 Dec 2026 14:09:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B2BCE40629
+ id 5llETIN_6rfA; Sun, 27 Dec 2026 14:09:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org E5FDF405F2
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798380534;
-	b=V0YwJJshdUQBsOAaPKW0YHtkIcMMT2KSOUvFhpXHEW2jkhB5GffwPbnQxyehWpYrCrAC
-	 wVQ03nyDZ6Ho3Zh+LKKcIayKZhimeo+qBe3MkyD026sZwgM9Kezf6sFpFhGZuoYjqvVH4
-	 Z95+H1T4lzedKdnmh1zQ9Z6F8kbBt1WYfJ5tQ69Yqbu3sMm6iTbr92SFX8H0fUg9kmIVC
-	 TMYSMQQyZEUoGNXtbXGra0CDJbZFlop774x90Edx6UAkKB0dkGpz53Pu4CUUw3bdhCSta
-	 gxHvpZ91YBMDEvHZ712HFu9GJNDDDAOA3jIzWVHgNJCVGPv5pGUjCDzf8xoz6WUpo4Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798380538;
+	b=W3cB0SNbaieZbBfrZ0hdLAaTc/R8/irDgrohsnjiP89lYQBZEYgEkE0Q07EFtQwiT/n3
+	 8Gly9kjRw0cE0B0FbqIOZCvEmOfat+LtwTVpHH2oPoVoglzfqeNFB+GbeB7158fLwGMWT
+	 fTv4no6RufvjM/eep/Qk/c4MF0p9tWLi6mqyvpkoYBw7nBKznQCPQvgy7RPB2R2h/GLjt
+	 cmncYBCCFB1gtC0andYzfzyl8kcqVorIkAkJziCLRNF6VntFrJD57TY2QbIZdlecW2Gvc
+	 IasLaszU0hPAL+hCtvq2uHn93z4oBVW0JXk2iXZvfjHrxN/MkbuCUCco3cpKV2LjCqA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798380534;
+	c=relaxed/relaxed; t=1798380538;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,119 +33,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=m+Ph1YoCus8OASJsM2if0cZ5GEo7DmLCkELAXv15KTo=;
-	b=W2SdJ0XY21Ye+J3LkkhtQz7h2L3CSzO5BU+vsO21Nnkt7a95rM6IWG79m4PigdIH3ftx
-	 N4wysMbaq/0bgnRIq9CNYZjj4QMN6FWYfklRxpUr4JJqHRdhGa11WiZ1wKoxYLg2GUOC/
-	 SSzpA3gI9P+/LrDVapE/wApIlsV8LqlcSpqvZQY5cuu7WEeS4xo6P7wAtvTrvwy1YV+Lm
-	 /RQXr8nZ/UCSp7G1KA3K0aYzSiiPEKTO5P2gfrev+0xG1INkn2QOAeFdTLGs4yGI1j2c8
-	 IpUm/t5nPM/iyzLJSqfyepBimoWnLEZVdwYcFdY599zCSv5KpBiRJKnflN7qSNAaQ/w==
+	bh=6AMF+bTyIAvJd+Jqz4IQ+4yYpvDRq3963NiNAuVJHk4=;
+	b=IIIsZtRKEMiKRzbu5vfRv1D52QrDMF7d/1I+OQLLEgAYLV93b9dBtCVe2TQr8symKWIV
+	 5KcD1YDnbqGIrXmkROmVE+6bqkHFsGywnhQyDjCv5AuLABxSkObUGeHn86z2++8lVmnqv
+	 g4dOqocpJyBQaBn0VMb5XOfvqrqety+qhX2yxWbmA80yWGAV3viMLpmmtycwm/sqdWvlg
+	 L2c5v/QDVXOPFisdpWY18RgNh49yR2WW/0KF5opxaGU0Layl6PanE+Heml8arkbLtVNLt
+	 Dd0bAMxDi9WmwwsTD/rsDrlPq13+FCrHkzamMwE9mz227pA6KzrYOhrsYk9xdxlWKDw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798380534;
-	bh=m+Ph1YoCus8OASJsM2if0cZ5GEo7DmLCkELAXv15KTo=;
+	s=default; t=1798380538;
+	bh=6AMF+bTyIAvJd+Jqz4IQ+4yYpvDRq3963NiNAuVJHk4=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=G1hvCAXZP0ROfJvZynbv9FTA1LRgrGjjvExdJE3wa69gcNREhNZv9AUAsww7JyGx0
-	 PAmwN51YQy0L8eGwZDZpXb366yQwo+umj5VklsylyagbTUhL6eYiYMf+Fpp4qBbmZs
-	 /1a65Ab2/0wX+jm2LL/pTTcmnL8fithenHISjY1R/T9rpaz2/ZTleVxFXcVyw6wqON
-	 cB1Zy+gNHcqyUOuM4pK5kZwD5MidcPcjE0v6q9lZzTEzHiPMBG2+1a4IYKoYdCdZRG
-	 G6IuwiBpvPDhlBf9ASloZHffTFcIoCEfkGeWwHuKnyHdugC9DvUHSH/FObTLSiP//D
-	 Hhn+CLQSP0yfA==
+	b=XhbUHDgQLGnJNZjr7ksy79GmGaPciaPnb0zOeXlyxSs1FVEFlBhfBDclLe0N8g1fe
+	 /1DuV0gBMkNP9bbCgqP5t+Ppy9I/jbKBf9jRNFbZTuCkG3w1Rg2AtoGA0O90REQR1e
+	 zrGbavJHHdVZo6YnYT38kRFHvBG+aIwXso+vqkbg0bsOqsn7hoHD3Hx1G0EyriZ97G
+	 dFfHnlATaMmXlxilR9xhQc3zNbK5DFWpEWCJhoODtP7jklLp76EnJuNA/Ud+vz1fYp
+	 irGb/2FFq0h2smsleXd8ekKTS+dsgmqR/2u5D1hSsoDkBvvy6kEFz8hL3CQjmmtCXT
+	 q48YmZjP48fhg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B2BCE40629;
-	Sun, 27 Dec 2026 14:08:54 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 12A8EA0F
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E5FDF405F2;
+	Sun, 27 Dec 2026 14:08:57 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id B688FA0F
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id EC9DC605DF
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:51 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 9C5B4605D2
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id sLLJ7FUF25tm for <buildroot@buildroot.org>;
- Sun, 27 Dec 2026 14:08:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7F43B605A9
+ id TiAasrCLxHhT for <buildroot@buildroot.org>;
+ Sun, 27 Dec 2026 14:08:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 67AA7605A9
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::333"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
+ client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=dVVjOo9N
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 7F43B605A9
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:50 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bc37c1b6deso41301575e9.3
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 06:08:50 -0800 (PST)
+ header.b=j5qo63S1
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 67AA7605A9
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:52 +0000 (UTC)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bdd71a0288so26300825e9.1
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 06:08:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798380529; x=1798985329;
+ d=amarulasolutions.com; s=google; t=1798380530; x=1798985330;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XFSLOwsQvkuvBTNv9JyPl3icxpPOWoQCnp3gBuvto7U=;
- b=dVVjOo9NU9o1QFXEQY3lOwn9Fz2aSdlpeE3OsbPWK6ICSZQE2jNvJ7OpzEo7Cc5b3p
- CZTLu3ywph2jksmxQxZwDTW5RrnVX34OAO9xexTLxZ2GuvACT4LPGxwEvoslsXWm5CRt
- xCX66gBqTqpZplJKjbrEr4D531LER/bvBOGfY=
+ bh=dj1in5kc54fS1W6t74f/Tt6K2gAVgsSIxR0E/Fs89xQ=;
+ b=j5qo63S1hnCin8tIDTWFPlsNhbUtqSA9cITii3IdsSmgSSMmttsDMu+6H0nRaGnGcZ
+ WVUic1ECPj53yZRKoiRryzXcrxdOCg/re7R8iOX48AQDl9JLT4oIkbYecNhd9N/CrTPS
+ K8n83Va1QB/X6FXOaIsISrbw8NCYaWI1fipLs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798380529; x=1798985329;
+ d=1e100.net; s=20260707; t=1798380530; x=1798985330;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=XFSLOwsQvkuvBTNv9JyPl3icxpPOWoQCnp3gBuvto7U=;
- b=y2QvEqi1/64EumW6iiM7kZ+UQjwjk1dWTzuD4kHYY9oRaY4Ijp36gbtOb9TKirh2py
- ZEhT8ZMP+aj5xcx7Gt7LtnUtOYL3P0iaKaVatuh1zkuEhcE5QGuQGvEB7Ctkj7Sl7jNw
- rsp1Crmy/JMClh1iVyvIl8f8+a0h8ZIUXlcOahnS6Seu9r81yTg7c0TTa//EkfS1G0IV
- +kB0uZ+ZBEtaQwUJpyBrdfgDVemLmkev99Z0BmZO5hpK76wr15Qy9+td+MjGkom0+aXt
- qoBhLM5fyH1BS2dbKIP2Etwe3mliEGnwqiKgKS53X7zQkjCCW/ogSFLxhkzA3N8ijK/x
- fxdg==
-X-Gm-Message-State: AB4q+uG1WBaA/F7QIjtuJaQruoTxKOyRSuoMefCK+skcmDjlhbQpK5K+
- JZkwDF8Wdubl/N6ot8DWqMljD1Z0dru+PxkSyhjDCvQe9bjXRejacFyHcW0BRSCydxRQkTcifzC
- b63DbKPs=
-X-Gm-Gg: AZFdTZdiCH5mT1HO8LVAkSmDU3gaL13KotL1a8VnvDSdbNmGmkoj/JFwKiQeJPJ+A5f
- oxmgdShVt7uv8B+4EofHIwp8Hg79FgItv+5TtmzkzBsGomu22v51qm9yTAXU+P4cal2d4uZOc1G
- jyibrashM+H5lEVtsPG9e0yiGPHe+K54bLHzCdV+kMt1zFs6sgJAlpLR6zYaf+SWY7a/4Wc+tWM
- pEP9q36j2UFeUeIcWU4fxqg8YlNZROXVF1WG6O3tHRttrvUoOB7+MMi+VTBf1ZyUHcfKn0cd/Uz
- Mhd5kCpZ6BDGb7z9gZRbxbd5nfqcp3UA0QTwR21QrA9O6bfDdhT1lNI2kdK2Ln2POCirHceQIJk
- u4fhQbrZWrb0GDRV4qvRgGjUEFWEoZ+TYxmCbi4rJvRKYBP96DDyV1FclUT/0+ofkOUFVi48Uso
- 80pOExolqevCy96DsQBZECWFw75RwfVPN2sw0ISp7XhzVH4j3RT1WsRfUictBjkzpHYg7cM9F+B
- fu7oitKV5r+UzvsHTC7+45uUrDbt5Q2m/x9/MmwvE5IfhXAu5/f61b8nlyWyUErDElVixgSvKbM
- XI5y49ytO4mtXdQHa/v/QK6YtP36i5qHW3AwJF4uFQTMOgY2bhy7RTWpD7Kz/YqXOtycaa+TQAf
- U9N7GuS+t1VEO1apqKtfDdZQRXO30OgAQ9shMI6A6Jzm/m7oxURyTiBTiHVSG9mItlVacKDGNC7
- CBTf3PpbODwCH6GBOIv+8V
-X-Received: by 2002:a05:600c:1d07:b0:4bc:2bfe:978c with SMTP id
- 5b1f17b1804b1-4bdcf8e3456mr279513105e9.26.1798380528764; 
- Sun, 27 Dec 2026 06:08:48 -0800 (PST)
+ bh=dj1in5kc54fS1W6t74f/Tt6K2gAVgsSIxR0E/Fs89xQ=;
+ b=UX8WgvkiD4UM5rZKKIM18F4dfRsbqBctXRO5anfZxZkbaeBFwDy/L4OiGX58qJOY18
+ VXsTAmHp4WnUDuD0z4ITgUy2ufo4eC4Y+7H9nDMxAnZDt9IGf82hyg9wCVgAeShsA/8V
+ myWDMihe1CenCpI9pihIRxyYo0doO+px6Fx/E9ZCQl1mbRAHo5AVxd2E3eMT4vFn60Td
+ Yyu87nXbWQ0PBG/+uYNd/XUBVZ/moqb28DkuMGqQE5YGKDkjGJmOGRO+preKRj06pEbv
+ XsINE0HCSWYkm0tn9YbFxR6I7DswTJ2inAGZCW+kIhFK3RffNZ3fuvKTCLl+WS6zeGwO
+ ZyaQ==
+X-Gm-Message-State: AB4q+uE0D3A0eG1cMPl36BenAudiRwFbJaxdY7T1eurk6l+GzdM2XdIV
+ GMyIzq8Qxp4AijuVXTrLIfvIQeXYlInNrI8ZoPIpcz+QbgXdCa6BVZ2I6GTVIbwb2hSQZHYaDBF
+ a5fUmXAc=
+X-Gm-Gg: AZFdTZdv0buNujFhpiUMm8wq8rjKzQblqbQI+ZXxVEKJEzhz+TnEn8DUgNCOrv4YDda
+ jPtv2nY3B3+e0Bm7aCUnt10Wf2fPMWGLk39JXyZ02FvVSVPBykf6s22zzFYEEsqDJtOI0DfdQ5Y
+ Dnee74igSZPmP3D1TI4nXpz6lpBEQzBZbzbbZHsmY66/g6147wXYpPKqOsSATrHWy8AD1KV8/8F
+ RpWWP/cbXpq4tcper1icR21++U1FWI1cvX0C2P0T4BRsGv3IXbyGmMFEcFermJmfXazUYlWykAL
+ AQYh888kUEoyHUa+6P2972RiixOZb7f8UhbfxosuN4Bpa/JdZaiL3ftmy8jqYbxsnV7XwYASnf3
+ m7ziXmTvmRjI7P4H++uCRUGAC26d0P83XVaW/nZXjMakFeLXTInuukP6hS9V0hvx5uJsb/kY8DR
+ btUfTUIK0p0OrNRQOZ70cP6hNKKl7FAcNu77T7u1bocRChw+xKCyAbFH3DNovlWKJ13U/0JFbpG
+ 7Y2sO9XgH9JwM6PrPkjsXA+lPFCFVd80UvZNjCIglWHyWZ7G2ftleEOi2GVZHUMKJZERz75WfQq
+ JhB3HaWUGchhG5JAMALenQOV8Y63Z+stgf/S2567f47PDcmlzoqOyOa0eK3mlgVUyHV0SeuMMK1
+ fyev1VtN5zOT/oxlFQ0yUjEk9CYzDaNg6ZhkGVKPqdFPXcWixwYEpWwVldh26v+VLKYWdCSP4ay
+ I=
+X-Received: by 2002:a05:600c:c494:b0:4bd:9136:4190 with SMTP id
+ 5b1f17b1804b1-4bdcf8ab589mr262889665e9.11.1798380530404; 
+ Sun, 27 Dec 2026 06:08:50 -0800 (PST)
 Received: from panicking.amarulasolutions.com
  (mob-31-26-77-233.net.vodafone.it. [31.26.77.233])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb104a20esm539197095e9.11.2026.12.27.06.08.47
+ 5b1f17b1804b1-4bdb104a20esm539197095e9.11.2026.12.27.06.08.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 06:08:48 -0800 (PST)
+ Sun, 27 Dec 2026 06:08:49 -0800 (PST)
 From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
  giulio.benetti@benettiengineering.com,
  Michael Trimarchi <michael@amarulasolutions.com>
-Date: Sun, 27 Dec 2026 15:07:49 +0100
-Message-ID: <20261227140751.651369-24-michael@amarulasolutions.com>
+Date: Sun, 27 Dec 2026 15:07:50 +0100
+Message-ID: <20261227140751.651369-25-michael@amarulasolutions.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227140751.651369-1-michael@amarulasolutions.com>
 References: <20261227140751.651369-1-michael@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2 23/24] sstate-cache: log cache misses and add
- statistics report
+Subject: [Buildroot] [PATCH v2 24/24] sstate-relocate: add Python relocation
+ helper
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -160,397 +160,573 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Cache hits printed a message, but misses were silent, making it hard to
-see why a package was rebuilt or to collect cache statistics in CI.
+Relocating restored cache artifacts in Bash spends most of its time
+spawning per-file processes (grep, stat/chmod/sed, readlink and patchelf)
+and is a significant portion of warm cache-hit builds. Implement the
+same relocation logic in Python using only the standard library and
+dispatch to it from sstate-relocate.sh when python3 is available, keeping
+the optimized Bash implementation as fallback.
 
-Log explicit messages for forced rebuilds, normal cache misses with the
-package signature hash and debug log path, and packages bypassed due to
-an override. Record the package name for excluded packages so they can be
-reported as well.
+The Python helper scans files in-process for origin paths, skips patchelf
+for ELF files that contain no origin path, preserves file modes and
+hardlink-safe replacement via temporary files, rewrites absolute symlinks
+with the same single-pass mapping, and lists artifacts with tarfile while
+keeping GNU tar extraction.
 
-Add support/scripts/sstate-stats.sh and a make sstate-stats target that
-reports the cache directory size, manifest/artifact/hash counts, and the
-current build's hit, miss and excluded counts with the corresponding
-package lists (or summary counts only with --summary). Add unit coverage
-and smoke/PPD assertions for miss logging and the report, and document
-the new messages and target.
+Run the relocation unit tests through both the Python helper and the
+forced Bash fallback, covering read-only file modes, symlinks, binary
+files and nested prefix mappings. Document the Python helper and Bash
+fallback in the manual.
 
 Assisted-By: LLM
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 ---
 New in v2:
-- Add explicit cache miss logging and the sstate-stats report target.
+- Add a stdlib-only Python 3 relocation helper with the optimized Bash
+  implementation as fallback, and run relocation tests through both.
 ---
- Makefile                              |   8 ++
- docs/manual/sstate-cache-support.adoc |  37 ++++++++
- package/pkg-generic.mk                |  11 ++-
- support/scripts/sstate-cache-test.sh  |  70 +++++++++++++++
- support/scripts/sstate-stats.sh       | 118 ++++++++++++++++++++++++++
- 5 files changed, 242 insertions(+), 2 deletions(-)
- create mode 100755 support/scripts/sstate-stats.sh
+ docs/manual/sstate-cache-support.adoc |   5 +
+ support/scripts/sstate-cache-test.sh  |  24 +-
+ support/scripts/sstate-relocate.py    | 413 ++++++++++++++++++++++++++
+ support/scripts/sstate-relocate.sh    |   7 +
+ 4 files changed, 445 insertions(+), 4 deletions(-)
+ create mode 100755 support/scripts/sstate-relocate.py
 
-diff --git a/Makefile b/Makefile
-index 63cf7731e5..af37b4f4d0 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1186,6 +1186,14 @@ sstate-clean:
- 			"$(SSTATE_HASH_DIR)/$${name}-$${hash}.log"; \
- 	done
- 
-+.PHONY: sstate-stats
-+sstate-stats:
-+	@$(call MESSAGE,"Collecting sstate cache statistics")
-+	$(Q)$(TOPDIR)/support/scripts/sstate-stats.sh \
-+		--build-dir "$(BUILD_DIR)" \
-+		--cache-dir "$(SSTATE_DIR)" \
-+		--hash-dir "$(SSTATE_HASH_DIR)"
-+
- .PHONY: distclean
- distclean: clean
- ifeq ($(O),$(CURDIR)/output)
 diff --git a/docs/manual/sstate-cache-support.adoc b/docs/manual/sstate-cache-support.adoc
-index bae1a1c06e..78fa272db9 100644
+index 78fa272db9..21d94bfa1b 100644
 --- a/docs/manual/sstate-cache-support.adoc
 +++ b/docs/manual/sstate-cache-support.adoc
-@@ -343,3 +343,40 @@ sections.
+@@ -155,6 +155,11 @@ recorded in the manifest to relocate the restored files:
+   rewritten to the corresponding new directory; relative symbolic links
+   are left unchanged.
  
- Comparing the debug logs for two different hashes of the same package
- shows exactly which input changed between builds.
++Relocation is performed by +support/scripts/sstate-relocate.py+ when a
+++python3+ interpreter is available on the build host. It uses only the
++Python standard library; if +python3+ is not available,
+++sstate-relocate.sh+ falls back to its pure Bash implementation.
 +
-+Cache hits print a +sstate cache hit - restoring artifacts+ message, while
-+cache misses print +sstate cache miss - rebuilding+ together with the
-+package signature hash and the path of its debug log. Forced rebuilds
-+print +sstate cache miss - forced rebuild+, and packages bypassed because
-+of an override print +sstate cache bypassed - excluded from cache+.
-+
-+To get a summary of the current build and cache, run +make sstate-stats+:
-+
-+----
-+$ make sstate-stats
-+sstate-cache statistics
-+cache-dir: /home/user/.buildroot-sstate-cache
-+cache-manifests: 82
-+cache-artifacts: 328
-+cache-size: 303M
-+cache-size-kb: 310272
-+hash-files: 82
-+build-dir: /home/user/buildroot/output/build
-+packages: 74
-+hits: 68
-+misses: 6
-+excluded: 0
-+restored-packages:
-+  busybox <hash>
-+  ...
-+missed-packages:
-+  linux <hash>
-+  ...
-+excluded-packages:
-+----
-+
-+The report lists cache manifests, artifacts and size, signature hash
-+files, and the current build's hit, miss and excluded package counts with
-+the corresponding package names and hashes. Pass +--summary+ to the
-+script together with +--build-dir+ and +--cache-dir+ to print only the
-+summary counts.
-diff --git a/package/pkg-generic.mk b/package/pkg-generic.mk
-index 8a5595157e..feeaa772a8 100644
---- a/package/pkg-generic.mk
-+++ b/package/pkg-generic.mk
-@@ -639,18 +639,22 @@ $(BUILD_DIR)/%/.stamp_sstate_checked:
- 			rm -f "$(@D)/.sstate-hash" "$(@D)/.sstate-force-miss" \
- 				"$(SSTATE_STATE_DIR)/$($(PKG)_NAME).hash"; \
- 			: > "$(SSTATE_STATE_DIR)/$($(PKG)_NAME).excluded"; \
-+			echo "$($(PKG)_NAME)" > "$(@D)/.sstate-pkgname"; \
- 			touch "$(@D)/.sstate-excluded"; \
-+			$(call MESSAGE,"sstate cache bypassed - excluded from cache"); \
- 		else \
- 			rm -f "$(SSTATE_STATE_DIR)/$($(PKG)_NAME).excluded"; \
- 			$(call sstate-compute-hash) || exit 1; \
- 			echo "$($(PKG)_NAME)" > "$(@D)/.sstate-pkgname"; \
-+			SSTATE_HASH=$$(cat "$(@D)/.sstate-hash" | tr -d '\012'); \
- 			SSTATE_FORCE_MISS="no"; \
- 			if [ -f "$(@D)/.sstate-force-miss" ]; then \
- 				SSTATE_FORCE_MISS="yes"; \
- 				rm -f "$(@D)/.sstate-force-miss"; \
- 			fi; \
--			if [ "$${SSTATE_FORCE_MISS}" = "no" ]; then \
--				SSTATE_HASH=$$(cat "$(@D)/.sstate-hash" | tr -d '\012'); \
-+			if [ "$${SSTATE_FORCE_MISS}" = "yes" ]; then \
-+				$(call MESSAGE,"sstate cache miss - forced rebuild (hash $${SSTATE_HASH}, log $(SSTATE_HASH_DIR)/$($(PKG)_NAME)-$${SSTATE_HASH}.log)"); \
-+			else \
- 				exec 9>"$(SSTATE_DIR)/.lock-$($(PKG)_NAME)-$${SSTATE_HASH}"; \
- 				flock -x 9; \
- 				$(call sstate-check-cache); \
-@@ -672,6 +676,9 @@ $(BUILD_DIR)/%/.stamp_sstate_checked:
- 						rm -rf "$(PER_PACKAGE_DIR)/$($(PKG)_NAME)"; \
- 					fi; \
- 				fi; \
-+				if [ "$${SSTATE_CACHE_HIT}" != "yes" ]; then \
-+					$(call MESSAGE,"sstate cache miss - rebuilding (hash $${SSTATE_HASH}, log $(SSTATE_HASH_DIR)/$($(PKG)_NAME)-$${SSTATE_HASH}.log)"); \
-+				fi; \
- 				flock -u 9 || true; \
- 			fi; \
- 		fi; \
+ When the manifest origin paths already match the current output
+ directory, relocation is a no-op. Buildroot adds +host-patchelf+ as a
+ dependency of all packages (except +host-skeleton+ and +host-patchelf+
 diff --git a/support/scripts/sstate-cache-test.sh b/support/scripts/sstate-cache-test.sh
-index af1729e554..9fa50cd98f 100755
+index 9fa50cd98f..d8bbdbe350 100755
 --- a/support/scripts/sstate-cache-test.sh
 +++ b/support/scripts/sstate-cache-test.sh
-@@ -23,6 +23,7 @@ TOPDIR=$(cd "$(dirname "$0")/../.." && pwd)
- HASH_SCRIPT="$TOPDIR/support/scripts/compute-hash.sh"
- CAPTURE_SCRIPT="$TOPDIR/support/scripts/capture-overlay.sh"
- RELOCATE_SCRIPT="$TOPDIR/support/scripts/sstate-relocate.sh"
-+STATS_SCRIPT="$TOPDIR/support/scripts/sstate-stats.sh"
- DEFCONFIG="$TOPDIR/configs/sstate-cache-test_defconfig"
- JOBS="${JOBS:-8}"
- 
-@@ -517,6 +518,50 @@ EOF
-     pass "docker-run mounts and exports the sstate cache directory"
+@@ -610,8 +610,11 @@ test_manifest() {
  }
  
-+test_sstate_stats() {
-+    echo "== sstate-stats report tests"
-+    local tmp="$WORK/sstate-stats"
-+    mkdir -p "$tmp/build/hitpkg-1.0" "$tmp/build/misspkg-2.0" \
-+        "$tmp/build/exclpkg-3.0" "$tmp/cache/hashes"
-+    printf 'hitpkg\n' > "$tmp/build/hitpkg-1.0/.sstate-pkgname"
-+    printf 'h1\n' > "$tmp/build/hitpkg-1.0/.sstate-hash"
-+    : > "$tmp/build/hitpkg-1.0/.sstate-hit"
-+    printf 'misspkg\n' > "$tmp/build/misspkg-2.0/.sstate-pkgname"
-+    printf 'h2\n' > "$tmp/build/misspkg-2.0/.sstate-hash"
-+    printf 'exclpkg\n' > "$tmp/build/exclpkg-3.0/.sstate-pkgname"
-+    : > "$tmp/build/exclpkg-3.0/.sstate-excluded"
-+    : > "$tmp/cache/hitpkg-h1.manifest"
-+    : > "$tmp/cache/hitpkg-h1-target.tar.gz"
-+    : > "$tmp/cache/hashes/hitpkg-h1.hash"
-+
-+    local out summary
-+    out=$("$STATS_SCRIPT" --build-dir "$tmp/build" --cache-dir "$tmp/cache")
-+    assert_eq "$(printf '%s\n' "$out" | sed -n 's/^cache-manifests: //p')" "1" \
-+        "sstate-stats did not report cache manifest count"
-+    assert_eq "$(printf '%s\n' "$out" | sed -n 's/^cache-artifacts: //p')" "1" \
-+        "sstate-stats did not report cache artifact count"
-+    assert_eq "$(printf '%s\n' "$out" | sed -n 's/^packages: //p')" "3" \
-+        "sstate-stats did not report build package count"
-+    assert_eq "$(printf '%s\n' "$out" | sed -n 's/^hits: //p')" "1" \
-+        "sstate-stats did not report hit count"
-+    assert_eq "$(printf '%s\n' "$out" | sed -n 's/^misses: //p')" "1" \
-+        "sstate-stats did not report miss count"
-+    assert_eq "$(printf '%s\n' "$out" | sed -n 's/^excluded: //p')" "1" \
-+        "sstate-stats did not report excluded count"
-+    printf '%s\n' "$out" | grep -qx '  hitpkg h1' \
-+        || fail "sstate-stats did not list restored package"
-+    printf '%s\n' "$out" | grep -qx '  misspkg h2' \
-+        || fail "sstate-stats did not list missed package"
-+    printf '%s\n' "$out" | grep -qx '  exclpkg' \
-+        || fail "sstate-stats did not list excluded package"
-+
-+    summary=$("$STATS_SCRIPT" --build-dir "$tmp/build" --cache-dir "$tmp/cache" --summary)
-+    if printf '%s\n' "$summary" | grep -q '^restored-packages:'; then
-+        fail "sstate-stats --summary unexpectedly printed package lists"
-+    fi
-+    pass "sstate-stats reports build and cache statistics"
-+}
-+
- test_manifest() {
-     echo "== manifest helper unit tests"
-     local tmp="$WORK/manifest"
-@@ -871,6 +916,8 @@ test_smoke() {
-     if grep -RFq "$tmp" "$CACHE/hashes"/*.log; then
-         fail "absolute test directory path leaked into hash logs"
-     fi
-+    grep -aq "sstate cache miss - rebuilding (hash " "$tmp/cold.log" \
-+        || fail "cold build did not log sstate cache miss messages"
-     pass "cold build produced valid cache manifests and path-independent hashes"
+ test_relocate() {
+-    echo "== relocation unit tests"
+-    local tmp="$WORK/relocate"
++    local impl="python3"
++    [ "${SSTATE_RELOCATE_BASH:-0}" = "1" ] && impl="bash fallback"
++    echo "== relocation unit tests ($impl)"
++    local variant="${SSTATE_RELOCATE_BASH:+bash}"
++    local tmp="$WORK/relocate${variant:+-$variant}"
+     local old_base="$tmp/old-base"
+     local old_host="$old_base/host"
+     local old_staging="$old_host/sysroot"
+@@ -631,6 +634,7 @@ libdir=$old_staging/usr/lib
+ target=$old_target/usr
+ base=$old_base
+ EOF
++    chmod 0444 "$tmp/src/host/share/demo.pc"
+     ln -s "$old_host/share/real" "$tmp/src/host/share/abs-link"
+     ln -s demo.pc "$tmp/src/host/share/rel-link"
+     printf '\x00\x01\x02\x03binary\n' > "$tmp/src/host/share/data.bin"
+@@ -659,6 +663,8 @@ EOF
+         "absolute symlink target was not relocated"
+     assert_eq "$(readlink "$new_host/share/rel-link")" "demo.pc" \
+         "relative symlink target was changed"
++    assert_eq "$(stat -c %a "$new_host/share/demo.pc")" "444" \
++        "file mode was not preserved during relocation"
+     [ ! -s "$tmp/relocate.err" ] \
+         || fail "relocation emitted warnings for binary files: $(cat "$tmp/relocate.err")"
+     cmp -s "$tmp/src/host/share/data.bin" "$new_host/share/data.bin" \
+@@ -674,6 +680,7 @@ EOF
+     local nested_binaries="$nested_base/images"
+     local nested_restore="$tmp/restore-nested"
+     mkdir -p "$nested_restore"
++    chmod 644 "$tmp/src/host/share/demo.pc"
+     cat > "$tmp/src/host/share/demo.pc" <<EOF
+ prefix=$old_host
+ libdir=$old_staging/usr/lib
+@@ -1653,6 +1660,15 @@ EOF
+     pass "PPD override package and recursive dependents bypass cache; unrelated packages hit"
+ }
  
-     echo "-- warm rebuild after make clean"
-@@ -894,6 +941,18 @@ test_smoke() {
-     verify_cache_manifests "$CACHE" >/dev/null
-     pass "warm rebuild reused cache restore-only with identical signatures and file lists ($hits hits)"
- 
-+    BR2_SSTATE_CACHE_DIR="$CACHE" make -s -C "$TOPDIR" O="$out" sstate-stats \
-+        > "$tmp/stats.log" 2>&1
-+    local stats_hits
-+    stats_hits=$(sed -n 's/^hits: //p' "$tmp/stats.log")
-+    [ -n "$stats_hits" ] && [ "$stats_hits" -gt 0 ] \
-+        || fail "sstate-stats did not report cache hits after warm build"
-+    grep -q '^cache-manifests: ' "$tmp/stats.log" \
-+        || fail "sstate-stats did not report cache directory statistics"
-+    grep -q '^  busybox ' "$tmp/stats.log" \
-+        || fail "sstate-stats did not list restored busybox package"
-+    pass "sstate-stats reports cache and restored package statistics"
-+
-     echo "-- second output directory with the same cache"
-     # Move the origin output directory away so that stale absolute paths would
-     # actually be observable during the cross-output build.
-@@ -1226,6 +1285,8 @@ EOF
-         || fail "busybox missing from packages-file-list.txt after PPD cold build"
-     [ -d "$out/per-package/busybox/target" ] \
-         || fail "busybox per-package target directory was not created"
-+    grep -aq "sstate cache miss - rebuilding (hash " "$tmp/cold.log" \
-+        || fail "PPD cold build did not log sstate cache miss messages"
-     assert_eq "$(cat "$out/images/ext-img1.txt")" "img 1 v1" \
-         "ext-img1 image output is wrong after PPD cold build"
-     assert_eq "$(cat "$out/images/ext-img2.txt")" "img 2 v1" \
-@@ -1265,6 +1326,13 @@ EOF
-     assert_eq "$(cat "$out/images/ext-img2.txt")" "img 2 v1" \
-         "ext-img2 image output was not restored after PPD warm build"
-     verify_cache_manifests "$cache" >/dev/null
-+    BR2_SSTATE_CACHE_DIR="$cache" make -s -C "$TOPDIR" O="$out" sstate-stats \
-+        > "$tmp/stats.log" 2>&1
-+    stats_hits=$(sed -n 's/^hits: //p' "$tmp/stats.log")
-+    [ -n "$stats_hits" ] && [ "$stats_hits" -gt 0 ] \
-+        || fail "sstate-stats did not report PPD cache hits"
-+    grep -q '^  busybox ' "$tmp/stats.log" \
-+        || fail "sstate-stats did not list restored PPD busybox package"
-     pass "parallel PPD warm rebuild restored cache and finalized output ($hits hits)"
- 
-     echo "-- parallel PPD cross-output relocation"
-@@ -1596,6 +1664,7 @@ main() {
-             test_external_and_local_hash
-             test_host_env_hash
-             test_docker_run_cache_mount
-+            test_sstate_stats
-             test_manifest
-             test_relocate
-             test_capture
-@@ -1614,6 +1683,7 @@ main() {
-             test_external_and_local_hash
-             test_host_env_hash
-             test_docker_run_cache_mount
-+            test_sstate_stats
-             test_manifest
-             test_relocate
-             test_capture
-diff --git a/support/scripts/sstate-stats.sh b/support/scripts/sstate-stats.sh
-new file mode 100755
-index 0000000000..0da2552ac2
---- /dev/null
-+++ b/support/scripts/sstate-stats.sh
-@@ -0,0 +1,118 @@
-+#!/usr/bin/env bash
-+# Report sstate-cache statistics for the current build and cache directory.
-+
-+set -uo pipefail
-+
-+usage() {
-+    cat >&2 <<'HELP'
-+Usage: sstate-stats.sh --build-dir <dir> --cache-dir <dir> [--hash-dir <dir>] [--summary]
-+HELP
-+}
-+
-+BUILD_DIR=""
-+CACHE_DIR=""
-+HASH_DIR=""
-+SUMMARY=0
-+
-+while [ $# -gt 0 ]; do
-+    case "$1" in
-+        --build-dir) BUILD_DIR="$2"; shift 2 ;;
-+        --cache-dir) CACHE_DIR="$2"; shift 2 ;;
-+        --hash-dir)  HASH_DIR="$2"; shift 2 ;;
-+        --summary)   SUMMARY=1; shift ;;
-+        -h|--help)   usage; exit 0 ;;
-+        *) echo "ERROR: unknown argument: $1" >&2; usage; exit 1 ;;
-+    esac
-+done
-+
-+if [ -z "$BUILD_DIR" ] || [ -z "$CACHE_DIR" ]; then
-+    echo "ERROR: --build-dir and --cache-dir are required" >&2
-+    usage
-+    exit 1
-+fi
-+[ -n "$HASH_DIR" ] || HASH_DIR="$CACHE_DIR/hashes"
-+
-+count_files() {
-+    local dir="$1" pattern="$2"
-+    if [ -d "$dir" ]; then
-+        find "$dir" -maxdepth 1 -type f -name "$pattern" 2>/dev/null | wc -l | tr -d ' '
++run_relocation_tests() {
++    if command -v python3 >/dev/null 2>&1; then
++        test_relocate
++        ( SSTATE_RELOCATE_BASH=1 test_relocate )
 +    else
-+        printf '0\n'
++        test_relocate
 +    fi
 +}
 +
-+cache_size_human=$(du -sh "$CACHE_DIR" 2>/dev/null | awk '{print $1}')
-+[ -n "$cache_size_human" ] || cache_size_human="0"
-+cache_size_kb=$(du -sk "$CACHE_DIR" 2>/dev/null | awk '{print $1}')
-+[ -n "$cache_size_kb" ] || cache_size_kb=0
+ # ---------------------------------------------------------------------------
+ 
+ main() {
+@@ -1666,7 +1682,7 @@ main() {
+             test_docker_run_cache_mount
+             test_sstate_stats
+             test_manifest
+-            test_relocate
++            run_relocation_tests
+             test_capture
+             ;;
+         smoke)
+@@ -1685,7 +1701,7 @@ main() {
+             test_docker_run_cache_mount
+             test_sstate_stats
+             test_manifest
+-            test_relocate
++            run_relocation_tests
+             test_capture
+             test_smoke
+             test_ppd
+diff --git a/support/scripts/sstate-relocate.py b/support/scripts/sstate-relocate.py
+new file mode 100755
+index 0000000000..8c53ad11bf
+--- /dev/null
++++ b/support/scripts/sstate-relocate.py
+@@ -0,0 +1,413 @@
++#!/usr/bin/env python3
++# Relocate restored sstate artifacts from their original build directory to
++# the current one. Python 3 standard library implementation used by
++# sstate-relocate.sh when python3 is available.
++#
++# For every file listed in the restored phase artifacts:
++#   - ELF files have their RPATH/RUNPATH rewritten using the origin paths
++#     recorded in the manifest and then sanitised with patchelf
++#     (host: $ORIGIN-relative, staging/target: sanitised relative to root)
++#   - text files containing an origin path have it replaced in place
++#   - absolute symlinks pointing under an origin directory are rewritten to
++#     point under the corresponding new directory (relative symlinks are kept)
++#
++# When all origin paths match the current paths (warm hit in the same output
++# directory) the script returns immediately without touching anything.
 +
-+manifest_count=$(count_files "$CACHE_DIR" '*.manifest')
-+artifact_count=$(count_files "$CACHE_DIR" '*.tar.gz')
-+hash_count=$(count_files "$HASH_DIR" '*.hash')
++import io
++import mmap
++import os
++import re
++import shutil
++import stat
++import subprocess
++import sys
++import tarfile
++import tempfile
 +
-+declare -a hit_lines=()
-+declare -a miss_lines=()
-+declare -a excluded_lines=()
-+hit_count=0
-+miss_count=0
-+excluded_count=0
 +
-+if [ -d "$BUILD_DIR" ]; then
-+    for dir in "$BUILD_DIR"/*; do
-+        [ -d "$dir" ] || continue
-+        if [ ! -e "$dir/.sstate-hit" ] && \
-+           [ ! -e "$dir/.sstate-excluded" ] && \
-+           [ ! -e "$dir/.sstate-hash" ]; then
-+            continue
-+        fi
-+        pkg=""
-+        if [ -f "$dir/.sstate-pkgname" ]; then
-+            pkg=$(sed -n '1p' "$dir/.sstate-pkgname")
-+        fi
-+        [ -n "$pkg" ] || pkg=$(basename "$dir")
-+        hash=""
-+        if [ -f "$dir/.sstate-hash" ]; then
-+            hash=$(tr -d '[:space:]' < "$dir/.sstate-hash")
-+        fi
-+        if [ -f "$dir/.sstate-excluded" ]; then
-+            excluded_lines+=("  $pkg")
-+            excluded_count=$((excluded_count + 1))
-+        elif [ -f "$dir/.sstate-hit" ]; then
-+            hit_lines+=("  $pkg${hash:+ $hash}")
-+            hit_count=$((hit_count + 1))
-+        elif [ -f "$dir/.sstate-hash" ]; then
-+            miss_lines+=("  $pkg${hash:+ $hash}")
-+            miss_count=$((miss_count + 1))
-+        fi
-+    done
++def error(message):
++    sys.stderr.write(message + "\n")
++
++
++def usage():
++    error("Usage: sstate-relocate.sh --manifest <file> "
++          "--new-base-dir <dir> --new-host-dir <dir> "
++          "--new-staging-dir <dir> --new-target-dir <dir> "
++          "--new-binaries-dir <dir> [--patchelf <file>]")
++
++
++def read_origin(manifest, key):
++    prefix = key + " "
++    with io.open(manifest, "r", encoding="utf-8",
++                 errors="surrogateescape") as handle:
++        for line in handle:
++            if line.startswith(prefix):
++                return line[len(prefix):].rstrip("\n")
++    return ""
++
++
++def make_replacer(mappings):
++    # Mappings are ordered longest-old-first by the caller. Python's
++    # regex alternation is leftmost-first, and matches are substituted
++    # against the original data so replacement paths are never rescanned.
++    old_new = dict(mappings)
++    pattern = re.compile(b"|".join(re.escape(old) for old, _ in mappings))
++    return lambda data: pattern.sub(lambda match: old_new[match.group(0)], data)
++
++
++def run_command(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL):
++    proc = subprocess.Popen(args, stdout=stdout, stderr=stderr)
++    out, _ = proc.communicate()
++    return proc.returncode, out
++
++
++def is_elf(path):
++    try:
++        with open(path, "rb") as handle:
++            return handle.read(4) == b"\x7fELF"
++    except OSError:
++        return False
++
++
++def file_contains_old_path(path, old_paths):
++    try:
++        size = os.path.getsize(path)
++        if size == 0:
++            return False
++        with open(path, "rb") as handle:
++            try:
++                mapped = mmap.mmap(handle.fileno(), 0, access=mmap.ACCESS_READ)
++            except (OSError, ValueError):
++                data = handle.read()
++                return any(old in data for old in old_paths)
++            try:
++                for old in old_paths:
++                    if mapped.find(old) != -1:
++                        return True
++                return False
++            finally:
++                mapped.close()
++    except OSError:
++        return False
++
++
++def process_text_file(path, old_paths, replace_bytes):
++    try:
++        with open(path, "rb") as handle:
++            data = handle.read()
++    except OSError:
++        return 0
++
++    # Match grep -I behaviour for non-ELF binary files.
++    if b"\0" in data:
++        return 0
++    if not any(old in data for old in old_paths):
++        return 0
++
++    new_data = replace_bytes(data)
++    if new_data == data:
++        return 0
++
++    try:
++        file_stat = os.stat(path)
++        dirname = os.path.dirname(path) or "."
++        fd, tmp_path = tempfile.mkstemp(prefix=".sstate-relocate.",
++                                        dir=dirname)
++        try:
++            with os.fdopen(fd, "wb") as tmp:
++                tmp.write(new_data)
++            os.chmod(tmp_path, stat.S_IMODE(file_stat.st_mode))
++            if hasattr(os, "geteuid") and os.geteuid() == 0:
++                try:
++                    os.chown(tmp_path, file_stat.st_uid, file_stat.st_gid)
++                except OSError:
++                    pass
++            os.replace(tmp_path, path)
++        except Exception:
++            try:
++                os.unlink(tmp_path)
++            except OSError:
++                pass
++            raise
++    except OSError as exc:
++        error("ERROR: sstate-relocate: failed to rewrite %s: %s" %
++              (path, exc))
++        return 1
++    return 0
++
++
++def process_symlink(path, replace_bytes):
++    try:
++        target = os.readlink(os.fsencode(path))
++    except OSError:
++        return 1
++    if not target.startswith(b"/"):
++        return 0
++    new_target = replace_bytes(target)
++    if new_target == target:
++        return 0
++    try:
++        os.unlink(os.fsencode(path))
++        os.symlink(new_target, os.fsencode(path))
++    except OSError as exc:
++        error("ERROR: sstate-relocate: failed to rewrite symlink %s: %s" %
++              (path, exc))
++        return 1
++    return 0
++
++
++def process_elf_file(path, phase, new_dirs, patchelf, old_paths,
++                     replace_bytes):
++    if phase not in ("host", "staging", "target"):
++        return 0
++    if not file_contains_old_path(path, old_paths):
++        return 0
++
++    patchelf_bin = patchelf
++    tmp_patchelf = ""
++    if patchelf:
++        try:
++            same_file = os.path.samefile(path, patchelf)
++        except OSError:
++            same_file = False
++        if same_file:
++            try:
++                fd, tmp_patchelf = tempfile.mkstemp(prefix="sstate-patchelf.")
++                os.close(fd)
++                shutil.copyfile(patchelf, tmp_patchelf)
++                os.chmod(tmp_patchelf,
++                         stat.S_IMODE(os.stat(patchelf).st_mode) | stat.S_IXUSR)
++                patchelf_bin = tmp_patchelf
++            except OSError as exc:
++                if tmp_patchelf:
++                    try:
++                        os.unlink(tmp_patchelf)
++                    except OSError:
++                        pass
++                error("ERROR: sstate-relocate: failed to copy patchelf: %s" %
++                      exc)
++                return 1
++
++    rc = 0
++    try:
++        if not os.access(patchelf_bin, os.X_OK):
++            error("ERROR: sstate-relocate: patchelf not executable: %s" %
++                  patchelf_bin)
++            return 1
++        patchelf_arg = os.fsencode(patchelf_bin)
++        path_arg = os.fsencode(path)
++        status, output = run_command(
++            [patchelf_arg, b"--print-rpath", path_arg])
++        if status == 0:
++            rpath = output.rstrip(b"\n")
++            if rpath:
++                new_rpath = replace_bytes(rpath)
++                if new_rpath != rpath:
++                    try:
++                        file_stat = os.stat(path)
++                        mode = stat.S_IMODE(file_stat.st_mode)
++                        os.chmod(path, mode | stat.S_IWUSR)
++                    except OSError:
++                        mode = None
++                    try:
++                        status, _ = run_command(
++                            [patchelf_arg, b"--set-rpath", new_rpath,
++                             path_arg], stdout=None, stderr=None)
++                        if status == 0:
++                            if phase == "host":
++                                status, _ = run_command(
++                                    [patchelf_arg, b"--make-rpath-relative",
++                                     os.fsencode(new_dirs["host"]),
++                                     b"--relative-to-file", path_arg],
++                                    stdout=None, stderr=None)
++                            elif phase == "staging":
++                                status, _ = run_command(
++                                    [patchelf_arg, b"--make-rpath-relative",
++                                     os.fsencode(new_dirs["staging"]),
++                                     b"--no-standard-lib-dirs", path_arg],
++                                    stdout=None, stderr=None)
++                            elif phase == "target":
++                                status, _ = run_command(
++                                    [patchelf_arg, b"--make-rpath-relative",
++                                     os.fsencode(new_dirs["target"]),
++                                     b"--no-standard-lib-dirs", path_arg],
++                                    stdout=None, stderr=None)
++                        if status != 0:
++                            rc = 1
++                    finally:
++                        if mode is not None:
++                            try:
++                                os.chmod(path, mode)
++                            except OSError:
++                                pass
++    finally:
++        if tmp_patchelf:
++            try:
++                os.unlink(tmp_patchelf)
++            except OSError:
++                pass
++    return rc
++
++
++def process_file(path, phase, new_dirs, patchelf, old_paths, replace_bytes):
++    try:
++        file_stat = os.lstat(path)
++    except OSError:
++        return 0
++    if stat.S_ISLNK(file_stat.st_mode):
++        return process_symlink(path, replace_bytes)
++    if not stat.S_ISREG(file_stat.st_mode):
++        return 0
++    if is_elf(path):
++        return process_elf_file(path, phase, new_dirs, patchelf, old_paths,
++                                replace_bytes)
++    return process_text_file(path, old_paths, replace_bytes)
++
++
++def main(argv):
++    manifest = ""
++    new_dirs = {
++        "base": "",
++        "host": "",
++        "staging": "",
++        "target": "",
++        "binaries": "",
++    }
++    patchelf = ""
++
++    i = 0
++    while i < len(argv):
++        arg = argv[i]
++        if arg in ("--manifest", "--new-base-dir", "--new-host-dir",
++                   "--new-staging-dir", "--new-target-dir",
++                   "--new-binaries-dir", "--patchelf"):
++            if i + 1 >= len(argv):
++                error("ERROR: sstate-relocate: missing required argument")
++                return 1
++            value = argv[i + 1]
++            if arg == "--manifest":
++                manifest = value
++            elif arg == "--new-base-dir":
++                new_dirs["base"] = value
++            elif arg == "--new-host-dir":
++                new_dirs["host"] = value
++            elif arg == "--new-staging-dir":
++                new_dirs["staging"] = value
++            elif arg == "--new-target-dir":
++                new_dirs["target"] = value
++            elif arg == "--new-binaries-dir":
++                new_dirs["binaries"] = value
++            elif arg == "--patchelf":
++                patchelf = value
++            i += 2
++        elif arg in ("-h", "--help"):
++            usage()
++            return 0
++        else:
++            error("ERROR: unknown sstate-relocate argument: %s" % arg)
++            return 1
++
++    if not manifest or not all(new_dirs.values()):
++        error("ERROR: sstate-relocate: missing required argument")
++        return 1
++    if not os.path.isfile(manifest):
++        error("ERROR: sstate-relocate: manifest not found: %s" % manifest)
++        return 1
++
++    if not patchelf:
++        patchelf = os.path.join(new_dirs["host"], "bin", "patchelf")
++
++    old_dirs = {
++        "base": read_origin(manifest, "origin-base-dir"),
++        "host": read_origin(manifest, "origin-host-dir"),
++        "staging": read_origin(manifest, "origin-staging-dir"),
++        "target": read_origin(manifest, "origin-target-dir"),
++        "binaries": read_origin(manifest, "origin-binaries-dir"),
++    }
++    if not all(old_dirs.values()):
++        error("ERROR: sstate-relocate: manifest lacks origin paths: %s" %
++              manifest)
++        return 1
++
++    if all(old_dirs[key] == new_dirs[key] for key in old_dirs):
++        return 0
++
++    mappings = []
++    for key in ("staging", "host", "target", "binaries", "base"):
++        old = old_dirs[key]
++        new = new_dirs[key]
++        if old and new and old != new:
++            mappings.append((os.fsencode(old), os.fsencode(new)))
++    if not mappings:
++        return 0
++    mappings.sort(key=lambda item: len(item[0]), reverse=True)
++    old_paths = [old for old, _ in mappings]
++    replace_bytes = make_replacer(mappings)
++
++    cache_dir = os.path.abspath(os.path.dirname(manifest))
++    phase_dirs = {
++        "host": new_dirs["host"],
++        "staging": new_dirs["staging"],
++        "target": new_dirs["target"],
++        "images": new_dirs["binaries"],
++    }
++
++    try:
++        manifest_handle = io.open(manifest, "r", encoding="utf-8",
++                                  errors="surrogateescape")
++    except OSError as exc:
++        error("ERROR: sstate-relocate: cannot read manifest %s: %s" %
++              (manifest, exc))
++        return 1
++
++    with manifest_handle:
++        for line in manifest_handle:
++            if not line.startswith("phase "):
++                continue
++            parts = line.rstrip("\n").split()
++            if len(parts) < 5:
++                continue
++            phase = parts[1]
++            filename = parts[4]
++            if phase not in phase_dirs:
++                continue
++            tarball = os.path.join(cache_dir, filename)
++            if not os.path.isfile(tarball):
++                error("ERROR: sstate-relocate: missing artifact: %s" %
++                      tarball)
++                return 1
++            try:
++                archive = tarfile.open(tarball, "r:gz")
++            except (OSError, EOFError, tarfile.TarError):
++                error("ERROR: sstate-relocate: cannot list artifact: %s" %
++                      tarball)
++                return 1
++            try:
++                for member in archive:
++                    name = member.name
++                    if not name:
++                        continue
++                    rel = name[2:] if name.startswith("./") else name
++                    if not rel or rel.startswith("/") or ".." in rel:
++                        continue
++                    path = os.path.join(phase_dirs[phase], rel)
++                    rc = process_file(path, phase, new_dirs, patchelf,
++                                      old_paths, replace_bytes)
++                    if rc:
++                        return rc
++            except (OSError, EOFError, tarfile.TarError):
++                error("ERROR: sstate-relocate: cannot list artifact: %s" %
++                      tarball)
++                return 1
++            finally:
++                archive.close()
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        sys.exit(main(sys.argv[1:]))
++    except (OSError, IOError) as exc:
++        error("ERROR: sstate-relocate: %s" % exc)
++        sys.exit(1)
+diff --git a/support/scripts/sstate-relocate.sh b/support/scripts/sstate-relocate.sh
+index 96b939c237..9efd8ee206 100755
+--- a/support/scripts/sstate-relocate.sh
++++ b/support/scripts/sstate-relocate.sh
+@@ -21,6 +21,13 @@
+ 
+ set -euo pipefail
+ 
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++if [ "${SSTATE_RELOCATE_BASH:-0}" != "1" ] && \
++   command -v python3 >/dev/null 2>&1 && \
++   [ -f "$SCRIPT_DIR/sstate-relocate.py" ]; then
++    exec python3 "$SCRIPT_DIR/sstate-relocate.py" "$@"
 +fi
 +
-+total_count=$((hit_count + miss_count + excluded_count))
-+
-+printf 'sstate-cache statistics\n'
-+printf 'cache-dir: %s\n' "$CACHE_DIR"
-+printf 'cache-manifests: %s\n' "$manifest_count"
-+printf 'cache-artifacts: %s\n' "$artifact_count"
-+printf 'cache-size: %s\n' "$cache_size_human"
-+printf 'cache-size-kb: %s\n' "$cache_size_kb"
-+printf 'hash-files: %s\n' "$hash_count"
-+printf 'build-dir: %s\n' "$BUILD_DIR"
-+printf 'packages: %s\n' "$total_count"
-+printf 'hits: %s\n' "$hit_count"
-+printf 'misses: %s\n' "$miss_count"
-+printf 'excluded: %s\n' "$excluded_count"
-+
-+if [ "$SUMMARY" -eq 0 ]; then
-+    printf 'restored-packages:\n'
-+    if [ "${#hit_lines[@]}" -gt 0 ]; then
-+        printf '%s\n' "${hit_lines[@]}" | LC_ALL=C sort
-+    fi
-+    printf 'missed-packages:\n'
-+    if [ "${#miss_lines[@]}" -gt 0 ]; then
-+        printf '%s\n' "${miss_lines[@]}" | LC_ALL=C sort
-+    fi
-+    printf 'excluded-packages:\n'
-+    if [ "${#excluded_lines[@]}" -gt 0 ]; then
-+        printf '%s\n' "${excluded_lines[@]}" | LC_ALL=C sort
-+    fi
-+fi
+ MANIFEST=""
+ NEW_BASE_DIR=""
+ NEW_HOST_DIR=""
 -- 
 2.53.0
 
