@@ -1,96 +1,139 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18E9606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 12:06:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD83E606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 12:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nUaX6PT/
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=oNAkwaN7;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=pnsYA15V
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 658B880A78;
-	Sun, 27 Dec 2026 12:06:13 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uq0Y01lXAOgH; Sun, 27 Dec 2026 12:06:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 87EAC809F5
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798373170;
-	b=fu7XAqYx7MiIMPHNB6ezqo7DWYnM4uv1AFEWDfC8LR16WFp3dxT1+TPu+JGw7Pq+1W4M
-	 LJ6DN4Cdd6y8on9ejw4wWl27/Pq1IMOh7oxQsmJv1t3aGX8tnRnoPd31q5e4Cgk4l8KYa
-	 2gdEg5eP1eGRnElHuguHcLCWDGcSlMvDp17q+Qdpwr88YQYEDvoIeAO1ZlIkMB0W1LRcy
-	 QtRa3GTwLiG5EyLK7CHNUbycBXRz/C7EovRXD41DxTONh3DF3Wp83+3fzFF38EOxo8znf
-	 h2cmswo48aoSp67UGupF6jFsWuVpn/v4w2bITMCOFXHvKE24GZG8W0koC8lV8Ssy+8g==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798373170;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:MIME-Version:Date:To:Cc:In-Reply-To:References:User-Agent:
-	 Message-ID:X-Sender:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
-	 Errors-To:Sender;
-	bh=LMy7C+mHPVkR4EjrSyC0ERqMb6lyywdz5ewK3sZOkFE=;
-	b=mk4K+9BZC7gNuytghAvBAauxIi8kp0uwm9AQWRjatloYKWZwNn4W5o8InkU/FwpLMe4q
-	 3TFRh3WI+eWJfiBB+WASZv2vm6SUMe83DU+UL4JHSRREnYH78bZlPzvitJ/8GKDHLS6MO
-	 rRNqSo5hrxQ0VYVGKBn4Pgmk4eDZHOGkrXEJWY6cPEvbG9CuvE2yzkFjH2RH0ZuqDJMeL
-	 vtVk8OZ1CXI2/oe7uCOJb+PdX8XGc3kfGSJNrk0HY3qAIDbAR2sMWquXCohlJE19ds/3e
-	 x6sxO4tvXYOGwNpv9j7ALvVBTSytKg9th1xEdIgH4LMPnApxm7iRV9H90eWEALW2v0Q==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798373170;
-	bh=LMy7C+mHPVkR4EjrSyC0ERqMb6lyywdz5ewK3sZOkFE=;
-	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=nUaX6PT/vInAKbTFg+tXdzXHYgubGUxLqOE98V8lP1nfoNeS1Q4mKjcmc/0lmzvMR
-	 gfnnCc3dWAYJM56OXwizxzQrvzPTYvWO2AU7VUYptrNUXyeoUoKoauCo8Xentojoxo
-	 QHPsx8zGEN+jKoRokQoeMU8VGj1nxADvRCS5IUyaIL1rwPSKzbd47JJ1joodGU75m1
-	 N8qQH5bb4W4e3LwTRDlcggvFXNRCQq/cu/YJDc5Tf6ryFBJau/Gw0A9QobW5s3CU1N
-	 Ks2T6o/QhgPj28EzRDo9Y9HaIMEyhim6/gUNQdS2icfJHpMGaHveB69OakQ/G7j7xR
-	 kB4YiJsrSwqfQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 87EAC809F5;
-	Sun, 27 Dec 2026 12:06:10 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 84673D1
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 12:06:09 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 75CD040396
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 12:06:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8EDD74050C;
+	Sun, 27 Dec 2026 12:50:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jCSmupUMaLW2 for <buildroot@buildroot.org>;
- Sun, 27 Dec 2026 12:06:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D17F2404D0
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.27.42.1;
- helo=smtp1-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
-Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [212.27.42.1])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D17F2404D0
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 12:06:05 +0000 (UTC)
-Received: from webmail.free.fr (unknown [172.20.246.2])
- (Authenticated sender: ju.o@free.fr)
- by smtp1-g21.free.fr (Postfix) with ESMTPA id 980E8B0054E;
- Sun, 27 Dec 2026 13:06:00 +0100 (CET)
-Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
- (HTTP/1.0 POST); Sun, 27 Dec 2026 13:06:00 +0100
+ id uBzlKkoplW8J; Sun, 27 Dec 2026 12:50:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 42D69404EC
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798375809;
+	b=g2Q6uOaz2PpQWNDVJOxTqfqr0TRgkUGyaZg78XKdLLyTEhT5nOZ/YSgXjUKc761rB/mo
+	 ZAF/MJuGeoEsBEZ/AxzBo0uwQpQOkVo3rzWd6rX7EufqeD1hgFKFChyibYqgl4f5THMhs
+	 Y2iWTiGrG55usO/bC6doggJK0+SIN9h85DEdLV6iezJ7wpATEhKSYuptggBIK7GYOGP19
+	 RqMlI0rcMump3SaoZ3C1KtyT0vzJexndoFHSad4kr44tajkUQ+wf2zHPTbKYW63KNvxeX
+	 ZNSY+hsdx8aufU+/6uYg0MckLwv37/P3om/mw1vj+y2pPVRoHLFiDNMn8HFoYijhazQ==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798375809;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:To:Cc:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=y2F5IfVQPV9JKXnG9gWjgZ8Gs2awJNL7+CPwBbDWrBk=;
+	b=ZnXrKib6UjzKZncjuIv7dh2GWIuvQA9ejhrcmGYcHYUin4ZkNpbr+lOvzhi8Q9rUp8aN
+	 86AILZbr3RQTWtpFH4jT8Ag330B8ylabmkXctKQfQrgLVnrfCa7yNRBwZeiNh2hzkTpfL
+	 z3z4Xd20Eidd0y6fbmrYuyelEP6fRkgOHWMrnLYqZgTx+xY2A+G26XZ1Wz2sGybZwDZud
+	 /PqWMEVqOGZwR6XmShIN4Z1PlfRu5uPP4mn6plDf52v60ly9B8+ZTcURboBSRZqhbxDHP
+	 ehTOo+8Zpm49RXx/EJAUVNA6tcnKQ2SHz+Llgib8VmzTqkWhd1T9+XzTC5/zrn/rImw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1798375809;
+	bh=y2F5IfVQPV9JKXnG9gWjgZ8Gs2awJNL7+CPwBbDWrBk=;
+	h=References:In-Reply-To:From:Date:To:Cc:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=oNAkwaN7tdLEo8MCW5OzMDdOqaGCs+/AZApGE4SbRvzPsCIszP7Jbm52UX4XUAO/n
+	 GfcaYKck2w1yB2iUuZIzrapDTVDL0cgSoNoRinUaT846yqdWrJ0m1s4nsXbSamsdL8
+	 vF8yAjheCJjjPV5CY/aSrN08igRljZO7CupLUBJ+lZ7vyQpyBNFO3BiZY6ANLEfO45
+	 2lFgDxZ38y+nD8LXBfYmoEghYIGPsp2uaCOwzmw4yi3wWt15awnThaXSWGGnYxbu5z
+	 IxAMl+s5Pkhd0QdWMjjdUxWT72rkM3ehezn3kLdtzamc1P55u9vYGmm2QjPB+5lgpu
+	 0s8LuhTNn6QKg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 42D69404EC;
+	Sun, 27 Dec 2026 12:50:09 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D68172A8
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 12:50:07 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id B8AA080849
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 12:50:07 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4OFcnWsU3Ej0 for <buildroot@buildroot.org>;
+ Sun, 27 Dec 2026 12:50:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5EA4680805
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::132e"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::132e; helo=mail-dy1-x132e.google.com;
+ envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=amarulasolutions.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=pnsYA15V
+Received: from mail-dy1-x132e.google.com (mail-dy1-x132e.google.com
+ [IPv6:2607:f8b0:4864:20::132e])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5EA4680805
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 12:50:05 +0000 (UTC)
+Received: by mail-dy1-x132e.google.com with SMTP id
+ 5a478bee46e88-38aa699ce1cso7677353eec.1
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 04:50:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1798375805; x=1798980605;
+ darn=buildroot.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=qKgo47EbBHc3v0hS/X02lEaWiHAqnR7tI5x9Kp7E1JY=;
+ b=pnsYA15VbWYbOreRybcmI357YKI/2JaCvyZh0XC0qxxO1p28Xf7oQpEtppcZat/oXr
+ IOk+hawuNaZ5Ctz8iHtGi7WvQPAK8DqpV+agR+ge8GqOyShh6y3A4TXTHK5aTxtGBfSa
+ CjVrKFHj+p+rq8lHwQFi6egmVkLrJ+VJVYdK0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798375805; x=1798980605;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=qKgo47EbBHc3v0hS/X02lEaWiHAqnR7tI5x9Kp7E1JY=;
+ b=gzKcR9FosmV6mLDZohOcVCpm2jJss1lIsWJfMyvRfbxAmdn+VGCdYY+mByiidqnUlH
+ hDMGCLu++2SjPIa4fAeRiO0ToLnewII7SswVoym0KAtEr41eGPm8sNQ8mrMwL76eUaW+
+ 5L7+6GKcXUoCDWPnb2qNWjc4KWGvvunbPQ1fFPcyDyN4plRKz3PXZNAWLRDJb0pijMIq
+ CKw17yJPkm+g1smj/m/08Y6PDvLjLad5ad4HfQKfVuRtve7KLJWHYwmoMc8kO33vKiPk
+ hdmywz2OChljA60EUtwhJuvF1q+RHXL9DFzOwJvUfcI2NoDFgvce5+Wqw9i+Hml1JMiO
+ q6hA==
+X-Gm-Message-State: AB4q+uHxnhsU+L/kB2ubmunABwG+WOnBTMvC5jherTBKkNsJ7vye6dG5
+ fzl/zmoH6SOMxqoihRrOJi63t7fVmNxDbXK5fohj76XT6XgVQA/FAvP4Tg9FTXBFoJ89UuM9E1+
+ zfoF/j33IOn4I2XBL8M3u/ynBsGWDjvxPMW5sQWxDgFPwYCNmsn5kbFIwZg==
+X-Gm-Gg: AZFdTZcBC0uuviCezNIlOeAslO2L39IcRiXTgJxOzzdpQRvuPDpJ1Sk95cCRCP9nMHa
+ sd/A/Hd5kyTZQ7TBLPSH9iChL9fciaM63M3tT6pnX328VGQMcR3aombsqrjOtmhGVZELVsaM8gP
+ cYCRsMpALM2w4J0/1RBVcbKXWNz6NTKIVaBDrtOnfE/hAFVGSTqfO8aKvmKmV+HQVW1LqQWbAs7
+ hsfxE6kSG/xGCGE0LyI6M6s/d+SbNF0jUnXROh8rCHcGCn2c75qovAITQkQgIYWUob1C7du/1t1
+ sayVCi3zjtPO9xjNn71Hwd/M0zNauzhWzdpqnlc8FdFPZ9xZbeFEzuMqwecwda1TVqlpL4Q6Tmj
+ rMFyG6kCdFd5m81/FEJjslG3uEm/oYLyc7mX/PK03FIEIOf2ykQNT7zwQHTIKecQvKnoXDRbyeA
+ u49PK1lanM7+pLw2TfzDvjqisM0u0oS1lL5Q==
+X-Received: by 2002:a05:7300:7481:b0:361:167c:2364 with SMTP id
+ 5a478bee46e88-38b2783baeamr31403069eec.8.1798375804807; Sun, 27 Dec 2026
+ 04:50:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 13:06:00 +0100
-To: Ozan Durgut <ozan.durgut@analog.com>
-Cc: buildroot@buildroot.org, ADI Linux Factory <linux@analog.com>, Ozan
- Durgut <ozan@ozandurgut.com>
-In-Reply-To: <20261208154051.2206901-1-ozan.durgut@analog.com>
-References: <20261208154051.2206901-1-ozan.durgut@analog.com>
-User-Agent: Webmail Free/1.6.22
-Message-ID: <bd8c646ba011c709abfcba27bf677e2c@free.fr>
-X-Sender: ju.o@free.fr
-Subject: Re: [Buildroot] [PATCH] configs/alif_devkit_e8_defconfig: new
- defconfig
+References: <20261225173408.3993363-1-michael@amarulasolutions.com>
+In-Reply-To: <20261225173408.3993363-1-michael@amarulasolutions.com>
+From: Michael Nazzareno Trimarchi <michael@amarulasolutions.com>
+Date: Sun, 27 Dec 2026 13:49:52 +0100
+X-Gm-Features: Aa3M54rMrZl2SuwZ3a8Z7xORY_1eGuIromyYKk1FFN2-Qp7NlB8SrY4WLHmSNQg
+Message-ID: <CAOf5uwmmOGSxr7cQ=+u24k3V0ZHTnQ4yX1gpJNFekUm5E5YDmA@mail.gmail.com>
+To: buildroot@buildroot.org
+Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com
+Subject: Re: [Buildroot] [PATCH 00/22] sstate-cache: add shared state cache
+ support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -100,346 +143,227 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Julien Olivain via buildroot <buildroot@buildroot.org>
-Reply-To: Julien Olivain <ju.o@free.fr>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ozan,
-
-Thanks for the patch. I have few comments.
-
-Since this defconfig is using vendor kernel/tf-a, could you
-rename it to "alif_devkit_e8_vendor_defconfig" please?
-
-Since you intend to work on the upstream support, we may at some
-point introduce in Buildroot a alif_devkit_e8_defconfig using the
-upstream components with an early support. Then you might remove
-the vendor variant when the upstream support will be complete.
-It might be useful to have both the upstream and the vendor
-versions for some time.
-
-On 08/12/2026 16:40, Ozan Durgut via buildroot wrote:
-> Add a defconfig for the Alif Ensemble DevKit-E8, which has two
-> Cortex-A32 cores and runs everything in place from the on-chip MRAM.
-> TF-A, the kernel and a cramfs root filesystem with XIP are all stored
-> there, and no external storage is used.
-> 
-> Neither Linux nor TF-A support the Ensemble family in mainline yet, so
-> both are fetched from the Alif vendor trees. TF-A is built as BL32
-> (SP_MIN) and jumps directly to the XIP kernel, using
-> ARM_LINUX_KERNEL_AS_BL33.
-> 
-> musl is used instead of glibc because the root filesystem has to fit
-> in a 2 MiB MRAM window and the board has only about 8 MiB of RAM.
-
-In Buildroot, we now recommend to use the Bootlin stable glibc
-external toolchains, whenever it is possible. Due to this 2MB
-size constraint, it is not possible to do so.
-
-Could you add a comment here, giving this justification please?
-
-For example:
-"""
-Due to this 2MB image size constraint, this defconfig cannot
-use any of the Bootlin external toolchains, because they
-include C++ support and the libstdc++ library exceed this size
-limit.
-"""
-
-> The TF-A platform.mk passes ISSI_HYPERRAM_EN, ISSI_FLASH_EN,
-> MX_FLASH_EN and AP_HYPERRAM_EN to the compiler with add_define(). When
-> one of them is not set, the macro is defined as 1 and the matching
-> code is built, but its source file is not added to the build, so the
-> link fails with undefined references to hyper_ram_xip_init(),
-> init_nor_flash(), init_mx_nor_flash_dtr() or ap_memory_hyperram_init().
-> They are set to 0 explicitly. AES_EN is set to 0 as well, to keep AES
-> decryption disabled.
-> 
-> The root filesystem is read-only, so it is not remounted read-write
-> and urandom-scripts is disabled. The vendor kernel is built without
-> CONFIG_INET, so ifupdown-scripts is disabled too.
-> 
-> post-image.sh checks that the images fit their MRAM windows and
-> generates the ATOC description used by the Alif Security Toolkit to
-> program the MRAM. The memory map and the flashing procedure are
-> described in readme.txt.
-
-Could you add a comment in the commit log recording your
-testing methodology?
-Please include any relevant information (if applicable) such as:
-- SoC revision
-- Board schematics revision
-- SETOOLS version
-
-For example:
-This defconfig was tested with Ensemble E8 Revision A1,
-and flashed with SETOOLS version "DEV V1.112.0".
-
-> Signed-off-by: Ozan Durgut <ozan.durgut@analog.com>
-> ---
-> 
-> Hello,
-> 
-> This patch adds a defconfig for the Alif Ensemble DevKit-E8, a board
-> with two Cortex-A32 cores that boots and runs entirely in place from
-> the on-chip MRAM, with no external storage.
-> 
-> Analog Devices completed its acquisition of Alif Semiconductor on
-> 3 November 2026 [1]. I work at ADI, and this patch is a first step
-> towards upstream support for the Alif Ensemble microcontrollers. ADI
-> will maintain the board files (see the DEVELOPERS entry) and plans to
-> send follow-ups for the other boards in the family.
-> 
-> Neither Linux nor TF-A support the Ensemble family in mainline yet, so
-> the defconfig fetches both from the Alif vendor trees (tag
-> APSS-v2.3.0) and verifies their hashes.
-> 
-> I tested this on a DevKit-E8 board. The image built from this patch on
-> top of current master (d0d9249957) was flashed with the Alif Security
-> Toolkit as described in board/alif/devkit-e8/readme.txt.
-> 
-> The board needs the Secure Enclave device configuration to be
-> programmed together with the images, so the patch ships
-> board/alif/devkit-e8/se-device-config.json. The readme explains where
-> it comes from.
-> 
-> The vendor kernel is built without sysfs, so the boot log shows
-> "mounting sysfs on /sys failed". This does not affect the console or
-> the busybox shell.
-
-This sysfs error message could be addressed either by:
-
-1. enabling the sysfs support in a kernel config fragment
-(I guess it was not included to keep a small kernel size)
-
-2. or adding a filesystem overlay providing a fstab that is
-not trying the mount sysfs.
-
-See for example configs/mender_x86_64_efi_defconfig which provides
-its own fstab. You can start from the fstab from the skeleton in
-package/skeleton-init-sysv/skeleton/etc/fstab
-Please add a note in the commit log giving the rationale
-(sysfs disabled to keep small kernel and overlaid fstab to not
-attempt to mount it).
-
-> The GitLab pipeline for this patch on my fork passes, including
-> check-package, check-DEVELOPERS and check-symbol:
-> 
->   https://gitlab.com/ozan956/buildroot/-/pipelines/3137462903
-> 
-> The alif_devkit_e8_defconfig build job passes as well:
-> 
->   https://gitlab.com/ozan956/buildroot/-/pipelines/3137462941
-> 
-> [1] 
-> https://www.analog.com/en/newsroom/press-releases/2026/11-3-2026-ad-completes-acquisition-of-alif-semiconductor.html
-> 
-> Best regards,
-> Ozan
-> 
-> 
->  DEVELOPERS                                    |   8 +
->  board/alif/devkit-e8/atoc.json.in             |  34 ++++
->  .../arm-trusted-firmware.hash                 |   2 +
->  .../patches/linux-headers/linux-headers.hash  |   1 +
->  board/alif/devkit-e8/patches/linux/linux.hash |   2 +
->  board/alif/devkit-e8/post-image.sh            |  45 +++++
->  board/alif/devkit-e8/readme.txt               | 111 ++++++++++++
->  board/alif/devkit-e8/se-device-config.json    | 162 ++++++++++++++++++
->  configs/alif_devkit_e8_defconfig              |  31 ++++
->  9 files changed, 396 insertions(+)
->  create mode 100644 board/alif/devkit-e8/atoc.json.in
->  create mode 100644 
-> board/alif/devkit-e8/patches/arm-trusted-firmware/arm-trusted-firmware.hash
->  create mode 120000 
-> board/alif/devkit-e8/patches/linux-headers/linux-headers.hash
->  create mode 100644 board/alif/devkit-e8/patches/linux/linux.hash
->  create mode 100755 board/alif/devkit-e8/post-image.sh
->  create mode 100644 board/alif/devkit-e8/readme.txt
->  create mode 100644 board/alif/devkit-e8/se-device-config.json
->  create mode 100644 configs/alif_devkit_e8_defconfig
-> 
-
-[...]
-
-> diff --git a/board/alif/devkit-e8/readme.txt 
-> b/board/alif/devkit-e8/readme.txt
-> new file mode 100644
-> index 0000000000..f60f9660f3
-> --- /dev/null
-> +++ b/board/alif/devkit-e8/readme.txt
-> @@ -0,0 +1,111 @@
-> +Alif Ensemble DevKit-E8
-> +=======================
-> +
-> +This configuration builds a minimal Linux system for the Alif Ensemble
-> +DevKit-E8 (DK-E8). The Ensemble E8 has two Cortex-A32 (AArch32) cores,
-> +5.5 MiB of on-chip MRAM and about 8 MiB of on-chip SRAM available to
-> +Linux. The system executes in place from MRAM: TF-A, the kernel
-> +(xipImage) and the root filesystem (cramfs with XIP) all live in MRAM,
-> +no external storage is used.
-> +
-> +Boot chain
-> +==========
-> +
-> +The Secure Enclave (SE) ROM boots from the Application Table Of
-> +Contents (ATOC) stored in MRAM. The ATOC starts TF-A on A32 core 0.
-> +TF-A (BL32 / SP_MIN, built with ARM_LINUX_KERNEL_AS_BL33) jumps to the
-> +XIP kernel directly and passes the device tree address in r2. Linux
-> +mounts the cramfs image through the physmap MTD map configured in the
-> +kernel defconfig.
-> +
-> +MRAM layout (the kernel defconfig and the TF-A platform code fix the
-> +addresses; bl32.bin is hardcoded in plat/alif/.../platform_def.h):
-> +
-> +  Address      Size      Image                      Produced by
-> +  0x80002000   0xE000    bl32.bin                   
-> arm-trusted-firmware
-> +  0x80010000   0x10000   devkit-e8.dtb              linux
-> +  0x80020000   0x360000  xipImage                   linux
-> +  0x80380000   0x200000  rootfs.cramfs              fs/cramfs
-> +
-> +The 5.5 MiB of MRAM end at 0x80580000. SETOOLS stores the ATOC table 
-> and
-> +the image certificates right below that address, i.e. at the top of 
-> the
-> +rootfs window (6624 bytes for the four image entries and the DEVICE 
-> entry
-> +in atoc.json). rootfs.cramfs therefore has to stay below
-> +0x1FE000 bytes. board/alif/devkit-e8/post-image.sh
-
-Could you add a human-readable version of this limit, please?
-For example:
-
-0x1FE000 bytes (2040 KiB).
-
-> +fails the build when an image exceeds its window.
-> +
-> +Sources
-> +=======
-> +
-> +Linux:  https://github.com/alifsemi/linux_alif (tag APSS-v2.3.0,
-> +        6.12 based, defconfig devkit_e8, DTS
-> +        alif/ensemble/devkit/devkit-e8.dts)
-> +TF-A:   https://github.com/alifsemi/trusted-firmware-a_alif
-> +        (tag APSS-v2.3.0, platform devkit_e7, also used for the E8)
-
-It is preferable to not include version info or tag names in the
-readme.txt, as it requires extra maintenance when updating the
-defconfig (it also easy to forget to update). This is the kind of
-information that can be recorded in the commit log, if needed.
-Technically, we can already see that information in the defconfig
-itself.
-
-The repository URL can be kept.
-
-Could you change it to:
-"""
-Linux:  https://github.com/alifsemi/linux_alif
-TF-A:   https://github.com/alifsemi/trusted-firmware-a_alif
-"""
-
-> +
-> +Both are vendor trees, there is no mainline Linux or U-Boot support 
-> for
-> +Ensemble yet.
-
-Could you reword the last paragraph to:
-"This defconfig uses Linux and U-Boot vendor trees."
-
-This statement will remain true even when you'll start to have support
-merged upstream. This will reduce future maintenance.
-
-Your commit log also already mention that there is currently no upstream
-support at the time of this submission, which is sufficient.
-
-> +
-> +How to build
-> +============
-> +
-> +  make alif_devkit_e8_defconfig
-> +  make
-> +
-> +Output in output/images/:
-> +
-> +  output/images/
-> +  +-- bl32.bin               TF-A SP_MIN
-> +  +-- devkit-e8.dtb          device tree
-> +  +-- xipImage               XIP kernel
-> +  +-- rootfs.cramfs          XIP root filesystem
-> +  +-- atoc.json              ATOC description for SETOOLS
-> +  `-- se-device-config.json  Secure Enclave device configuration for 
-> SETOOLS
-> +
-> +The ATOC description places every image at the fixed address above
-> +("mramAddress") and marks them unsigned.
-> +
-> +The "DEVICE" entry applies se-device-config.json, the device 
-> configuration
-> +that the Secure Enclave executes at boot, before the application cores
-> +start. It can configure the firewall, pin mux and clocks, and the 
-> board
-> +needs it to boot Linux. The file used here configures the firewall
-> +in "open/flat" mode, see section "Open Firewall configuration" of the 
-> Alif
-> +Security Toolkit User Guide (AUGD0005). A customized one can be 
-> generated
-> +with the Alif Conductor tool, see chapter "Conductor Tool Flow" of the
-> +same guide.
-> +
-> +Flashing
-> +========
-> +
-> +Flashing uses the Alif Security Toolkit (SETOOLS), available from
-> +https://alifsemi.com. The toolkit talks to the Secure Enclave over
-> +the SE-UART USB port of the DevKit.
-> +
-> +1. Set the boot switch (SW4) to SE mode and connect the SE-UART USB
-> +   port.
-> +
-> +2. In the SETOOLS directory, select the device once:
-> +
-> +     ./tools-config -p "E8 (AE822FA0E5597LS0) - 5.5 MRAM / 9.75 SRAM" 
-> -r A1
-> +
-> +3. Copy the images and the ATOC description:
-> +
-> +     cp output/images/bl32.bin output/images/devkit-e8.dtb \
-> +        output/images/xipImage output/images/rootfs.cramfs \
-> +        <setools>/build/images/
-> +     cp output/images/atoc.json \
-> +        output/images/se-device-config.json <setools>/build/config/
-> +
-> +4. Generate the ATOC package and write it to MRAM:
-> +
-> +     ./app-gen-toc -f build/config/atoc.json
-> +     ./app-write-mram -p
-> +
-> +5. Set SW4 back to the normal boot position and reset the board.
-> +
-> +Serial console
-> +==============
-> +
-> +The Linux console is UART2 of the Ensemble, 115200 8N1, available on 
-> the
-> +DevKit's second USB-UART port. The kernel command line comes from the
-> +device tree (console=ttyS0).
-[...]
-
-Could you send an updated patch addressing those comments, please?
-
-Best regards,
-
-Julien.
-_______________________________________________
-buildroot mailing list
-buildroot@buildroot.org
-https://lists.buildroot.org/mailman/listinfo/buildroot
+SGkgYWxsDQoNCk9uIEZyaSwgRGVjIDI1LCAyMDI2IGF0IDY6MzTigK9QTSBNaWNoYWVsIFRyaW1h
+cmNoaQ0KPG1pY2hhZWxAYW1hcnVsYXNvbHV0aW9ucy5jb20+IHdyb3RlOg0KPg0KPiBUaGlzIHNl
+cmllcyBhZGRzIGFuIG9wdGlvbmFsIFlvY3RvLXN0eWxlIHNoYXJlZCBzdGF0ZSBjYWNoZSB0byBC
+dWlsZHJvb3QuDQo+IFRoZSBpZGVhIHN0YXJ0IGZvciBzb21lIHJlYWwgcHJvYmxlbSBvbiBDSS9D
+RCBhbmQgZm9yIHNob3J0IHRoZSBidWlsZA0KPiB0aW1lIG9mIHNldmVyYWwgbWFjaGluZXMgYW5k
+IGFsbG93IG1lIGluIHRoZSBmZWF1dHVyZSB0byB0cmlnZ2VyIHggcGF0Y2gNCj4gdmVyaWZpY2F0
+aW9uIGJ1aWxkLiBUaGUgaW5pdGlhbCBkZXNpZ24gZG9uZSBieSBtZSwgd2FzIGltcHJvdmVkIHdp
+dGggTExNDQo+IGludGVyYWN0aW9uIGFuZCB0aGUgdGVzdGluZyBpdGVyYXRpb24gd2FzIGRvbmUg
+dXNpbmcgTExNLiBUaGUgcmVhc29uDQo+IGJlaGluZCBpcyB0aGF0IHdlIHRyeSB0byBjb3ZlciBh
+IGdhcCB0aGF0IHdhcyBhbHJlYWR5IGtub3duIGJ5IHRoZQ0KPiBjb21tdW5pdHkgYW5kIGluIHBh
+cnRpY3VsYXIgYnkgWWFubiBNb3Jpbi4gTm93LCBJJ20gbm8gWWFubiBhbmQgbm90DQo+IGhhdmlu
+ZyBzbyBkZWVwIHVuZGVyc3RhbmRpbmcgYXMgaGltLiBUaGlzIHNlcmllcyBzaG91bGQgYmUgY29u
+c2lkZXJlZA0KPiBhIFBvQyBhbmQgbmVlZHMgYSBsb3Qgb2YgaW5wdXQgYnkgdGhlIGNvbW11bml0
+eS4gRHJhd2lvIGRpYWdyYW0gdGhhdA0KPiBhcmUgaW5jbHVkZWQgaW4gZG9jdW1lbnRhdGlvbiBj
+b3VsZCBiZSBjb25zaWRlcmVkIGFzIHN0YXJ0aW5nIHBvaW50IGJ1dA0KPiBuZWVkIHRvIGJlIGFk
+anVzdGVkLiBOb3cgbGV0J3MgZGVzY3JpYmUgYSBiaXQgdGhlIGFyY2hpdGVjdHVyZToNCj4NCg0K
+SSByYW4gYSB0aW1pbmcgY29tcGFyaXNvbiB3aXRoIHRoZSB0d28gc2ltaWxhciBpLk1YOE1OIGNv
+bmZpZ3VyYXRpb25zDQp0byBldmFsdWF0ZSB0aGUgYmVuZWZpdCBvZiBzaGFyaW5nIGFuIHNzdGF0
+ZS1jYWNoZSBiZXR3ZWVuIGJvYXJkDQp2YXJpYW50cyBpbiBDSS4NCg0KTWV0aG9kOg0KLSBCdWls
+dCBpbXg4bW5fYnNoX3NtbV9zMl9wcm9fZGVmY29uZmlnIGZpcnN0IHRvIHBvcHVsYXRlIGEgc2hh
+cmVkIHNzdGF0ZS1jYWNoZS4NCi0gQnVpbHQgaW14OG1uX2JzaF9zbW1fczJfZGVmY29uZmlnIGFm
+dGVyd2FyZHMgdXNpbmcgdGhhdCBzYW1lIGNhY2hlLg0KLSBCYXNlbGluZSBydW5zIGZvciBib3Ro
+IGNvbmZpZ3VyYXRpb25zIHdlcmUgZG9uZSB3aXRob3V0IHNzdGF0ZS1jYWNoZS4NCi0gU2FtZSBw
+cmVmZXRjaGVkIGRvd25sb2FkIGRpcmVjdG9yeSwgaW50ZXJuYWwgYWFyY2g2NCBnbGliYw0KdG9v
+bGNoYWluLCAxNiBDUFVzLCBzZXJpYWwgdG9wLWxldmVsIGJ1aWxkIChQUEQgbm90IGVuYWJsZWQp
+Lg0KLSBBbGwgYnVpbGRzIGNvbXBsZXRlZCBzdWNjZXNzZnVsbHkgd2l0aCBubyBzc3RhdGUgcmVz
+dG9yZS9yZWxvY2F0aW9uIHdhcm5pbmdzLg0KLSBCZW5jaG1hcmsgZGF0YSB3YXMga2VwdCBvdXRz
+aWRlIC90bXAgdW5kZXIgYmVuY2gtaW14OG1uLy4NCg0KUmVzdWx0cyAod2FsbC1jbG9jayB0aW1l
+KToNCg0K4pSM4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSs4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSs4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSQDQrilIIgICAgICAgICBDb25maWd1cmF0aW9uIC8gc2NlbmFyaW8g
+ICAgICAgICDilIIgIFRpbWUgICDilIINClNhdmluZyB2cyBubyBzc3RhdGUgICAgICAgICAgICAg
+4pSCDQrilJzilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilLzilIDilIDilIDilIDilIDilIDilIDilIDilIDilLzilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilKQNCuKUgiBiYXNlLCBubyBzc3RhdGUtY2FjaGUgICAgICAgICAgICAg
+ICAgICAgIOKUgiA0Mm0gMDdzIOKUgg0KICAgICAgICAgICAgICAgICAgICAgICAgIOKAlCDilIIN
+CuKUnOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUvOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUvOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUpA0K4pSCIHBybywgbm8gc3N0YXRlLWNhY2hlICAgICAgICAgICAgICAgICAg
+ICAg4pSCIDQ2bSAyMHMg4pSCDQogICAgICAgICAgICAgICAgICAgICAgICAg4oCUIOKUgg0K4pSc
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pS84pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pS84pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSkDQrilIIgcHJvLCBzc3RhdGUtY2FjaGUgY29sZCAocG9wdWxhdGVzIGNhY2hlKSDi
+lIIgNDVtIDM0cyDilIIgfjEuNyUgZmFzdGVyLA0KZWZmZWN0aXZlbHkgbm8gY29sZCBvdmVyaGVh
+ZCDilIINCuKUnOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUvOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUvOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUpA0K4pSCIGJhc2UsIHNzdGF0ZS1jYWNoZSB1c2luZyBwcm8gY2Fj
+aGUgICAgICAg4pSCIDE4bSAzMnMg4pSCICAgICAgICAyM20gMzVzDQpzYXZlZCAoNTYuMCUsIDIu
+Mjd4IGZhc3Rlcikg4pSCDQrilJzilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilLzilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilLzilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDi
+lIDilIDilIDilIDilIDilIDilIDilIDilIDilKQNCuKUgiBiYXNlLCB3YXJtIHJlYnVpbGQgZnJv
+bSBjYWNoZSAgICAgICAgICAgIOKUgiAgNW0gMTZzIOKUgiAgICAgICAgMzZtIDUxcw0Kc2F2ZWQg
+KDg3LjUlLCA3Ljk5eCBmYXN0ZXIpIOKUgg0K4pSc4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pS84pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pS84pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA
+4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSkDQrilIIgcHJvLCB3YXJtIHJl
+YnVpbGQgZnJvbSBjYWNoZSAgICAgICAgICAgICDilIIgIDVtIDI1cyDilIIgICAgICAgIDQwbSA1
+NXMNCnNhdmVkICg4OC4zJSwgOC41NnggZmFzdGVyKSDilIINCuKUlOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUtOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUtOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKU
+gOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUmA0KDQpDYWNo
+ZSBjb3ZlcmFnZToNCg0KVGhlIGJhc2UgYnVpbGQgc2hhcmluZyB0aGUgcHJvIGNhY2hlIHJlc3Rv
+cmVkIDY4IG9mIDc0IHBhY2thZ2VzIGZyb20NCmNhY2hlICg5MS45JSBoaXQgcmF0ZSkuIFRoZSA2
+IG1pc3NlcyBhcmUgZXhwZWN0ZWQgYmVjYXVzZSB0aGUNCmNvbmZpZ3VyYXRpb25zIGRpZmZlcjoN
+Cg0KLSBsaW51eDogZGlmZmVyZW50IERUQiBhbmQgQlIyX0xJTlVYX0tFUk5FTF9JTlNUQUxMX1RB
+UkdFVA0KLSB1Ym9vdDogZGlmZmVyZW50IGJvYXJkIGRlZmNvbmZpZw0KLSBhcm0tdHJ1c3RlZC1m
+aXJtd2FyZTogZGVidWcgb3B0aW9uIGRpZmZlcnMNCi0gaG9zdC11dGlsLWxpbnV4OiBwcm8gZW5h
+YmxlcyB0aGUgRVhUMiByb290ZnMgdG9vbGluZyBhbmQgZnVsbCBob3N0DQp1dGlsLWxpbnV4IGNv
+bmZpZ3VyYXRpb24gd2l0aCBob3N0LXpsaWI7IGJhc2UgdXNlcyB0aGUgbWluaW1hbCBVLUJvb3QN
+CmNvbmZpZ3VyYXRpb24NCi0gaG9zdC1tdGQgYW5kIGhvc3QtbHpvOiBuZWVkZWQgb25seSBieSB0
+aGUgYmFzZSBVQklGUyByb290ZnMNCg0KVGhlIHNoYXJlZCBjYWNoZSBjb250YWluZWQgODIgbWFu
+aWZlc3RzICh+MzAzIE1CKSBhZnRlciBhbGwgcnVucy4NCg0KQ29uY2x1c2lvbjogc2hhcmluZyBz
+c3RhdGUtY2FjaGUgYmV0d2VlbiBzaW1pbGFyIGJvYXJkIHZhcmlhbnRzIGJyaW5ncw0KYSBzdWJz
+dGFudGlhbCBDSSBnYWluLiBQb3B1bGF0aW5nIHRoZSBjYWNoZSB3aXRoIHRoZSBwcm8gdmFyaWFu
+dA0KcmVkdWNlcyB0aGUgc3Vic2VxdWVudCBiYXNlIGJ1aWxkIGZyb20gYWJvdXQgNDIgbWludXRl
+cyB0byBhYm91dCAxOC41DQptaW51dGVzICgyLjI3eCBmYXN0ZXIpLCBhbmQgd2FybSByZWJ1aWxk
+cyBjb21wbGV0ZSBpbiBhYm91dCA1IG1pbnV0ZXMNCihhYm91dCA4eCBmYXN0ZXIpLiBCb3RoIGNv
+bmZpZ3VyYXRpb25zIHNoYXJlIHRoZSBtYWpvcml0eSBvZiBwYWNrYWdlczsNCnRoZSByZW1haW5p
+bmcgbWlzc2VzIGNvcnJlc3BvbmQgdG8gcmVhbCB2YXJpYW50LXNwZWNpZmljIGNoYW5nZXMuDQoN
+CkJlc3QgcmVnYXJkcywNCk1pY2hhZWwNCg0KDQo+IEJhc2ljYWxseSBlYWNoIHBhY2thZ2UgZ2V0
+cyBhIGRldGVybWluaXN0aWMgU0hBMjU2IHN0YXRlIHNpZ25hdHVyZSBjb21wdXRlZA0KPiBmcm9t
+IGl0cyBwYWNrYWdlIGRpcmVjdG9yeSwgcGF0Y2hlcywgZXh0cmEgaW5wdXRzLCB0YXJnZXRlZCBC
+dWlsZHJvb3QNCj4gY29uZmlndXJhdGlvbiwgc291cmNlIG9yIGxvY2FsIHNvdXJjZSB0cmVlLCBh
+bmQgcmVjdXJzaXZlIGRlcGVuZGVuY3kgc2lnbmF0dXJlcy4NCj4gSG9zdCBwYWNrYWdlcyBhbHNv
+IGluY2x1ZGUgYSBmaW5nZXJwcmludCBvZiB0aGUgaG9zdCBidWlsZCBlbnZpcm9ubWVudC4NCj4N
+Cj4gT24gYSBjYWNoZSBtaXNzLCB0aGUgcGFja2FnZSBpbnN0YWxsIG91dHB1dCBpcyBjYXB0dXJl
+ZCBpbnRvIHNlcGFyYXRlDQo+IHRhcmdldCwgc3RhZ2luZywgaG9zdCBhbmQgaW1hZ2VzIGNvbXBy
+ZXNzZWQgdGFyYmFsbHMgYW5kIHB1Ymxpc2hlZCB3aXRoIGENCj4gY29tcGxldGlvbiBtYW5pZmVz
+dC4gT24gYSBsYXRlciBidWlsZCB3aXRoIHRoZSBzYW1lIHNpZ25hdHVyZSwgdGhlIG1hbmlmZXN0
+DQo+IGFuZCBhcnRpZmFjdHMgYXJlIHZlcmlmaWVkLCByZXN0b3JlZCwgcmVjb3JkZWQgZGVsZXRp
+b25zIGFyZSBhcHBsaWVkIGFuZA0KPiBlbWJlZGRlZCBwYXRocyBhcmUgcmVsb2NhdGVkIHdoZW4g
+YnVpbGRpbmcgaW4gYW5vdGhlciBPPSBkaXJlY3RvcnkuIFRoZQ0KPiBjb25maWd1cmUsIGJ1aWxk
+IGFuZCBpbnN0YWxsIHN0ZXBzIGFyZSB0aGVuIHNraXBwZWQuDQo+DQo+IFRoZSBpbXBsZW1lbnRh
+dGlvbiBhbHNvIGhhbmRsZXM6DQo+DQo+IC0gZXh0ZXJuYWwgcHJvamVjdHMsIGxvY2FsLXNpdGUg
+cGFja2FnZXMgYW5kIGNvbnNlcnZhdGl2ZSBleGNsdXNpb24gb2YNCj4gICBPVkVSUklERV9TUkNE
+SVIgcGFja2FnZXMgYW5kIHRoZWlyIHJlY3Vyc2l2ZSBkZXBlbmRlbnRzOw0KPiAtIGV4cGxpY2l0
+IDxwa2c+LXJlYnVpbGQsIC1yZWNvbmZpZ3VyZSBhbmQgLXJlaW5zdGFsbCBjYWNoZSBieXBhc3M7
+DQo+IC0gRG9ja2VyIGJ1aWxkcyB3aXRoIGhvc3QgZW52aXJvbm1lbnQgc2lnbmF0dXJlcyBhbmQg
+c3N0YXRlIGNhY2hlIHNoYXJpbmcNCj4gICBpbiB1dGlscy9kb2NrZXItcnVuOw0KPiAtIHRvcC1s
+ZXZlbCBwYXJhbGxlbCBidWlsZHMgd2l0aCBCUjJfUEVSX1BBQ0tBR0VfRElSRUNUT1JJRVMsIGlu
+Y2x1ZGluZw0KPiAgIHBlci1wYWNrYWdlIGRpcmVjdG9yeSBwcmVwYXJhdGlvbiBhbmQgc2VyaWFs
+aXplZCBpbWFnZXMgaGFuZGxpbmcuDQo+DQo+IFRoZSBmZWF0dXJlIGlzIG9wdC1pbiB0aHJvdWdo
+IEJSMl9TU1RBVEVfQ0FDSEUgYW5kIGxlYXZlcyBleGlzdGluZyBidWlsZA0KPiBiZWhhdmlvciB1
+bmNoYW5nZWQgd2hlbiBkaXNhYmxlZC4NCj4NCj4gVGhlIHNlcmllcyBpcyBvcmdhbml6ZWQgcm91
+Z2hseSBhcyBmb2xsb3dzOg0KPg0KPiAgIDAxLTA2ICBjb3JlIGNhY2hlLCBzaWduYXR1cmUsIGFy
+dGlmYWN0IGFuZCBwa2ctZ2VuZXJpYyBpbnRlZ3JhdGlvbg0KPiAgIDA3LTEyICB0ZXN0IGhhcm5l
+c3MsIGRvY3VtZW50YXRpb24sIGRpYWdyYW1zIGFuZCByZWxvY2F0aW9uIGZpeGVzDQo+ICAgMTMt
+MTYgIGV4dGVybmFsIHRyZWVzLCBsb2NhbCBwYWNrYWdlcywgb3ZlcnJpZGVzIGFuZCB0aGVpciB0
+ZXN0cy9kb2NzDQo+ICAgMTctMTkgIGZpbGUtbW9kZSBub3JtYWxpemF0aW9uIGFuZCBEb2NrZXIv
+aG9zdCBlbnZpcm9ubWVudCBzdXBwb3J0DQo+ICAgMjAtMjIgIHBlci1wYWNrYWdlLWRpcmVjdG9y
+eSBwYXJhbGxlbCBidWlsZCBzdXBwb3J0IGFuZCB0ZXN0cw0KPg0KPiBUZXN0aW5nIGlzIHByb3Zp
+ZGVkIGJ5IHN1cHBvcnQvc2NyaXB0cy9zc3RhdGUtY2FjaGUtdGVzdC5zaCwgd2l0aCB1bml0LA0K
+PiBzbW9rZSwgZXh0ZXJuYWwgYW5kIFBQRCBtb2RlcyBjb3ZlcmluZyBjb2xkL3dhcm0gYnVpbGRz
+LCBjcm9zcy1vdXRwdXQNCj4gcmVsb2NhdGlvbiwgY29ycnVwdCBhbmQgbWlzc2luZyBjYWNoZSBl
+bnRyaWVzLCBpbnZhbGlkYXRpb24gY2FzY2FkZXMsDQo+IGNvbmN1cnJlbnQgYnVpbGRzLCBleHRl
+cm5hbCB0cmVlcywgb3ZlcnJpZGVzIGFuZCBpbWFnZSBwYWNrYWdlcy4NCj4NCj4gS25vd24gbGlt
+aXRhdGlvbnMgYXJlIGRvY3VtZW50ZWQgaW4gdGhlIG1hbnVhbDogZXh0cmFjdCBhbmQgcGF0Y2gg
+c3RpbGwgcnVuDQo+IG9uIGNhY2hlIGhpdHMsIE92ZXJsYXlGUyBjYXB0dXJlIGlzIG9wdGlvbmFs
+LCBvdmVycmlkZSBwYWNrYWdlcyBieXBhc3MgdGhlDQo+IGNhY2hlLCBhbmQgdGhlIFBQRCBpbWFn
+ZXMgcGhhc2UgaXMgc2VyaWFsaXplZC4NCj4NCj4gTWljaGFlbCBUcmltYXJjaGkgKDIyKToNCj4g
+ICBzc3RhdGUtY2FjaGU6IGFkZCBjb25maWd1cmF0aW9uIG9wdGlvbiBhbmQgY2FjaGUgZGlyZWN0
+b3JpZXMNCj4gICBzc3RhdGUtY2FjaGU6IGFkZCBkZXRlcm1pbmlzdGljIHBhY2thZ2Ugc3RhdGUg
+c2lnbmF0dXJlIHNjcmlwdA0KPiAgIHNzdGF0ZS1jYWNoZTogYWRkIGFydGlmYWN0IGNhcHR1cmUs
+IHJlc3RvcmUgYW5kIG1hbmlmZXN0IGhlbHBlcg0KPiAgIHNzdGF0ZS1jYWNoZTogYWRkIGFydGlm
+YWN0IHJlbG9jYXRpb24gaGVscGVyDQo+ICAgcGFja2FnZS9wa2ctZ2VuZXJpYy5tazogaW50ZWdy
+YXRlIHNoYXJlZCBzdGF0ZSBjYWNoZQ0KPiAgIGxpbnV4LCB1Ym9vdCwgYXJtLXRydXN0ZWQtZmly
+bXdhcmU6IGhhc2ggZXh0cmEgY29uZmlndXJhdGlvbiBmaWxlcw0KPiAgIHN1cHBvcnQvc2NyaXB0
+czogYWRkIHNzdGF0ZS1jYWNoZSB0ZXN0IGhhcm5lc3MNCj4gICBkb2NzL21hbnVhbDogZG9jdW1l
+bnQgc2hhcmVkIHN0YXRlIGNhY2hlIHN1cHBvcnQNCj4gICBkb2NzL21hbnVhbDogYWRkIHNzdGF0
+ZS1jYWNoZSBhcmNoaXRlY3R1cmUgZGlhZ3JhbXMNCj4gICBzdXBwb3J0L3NjcmlwdHM6IGFkZCB2
+ZXJzaW9uIGJ1bXAgY2FzY2FkZSByZWdyZXNzaW9uIHRlc3QNCj4gICBwYWNrYWdlL3BrZy1nZW5l
+cmljLm1rOiBzZXBhcmF0ZSBsb2NhbCBwYWNrYWdlcyBmcm9tIG92ZXJyaWRlcw0KPiAgIHNzdGF0
+ZS1yZWxvY2F0ZTogYXZvaWQgcmVjdXJzaXZlIHBhdGggcmVwbGFjZW1lbnQNCj4gICBzc3RhdGUt
+Y2FjaGU6IGhhc2ggZXh0ZXJuYWwgdHJlZXMsIHBhY2thZ2UgZGlycyBhbmQgbG9jYWwgc291cmNl
+cw0KPiAgIHNzdGF0ZS1jYWNoZTogc3VwcG9ydCBleHRlcm5hbCBwcm9qZWN0cywgbG9jYWwgcGFj
+a2FnZXMgYW5kIG92ZXJyaWRlcw0KPiAgIGRvY3MvbWFudWFsOiBkb2N1bWVudCBleHRlcm5hbCBw
+cm9qZWN0cywgbG9jYWwgc291cmNlcyBhbmQgb3ZlcnJpZGVzDQo+ICAgc3VwcG9ydC9zY3JpcHRz
+OiBhZGQgZXh0ZXJuYWwgdHJlZSBhbmQgb3ZlcnJpZGUgc21va2UgdGVzdHMNCj4gICBzc3RhdGUt
+Y2FjaGU6IG5vcm1hbGl6ZSBwYWNrYWdlIGZpbGUgbW9kZXMgaW4gc2lnbmF0dXJlcw0KPiAgIHNz
+dGF0ZS1jYWNoZTogc3VwcG9ydCBEb2NrZXIgYnVpbGRzIHdpdGggaG9zdCBlbnZpcm9ubWVudCBz
+aWduYXR1cmVzDQo+ICAgZG9jcy9tYW51YWw6IGRvY3VtZW50IGhvc3QgZW52aXJvbm1lbnQgZmlu
+Z2VycHJpbnRzIGFuZCBEb2NrZXIgYnVpbGRzDQo+ICAgc3N0YXRlLWNhY2hlOiBzdXBwb3J0IHBh
+cmFsbGVsIGJ1aWxkcyB3aXRoIHBlci1wYWNrYWdlIGRpcmVjdG9yaWVzDQo+ICAgZG9jcy9tYW51
+YWw6IGRvY3VtZW50IHBhcmFsbGVsIGJ1aWxkcyB3aXRoIHBlci1wYWNrYWdlIGRpcmVjdG9yaWVz
+DQo+ICAgc3VwcG9ydC9zY3JpcHRzOiBhZGQgUFBEIGV4dGVybmFsIHRyZWUgYW5kIG92ZXJyaWRl
+IHRlc3RzDQo+DQo+ICBDb25maWcuaW4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgfCAgIDM5ICsNCj4gIE1ha2VmaWxlICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICB8ICAgMzQgKw0KPiAgLi4uL2FybS10cnVzdGVkLWZpcm13YXJlLm1rICAgICAgICAgICAg
+ICAgICAgIHwgICAgMiArDQo+ICBib290L3Vib290L3Vib290Lm1rICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgfCAgICAyICsNCj4gIGNvbmZpZ3Mvc3N0YXRlLWNhY2hlLXRlc3RfZGVmY29uZmln
+ICAgICAgICAgICB8ICAgMTggKw0KPiAgZG9jcy9kaWFncmFtcy9zc3RhdGUtY2FjaGUtY2FjaGUt
+aGl0LmRyYXdpbyAgIHwgIDEwNCArKw0KPiAgZG9jcy9kaWFncmFtcy9zc3RhdGUtY2FjaGUtY2Fj
+aGUtbWlzcy5kcmF3aW8gIHwgIDE0OSArKw0KPiAgZG9jcy9kaWFncmFtcy9zc3RhdGUtY2FjaGUt
+c2lnbmF0dXJlcy5kcmF3aW8gIHwgIDEzNSArKw0KPiAgZG9jcy9tYW51YWwvYWR2YW5jZWQuYWRv
+YyAgICAgICAgICAgICAgICAgICAgIHwgICAgMiArDQo+ICBkb2NzL21hbnVhbC9zc3RhdGUtY2Fj
+aGUtc3VwcG9ydC5hZG9jICAgICAgICAgfCAgMzQ0ICsrKysNCj4gIC4uLi93ZWJzaXRlL2ltYWdl
+cy9zc3RhdGUtY2FjaGUtY2FjaGUtaGl0LnN2ZyB8ICAgIDMgKw0KPiAgLi4uL2ltYWdlcy9zc3Rh
+dGUtY2FjaGUtY2FjaGUtbWlzcy5zdmcgICAgICAgIHwgICAgMyArDQo+ICAuLi4vaW1hZ2VzL3Nz
+dGF0ZS1jYWNoZS1zaWduYXR1cmVzLnN2ZyAgICAgICAgfCAgICAzICsNCj4gIGxpbnV4L2xpbnV4
+Lm1rICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB8ICAgMTAgKw0KPiAgcGFja2FnZS9w
+a2ctZ2VuZXJpYy5tayAgICAgICAgICAgICAgICAgICAgICAgIHwgIDg1MCArKysrKysrLS0NCj4g
+IHN1cHBvcnQvc2NyaXB0cy9jYXB0dXJlLW92ZXJsYXkuc2ggICAgICAgICAgICB8ICA0NzAgKysr
+KysNCj4gIHN1cHBvcnQvc2NyaXB0cy9jb21wdXRlLWhhc2guc2ggICAgICAgICAgICAgICB8ICA0
+NjkgKysrKysNCj4gIHN1cHBvcnQvc2NyaXB0cy9zc3RhdGUtY2FjaGUtdGVzdC5zaCAgICAgICAg
+ICB8IDE2MjQgKysrKysrKysrKysrKysrKysNCj4gIHN1cHBvcnQvc2NyaXB0cy9zc3RhdGUtaG9z
+dC1lbnYuc2ggICAgICAgICAgICB8ICAgNTYgKw0KPiAgc3VwcG9ydC9zY3JpcHRzL3NzdGF0ZS1y
+ZWxvY2F0ZS5zaCAgICAgICAgICAgIHwgIDMyMyArKysrDQo+ICB1dGlscy9kb2NrZXItcnVuICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgfCAgIDU0ICsNCj4gIDIxIGZpbGVzIGNoYW5nZWQs
+IDQ1MzkgaW5zZXJ0aW9ucygrKSwgMTU1IGRlbGV0aW9ucygtKQ0KPiAgY3JlYXRlIG1vZGUgMTAw
+NjQ0IGNvbmZpZ3Mvc3N0YXRlLWNhY2hlLXRlc3RfZGVmY29uZmlnDQo+ICBjcmVhdGUgbW9kZSAx
+MDA2NDQgZG9jcy9kaWFncmFtcy9zc3RhdGUtY2FjaGUtY2FjaGUtaGl0LmRyYXdpbw0KPiAgY3Jl
+YXRlIG1vZGUgMTAwNjQ0IGRvY3MvZGlhZ3JhbXMvc3N0YXRlLWNhY2hlLWNhY2hlLW1pc3MuZHJh
+d2lvDQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgZG9jcy9kaWFncmFtcy9zc3RhdGUtY2FjaGUtc2ln
+bmF0dXJlcy5kcmF3aW8NCj4gIGNyZWF0ZSBtb2RlIDEwMDY0NCBkb2NzL21hbnVhbC9zc3RhdGUt
+Y2FjaGUtc3VwcG9ydC5hZG9jDQo+ICBjcmVhdGUgbW9kZSAxMDA2NDQgZG9jcy93ZWJzaXRlL2lt
+YWdlcy9zc3RhdGUtY2FjaGUtY2FjaGUtaGl0LnN2Zw0KPiAgY3JlYXRlIG1vZGUgMTAwNjQ0IGRv
+Y3Mvd2Vic2l0ZS9pbWFnZXMvc3N0YXRlLWNhY2hlLWNhY2hlLW1pc3Muc3ZnDQo+ICBjcmVhdGUg
+bW9kZSAxMDA2NDQgZG9jcy93ZWJzaXRlL2ltYWdlcy9zc3RhdGUtY2FjaGUtc2lnbmF0dXJlcy5z
+dmcNCj4gIGNyZWF0ZSBtb2RlIDEwMDc1NSBzdXBwb3J0L3NjcmlwdHMvY2FwdHVyZS1vdmVybGF5
+LnNoDQo+ICBjcmVhdGUgbW9kZSAxMDA3NTUgc3VwcG9ydC9zY3JpcHRzL2NvbXB1dGUtaGFzaC5z
+aA0KPiAgY3JlYXRlIG1vZGUgMTAwNzU1IHN1cHBvcnQvc2NyaXB0cy9zc3RhdGUtY2FjaGUtdGVz
+dC5zaA0KPiAgY3JlYXRlIG1vZGUgMTAwNzU1IHN1cHBvcnQvc2NyaXB0cy9zc3RhdGUtaG9zdC1l
+bnYuc2gNCj4gIGNyZWF0ZSBtb2RlIDEwMDc1NSBzdXBwb3J0L3NjcmlwdHMvc3N0YXRlLXJlbG9j
+YXRlLnNoDQo+DQo+IC0tDQo+IDIuNTMuMA0KPg0KDQoNCi0tIA0KTWljaGFlbCBOYXp6YXJlbm8g
+VHJpbWFyY2hpDQpDby1Gb3VuZGVyICYgQ2hpZWYgRXhlY3V0aXZlIE9mZmljZXINCk0uICszOSAz
+NDcgOTEzIDIxNzANCm1pY2hhZWxAYW1hcnVsYXNvbHV0aW9ucy5jb20NCl9fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX18NCg0KQW1hcnVsYSBTb2x1dGlvbnMgQlYNCkpvb3AgR2Vlc2lu
+a3dlZyAxMjUsIDExMTQgQUIsIEFtc3RlcmRhbSwgTkwNClQuICszMSAoMCk4NSAxMTEgOTE3Mg0K
+aW5mb0BhbWFydWxhc29sdXRpb25zLmNvbQ0Kd3d3LmFtYXJ1bGFzb2x1dGlvbnMuY29tDQpfX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpidWlsZHJvb3QgbWFp
+bGluZyBsaXN0CmJ1aWxkcm9vdEBidWlsZHJvb3Qub3JnCmh0dHBzOi8vbGlzdHMuYnVpbGRyb290
+Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2J1aWxkcm9vdAo=
