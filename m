@@ -1,137 +1,140 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEC6606A31A
-	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 18:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66D0606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 19:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=aQlgM8IU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=at4pRaOD
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LQ6Ip818;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=eH78WmDF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5448D605D8;
-	Sun, 27 Dec 2026 18:59:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5FE60405F2;
+	Sun, 27 Dec 2026 19:03:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ocJXDrnqmuO4; Sun, 27 Dec 2026 18:59:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 4886360608
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798397976;
-	b=GzpKomHRSfq7SXL0an8AXm0tBR284RsSBUnXaHmNBuqGbYftguFnQU3TJ67KkBd03zXV
-	 /bcqGj69n8m8Z+Q02mVInTdQI+UvgmJmY3UFjfG3Dn6m0SCscexlMZi1Kx8itbftB0Q9U
-	 NNAgBsenURbN5OT1Eo75kgNaLh8Kt6eI9ttAx8nYwDVx/VRf02SbeQfFvdJ0VrEX6jmY9
-	 OFWXe3VTraL1a4BZ1fY8qEd6nFVGlbSdujaSe5VT9CmDftjQjjPKerfXOQRWB56NnINm9
-	 UsI/3InovP0ysPdJk9x0qhCdxfcAkdheRZ3kcdde//Cgkfyj0kmlj9SLoRHNVak9pfQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9IoP3itJhemD; Sun, 27 Dec 2026 19:03:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4A8B6405B4
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798398237;
+	b=UdjuD5/u5ZZ27Mk3N7EyXTw4Zjxr9IJpfMnegoHhyAprmifwkT3aZiVsrHlcverEKmlf
+	 X1XYUH+C4X26ncUB3+6Q1E+JdddLzo/XMyWQ//Lu3Mw67CU+ieDtHXmlCEOAM3HzVuuAB
+	 lBv/TTQsznajFOt5Yg1mYChKxcVI0mezosy8S7X6eFId4FC1YvUFktruHjBnGcWd6TKC4
+	 QAXcqYzMzo1Vs0+Ibzlawej/kjiEIb0oEP3xU6VXyaIxpAm8RvPSqgU4qxxnKQyyTIJR/
+	 rMIIuZDyvu8LWcqya6MZpwAwrRSaOZa2B93hZbjkEJr0MnckNZIVKkJG8+Pm6O7qKqg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798397976;
+	c=relaxed/relaxed; t=1798398237;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:To:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Cc:Content-Type:Errors-To:Sender;
-	bh=HnjUSH+a931NKn012i5+I+VDEyKAXZ9cMgnnJgsGfVo=;
-	b=raaqwnniITBmhnuREhW6Dev9WxTFGxKbDB382mvqwdg29ufXlbbV7hSPT91ROTGXuq/V
-	 U5LPM4XQQvG2tf+vqZVd2TEMklT+oRe59g/SrKil/6Mx1sbRxO4ECo+1SyWBmLWfkR85s
-	 O1qjcD788PO0U6UqB6FpLwIlhogWUnf2w/LZv4EExYhITkWOZbCT6PNoBxlBHWUsIQTmk
-	 71LbwSYeIV0mHNOcdQ/VhD1sjbkyFYSw2xu+X7450UuRzWxnKsX/VNByAgkLh3XtUFptM
-	 ik12lMqqNh/v0cpsuiUC3vzXBbpt/9+IRUQMvwN0qUUKSoAx+3FtyKhEB/cDXNzXd8Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Received:Received:From:To:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=3ZPaJOCl7ODMzPcpKJ+Rx6bqI7JVzCpDtQ52QTs6db8=;
+	b=P0hz6UTxIqbu2owlRFdXQ1O0TuXKrKWq+e+/T+Owyu3T84NUSFpMKzURymAyFJAU9Px7
+	 jEJ2bLVYQu5kOO46k/Njwr2kOw/PbUxWRBVgVCbbrLrJ2vnfP2TLDpSO4WU2IJU2abP+u
+	 SseW6CifVh+9RGGy4unrLvetHNQ66mOY7gBtJlpGl20/gblLdzLZZT0TrEUmv+xHsm+Io
+	 iuTMKOsxDZDZxSlSDTzx73lzZfHrXY8H6S8wG61Cu/aIeJJS376lL3rYkgV/34J+p1PYi
+	 nawEpmFl8ICFHuIHS6+KZcu36RJOM6FIXRlalugzSBTSk7m+W+YLRkeKK8FXAnju6eA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798397976;
-	bh=HnjUSH+a931NKn012i5+I+VDEyKAXZ9cMgnnJgsGfVo=;
-	h=References:In-Reply-To:From:Date:To:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Cc:From;
-	b=aQlgM8IUjx6Iek6yf15O7aQY4zv22cqRyMm+uLTgJYoHtvo5UvtvZ/nbDlsoVFbtO
-	 oVYaLDDV8a0YUsWYZPzJrB/NI9fp1lo7dKsnVPhFM/EesJFAYMVhBN6hcz85PanW59
-	 nqlBaXBOxcoLGmuqWFiC12qz9ehavuP1auwtMhWS6E9od5c9UWL5OCKWlOuQlneaib
-	 JPoykOi7Y339jWgAO2neAMwmb62K6DawNO3CYNKSiNhfunjKJ1bsVHeHs3oE7/qRUD
-	 mNdcR/Xo0lK6Dw51RwRYuheBXLnc0Eet1rWx8mW85q5ikZenA616/ieIsKkzldbwRQ
-	 z9DK/MTA7mCnw==
+	s=default; t=1798398237;
+	bh=3ZPaJOCl7ODMzPcpKJ+Rx6bqI7JVzCpDtQ52QTs6db8=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:From;
+	b=LQ6Ip818/1BWlqSxa+mNfg7Lj2JqaI/1b6ThaC4g+wSAt/hesipjNAwFl+YnT5rf5
+	 Ix+/WnmZ2rEzG4AqZ25ERs5zBWCJ2Pr/bUxIz6wURB3IBHuXPR8sLCyBATo03SbIJC
+	 lSe4RSvQb1JXKGpXUKlcqwEfZkfhBR0Z8MLmeld3mx1NyRzjL1gdKmOjSR5iYMFpEo
+	 TJVv1udgj1IKissN6WJhD418L/heCnB4tqii01c/dZVlC7IpfxjhyIyfntyqG/riWS
+	 TdPA2Vw1tPvSINzNR2SHYqW6w268vMZEmvSxl3CWxg2x5b3EbhESE99oJuNrR2kdWn
+	 qaGiB5F3zgqrg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4886360608;
-	Sun, 27 Dec 2026 18:59:36 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 92796345
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 18:59:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4A8B6405B4;
+	Sun, 27 Dec 2026 19:03:57 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5A5F1345
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 19:03:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 781968082C
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 18:59:34 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 4BCB88082C
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 19:03:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tmbaXVJnbT_R for <buildroot@buildroot.org>;
- Sun, 27 Dec 2026 18:59:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5FE0D80827
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::32b"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32b; helo=mail-ot1-x32b.google.com;
- envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
+ id HPydfQOg7dGx for <buildroot@buildroot.org>;
+ Sun, 27 Dec 2026 19:03:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 0E1EF80818
 Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
+ arc=none smtp.remote-ip="2a00:1450:4864:20::62b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::62b; helo=mail-ej1-x62b.google.com;
+ envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=googlemail.com
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=at4pRaOD
-Received: from mail-ot1-x32b.google.com (mail-ot1-x32b.google.com
- [IPv6:2607:f8b0:4864:20::32b])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5FE0D80827
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 18:59:32 +0000 (UTC)
-Received: by mail-ot1-x32b.google.com with SMTP id
- 46e09a7af769-866c37181a4so654579a34.2
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 10:59:32 -0800 (PST)
+ unprotected) header.d=googlemail.com header.i=@googlemail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=eH78WmDF
+Received: from mail-ej1-x62b.google.com (mail-ej1-x62b.google.com
+ [IPv6:2a00:1450:4864:20::62b])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 0E1EF80818
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 19:03:54 +0000 (UTC)
+Received: by mail-ej1-x62b.google.com with SMTP id
+ a640c23a62f3a-c55ca0025c1so738774066b.0
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 11:03:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798397972; x=1799002772; darn=buildroot.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=13PfVsHNvo04odY83SCSygH/fkFiojNjY//Wg+8r3ro=;
- b=at4pRaODityFDEJ4sMzf0NzEOfE8GKdsqmB8Z3Vf2/c0n9fWpW5W6cwp1/9rv+foTQ
- 3c5edmkCeZO02ri+vnZnsDSnChNIA6hRBrl6r6bhSLvamRVG1q3MyosOOyduYTct0pPv
- JpFyd7mw7OTQMbyFE/7sqT7P9rEJG66xbe1oASoyFsAdPpqXHuc1qU9OMaDnEoWGZdpM
- wOwNGWH7fDi10szj+ri5f+loejEQKReoYd2zaZULgEshxPrq2pegHTY0sI/KrCvgK1R7
- d7LzHlk8TPtiUsIBF+yRS9xFCM4Pi35EA1+MEoCKc+4mn5H05jp3WIzEp73E4v2XRokj
- Yllw==
+ d=googlemail.com; s=20260707; t=1798398233; x=1799003033; darn=buildroot.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=XOnEoP1c6bbRE5On9aqhIZNbZrGeptZDbWABQZw1FVQ=;
+ b=eH78WmDFqWu2BcpDk/plz2rUZ9dRJGkMecTFhBoTbAD0DYK1hv+pIPPb0fLUY1cYbt
+ I3in/C6zDfqaK8YIGYd8W6x4DCpVd+0wRGIdyPsasMkNnvmrGzyz7Q4HaVVd+0paqiZ5
+ xBIvqMGIDKJaoCAB6OXzBEwi7rVRJ/EDgE/nArMvanlNVD8iIQmnZ1su6c6lJcdtY4Pf
+ SjJszV+7o+LkqeNuGxSKd44W58LelGaCoOFlQNKpApVm+ykd8Kbl856iuTWVRm5GRdwg
+ TBqbeQiZ8AFyeWPvQOt1mNRzpl9yGvtUztJxg0MSmSVrCjgyzqcjRAGPTDkSB8nYOSJV
+ c+IQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798397972; x=1799002772;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=13PfVsHNvo04odY83SCSygH/fkFiojNjY//Wg+8r3ro=;
- b=s8PiJ8dr+T5LLVDsIuBHmSdNavLrb0LZ5UR+MzGCK26U+xoFewY5P+rzAXsOaLONLB
- +GK0fpxqhydq0j0ftHn7qh3XMxHd6TxwAevelFS3rYjDPjc36uLcYQirYxDooXRYgyho
- UznFu8qr02UMexp/da+pXm9BfHkH4kPo8ulEC5MOmSeuQ2Ia8Nhfi5rA8DMUJE0aEdzz
- /XhNUtn5RwTGBYvaWOs2Mc0nnyhI6SfsVQOkQL+FIcL1r4tQ59/hvnAgHUzHSZ26n/M/
- nLT3NCMJ3zCQUHS1hrBKmXLdDe6klwBeGKa9fNAZtXoNSTq9LVK0EqmB0TUf9p3nYENG
- r6jg==
-X-Gm-Message-State: AB4q+uHQpaQ0cGmbSTOIk0q7bqF6VaMw73Y5Eblz228ut4izkJoWFK9B
- Qayex2ITPw+h+K7IMWIGA+P8mlaqnB647ovGRFY4DiNKgTJxCFLP/Ji6s1MOT3fqbRv9b7ELJtB
- Q4NlU2526s66yVkPjlVuXNoq1GUNXRtsqJg==
-X-Gm-Gg: AZFdTZezQKkVe6SWvhIHIquiooTKS+k+iA3BUlOaL2nRlqGLItlx1xvYavUZg5W8aO8
- cTni2cAnKjyI8kl+a/4/Cc6NxP/wuv8hoFkAqfwcyD6kg5TLOUa+LYC6TnPyTzVYFCY9ATK5j+l
- IC30PAFIrwTxMijvHSBaf/xJOBD5NgUou2Glyd7uWZc0ni9ygRkRb5F+7xn1tSerBE6A6Ju7e17
- SOEp2rVmOkNATm0fIpDRG2GphC/npSinzCxWXg1Soni2ON+uQe0Ob2hL24lJ1RRj9j0Z4XPgyv/
- wSJH0FM3b1J8VBO9VzgtQjIH2cLEooxkYzuB0gvkCUOGrkidejveJeU1HZzPLBpJ2foPoa6z2u3
- YPm9lHT2TEXrfDA4UGANzfzJLScnn8AsyM+g1DXA4l6w05PCw/ZkbJiUF
-X-Received: by 2002:a05:6808:1921:b0:580:43ea:31de with SMTP id
- 5614622812f47-5899d9cea64mr14457389b6e.31.1798397971737; Sun, 27 Dec 2026
- 10:59:31 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798398233; x=1799003033;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=XOnEoP1c6bbRE5On9aqhIZNbZrGeptZDbWABQZw1FVQ=;
+ b=Q+9QLOr0LXg6IDudo/lJGCJkHtvnMA1hrRGXWramQPlIhcXSubbQORFvyMbabBmo50
+ bjrOqK3m9xYBPvUIdoEZgdZjLZEjGQ3cH2X5MJ2IoYjHmT+/tKLNQBTkwJhOSEQYEu9K
+ 6cQ/wBc/sRDPhWSDhQkHZNroy76Qj9RI+NipmHt+F/eUdbU05SMLNrIDCOxYT/e6MGdM
+ ncq4ft1aAjbb3NYSezcRnzp+Y/P1cGZNgWD5hPAp/MsHlfYx4S6xSLavK90RCWSevnpJ
+ HVyW8Obh/d3R8+E4hanBr95ZzToqdTEmCM1dOUMdE9FAe17Zurbch2uW86HA4McYS0SL
+ /gng==
+X-Gm-Message-State: AB4q+uG9Cf/wTlvGBBuAvxij5qJy7vmlPodS8r3nHjzzi4eBWGFSyBWV
+ OYQ5vEdZspAdof102vDkK08Q8/g9XIfICpGOqGoHihnv4srbItWKSa5A2yyutw==
+X-Gm-Gg: AZFdTZc4kmsPxuf4xILFN9iwVyDkcvesDjJ5c0O+vAsxm6RjRu27S7tt6+Zk0AaSNRO
+ /1/haOazyOCzqM8ujDluyM+iv2ctwS+Dk8Q2wqb91ikA+pRfOQuqM0cwoPQZlpR9ZfaxNxSSFlz
+ E6Ohc0aBuofZfKmdIL4hE87HxeFQ0ppNd7Yq7i9AnbOXjoGNNCz+janTLzPdhdAEooiGOZMfen+
+ qI3Qd4cU+LAz0abaGNwlIGkHSel9xoOeKjKm/dY4fWpuHdLky/8T5HPe2fUf9lY0aE/tcnY5Q03
+ CkJV4x2pGqzOK1U2EbUIQDsTsBHpUBb7R/91oGMJn/SQQisTznDlPO7TJWiZmObmTUUBdr1Ak84
+ eGzFLnFvSv06LLwKhWmU0hkEQ28uGx06tsGYDOXIQ1h4lcOcx/oat8dNwQkk6xDJtC5rM5UDHU8
+ 8FUherez0MARIyX+SUmmWWAJqI37PR10Q8Wr/x/VZ8B4Nb9cg3N404PIm+NrzSoOMF3bTLN5Qn8
+ jchuSR2e8l6qhV+CEqvsccwAz6TGsa4SbMoK6D3irVK4+OeRShD3i1+tloephKsJzM+hAq+5ohu
+ sRSfm6lFrRnPedN+phgEXCqASoJUAdJnHLM/wZr6lDLzq/z0EYu8uj5+j9qn8UKfAo7q/xEEN9i
+ S0CwMPFG21x62BhK9/F/9pfD6/Oa6DQ==
+X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id
+ a640c23a62f3a-c59ea4a0363mr1055116466b.0.1798398232403; 
+ Sun, 27 Dec 2026 11:03:52 -0800 (PST)
+Received: from development2.visionsystems.local (mail.visionsystems.de.
+ [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c59d2ab1ae7sm570310366b.56.2026.12.27.11.03.51
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 27 Dec 2026 11:03:51 -0800 (PST)
+From: Yegor Yefremov <yegorslists@googlemail.com>
+To: buildroot@buildroot.org
+Date: Sun, 27 Dec 2026 20:03:51 +0100
+Message-Id: <20261227190351.1477436-1-yegorslists@googlemail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261226174753.581875-1-angelo.compagnucci@gmail.com>
- <20261227163357.345245-1-angelo.compagnucci@gmail.com>
- <84092b10-51cb-4425-a341-bea3536bf2be@gmx.de>
-In-Reply-To: <84092b10-51cb-4425-a341-bea3536bf2be@gmx.de>
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Date: Sun, 27 Dec 2026 19:59:20 +0100
-X-Gm-Features: Aa3M54oru6IP4qaWwYsOSq3DL7HsrahibEeIE7lqGTo8XmFF3YOSz45t3wGscWA
-Message-ID: <CA+TH9Vka=PYH0VNB8J83rfiPDvtp+Jfs1edHN7kc7Jk+o4_3mQ@mail.gmail.com>
-To: Fiona Klute <fiona.klute@gmx.de>
-Subject: Re: [Buildroot] [PATCH 0/7] Board pages and a Markdown manual
+Subject: [Buildroot] [PATCH] package/fwupd: use the upstream libintl fix
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -141,146 +144,147 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- buildroot <buildroot@buildroot.org>
-Content-Type: multipart/mixed; boundary="===============8745809573425779330=="
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=1.9 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8745809573425779330==
-Content-Type: multipart/alternative; boundary="0000000000004531fc0663a228d3"
+Backport the upstream commit that links fwupd with libintl when needed,
+and drop the $(TARGET_NLS_LIBS) workaround added in commit 059adf68fd9e
+("package/fwupd: fix build with NLS and a separate libintl").
 
---0000000000004531fc0663a228d3
-Content-Type: text/plain; charset="UTF-8"
+Suggested-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+---
+ ...l-if-gettext-is-not-in-the-C-library.patch | 91 +++++++++++++++++++
+ package/fwupd/fwupd.mk                        |  2 -
+ 2 files changed, 91 insertions(+), 2 deletions(-)
+ create mode 100644 package/fwupd/0001-Link-with-libintl-if-gettext-is-not-in-the-C-library.patch
 
-Il dom 27 dic 2026, 18:21 Fiona Klute <fiona.klute@gmx.de> ha scritto:
-
-> Am 27.12.26 um 18:33 schrieb Angelo Compagnucci:
-> > On 27/12/26, Fiona Klute wrote:
-> >> We need to keep the option to build a single-page HTML manual (and
-> >> should keep publishing it). I've seen many readthedocs-style manuals
-> >> (hosted there, and not), and while they look nice, search is next to
-> >> useless. If the manual isn't very short (and ours isn't) or you already
-> >> know the page you're looking for the "best" option is usually to grep
-> >> through the source, and that is a big step down from single-page HTML.
-> >
-> > You are right, the single page should not go away.
-> >
-> > What about this:
-> > - "make manual-html" builds manual.html in one page, as today.
-> > - "make manual-split-html" builds one page per chapter.
-> > - Read the Docs publishes both, with a link to the single page at the
-> >    top of the sidebar, and a zip of it in the download menu.
-> >
-> > You can try it here:
-> > https://buildroot-temp.readthedocs.io/en/latest/manual.html
-> >
-> > The board pages would only be in the split manual: they double the size
-> > of the single page and add noise when searching. Is that fine for you?
->
-> That looks good, thank you! And yeah, I don't think including the board
-> pages there is necessary, if I have a specific board I know where to
-> look. :-)
->
-
-That was a specific idea from a Builroot developers meeting a while ago,
-and I thought it would have been nice to have!
-
-Actually, I would like to see pictures of the boards, highlights of
-programming ports , or where the UART really is, pushing a bit that
-documentation going from a dry readme to a full board wiki.
-With actual updated instructions and explanations, in a way people don't
-have to go through outdated tutorials from some random online guy.
-
-
-> Best regards,
-> Fiona
->
->
-
---0000000000004531fc0663a228d3
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote gmail_quote_contai=
-ner"><div dir=3D"ltr" class=3D"gmail_attr">Il dom 27 dic 2026, 18:21 Fiona =
-Klute &lt;<a href=3D"mailto:fiona.klute@gmx.de">fiona.klute@gmx.de</a>&gt; =
-ha scritto:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
-0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Am 27.12.26 um 18:33 sc=
-hrieb Angelo Compagnucci:<br>
-&gt; On 27/12/26, Fiona Klute wrote:<br>
-&gt;&gt; We need to keep the option to build a single-page HTML manual (and=
-<br>
-&gt;&gt; should keep publishing it). I&#39;ve seen many readthedocs-style m=
-anuals<br>
-&gt;&gt; (hosted there, and not), and while they look nice, search is next =
-to<br>
-&gt;&gt; useless. If the manual isn&#39;t very short (and ours isn&#39;t) o=
-r you already<br>
-&gt;&gt; know the page you&#39;re looking for the &quot;best&quot; option i=
-s usually to grep<br>
-&gt;&gt; through the source, and that is a big step down from single-page H=
-TML.<br>
-&gt; <br>
-&gt; You are right, the single page should not go away.<br>
-&gt; <br>
-&gt; What about this:<br>
-&gt; - &quot;make manual-html&quot; builds manual.html in one page, as toda=
-y.<br>
-&gt; - &quot;make manual-split-html&quot; builds one page per chapter.<br>
-&gt; - Read the Docs publishes both, with a link to the single page at the<=
-br>
-&gt;=C2=A0 =C2=A0 top of the sidebar, and a zip of it in the download menu.=
-<br>
-&gt; <br>
-&gt; You can try it here:<br>
-&gt; <a href=3D"https://buildroot-temp.readthedocs.io/en/latest/manual.html=
-" rel=3D"noreferrer noreferrer" target=3D"_blank">https://buildroot-temp.re=
-adthedocs.io/en/latest/manual.html</a><br>
-&gt; <br>
-&gt; The board pages would only be in the split manual: they double the siz=
-e<br>
-&gt; of the single page and add noise when searching. Is that fine for you?=
-<br>
-<br>
-That looks good, thank you! And yeah, I don&#39;t think including the board=
- <br>
-pages there is necessary, if I have a specific board I know where to <br>
-look. :-)<br></blockquote></div></div><div dir=3D"auto"><br></div><div dir=
-=3D"auto">That was a specific idea from a Builroot developers meeting a whi=
-le ago, and I thought it would have been nice to have!</div><div dir=3D"aut=
-o"><br></div><div dir=3D"auto">Actually, I would like to see pictures of th=
-e boards, highlights of programming ports , or where the UART really is, pu=
-shing a bit that documentation going from a dry readme to a full board wiki=
-.</div><div dir=3D"auto">With actual updated instructions and explanations,=
- in a way people don&#39;t have to go through outdated tutorials from some =
-random online guy.</div><div dir=3D"auto"><br></div><div dir=3D"auto"><div =
-class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gmail_quot=
-e" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-Best regards,<br>
-Fiona<br>
-<br>
-</blockquote></div></div></div>
-
---0000000000004531fc0663a228d3--
-
---===============8745809573425779330==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+diff --git a/package/fwupd/0001-Link-with-libintl-if-gettext-is-not-in-the-C-library.patch b/package/fwupd/0001-Link-with-libintl-if-gettext-is-not-in-the-C-library.patch
+new file mode 100644
+index 0000000000..a5590375fb
+--- /dev/null
++++ b/package/fwupd/0001-Link-with-libintl-if-gettext-is-not-in-the-C-library.patch
+@@ -0,0 +1,91 @@
++From 6afa2a4a88a122e5fc9560a7179dc23f67bbc0b8 Mon Sep 17 00:00:00 2001
++From: Yegor Yefremov <yegorslists@googlemail.com>
++Date: Mon, 30 Nov 2026 13:28:54 +0100
++Subject: [PATCH] Link with libintl if gettext() is not in the C library
++
++With C libraries such as musl or uClibc-ng, gettext() may be provided
++by a separate libintl, e.g. GNU gettext, whose <libintl.h> redirects
++gettext() to libintl_gettext(). As fwupd does not link with it, the
++build fails:
++
++  ld: libfwupdplugin/libfwupdplugin.so.p/fu-bios-settings.c.o: in function `fu_bios_settings_setup':
++  fu-bios-settings.c:(.text+0x1c38): undefined reference to `libintl_gettext'
++
++Use meson's intl dependency for the libraries and programs that use
++gettext. With glibc, it is provided by the C library, so nothing changes
++there.
++
++Upstream: https://github.com/fwupd/fwupd/commit/5d8802a8ce00e49204fbb59771145fffbf1eab8f
++[Yegor: backport to 2.0.4, also add intl to engine_dep]
++Assisted-by: Claude:claude-opus-5-5
++Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
++---
++ libfwupdplugin/meson.build | 1 +
++ meson.build                | 5 +++++
++ plugins/meson.build        | 1 +
++ src/meson.build            | 2 ++
++ 4 files changed, 9 insertions(+)
++
++diff --git a/libfwupdplugin/meson.build b/libfwupdplugin/meson.build
++index 89cbe4091..a8e9288e4 100644
++--- a/libfwupdplugin/meson.build
+++++ b/libfwupdplugin/meson.build
++@@ -342,6 +342,7 @@ pkgg_requires = [ 'gio-2.0',
++ 
++ library_deps = [
++   introspection_deps,
+++  intl,
++   gmodule,
++   libjsonglib,
++   zlib,
++diff --git a/meson.build b/meson.build
++index f5ab5b127..5f251f116 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -262,6 +262,11 @@ if libarchive.found()
++ endif
++ endif
++ libjcat = dependency('jcat', version: '>= 0.2.0', fallback: ['libjcat', 'libjcat_dep'])
+++# gettext() is in a separate libintl with e.g. musl or uClibc-ng
+++intl = dependency(
+++  'intl',
+++  required: false,
+++)
++ libjsonglib = dependency('json-glib-1.0', version: '>= 1.6.0', fallback: ['libjsonglib', 'libjsonglib_dep'])
++ libblkid = dependency('blkid', required: get_option('blkid'))
++ if libblkid.found()
++diff --git a/plugins/meson.build b/plugins/meson.build
++index 73a6c6640..ee7d88c35 100644
++--- a/plugins/meson.build
+++++ b/plugins/meson.build
++@@ -2,6 +2,7 @@
++ plugin_deps = [
++   gio,
++   giounix,
+++  intl,
++   gnutls,
++   gmodule,
++   libusb,
++diff --git a/src/meson.build b/src/meson.build
++index 1f86631fc..053f13334 100644
++--- a/src/meson.build
+++++ b/src/meson.build
++@@ -5,6 +5,7 @@ endif
++ client_src = []
++ systemd_src = []
++ engine_dep = [
+++  intl,
++   libarchive,
++   libjcat,
++   libxmlb,
++@@ -23,6 +24,7 @@ if get_option('passim').allowed()
++ endif
++ 
++ client_dep = [
+++  intl,
++   libcurl,
++   libjcat,
++   libjsonglib,
++-- 
++2.34.1
++
+diff --git a/package/fwupd/fwupd.mk b/package/fwupd/fwupd.mk
+index 6b805ec13f..1fc1a4340b 100644
+--- a/package/fwupd/fwupd.mk
++++ b/package/fwupd/fwupd.mk
+@@ -20,8 +20,6 @@ FWUPD_DEPENDENCIES = \
+ 	zlib \
+ 	$(TARGET_NLS_DEPENDENCIES)
+ 
+-FWUPD_LDFLAGS = $(TARGET_LDFLAGS) $(TARGET_NLS_LIBS)
+-
+ FWUPD_CONF_OPTS = \
+ 	-Dstatic_analysis=false \
+ 	-Dconsolekit=disabled \
+-- 
+2.34.1
 
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
 https://lists.buildroot.org/mailman/listinfo/buildroot
-
---===============8745809573425779330==--
