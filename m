@@ -2,119 +2,144 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1618606A33A
-	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 14:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCCE606A31A
+	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 14:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=p3cllOBP
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=E8jA+m5B;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=f50KuT/c
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8B79B404C1;
-	Sun, 27 Dec 2026 14:01:05 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4155F403EE;
+	Sun, 27 Dec 2026 14:08:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VmKLYTUgPIjB; Sun, 27 Dec 2026 14:01:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org A57A7404F2
+ id Pg5amF377S_N; Sun, 27 Dec 2026 14:08:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 17974404C1
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798380064;
-	b=WMjJNVyuhFyeEMBkEbtAbAXLgBr++ZTjdaUqQOkiSnVz6XLArPC5WE3nOgNXpuYmCfYc
-	 TgTPgrAyZLSS137pmk82tSUqJHrwDmgSxUz/gmODBXrVOjSF+j8Fawps4WoylYvJwzjIE
-	 4U14JneNYvkhV+TIRb38foOtSlATs7Q4AmB/W0SKqwzExCNYTmXoRMO2KuqlL1OPdhfJc
-	 wi/I1VgWAZhcRlD/WzwuzCi2Es3tuWFKaAGExSiE70d6aUoVfgyOuOUzDN1BfcMM5vFdp
-	 C+AeZfTnDXwCfN8KylrzNVw8XV3i/oN6V0N3OoZ+pTtUl0FjCxmfz/QvzqdcwpIIjqg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798380482;
+	b=bdRddfytCGPFFPSFcbRHqFlWxk0mhdwddTXLYUaJPgXBTfGW1I2Vi4Q9F7NQwg1TRUW3
+	 Hl7N9NKoMJpugw8htfdhGhXjGivvl6ZEq+YUMmbHdj/KfKS6MFrWcsr8aGCiXBBAJczQv
+	 28RLdPoUvRbKdiHr85XuTQ94AmBzRfzqvW7iYETJIB28X9PVtFjRuAi+fIzlWallh6+EF
+	 giHa8+zs9ZQiSOcRScBCQ3wV0jLw24Mj6GWvCe3jz1EFux5P8MwltmPIXMgrr72EidjIl
+	 eTf4E8jn37FO2CFmClTvCV51qtWFgdtyqkrW1pItg0tUaLCJ7VQaYrIe+hNsVG5ljEA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798380064;
+	c=relaxed/relaxed; t=1798380482;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=DPkzxWusmjO06GB5JnmtxWvuSdCSZQ2hphpQFYnAQzU=;
-	b=U9iCMJf/5vCxOEdtI4BI0VtAQNHfAsrVhiYq7Ge6kE1BqAw4A1PokBAgcZkT6jf12aAg
-	 5wbaUO92wynJA1Q6Rw4qpQfiYW/SMfECWal/LH+4qfENHwxGzBlmYqo7CBpeUo5BcvyuX
-	 fmcNMJJ+r+zsz05WEEJulnlVLYXNjux5BY34AsOFdQ0qHVbUzKNjY1/BunCAKHiBQHVkl
-	 x7EA/2Vlr+agP1BzXYqHPNeeLcTrxf6J43LAt65ZskyfA9UyZ/nS6p/qzCftP/TMqmeGZ
-	 Nv9B1YKogbKAuZ0Wzkpeg15KjAJJIJ5hDHOCL8cgA9ONg1OULKEtlgSY11nTg22qEiw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=tZdtPYj8CXVFzJEbUfS9BIID2kWgXCRQI0cMvT/GHsY=;
+	b=LNvtktmi6rSY5a2mseyosiTLWrYEcqPoPxhZJcES77gK++MIi+qNF3JD04k0fUE+FMNo
+	 KZft2txoBPsC7C2w6zZfEiKsjxFE1CFm55284coeSJ40xOHmQGQDF55gr4EzsOJsHF1Jp
+	 0UhUSGzpUxOMEcFi18KWaCELVrZtPh05yEPmSZfijk0K5CiUHKkG9NGEZtKLjrLF5dCRU
+	 lPYfCj4aUV959t4SGJVMsXrVX6tJ3UciSLr2FbYNGEQXn+SAiQqErXI6h7ofGMdvY2vHj
+	 ys1tr/VKJNldigfxJ+xsB9NEFmt9BXfn8xJSFi0RDvAIjv5SuSZRAuMohSXn5rKosSw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798380064;
-	bh=DPkzxWusmjO06GB5JnmtxWvuSdCSZQ2hphpQFYnAQzU=;
-	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
-	 List-Help:List-Subscribe:From:Reply-To:Cc:From;
-	b=p3cllOBPzr898Xfbly/fV6kt4UddKd67mj7dlPe3R8x3M+Zhm0iN1K+jPpEb/YzrQ
-	 Si5JowJCpLmMoAfODF2rP40VhdZAHEXodxlt3waPXJe0Zy6HojMz0PYD8BCtOiiY9Y
-	 3qd3oJ/czF79lJ/GGV6GvammHusoGPLITBxUakd7tODGe4W1+4UTOSYZwriI9be1+E
-	 kboRwZqYYNRTw5h4cJ0+E8tROemQ6MsqHcBTlGD59SMJMg7UazfZ4r7hwZonW8JjIM
-	 6Kc7GED7FDtiXbbEacWah789BSPCQeMO3hh3573L1L9U6tJQ43AM+RX6WuHRWcJA//
-	 sY5BG4kXLAkfQ==
+	s=default; t=1798380482;
+	bh=tZdtPYj8CXVFzJEbUfS9BIID2kWgXCRQI0cMvT/GHsY=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=E8jA+m5BebQm2GmfVabjEIpvF2sfmMdojaFRQDqP0PxssmjOexueo4Q8zh7tKGvnO
+	 uQC1JSzPC0uPNV4x9cH2THkTimq2IjFcfpOk7LApxEfAabGuDrHFKIyTx59FQWtZ3B
+	 aREbufL36g+Bv7S72bg/dF3MCddAYU/LCEOtZ1a8c8aQL7w5WtMKRujS13wnUbpXVg
+	 BnC0ETE7i9I0JyIM1OaEJW5gVUtHI+6pFvZR4kwC3lwq9VSMA34JePB+kh7vdWVmO1
+	 aFwxT9B2mpd1fZJqtMDvnGT0Pxp92iTFGzdtphBiy31pGdkL5w0dTLDH8H8iP5K0eQ
+	 G1Tgylcp5wGYA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A57A7404F2;
-	Sun, 27 Dec 2026 14:01:04 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 094D2A0F
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:01:03 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 17974404C1;
+	Sun, 27 Dec 2026 14:08:02 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9AAEDA0F
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E0161807F7
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:01:02 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 80A9D4009D
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:08:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id N_xiGQKqiFDG for <buildroot@buildroot.org>;
- Sun, 27 Dec 2026 14:01:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 403D0807BF
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Ld4yC16rZ8z7 for <buildroot@buildroot.org>;
+ Sun, 27 Dec 2026 14:07:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 0A5904007B
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::333"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::52e; helo=mail-ed1-x52e.google.com;
- envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
-Received: from mail-ed1-x52e.google.com (mail-ed1-x52e.google.com
- [IPv6:2a00:1450:4864:20::52e])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 403D0807BF
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:01:01 +0000 (UTC)
-Received: by mail-ed1-x52e.google.com with SMTP id
- 4fb4d7f45d1cf-6b47c1a3c74so5475151a12.3
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 06:01:00 -0800 (PST)
+ client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=amarulasolutions.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=f50KuT/c
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 0A5904007B
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 14:07:58 +0000 (UTC)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bce42696e3so42702555e9.0
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 06:07:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1798380477; x=1798985277;
+ darn=buildroot.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=RtVDd3Wn1CN1VppKAEOvhDVqMuntwX1a3WotlHTcHLM=;
+ b=f50KuT/cpERVrId0Ovt7x++PT4SczzJ+2cBU+bcJ1m3mOe6WYzqM3OoqJ4g/C8N/G+
+ cMZ5Uob5cvZTFonlefW1HkGUe5edBKVTJqJf937bU/ytq6HQFe9EKsaUxQ10bGXYV1rk
+ 0hJOi53IBpV4XA100IREuI1KQfbftmXEm57B0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798380059; x=1798984859;
+ d=1e100.net; s=20260707; t=1798380477; x=1798985277;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=zRL2guFOl+TAcxCi5ouXwVeONMUmD8cDPeujpesLFCQ=;
- b=bjTHHxkp063Lbm9HGvkpvuyIZEOde4xqkncrHyykBSnMNlVtMuGlNIZSN4/T2unn6x
- W7HUv0zU0Z/ckDflLP6+K8mNfOhYZ1FTpNJ2NYsfjeeI7gx85sNbJ+m8YleERn5xRRdr
- ZZMMmMKBe0YcGJeRbjtcTr7qsWGgDrMqOHw4EW5Ld9mOf1NNgUB+QWBA52qc+LjMmj+T
- 3MpW3/4ch1VprZYyVqFG0CjmWLunqgPDmQ6OohFR8JuXPuvPJpkHuOunAYMUFPmj9LvX
- CEbrfyRVI/lI+6Jco5xEjcfk5goioYh7lUKcZLrKnB08m6k4t8qbzlLelsXpsdGFVg7i
- VS2A==
-X-Gm-Message-State: AB4q+uHgpBhi1/XcKCbM+rubXzB5QgQmetSmO0PLVFHhr5zrMCAJnKqB
- ApYRZyGxMkyHzFUhZTkro490U1RyBVF3bRnbewBevW8t+Kf2owznJ10pm5pmqQ==
-X-Gm-Gg: AZFdTZfmBAGWCyNop30VsTGY/tJ9PUPLedeD7FvGk5a8L7ggf/gNzpnZJgdopSWdrgn
- 2Cj3SReFg6QFczFnLtXUdxc6no4FLlJWDsL2viV6gH6wRNhnQXVSkRbyKH0iFDJYqBM/pBIDmZn
- WHHRViEsE+rQtdNumkXSK3wVn5LIC9d2DIjzPse2e/uqmv41kTfly7kK4goiZZ7ee/zFmFLdrvS
- XhpTaVuin2e+DVncnPgmh9fxDAHh8EBKDhXSOzU27DBqovBwMkU8Oo8MxnVk4HUyKXZnbY/Gwe0
- UcrmM0GYeCj/IHlyTmb1yrvkAOQJa6dfpm+TrmvRqWxR4N5aIs9XF3T3A/4meclnbcQHOQ7f9PY
- yYx3K1zsBeJr55GnCUvGuz15gy4b2+LLwV0mW//dyGqQoCHIOn6TA8T02/Av5YR40Nsjzoe/KVn
- 749+xkU9CfS3+eOszFwIkqlewCUg94I+f8TngvP/u69ZGgSX9kDqNRHxKEU/323JCf4gT1+oiqR
- IA/dRFDwoeKnSV3cwdBqYyPcka/B4pJmNf1R20FmvOi0QztI+4U5C2kmDpRsEbFKvwcbw7VfpmK
- GWvKHjx8t48YUBJaeizL4Kp8NJPB5WLY9go18wCUlX5ZFM5oxoKjgrfMOpsw1cFiizQWf/46W9H
- QxEzreLSAmo8kdno6vK6LbyTKatCJDw==
-X-Received: by 2002:a05:6402:270c:b0:6d5:2de9:7689 with SMTP id
- 4fb4d7f45d1cf-6d52de97b25mr6619168a12.19.1798380059139; 
- Sun, 27 Dec 2026 06:00:59 -0800 (PST)
-Received: from development2.visionsystems.local (mail.visionsystems.de.
- [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6d3f3ae0924sm4395277a12.8.2026.12.27.06.00.58
+ bh=RtVDd3Wn1CN1VppKAEOvhDVqMuntwX1a3WotlHTcHLM=;
+ b=rgyjEI4Lry4spJ6fcq2GECziSVILRapXz0L7Oz9HL2177EnxTyyCJxxtOupM0bmOFe
+ 0OAVyCRlWJ5MWMaTiPmxz27qTT5xQJsr2N5oRaU/Qgb38j+kiYR1ymrsB82PbW22/QSq
+ NNM0JrrPePXypDcPH6u+Jhxau4+2VE77CepFudaojx4K+9LgVrpW/gOuw2eFdwq/oLaq
+ ibESvgwgKuznzWqDVVUijDqFOrsaZF+Z/QHR7lL3BhO0nSgAIxveDxBy7yZmZDrWtmim
+ sLn1thyuL9ioUvsXvIOhpJVscLFTKNfj/8rt0EXNgAQcdkuRJol26hUiX28QSJhAp9ns
+ F5nQ==
+X-Gm-Message-State: AB4q+uGNpAHQAEEM+ccXrZC26JHomKD8tyCIpRGVRQVAhZiR/PZjL7Jt
+ CLKQF0JXsNQG/3KDJ/o+S0BFdIP+fCG7tySe7x8oJuvYGYLcVF/lglb/hcYYuRuTvDUWNzy36AY
+ ZSxID2A4=
+X-Gm-Gg: AZFdTZdq/oKYAP2uA+xN7lsNtRDL+7CEGnF5pFddKtbJf3/saQ5AggBGDWk1BecFcJr
+ 898uQETI3ctpGbHrbhVQRkOdNPxO3Pf80mCo5rUco92oYHjxZXKHsGvaibRQX7OH0t0D41zsGzw
+ pEKF5Jk3G88ltOt35EbUQkmsAE+Wq2dZRwOInXduEoq8BrBgCnrCL8nMOYJAdoF+HCjmZJ0u/G2
+ qZTTkBCZLAlGaG9Ch7ZOD8zblJWsJX2cX6SpN1gLYbty3PBzfuLyhTp/c8Pd7jMBoyLtxv5vtvI
+ Trcg5KmSbA1hD464S9r/CAHfUcBvthpjkiAcVagQtzMRSeRCY6Oqkd9517sANIW1HSQBAHY3VFg
+ 69QkKedF8ann3AJrc6nh/kEjS+x4sXdlKmmvA9RZMPTt1YFxqyQoJXYQn4kVAfyXy8KgwFxwTkP
+ Bx+zFn9TkHjOcjsfuRgNrr7SqIwwy+uEjvFFySsOm5LzzPHPDUor/e4VFouc/BgyDGXxjbmm7P2
+ t2Jk3AunZP/mmTbA5rOglha3OYvD1P9sPVM8lBWjfHLcwp8rp3Ekqox26i55x92hA/lW7YhrF6x
+ lONhG9DXMsdMCwmoKi1aG+RIXPmtIDGEe5LLudD5gBuq6BHsFprV1qZb/zAaVYzlYOBwEQuT1ce
+ xrPECVj6p5YpgjslgxHinZYaYyzbPkoj76YHhU+JSY8evy6nFlGbWwkbYiHT+6op+wvOwgGX0tt
+ g=
+X-Received: by 2002:a05:600c:8b32:b0:4bc:549a:d69 with SMTP id
+ 5b1f17b1804b1-4bdcf8958efmr253192315e9.8.1798380476613; 
+ Sun, 27 Dec 2026 06:07:56 -0800 (PST)
+Received: from panicking.amarulasolutions.com
+ (mob-31-26-77-233.net.vodafone.it. [31.26.77.233])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb104a20esm539197095e9.11.2026.12.27.06.07.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 06:00:58 -0800 (PST)
+ Sun, 27 Dec 2026 06:07:55 -0800 (PST)
+From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
-Date: Sun, 27 Dec 2026 15:00:58 +0100
-Message-Id: <20261227140058.1143358-1-yegorslists@googlemail.com>
-X-Mailer: git-send-email 2.34.1
+Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
+ giulio.benetti@benettiengineering.com,
+ Michael Trimarchi <michael@amarulasolutions.com>
+Date: Sun, 27 Dec 2026 15:07:26 +0100
+Message-ID: <20261227140751.651369-1-michael@amarulasolutions.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/fastfetch: fix build with GCC 15 and -Og
+Subject: [Buildroot] [PATCH v2 00/24] sstate-cache: add shared state cache
+ support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,81 +149,157 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
-Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
-Cc: Jun Yan <jerrysteve1101@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a patch, submitted to yyjson, for the bundled yyjson copy: GCC
-15 at -Og reports outputs of ptr_next_token() as maybe uninitialized,
-which fastfetch's -Werror=uninitialized turns into an error.
+This series adds an optional Yocto-style shared state cache to Buildroot.
+The idea start for some real problem on CI/CD and for short the build
+time of several machines and allow me in the feauture to trigger x patch
+verification build. The initial design done by me, was improved with LLM
+interaction and the testing iteration was done using LLM. The reason
+behind is that we try to cover a gap that was already known by the
+community and in particular by Yann Morin. Now, I'm no Yann and not
+having so deep understanding as him. This series should be considered
+a PoC and needs a lot of input by the community. Drawio diagram that
+are included in documentation could be considered as starting point but
+need to be adjusted. Now let's describe a bit the architecture:
 
-Fixes:
-https://autobuild.buildroot.org/results/e49db836b162e08f7f25d193f21286137262c1a2
+Basically each package gets a deterministic SHA256 state signature computed
+from its package directory, patches, extra inputs, targeted Buildroot
+configuration, source or local source tree, and recursive dependency signatures.
+Host packages also include a fingerprint of the host build environment.
 
-Fixes: 2c25aaddc4301462a0920efd55f3f83bad202d19 ("package/fastfetch: new package")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+On a cache miss, the package install output is captured into separate
+target, staging, host and images compressed tarballs and published with a
+completion manifest. On a later build with the same signature, the manifest
+and artifacts are verified, restored, recorded deletions are applied and
+embedded paths are relocated when building in another O= directory. The
+configure, build and install steps are then skipped.
+
+The implementation also handles:
+
+- external projects, local-site packages and conservative exclusion of
+  OVERRIDE_SRCDIR packages and their recursive dependents;
+- explicit <pkg>-rebuild, -reconfigure and -reinstall cache bypass;
+- Docker builds with host environment signatures and sstate cache sharing
+  in utils/docker-run;
+- top-level parallel builds with BR2_PER_PACKAGE_DIRECTORIES, including
+  per-package directory preparation and serialized images handling.
+
+The feature is opt-in through BR2_SSTATE_CACHE and leaves existing build
+behavior unchanged when disabled.
+
+The series is organized roughly as follows:
+
+  01-06  core cache, signature, artifact and pkg-generic integration
+  07-12  test harness, documentation, diagrams and relocation fixes
+  13-16  external trees, local packages, overrides and their tests/docs
+  17-19  file-mode normalization and Docker/host environment support
+  20-22  per-package-directory parallel build support and tests
+  23     cache miss logging and sstate-stats report
+  24     Python 3 relocation helper with Bash fallback
+
+Testing is provided by support/scripts/sstate-cache-test.sh, with unit,
+smoke, external and PPD modes covering cold/warm builds, cross-output
+relocation, corrupt and missing cache entries, invalidation cascades,
+concurrent builds, external trees, overrides and image packages.
+
+Known limitations are documented in the manual: extract and patch still run
+on cache hits, OverlayFS capture is optional, override packages bypass the
+cache, and the PPD images phase is serialized.
+
 ---
- ...ext_token-outputs-on-invalid-escapes.patch | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 package/fastfetch/0001-Set-ptr_next_token-outputs-on-invalid-escapes.patch
+Changes in v2:
+- Fix normalized file mode hashing to follow Git's owner-execute-bit
+  convention, with tests for 0700/0750 matching 0755. Reported by Giulio.
+- Detect ELF magic in sstate-relocate.sh with the Bash read builtin to
+  avoid NUL-byte warnings on binary files, and add a regression test.
+  Suggested by Giulio.
+- Optimize the Bash sstate-relocate.sh: combine origin path checks into
+  one grep, skip patchelf for ELF files without origin paths, use the
+  Bash -ef test instead of readlink -f, and avoid redundant stat/chmod
+  calls for writable text files.
+- Add a stdlib-only Python 3 relocation helper with the optimized Bash
+  implementation kept as fallback; run relocation tests through both.
+- New patch 23: explicit cache miss logging and sstate-stats report.
+- New patch 24: Python 3 relocation helper with Bash fallback.
+- Series grew from 22 to 24 patches.
+---
+Michael Trimarchi (24):
+  sstate-cache: add configuration option and cache directories
+  sstate-cache: add deterministic package state signature script
+  sstate-cache: add artifact capture, restore and manifest helper
+  sstate-cache: add artifact relocation helper
+  package/pkg-generic.mk: integrate shared state cache
+  linux, uboot, arm-trusted-firmware: hash extra configuration files
+  support/scripts: add sstate-cache test harness
+  docs/manual: document shared state cache support
+  docs/manual: add sstate-cache architecture diagrams
+  support/scripts: add version bump cascade regression test
+  package/pkg-generic.mk: separate local packages from overrides
+  sstate-relocate: avoid recursive path replacement
+  sstate-cache: hash external trees, package dirs and local sources
+  sstate-cache: support external projects, local packages and overrides
+  docs/manual: document external projects, local sources and overrides
+  support/scripts: add external tree and override smoke tests
+  sstate-cache: normalize package file modes in signatures
+  sstate-cache: support Docker builds with host environment signatures
+  docs/manual: document host environment fingerprints and Docker builds
+  sstate-cache: support parallel builds with per-package directories
+  docs/manual: document parallel builds with per-package directories
+  support/scripts: add PPD external tree and override tests
+  sstate-cache: log cache misses and add statistics report
+  sstate-relocate: add Python relocation helper
 
-diff --git a/package/fastfetch/0001-Set-ptr_next_token-outputs-on-invalid-escapes.patch b/package/fastfetch/0001-Set-ptr_next_token-outputs-on-invalid-escapes.patch
-new file mode 100644
-index 0000000000..4959623eb6
---- /dev/null
-+++ b/package/fastfetch/0001-Set-ptr_next_token-outputs-on-invalid-escapes.patch
-@@ -0,0 +1,39 @@
-+From 7c4f5cb8c68dd16fdfed88be4501a835e2591ba1 Mon Sep 17 00:00:00 2001
-+From: Yegor Yefremov <yegorslists@googlemail.com>
-+Date: Sun, 27 Dec 2026 14:08:08 +0100
-+Subject: [PATCH] Set ptr_next_token() outputs on invalid escapes
-+
-+On an invalid escape sequence, ptr_next_token() returned NULL without
-+setting *len and *esc. Callers return early in that case, but GCC 15 at
-+-Og can't see this and reports them as maybe uninitialized:
-+
-+  yyjson.h:297:55: error: 'len' may be used uninitialized [-Werror=maybe-uninitialized]
-+
-+This breaks the build of projects that use -Werror=uninitialized, such
-+as fastfetch, which bundles yyjson. Set both outputs to 0 on the error
-+path too.
-+
-+[Yegor: applied to the yyjson copy bundled in fastfetch]
-+Upstream: https://github.com/ibireme/yyjson/pull/359
-+Assisted-by: Claude:claude-opus-5-5
-+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
-+---
-+ src/3rdparty/yyjson/yyjson.c | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/src/3rdparty/yyjson/yyjson.c b/src/3rdparty/yyjson/yyjson.c
-+index a9bc5f8..5302d76 100644
-+--- a/src/3rdparty/yyjson/yyjson.c
-++++ b/src/3rdparty/yyjson/yyjson.c
-+@@ -10590,6 +10590,8 @@ static_inline const char *ptr_next_token(const char **ptr, const char *end,
-+             if (*cur++ == '~') {
-+                 if (cur == end || (*cur != '0' && *cur != '1')) {
-+                     *ptr = cur - 1;
-++                    *len = 0;
-++                    *esc = 0;
-+                     return NULL;
-+                 }
-+                 esc_num++;
-+-- 
-+2.34.1
-+
+ Config.in                                     |   39 +
+ Makefile                                      |   42 +
+ .../arm-trusted-firmware.mk                   |    2 +
+ boot/uboot/uboot.mk                           |    2 +
+ configs/sstate-cache-test_defconfig           |   18 +
+ docs/diagrams/sstate-cache-cache-hit.drawio   |  104 +
+ docs/diagrams/sstate-cache-cache-miss.drawio  |  149 ++
+ docs/diagrams/sstate-cache-signatures.drawio  |  135 ++
+ docs/manual/advanced.adoc                     |    2 +
+ docs/manual/sstate-cache-support.adoc         |  387 ++++
+ .../website/images/sstate-cache-cache-hit.svg |    3 +
+ .../images/sstate-cache-cache-miss.svg        |    3 +
+ .../images/sstate-cache-signatures.svg        |    3 +
+ linux/linux.mk                                |   10 +
+ package/pkg-generic.mk                        |  857 ++++++--
+ support/scripts/capture-overlay.sh            |  470 +++++
+ support/scripts/compute-hash.sh               |  470 +++++
+ support/scripts/sstate-cache-test.sh          | 1721 +++++++++++++++++
+ support/scripts/sstate-host-env.sh            |   56 +
+ support/scripts/sstate-relocate.py            |  413 ++++
+ support/scripts/sstate-relocate.sh            |  340 ++++
+ support/scripts/sstate-stats.sh               |  118 ++
+ utils/docker-run                              |   54 +
+ 23 files changed, 5243 insertions(+), 155 deletions(-)
+ create mode 100644 configs/sstate-cache-test_defconfig
+ create mode 100644 docs/diagrams/sstate-cache-cache-hit.drawio
+ create mode 100644 docs/diagrams/sstate-cache-cache-miss.drawio
+ create mode 100644 docs/diagrams/sstate-cache-signatures.drawio
+ create mode 100644 docs/manual/sstate-cache-support.adoc
+ create mode 100644 docs/website/images/sstate-cache-cache-hit.svg
+ create mode 100644 docs/website/images/sstate-cache-cache-miss.svg
+ create mode 100644 docs/website/images/sstate-cache-signatures.svg
+ create mode 100755 support/scripts/capture-overlay.sh
+ create mode 100755 support/scripts/compute-hash.sh
+ create mode 100755 support/scripts/sstate-cache-test.sh
+ create mode 100755 support/scripts/sstate-host-env.sh
+ create mode 100755 support/scripts/sstate-relocate.py
+ create mode 100755 support/scripts/sstate-relocate.sh
+ create mode 100755 support/scripts/sstate-stats.sh
+
 -- 
-2.34.1
+2.53.0
 
 _______________________________________________
 buildroot mailing list
