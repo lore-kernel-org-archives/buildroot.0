@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA78F606A31F
-	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 03:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D86606A31F
+	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 05:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=OH4msmBJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pH2sZnfh
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RD3F+Nui;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXdz601m
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 896CE60611;
-	Mon, 28 Dec 2026 03:12:56 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 046A88070F;
+	Mon, 28 Dec 2026 05:26:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xOZJRIKM5yiR; Mon, 28 Dec 2026 03:12:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7920D605E4
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798427575;
-	b=I6WnSZDa70rLNHpevRG/LzN3N5XEktpSfdd7gACOYx/OzYOXbemzTPyLqgmbMMmfRQL3
-	 gqYs/vTa1VKtW82bMioD1lmgJ5lMIjRA13rQ+Synz1DArdcpjKZSh6Gol6hmGZ40BFZSN
-	 t3RilFYIMZ/uL+JpD08rjy4++Sc3oIb6/y9h3blCTpsGtg6Lzr4TGJ7O0QYtfApJVCigx
-	 WFBLhdpTKVc7dkVK10KcqUm+ODOiZmbammHbinf3OW91yedUehP138tB9aT1bGKtY41kZ
-	 Jn3fEhbNHwuRZ8FcD8ySw4Ku4josHS6K2hEHxNuim4lHXrghgbsBJIpt3/va26w9fVA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id C0vAvAofu8qy; Mon, 28 Dec 2026 05:26:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1947D80868
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798435566;
+	b=Ty3/9yqSw1n3jsn099xfE3lfeIiTXar4bdkJ0/VZeWrkXJAzWOYJAE0VdjLihwiXifH2
+	 x2g3fp7a88WUduqSR+fls/BT/PCmaHyWdUB3Hhto6piPMmZ1Q+ii8+wFGr1TIy4+icfR+
+	 lUL8dqHThVeAxAZj23BuJTIY5znmr08tqolcwqh5AB0mpXZveyMS+yweNZN6BsHdYW4MR
+	 XFNu7YJA5H6LfR5n1qJGeNSi9xgdq/ZRd5tNbQBh+EKFQUfRw8jBJ5xSiBSqwLhlXgY51
+	 rdgWoyVvSZUGiSOAaV/bVsSo9DPqB61JnvsmkE5LAasTBbO9HT49EoZVcBCpu3/bDpg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798427575;
+	c=relaxed/relaxed; t=1798435566;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,112 +32,112 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=7ZuhsicqiI9iQGKxC33vLIT+7Xt4N4Np4nqgoUfSxuw=;
-	b=LGUD6Q+CYSiwACe3FtI4GgWc3e9S+jqz+iVnQ8YOEjjY//fKJUtwpD33GTCYOdEZVND8
-	 1EkD1sts4Y/Rg44IRyZREmrfvvF7/k8A5cGl4woougx8GbTerJUnYRQ5oESBFxmLC1dZ4
-	 qW40k4nlW2dYhu4vkv4/grnWu5j3TCe5CXdfpv6Wqkz5E6opL168audIma9M/hgscVmEW
-	 N+qef2EdvziWsyzlnosmGIYYOS2PAxD8PRJCQ4xaUJvz/EyHXCTflMctgGzNMbt83N4VP
-	 PtSQFVBlDw3o6rAFsF/aRbWmmcHcU/T0EPkqKsnvRwY1v/1oGnYkdpMNU2ViBgOONvQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=Pmwt/Sviv8QT1XkZtXAnDIwg/ecFjeofJbRSQZ9pM4o=;
+	b=oNzJkrMWrvuWLqLfkY1L/P3ilGn9YpX2DuQAOqNYWic8pz9ygUTVk5VUWscm0Skn0Tam
+	 vWhPoxennnyXwqbVa5LanJ4+10OPJHnvUl8fA8Rq6aqRr8g1BfcJjb/qtz7X248VeiaHc
+	 iJvDyB2UaVxoyXiMTCu9vUHLf+8KqLg6ZrrnN4db6m2aBhyU1p6aCxqwuQEIiVF1bz+pu
+	 OS4jO5MAVaisQOeCpBT4R+opADSjB1VpcEirTxfF6Lvj7F/5F9nmUlAAfmLUh56kNwflI
+	 o/u6X9qJ+10ZhnSeNkBW4dQSVxKUkLstXNfIaePESI5mDO4MnOiqq1U5aolJsAhmjjg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798427575;
-	bh=7ZuhsicqiI9iQGKxC33vLIT+7Xt4N4Np4nqgoUfSxuw=;
+	s=default; t=1798435566;
+	bh=Pmwt/Sviv8QT1XkZtXAnDIwg/ecFjeofJbRSQZ9pM4o=;
 	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=OH4msmBJjdegAfBmYkV0Glp3UEe9p8rWVJCGsWObtf5ow+QRZEwR0dkvy/uaCTU2y
-	 FZxlBrJeV/I+7B6GJ+0XnL4p5X72S6iyq4z3hz+9cY9XhgMdhKiwMiF/2hIoQo0TPp
-	 WUTQW8hpjIQqvhU8Yi6Nd5zlm14smkbmWaZI+roFYySBqZjpFS4csWIrpGagUm+eew
-	 hnVBgrB9KJlnKL7SzLRlB5GpKhxbXW2fg3NIVnoB8rTlpRbnrJrArNXWhfxzlqKJ3c
-	 SGmXXvdZb9b0PnOLgdlwyhq3IH5PpM5rFQszitObW0He/Jz30Z8Nmo+ZuwoSdcohRl
-	 Dq0TQF65UnQmw==
+	b=RD3F+NuivXwimV8iNTt/zjtM1rXhFge+2++kC8/d82+yBqbRt6u/KDkBO5fRzIXU/
+	 r5js4g3BrgOLmz/2qQVSuqiGNnIqj0LrFpXU8cxcHhctwHbWmLI19AAZ0es5/9g7La
+	 j1NhFCRCEKy1x9J2vUZ3L9skcxuvGmxMKSh/W2uPv6as2UTW3ggQ5EmVCGydMaGCL6
+	 tkshoE9ASyzIz9gH6iVIBMeFLGZjtBSWG9ZeHsAN6WgonluRRNYkipKhUPT7R5owJb
+	 eGwKGdX/FLAdd/FrtIELOnMKlftX1mtVkBT73OiDEOxB2OtshDVMvoiGdws2peYrrZ
+	 fDk2jm/TdMVmg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7920D605E4;
-	Mon, 28 Dec 2026 03:12:55 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id A675A7AA
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 03:12:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1947D80868;
+	Mon, 28 Dec 2026 05:26:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4E78B43
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 05:26:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 87AAC4054F
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 03:12:54 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 3485A60613
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 05:26:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mJko0vgqKxMJ for <buildroot@buildroot.org>;
- Mon, 28 Dec 2026 03:12:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9D561404EF
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::436"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8I5jbpvZ_PWQ for <buildroot@buildroot.org>;
+ Mon, 28 Dec 2026 05:26:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 67ECA605EE
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::62e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::436; helo=mail-pf1-x436.google.com;
+ client-ip=2607:f8b0:4864:20::62e; helo=mail-pl1-x62e.google.com;
  envelope-from=jerrysteve1101@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=pH2sZnfh
-Received: from mail-pf1-x436.google.com (mail-pf1-x436.google.com
- [IPv6:2607:f8b0:4864:20::436])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 9D561404EF
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 03:12:53 +0000 (UTC)
-Received: by mail-pf1-x436.google.com with SMTP id
- d2e1a72fcca58-8e0bcaeed37so4976814b3a.0
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 19:12:53 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=LXdz601m
+Received: from mail-pl1-x62e.google.com (mail-pl1-x62e.google.com
+ [IPv6:2607:f8b0:4864:20::62e])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 67ECA605EE
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 05:26:03 +0000 (UTC)
+Received: by mail-pl1-x62e.google.com with SMTP id
+ d9443c01a7336-2f738ca2b60so25704105ad.2
+ for <buildroot@buildroot.org>; Sun, 27 Dec 2026 21:26:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798427572; x=1799032372; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798435563; x=1799040363; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=D3SPUbeSYO9s2cj6p3bUZizx9Kqxzi1mFfqyqINz0Ws=;
- b=pH2sZnfhjAFRX4kXU8JzmXU/9zsaAs6d/qeTxhYjdO/p1PUbuVFCLIUrn6NTvPd6Rs
- 2NdMlpLz96DrXO8l1PRpx8crEBme+BKdhVSsMVmwzJFsp32gxfwBdVjD18abBOsAjAHg
- JC3PUXd588BegjrcttD40cJh7jyWrQ2ldtP8465WSDLdXSP3pVjNpzUtMlFNtidiPOF7
- fLalWMB/hOsp7MmpyNYC6Wu4xCmyf8JjAIz4avCYiZQEyrILB2czAyqrUXxxJ0aTkgI5
- Cxh3TX/wurWJP2+U/Sk8H00HVuI3GGAXeE83R+lKcM4kr7I8jbAEJ9FZPl7KJwk8cHH6
- /YWA==
+ bh=KBqr9Ya+c7Nl6wTYXWRAwhF8PGFeTa0bcbu1ITq3qwE=;
+ b=LXdz601mUpAGQpyN3whvX4/LXFsXn072vj97MG8H/+JAq3n7U8iHh/o97wxj05g63n
+ m7yj7SEEMsxpFwhteICadUx3q0MI9Ow6ehJSQmJycFjKc6xDeIoaEx1v2gYCLCM0MK7J
+ Nrh7YRPOox0gzBpL4JWU53pz/IFD9hUYHWNAaUzjdWDQYWc3Lya47kSt5DQN5HrP5mJ/
+ 8sBkxfkvXqwPgP6LzbnUUVJuBoqj3VgvpX3RT8zBVNuCh4hsPG5wfKjng2qwxbadSkVa
+ 0sMByQvz1A9+MQpvDuEsY1uuJKDEsSaAMzlUEoVZ2aWNVfyHizFsXnIosua8RXtZ76CN
+ kR2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798427572; x=1799032372;
+ d=1e100.net; s=20260707; t=1798435563; x=1799040363;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=D3SPUbeSYO9s2cj6p3bUZizx9Kqxzi1mFfqyqINz0Ws=;
- b=lvjuDoqSE+4I8tstkcV3W9WDkjyPgCZ3mJD5R6ZlGGyj1KOZDed0tyrCqW4rFA4+LU
- LfeyumqbDE7s8VJE8IkBqo6npK53IvZuxyROaM8qUbEXwEeKynWDw2V2o6SKdnpOr3Y9
- 4xey0sYIZhgrd8OniL4jBRMtP/bZk4xtRRyh5yLzJDIPBPTDraADnkB9lddhFOCYEPUe
- 2ZZdD6u/zuWHuc255VJfAzajRNF6xTKagbVk8p5wFqlQJtrMUi/cwI/Z1uoBQ+RIRZ4J
- hLfb4PWzaLDHDPJpmoZ+EOKt2CRcpD4ZQK5Ffxyls4lemPT526LsCUaT3XmQ9jGh/sDm
- mIAw==
-X-Gm-Message-State: AB4q+uEPB46OdB7HV403QfeE7j19t+jD5Dsj2YQ5+qb+kst9Lha8cxks
- nsbKGcLliGSskh5krv7IqdP7zWFyUJap44Du906Gj5/6P8ZqAl8iFS74GIgY7QKBJHkHtQ==
-X-Gm-Gg: AZFdTZdaRf9omLfcNgzqSfctRNm6pMsfFiiymjjCNo6hs1Ah2XsgOpjYl2BIcSkSlSy
- rkc+KaZ+L9XnISB/wu3B2fvYd9ymyKYrkCRllf0Xs19VgHTXEaVetnAt6V7af4bEXXCRkJtOsRa
- lF2oxyAo2t9BvhqwJJLHMjLq85fmpHUx5JyowWp5w4xu7ePRsYROFsjmG2e89qKClktdvD6hqfX
- Ij5r5O3Bv+npo7iJQVatdIc8LIURdSvFfCvjg7Qg5m7b2ivEclaIn4NjnUJ8+EQoZszL3LjUyRB
- qndqPANBsjmmh0889g6SFMTDL+JEKBNzwrFiwTqNYoKbT/zlQFvcJ+jvIO9LobfTlA80ld2979O
- O49e/MQwD1u/EYFGJWQj8NRHn98z6F8zMBbNh/+SyR5AsLzsVDPVNh52xsYRqdizewW/ULh7I0L
- se+EAVSY0+H3igryBTe5QjkZJ4XaEJlVFQOuqDDrSKNgVwQae/Zw4pDmeeH60uSC6q0KUV6w4v+
- CkN5MnP7pFrwdhGMjikkbkTpX4lgBKJhjx0PAQqWJTsHgOkMJL4NwMVtw8d9sf725pnT8czHoQl
- xuGyA9krpWNTCly3bzu/LVc3CHP+lWveaf43OVwpqGQw3XGtx6VrjBHl+Lw9Lu3F2zxrJ+lbm75
- S7nL1mZYcSBzWTWF0+ZQnN4l9LwA2WszhJH6lUKPwXG+D62VTJtehmRv/7RrJnEsldS0qXwfH4o
- vm
-X-Received: by 2002:a05:6a00:c50f:b0:8e0:467b:9b2b with SMTP id
- d2e1a72fcca58-8f274dd61e2mr9997703b3a.31.1798427572189; 
- Sun, 27 Dec 2026 19:12:52 -0800 (PST)
+ bh=KBqr9Ya+c7Nl6wTYXWRAwhF8PGFeTa0bcbu1ITq3qwE=;
+ b=lCMB6PeByKSSIprgwwRUrqa6LBJLf6jDlAq2XiKU8JO03xtNp8y/O6o6K+Rn/N3WZ2
+ c/Tk9R5m6bXe8SCYrnH5QkLcm9mEFgXHSM1VHi0wRqet6ELa/DqHzCOci5Jw013J1caG
+ 3pTCSH61NGE9zk34n7QYI4otffxbTkgzKmeNKr+QnHPGE+kG5lDPvZajcXJ+Kw08dz22
+ vKfbApiUeDlQ1gxaxp5x995Jzlrr9E3DxYugN6h9rwo0+MQ0KNVQMgk7tpFah2VUgG52
+ hsqi4thWgJhGdNjG1QcKku5JEQbBbYZLY/ipV183J9mJswSUk5ynptAkLZNubpnYSwbW
+ Fqyw==
+X-Gm-Message-State: AB4q+uGoEWqKdp/zOFG8US5gFn64kHyZjE7NlxSohTBTsxnO7XKzPnYq
+ p/7GW7ZJLC4yVJN72e9bWy8BlDNthgQDw2KkGhJfp9E2PFhQbMUDYPPQ5aY79rdCb/+puA==
+X-Gm-Gg: AZFdTZfDaL3haG36lA7JEcWR/plXFLi1Tykugw59ISUMlGXCr+fDXDjG564YMu/38V+
+ Vmcvh0apuAsdELHAow2iE7syJcQERdXQPfmRXDQkgI8Av8pQMTXFs7Nrc3LlWp8XqGyFnPM4xM1
+ x8RaqlzS5VPBPF8nGRCWkwiPriDYbh2uKVnL2yga2uGNKB5Su5wM79aolQq01uARm6GY77/GLr3
+ 1PaMWk7Od1TIcv+lj8Yj+9Cwg7MgjnmpTaPzDzSsno8mAYBv6JpazPTlfSOM8VdCz3hdsJUB9DC
+ 7x3XIiNIYIFmsM6SbPiC15cIhYPxZZyHaRiBfUkjwq3uBxAs3ntcTFe8pP0c7alqEdrjNeUhjGJ
+ RSZG/AwhFS5+oAEks/rI8twjvNQlkNU3fxO92N6gWPuoKwefPrF5BWoMynuD79Y+U4Lc+H49HDP
+ pv1q5vksY1GnET2P/8bb00hGHWzLCgtbTNlRa+YixwTDuo3z6blhbhlSwuwNHQh8c3xsrXY6ZR2
+ EPdWfT9jGDz7tEPAa1nEcW+amBI3nBktTCrw07RpI1+cuXw8QmwGc6kV7YEpULPfT1UULyqHsrs
+ nZXTSX57wVFtl27Wy8Op1CCPhYhKW4cC0XqpLTQQ16zxL0tmB9mRdu0IFYRB4rQXci+ZmFwFKXW
+ dIolw+T5gaQUhKJUlSYXSM5bCe8o8HVRcxL/nKCow7nlLpQToRsuc/uqOkn85cBdZOLZZ1MhukH
+ VT48h8dlG9IYuHSYCNplVUBQ==
+X-Received: by 2002:a17:903:2f8d:b0:2f7:41d6:23ad with SMTP id
+ d9443c01a7336-2f7723e056cmr142423685ad.65.1798435563135; 
+ Sun, 27 Dec 2026 21:26:03 -0800 (PST)
 Received: from arch.localdomain
  (ec2-18-166-215-70.ap-east-1.compute.amazonaws.com. [18.166.215.70])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24628adf7sm19342410b3a.42.2026.12.27.19.12.50
+ d9443c01a7336-2f722b71a38sm159734575ad.48.2026.12.27.21.26.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 27 Dec 2026 19:12:51 -0800 (PST)
+ Sun, 27 Dec 2026 21:26:02 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: buildroot@buildroot.org
 Cc: Jun Yan <jerrysteve1101@gmail.com>
-Date: Mon, 28 Dec 2026 11:12:40 +0800
-Message-ID: <20261228031244.1325583-1-jerrysteve1101@gmail.com>
+Date: Mon, 28 Dec 2026 13:25:54 +0800
+Message-ID: <20261228052557.1336035-1-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/alsa-ucm-conf: new package
+Subject: [Buildroot] [PATCH] package/fastfetch: needs dynamic library support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -154,103 +154,50 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the ALSA Use Case Manager configuration files for alsa-lib. The
-upstream ucm and ucm2 trees are installed to /usr/share/alsa.
+fastfetch defaults to BINARY_LINK_TYPE=dlopen, which includes
+<dlfcn.h>. With BR2_STATIC_LIBS=y (e.g. a static uClibc toolchain),
+that header is not available and the build fails:
 
-These configuration files are parsed by alsa-lib's UCM implementation
-and provide the use-case descriptions used by alsaucm (from
-alsa-utils), PulseAudio, PipeWire and WirePlumber to configure mixer
-controls, audio routing and PCM devices.
+  src/common/library.h:13:18: fatal error: dlfcn.h: No such file or directory
 
+Add a dependency on !BR2_STATIC_LIBS and update the comment.
+
+Fixes: https://autobuild.buildroot.org/results/90cc8c3939e5bd3b1af5f831b49a4bdfb1f9bc29
+
+Fixes: 2c25aaddc430 ("package/fastfetch: new package")
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- DEVELOPERS                               |  1 +
- package/Config.in                        |  1 +
- package/alsa-ucm-conf/Config.in          |  9 +++++++++
- package/alsa-ucm-conf/alsa-ucm-conf.hash |  3 +++
- package/alsa-ucm-conf/alsa-ucm-conf.mk   | 18 ++++++++++++++++++
- 5 files changed, 32 insertions(+)
- create mode 100644 package/alsa-ucm-conf/Config.in
- create mode 100644 package/alsa-ucm-conf/alsa-ucm-conf.hash
- create mode 100644 package/alsa-ucm-conf/alsa-ucm-conf.mk
+ package/fastfetch/Config.in | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/DEVELOPERS b/DEVELOPERS
-index 790a428b04..71e9c47bba 100644
---- a/DEVELOPERS
-+++ b/DEVELOPERS
-@@ -2180,6 +2180,7 @@ F:	package/dieharder/
- F:	package/easy-rsa/
+diff --git a/package/fastfetch/Config.in b/package/fastfetch/Config.in
+index 861c530435..76ebb79dae 100644
+--- a/package/fastfetch/Config.in
++++ b/package/fastfetch/Config.in
+@@ -3,6 +3,7 @@ config BR2_PACKAGE_FASTFETCH
+ 	depends on BR2_USE_MMU
+ 	depends on BR2_TOOLCHAIN_HAS_THREADS
+ 	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_13
++	depends on !BR2_STATIC_LIBS # dlopen()
+ 	help
+ 	  Fastfetch is a neofetch-like tool for displaying system
+ 	  information (OS, kernel, CPU, memory, etc...). It is
+@@ -10,7 +11,8 @@ config BR2_PACKAGE_FASTFETCH
  
- N:	Jun Yan <jerrysteve1101@gmail.com>
-+F:	package/alsa-ucm-conf/
- F:	package/fastfetch/
+ 	  https://github.com/fastfetch-cli/fastfetch
  
- N:	Justin Maggard <jmaggard@netgear.com>
-diff --git a/package/Config.in b/package/Config.in
-index 483233fed9..ba80002708 100644
---- a/package/Config.in
-+++ b/package/Config.in
-@@ -1584,6 +1584,7 @@ menu "Libraries"
- menu "Audio/Sound"
- 	source "package/alsa-lib/Config.in"
- 	source "package/alsa-plugins/Config.in"
-+	source "package/alsa-ucm-conf/Config.in"
- 	source "package/aubio/Config.in"
- 	source "package/bcg729/Config.in"
- 	source "package/caps/Config.in"
-diff --git a/package/alsa-ucm-conf/Config.in b/package/alsa-ucm-conf/Config.in
-new file mode 100644
-index 0000000000..82b0aa7e05
---- /dev/null
-+++ b/package/alsa-ucm-conf/Config.in
-@@ -0,0 +1,9 @@
-+config BR2_PACKAGE_ALSA_UCM_CONF
-+	bool "alsa-ucm-conf"
-+	depends on BR2_USE_MMU # alsa-lib UCM
-+	depends on BR2_PACKAGE_ALSA_LIB
-+	select BR2_PACKAGE_ALSA_LIB_UCM
-+	help
-+	  ALSA Use Case Manager configuration files.
-+
-+	  https://github.com/alsa-project/alsa-ucm-conf
-diff --git a/package/alsa-ucm-conf/alsa-ucm-conf.hash b/package/alsa-ucm-conf/alsa-ucm-conf.hash
-new file mode 100644
-index 0000000000..4513ea582a
---- /dev/null
-+++ b/package/alsa-ucm-conf/alsa-ucm-conf.hash
-@@ -0,0 +1,3 @@
-+# Locally calculated
-+sha256  cf3d1c07e089a83c4ece2c20f05dd6a8aab7fcd108768c38811386880575492b  alsa-ucm-conf-1.2.16.1.tar.bz2
-+sha256  ebffd84f252e01bbd9887645b7dace140fd28f7d87f5e6e73fd6f539c7dd4733  LICENSE
-diff --git a/package/alsa-ucm-conf/alsa-ucm-conf.mk b/package/alsa-ucm-conf/alsa-ucm-conf.mk
-new file mode 100644
-index 0000000000..1f0c694069
---- /dev/null
-+++ b/package/alsa-ucm-conf/alsa-ucm-conf.mk
-@@ -0,0 +1,18 @@
-+################################################################################
-+#
-+# alsa-ucm-conf
-+#
-+################################################################################
-+
-+ALSA_UCM_CONF_VERSION = 1.2.16.1
-+ALSA_UCM_CONF_SOURCE = alsa-ucm-conf-$(ALSA_UCM_CONF_VERSION).tar.bz2
-+ALSA_UCM_CONF_SITE = https://www.alsa-project.org/files/pub/lib
-+ALSA_UCM_CONF_LICENSE = BSD-3-Clause
-+ALSA_UCM_CONF_LICENSE_FILES = LICENSE
-+
-+define ALSA_UCM_CONF_INSTALL_TARGET_CMDS
-+	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/share/alsa
-+	cp -dpfr $(@D)/ucm $(@D)/ucm2 $(TARGET_DIR)/usr/share/alsa/
-+endef
-+
-+$(eval $(generic-package))
+-comment "fastfetch needs a toolchain w/ threads, gcc >= 13"
++comment "fastfetch needs a toolchain w/ threads, gcc >= 13, dynamic library"
+ 	depends on BR2_USE_MMU
+ 	depends on !BR2_TOOLCHAIN_HAS_THREADS || \
+-		!BR2_TOOLCHAIN_GCC_AT_LEAST_13
++		!BR2_TOOLCHAIN_GCC_AT_LEAST_13 || \
++		BR2_STATIC_LIBS
 -- 
 2.56.1
 
