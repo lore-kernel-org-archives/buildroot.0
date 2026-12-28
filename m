@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC45606A31F
-	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 16:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBA1606A335
+	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 16:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=kVqBX2z7
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=O9Qi4ODm
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3E01D405BB;
-	Mon, 28 Dec 2026 16:21:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 060E980A8C;
+	Mon, 28 Dec 2026 16:23:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NGpucOrmVqAe; Mon, 28 Dec 2026 16:21:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 663AA405C8
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798474913;
-	b=l6sNNgLVKabSnXkgHDStd3YYc5I7MpvoQ/2vRY/n5qhHJ1gkpLrcibhxdU8y/keLoTgG
-	 d5X2I7FQ3F3x6rfVui3ZxjsXpDSaOIkOuKvDHtv+lCW8YbmLwfXq5iPTdSg0/UQ6VKMRG
-	 2umJ4J1AdgnWjR738xmn45GGXeV0hNmFtbC1hfbSbu5VztJA9m7XVhy4KCf8CNF81idWI
-	 BClLWaPBbb9xqkshlfpH5x0+gIz8sl/4t9IzBZ39zfNVnC1YXUSXXiPf3CKbFVrQk4dBE
-	 vUh3sxEN4WhUJWyaW1llP6FP1FZaJsYfir7HqRM4Wj5tXbeuZBFUYaTHUjlZrg5u/gA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id z1WU9Q5JVoSf; Mon, 28 Dec 2026 16:23:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3EBF380A82
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798475021;
+	b=H7ZFD8ayImGkPbc3Gmmj/kKzttwbwA0wfq4MaAyVj4a6+7h5jPzN4d+asaK1EAXd/v5F
+	 87C5Bsad6rg8kbEqiEN006t2gkGwRbn9bMI7YEt/xvQEPDNbtVn3IzrkyBFOnuLqF/mKj
+	 S6xGx1tLFGqKGmfmZiwW/0JtdfETDsdpEzbxMk9bcqhsTH7hfam3+C4hid0IuYqynWNGi
+	 /xemvpvWGEMK7asPUJo23yc/vd2yflTRQzysZHxRI5arojKelZpGhGXHdwkB4lpwMSafw
+	 LEzZWXG8KoRJyKZbhQNyoA1WIzXhn/KsZ2bUwGZSbMOYx1OVm8phAVIBdZUcZD6a8dQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798474913;
+	c=relaxed/relaxed; t=1798475021;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,67 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=reoIADH6qhyTTbKp9rx1wJABeMZG/lJBl/N1ripDYzw=;
-	b=VNzj8X4JDcwd7CKVBn5C2MzDsK5Ch/QFgU5tKx+d1R+by6XaPbWWf1NTNs0gP9BHd/0V
-	 zpXDE9ulMP3N0TLDyxmCwPfazOZAlKGV8bh9O+crE4m37rc7NQwakPt9t+0uQs+FKteG+
-	 Fv4Bach5szu8n5Aw4ngYgPPgOCD+27zSYYxIoPUFLDh6El+jYluSvJiNRNu5iLsV4HnNR
-	 h2vU1GNboPwbpVN5PuoLkHDVR3BW53F43dIy9tCpoGrpYtSGECBShBLrjeBmNmpkZR10d
-	 u8nYRHBvC3KgZNrXuskU62Ghzm4Z2O7t6c+lY7fKTQJA9ILIsooSfulIcxLdP2p+HgA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=CooNRjhoa3vMCsUcJF5nMuXjCQoxhfycJ3tYGPP/0p8=;
+	b=iW/P0l+F8IylYeCM/aP/mhnBUgPUwaFz0xXWe8rOrCJrW5nULksk3pcnfiEzAxwNhjRX
+	 NcO4MXYbsgnYwWvH+b7QZPQmkuBqMQN4CVwtfKny2ishGYh6OvkK4vWkjOGwNbi692g6G
+	 kbNMxnj0s08LxdrOqrZYJkMgEUHDrUkym5+tON4xAw1+rUDMaL5r6eJDg/a0miKlHfNbz
+	 bE/9WHEJr11VHtYCjmSdTjJPu/W4oEUJMrT630io/Gdfz/yESIDGZ1Rj9vfl8CV1mT4Dh
+	 LSfldw705xZmmrnp+8dvz/IuzB+U9G/ydFpt4PkzAhAdI2Y9QYTeWv6UCsWZMkYOQDA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798474913;
-	bh=reoIADH6qhyTTbKp9rx1wJABeMZG/lJBl/N1ripDYzw=;
+	s=default; t=1798475021;
+	bh=CooNRjhoa3vMCsUcJF5nMuXjCQoxhfycJ3tYGPP/0p8=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=kVqBX2z7De0NoWyQ9byseqsFTr3B3/W8WHi7jV0I+hMOtkZTJW64uDM9u87EqWoCT
-	 EYMi1soTQ7GMTvPJ4bSBsKM8yFqTndEvu0oWr5p7Hzf9ryCEtI9DiHn4EuwpcdSjgw
-	 3LmCmECrzScEKF6VJmJ2miqLjfa0MxhcXp51BasWka5GhK5XY48AtIAutsLlLHKLtN
-	 Hq5tBySDKN9HEEhRA2DM9cCuUJvOEDaWsLKmlchdue8GS9M7zWd/mO/dkJEQYgWg5E
-	 nNkwEBWObzXirARinomFmNxuje33FKdDTjpH89YxISbOi3EnDL26ewZ4mOdySL/qWj
-	 dk3NOP+0k4GIw==
+	b=O9Qi4ODmrO5yTT5vwEw4Z/J8Ke3omx62lQPmVoCYjzpcSXAdgZ4PD0QF2ogncnlLQ
+	 BMSC4/3EYqJE4+xlvS/TSfPcDPUh/u7a3/+U9RPov7V7DutexQJuLL1kt059FjW1K2
+	 GFCr52WC/0m0Gl74ntimIbz2Bq6ODNk9crFsALSHZVnVo13oVmBM/rFSHposbiv3gD
+	 yA6naiBPT4HcWKb6HnWRWY0Ksk40685i6D7YKkyKNvTrkam9ldn2qAFS0HczZ9Hv4V
+	 x23/NJ2I9jlMRQWl+K9TB2L1Xhn73o+Ulnpes+h7OnnvEB6Lx+JvaUZITosXDqTMPp
+	 dVLA6aMKrBWFg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 663AA405C8;
-	Mon, 28 Dec 2026 16:21:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3EBF380A82;
+	Mon, 28 Dec 2026 16:23:41 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 9A0FE2FE
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 16:21:51 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id E8CEA2FE
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 16:23:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 808C080A80
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 16:21:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id CE96980A82
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 16:23:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CUsd6XlhknwT for <buildroot@buildroot.org>;
- Mon, 28 Dec 2026 16:21:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org B2CE380A5A
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+ id lm0FidMpvMPq for <buildroot@buildroot.org>;
+ Mon, 28 Dec 2026 16:23:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ED52880A80
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp1.osuosl.org (Postfix) with ESMTPS id B2CE380A5A
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 16:21:50 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id ED52880A80
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 16:23:38 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id D9E1D1A1C7A;
- Mon, 28 Dec 2026 16:21:48 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id B7F3BC12D65;
+ Mon, 28 Dec 2026 16:23:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id AD2BC60776;
- Mon, 28 Dec 2026 16:21:48 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id E2E6260776;
+ Mon, 28 Dec 2026 16:23:35 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id BB35111550051; Mon, 28 Dec 2026 17:21:47 +0100 (CET)
-Date: Mon, 28 Dec 2026 17:21:47 +0100
+ with ESMTPSA id D5D2D11550051; Mon, 28 Dec 2026 17:23:34 +0100 (CET)
+Date: Mon, 28 Dec 2026 17:23:34 +0100
 To: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: buildroot@buildroot.org, Thomas Perale <thomas.perale@mind.be>
-Message-ID: <azKMgKfUejxjk-Ll@windsurf>
-References: <20261228170951.1736505-09-giulio.benetti@benettiengineering.com>
+Cc: buildroot@buildroot.org
+Message-ID: <azKNA5wrBiOeR_kb@windsurf>
+References: <20261228170951.1736483-02-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261228170951.1736505-09-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261228170951.1736483-02-giulio.benetti@benettiengineering.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH 2025.02.x] package/util-linux-libs: add the
- util-linux library CVE fixes
+Subject: Re: [Buildroot] [PATCH] package/swugenerator: bump to version 0.10
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,24 +106,24 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 28, 2026 at 05:10:40PM +0100, Giulio Benetti wrote:
-> util-linux-libs builds the same sources as util-linux, but from its own
-> patch directory, so the security fixes added to util-linux for libblkid,
-> libmount and lib/loopdev.c were never applied to util-linux-libs:
-> CVE-2026-27456, CVE-2026-53612, CVE-2026-53613, CVE-2026-53614 and
-> CVE-2026-13595. util-linux-libs only installs to staging, but other
-> packages build against its libraries, and link them in static builds.
+On Mon, Dec 28, 2026 at 05:10:07PM +0100, Giulio Benetti wrote:
+> Changes since 0.9:
+> https://github.com/sbabic/swugenerator/compare/0.9...0.10
+> 
+> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
-Shouldn't we somehow share the patches between util-linux and
-util-linux-libs?
+Applied to master, thanks!
 
-Thomas
+Best regards,
+
+Thomas Petazzoni
 -- 
 Thomas Petazzoni, co-owner and CEO, Bootlin
 Embedded Linux and Kernel engineering and training
