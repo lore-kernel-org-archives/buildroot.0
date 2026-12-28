@@ -1,34 +1,35 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3ED606A31F
-	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 12:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9185B606A31F
+	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 12:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=fMocusO7;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=MxehC8G8
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WQpDH6jx;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=H6g8RjUn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2C96A805CF;
-	Mon, 28 Dec 2026 12:46:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8722B405BB;
+	Mon, 28 Dec 2026 12:46:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UbIvZaoRWg47; Mon, 28 Dec 2026 12:46:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 6C03F80C3D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798461992;
-	b=MNBG5FvN62AOeikZ6DLSoJ6p1MSeEwANncbBbSEfLT/7nJHAEZTQ1eYXLwMy6HxdLr/E
-	 EZBY/FL2c1OOPSS5pMkPneZXCC5b/tJLeRdtFelvq2nc07lbLsfeaL2Jfx5737VgbXNcu
-	 GaSCon6PWE11882vpEI4g3dlSiRA5ghSUmTHqeJ4dspZItEBoYeyPDLbQA33S31pTF88i
-	 uB6i1rBdN29fPK3aFvTDllZ/YWCmGc13aqD3TFqOLHGKwVUYuxD/h4+qYPpm3OmfIQ1Ev
-	 TX2xpA3XASaVR5INoCVK/zTSwjh+Fdt+rPlgZthMSTAH7gEMCFkDKSxCpcgu4t85bNQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RWGhRqDIaPxl; Mon, 28 Dec 2026 12:46:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org A58D94056E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798461993;
+	b=qmZ8NSHcay+xpqrC4wnH/G7+QmFfPtWAe+o3WvP6q9ryVUpDoNcKjvxMALn93YltjjYV
+	 FSDEOctNTEo3GlF6uy290pHI7OSEps9p1tXWyw+HMtWRTwnBfPn1Z1Q4BJtx4MzsywNuZ
+	 2mljHwGwnU6dLd9G94JUB04wBMYrFFfYFL/AhulF6peqYhta6r8A3rQuXRraGxTj3ZIBU
+	 HDKDSpwL+wbwP1q20dq7dkZfsuEpnmoytSwaH5ZlpQ7vZpmwt8BaqZMjFpokotuxsOS50
+	 w3FhfARnb/9sTl0pYHGvOiuAjaRxnXYMOwi1QqfLB5oJ1R264WI289zzLeg2gs4yryQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798461992;
+	c=relaxed/relaxed; t=1798461993;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 In-Reply-To:References:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
 	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -44,41 +45,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=U1mAFAeVyRroCN2MwB8+Th2l4iHwk9Wsmz9TbWxmo08=;
-	b=L3By/1xpWQ3d2gUERXc+pKEONsMm1K4epR87DoxRhI4GA5dX2gX5oaipdoOQt1LodrGL
-	 Jr0gdWNsadwpC6SDbFqdwuFGGvXpPOB6IWGdm75RVE9tMFnsJns6Hjwp84V79+0WJMynU
-	 BOlphf9Vxl7fVmzrDdCaTLwC0jaB4ena+932kJhkvndSEttrlcaYPOFWE2lf3/y/jR6o8
-	 zekH0B+65kzF9Bh7/Gi/dRcthEWd7wJ7zAPkinwFqWrMkzBF2fh8bW/Df3ethLpNeSIg1
-	 mj4XgyuPdUG/Gj2sV9JhoU8Y/7CKoq25m21AB3TNCrYcboT6NtcRXRspypQSg3e7zNg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=99y3wWvhQrEsQ5y0EqsZ2aQZSVXQPSnXg++gcDWo8yo=;
+	b=S/BZZZ/N4B3dTgNPITFz+h45iAT3asfL1NteIIGzFPj7DxR8SBFY6rXT1ne/SAKwvmDc
+	 05uC02M2DzF7gNtyjQXH7GPU+crJPO8cBBvAbGhRI0CI6zypuzq1dV8j05TVcrf6Hmoix
+	 bsNsLW+WhTajlxpme4CaZpUiW+YXNVzQrVnWTlusjd9hkqr+oeIF+XVvOimfJ3O18GxqG
+	 h0cZwRGXxPGoq/8H8hGrZmP9KRCtMhw7jsJ+9KAkYHqH5QJ3tPLB75wqAUCQPFAjNJE5d
+	 W/iiJFrQ+X9CW3qN47iE7dOMlQLXfPAQ39acPCcTsjrrypIUGnibggDsHd1ehZ4tCHQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=H6g8RjUn;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798461992;
-	bh=U1mAFAeVyRroCN2MwB8+Th2l4iHwk9Wsmz9TbWxmo08=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=fMocusO7y15ekg7gK41Z4wpkSvn1iY3G5QIe9QO2sDf4y/tUnNOYHQCLoxSsII5LD
-	 PcOXwLhyoT+NkA3FPS4h4NbQIqPghbeyP6yFqOaEAl+RKPInRr3N3QsKxV/vPX8tbJ
-	 q49oyB/IawIvkZn70UnLVkv1rEiL2q7RgoSqkHj2Z51SDGNqT0QLgqgZHVU5dgTIvL
-	 3rRllfD6RamTLocej+7yT3nlbmtUv+bIc/l0l+q1gW3B8KzYeuFa96IChePPB3vUIS
-	 uRBP9pQAP5mwRVbf4UwbIoz6eVW1uGMzCCQzGuPplw8OZv6G4tlLfiJOjeqHflRqIO
-	 g9fEHPPhDHMFw==
+	s=default; t=1798461993;
+	bh=99y3wWvhQrEsQ5y0EqsZ2aQZSVXQPSnXg++gcDWo8yo=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=WQpDH6jxLAdcQoKdgCmHPn0BmapHE+N8h37prFmJB0dwwfQAlVJRLFOELxmlAKx3A
+	 SwJ4FRk9A6kBkTDDIqP3Mq4gLiQKmJ1SsDH2EKGsWYUw76iqrjsS8Lpar4W1tfboiZ
+	 0S+c982qSx202KjcKasQLUb0kg5S487ysTMOexsEQQjh1XXbvo1n/cj9TF8Bio7N53
+	 gZ1YoBDflKl2c9m4us2wlCzJAnEsKp3uYpTrDOVDLbZIv2zgZLBO/Gn4pDhqdGvctZ
+	 JmgrvWfGZGpJSszh1Ny2g6M5ZVcaJjLTeGvaFyJ5QNXiWZ6q4pm6+HJQYgy1yYvhzr
+	 lRon0ckQCOe/Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6C03F80C3D;
-	Mon, 28 Dec 2026 12:46:32 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id D0D8A49E
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 12:46:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A58D94056E;
+	Mon, 28 Dec 2026 12:46:33 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 739673D9
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 12:46:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B5D0E40573
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 12:46:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 5930140573
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 12:46:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WjryKzSC4k69 for <buildroot@buildroot.org>;
- Mon, 28 Dec 2026 12:46:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 7F4274047C
+ id Gx2nj15YfPdP for <buildroot@buildroot.org>;
+ Mon, 28 Dec 2026 12:46:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 23CB54056E
 Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2a01:111:f403:d40d::"
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:111:f403:d40d::;
@@ -88,118 +92,119 @@ Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256
- header.s=selector1 header.b=MxehC8G8
+ header.s=selector1 header.b=H6g8RjUn
 Received: from SY8PR01CU002.outbound.protection.outlook.com
  (mail-australiaeastazolkn190100000.outbound.protection.outlook.com
  [IPv6:2a01:111:f403:d40d::])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 7F4274047C
- for <buildroot@buildroot.org>; Mon, 28 Dec 2026 12:46:29 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 23CB54056E
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 12:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z7kgaD6EAxf9AWZZI76Auhsf4b5Zx+Sww5YQRi1LOVY=;
- b=MxehC8G8Z2077dTUM+jgnIRxI4HslefuxdRMrDFAHH2H2EYsHuEsp2agYpw5xlXJ+jA9DP9FY3ONt+fHzS/Oyce0WSgVcdSU0KN1rklRwNG9YEkW6NZtH82Sc3vQLn7HrnT+/iXKG7R7/XwNZ/9WY6Wc00dmhEbDnQ+Es/+DRhOjG6sY/EzWPnLk1EElOT0zzieIwRUrNCb8SP+709icCm+YkJlyJbMB/jl1tIEZhB54jAnbgVGZX/C/Ztt9tJ5+AtYVMDgTHJK0KldAvUxUrgZLvBm0SE+KE6wwWl4uWpwxJBtA0hxaNTxlqJ8yNtMwnXWYUnzzom6NkQJ9JWUAYQ==
+ bh=A2s5T+K0oNowKA77pM/7VLFG0iEcNKfwllqjWxEkuT0=;
+ b=H6g8RjUnD8MGVMxEyXOgjYi1Vg/V0WKX4YO5mscdnKrBstcjM9ppiuyBx6njVitQDWe0cZPz8ACYZKbTCIbHPgcDEw4+RhM8dG2wfow7KKhh4PdkL2ohvngIbgo95e2ngUvVNikSUSqTkVDo6mDPdKfwIVb9hldf6OmGaazEvdnoPuqIttN3/Xijy8r4PJ5I0jHzh3Y6oMsGzNltIdtZZh/wNJQmxb44hJz4kcTmNPYq3hbKYQMUi8BuA5KGDXsrQQfwOgpCOfzItjU7eA9GnK0tqwX3kFDzwKl2ftT55VG3idPIagP43k3kfb+6YlYcfhCOhLokAbWoN2PkDDVaog==
 Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:261::8) by
  ME0P300MB0767.AUSP300.PROD.OUTLOOK.COM (2603:10c6:220:22e::6) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Mon, 28 Dec 2026 12:46:20 +0000
+ 15.21.755.14; Mon, 28 Dec 2026 12:46:22 +0000
 Received: from SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
  ([fe80::338a:60df:663b:c222]) by SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
  ([fe80::338a:60df:663b:c222%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 12:46:20 +0000
+ 12:46:22 +0000
 From: Fengwei Tan <tfx2001@outlook.com>
 To: buildroot@buildroot.org
 Cc: Chris Packham <judge.packham@gmail.com>,
  Eric Le Bihan <eric.le.bihan.dev@free.fr>,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Fengwei Tan <tfx2001@outlook.com>
-Date: Mon, 28 Dec 2026 20:45:51 +0800
-Message-ID: <SY8P300MB00412A5E8436454063E3AB8DB522A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
+Date: Mon, 28 Dec 2026 20:45:52 +0800
+Message-ID: <SY8P300MB0041903F91ECE4BD657CCFB7B522A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <SY8P300MB00412A5E8436454063E3AB8DB522A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
+References: <SY8P300MB00412A5E8436454063E3AB8DB522A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM>
 X-ClientProxiedBy: TP0P295CA0040.TWNP295.PROD.OUTLOOK.COM
  (2603:1096:910:4::13) To SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
  (2603:10c6:10:261::8)
-X-Microsoft-Original-Message-ID: <20261228-bump-gst-shark-v2-1-6b956b2b3371@outlook.com>
+X-Microsoft-Original-Message-ID: <20261228-bump-gst-shark-v2-2-6b956b2b3371@outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SY8P300MB0041:EE_|ME0P300MB0767:EE_
-X-MS-Office365-Filtering-Correlation-Id: be9d363a-7fdd-4927-42f5-08df64e0921b
+X-MS-Office365-Filtering-Correlation-Id: c44d10c8-256b-4408-b53d-08df64e09363
 X-Microsoft-Antispam: BCL:0;
- ARA:14566002|15080799012|23021999003|5072599009|5062599005|22091999003|6090799003|24121999003|41001999006|51005399006|261223233016899003|260925184616899003|12121999013|24021099003|8060799015|25010399006|19110799012|26121999007|3412199025|4302099013|26104999009|440099028|10035399007|1602099012|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info: =?utf-8?B?blZtemhIOVFBZkdCTktsQ3V5M1VQU0JXVGNteW1WZUxmMHVzR2hZNXR3RFRW?=
- =?utf-8?B?dklxMktvdG83TVdOY216dElDUUh4UGF6SUY0UzdhRGs2aGZvYjIrZHdDbEJk?=
- =?utf-8?B?MkZZZVdFVEpQdmpYZjlUMUkybW83S3d5ekdyM3VZUVc0bnBGcS9lVmwrR3RE?=
- =?utf-8?B?RmxsUjd1YjhvWmdBZEdtaWVEZWpLZUtEV0JBSDFsZEtHUU52SVV6RUNlYS9o?=
- =?utf-8?B?QmN0TTI5NzJtNEx1RWFpcXFYSnA5bXoxUyt5cHE0WjU4ckpMc2owdzBaMzhy?=
- =?utf-8?B?dzJJY0xiSE0rMTVnRzlueHUvOFQ3bURGUEJwK2RyOFRrZXd5bUFwaWxXVm80?=
- =?utf-8?B?elJzS08xSUpFcHU3K3FXUFFDUXJoVGIrZjNuUTJuL09DSVNpT29zYVY3QUVy?=
- =?utf-8?B?aC94V01sa1VjcmdGeSt1T2hBSWlLUWN0V0orSkU2aGJFVlZpUEVudHFMTHBV?=
- =?utf-8?B?d1FvK1RDdlkxaVh1RjRDU0I2NjlEVERaSmhxMnY1TGhmSTZQcitjT1VMVmY1?=
- =?utf-8?B?ZVNQdXBCZnpNeTZmVGVhTXYxNzZVT0Fxd0JPWE1lb0Y5bHVQSWtEMW9adTFO?=
- =?utf-8?B?eTI5elBWdGdva2NvWVdIUUJka3VucEsrNzZ0bHBuTTZFTk5hMkc5Um41L0l0?=
- =?utf-8?B?aHl6U3AvZkxkWWlXTUZSUHR4TnVkcWcwc3BPVEw0QnB1Um45dXJhalBGKzBv?=
- =?utf-8?B?d3JIVFNESjRORTlkUHIrY2tLLy9rbVVIbGVvWFIyZDdKaFlQZVZVbFluYjVh?=
- =?utf-8?B?WmlNWkZLM25nRFp3RFJvU3MxK2ZOY3NxYm1oR1hrVEI5bkM2c243UklpOWhY?=
- =?utf-8?B?QWVDSUV6eEx6dEUxMHFDdEJSNWdjdWc0T3lRNnpGdW50cWlubWVVSmtMeW1N?=
- =?utf-8?B?amxxRDhTQWxKSnJFSVBWNzlUZGlTUTkzNlI2VUN4VzFYaWlxYmdPNFJrSnNx?=
- =?utf-8?B?NEFhL2hvc1JWam4zd1BqVVZzTVF3bWpqQk51SUdNT2ZwQU92aGlQZ3pjZlgv?=
- =?utf-8?B?c1cyVituSkJPM3FUK2VMTGRST1BoKzJOR3BPemhmMTFoa2l0dUR0RHhNY1Jz?=
- =?utf-8?B?ekMyeHY0S3d1U2hTbC9ZMzFJeS9mUkI2VFBpNmVHVXBFY3c0bUFkOHFjbXZ5?=
- =?utf-8?B?UjFpbWJPR0RkZzYzNm5jVnFBRTE0aG43VXpIQS9CMHJiK1RFTndYejBlWS81?=
- =?utf-8?B?WlZ1c0ZkZXZGejV6R3padCt5eU9HMVdoMklUdElQbm9GUmNkaFFpZVpXamtt?=
- =?utf-8?B?Vk9zT3Jmc2tjdTJ0ODlBOXNpaVc4SGxGaytrb0RQd21kd0xqVFpycEZxOHBa?=
- =?utf-8?B?NWk3NVliTkxwbS94VXRENnVYbEVZcU12UHp1WWNhTnQwWERjVE9ORGZCc0p5?=
- =?utf-8?B?TE91OFoxNExPNGdkekFUellQUTNCWGx2dHJ5dTNIMkNXUEtzN05CY2EyVHRY?=
- =?utf-8?B?cC9tK1ZaYlpKQWphYnBHRHFZQmlOUngvQVREVUVGZ1g5ZTltT1VGVDRZaGdZ?=
- =?utf-8?B?SjRIaHJScVBFbXMrZWFLZXJ3R3ZIaGZ5TkNlZmhScURlTG1ScW04cWlKbnRu?=
- =?utf-8?B?cVNlSUpzMm01T2czUnBZQWFvbWZCRC9xcStlcTN6RTIySlRsRFZHOEwvZXdM?=
- =?utf-8?B?bXZoSzhXTzRDUE0yL3NXejdJYXJZOWc9PQ==?=
+ ARA:14566002|15080799012|23021999003|5072599009|22091999003|6090799003|24121999003|41001999006|51005399006|261223233016899003|260925184616899003|24021099003|8060799015|25010399006|19110799012|26121999007|3412199025|4302099013|26104999009|440099028|10035399007|1602099012|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?ejdvRFVScjd3SkpNR2hTdEFLWC80SVVVMG5mWFdobGNVa1BXZUM1Q3NIVVFa?=
+ =?utf-8?B?cXBMNGpieTU0cmtCLzgrSlpBS1k3SC9Wc0pMd2xBQXdVbkR4b2h1bmNOZWFo?=
+ =?utf-8?B?MmV2amxWc1ZmMHRUZlRRWTVlMFFWd29OcXluc21RV1h4SSt3YTVyT1UxSyts?=
+ =?utf-8?B?TWtXcU43K1F5elBLb0VOOGdKYWphS3NteXFORCtLR1pmbjk3T3B6Z0NkdCtR?=
+ =?utf-8?B?bHZRekV4OUVCaFZPRWhTYjN4VG1McWZnK2JDYlNhNXVEVWFSaDNNOStWZVVq?=
+ =?utf-8?B?UHUwcTFxcXIyVUMxR3c2OHc4RFRGQ2JxRmRabDNrK3dxVlhyRlFrK0M2TEFN?=
+ =?utf-8?B?UDBmUlFEV0tCdFEwREkrRU8wK1dCTTU2VWo1TDZDY29IeVVaL3kzUU13Qmdy?=
+ =?utf-8?B?U3VpRTNqTzRDa0Fjb3Y4N1dlMncrMyt6NnpEc0dHT3IvZnkxTWFYampwVmtm?=
+ =?utf-8?B?NUREZEhnT2RwaUZEeEFablp3Wnlxb3FFUTNGS29hVTVoYnRybm9ycTRjUzFJ?=
+ =?utf-8?B?RXB2OGd1Z3YyN1AySUJEK1BHWXJFS3ZTWlFZYVZzcjlEdjJUMWdCWXpHcHVB?=
+ =?utf-8?B?UCtkeldWY1RBaHJHMmhZTzlwSUVzcjB6b2lTcFBLY09aNGl2bytGVzdiaEhH?=
+ =?utf-8?B?YWdtSVBQMXdab29mdXh6ZDFxQklWTGorOWxpaGtHeWkvamU4QUI3T01GNEdo?=
+ =?utf-8?B?aUUxUVhhWWZLU08ycmRzTEN4Sit5blhnb2wvWFRoNW43d05WZGxLVmZzR3lI?=
+ =?utf-8?B?QWZrSXpxOXFYVGdHVTVMY2doWHNwR0RzeFBqaWYxbEREQjIrL2E4NEduSUl5?=
+ =?utf-8?B?aVJZMlBtdGRzQk1hMlJFUms1WklqYXRVMUVKYXNkWWh6L01NR2NYTTZUSTI5?=
+ =?utf-8?B?ckNyTkFQT2gzNmpJd3lsOERUNEloQ3pTRVhrVWROU3hNb3RsU21jZFNSdFRm?=
+ =?utf-8?B?bTFYb1NhQm94L2VDWFM2elVEdTd5TXhJV0QzSUNWUHJTc0NHSE1CUjB3bW5n?=
+ =?utf-8?B?Q2pYSW9HR09zSDRyUm1YWDhZV2NSL1RrOWpkTUFiQmluSkpUVmpzWGpVdGZ2?=
+ =?utf-8?B?OFRSVGNDaVlhY3Y2MHY4R1FkUy9YbzR3THNFb1VvYm8vTnNLVUFXNk5uYjRi?=
+ =?utf-8?B?WUZxZHk4S0VnbkFranZzTjVEUjZRWm5objVmVUF0TmhzRVQvOUZSNWpHTXFD?=
+ =?utf-8?B?ZXJheXFPZmZZd2NHZHVKSHNhSk5lNlZueFE3bjlFa2Q1cEFrclcwSVdCcWhn?=
+ =?utf-8?B?M2pxNnhWZEFBVHBYejAyaS81WVJSWUVLNngrYXI3YXViT1ZQWnVDbU1qaEpC?=
+ =?utf-8?B?MXZMczNpU09qc09mRjlOVmkzcHRjWkpOQjhJM0VBY0NGOWh1ZllodVFUVUxZ?=
+ =?utf-8?B?bFgzbUZpcjlkWFZvUHBFdUdRQTFaTU5nOUdqMStEVUFnQUlMY2liZlVUdDhV?=
+ =?utf-8?B?OFVxYTlPMGYrTldFdG1ySERLOUxoaXFPQmFlSmJVbDlvUkczWnFvZ3IrL3JS?=
+ =?utf-8?B?Wmp5OElmM0Y2bHh6R3BrUEJ6cEpRNmNBN0R2clUvRUZGdHhITnlPQVhxU0g1?=
+ =?utf-8?Q?shfItD8B5bBBTxWBwgKuub1HQ=3D?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TzJxeDEvT0hPSHNZM1JBZGpmeGJKY29ZbzBxTXQ0QU04VVJaV25PQzl5bUZS?=
- =?utf-8?B?U0RGNURMRmpJelJBbFhDVGZzSkdFU0hDa0F0SXQ0UlFDMngyWDRab2dkRXUy?=
- =?utf-8?B?TE9ZYVUyVzFGY3JGa3FQeUQvQ3RBYTg2VGdpTEVLaVBrTFVDUUE3Q2xqeEV5?=
- =?utf-8?B?VEZPdWN2bXFkSm15WGc2UlYrWE9VdGhQMWFwdEROV08xS1BMbDdRZjZlalV3?=
- =?utf-8?B?ZmpyU3Bhc3ZJaWJpeXBIMGlSSXgrTk9lR3dhKzJOWjFseER4cmJwNHFNZnpB?=
- =?utf-8?B?elZXclpUUWU5QURldE5STHVvK1ZwR0RUNHJ1YkMxRU5ZVysxOVEyNTF5QzVR?=
- =?utf-8?B?cFlFenR3Q0U3aFJvdmFwOGdHVzYyUEhHL0ZmNzZoTXd0dDFKNXpmNlhsL1Rl?=
- =?utf-8?B?bFlNRFY3U2tkODJjbG5wZVFkQ0lLOUdoZFdOUnZJVS8weHdpSW1TcFNFTHYx?=
- =?utf-8?B?RWVRMllhNlFaWUVUQTc4bTExZGtzUzR1RnFJOXBxNEU5SnZJbUwvQ2MvRmN2?=
- =?utf-8?B?RXNLeVRyTS9XR04wWHpFeFphVWhQaldNZnQrQVlQbXVVajZGVXdxT0I2TmpF?=
- =?utf-8?B?U2dEMjk2MjdXUmtHZVRFZW1DdFBDYUdUYU10TC8yTnBWRG5pdEdLQzM3K3Mz?=
- =?utf-8?B?RXQ1czF0dWpsWFdsL0Iza3JXUHNma2xXbWVLb1RUa1VEbTNUOXV4UFpTeGdH?=
- =?utf-8?B?d2tDQXJkaWpGeWc5dC9QQ2wveTZPOW4rU3dkWDZpSHhnUW4yeHdDM0dDOTFS?=
- =?utf-8?B?Rm9vOTAyTmUwV3VhMUJCZ29WY1BYWEFaVEQ0cEJoN1Z0bGpKNWp6eVp1cXJa?=
- =?utf-8?B?WnFCR0xLd0RWbEJyaitvSzFxSGdKZkd3ZTFueVlzVkM2cVJwZ3hQa2lSa1hi?=
- =?utf-8?B?TWxSUHNpZjdYRVFuRklDWVZIUndpRGJFSHM1YithKzJieCtnN2lMdStBVVpP?=
- =?utf-8?B?OWFYc1lyMzE5dXpMVjgybytCdE5RWisrV2VHa2V3bkk4alJWYnBqOG9UN09m?=
- =?utf-8?B?T2RoM0RvQmNubUo5eEo3L2g2Y0Z1YUdJTXdVS3QvVjl1Y3ExYk1aZFRtaElC?=
- =?utf-8?B?R211ZHVPVGRZbC83cS8rUjI3N01PMDNmNDBSbkpZY3dPbzZvSC8yd3NObUtN?=
- =?utf-8?B?VU5LR3JLbjkwTHQvQnJSU0pqMG1zUCtsdGtuRWhjRUVWQ29xZlhTUFN0dkJn?=
- =?utf-8?B?NldMd2dBS0MwQi9pWitjOGZwWjM2eWwxczdpWkpIaHcxbkVRaGFLOVlvUWxi?=
- =?utf-8?B?Z3RlZ0k0dy80STlWemhYajFFNmJ5MHdxYlV1SEFwbUthOW5YclZLRWY2ZGFo?=
- =?utf-8?B?aWxLY2t2QVVvQlF5TTJaQWttd3ZWVmNITzZ6TG82bFhyZXNlWHVSdkNUbmNm?=
- =?utf-8?B?NjBjMDNIcC9BanRpSXZtTzA0K0h1Y3hTcStnc3RHQlVGWmFPUE1sVVhjeTc0?=
- =?utf-8?B?Y05QNkk0U1NHUUhucThWUkNnUDhnYTdtNnlNVzl4bXZIdld2aHRuaHFaSyta?=
- =?utf-8?B?Skordm0vMDhBYmwweHh6ai9DWVNxdjJIYmkwVXBSQjl6Q0tWS0hNVHZ5YmQv?=
- =?utf-8?B?Q2d4SzJRRVY3cWFNUm9zbXN3UldGNW1XUjdidDU0M3FweExLeXdXTHB3UG9O?=
- =?utf-8?B?SG1vRjVSSU9FTjU4M20zM05yK3F4d3hibUNpby94RnJLNzYrYnJvL1lPYitj?=
- =?utf-8?B?WFVpamo3N1BML3hNbjkxeGZnd0MrckM4OUdMRHZISFZtQWs4K1VZSnp6Mm1G?=
- =?utf-8?B?SlN4VGtEYkwvQ2Rid3h5eVllcTFmUElnS0dnQitNY2haQWkxRXdGc1czMjFQ?=
- =?utf-8?Q?w2LdKV9dkhz3TUi/26zd6D6L19W/l/CCSJ0mk=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Mk03M1pVYkgzQXZVcWJ3bllVbXlieWV6WVVydGFLKzZ4ckdPVkE3eVUyMGJ2?=
+ =?utf-8?B?QlQrREhiU2Rvd0VzbWtkbE5tUEV4UXQzemV5WTB4cCtEVjRrdk4xSStyVTRy?=
+ =?utf-8?B?Wnp5TGtZMWgyYjRtZW1KNzA2VWx0ZWtQVlNIeXQ0M0JRMS9DREQ0SVpnVGtm?=
+ =?utf-8?B?RUovNmd1UVBtdEdhbStHSjdtRUhTMHVYQmlBbENMYVg3d1I5Q1NubkxORXRF?=
+ =?utf-8?B?ZGNidnM5U0VET0ord09jNmU4UGpnV081dkNMa2JYUkdPOXY4R1lqRDlTOFFr?=
+ =?utf-8?B?V2lkMmR0WEQ1cmVoTlJoRklkcjcrMFVYOUlJZWQ5SFV0aU5Pejh2cHQrYU4y?=
+ =?utf-8?B?RVIvU3d1ZmV4RDlPd0l3aU15UXNYbERxOGUreFV0blAySlJoQmtPWHhGSHJL?=
+ =?utf-8?B?VDNnV3FjTS9EMnVmdlMvWHZ1SHI2ZTBVWmNuV0dsMVYzNTYyeFBaSEdzYkhQ?=
+ =?utf-8?B?SU0zMlYxOEVSTEdpV2FXK1h0VGhpOXhjWDlXY0N3SUV4aXRXdFNQVU44TUpO?=
+ =?utf-8?B?aEdVK2JQcUdoQXdNNzlnaWNWaU9xM2QxOHpCdHYzU1J4N0tqMEFseC9MNTNw?=
+ =?utf-8?B?MThmRUYzbXljVGx6VGl4YUFFMW8yWThobGNVTm8rTFY4UEo2K2ZWd1ByelNF?=
+ =?utf-8?B?cGRFMUlOaXpzVGZWdmxFL0dwTXF1dUpTNG10TlhNeXA1bGlTNDFjV0JsY0Yx?=
+ =?utf-8?B?QUl6SzM0YkF4UzVLUEwvYlJGSDNpS3RNVWlia0wxcUxnaStxYk5pT3VyQTMv?=
+ =?utf-8?B?Y1JtOURKYWUydFlIUHdGQUs4YmFkRnNqdG5yKytsMEQ2SWMyVWROR2FTQWhY?=
+ =?utf-8?B?NWlXMWhaRERUN3BKb3ByTVZaQ2d0Ty81WEsrdjBMTGZnZFBHRXZBc21LRk1r?=
+ =?utf-8?B?Z2dSM1R2RHduRzNwNlhZZU4xZi9TcTRWdWpVUlVmMlBLZlAvMm1BMGlsREpJ?=
+ =?utf-8?B?b2h6dGJvQm91NzlqYnFoL0dvUVBKKzdGUWFzdUdSaUI3TDk0MWplLzNieGpX?=
+ =?utf-8?B?d2RLdjlnN3VUUnlTOUFyZmlLTlp1VFErTTFCTmNzSGU2Z3JLQzBWTnlueVBp?=
+ =?utf-8?B?Y2MvT09neFB0NDlmK0J5TnBlSWRIbURPa3RWTXlhcFhDYjdtaElQdkwremhM?=
+ =?utf-8?B?V0Y1RU1mMUNhMldFQlFmbURRVWc3VlhZNXJGR25MWDBLQWtEa2E4SlpZSVdB?=
+ =?utf-8?B?OGRoZHVoOHhMd0h3VnNRcENvQ0o5MjFpbFJNbTJOa0JzWHlqMmhFbWFxakor?=
+ =?utf-8?B?Qi9tZ3hlN3E4cmtnQjhQaHlzWGhSRGdpYlcyTkIxN0ZtWFdEN1orRnBDcFdu?=
+ =?utf-8?B?NjIxSi96TmVRL21xOVQyM1VBMittREhvWGJ6SzkvcjJlM0kwVUNLSkZVNUNa?=
+ =?utf-8?B?clZ4WEZ1RTBNZEF1QkVnd00vSXRXdlN2ZEpzNmxGbUp2Y1dNOXRFWWExZFRl?=
+ =?utf-8?B?S0dLUDJ4VkxJZWI0eGNOZ29ab0RLazVZTWtpeXBJMGZOZkpLUmc0cTlFY0hz?=
+ =?utf-8?B?NndXMHkxYjdwdlhqaW8rQjhDOUIvbDU4eVBSTEY1YzJhOG10cVptVjlVTjNL?=
+ =?utf-8?B?blBCTlpWVEJza3hQMHdLL2V3dFF5UnJEQ05MbFVzUUxURXN6TUFPa1lpS3hU?=
+ =?utf-8?B?YmNaZ01PS1RpSmZ6SmdaQkZXK0pEcHNmeSs5QVYxTEhETlZVVXNGWTU4UmEv?=
+ =?utf-8?B?Z1FrN1h0QXhTbGdrVkk3dklGdUVQeGswSG9pbXYrS1V3d21vN2MxZDZzcjRT?=
+ =?utf-8?B?QVVkd2JrcjVaT1hBaHE5bFRKOUhobUFhVG9yTm00bmg0MW04by9ONEZ1d2dT?=
+ =?utf-8?Q?vaGsX5WkfRdxthfEDIFsMmwK1ovmCflBiQ+PA=3D?=
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be9d363a-7fdd-4927-42f5-08df64e0921b
+X-MS-Exchange-CrossTenant-Network-Message-Id: c44d10c8-256b-4408-b53d-08df64e09363
 X-MS-Exchange-CrossTenant-AuthSource: SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 12:46:19.9636 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 12:46:21.9695 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: ME0P300MB0767
-Subject: [Buildroot] [PATCH v2 1/3] package/gstreamer1/gst1-shark: switch to
- meson-package
+Subject: [Buildroot] [PATCH v2 2/3] package/gstreamer1/gst1-shark: change
+ download method to wget
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -212,89 +217,56 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Switch to meson-package to match the other GStreamer packages.
-
-Add a patch to drop unnecessary dependency on libxml2 in Meson build.
+Thanks to switching this package to meson-package, the common/ submodule,
+which is only used by autotools, is no longer needed. Switch from git to
+wget since submodule support is no longer required.
 
 Signed-off-by: Fengwei Tan <tfx2001@outlook.com>
 ---
 Changes in v2:
-- Split the download method change into a separate patch (suggested by Thomas)
+- New in v2, split from patch 1 in v1.
 - Link to v1: https://patch.msgid.link/SY8P300MB00412DD422D8BD36E975CD4BB522A@SY8P300MB0041.AUSP300.PROD.OUTLOOK.COM
 ---
- ...ssary-dependency-on-libxml2-in-meson.buil.patch | 37 ++++++++++++++++++++++
- package/gstreamer1/gst1-shark/gst1-shark.mk        |  8 +++--
- 2 files changed, 42 insertions(+), 3 deletions(-)
+ package/gstreamer1/gst1-shark/gst1-shark.hash | 3 ++-
+ package/gstreamer1/gst1-shark/gst1-shark.mk   | 6 ++----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/package/gstreamer1/gst1-shark/0001-Drop-unnecessary-dependency-on-libxml2-in-meson.buil.patch b/package/gstreamer1/gst1-shark/0001-Drop-unnecessary-dependency-on-libxml2-in-meson.buil.patch
-new file mode 100644
-index 0000000000..7f6cc24729
---- /dev/null
-+++ b/package/gstreamer1/gst1-shark/0001-Drop-unnecessary-dependency-on-libxml2-in-meson.buil.patch
-@@ -0,0 +1,37 @@
-+From 7cf3db599e7682ff9c1c6f318981f4343aa99e27 Mon Sep 17 00:00:00 2001
-+From: Fengwei Tan <tfx2001@outlook.com>
-+Date: Mon, 28 Dec 2026 16:36:04 +0800
-+Subject: [PATCH] Drop unnecessary dependency on libxml2 in meson.build
-+
-+Upstream: https://github.com/RidgeRun/gst-shark/pull/132
-+Signed-off-by: Fengwei Tan <tfx2001@outlook.com>
-+---
-+ meson.build | 5 ++---
-+ 1 file changed, 2 insertions(+), 3 deletions(-)
-+
-+diff --git a/meson.build b/meson.build
-+index d4fd83f..6efb237 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -43,16 +43,15 @@ configinc = include_directories('.')
-+ glib_dep      = dependency('glib-2.0',           version : '>=2.44.0', required : true)
-+ gst_dep       = dependency('gstreamer-1.0',      version : '>=1.8.1', required : true)
-+ gst_base_dep  = dependency('gstreamer-base-1.0', version : '>=1.0.0', required : true)
-+-xmllib_dep    = dependency('libxml-2.0',         version : '>=1.0.0', required : true)
-+ gio_dep       = dependency('gio-2.0',            version : '>=1.0.0', required : true)
-+ gst_check_dep = dependency('gstreamer-check-1.0',version : '>=1.0.5', required : false)
-+ gvc_dep       = dependency('libgvc',             version : '>=2.38', required : get_option('enable-plotting'))
-+ 
-+ ## Dependencies
-+ # Define gst shark lib main dependencies
-+-gst_shark_deps = [glib_dep, xmllib_dep, gst_dep, gio_dep, gvc_dep]
-++gst_shark_deps = [glib_dep, gst_dep, gio_dep, gvc_dep]
-+ # Define gst shark tracer main dependencies
-+-gst_shark_tracers_deps = [glib_dep, xmllib_dep, gst_dep, gvc_dep]
-++gst_shark_tracers_deps = [glib_dep, gst_dep, gvc_dep]
-+ # Define test main dependencies
-+ test_gst_shark_deps = [gst_base_dep, gst_check_dep, gst_dep, glib_dep]
-+ 
-+-- 
-+2.98.0
-+
+diff --git a/package/gstreamer1/gst1-shark/gst1-shark.hash b/package/gstreamer1/gst1-shark/gst1-shark.hash
+index 509d3444ad..ed3eff4132 100644
+--- a/package/gstreamer1/gst1-shark/gst1-shark.hash
++++ b/package/gstreamer1/gst1-shark/gst1-shark.hash
+@@ -1,4 +1,5 @@
+-sha256  28817276848dcff7dcbf5ecd78a0b69f34d3dfcd08a07f5244d9405729f76b94  gst1-shark-v0.8.1-git4.tar.gz
++# Locally computed
++sha256  d6fdfca8523412a30ce1a942ddabcbaede440623b69c9bb480a1006f4a28a112  gst1-shark-0.8.1.tar.gz
+ 
+ # Hashes for license files:
+ sha256  6d191b8f1fa03cabced18b8e48fddbf960a19f965bed8491e76ed62238f92f0b  COPYING
 diff --git a/package/gstreamer1/gst1-shark/gst1-shark.mk b/package/gstreamer1/gst1-shark/gst1-shark.mk
-index a059d41cb8..f1e0e951c0 100644
+index f1e0e951c0..16ceeb016b 100644
 --- a/package/gstreamer1/gst1-shark/gst1-shark.mk
 +++ b/package/gstreamer1/gst1-shark/gst1-shark.mk
-@@ -12,8 +12,10 @@ GST1_SHARK_GIT_SUBMODULES = YES
+@@ -4,10 +4,8 @@
+ #
+ ################################################################################
+ 
+-GST1_SHARK_VERSION = v0.8.1
+-GST1_SHARK_SITE =  https://github.com/RidgeRun/gst-shark.git
+-GST1_SHARK_SITE_METHOD = git
+-GST1_SHARK_GIT_SUBMODULES = YES
++GST1_SHARK_VERSION = 0.8.1
++GST1_SHARK_SITE = $(call github,RidgeRun,gst-shark,v$(GST1_SHARK_VERSION))
+ 
  GST1_SHARK_LICENSE = LGPL-2.1+
  GST1_SHARK_LICENSE_FILES = COPYING
- 
--GST1_SHARK_AUTORECONF = YES
- GST1_SHARK_DEPENDENCIES = host-pkgconf gstreamer1 gst1-plugins-base
--GST1_SHARK_CONF_OPTS = --disable-graphviz
-+GST1_SHARK_CONF_OPTS = \
-+	-Denable-plotting=disabled \
-+	-Denable-docs=false \
-+	-Denable-tests=false
- 
--$(eval $(autotools-package))
-+$(eval $(meson-package))
 
 -- 
 2.98.0
