@@ -2,88 +2,97 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80AD606A31F
-	for <buildroot@archiver.kernel.org>; Sun, 27 Dec 2026 23:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31253606A31F
+	for <buildroot@archiver.kernel.org>; Mon, 28 Dec 2026 00:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=M8RfP9hD
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZxkNGxZ2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DE3224056E;
-	Sun, 27 Dec 2026 23:47:36 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id ECC5B405B6;
+	Mon, 28 Dec 2026 00:00:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XJmQZVC63v0A; Sun, 27 Dec 2026 23:47:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 2AC8040586
+ id cDz_6e_80_WO; Mon, 28 Dec 2026 00:00:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1F86B4059A
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798415255;
-	b=msLQXULDoB4Y3RxsMHTrHFzbmW+TXzBTXbZgRuWroQDC1cWoOg9qKiZseCDrxndFHAg6
-	 QWGo1zw92NKFydH0ZyUuFCAqjGvLKd6DOxdBBRUU/hppJ/H8Cev2yrJG/rDBQideS9il7
-	 T0LAp7fNQzFFiDVRVrEM0uE4f2kEscjYm69Pf74REf52ZmkDgJ5lvQakZDJvrfPY/gv2b
-	 YekWkOCVocBfp49yfiYDkGe37iql2CQBZjPbli+8GwNutkp7MnURN1sJgurHuHuQovRMd
-	 puiOmQR40Jnahkk91Smq+asLI1cjUxolEQfF6b/0PVeo7/XSoEZHAfNbn9JYfxABetg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798416039;
+	b=RgaD3P9J8iLvm3tbQqYLwp2qlFw/SIkKHtVan3Mr39f5NDoTVUhAPwgjt27wFYM5bYuR
+	 CvBiFgcZyo5n3xJi/xA9VhUSRPO1sr+IoqF7egeqaTVumHJ+KwAV1x2q5u/jT9bTD/pX+
+	 XvvDs7EoRA+8bw8DIWkecmyV2W3hl3Dg4KnhE/HxxF51YAj46ePpulL3A1y/5GYoeu/2c
+	 XI8ELdI2GhyUIb3zxSpjhbs2yysXO3bioMSSinXtGHcmJQCOghjpr6L3w/KUZcTlhC37J
+	 37AewMxidrZ+XHsuUMn46E3EsDiXD1KSpuz8Yq6HcJJbuE6bZRVDrvDQItsERuVqV2Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798415255;
+	c=relaxed/relaxed; t=1798416039;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Cc:Date:Message-ID:X-Mailer:MIME-Version:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=pQTcr+Dm4Ds05O7yAk6La8uDdXOO0u4+dwcPdpW40t4=;
-	b=dqlgV0JtGZSYehTLauSCgbMxSssUBp5lff2ALSI1kvo2BXY+Ze8SXhwtVGg6i/FapcUA
-	 CIH/uAr/ZkQoolE+Vb9R+Z0MLrUbNIB+pDmhXp72Oczsdd0afW6d5lucJicEYu3CizJqD
-	 dozfbyz9JRm9pjncYyktjYUFVV6ZjfRUnpr2ZZi/heTHjcaIesZyCgVEoBERikOk2cp/f
-	 s82fjsUnj6rSu4iuKbA4oOlMjcp0bfZGW5Zq5VhJIO1aC7Si1E38rM9O0K75u7rs5t8aR
-	 7pRmCDoPOtDteHSInXkC4WS0x6G/zLkHsSKNVlGNulW3LUe9lYf2fpGQ7KMq+CVawHQ==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
+	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
+	 Errors-To:Sender;
+	bh=dnCUKX5NCk0XbGRz0O/mjEUsAuYgb94WESR8BNH6mlc=;
+	b=L5NbE9uvJkUijLdcBFKyqm92aVLeRnkbBKC45TO5Ha+L9jX3Rd0MpaC5eFO2r5FkL+W9
+	 nw9xWFhDA3HcKHBRXpafzw4jFSVPD5S+h5x26lCMVn5B4GIPWapsAv5SyB711O6ED8W0E
+	 +IfeZSyHGMaCjuwnIobwLDvoe1OzKE1L6wD/RkU1p1G0t7BsTLc8/8vGLYCmW8F3hBBCT
+	 nIJdOex2qudeJw/npTjTK4XSz/aADsExEztZOMGSHVcKj7oUbVc3ZQPBQlPVJwe29cEvL
+	 Gnk8sY7O/Rdm+z2Tuu0vQsQuqSyiIUzYY+U0IxGNO4uZKiM4ykNNk2EGXKMsdBk2dKg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798415255;
-	bh=pQTcr+Dm4Ds05O7yAk6La8uDdXOO0u4+dwcPdpW40t4=;
-	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=M8RfP9hDzfJuhCoc47cX3Xr4mo7rW3r0KSfQ7Z87I5rvUrWvBvgADidzgVW3/XDRe
-	 8eKnSVSwVFX+Tscu/3nYUgqLSQa3XH2zqpui34ASb+pWjHR0piQYV5m2FbblUVLdaQ
-	 ar2nIihiBvQcJ6T2CnoC0YrOsvnUhtGSayqYN52kXMFXoZGraqR4AXs3fEPGzsW8pJ
-	 LHGQi/z4MP0wgifC0SP+bZqA99tFPfLSDRdr1PAj7/VnDeQlW7OL3+xCh4dUlidvNn
-	 OUhYDZkQm1HtwqxftGS4XqOsjexU6bSv3LRZMVbcZJWZVkaf58gOJsL30JSEhGfrOm
-	 L36vr9XhT9hlw==
+	s=default; t=1798416039;
+	bh=dnCUKX5NCk0XbGRz0O/mjEUsAuYgb94WESR8BNH6mlc=;
+	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From:Reply-To:From;
+	b=ZxkNGxZ2mvUu6r9+mlPtn+EPcJoXwnJgMuIwOnDsm1uI/j+ORO9Y/7Ww/nEqboJDZ
+	 DTyqz7T5ouDnrDiKBF5fS1RjE6j3tiWDhV73qUMR7hJ0BsoyhQnRvjm49srGTnrZVM
+	 FKx/LDrM7mVyPt0GLNolludaq0oKHMTYwWxaOHXBzNgVjDvqNpV5Zj80gOrO1HZJhR
+	 JTrcWzkHeZ8E5Ow12YSAnbeHcMjoy5okqznhwQXviq8QMj1LCxPpE1U4XXotGlQ7D/
+	 zM9+vMvKcjoEaXARkkohd9FnX45ERP6EcLlD7UmMl6HpmPWbuYUG8LjB1pa5YguBkR
+	 PaRfp9ujStH+g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2AC8040586;
-	Sun, 27 Dec 2026 23:47:35 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B6C4EA0F
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 23:47:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1F86B4059A;
+	Mon, 28 Dec 2026 00:00:39 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 71EE92A8
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 00:00:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id A84DC400D2
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 23:47:32 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 639D160613
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 00:00:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id S6yA4pAsHPOq for <buildroot@buildroot.org>;
- Sun, 27 Dec 2026 23:47:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 3B36D40095
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id USCjkIbyB5Sp for <buildroot@buildroot.org>;
+ Mon, 28 Dec 2026 00:00:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7140660611
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=176.9.145.28;
  helo=smtp.bubu1.eu; envelope-from=buildroot@bubu1.eu; receiver=<UNKNOWN> 
 Received: from smtp.bubu1.eu (smtp.bubu1.eu [176.9.145.28])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 3B36D40095
- for <buildroot@buildroot.org>; Sun, 27 Dec 2026 23:47:29 +0000 (UTC)
-Received: from bubutux.fritz.box (unknown [212.37.174.96])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 7140660611
+ for <buildroot@buildroot.org>; Mon, 28 Dec 2026 00:00:35 +0000 (UTC)
+Received: from [192.168.178.20] (unknown [212.37.174.96])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by smtp.bubu1.eu (Postfix) with ESMTPSA id 2A2572C833D2;
- Mon, 28 Dec 2026 00:47:27 +0100 (CET)
-To: buildroot@buildroot.org
-Cc: Marcus Hoffmann <bubu@bubu1.eu>
-Date: Mon, 28 Dec 2026 00:47:17 +0100
-Message-ID: <20261227234720.749109-1-buildroot@bubu1.eu>
-X-Mailer: git-send-email 2.56.1
+ by smtp.bubu1.eu (Postfix) with ESMTPSA id 84D542C81B76;
+ Mon, 28 Dec 2026 01:00:33 +0100 (CET)
+Message-ID: <81085d0e-b755-4b46-b673-70363049a66d@bubu1.eu>
+Date: Mon, 28 Dec 2026 01:00:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 1/2] package/nethogs: bump to version 0.9.0
+User-Agent: Mozilla Thunderbird
+To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>, buildroot@buildroot.org,
+ Graeme Smecher <gsmecher@threespeedlogic.com>,
+ Thomas Perale <thomas.perale@mind.be>,
+ Titouan Christophe <titouan.christophe@mind.be>
+References: <20261210213137.2781882-1-james.hilliard1@gmail.com>
+ <76bbda3a-2c06-4040-a4b8-a3944da5e9f0@bubu1.eu> <azBGt1dhet99Cbpa@windsurf>
+Content-Language: en-US
+In-Reply-To: <azBGt1dhet99Cbpa@windsurf>
+Subject: Re: [Buildroot] [PATCH] package/python-orjson: remove package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -95,55 +104,67 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
 From: Marcus Hoffmann via buildroot <buildroot@buildroot.org>
 Reply-To: Marcus Hoffmann <buildroot@bubu1.eu>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Contains a fix for the following autobuild failures through upstream
-commit f451eefaf4ebf5042f15cddad440722d5078b571 ("main,inode2prog: add
-missing time.h includes"):
 
- - https://autobuild.buildroot.net/results/7b3/7b366de7f70fddb755de01a096e57d3a01b6e275/
- - https://autobuild.buildroot.net/results/8f9/8f975abdb9fea5d6bed0d8cc34c219ffbb5c2ea0/
 
-Fixes: 9ef47358431814d752f1005f99415f3f3e205fe6 ("package/nethogs: new package")
-Signed-off-by: Marcus Hoffmann <buildroot@bubu1.eu>
----
- package/nethogs/nethogs.hash | 2 +-
- package/nethogs/nethogs.mk   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+On 12/27/26 00:01, Thomas Petazzoni via buildroot wrote:
+> On Fri, Dec 11, 2026 at 02:07:05AM +0100, Marcus Hoffmann via buildroot wrote:
+> 
+>> I wish they'd have just released a patchset against orjson that fixes all
+>> the vulnerabilities they found. Would have been waaay easier for the whole
+>> distro world to deal with this. Their metorjson fork is I guess the only
+>> viable solution for pypi users, but in it's current state is too messy to
+>> quickly extract the commits that fix the security issues.
+>>
+>> So, yes ideally we could just ship a fixed orjson release until people can
+>> migrate off of it, that would in general be a lot easier and user-friendly
+>> than removing the package and forceing a hasty migration.
+>>
+>> Do you plan to submit meteorjson to buildroot?
+> 
+> Why don't we simply make our python-orjson package download/install
+> meteorjson instead? 
 
-diff --git a/package/nethogs/nethogs.hash b/package/nethogs/nethogs.hash
-index b1ef5d7042..150cde29d2 100644
---- a/package/nethogs/nethogs.hash
-+++ b/package/nethogs/nethogs.hash
-@@ -1,3 +1,3 @@
- # Locally computed
--sha256  111ade20cc545e8dfd7ce4e293bd6b31cd1678a989b6a730bd2fa2acc6254818  nethogs-0.8.8.tar.gz
-+sha256  5961bef2155c05695d2fe7e79aa11194981b5afd1cad9bf1f259c7f30d5487c3  nethogs-0.9.0.tar.gz
- sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  COPYING
-diff --git a/package/nethogs/nethogs.mk b/package/nethogs/nethogs.mk
-index 74387d7397..965573c83b 100644
---- a/package/nethogs/nethogs.mk
-+++ b/package/nethogs/nethogs.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--NETHOGS_VERSION = 0.8.8
-+NETHOGS_VERSION = 0.9.0
- NETHOGS_SITE = $(call github,raboof,nethogs,v$(NETHOGS_VERSION))
- NETHOGS_LICENSE = GPL-2.0+
- NETHOGS_LICENSE_FILES = COPYING
--- 
-2.56.1
+I think that would be an okay solution for the stable branches.
+Note that you we'd also need to ship the compat subpackage[1] that 
+applies some hack to force 'import orjson' to resolve to 'import 
+meteorjson'. With this it actually becomes a drop in then.
 
+Unsure if that's worth it. As I mentioned, the conda ecosystem has done 
+exactly that. I'd leave that decision for the stable maintainers.
+
+> My understanding is that meteorjson is really just
+> a temporary fork aimed at fixing the security vulnerabilities.\
+> 
+> On the other hand, this move would not warn our users that they should
+> move away from python-orjson, since meteorjson is only going to be
+> maintained for a few months if I understood correctly.
+> 
+>  From my perspective, dropping python-orjson as proposed by James is
+> also a reasonable solution. Upstream is clearly problematic, so better
+> drop it, have our users notice and fix their code base.
+> 
+> Unless someone proposes another solution in the next few days or
+> strongly opposes to it, I'm going to apply James proposal of removing
+> orjson.
+
+I'm definitely okay with just removing it in master.
+
+> 
+> Thanks!
+> 
+> Thomas
+
+[1] https://github.com/trailofbits/meteorjson/tree/main/orjson-compat
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
