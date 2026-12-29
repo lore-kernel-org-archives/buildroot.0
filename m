@@ -2,98 +2,99 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B50606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 11:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCF6606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 11:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=TZ29aYeC
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qRH1G4d5
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 98036606CF;
-	Tue, 29 Dec 2026 11:21:15 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7FC7F606E2;
+	Tue, 29 Dec 2026 11:26:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8-pGo4B-yTT2; Tue, 29 Dec 2026 11:21:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org B0441606C2
+ id HoSrHDRsdtmX; Tue, 29 Dec 2026 11:26:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org CD9C8606B0
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798543274;
-	b=LSyk7l0gcQKEXYgXuulTZrXLTqDJ0o4UBkQvEvrll1O+R3wLCu9WPoIGxQX5IyW8XQ3I
-	 lNVo9StpnxbNeGCy3kEDllmIKPwx3J/MeNKsH9pIUS0adiZD3XFuO0DhMCdEJqW2WU227
-	 SrT+KENWD0rBgn8yFq/bi63GHvWlLdP0JXqAl3QrwbVKLmrdvnQVcL0CrX012dQytsUf2
-	 eZafnR7Gq2oGYW6/IZ09OsxrOAtW1ggnfcW6HwdOEY8gKIJDEF8h3VnuBdl4mZDHDedgH
-	 MvK/jBNtxZVYesdwyrAZy/F9Ut/y5b5iIPjQ96r2YzSBbn97YGK0fbLnQw5SHiazKXA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798543617;
+	b=ev+Bvr5Z14cmmqh3CUfc+PcPD4YCKYJtWyUhFfIKNjQBerqeFHKiWjFvFvPNr33tLmTq
+	 8al5Ebebh/JB78F1SZqUXXeMjaugeX1l/k6HysBAGDY0dL7tYy/ja1wpnwouIXCGYQu3o
+	 TBATkt5rrm5C7MyD4vgfkvkjFrxQQbyrAVRyxUroSagF1CVuTEk7/KfiSFqUjvaqleyI/
+	 FHwIWJcB1H4cIARkr6QzTBFq+04WFqz5BgCaqeg9YOaEkBMHlvXO9mMOhvE+A9+Q8XZmF
+	 M87R6K/kqcrldOxSEjQRk5NYF1Pf0cXMfGJQ70y86AWntmSXkGGO/QEsQ4PZdo+LtCA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798543274;
+	c=relaxed/relaxed; t=1798543617;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:
-	 Content-Language:In-Reply-To:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
-	 Errors-To:Sender;
-	bh=vtDm50ptcTSVjuUL+HLKGGfwsZGfidnTTvi/K0Kd+ik=;
-	b=nZuazV6OShDqWIH69tIa75i13CtVFFju0oCCeVACC5HSEzkHzKkuCoumiTST3g00r6vI
-	 3XLZt8Kn5xughju1QWgfxUWCTs60aj4i/knubroalmNdmIQVek3FnxpAOynRAib7E8j+n
-	 gbDd2WzgUtcd3f5EuYzwe7XNcPXy2uLOcfP02hWK7LpNxqmHhel4ieCXBG+OGmzQhYGkX
-	 ruJMXqFbBGUZhIVM5RRnmoCP+T8gpYM6gE3PRgL3w9Nb3FayqrSmPJw2+YrVslurc3Prg
-	 A7Y2DBCzhhoF0efgScDXTcrQ9UvUDICEDCX8FYM19nwsJoJ6dvrRZ7PIpe9pUb8BdUQ==
+	 Received:Received:Date:To:Cc:Message-ID:References:MIME-Version:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=G9nCj/Z2dOa1oDyD6sSMdBAXigJ5nMYgm84D/4losDs=;
+	b=hs7qeRD4cqAnGAtpPpxDFP6QBS6t2V4U/V9wzjFHMR/2w3i5Afiokeq+vXcxYBb26+yv
+	 WX266hOJpeWcOwfsTaV68+uVA8Hc3kkqMONJxnN+FtL4iIxPgW3Neosrf66S7E+O0Dg6Q
+	 cYjt7yFc8+QfbEeSrotvhC5ljr6+reyWQbCzsrUJK9dh6NgIjBCKxgTgzO48HzStVQ9r0
+	 7Lvkqp0KSHvi38Mjn3rllSXcgShTcaC7hiN5ArWM8ZCAlvnHRQMPo2pLPveSNOm+9cuAm
+	 EQIplGPjgsnc9AkzTDC4D0E/98PKfrRUlYG8/mkZQoqqLAPheQlh7X5ySFuafJvHWOA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798543274;
-	bh=vtDm50ptcTSVjuUL+HLKGGfwsZGfidnTTvi/K0Kd+ik=;
+	s=default; t=1798543617;
+	bh=G9nCj/Z2dOa1oDyD6sSMdBAXigJ5nMYgm84D/4losDs=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=TZ29aYeC3Q+QMAciCiF3cUzCR/Ej3et3mQhc4lUHo6gHqWqYvmL/sRjZq8aLwS3lx
-	 lbwQI6c13jmb2y/07xmBVW61g7lGX7Knnva32hn6BSaDtNawDs00sZa8wMpv9tUxC2
-	 lPu0S+FHDA0Mn5h5IVJE/cBwqBqYsf5uPDN03QnKumJ9MI5LACyl6hQnJGw4HbSPjP
-	 /wIsSHNOKhBbMk4CIqQHATs9OIP5kAexUurZZNG4TUzIxPZeYUOXmusnLjvm7ZkJJQ
-	 7arZFdeexTaBPb5zGOfdfjnjeLFWj7MBIhY1kuJoVIiuN9nHGNdal1eay5GW1HguFI
-	 Q1OCmKT6QqRjQ==
+	b=qRH1G4d5AkW17R2bi8kkbvnJG4i2cWkEzyreqmZ/ZhzAZMER3S0lVnN+s4GjHx1wy
+	 buSXu3YXiwK0QnFTgHLPkih3TBZkoLAgfzPt3TE338Idt7gTytrg5eWuxGF9idrjA2
+	 FiXElM7d6NCnEc7VCM6Mdk+X8X8yYhlquGSnBGKH8T4xZrahBddSsUewd/uI3gkSv3
+	 KfuRGA0E4y+5/q9nzHP9zPETsG5+0NDEZ6NI4R4uEKOKXkI/eHvp24d+C5dHkJjC9M
+	 j1ts/JaA9AKiDFk5s1PUHTSEWPVRo6aQTUz0YN7bGdZgppAkiDPJHO0cetYtAgfnk/
+	 5KKeisedtagSQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B0441606C2;
-	Tue, 29 Dec 2026 11:21:14 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 8DC50A0F
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:21:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CD9C8606B0;
+	Tue, 29 Dec 2026 11:26:57 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 04B771A6
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 73ED980879
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:21:13 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 024188065C
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id J7TIYSHro6sH for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 11:21:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 9E89A80865
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=ehristev@kernel.org;
+ id EGT-FzygfyGS for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 11:26:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 76D7180649
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9E89A80865
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:21:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 78B1743BA4;
- Tue, 29 Dec 2026 11:21:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A68A1F000D9;
- Tue, 29 Dec 2026 11:21:09 +0000 (UTC)
-Message-ID: <e6d01267-9b39-4158-b2e2-af4ded4b614f@kernel.org>
-Date: Tue, 29 Dec 2026 13:21:03 +0200
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 76D7180649
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:51 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 27AF2C16036
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id B56FF60772;
+ Tue, 29 Dec 2026 11:26:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 45EE111550075; Tue, 29 Dec 2026 12:26:47 +0100 (CET)
+Date: Tue, 29 Dec 2026 12:26:46 +0100
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Cc: buildroot@buildroot.org, 
+	Francois Perrad <francois.perrad.86@gmail.com>
+Message-ID: <azOYkL7dFMec93of@windsurf>
+References: <20261222083950.198742-1-giulio.benetti@benettiengineering.com>
+ <20261222083950.198742-16-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Marcus Hoffmann <buildroot@bubu1.eu>, buildroot@buildroot.org,
- angelo.compagnucci@gmail.com, thomas.petazzoni@bootlin.com
-Cc: Sergey Matyukevich <geomatsi@gmail.com>
-References: <20261103-b4-wpa-supp-driver-v1-1-3a9ba4cfc5ea@kernel.org>
- <23a1fd3c-f176-46e3-a6f7-1e10ccffaa41@kernel.org>
- <1ed7390c-9d6c-4d3f-ae90-e84dbbbb709e@kernel.org>
- <d623f68b-0896-43b9-8b89-97aff34fc8c3@bubu1.eu>
-Content-Language: en-US
-In-Reply-To: <d623f68b-0896-43b9-8b89-97aff34fc8c3@bubu1.eu>
-Subject: Re: [Buildroot] [PATCH] package/wpa_supplicant: add wpa-driver
- support in ifupdown.sh
+Content-Disposition: inline
+In-Reply-To: <20261222083950.198742-16-giulio.benetti@benettiengineering.com>
+X-Last-TLS-Session-Version: TLSv1.3
+Subject: Re: [Buildroot] [PATCH 16/16] package/moarvm: fix build on mips
+ with GCC >= 14
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -103,60 +104,70 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Eugen Hristev via buildroot <buildroot@buildroot.org>
-Reply-To: Eugen Hristev <ehristev@kernel.org>
+From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
+Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/29/26 13:17, Marcus Hoffmann via buildroot wrote:
-> Hi Eugen,
+On Tue, Dec 22, 2026 at 09:39:45AM +0100, Giulio Benetti wrote:
+> The dyncall library bundled with MoarVM defines two helpers of its mips
+> callback thunks without a parameter type, which GCC >= 14 rejects:
 > 
-> On 12/29/26 12:08, Eugen Hristev wrote:
->> On 12/17/26 17:54, Eugen Hristev wrote:
->>> On 11/3/26 22:14, Eugen Hristev wrote:
->>>> For configuration files like :
+>   dyncall_thunk_mips.c:28:23: error: type of 'x' defaults to 'int' [-Wimplicit-int]
 > 
-> [...]
+> Add a patch, submitted upstream, that turns them into macros.
+> dyncall upstream still has this code.
 > 
->>> Hi,
->>>
->>> Anything missing for this to be merged ?
->>>
->>> Thanks
->>
->> Maybe I missed to CC the proper maintainers, sorry.
+> Fixes:
+> https://autobuild.buildroot.org/results/a8b244d6621fca32558e46a68e16048d7655dc2e
 > 
-> No, it's fine. Your patch is correctly tracked in patchwork:
-> https://patchwork.buildroot.org/project/buildroot/patch/20261103-b4-wpa-supp-driver-v1-1-3a9ba4cfc5ea@kernel.org/
-> 
-> The problem is: so are currently 796 other pending patches. (But we are 
-> down from almost 1100 a week ago.)
-> 
-> I'm afraid there's not much you can do besides being patient.
+> Assisted-by: Claude Code
+> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 
-Well, thank you for taking care of all these! BTW. If I can help in any
-way with patches, let me know. Maybe just reviewing if that makes any
-difference.
+Thanks, applied!
 
+> diff --git a/package/moarvm/0001-dyncallback-fix-mips-thunk-build-with-GCC-14.patch b/package/moarvm/0001-dyncallback-fix-mips-thunk-build-with-GCC-14.patch
+> new file mode 100644
+> index 0000000000..279eb30900
+> --- /dev/null
+> +++ b/package/moarvm/0001-dyncallback-fix-mips-thunk-build-with-GCC-14.patch
+> @@ -0,0 +1,35 @@
+> +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+> +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+> +Date: Tue, 22 Dec 2026 09:33:51 +0100
+> +Subject: [PATCH] dyncallback: fix mips thunk build with GCC >= 14
+> +
+> +hi16() and lo16() are old-style definitions whose parameter type
+> +defaults to int, which GCC >= 14 rejects:
+> +
+> +  dyncall_thunk_mips.c:28:23: error: type of 'x' defaults to 'int' [-Wimplicit-int]
+> +
+> +They are called with pointers, so turn them into macros that cast their
+> +argument to an integer explicitly.
+> +
+> +Upstream: https://github.com/MoarVM/dyncall/pull/11
 
-> 
->>
->> Eugen
-> 
-> Best,
-> Marcus
-> _______________________________________________
-> buildroot mailing list
-> buildroot@buildroot.org
-> https://lists.buildroot.org/mailman/listinfo/buildroot
+This repo doesn't seem to be the actual upstream repo for this project
+(no commits in the past 6 years). The official website has a Mercurial
+repo, with some commit from 8 months ago.
 
+Since someone replied to you on the PR, perhaps you can ask whether
+this is the right place to get code merged upstream into dyncall?
+
+Thanks,
+
+Thomas
+-- 
+Thomas Petazzoni, co-owner and CEO, Bootlin
+Embedded Linux and Kernel engineering and training
+https://bootlin.com
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
