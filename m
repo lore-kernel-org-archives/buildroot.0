@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB6A606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 09:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22813606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 09:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=nNU8rrJ2
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=bu2byPf9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B23F48053E;
-	Tue, 29 Dec 2026 09:11:36 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 01DF280662;
+	Tue, 29 Dec 2026 09:11:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id emCZy_ndIE6y; Tue, 29 Dec 2026 09:11:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org DAF4A80562
+ id g2zI3b8InieV; Tue, 29 Dec 2026 09:11:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2D00C806B4
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798535496;
-	b=hG6LLMeR3ktA6u9TK9p6AUjG1Wk+5iJR6bGeZmbFl8dImr2wtwnRn21CyfFOjlFS43vx
-	 Qp++ZCU8TP/mqxy6grfPkx0NRAEdG91cPYPUWs4nT1qAELmHUwtB6qZ+CPrSj8iJunhAg
-	 K90FNe+LUv7ORy4I9zAyE5HEwZQPikdfTCG34Af+NE/g4HpbJCNP43ZGliHVW1e9kHLfI
-	 i+0yhbfYf4sS/7SmU+HD3l2lGVvHiXHNOhCrXvaImmM1JvtaGcCpirKmLWU02eRbMnYHe
-	 QImdREx3y3WmQEGI7R5knBIoKWKKyjhhr/qu+WItsulBpoArV+eIV6ifZuuy+uQD/qQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798535509;
+	b=kY6mbTFC3vR8C8T011AYNIdXaHH1jNsahVCMhEmLUhFscW9TTSCI96oXn7sxSal8SvlP
+	 POQkfucwehAIH5guoBz8vQM3bKzMMuEmgBXsU/Qq5VG6pcn+dAbSrYM3lPYtH+pBc5Ay+
+	 3ve8ZCN5YeI0KAj0XbzOJTs4zRY+MYzX1eiDGxV6I019KYeY97uvkwcOj5h8+WkdCJPvR
+	 WKZsXONAkc1bQ4sHXS7XU84yt0sJVLKscX7VNJzwEOSpLsssL5cYcoJC4bAZbqh0tms+O
+	 Y1pRYm6MLv7xVxDcwRM25hRenBb3OQOvH1QVOtBjDuWyEZnhBW+icAE9rgs0ArdrdFg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798535496;
+	c=relaxed/relaxed; t=1798535509;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,67 +31,67 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=PZ3/J5KLYqOiByl1jnkI8BcKDip09tzwEhSl/4sHnHg=;
-	b=g9rK3QZXXlIgIeahScoQLe3xhF2FlmgjIZFW6Y+VGBjljuzYpl0atIHRKG+Tm/sRWWPW
-	 GCJreXrVUnaa7fPHtNGxAfGZ5MqZ+lqUBfXSutGsAqnju531WWCrFlpiYO3M84vf+gbVE
-	 QLlPPHkMXdfNj/AjErFdGJliBDW93rgByli0xnwdixCFCKooNKgfAxbW1HrYwN/8IMbNk
-	 Tni5nqfq8ZVM9G+eMb0wERU+IOAaxX/F1d28tSKsdKqXyrmfhS9gIG2mkn2ZnaclUohUk
-	 JLKsKvhXvFQO/cJpOKVBWYL3wESzWmMeKZt/f5b71y5wIZ7wmtQc2ccBX6h3YItI8/Q==
+	bh=dutSr27Jq+da9UoDPBYT+tWvXSpwgA93WyLHPbobsN4=;
+	b=lEd15vWd5VGKm8Pnh3Qp4R3kiwzTiep2VGJi00E8jeDWykcfXxwGv6xYXfIWceMwA3wq
+	 mokldCN19W9aCfLEs5+Pd2njdEYaNxq4+J9o3ZP04xmsdvsh7QqzfB28WcsgNwqqtOsP/
+	 Go2p/JevCEOw1kO3rHDK32oj0xbkUgIFan0kn/+9qjh3/hYbQhhLwSsOFwQlQDyMnzo3Y
+	 3MVXd1ZExZhZb66XGXc5vQDq+6KLsHse2l+ZgQL8faBqyXmk2c9DpDzaYimYgGgZYT+CH
+	 LNdg+qcRI1dA/uQkNlwJfm1MGl15e4q9AZNjEBbikfmr3fcjV4NjrbvcyeKSzlf2NzQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798535495;
-	bh=PZ3/J5KLYqOiByl1jnkI8BcKDip09tzwEhSl/4sHnHg=;
+	s=default; t=1798535509;
+	bh=dutSr27Jq+da9UoDPBYT+tWvXSpwgA93WyLHPbobsN4=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=nNU8rrJ23NETDT4K2YC5IJzJRYdbSwyxVcPQehiFTF+5BAj4YAp4A/59+w/otwLZC
-	 AnjDxMiJ9lmmcmQC0A8Xar7pEIYTwIiHlxej/rcfFyPi1+EDT1lbyBqSYtJ8efyjMI
-	 MqDg21+dfP1Rkv6VcnXIYnCsVP1/dcK+FJjyJ8nKJCvd8mNzug97LD+ruvyS6WVP60
-	 dE8smS8+LSvG7JdApyfVdCbn91JXXqlHZqkyhWFs9X/0+bey75qgnvGdQKLU+ihNYr
-	 6Wude1wbR/vL9MQWknjuF7ryxv0pha90tosd+tishfCrrEBRNuqH/Ctd112t4gaLre
-	 IdQQn6iftvV5w==
+	b=bu2byPf95pTs4Q0vku5DJBGkLmf8FH0vS7VI7BLAlc0jjnrGg9voaf5UiSXAF7vqW
+	 KiQbj+KCSlxwLZ65cxZ7n+J/HWUjZjwW+AEs/R5kwQeu0wVgp3MHO0TZcKGkHbdqHW
+	 WTN3SmzTULRdrbOv9ai4VTYSLl74Zy2s2ugZNrMXWCcy7jZHFhp900/TitTavRjX1+
+	 LL7GdmeZx+HAqvwlkggglBkexTewg32kQfoxnHw2j698kk3C223xFMKqaHqaadAhsU
+	 7p7reukmLP75cL+puoxdkQQ2vYEUHylJONbpt2w6OOKR0SuaRUZBvTbR2L75wsrNqh
+	 n22IXYrr+W9iA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DAF4A80562;
-	Tue, 29 Dec 2026 09:11:35 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id E069149E
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:34 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2D00C806B4;
+	Tue, 29 Dec 2026 09:11:49 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 88E4849E
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C66598029A
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:34 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 862DF806B4
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MdhA9OPpu6Aw for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 09:11:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BC8BA80881
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+ id YVE7w67bIIyJ for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 09:11:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 9A18280662
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp1.osuosl.org (Postfix) with ESMTPS id BC8BA80881
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:32 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 9A18280662
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:46 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 7D1AD1A1C90
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 09:11:30 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id A9C2CC12D6C;
+ Tue, 29 Dec 2026 09:11:43 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 4B8C160772;
- Tue, 29 Dec 2026 09:11:30 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 5368860772;
+ Tue, 29 Dec 2026 09:11:44 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 8E42211550051; Tue, 29 Dec 2026 10:11:29 +0100 (CET)
-Date: Tue, 29 Dec 2026 10:11:29 +0100
-To: Yegor Yefremov <yegorslists@googlemail.com>
+ with ESMTPSA id 8149511550051; Tue, 29 Dec 2026 10:11:43 +0100 (CET)
+Date: Tue, 29 Dec 2026 10:11:41 +0100
+To: Jun Yan <jerrysteve1101@gmail.com>
 Cc: buildroot@buildroot.org
-Message-ID: <azN5O_wPYDZksryr@windsurf>
-References: <20261229002055.3551082-1-yegorslists@googlemail.com>
+Message-ID: <azN5RjoaHQslRUr6@windsurf>
+References: <20261229061344.1472090-1-jerrysteve1101@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261229002055.3551082-1-yegorslists@googlemail.com>
+In-Reply-To: <20261229061344.1472090-1-jerrysteve1101@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/can-utils: bump to version 2026.12
+Subject: Re: [Buildroot] [PATCH] package/fastfetch: needs wchar support
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -106,23 +106,27 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 01:20:55AM +0100, Yegor Yefremov via buildroot wrote:
-> https://github.com/linux-can/can-utils/releases/tag/v2026.12
+On Tue, Dec 29, 2026 at 02:13:23PM +0800, Jun Yan wrote:
+> fastfetch builds src/detection/gpu/gpu_windows.c on Linux as well (for
+> WSL GPU detection), and d3dkmthk.h includes <uchar.h> on non-Windows to
+> get char16_t. uClibc-ng only installs <uchar.h> when wchar support is
+> enabled, so the build fails with:
 > 
-> - Drop both patches, they are included in this release.
-> - CMake now always looks for pkg-config, so add host-pkgconf.
-> - Enable the new optional GPS support (j1939-vehicle-position-srv)
->   when gpsd is available.
+>   src/detection/gpu/d3dkmthk.h:13:14: fatal error: uchar.h: No such file or directory
 > 
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+> Add a dependency on BR2_USE_WCHAR and update the comment.
+> 
+> Fixes: https://autobuild.buildroot.org/results/1c721c1fa06a5e1c80e13bd3541be4dc6e29fb93
+> 
+> Fixes: 2c25aaddc430 ("package/fastfetch: new package")
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 
 Applied to master, thanks!
 
