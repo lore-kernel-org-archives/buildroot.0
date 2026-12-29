@@ -2,99 +2,88 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCF6606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 11:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB717606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 11:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=qRH1G4d5
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=SqdcS6wP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7FC7F606E2;
-	Tue, 29 Dec 2026 11:26:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8FE27606F3;
+	Tue, 29 Dec 2026 11:37:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HoSrHDRsdtmX; Tue, 29 Dec 2026 11:26:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org CD9C8606B0
+ id 3_p4jAax8_WH; Tue, 29 Dec 2026 11:37:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 17C80606E0
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798543617;
-	b=ev+Bvr5Z14cmmqh3CUfc+PcPD4YCKYJtWyUhFfIKNjQBerqeFHKiWjFvFvPNr33tLmTq
-	 8al5Ebebh/JB78F1SZqUXXeMjaugeX1l/k6HysBAGDY0dL7tYy/ja1wpnwouIXCGYQu3o
-	 TBATkt5rrm5C7MyD4vgfkvkjFrxQQbyrAVRyxUroSagF1CVuTEk7/KfiSFqUjvaqleyI/
-	 FHwIWJcB1H4cIARkr6QzTBFq+04WFqz5BgCaqeg9YOaEkBMHlvXO9mMOhvE+A9+Q8XZmF
-	 M87R6K/kqcrldOxSEjQRk5NYF1Pf0cXMfGJQ70y86AWntmSXkGGO/QEsQ4PZdo+LtCA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798544225;
+	b=DHKDFaxBdt6dCYeibyuYEVy6w1OvD6S5QmRc4ZJjCAoS955EtInnU4UYSTeHKuObo52F
+	 1so1IpcSbhjJpMrios0bieqdhaUBvtGGFmrl4haZA4c/48WjEJKYGr84Ah0DFu+uIFQew
+	 2I0T8NmWrwhK9osC9ad/JB9QrDIZtQEKrQFMR5xbk0T+MVHBsTYMmim2PMb51/NvvagaB
+	 qcs4wUaCC4WCee/QSDVZgzVuuqavFxmyDxC8AnzYJs7R/DyxBLondJYJGmZG0m5gwlNw0
+	 VkACXee4wTOyHuS+5kHvnkX9mViq7fvia3CYtwDl6ZpX3vVBdpPXz4MhkACemG4VyWw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798543617;
+	c=relaxed/relaxed; t=1798544225;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:Date:To:Cc:Message-ID:References:MIME-Version:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version:Subject:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=G9nCj/Z2dOa1oDyD6sSMdBAXigJ5nMYgm84D/4losDs=;
-	b=hs7qeRD4cqAnGAtpPpxDFP6QBS6t2V4U/V9wzjFHMR/2w3i5Afiokeq+vXcxYBb26+yv
-	 WX266hOJpeWcOwfsTaV68+uVA8Hc3kkqMONJxnN+FtL4iIxPgW3Neosrf66S7E+O0Dg6Q
-	 cYjt7yFc8+QfbEeSrotvhC5ljr6+reyWQbCzsrUJK9dh6NgIjBCKxgTgzO48HzStVQ9r0
-	 7Lvkqp0KSHvi38Mjn3rllSXcgShTcaC7hiN5ArWM8ZCAlvnHRQMPo2pLPveSNOm+9cuAm
-	 EQIplGPjgsnc9AkzTDC4D0E/98PKfrRUlYG8/mkZQoqqLAPheQlh7X5ySFuafJvHWOA==
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:To:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
+	 Errors-To:Sender;
+	bh=1Mtr6kxC+HWDjg1ejNcsy7zTnRgv2FOLWtmWa2z7pTY=;
+	b=hXGtoeeGnMPgDQPPO4SFuKbLW+gM+PkK2wAXVossI57V7+K2IXonl2676IiVIwMMil5U
+	 sXBGkTpAxZliKXwYPofYeEc7Kvdhs58P22vegXy83WCV0XpWxcY7pPQyhOIHmctruxcki
+	 mkcFnFcVCTcjQDLWM5qeyi+ey6buYfSAp4Aw8sOc/z10IgUVD1kAJTB2HhaoUoUfJDH5Z
+	 fKNDtHNW2t1CD6vzWVBEi3FOK/zbr1Kr64sFv5ngM1LhsFuzXmMsxEd206LePnaqfW3QT
+	 5vMTRc5jTdGXIF/z5ET15d8nBkpcq6PubUyzrxOQU2wSTTm3JPTWYDdHxiCfwaSo26w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798543617;
-	bh=G9nCj/Z2dOa1oDyD6sSMdBAXigJ5nMYgm84D/4losDs=;
-	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=qRH1G4d5AkW17R2bi8kkbvnJG4i2cWkEzyreqmZ/ZhzAZMER3S0lVnN+s4GjHx1wy
-	 buSXu3YXiwK0QnFTgHLPkih3TBZkoLAgfzPt3TE338Idt7gTytrg5eWuxGF9idrjA2
-	 FiXElM7d6NCnEc7VCM6Mdk+X8X8yYhlquGSnBGKH8T4xZrahBddSsUewd/uI3gkSv3
-	 KfuRGA0E4y+5/q9nzHP9zPETsG5+0NDEZ6NI4R4uEKOKXkI/eHvp24d+C5dHkJjC9M
-	 j1ts/JaA9AKiDFk5s1PUHTSEWPVRo6aQTUz0YN7bGdZgppAkiDPJHO0cetYtAgfnk/
-	 5KKeisedtagSQ==
+	s=default; t=1798544225;
+	bh=1Mtr6kxC+HWDjg1ejNcsy7zTnRgv2FOLWtmWa2z7pTY=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:From;
+	b=SqdcS6wPkfMtDMLMd8KxzCTn1Nr7scNJNplL9nsX946Wef8ZhdgoFcshlkxfFIu2m
+	 5seuiFa+MOvPPvB7HTaNRTnogUkA00yBDLz/8ISxjm0nRHlj37G7zKHf63AN+rWdhH
+	 h/daqd14A/kY27WltPudpyyc8dApcYInCheFvw8PJedRu9r9EGag4cI5VBs1ifFST6
+	 LlwYYGhWuLPlPrK4dnGf9RoG7e787tmOyeZwUcKApThvd2qA7pURYYRdWHOVkNire3
+	 U8FpBFBM/bpa+ta1abtxPtutnaZ5eZzHyu4u5/8Tj4ftHRCeS5uleMQ14HYvaYRSW1
+	 41ov/Jbq7xvUA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CD9C8606B0;
-	Tue, 29 Dec 2026 11:26:57 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 04B771A6
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 17C80606E0;
+	Tue, 29 Dec 2026 11:37:05 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8847F1A6
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:37:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 024188065C
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:56 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6E4B84037D
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:37:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EGT-FzygfyGS for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 11:26:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 76D7180649
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
- receiver=<UNKNOWN> 
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 76D7180649
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:51 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 27AF2C16036
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:26:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id B56FF60772;
- Tue, 29 Dec 2026 11:26:49 +0000 (UTC)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sS4YMgRI9Swz for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 11:37:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 05C0440448
+X-Greylist: delayed 536 seconds by postgrey-1.37 at util1.osuosl.org;
+ Tue, 29 Dec 2026 11:37:00 UTC
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.250.0.168;
+ helo=mx.adeep.su; envelope-from=v@baodeep.com; receiver=<UNKNOWN> 
+Received: from mx.adeep.su (mx.adeep.su [185.250.0.168])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 05C0440448
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:36:59 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 45EE111550075; Tue, 29 Dec 2026 12:26:47 +0100 (CET)
-Date: Tue, 29 Dec 2026 12:26:46 +0100
-To: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Cc: buildroot@buildroot.org, 
-	Francois Perrad <francois.perrad.86@gmail.com>
-Message-ID: <azOYkL7dFMec93of@windsurf>
-References: <20261222083950.198742-1-giulio.benetti@benettiengineering.com>
- <20261222083950.198742-16-giulio.benetti@benettiengineering.com>
+ with ESMTPSA id 0D0792BBF6
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:28:00 +0300 (MSK)
+To: buildroot@buildroot.org
+Date: Tue, 29 Dec 2026 14:27:52 +0300
+Message-ID: <20261229112752.11263-1-v@baodeep.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261222083950.198742-16-giulio.benetti@benettiengineering.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH 16/16] package/moarvm: fix build on mips
- with GCC >= 14
+Subject: [Buildroot] [PATCH] package/rtl8822cs: security bump to 5dc6204
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -104,70 +93,57 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
-Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+From: Viacheslav Bocharov via buildroot <buildroot@buildroot.org>
+Reply-To: Viacheslav Bocharov <v@baodeep.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 09:39:45AM +0100, Giulio Benetti wrote:
-> The dyncall library bundled with MoarVM defines two helpers of its mips
-> callback thunks without a parameter type, which GCC >= 14 rejects:
-> 
->   dyncall_thunk_mips.c:28:23: error: type of 'x' defaults to 'int' [-Wimplicit-int]
-> 
-> Add a patch, submitted upstream, that turns them into macros.
-> dyncall upstream still has this code.
-> 
-> Fixes:
-> https://autobuild.buildroot.org/results/a8b244d6621fca32558e46a68e16048d7655dc2e
-> 
-> Assisted-by: Claude Code
-> Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Fixes memory errors in the handlers of the files under
+/proc/net/rtl88x2cs/. The file odm/cmd is writable by everyone, and any
+local user could crash the kernel by reading and writing it in parallel.
 
-Thanks, applied!
+Other changes since f4263fc:
+ - build with Linux 7.4
+ - WPA3-Personal (SAE) connections work
+ - system suspend works on hosts that do not keep the SDIO card powered
 
-> diff --git a/package/moarvm/0001-dyncallback-fix-mips-thunk-build-with-GCC-14.patch b/package/moarvm/0001-dyncallback-fix-mips-thunk-build-with-GCC-14.patch
-> new file mode 100644
-> index 0000000000..279eb30900
-> --- /dev/null
-> +++ b/package/moarvm/0001-dyncallback-fix-mips-thunk-build-with-GCC-14.patch
-> @@ -0,0 +1,35 @@
-> +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-> +From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-> +Date: Tue, 22 Dec 2026 09:33:51 +0100
-> +Subject: [PATCH] dyncallback: fix mips thunk build with GCC >= 14
-> +
-> +hi16() and lo16() are old-style definitions whose parameter type
-> +defaults to int, which GCC >= 14 rejects:
-> +
-> +  dyncall_thunk_mips.c:28:23: error: type of 'x' defaults to 'int' [-Wimplicit-int]
-> +
-> +They are called with pointers, so turn them into macros that cast their
-> +argument to an integer explicitly.
-> +
-> +Upstream: https://github.com/MoarVM/dyncall/pull/11
+Signed-off-by: Viacheslav Bocharov <v@baodeep.com>
+---
+ package/rtl8822cs/rtl8822cs.hash | 2 +-
+ package/rtl8822cs/rtl8822cs.mk   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-This repo doesn't seem to be the actual upstream repo for this project
-(no commits in the past 6 years). The official website has a Mercurial
-repo, with some commit from 8 months ago.
-
-Since someone replied to you on the PR, perhaps you can ask whether
-this is the right place to get code merged upstream into dyncall?
-
-Thanks,
-
-Thomas
+diff --git a/package/rtl8822cs/rtl8822cs.hash b/package/rtl8822cs/rtl8822cs.hash
+index e62ecdfbfe..9e48f5aec2 100644
+--- a/package/rtl8822cs/rtl8822cs.hash
++++ b/package/rtl8822cs/rtl8822cs.hash
+@@ -1,2 +1,2 @@
+ # Locally calculated
+-sha256  31985c1180b337bc0e89c73dccc37c86d9bec08e983eabbfa2d5bf464d1a8557  rtl8822cs-f4263fc6ecd11465bf60ce142aa76e2e85e2cbf3.tar.gz
++sha256  c35971e5fd659cb8a88dd678f514e75354a9d1b2db9dc0bee2d319a25f2cf01c  rtl8822cs-5dc6204b3b0aca9341a1a13c0050857283ca84c1.tar.gz
+diff --git a/package/rtl8822cs/rtl8822cs.mk b/package/rtl8822cs/rtl8822cs.mk
+index 348b208a19..1c596aac59 100644
+--- a/package/rtl8822cs/rtl8822cs.mk
++++ b/package/rtl8822cs/rtl8822cs.mk
+@@ -4,7 +4,7 @@
+ #
+ ################################################################################
+ 
+-RTL8822CS_VERSION = f4263fc6ecd11465bf60ce142aa76e2e85e2cbf3
++RTL8822CS_VERSION = 5dc6204b3b0aca9341a1a13c0050857283ca84c1
+ RTL8822CS_SITE = $(call github,jethome-iot,rtl88x2cs,$(RTL8822CS_VERSION))
+ RTL8822CS_LICENSE = GPL-2.0
+ 
 -- 
-Thomas Petazzoni, co-owner and CEO, Bootlin
-Embedded Linux and Kernel engineering and training
-https://bootlin.com
+2.56.1
+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
