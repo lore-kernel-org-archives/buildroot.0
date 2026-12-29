@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28AC8606A686
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 12:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBD8606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 13:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=WyA0Yua3
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Bz0xhq5N
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 031A380BD3;
-	Tue, 29 Dec 2026 12:55:13 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BF646808C1;
+	Tue, 29 Dec 2026 13:03:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tXXdGMwDT4Ss; Tue, 29 Dec 2026 12:55:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2739180C55
+ id UXQENoqh_x7u; Tue, 29 Dec 2026 13:03:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org E26D9807DC
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798548912;
-	b=I3sERjMWcGy218DMdAqGWj2cRb2gbqQNccxPHBqOhmQCopMR7RHK9JWkvKVWlQbg6n3Y
-	 TwKngOy0a+4ZMDRwMdMO2ggaJth6oMEU9ihdWtKshuxNlZUo8RweQJcdaCpIjVMcYNoKT
-	 OXnwL7tp6TCEuCp2MfNF7fg8XNwevtKPN742qCiklAdmByPC7OXdHiyBQ5XE5ETFSYV5p
-	 I41uXfF8zIs18nutJMuJuOVcNdfqr8xBElKw1qm6+cy68Wz8gdiqRyxIzyGedbKG5fAXI
-	 /6/F6QGIyfCS/O+ShEJ4lToSoahq2RhnN/cyroatBVf4M1nsVH3e30bguRZjga+9yLA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798549392;
+	b=mUzsR/sEToyChcXOukgxBMQKGgvEhSOjSU8TpqolrXg41FhhZ/KaWu8gdJmM0035d1jx
+	 8uV9ljNGfV78NDCssuYMAzFQsMJ7FWlg4SN/5GtcOBd8TJJ14HxlnsYwxLaqfB7I7/NxV
+	 DWyGLCILXOFpqXFV8mS2uwFEivsRkSMlWuhADsm/+vRK+UXukTps2RtJsYe1BpXC4ivLd
+	 xrybhH88NlXCVwk+57XphIZiIv03aTb+Xd3ngF2JfIbtMwHbsWlGX819axA4roxjpF45h
+	 c+UM951AzZmDbnByrJc/xCiyPvg60O7MeKDWD88GqKY10syqja/ck8iXroK7YqCSXIg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548912;
+	c=relaxed/relaxed; t=1798549392;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,69 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=2JY79UQBBgOTfX1GV4wBuRQktjOBIbY+2xyK3JNNuQw=;
-	b=XWSkxytbLtFULh7l+ov7VqGg6H1RMHMJhitmtWqOODfi7qxfIdFB4d7mi50fCSx/U9Gc
-	 p8cVqvVz06S8Yr5WSaYxzvqYGE3n+isrI/u0nNQ0jX/ISE7r1S38FkeicFPePO9+YOlj6
-	 JJWXb+JhqeZF9OX3Uex0fnRgyM6zHArfJLVBZywH3MUHpaGVj7oBREjBO6PJtjgI2gZb6
-	 dgYS8B+aegO1UK/4FIDEp03bNDr4QPinhi/ZqokVLNILZFPv8n0kgXWg8wUNZG/iaWts0
-	 8n92KZigxGPs0LrUWA9EBZQzg5/1T8ovF35KIvCQ49rY4QCsaWfjsxwBjbm9BZGTkzw==
+	bh=HsigetfcM2rSPa7E+HTN2Ewhw3PoqAxaQZNizObQg8I=;
+	b=ipHstfJ5l2GzxKV7CnE7VvwL5TeJEQnR9tC9DVrGomG6wm7Biqmgnv8uCJ8gH6wsLso7
+	 zbi6oYTEF0tuH76po7kkxzw1t0a/d9jb87Q7D3MVH0qYbHeutp2r0ufTEDTYEZuZrlwCC
+	 /R2B3dErKdyR29wEBNNj4U7Eku4YJ9WJR6GWm97NOy5XNPYuwhoNpJCq1hVQQ1ijCh2Rv
+	 2YONopcLA4w562LJ1vKk2x3+5miLrw+MFR4sEi/GwrC0iakBYKRsYqfmXRTMKoXPeYRdv
+	 2wcsTPadUvZoNUUTU0BSLbAhAXKQculT0vae895Ww38mOywodGFaeH8obVi821LeniA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798548912;
-	bh=2JY79UQBBgOTfX1GV4wBuRQktjOBIbY+2xyK3JNNuQw=;
+	s=default; t=1798549392;
+	bh=HsigetfcM2rSPa7E+HTN2Ewhw3PoqAxaQZNizObQg8I=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=WyA0Yua3XZy/peJjTEvr7raNiIAdFtGAsKTxv91Ky+8DEAwhvjC99G+7Wl/Xg5lxD
-	 G446VNCjcFEXjCgLYyOByxknuvD09QU+LVgHf++wDXC/8afF+1W+OH5ckIde99SaoW
-	 fZ6iq97L1a+h92b5ZjisL7olmadZHme+Uk3LOnTRZO3+DgUzvE5IGos0PMYybWMldi
-	 Fd0pS+8VtYtGSsRFTj9JA13I7LEf266443QymXBYNT7OX8Rv5KpYK0im2iS7x7LlSF
-	 Ladh7LFCeGkzKwqgvlSXg52KTX/N7i62MrY28wcvFTOxBSbq3Cr5+xwWic4tc8gph9
-	 4zFmd7rCsQsCQ==
+	b=Bz0xhq5N/Ni9olnYzHKE/TRgi2uDFgdjmhkcIue9yBSXJC0PACIujYGxC+g5EwWhb
+	 nL90rMeMfxMW4CdEnDYurfXgcXM1LiU8Rfldeg0W70a3u1DUghSJZTYC3QdV6PD6Qd
+	 A95mzNiaLQzJRkWXlV9qv/+9f7FDAkFFHak27UP32PkwmwzpkVztDHchBQgaeLUS3V
+	 +7P3SdUKQsmrpk/X6S98wL821NQXuvlcWo9cgyNVc25hlUmVgNmSUv34QDxnUNkbW3
+	 QIii2/Zwn5k1rRj+pNKhUEFK9V4512hRVaxdViFUIU3xdvuDJPARHgAFb7s4XFlOe3
+	 DMYreO0KteCUg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2739180C55;
-	Tue, 29 Dec 2026 12:55:12 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5F362296
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:55:11 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E26D9807DC;
+	Tue, 29 Dec 2026 13:03:11 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 12F689D5
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 13:03:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 50C19606F6
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:55:11 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id ED029402FB
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 13:03:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id A4TxWi3h-_es for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 12:55:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 63D7E606E8
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FlXZr0SvOg8Y for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 13:03:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 039BD402D4
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
  helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 63D7E606E8
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:55:09 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 039BD402D4
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 13:03:06 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 2C5731A1C8E;
- Tue, 29 Dec 2026 12:55:08 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 087C91A1C8E
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 13:03:05 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id EFAD860772;
- Tue, 29 Dec 2026 12:55:07 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id BD4D660772;
+ Tue, 29 Dec 2026 13:03:04 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 639831155006C; Tue, 29 Dec 2026 13:55:05 +0100 (CET)
-Date: Tue, 29 Dec 2026 13:55:04 +0100
-To: Mahammed Sadik Shaik <s-sadik@ti.com>
-Cc: buildroot@buildroot.org, Bryan Brattlof <bb@ti.com>, 
- Bajjuri Praneeth <praneeth@ti.com>
-Message-ID: <azOtTtQ14yNz5Zfr@windsurf>
-References: <20260922084708.391207-1-s-sadik@ti.com>
+ with ESMTPSA id D65111155006C; Tue, 29 Dec 2026 14:03:03 +0100 (CET)
+Date: Tue, 29 Dec 2026 14:03:02 +0100
+To: Rhidian De Wit <rhidian.dewit@openpixelsystems.org>
+Cc: buildroot@buildroot.org
+Message-ID: <azOvNFGe5h-MB5xi@windsurf>
+References: <20260901071121.834356-1-rhidian.dewit@openpixelsystems.org>
+ <20260901071121.834356-2-rhidian.dewit@openpixelsystems.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20260922084708.391207-1-s-sadik@ti.com>
+In-Reply-To: <20260901071121.834356-2-rhidian.dewit@openpixelsystems.org>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] boot/ti-k3-r5-loader: install all tiboot3
- variants to BINARIES_DIR
+Subject: Re: [Buildroot] [PATCH] Avoid double-free on x86-64 systems with no
+ cmdline set
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -108,39 +108,33 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Sep 22, 2026 at 02:17:08PM +0530, Mahammed Sadik Shaik via buildroot wrote:
-> u-boot for k3 r5 core (ti-k3-r5-loader)
-> install different target image (tiboot3*.bin) depending on the K3
-> SoC boot ROM:
-> 
-> General Purpose devices (gp)
-> High Security - Field Securable devices (hs-fs)
-> High Security - Security Enforcing devices (hs)
+Hello,
 
-BR2_TARGET_TI_K3_R5_LOADER_TIBOOT3_BIN already allows to chose which
-tiboot3 binary should be installed, and this is even mentioned in its
-help text:
+On Tue, Sep 01, 2026 at 09:11:21AM +0200, Rhidian De Wit wrote:
+> Signed-off-by: Rhidian De Wit <rhidian.dewit@openpixelsystems.org>
+> ---
+>  ...i-slot-bootname-to-avoid-double-free.patch | 43 +++++++++++++++++++
+>  1 file changed, 43 insertions(+)
+>  create mode 100644 package/rauc/0002-Duplicate-efi-slot-bootname-to-avoid-double-free.patch
 
-	  The tiboot3 binary name must match with the TI K3 SoC boot
-	  ROM:
+Thanks for your patch!
 
-	  - General Purpose devices (gp)
-	  - High Security - Field Securable devices (hs-fs)
-	  - High Security - Security Enforcing devices (hs)
+Now that the patch was merged upstream, I applied your patch, updated
+it to use the code that was accepted upstream. I also added a Fixes:
+tag that indicates which Buildroot commit this is fixing (i.e when the
+issue was introduced in Buildroot).
 
-Why would we want multiple of those images to be installed? Your
-commit log explains what your change does (which we can already figure
-out by reading the diff), but not *why* this change is needed/useful.
+Also, I fixed the commit title, which should have been prefixed by
+"package/rauc:", as reported by Giulio.
 
-Could you provide more details on what you're trying to achieve?
-
-Thanks!
+Best regards,
 
 Thomas
 -- 
