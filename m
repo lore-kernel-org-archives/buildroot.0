@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1E5606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 14:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D56606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 14:23:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gGGQhIXa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvSg6rXB
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mVgHr1VZ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s8VMfFEu
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0DB3060672;
-	Tue, 29 Dec 2026 14:23:00 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 75F2F80C36;
+	Tue, 29 Dec 2026 14:23:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QVsdxArzmsGq; Tue, 29 Dec 2026 14:22:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org F3A1B6068B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554179;
-	b=HjXP/kP4cmmanondM2tK2+NgMWKcyqH11JSdP9GDI1PQtX2QBx4na5m0RhFyBIN5FDOm
-	 GtLFsLqizRlauK/oAz0jccN/tiFOn4raNsnNwfKusSRC8d89QFOCNVVO1Sz+l3IDjNyot
-	 dcM0nQsGBWIT2KnfgtEq0AuqCHjaSa/LBALmBmqTKXgOMKgpMvQTjliWls6Ajr2W22m9d
-	 v81ToiP9U8O3kvEQHuEkINum+WTG21YKtsoABBiv9TIf934U4i/6JOr2B2TqFnj3bBunm
-	 OSf+caCHZgLs2yzUHhGl9vGIKGjd+ALlRp21SMXQ/Peu4V0nbT0CGiz/65ZeDYdWhaw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9LE-jeP8z4xP; Tue, 29 Dec 2026 14:23:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 539D380C09
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554184;
+	b=loVJyaDFsXIbjKDXLDWhiO3x/2jdJAmSMaD4XKFgx+JKaE3NHSoLOfs+Ki9FQt+Tt4TE
+	 OwwYc1Gj8G3WbXjg1PFfX0qPjp3w828lwT4b+1IVqbboqhMWzCycftQ3nyanc2dPDxL1c
+	 DltKhG0iOuyQPg2Iw0Epphfy+3O+9oSiOax7AyFYGjFrZVDbaVEAef5eOdaaadqnETczx
+	 /+rvO+zzFwjr7WzgyGNRG6uUoM5TyoqxOB/Wyo31NrWH/XQiix5o2ogQjYfZef1ihhFb4
+	 P0zQoQNbaAcMJkJXH2w+u1pFLLaObbnwKwsZnPGlbIL9lTZmprFLGKLmHdbiHQNMdpA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798554179;
+	c=relaxed/relaxed; t=1798554184;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,112 +33,113 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=VOienvmrlBLkY+2rUWU+km3IR7lF+vgGsej2lL1uw0k=;
-	b=Zv0yrI7+qJnFzsOfHjrGpefJLKGfSbqBN6ns6USAYKtWPptar4QAPaTH/VrcUw4cQJsu
-	 PDgXidPCRcbTEPm6Pbg3ZN1KgW1H7qmRxe0fmDeUWQ+1eUHw29MsLkIdC4ghFx0b9kPxP
-	 Q6fGHiN4o2Zgr7wSBwDIHo8qjch5XpT4NErYmBDii2c0XsG+JseD319EE7rt8IuNDBfIy
-	 iRcI6spMB+cylH6kGmtIDvvZLunEZPOeuaHWOQyAOy71yqPiw162MYxSpAHnEozMoH/J1
-	 cOuCbMgZZQ7Sqmd2EGfhHBm9F3FNhDclJWsncruJtQctH+XQTYHRUJvBnbIK88kUfGA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=VJSVSml4yCg197EJhBaUO35eKNyH9NbTXJWMTl3+8z8=;
+	b=Y84KWZjbFkow+Bnals/Y1DT2D+PfRusg0aN0/IImMmjmeDbPLMANHd96dGCVznkU7IKw
+	 cKalPRq6G8miv9kWtuWZ+ohBNY9MZ778AITEI7nqSmf6ivsFUId0FO3H1Ls5phrkcouoc
+	 7xGaJHb/d9VX0AZBl+omkIlVJlgqbEb+GNJIAJifpVy4aDIQ1QETsk85/PMazNktqzPyY
+	 J4aaJ29r15XTU/LFLz4/JpnFXdsLtZ4Yg+3AK/lWmmi+jkWZQu19NvqUBwEcQOsOOC8tG
+	 k3hRPhtqA6GDLgZcl/dBjzBiYs5+hv34YdeEXe296rwrZP6wWBTejNnN39CGvqHRWbQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798554179;
-	bh=VOienvmrlBLkY+2rUWU+km3IR7lF+vgGsej2lL1uw0k=;
+	s=default; t=1798554184;
+	bh=VJSVSml4yCg197EJhBaUO35eKNyH9NbTXJWMTl3+8z8=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=gGGQhIXafvkEl6piY374rgLpiPQI4HQIF/yMmBGSJ6WYletbhLyRWtThCxRbq5Y7g
-	 2cszAS8HnhUqPl3cw1CAd9dLh/NMi7olBIug/yQPDd8V69cneEfXI7ONCB8+mfvqfU
-	 Pa8ETXAhxKJaCpMVfauuPwzUlfJFsHviKsF9H6svQ9WPT3ck1bkT1KX3uvQTkWMunZ
-	 DUpOSUA1I0cIa5z37xYBwynSDy+Xev+W4S29tX59lLNn9oeh1Yvbx3NN3TcUuM5lqM
-	 UUvS0DnB2J4r7goIOr78vFsld8hIad9ASRv/p7B/Te/Zqpg0/md8bdPxrYpCrHYUS9
-	 seYWBAgyfFLqQ==
+	b=mVgHr1VZ7sNeLjLR0H2wxOyNEboIoc9bKf6UOYl1LWMhpsxEXVrseaoFlxGoioi/d
+	 Pi4RnoBqt3NoOkuJyCeXQ/9lgP9BHh+UQPZkwMISGG5D3AEr0ab+hUoNyvMiYd7a5S
+	 yyEXd4do28PgVMLKUVE9LAmHGzufjNzxqKeNrlenCq+XfWXvPeRzdaPwUK3/bjDclk
+	 TN1f7hpFudovmp/+uPw41KfOQM/bQjntiiJ4GpqG+0ZqqlgyhZ1YqKjKPI9cwV/UA4
+	 qj9dfTPxKrz2LoD90XVpyAFGe0IyRojRne5x3BSOwBaxr+NAK4o+nLZUVYGQXTNNsO
+	 XhpZC+dw4HU2g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F3A1B6068B;
-	Tue, 29 Dec 2026 14:22:58 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 539D380C09;
+	Tue, 29 Dec 2026 14:23:04 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id B8F252A8
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:22:57 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 9E5EE296
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:23:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B67DE4008F
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:22:57 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 840594008F
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:23:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZDkji0Bc_sAZ for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 14:22:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 89A8D4006F
+ id Yzo3sbNIza7v for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 14:22:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 2E1BD4006F
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::331"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com;
+ client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=bvSg6rXB
-Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com
- [IPv6:2a00:1450:4864:20::32a])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 89A8D4006F
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:22:56 +0000 (UTC)
-Received: by mail-wm1-x32a.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so57435835e9.2
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 06:22:56 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=s8VMfFEu
+Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com
+ [IPv6:2a00:1450:4864:20::331])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 2E1BD4006F
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 14:22:58 +0000 (UTC)
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bd85564de9so43723745e9.2
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 06:22:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798554174; x=1799158974; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798554177; x=1799158977; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dub7JSkx5RG169GJqVdPRG8BOZxB/63vssLPL9jrZvA=;
- b=bvSg6rXBHjwJwzMg4+IXx5hdbp5PlqPoBp65IbjBvEj1zqzC4LFGke3M7h/to7n8MX
- HsULEdsNyABx6EqgDrPzCyap/ptZQd+uyYPQQTn7etBwFBLYS79MTVb3V50wPTc93LHv
- dFZnnTw3KVcWwt+MS3qonBp7NFDFJZTk8QabAOCuUCeru7yxS5TrEphgedOaFdoSBsuZ
- GXAuVolNOXj+CVUWdkEjG96zZX3VSoGKJu/YtRlCVz/cOpREjYrbx1EzBaltP220uD5b
- JU7gZkM/QJOPyZLcBZ8yHZF+8AbmmVbMl1jOE4Ma5oj63/82M+yp/Eof8ttcumnOQDdp
- 0m7A==
+ bh=Z/otQWbqx2x1i0O6Uo2uwfff0grI4dGpCxHjPZbIO6Y=;
+ b=s8VMfFEuE0XzO6aUDETwCLrYVfPI9cOhXnViDZouuxp8Ot/4InmR1j80LhbOH/cGy5
+ hAB7zBOBP5GFaZNKkV0xkpXLlA2+FM0hMeOrMdCF1Jh9gegMJ8a6KAQk5k+VIQmyzlFa
+ 5Q1BRmJJHXXCzVuzOjOyQQ3gd8mIVuQnccjQSFxv665V0MOqLfA+hK3IM13QJ2Us4JcI
+ aDHtFBythM83c41kpgDaATB5rpxRoYNG3p0BU2usNX1xtsZAcqE88RC0OMDyWr4ibWAZ
+ fTnApNzVzV0TreMyDCDgjbQXLYnrqB0mQVyZfqTk63mizyJepjm1zuoq+DwItRuAFhvQ
+ HunA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798554174; x=1799158974;
+ d=1e100.net; s=20260707; t=1798554177; x=1799158977;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=dub7JSkx5RG169GJqVdPRG8BOZxB/63vssLPL9jrZvA=;
- b=EvFAgsrImPWKtr0RLjcTweq6GJvtNRODpZOvkxfwJvQ9jQ4rQPuSh7C4IsUcGAFgq9
- s2ooJY4JaTfdyaUsuUXR3GglJu4KRP1uRLfeluUwNBJJ9swY+M2chh7cgEaKSAQOEQX6
- O4I1p53UKfR3/Dzd4egtrmoTgL+srNmG8TEl4Hb/t2XgIVfZVyHsrqhwC4Ic68eAgPII
- /SV9xRDw2gRk/BVASvHm07DmH48pExP+79ScevZXBjpd0isFUTYvoGyksBnYb880ehBq
- UXDsdFPI1InTvS+QkqvPOpD3BABeDYqBVEVQItIVq3btsDGXABA2ir3/FV9u36qBkWF5
- OGCA==
-X-Gm-Message-State: AB4q+uFfPzA/E1h25qu6m6poO4CQPHRKnKJbeFeaZXFXvReO7nvtOiP0
- MI8Bs92864o5gjoyN2/YvZtd8PGQNWgfGQ+iv39Rvdc1ZtwAxfnIhG+Q08kHJVuc
-X-Gm-Gg: AZFdTZcRE3OoeS6mw6JNlkQeDP661C+w3snqoICoIBzDjhQOxbNp6UV7cTppH7kVj0h
- UnU8v6mriy4onAAjaub6CVZmJuz8EMlSHXLu0ibYw9G+uQLy7Vzc1lbt7VfyzWJMyzHMpEMn+GR
- 6mV7mdnsDupS/BGIuiiaEW3KZ3Pzlw/K2sGr9GQTWXU8NMKSK8WUnPyOt+kOymTAUeZBu9MdE4r
- cdHrVi9YjG/piracLETYmCE6KyIWV8TytTXI70iK839I1m3SP9Ol01uVWgcJ1uMZ00cic3Mfi3G
- pcFbYp0PkB0WuevgBRzrAqv0LO4JtOOkP4KdAqdmpRusiaadb1kD+8ESO2w15taGFCklrOj+oJ5
- s4c+LXp3Vbh063zI4111hPYESCudWoyHbmdwSsAA8GUhTUIBSbqXI7jQwv6Dmbdhk17tIrjb/pE
- rzq65h2up6QnXqaWOMuPYa6yqk//QlPbcB0GAcd+rT5S0I6r64O+9DpscQzCIcGU5BgVErjHpSS
- foPDZHR1t6+l9JBvA/hIvmhaQ3f0PGozMj0KV+hNHv5KziajwSv7LcBSJJs3NThcY2LlIgBk/nL
- eOi8T+H9W++h4qwm5+MWTc7xnHO5XA0SwPAUws1IlW8riXQjBq2wF+K4rhe3IL8vmPazxhZQ
-X-Received: by 2002:a05:600c:1d83:b0:4bd:813f:558a with SMTP id
- 5b1f17b1804b1-4bdcf8c0766mr364019365e9.13.1798554173800; 
- Tue, 29 Dec 2026 06:22:53 -0800 (PST)
+ bh=Z/otQWbqx2x1i0O6Uo2uwfff0grI4dGpCxHjPZbIO6Y=;
+ b=UcUyym8Lzv3KLgNFe0MEQmggpgdM3OCSS9QAMZ3ErNFzpx/z9hC4i49k2Byb7GBXzt
+ sv6GcpbI0QHUQ6T6LlrIHm/rFAh9vf0HLw3FyvBCqFilE814qdUpr7CjScbbcsGfx1/k
+ 07kL5p5WChP37eIB6cVxbV31lXaSzuS8FZoH7U7InWMwGF9LwMACEUc9nqVy5cwGcuGn
+ AINViyOGdH+Jswxw++FT1Xqd+dFcKfGzhBaWupdzz1X7UPkxDOmNWDd7zIadxgRs+016
+ fIOYgVnxRYSQE3JgLb/Z33LtXgyg1ABbR0zZZYmBtec8L4eMNGQmtlbJMCbDsvU5XM/I
+ I9Vg==
+X-Gm-Message-State: AB4q+uHMZiaHKsTg5HCKtiqDqoi0QqjPvKjHC/XG0kgOryHYJFJuMDYF
+ lCWWOtoFytI5BwLvP3LPrzTWRQlEPNqeOUuhVRPGcNIyXo1SA/ZAGgLdT4/WISW3
+X-Gm-Gg: AZFdTZeNrSH6Lrzju+QMjfBCnmYv/EirDKcCu5qMhPsryUYg2cEzdYL+3VdzEPiclfK
+ CT6tAGJNWLt2rfGKNVkVycjLqleaMDQ3kaO4h0IFqhBbUe4bcQ8jyK1oM4w9eRYi4e/VoQyjDcF
+ GmkXOe1PX0jwjv9wdF1/pcjV1IYA/0zCkLobHYo9LvlmEkcaTSBbwxCMMnKsKu7Km/utrv8jCkL
+ kcoEBizJ3DSerRqflKHsZLww4ENrg3hGq3rwe4tMdvnaU/8Elg1dGZ60iurEEwpciUY54K3C+ng
+ IGI4NysRlsZesgLp9YKmWSxzsV3b/cNY+IaqQinU1Z+zLJJS2MItwKopHw+k8kcu8TEFk6IuC4I
+ AOSSkOew/s9L2GFXH0JQL9ex38WoogQInwzf2fCPDacNh1EXfKDRSWcfDRco5MR1kcYR/z+CCcw
+ yL6bphMnoQyq3fZ1C867NjxKJ78RvsoAY0m6tEjJ11akXaA/+TxddSCgP7Nq9PDBTpbV40qzXHO
+ FKrmnmbtd+y+KDwZmPdnZYlj2LkuKemWI6ZitlSWpwvVJ3SDiDNft+7t3C7wBk35AIlvGtXbyRp
+ QW2gijE8ywx5qGoHKYdP8EaR14PR0FnP4fEQAN6QyG4A8cJUgq4her9sJMVfsIVcM0tPEPcw
+X-Received: by 2002:a05:600c:468a:b0:4bd:c197:b827 with SMTP id
+ 5b1f17b1804b1-4bdcf8b7635mr387916965e9.25.1798554176609; 
+ Tue, 29 Dec 2026 06:22:56 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bddfe1fc2fsm303734665e9.0.2026.12.29.06.22.51
+ 5b1f17b1804b1-4bddfe1fc2fsm303734665e9.0.2026.12.29.06.22.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 06:22:52 -0800 (PST)
+ Tue, 29 Dec 2026 06:22:55 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Tue, 29 Dec 2026 15:22:44 +0100
-Message-ID: <20261229142250.562226-1-angelo.compagnucci@gmail.com>
+Date: Tue, 29 Dec 2026 15:22:45 +0100
+Message-ID: <20261229142250.562226-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210151112.2421995-1-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261229142250.562226-1-angelo.compagnucci@gmail.com>
 References: <20261210151112.2421995-1-angelo.compagnucci@gmail.com>
+ <20261229142250.562226-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v8 0/6] package/python-pyside6: new package
+Subject: [Buildroot] [PATCH v8 1/6] package/python-shiboken6: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -156,79 +157,191 @@ Cc: James Hilliard <james.hilliard1@gmail.com>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+From: Dylan Bespalko <dylan.bespalko@gmail.com>
 
-This series adds PySide6, the Python bindings of Qt6, and Shiboken6,
-the generator that builds them. It also lets the Qt display of
-python-matplotlib use PySide6 with Qt6.
+There are actually three projects combined in the PySide6 repo:
+  - Shiboken6 (package/python-shiboken6): A C++/Python Binding Generator
+  - PySide6 (package/python-pyside6): A C++/Python binding of Qt6
+  - pyside-tools (Not Included): which contains pyside6-uic/pyside6-rcc
 
-Dylan Bespalko is the author of the first three patches.
+Shiboken6 has two parts, and this package builds both from the
+release tarball:
 
-Changes v7 -> v8, after the review by Thomas Petazzoni:
-- python-pyside6 no longer needs OpenGL, and QtWidgets is optional.
-  Only QtCore and QtGui are always built.
-- The CPE variables are gone: NVD has no entry for these packages.
-- The commit messages explain what the target part of Shiboken6 is
-  for, and why there are two packages.
-- The matplotlib test is split in two: one without Qt, one with Qt6.
+- The host package builds the binding generator. The generator uses
+  libclang, from host-clang, to read the C++ headers of the target.
+- The target package builds libshiboken6 and the shiboken6 Python
+  module. This is the common code that every generated binding needs
+  at run time, for example to convert types and to track the C++
+  objects. It has no Qt bindings: these are in python-pyside6.
 
-The matplotlib tests also need this patch, which is not merged yet.
-Without it, python-kiwisolver does not build on master:
+libshiboken6 does not link with Qt, but its CMake project looks for
+QtCore. So the target package depends on qt6base.
 
-  package/python-cppy: fix build without host-python-wheel
-  https://patchwork.buildroot.org/project/buildroot/patch/20261229110800.2860196-1-angelo.compagnucci@gmail.com/
+Qt for Python has the same version as Qt6. So the package is in
+package/qt6/ and follows QT6_VERSION, like the other Qt6 modules.
 
-With it, these runtime tests pass:
-- TestPythonPy3PySide6
-- TestPythonPy3Matplotlib
-- TestPythonPy3MatplotlibQt6, with Qt6 built without OpenGL
+Signed-off-by: Dylan Bespalko <dylan.bespalko@gmail.com>
+Co-developed-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+Changes v7 -> v8:
+  - Drop the CPE variables: NVD has no entry for Shiboken6
+    [Thomas Petazzoni]
+  - Drop "depends on BR2_PACKAGE_QT6": the package is already inside
+    "if BR2_PACKAGE_QT6" [Thomas Petazzoni]
+  - Commit message: explain what the target package is for
+    [Thomas Petazzoni]
 
-Angelo Compagnucci (3):
-  package/python-matplotlib: support Qt6 display
-  support/testing: add python-matplotlib runtime test
-  support/testing: add python-matplotlib Qt6 runtime test
+Changes v6 -> v7:
+  - No change
 
-Dylan Bespalko (3):
-  package/python-shiboken6: new package
-  package/python-pyside6: new package
-  support/testing: add python-pyside6 runtime test
+Changes v5 -> v6:
+  - Bump to 6.12.1, to follow Qt6. The license files are unchanged
 
- DEVELOPERS                                         |   5 +
- package/python-matplotlib/Config.in                |  17 ++-
- package/python-matplotlib/python-matplotlib.mk     |   6 +
- package/qt6/Config.in                              |   2 +
- package/qt6/python-pyside6/Config.in               |  25 ++++
- package/qt6/python-pyside6/python-pyside6.hash     |   9 ++
- package/qt6/python-pyside6/python-pyside6.mk       |  88 +++++++++++
- package/qt6/python-shiboken6/Config.in             |  11 ++
- package/qt6/python-shiboken6/python-shiboken6.hash |   9 ++
- package/qt6/python-shiboken6/python-shiboken6.mk   |  55 +++++++
- .../tests/package/sample_python_matplotlib.py      |  17 +++
- .../tests/package/sample_python_matplotlib_qt6.py  |  24 +++
- .../testing/tests/package/sample_python_pyside6.py | 165 +++++++++++++++++++++
- .../tests/package/test_python_matplotlib.py        |  72 +++++++++
- .../testing/tests/package/test_python_pyside6.py   |  63 ++++++++
- 15 files changed, 563 insertions(+), 5 deletions(-)
- create mode 100644 package/qt6/python-pyside6/Config.in
- create mode 100644 package/qt6/python-pyside6/python-pyside6.hash
- create mode 100644 package/qt6/python-pyside6/python-pyside6.mk
- create mode 100644 package/qt6/python-shiboken6/Config.in
- create mode 100644 package/qt6/python-shiboken6/python-shiboken6.hash
- create mode 100644 package/qt6/python-shiboken6/python-shiboken6.mk
- create mode 100644 support/testing/tests/package/sample_python_matplotlib.py
- create mode 100644 support/testing/tests/package/sample_python_matplotlib_qt6.py
- create mode 100644 support/testing/tests/package/sample_python_pyside6.py
- create mode 100644 support/testing/tests/package/test_python_matplotlib.py
- create mode 100644 support/testing/tests/package/test_python_pyside6.py
+Changes v4 -> v5:
+  - No change
 
+Changes v3 -> v4:
+  - Split the patch in three: python-shiboken6, python-pyside6 and the
+    runtime test
+  - Bump to 6.11.3. The package moves to package/qt6/ and follows
+    QT6_VERSION, like the other Qt6 modules
+  - Download the release tarball from download.qt.io, not the git
+    repository. It has an upstream hash, and python-pyside6 uses the
+    same file
+  - In 6.11 the generator is in sources/shiboken6_generator. The host
+    package builds it. The target package builds only the library and
+    the Python module
+  - Drop the selects of host packages: a host package cannot be
+    selected. Drop the select of BR2_PACKAGE_QT6_GL_SUPPORTS: it is a
+    blind option
+  - Depend on BR2_PACKAGE_LLVM_ARCH_SUPPORTS, for host-clang
+  - DEVELOPERS: v3 added an entry for Dylan. v4 does not: the packages
+    are now in package/qt6/, which already has maintainers. Dylan, tell
+    me if you want to be listed
+
+Superseded: https://patchwork.buildroot.org/project/buildroot/patch/20261210151112.2421995-2-angelo.compagnucci@gmail.com/
+Superseded: https://patchwork.buildroot.org/project/buildroot/patch/20240812080307.553359-1-dylan.bespalko@gmail.com/
+
+ package/qt6/Config.in                              |  1 +
+ package/qt6/python-shiboken6/Config.in             | 11 +++++
+ package/qt6/python-shiboken6/python-shiboken6.hash |  9 ++++
+ package/qt6/python-shiboken6/python-shiboken6.mk   | 55 ++++++++++++++++++++++
+ 4 files changed, 76 insertions(+)
+
+diff --git a/package/qt6/Config.in b/package/qt6/Config.in
+index 144f965e5c..1c2991e776 100644
+--- a/package/qt6/Config.in
++++ b/package/qt6/Config.in
+@@ -44,6 +44,7 @@ menuconfig BR2_PACKAGE_QT6
+ 
+ if BR2_PACKAGE_QT6
+ 
++source "package/qt6/python-shiboken6/Config.in"
+ source "package/qt6/qt6base/Config.in"
+ source "package/qt6/qt6charts/Config.in"
+ source "package/qt6/qt6coap/Config.in"
+diff --git a/package/qt6/python-shiboken6/Config.in b/package/qt6/python-shiboken6/Config.in
+new file mode 100644
+index 0000000000..d589ec4bc4
+--- /dev/null
++++ b/package/qt6/python-shiboken6/Config.in
+@@ -0,0 +1,11 @@
++config BR2_PACKAGE_PYTHON_SHIBOKEN6
++	bool "python-shiboken6"
++	depends on BR2_PACKAGE_PYTHON3
++	depends on BR2_PACKAGE_LLVM_ARCH_SUPPORTS # host-clang
++	select BR2_PACKAGE_PYTHON3_ZLIB # embedded signature support
++	help
++	  Shiboken6 generates the Python bindings of PySide6. This
++	  package installs its library and its Python module, which
++	  the bindings need at run time.
++
++	  https://doc.qt.io/qtforpython-6/shiboken6/index.html
+diff --git a/package/qt6/python-shiboken6/python-shiboken6.hash b/package/qt6/python-shiboken6/python-shiboken6.hash
+new file mode 100644
+index 0000000000..c0d1217246
+--- /dev/null
++++ b/package/qt6/python-shiboken6/python-shiboken6.hash
+@@ -0,0 +1,9 @@
++# From https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz.sha256
++sha256  0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300  pyside-setup-everywhere-src-6.12.1.tar.xz
++
++# Hash for license files
++sha256  62803a6fcceef9091a129d7293d2469ea332b35d30f5e1bc4c628a9f35f3d29c  LICENSES/BSD-3-Clause.txt
++sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  LICENSES/GPL-2.0-only.txt
++sha256  8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903  LICENSES/GPL-3.0-only.txt
++sha256  da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  LICENSES/LGPL-3.0-only.txt
++sha256  40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2  LICENSES/Qt-GPL-exception-1.0.txt
+diff --git a/package/qt6/python-shiboken6/python-shiboken6.mk b/package/qt6/python-shiboken6/python-shiboken6.mk
+new file mode 100644
+index 0000000000..759f26f021
+--- /dev/null
++++ b/package/qt6/python-shiboken6/python-shiboken6.mk
+@@ -0,0 +1,55 @@
++################################################################################
++#
++# python-shiboken6
++#
++################################################################################
++
++# Qt for Python must have the same version as Qt6
++PYTHON_SHIBOKEN6_VERSION = $(QT6_VERSION)
++PYTHON_SHIBOKEN6_SITE = https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-$(PYTHON_SHIBOKEN6_VERSION)-src
++PYTHON_SHIBOKEN6_SOURCE = pyside-setup-everywhere-src-$(PYTHON_SHIBOKEN6_VERSION).tar.xz
++PYTHON_SHIBOKEN6_LICENSE = \
++	LGPL-3.0 or GPL-2.0 or GPL-3.0 (library, module), \
++	GPL-3.0 with Qt-GPL-exception-1.0 (generator), \
++	BSD-3-Clause (cmake)
++PYTHON_SHIBOKEN6_LICENSE_FILES = \
++	LICENSES/BSD-3-Clause.txt \
++	LICENSES/GPL-2.0-only.txt \
++	LICENSES/GPL-3.0-only.txt \
++	LICENSES/LGPL-3.0-only.txt \
++	LICENSES/Qt-GPL-exception-1.0.txt
++PYTHON_SHIBOKEN6_SUPPORTS_IN_SOURCE_BUILD = NO
++PYTHON_SHIBOKEN6_INSTALL_STAGING = YES
++
++# The target package builds the shiboken6 library and its Python
++# module. The host package builds the binding generator, which the
++# target package and python-pyside6 need at build time.
++PYTHON_SHIBOKEN6_SUBDIR = sources/shiboken6
++HOST_PYTHON_SHIBOKEN6_SUBDIR = sources/shiboken6_generator
++
++PYTHON_SHIBOKEN6_DEPENDENCIES = \
++	host-python-shiboken6 \
++	python3 \
++	qt6base
++
++PYTHON_SHIBOKEN6_CONF_OPTS = \
++	-DBUILD_TESTS=OFF \
++	-DQFP_SHIBOKEN_HOST_PATH=$(HOST_DIR) \
++	-DQFP_PYTHON_HOST_PATH=$(HOST_DIR)/bin/python3
++
++HOST_PYTHON_SHIBOKEN6_DEPENDENCIES = \
++	host-clang \
++	host-llvm \
++	host-python3 \
++	host-qt6base
++
++HOST_PYTHON_SHIBOKEN6_CONF_ENV = \
++	LLVM_INSTALL_DIR=$(HOST_DIR)
++
++# libxslt is only used to extract the documentation
++HOST_PYTHON_SHIBOKEN6_CONF_OPTS = \
++	-DBUILD_TESTS=OFF \
++	-DCMAKE_DISABLE_FIND_PACKAGE_LibXslt=ON
++
++$(eval $(cmake-package))
++$(eval $(host-cmake-package))
 -- 
 2.53.0
 
