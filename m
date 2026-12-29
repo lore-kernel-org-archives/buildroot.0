@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6128D606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 21:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0576E606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 21:02:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=kSyLYYWY
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=s8VwEKJN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3655D80AA0;
-	Tue, 29 Dec 2026 21:00:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C03B9404F5;
+	Tue, 29 Dec 2026 21:02:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id F5gHQhkcX8zJ; Tue, 29 Dec 2026 21:00:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5012E809A7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798578053;
-	b=NdTCQ1oEUsSgztYyUlooiAu4Et01ZIO6oyX5Gf2jxhzBGMS9CcxhPMOYiDR2zqt8+v/0
-	 ethrP5KwmdANlQi6VwaIuIuHr+BBh5TV2DpAUH5dOxHvra1L3x3n7cdfClAEKI82sunIY
-	 hGbrn9oI5tdwBZaMQMBzyquTmRH85GhtjpcFI43z14Ap321WhhwqHLgCrprQv5E4nalsn
-	 fSOwuURrIIw1923wDvNB3z88wv1XsZgCTa7Hc1MdSfOXnvApfKA877n04rrASNR/40VYN
-	 vtMMMSj6rSFP7Dv0wMrHt0qbtIy64uFdhH035IY2mOBnswVkmEoghs8rX1KEEShMKJg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uUWtdJuA4M1R; Tue, 29 Dec 2026 21:02:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BD8434051A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798578159;
+	b=s1OhXEiDcFade+sCRcN2qDr/pI0K8NInCUOJ5w5fk/CXqMFtEigEy2w7m1Slyff041XR
+	 T6ylMJluilAfhxgpMJ6CG0uewV6dXnzWkKvFjCN+bkY9iQWJFkORNg71JqvKgU3cTPw5c
+	 UXjzNfyIOuYDOFN7mtaUI1OwGxZCkBbsC3mlX74u5wv9PoU4BDnNuB3V9qTwdEkWB3Ce+
+	 rTaqbN6Pj4yDYwPOi9uy6ZsgjO9tYU6DynMHHfxpfVmlJgi/iVMupcUGdqqnzDtsaLS6p
+	 Yus4RUGbWEPqXkw8EY5Xq281MhI+QnXO85+Cg+T2fjfy2fbHQGt1T9siu11bUCWQV9A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798578053;
+	c=relaxed/relaxed; t=1798578159;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,72 +31,72 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=IwZP3jY44XRlTbyuTmn7usks/qPRzbwD78ebBDYNm8I=;
-	b=VY8dMeh6l/97aM0z8FwXfANzG/OdY5ho1yon4Pdhh97ZYLlb1n3h/pS37HZJrxpKgEOP
-	 cQy1E+B9mBdN9Y9AQcRr2Z5y0tT6HegtZUuz/3NbF7AoGYNwSPyJP+Vffaagh2KEAOYXW
-	 2mH7Owln7CYmtjcrPPQ/nEMMr9G83Ju0Vnt+Qu2Wm2GPQG9tK+r9hpM6YQogI1h2U5Vx2
-	 8P76Woi7FsgC92mt8BoSIq2rVo6GIziGTG7pGA8/3uuSBlNFLn/bExExoH9LmHydDOGdV
-	 WsGo1Ff4OvppM/521M4CcJhV7zt9tvYySntH5vczkyTnCCtc6G6tyXOY3hYnLITydgw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=EtcBZgwD98JT4lz8tj6b8DVwT3vz8P4HX4j96t2SLdk=;
+	b=YP1NnND180VerwsgINRF2Q7VQXnwFGDE//XUBc5+Qq5566vZSOZgeMadpBKlem8t1dEM
+	 izD9bd8v5mG7TzTJlXZQpc8ZfYQh+HPdPLV030JrQpKOHJnsHTP17dg5JP/BKr8IcdNgN
+	 kyzKGMb5c+TbBOKEopI3/1wktziCatiMQuoOQ5NmC4TqLh+I70R7rcFypE+mD1OSMk85z
+	 P0YWWVVoCovY3ifiHRdXOjKLW36qyb52TpDnBHJlPLMx3bCHQc6YaND6VL9TEXKSjWohA
+	 14h/M2D9k13sNN5+VAMR9HgPh/gVruAaUYQgLpTg7maccOsSdLixFGhLvT/2v1eWhrQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798578053;
-	bh=IwZP3jY44XRlTbyuTmn7usks/qPRzbwD78ebBDYNm8I=;
+	s=default; t=1798578159;
+	bh=EtcBZgwD98JT4lz8tj6b8DVwT3vz8P4HX4j96t2SLdk=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=kSyLYYWYj/cv2pTU6jRc/FmRlcfNtNUnXeX+d98MIjzF6+VIY8aweXDfsGbvasz/K
-	 MahdM7AkGSnhssKMUWUlAMxRPFg6g/FDkkK+RzxUiGuiQk22Mt/Gbj9vTVSRRo1vFT
-	 bI8QtRfjF/a3JpYntlyPZgQ1uxM3KGTgnc9RYOUXlRBk126CQxqH5oRQ84rDaOYjQr
-	 MCOHmwAGOShYtzdmERV18DSE/dV7rG1WPwClTZQI4j/Cc/KJoCF6a1FN6gSiRPSTH9
-	 cwr3rCWNyHjfJfBibWHme73zT7Lw83GlcFTfkA58RVQHGo8BUx1PDA5DsHCrI9Hkyo
-	 ylyPyrSXNETaA==
+	b=s8VwEKJNP1/rOIHuZbm8mBkaMbwO0aRn8FIBV/SqfK0h8I/YmslLITObqKAU1w7zx
+	 t6aKNZWw/0Y1NJiQdez3emVs/i1PS7wPOoyzDM9G8JvXUvXVB21rkK6iNRbLcoB32X
+	 e5tFbC8kIBaNYqi7In9oOjt8dVtLHPVvYF0eMBEso3aZ2viBMTF5dbNAhHsxCuFAVX
+	 TUpMDlYO7+llk5vfMKlB89H8ZKvt0nzEq3ZH14S4aDmLGL1B5UAuY/fKpGe9KmB0f2
+	 p/MJM5gsdD3KZkucdM4fS78X6DsD4rOqvo+C/RxI5RYbZ+mJaZvS+nQduYaS1uLC51
+	 4ZnEwqDUjeLkA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5012E809A7;
-	Tue, 29 Dec 2026 21:00:53 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id BAA5E3E9
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 21:00:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BD8434051A;
+	Tue, 29 Dec 2026 21:02:39 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 34C852F5
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 21:02:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9FBB8401D4
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 21:00:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 10D2C808C5
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 21:02:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uI7IrhuPL3fl for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 21:00:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 8E6F940127
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
- helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id N-nQdbhTJRdF for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 21:02:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org F2AD7808C1
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 8E6F940127
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 21:00:50 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id F2AD7808C1
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 21:02:36 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 9C2474E41B30;
- Tue, 29 Dec 2026 21:00:48 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 9FF0CC1BDDE;
+ Tue, 29 Dec 2026 21:02:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 6BCCB604CB;
- Tue, 29 Dec 2026 21:00:48 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 5274F604CB;
+ Tue, 29 Dec 2026 21:02:34 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 2DDB51155006D; Tue, 29 Dec 2026 22:00:41 +0100 (CET)
-Date: Tue, 29 Dec 2026 22:00:41 +0100
+ with ESMTPSA id 3BA8711550051; Tue, 29 Dec 2026 22:02:32 +0100 (CET)
+Date: Tue, 29 Dec 2026 22:02:31 +0100
 To: Thomas Devoogdt <thomas@devoogdt.com>
 Cc: buildroot@buildroot.org, aperez@igalia.com, fontaine.fabrice@gmail.com, 
  gregd72002@gmail.com, joseph.kogut@gmail.com, ju.o@free.fr,
  judge.packham@gmail.com
-Message-ID: <azQfXCEbmHzMZr-x@windsurf>
+Message-ID: <azQfgpWU_eDh54g9@windsurf>
 References: <85f2856a44d51d39836c38b1b475affd@free.fr>
  <20261205140310.2400263-1-thomas@devoogdt.com>
- <20261205140310.2400263-6-thomas@devoogdt.com>
+ <20261205140310.2400263-7-thomas@devoogdt.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261205140310.2400263-6-thomas@devoogdt.com>
+In-Reply-To: <20261205140310.2400263-7-thomas@devoogdt.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH v2 06/11] package/libsrtp: bump to version
- 2.8.1
+Subject: Re: [Buildroot] [PATCH v2 07/11] package/seatd: bump to version
+ 0.9.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -113,19 +113,72 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 03:03:04PM +0100, Thomas Devoogdt wrote:
-> Release:
-> https://github.com/cisco/libsrtp/releases/tag/v2.8.1
+Hello,
+
+On Sat, Dec 05, 2026 at 03:03:05PM +0100, Thomas Devoogdt wrote:
+> Release tag:
+> https://git.sr.ht/~kennylevinsen/seatd/refs/0.9.3
+> 
+> The new libseat backend calls fork(), so the package now needs an MMU.
 > 
 > Signed-off-by: Thomas Devoogdt <thomas@devoogdt.com>
 
-Sorry for the delay, it was separately bumped to 2.8.3 in the mean
-time, by commit dc4e9a6040494996fc85adeef7a933d55bc41380.
+Applied, but after fixing a few things.
+
+> diff --git a/package/seatd/Config.in b/package/seatd/Config.in
+> index 5473b237cef..c7ea750f377 100644
+> --- a/package/seatd/Config.in
+> +++ b/package/seatd/Config.in
+> @@ -1,5 +1,6 @@
+>  menuconfig BR2_PACKAGE_SEATD
+>  	bool "seatd"
+> +	depends on BR2_USE_MMU # fork()
+>  	select BR2_PACKAGE_SEATD_BUILTIN \
+>  		if !BR2_PACKAGE_SYSTEMD_LOGIND && !BR2_PACKAGE_SEATD_DAEMON
+>  	help
+> @@ -21,3 +22,6 @@ config BR2_PACKAGE_SEATD_DAEMON
+>  	  Build the seatd daemon and support for it inside libseat.
+>  
+>  endif
+> +
+> +comment "seatd needs a toolchain w/ MMU"
+> +	depends on !BR2_USE_MMU
+
+No need to add a comment about MMU dependency, it's an architecture
+dependency.
+
+> diff --git a/package/weston/Config.in b/package/weston/Config.in
+> index 0cf20670e5b..78890ae4105 100644
+> --- a/package/weston/Config.in
+> +++ b/package/weston/Config.in
+> @@ -1,10 +1,11 @@
+> -comment "weston needs udev and a toolchain w/ C++, locale, threads, dynamic library, headers >= 5.0"
+> +comment "weston needs udev and a toolchain w/ C++, locale, threads, dynamic library, MMU, headers >= 5.0"
+>  	depends on !BR2_PACKAGE_HAS_UDEV || !BR2_TOOLCHAIN_HAS_THREADS || \
+>  		!BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_0 || BR2_STATIC_LIBS || \
+> -		!BR2_ENABLE_LOCALE || !BR2_INSTALL_LIBSTDCPP
+> +		!BR2_ENABLE_LOCALE || !BR2_INSTALL_LIBSTDCPP || !BR2_USE_MMU
+
+The correct way is:
+
+@@ -1,4 +1,5 @@
+ comment "weston needs udev and a toolchain w/ C++, locale, threads, dynamic library, headers >= 3.0, wchar"
++       depends on BR2_USE_MMU
+        depends on !BR2_PACKAGE_HAS_UDEV || !BR2_TOOLCHAIN_HAS_THREADS || \
+                !BR2_TOOLCHAIN_HEADERS_AT_LEAST_3_0 || BR2_STATIC_LIBS || \
+                !BR2_ENABLE_LOCALE || !BR2_INSTALL_LIBSTDCPP || \
+
+Also, you forgot to propagate this dependency to wlroots reverse
+dependencies, such as cage and sway.
+
+I've applied after fixing those issues.
+
+Thanks!
 
 Thomas
 -- 
