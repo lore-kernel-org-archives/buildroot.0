@@ -2,140 +2,141 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17653606A31F
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 11:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CF2606A31F
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 12:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=JfIBFFb0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4zN8Phx
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HxgZxxld;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tjbixIdM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E3D25606B0;
-	Tue, 29 Dec 2026 11:52:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DCF7A606EB;
+	Tue, 29 Dec 2026 12:28:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BEis0M8J8Gdz; Tue, 29 Dec 2026 11:52:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E6A78606BE
+ id paCxi8gkLY4k; Tue, 29 Dec 2026 12:28:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 492D360702
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798545154;
-	b=ayiXshB03P/ERDCzV0HmIWMXfFqyotK6uBVlqvLjx8TbMfKF1DnHHnFsvnl0jWZxRsep
-	 JfCxuX0Yu/CAwvAahsD1XyYchEB/kTO6nNO13yGxVPf5gmen9T35bc0AFfgkgxkEieDC8
-	 B05o8LQbH1HMe5k0GfYShTNn1zadNKDbIAW47QR0IWGCjcvfBhal+q75J+k41a2p8lD0v
-	 Wi7+BLDlqPneJpa+A30MLDHGe7JmSZQ12wzJOCtEUPHoCsgJFlXEJzAp6fCEnMANRZYOj
-	 ynDSCO36tW39DI4hr5rZbrhvya9KQRnTosxRctg7ofW7DipFeCcYBxowzepctjWcw1A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798547297;
+	b=A8Tra4zTBqv02G2i1Z43sTYIXzNr/v5fDFOvIebSTa30+4mkUnmFXKsJ2dRvU7jSWNfz
+	 5BtB5anI562IfYzpnFfwAeiRXTR3dTEPDVuFSapPD0OWi0F2NdC1oyLilzLSHHvCoiBkQ
+	 JQpZ7nvswoTC/wywsCFqMQmvT/pktLxZU444pSlhdHJI7HQUGatPHPsjCz0rgGlnPGSCC
+	 L+QC6NMcCk8ev2pD9pLDhgiNeXtsWgwT3NFxuQBw8X0IjKqBCm/Wld6rBi6PjxbrdEz7v
+	 /V5XJeEhpBWv9XbQ78b7dTXnO7PwQP1c2BZ8Qmj9lS3uDEb7+VGyQQI1+bywtuE6aGw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798545154;
+	c=relaxed/relaxed; t=1798547297;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Received:Received:From:To:Date:Message-ID:X-Mailer:MIME-Version:
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:Cc:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=FSy/gUSBtSx3a8eMmS+d9iyYuk+QfpBWsXRKVdw7sPc=;
-	b=YhnRxIC0KI++vM1UZCSJXoFb6eKfi6HGZLTU6Qagd4xg2wCB8HUDPWJpfmgbGWAARYFL
-	 KomgIi2bNUjTPwG+UuSaJsGklwl5YG9Pc0neCr/T/bMHG8dhub01O8gWxM+72wcPzfdi1
-	 pIaHWQdMPQn4ppMjpnEiTfMo0ZSdeA74BhMgIF3lQ3m0aUu0Xb6+ddQSfHYP4YkLIa7H/
-	 Ah5KpKMfcxkRp72dTqAq+DYSl7GW5zHwRwEYiy7/lDT9o5ohlNQy30RuX6G93Yh5B0P9Q
-	 5vd+JExzmxepuq+Eeux3sK0cowQR81PG8V6JOEIjIqZcfQNXVccjSkJoXXRjZuaxyUg==
+	bh=IO8aqLEjE8I61Pq/4GJBlyNSeOuXiW/UOvuUQ6TsIYs=;
+	b=WSX9/HA8Gqe5kYe/TTZjONI61LyzII9419FDbnuy+RBhAhpL3B9L4bnj7H2sHuj9K5x9
+	 6VG5uUX/PM0cKFtAfD/8nI/oWYxTbcQMkjKQ7I9/IZBk+rnP4/maE8Qnfh3bN0YJMyGJ5
+	 8xsAR9uJ2MST7i67xSBoau6Or1uF0uzjNVM/Et/o8QPL+MkOIsWsv61ujshkBJ28HSIUt
+	 pHT9HXq59uh2N4bSALlFvD6S32LWAZWYWmyWDINhYUNkcjcMhnQ0uzLvA+6RtGpHdoYFl
+	 dkn4dSQnHXVD+abgAcNOyQ+roPEJt33FfCjWCaIY2VLH109toAsxA4T4+WYdX3nMHnA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tjbixIdM;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798545154;
-	bh=FSy/gUSBtSx3a8eMmS+d9iyYuk+QfpBWsXRKVdw7sPc=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=JfIBFFb07BsmrFolOj4S/BW69wnh0mXF+CKKr2Ipoy6ggDyOVThFVrA+20i1SHFZU
-	 nAhiFXh9r5vdNz/dgNS8CHA7EwKyd2koKkHj5ChLJ8WuvdsKr8X+9s/nuB2L3ieG/v
-	 yTsjNNKeT/hLfzuWwYZOKr0RcCQ6br+3L5JfZSpGsqY+coaUUitDlzJZaDmvW9kRTh
-	 jFArah/j/ywM66LSZzLTJdbk5T0k6H5WDngqxiLsZIpZYWSgxjBYMJNSRTZkVexGCR
-	 DqgBMfboc6tfMqgaQdH5jgFg/RLbwllC7S4KLZZvLcx349WqiAx04oUo01awMWwkLz
-	 1XRHK8ldYscoA==
+	s=default; t=1798547297;
+	bh=IO8aqLEjE8I61Pq/4GJBlyNSeOuXiW/UOvuUQ6TsIYs=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Cc:From;
+	b=HxgZxxld+n7dXDWGdvdDymbziOMnca3+J/qmHQgTD73tpsvI6UdY0jh5lTS5zo1lp
+	 AF8+A0hSDmGCzzw8BRrc+KYZvq4FB/UGDZvMebYOaOtrQW/nRIeS5LfVDd1CgmKnF+
+	 GAMET2KKWKPaJWEEvqIp1SOJuhSN3b3RHKxrswdAr/OuNxZVxrn97uXyvFvnVrP3/T
+	 JyBRJN4ananwFIRtM5SJLnnF6bP88lZb/dRjm/c92XIhL50tsJsMAfaixxP4VD5gI0
+	 AyGJEi4pcmeEY1984oWBNYPrudBJfGdBczSb3srfyodQJhU5BjDIFbTeEFvL9k3XMl
+	 2ms9810hVuW8w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E6A78606BE;
-	Tue, 29 Dec 2026 11:52:33 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id BDB633D9
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:52:32 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 492D360702;
+	Tue, 29 Dec 2026 12:28:17 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 01AC61A6
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:28:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 9DB9580BDF
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:52:32 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id E2ACF606FF
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:28:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gjG8wjwbAhmV for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 11:52:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 667A780698
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rxIoEOdW0v7O for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 12:28:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 43EE560787
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
+ client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=R4zN8Phx
-Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
- [IPv6:2a00:1450:4864:20::42c])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 667A780698
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 11:52:30 +0000 (UTC)
-Received: by mail-wr1-x42c.google.com with SMTP id
- ffacd0b85a97d-4f1540b4945so1834710f8f.1
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 03:52:30 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=tjbixIdM
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
+ [IPv6:2a00:1450:4864:20::32f])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 43EE560787
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:26:32 +0000 (UTC)
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bd882d75dcso51346145e9.0
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 04:26:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798545149; x=1799149949; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798547191; x=1799151991; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=cvUI56C2Ws4gTlNQj4q8Wa16MDT4D6JwmU3tIvbesH4=;
- b=R4zN8PhxHXd49zxN8lRZFMxUeb2O5PR87keQhk8JQ9yHtfOYspfH6ARWXQsnynqn0L
- w2quGf9wI4V2VlxJfIvppMLGDvljWrdr+TCPrQtbkA1cJBlIuyGAJ05JZqspsMjbeIVv
- myFhAore3LxE5vcDkyISvLD5Z9+EyVqbkIkOiYBiqr3kfutBA3JKZyPr+el3GBO6lYok
- iZ7rbrMYSg4mD0ar2JIRlaz+q8oTdjfkzfArC7MoJOCLGuCXjRP/OePa5CnP4cok8V/S
- iqH0Dc+uRJnRzkDQ1y4v0r9aSMC+01HPqFy88Wc/8flNfD7Hsl967O2E7i7JS/ibJfy6
- KYLw==
+ bh=Jgwyg7+FCQc2JMPtNuG/J5Xa4GLpXvDMNMeEqrmMI1M=;
+ b=tjbixIdM98vi0hY325S8ppia2FdfXSXvyEErTJVazFDXIlipc7XKIv3Fnw3ji3Ckr3
+ /fXcBvVGpMSHhWeK58mLDQbHRN2D7ariXwctOD53RwRpqwjSQ15jYxt0jLQgOKwv2gI8
+ bJk5O5IDJuniP5Fhw4B6W669tZ44AqDppcmDAw1C2KBcgz8RWA2oF/wqYixPwEiAY9+t
+ YQ4PPqKX5083Hwux9YJ7g6Jow+T/kpXJNtFcKPtBP64uJpV4hRO/m6M8yLz8ZIUhxkHt
+ p9JJP84lik5kAcTXnQMdsOvwqZaXI+ltqaTp2h1+QVCEP7VpotvwM18FoHne4LM5N73w
+ bNbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798545149; x=1799149949;
+ d=1e100.net; s=20260707; t=1798547191; x=1799151991;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=cvUI56C2Ws4gTlNQj4q8Wa16MDT4D6JwmU3tIvbesH4=;
- b=BeeVNN4uH7vlfLwQvlNLYnnwScvknsX7DY14trMw/GNnc4I1Pz7+/Ea8R0HhyXASj4
- Lh9wzjHGWRLbvOPkrMO3E3a7PRq3Ippea8P4pcYqQqDiJucxU2Y2uaWV8EWfI7wO2Evb
- iA0aS24X4tdAd0V1FBoL8vFnSKwqS/IBgmVhECnhohaetR1kfpL1Od9vh7QrdkdOQ40L
- bNjg1OhU42IOIeAXbrZUsg4P/xvqBdAGtKZW/rlxK5m74otFyxLUY6F2eWSo8KjSAuOL
- NGL8wSDZeQgJdGHjbvBuse1rW2hlX9T9RIL25N3YTx3rhf1o8G1hfN0TZ7OWCREOhwjU
- /TwQ==
-X-Gm-Message-State: AB4q+uGN0YPfFHn82YsTx8H0tUeDDIKq4fjIPSKPx12uA+nPYW91c2cE
- Ty9DKvabdO+l8En5uBsAMHIff4+mQ8snNrRvv1+m6wiim/VCxc5C3q4WWa3PnvYB
-X-Gm-Gg: AZFdTZesKh1IOwlEMdbfZUpl4Qu+JHlsjvOb17a7Dcfd9W8PHTFz59Do+whBuJ0rAsr
- 7Wcr2ZkkNSADgSw3ECUIt9Sn+8vUrJv4DwFT4YZrt2y6YgaTpM3+vVpc49B/Y8U7c8x2fDgYKIk
- +431fcLSevVCuCe6iGJhMOF2Oxpa+NRnjCCs1HIvxoSh03L9fuzN7c2+Fh9D9ZqG36r8d5+ZgTi
- bvfUy457wMJDH2Je1goK4wJm8tJYuRolZYjrGrlZ21VYuI+PZ8SodrfVqwT0gZRL5Lw85+Jtbsa
- FrxWlOvR2BsQLG3meit2F9CbZC6+Ff2zZky8688n5SSpSl+K3L4igeDvahUnVF5YdeqmTiiB5u8
- 2tE+p9rFXngzeZ/jv8KD2vPibxZE4P9ZMk2DJL2pm5PZDj6HiWUpfXedZYBETiI7a3pjOEqDLgi
- w4SDEVH5ItD9mZgdQIvq6mv0ZuzbIA+vV5jut2953IS1Y9PX2O6FGfSDX/RhG737z9sBA5g0InU
- vyFrn2EkHgZSk3u5K62fzZ5KPkw+Hr2tUkO/isKGWsj3WD/Iu49qqAd0umZY3sE6F+0S397Ohxd
- AnwbeKnAqufR1cZMCFlv2OYkBPdS2MWUaN8yaUZV+AjeCtrywa889QSwEeXbzkEQpNi9lC4N
-X-Received: by 2002:a05:6000:2f89:b0:4ef:e174:88e2 with SMTP id
- ffacd0b85a97d-4f00dee9eb6mr35075186f8f.23.1798545148998; 
- Tue, 29 Dec 2026 03:52:28 -0800 (PST)
+ bh=Jgwyg7+FCQc2JMPtNuG/J5Xa4GLpXvDMNMeEqrmMI1M=;
+ b=ukjxUemmD8n4Nkmt1b/OOOLsqdqOhxhdkeSM+0TmhA80iZWS/9sZ8cb7vkseMiw313
+ 2N129fHFE4ll7Oox0iELJK90F1O7iqTlaRiq808cVP8ZRgLicc+0NI3eCbFlezX71y+u
+ gu6M79jDfDz8IBWdF7tpz3ozNlvhpOxGDB1ASBr2pzLOhksN5jewo9iI4S/1ZuvzLYFk
+ N5C0WSNUs+E4Iha5UD5h8MsQQ0bvUVEyO0VMbCU6reyi6n7dWRzo13OuAwK51JCMWA0X
+ mx0I1gTfWtjT+UfKmQVsLtZb5bpXe9Pa90CY88As+wew/jTTcaan+ubzu/jMSWfCwlu4
+ N/Dw==
+X-Gm-Message-State: AB4q+uH4lQRiaMmv+30CzBxwtFcWy2yHMdm4LRd2PnMI1Kd0l9bZvZLG
+ VT+Zp/iwqbNHIeeLCOs/rm7/lH6mJ8O1SVCV6lS+gk6at2r5/9hMe8P+kY3v/mPc
+X-Gm-Gg: AZFdTZe1pRiPhnmfCiZluWC/+xnPdcRKB/+be9HRqHtiarq+zFUsAnB3Vl0GR5ge327
+ IiHK3yoVMJtzpSZz+0M9B6r6OnoYYatkmVmQbzfdvrR3lFoZ70xeDCyg2vyZYMQqTHW1emSIbkx
+ 9TYNPYfwz5aixFEtr6OBM7e03FcbywvbRNwZIuLFjcih2ZbFEisgCsWysrIP1hEBaUqm7Fca/5T
+ 0pBeKbUn8YFU092vxWmQ/fdokxUldImVUYGH9x0nSIYB/f7SZ/RYi/C2VuNdEBFBD8ZEqvqzgyW
+ /o4w5sgTKr3hv6BdZxg5vG++ibzs9MfAWlzd4H9/1RE0in/HibDs4woAecSZogwnw2abZ9Ogyip
+ H5G4/6E4HwnM7SaTLyu+S8rl4DOOe7pmB5BdtZASeaSV6PhGnr47TMfRZHzRdCof8qhQyIR00xf
+ OmXHxt9nKRHzSFQxp7yRfhJ4V8Ewdl3ONNsp+xRb5m5nuuUUAQZdfdY8VPse3EdobjcfANVF5zX
+ AG5mO8MpVGcGacGYX29BMzgh13dxz+JnTewLz7IKkSdRQZ82QPY+veaSiZyKc4ca3jd2vLXw62Y
+ lqfT3Ys2JkjEHux2Dp1NiJn7vVH/VuOrN+BitXEniy63xmqeAl25s1RksM5YvpK3Mfzpk+Wc
+X-Received: by 2002:a05:600c:4183:b0:4bd:912e:4f43 with SMTP id
+ 5b1f17b1804b1-4bdcce55da3mr247734555e9.4.1798547190926; 
+ Tue, 29 Dec 2026 04:26:30 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0bcc1ee7bsm46920957f8f.8.2026.12.29.03.52.28
+ ffacd0b85a97d-4f01653ea71sm47132392f8f.13.2026.12.29.04.26.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 03:52:28 -0800 (PST)
+ Tue, 29 Dec 2026 04:26:30 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Cc: Fiona Klute <fiona.klute@gmx.de>,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Date: Tue, 29 Dec 2026 12:52:27 +0100
-Message-ID: <20261229115227.3169324-1-angelo.compagnucci@gmail.com>
+Date: Tue, 29 Dec 2026 13:26:29 +0100
+Message-ID: <20261229122629.3921987-1-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/httpdate: bump to version 1.1.0
+Subject: [Buildroot] [PATCH] package/libcurl: set CA bundle with GnuTLS and
+ mbedTLS
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -145,130 +146,57 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This release adds a small NTP server (-S) and Prometheus metrics (-M).
-Upstream builds both by default. Add an option for each, disabled by
-default, so the package builds the same features as before.
+When cross-compiling, the curl configure script does not look for the
+CA certificates. With GnuTLS or mbedTLS, libcurl then has no default CA
+bundle, and HTTPS fails even with the ca-certificates package:
+- the certificate of the server cannot be verified
+- only programs that set the CA certificates themselves work
 
-httpdate now refuses -s in daemon mode and exits. Drop it from the init
-script and from the systemd unit: the daemon steps the clock by itself
-when the offset is larger than one second. A custom
-/etc/default/httpdate must drop -s too.
-
-Release notes:
-https://github.com/twekkel/httpdate/releases/tag/v1.1.0
+Pass the path of the bundle, as already done for OpenSSL and wolfSSL,
+but only when ca-certificates is selected. Without the file, a default
+bundle breaks the programs that set only their own CA directory.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- package/httpdate/Config.in        | 15 +++++++++++++++
- package/httpdate/S43httpdate      |  2 +-
- package/httpdate/httpdate.hash    |  2 +-
- package/httpdate/httpdate.mk      | 11 ++++++++---
- package/httpdate/httpdate.service |  2 +-
- 5 files changed, 26 insertions(+), 6 deletions(-)
+ package/libcurl/libcurl.mk | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/package/httpdate/Config.in b/package/httpdate/Config.in
-index 8d3f2c7bef..57e9386b62 100644
---- a/package/httpdate/Config.in
-+++ b/package/httpdate/Config.in
-@@ -9,3 +9,18 @@ config BR2_PACKAGE_HTTPDATE
- 	  successor of htpdate.
+diff --git a/package/libcurl/libcurl.mk b/package/libcurl/libcurl.mk
+index 0fe0cf741c..fad83f035b 100644
+--- a/package/libcurl/libcurl.mk
++++ b/package/libcurl/libcurl.mk
+@@ -65,6 +65,9 @@ endif
  
- 	  https://github.com/twekkel/httpdate
-+
-+if BR2_PACKAGE_HTTPDATE
-+
-+config BR2_PACKAGE_HTTPDATE_NTP_SERVER
-+	bool "NTP server"
-+	help
-+	  Build the minimal NTP server (-S), serving the synchronized
-+	  time to NTP clients.
-+
-+config BR2_PACKAGE_HTTPDATE_METRICS
-+	bool "Prometheus metrics"
-+	help
-+	  Build the Prometheus textfile metrics output (-M).
-+
+ ifeq ($(BR2_PACKAGE_LIBCURL_GNUTLS),y)
+ LIBCURL_CONF_OPTS += --with-gnutls=$(STAGING_DIR)/usr
++ifeq ($(BR2_PACKAGE_CA_CERTIFICATES),y)
++LIBCURL_CONF_OPTS += --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt
 +endif
-diff --git a/package/httpdate/S43httpdate b/package/httpdate/S43httpdate
-index dc87bd0a24..083b93d719 100644
---- a/package/httpdate/S43httpdate
-+++ b/package/httpdate/S43httpdate
-@@ -3,7 +3,7 @@
- DAEMON="httpdate"
- PIDFILE="/var/run/$DAEMON.pid"
+ LIBCURL_DEPENDENCIES += gnutls
+ else
+ LIBCURL_CONF_OPTS += --without-gnutls
+@@ -72,6 +75,9 @@ endif
  
--HTTPDATE_ARGS="-s https://www.google.com"
-+HTTPDATE_ARGS="https://www.google.com"
- 
- # shellcheck source=/dev/null
- test -r "/etc/default/$DAEMON" && . "/etc/default/$DAEMON"
-diff --git a/package/httpdate/httpdate.hash b/package/httpdate/httpdate.hash
-index 10d524cba5..e60714963a 100644
---- a/package/httpdate/httpdate.hash
-+++ b/package/httpdate/httpdate.hash
-@@ -1,3 +1,3 @@
- # Locally calculated
--sha256  bd1f07616c3c41a1c9b014a23b9cf0c8e2c38902a8a75fd7576e556b9edbb6b1  httpdate-1.0.2.tar.gz
-+sha256  a36e8bebe5b10ab3409f965b9890a63526c3c777ba029f9ace5e8e995fc4f92c  httpdate-1.1.0.tar.gz
- sha256  cb7177d68741cb08ed1fade01b9f9cc7d1c56c0e96f3f6ab86f5b455cf99e44f  LICENSE
-diff --git a/package/httpdate/httpdate.mk b/package/httpdate/httpdate.mk
-index 5c5af7d100..a0241f7698 100644
---- a/package/httpdate/httpdate.mk
-+++ b/package/httpdate/httpdate.mk
-@@ -4,20 +4,25 @@
- #
- ################################################################################
- 
--HTTPDATE_VERSION = 1.0.2
-+HTTPDATE_VERSION = 1.1.0
- HTTPDATE_SITE = $(call github,twekkel,httpdate,v$(HTTPDATE_VERSION))
- HTTPDATE_LICENSE = GPL-2.0+
- HTTPDATE_LICENSE_FILES = LICENSE
- HTTPDATE_DEPENDENCIES = host-pkgconf libcurl
- 
-+HTTPDATE_MAKE_OPTS = \
-+	LIBS="`$(PKG_CONFIG_HOST_BINARY) --libs libcurl`" \
-+	WITH_NTP=$(if $(BR2_PACKAGE_HTTPDATE_NTP_SERVER),1,0) \
-+	WITH_METRICS=$(if $(BR2_PACKAGE_HTTPDATE_METRICS),1,0)
-+
- define HTTPDATE_BUILD_CMDS
- 	$(TARGET_MAKE_ENV) $(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D) \
--		LIBS="`$(PKG_CONFIG_HOST_BINARY) --libs libcurl`"
-+		$(HTTPDATE_MAKE_OPTS)
- endef
- 
- define HTTPDATE_INSTALL_TARGET_CMDS
- 	$(TARGET_MAKE_ENV) $(TARGET_CONFIGURE_OPTS) $(MAKE) -C $(@D) \
--		DESTDIR=$(TARGET_DIR) PREFIX=/usr install
-+		$(HTTPDATE_MAKE_OPTS) DESTDIR=$(TARGET_DIR) PREFIX=/usr install
- endef
- 
- define HTTPDATE_INSTALL_INIT_SYSV
-diff --git a/package/httpdate/httpdate.service b/package/httpdate/httpdate.service
-index efacbadf22..2d73b8a251 100644
---- a/package/httpdate/httpdate.service
-+++ b/package/httpdate/httpdate.service
-@@ -4,7 +4,7 @@ After=network.target
- 
- [Service]
- Type=simple
--Environment=HTTPDATE_ARGS="-s https://www.google.com"
-+Environment=HTTPDATE_ARGS="https://www.google.com"
- EnvironmentFile=-/etc/default/httpdate
- ExecStart=/usr/sbin/httpdate -F $HTTPDATE_ARGS
- 
+ ifeq ($(BR2_PACKAGE_LIBCURL_MBEDTLS),y)
+ LIBCURL_CONF_OPTS += --with-mbedtls=$(STAGING_DIR)/usr
++ifeq ($(BR2_PACKAGE_CA_CERTIFICATES),y)
++LIBCURL_CONF_OPTS += --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt
++endif
+ LIBCURL_DEPENDENCIES += mbedtls
+ else
+ LIBCURL_CONF_OPTS += --without-mbedtls
 -- 
 2.53.0
 
