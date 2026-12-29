@@ -1,91 +1,100 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C955606A68A
-	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 12:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF754606A689
+	for <buildroot@archiver.kernel.org>; Tue, 29 Dec 2026 12:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=reynTRv7
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=b/ympeLb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1F19E80C77;
-	Tue, 29 Dec 2026 12:52:57 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 87042606D7;
+	Tue, 29 Dec 2026 12:53:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id va723j2ma_hd; Tue, 29 Dec 2026 12:52:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1E07780C6E
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798548776;
-	b=i9pb2KxHIINTkeXchANJehaUYKS0lBdSwWF6Q1DnGGoRtxKngFM3a5T0qglNUptHcan9
-	 IQB+Xyn1442LVv3eM5TSRzNyiaJcsK/nk4pt/WP6i/6vrIbV1yCVX8j1w9szrLY+XJmcT
-	 uP87lQRAuzg62o72QtO2j6Lv2Pw6ZnVq2/rsN1Nu7tIouB6EPwiAVbPTSCQ10Lgyi9Sol
-	 eDKhIhCk5XNXy+cantEwNKMbuIF0QZLUt1DdzNhiDqvlnkB3fdVXn/4TbpZWcRaFqdP4N
-	 NZqKTObjHxrK6E8RmBLSIcAopQvcjyyhYGdXB9q0ySqRt/yp3X8/YFHja/Tj9slBsGw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BGT9GaUKhZRm; Tue, 29 Dec 2026 12:53:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org B400D606E8
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798548815;
+	b=U/hM1i5IzlrMgulZwkvE9DCL2DX6ZTmPFn3n4NS6dXGnEXU8tW9U7G7q6JBWwZK4LTG+
+	 OkoInm5Q7OVai9jZ44+oYsG7Z7JuFWXA3gjT3B5KEifcUkc3MyyZjNLJoqhTf0W4Uw2NY
+	 30h+W+F5vdJsl0CnQMePuXuR/Gm/EAJhdazC7YOdC5VhV53lt5Bfy8CKD1HU5PLeeqlYN
+	 fs6bzzlnemRA63KwT4BHnvvBd7LOK3bowzqu9zKy5XvkYt30Pf4mJ2HPA17VdeXDbCicA
+	 quwu0SbJX0O7MGqW2lu5NocD7A3BovEMl5ru/kabHQLp1/RI3Db+EtQ+ntB4WIcUaBg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798548776;
+	c=relaxed/relaxed; t=1798548815;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:To:
-	 Cc:In-Reply-To:References:User-Agent:Date:Message-ID:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:From:
-	 Reply-To:Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=1D984hI1AFTGMrTfzO3SySjv3lUQdZ0vR+p4c8ql41c=;
-	b=XztWjLi0A0NmVkXYOVuQpYrnnb05JAX+0aW1Af5aZS2Xyv45iOaiY4LFnGf8BE7z9K0J
-	 qPuqqG+u1ZwBqYG8w4Jm6Bw1t8CQfJqK/JmUpg2y23yWaDYRWkIlG5nO1a2NV4lcwh1Xp
-	 e1f/DRoJgutEDG0QaSdCp4jhiFf+dEccKrcctSdnaGyEH8KLegsKpqEYI0pHmWZMSIQgw
-	 qmWZrOCAlZ6hCnwSH8e8VB2cA/nKjRaijkmls9+BT4I2uHsrDbPEfKrbKceT5JlIYW3fC
-	 EpfNBGddBVXkeubkidKLmBxgMGFAXopLMm5CnvszsXCxbR2DOaUSjuXB7OXIsbvl/6w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:Received:Date:To:Cc:Message-ID:References:MIME-Version:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
+	bh=8+dtd4TtzNiIjSpZwycz+wMtAWGzpKn3ZR0FHuxYHSo=;
+	b=rzzEpSO4AJQ1V7XhK2ErKi3UfA+97LzBDtPyL57dndGE/UlQOHhTy6/O03tc7GnVrrcn
+	 4N65upye8G9JzZQK9sNW+wuSBOQV/8S0OhuGPLi4lk/PH0rQpt1uQr/PQuNNe9hWk2RXY
+	 A1xDbNzFsNGE8sV0VMkTlBYE1wBy/ze8QKj22cwwDM8D+L/Ngngz8Ox5+4C329vR3GcLq
+	 tIl2VpCeKWBJwqFYYePMoYrVjad5ZApCy66hcrPqSBBQyt/PyCLWYFAeYj+ye0kM4htSg
+	 67uf4hESu/jOD2mvFLT59mhFTPC+hRy0NtSp7HFYtHRTLmwujEEFRdYIBmpuhxI0uYA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798548776;
-	bh=1D984hI1AFTGMrTfzO3SySjv3lUQdZ0vR+p4c8ql41c=;
-	h=To:Cc:In-Reply-To:References:Date:Subject:List-Id:
+	s=default; t=1798548815;
+	bh=8+dtd4TtzNiIjSpZwycz+wMtAWGzpKn3ZR0FHuxYHSo=;
+	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=reynTRv7biyquAVmvK4aYg/VgRK9keQ++8XHIPz8q3hzQwIaLUtcTNAr8AzQ6lXrK
-	 yI/6bby9AVbGbY26Au5p1Y7nfUHx0AmSgki+76g9DLsYjcuhHVLC4un2hDS8EJS2P6
-	 8mLlHGReG5krZ/FaqmAgsTnA4KrsL4DGYG0oNi7Lw9Yih3ZU7nfeDqvSIKLmhBF6/I
-	 3EZZr5O0SSbt3P+qVsHk2LpdNljvx6GGiLJheDmp/aoNBGFq8iPpQ7MH96v+9iYle0
-	 RsQCZg0gpVw2BnfdA8pM6Q2SXmrEYUjvVxVWXhXxKoj2HxQVYdDFxnEzWqcbwkUMfb
-	 EfdIK4WD3KWZQ==
+	b=b/ympeLbpKMZQoywbtIl3J5khGMrExSdBUu+2AStlASakBIT9+/GSQz5UOpmVWEJB
+	 R0wGMZ3cbHrcMBRQpRSxanwlKgec1MXhmi768rv7XqJ9ar37ZSy0n+ilGeUyqP9xCd
+	 YuicwpqG/POz9yEF0uxYQEN6vhF8rQyHTj0X5tG8DISxWzWsDPlkHjbB3uoMpJmftl
+	 HyEaL1ytILZTEyyTsw2g0i2iwT8VCder7oJVJMtFDxue+jZcvbyK9f0nkBI7SAmVUq
+	 l1AGf1fPJSfz8bLjfrCltOhNJIEmqsQ2X9vlbyPyYQiwVwzMII1DZDAEfBTcpwE6zv
+	 Nn19EOVRmYguA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1E07780C6E;
-	Tue, 29 Dec 2026 12:52:56 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id C07C0296
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:52:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B400D606E8;
+	Tue, 29 Dec 2026 12:53:35 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C51EB296
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:53:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id A661E400CC
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:52:54 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B66AE4007C
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:53:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Vrb8L5IZ3HKe for <buildroot@buildroot.org>;
- Tue, 29 Dec 2026 12:52:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 97F7F4006F
-Received-SPF: Permerror (mailfrom) identity=mailfrom; client-ip=84.110.109.230;
- helo=mail.tkos.co.il; envelope-from=baruch@tkos.co.il; receiver=<UNKNOWN> 
-Received: from mail.tkos.co.il (wiki.tkos.co.il [84.110.109.230])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 97F7F4006F
- for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:52:53 +0000 (UTC)
-Received: from localhost (unknown [10.0.8.2])
- by mail.tkos.co.il (Postfix) with ESMTP id 0E3604403F3;
- Tue, 29 Dec 2026 14:51:59 +0200 (IST)
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: buildroot@buildroot.org
-In-Reply-To: <20261229122629.3921987-1-angelo.compagnucci@gmail.com> (Angelo
- Compagnucci's message of "Tue, 29 Dec 2026 13:26:29 +0100")
-References: <20261229122629.3921987-1-angelo.compagnucci@gmail.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Tue, 29 Dec 2026 14:52:47 +0200
-Message-ID: <87qzf045b4.fsf@tarshish>
+ id 26JXZ-gdHYOu for <buildroot@buildroot.org>;
+ Tue, 29 Dec 2026 12:53:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org A07E24006F
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+ receiver=<UNKNOWN> 
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A07E24006F
+ for <buildroot@buildroot.org>; Tue, 29 Dec 2026 12:53:31 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 7771D4E41B28;
+ Tue, 29 Dec 2026 12:53:30 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 39FAB60772;
+ Tue, 29 Dec 2026 12:53:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id E986911550051; Tue, 29 Dec 2026 13:53:27 +0100 (CET)
+Date: Tue, 29 Dec 2026 13:53:27 +0100
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Cc: Mahammed Sadik Shaik <s-sadik@ti.com>, buildroot@buildroot.org, 
+ Bryan Brattlof <bb@ti.com>, Bajjuri Praneeth <praneeth@ti.com>
+Message-ID: <azOtHgapIAVHuUoV@windsurf>
+References: <20260922084708.391207-1-s-sadik@ti.com>
+ <20261223141111.3536891-1-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [Buildroot] [PATCH] package/libcurl: set CA bundle with GnuTLS
- and mbedTLS
+Content-Disposition: inline
+In-Reply-To: <20261223141111.3536891-1-giulio.benetti@benettiengineering.com>
+X-Last-TLS-Session-Version: TLSv1.3
+Subject: Re: [Buildroot] [PATCH] boot/ti-k3-r5-loader: install all tiboot3
+ variants to BINARIES_DIR
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -95,78 +104,41 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Baruch Siach via buildroot <buildroot@buildroot.org>
-Reply-To: Baruch Siach <baruch@tkos.co.il>
+From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
+Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Angelo,
+On Wed, Dec 23, 2026 at 03:11:11PM +0100, Giulio Benetti wrote:
+> Hi Mahammed,
+> 
+> > +	for f in $(@D)/tiboot3-*.bin; do \
+> > +		[ -e "$$f" ] && cp "$$f" $(BINARIES_DIR)/; \
+> > +	done
+> 
+> I tried the loop with no matching variants. The glob stays literal, the
+> test returns 1 and the loop also returns 1. That fails the install step
+> on a board producing only tiboot3.bin.
+> 
+> Please use [ -e "$$f" ] || continue before the copy. Please also
+> propagate a failed cp immediately so a later successful copy cannot hide
+> it.
 
-On Tue, Dec 29 2026, Angelo Compagnucci wrote:
-> When cross-compiling, the curl configure script does not look for the
-> CA certificates. With GnuTLS or mbedTLS, libcurl then has no default CA
-> bundle, and HTTPS fails even with the ca-certificates package:
-> - the certificate of the server cannot be verified
-> - only programs that set the CA certificates themselves work
->
-> Pass the path of the bundle, as already done for OpenSSL and wolfSSL,
-> but only when ca-certificates is selected. Without the file, a default
-> bundle breaks the programs that set only their own CA directory.
+Meh, pretty bad review: the loop should have been using $(foreach ...)
+instead, but I'm questioning the relevance of the patch itself, so
+I'll reply to the patch itself separately.
 
-The last sentence is not clear to me. With this patch applied we pass
---with-ca-bundle unconditionally when OpenSSL or wolfSSL are crypto
-backends. When using GnuTLS or mbedTLS we pass --with-ca-bundle only
-when BR2_PACKAGE_CA_CERTIFICATES is enabled. The reason is that GnuTLS
-and mbedTLS crypto backends break when ca-certificates.crt is not
-present. Is that correct?
-
-Do you have any insight as to why GnuTLS and mbedTLS behave differently
-than OpenSSL and wolfSSL?
-
-Thanks,
-baruch
-
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
->  package/libcurl/libcurl.mk | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/package/libcurl/libcurl.mk b/package/libcurl/libcurl.mk
-> index 0fe0cf741c..fad83f035b 100644
-> --- a/package/libcurl/libcurl.mk
-> +++ b/package/libcurl/libcurl.mk
-> @@ -65,6 +65,9 @@ endif
->  
->  ifeq ($(BR2_PACKAGE_LIBCURL_GNUTLS),y)
->  LIBCURL_CONF_OPTS += --with-gnutls=$(STAGING_DIR)/usr
-> +ifeq ($(BR2_PACKAGE_CA_CERTIFICATES),y)
-> +LIBCURL_CONF_OPTS += --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt
-> +endif
->  LIBCURL_DEPENDENCIES += gnutls
->  else
->  LIBCURL_CONF_OPTS += --without-gnutls
-> @@ -72,6 +75,9 @@ endif
->  
->  ifeq ($(BR2_PACKAGE_LIBCURL_MBEDTLS),y)
->  LIBCURL_CONF_OPTS += --with-mbedtls=$(STAGING_DIR)/usr
-> +ifeq ($(BR2_PACKAGE_CA_CERTIFICATES),y)
-> +LIBCURL_CONF_OPTS += --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt
-> +endif
->  LIBCURL_DEPENDENCIES += mbedtls
->  else
->  LIBCURL_CONF_OPTS += --without-mbedtls
-
+Thomas
 -- 
-                                                     ~. .~   Tk Open Systems
-=}------------------------------------------------ooO--U--Ooo------------{=
-   - baruch@tkos.co.il - tel: +972.52.368.4656, http://www.tkos.co.il -
+Thomas Petazzoni, co-owner and CEO, Bootlin
+Embedded Linux and Kernel engineering and training
+https://bootlin.com
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
