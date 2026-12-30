@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE66B606A31F
-	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 12:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83D4606A335
+	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 12:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Tma9/kVW;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=DiIHgW9L
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ke9+JiqO;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=edbyMT9Z
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B4C1E606C6;
-	Wed, 30 Dec 2026 12:50:27 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AC377607C5;
+	Wed, 30 Dec 2026 12:50:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id w7pX5XbI4ZuP; Wed, 30 Dec 2026 12:50:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 03DF060707
+ id ntpryRc5nFDb; Wed, 30 Dec 2026 12:50:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org B67C7608AE
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798634982;
-	b=jKGRPFbYylcEq3M48t02gy4cV4QG+U/H2BteoVTJSP27UgniQr1YjpSEYWbTO1N2kKlW
-	 S9rdNgIjIwKWAfaLF41pRA4f+lafinF6yi0a4aF7ZO7PePznZ6r+3DlB6s/Zb9Z3wDIk0
-	 YrDik1OGewKihG5GLh3t7aFoqsAby+oT0x3kxK9Mw1szhneYZWt8OxI4MY6dKmyVdKyvS
-	 tAOFAmKEB8y+ny1C9qopQUXQfYtvrjCd6AUaQUFJCQZ3CZ101klC2WoHjZLgiftwPbFRK
-	 1PjL+rHwbvobeuvu/s7l3HruhPkUZI2SB6vU9nvo4gcIHDQUNseB+1pDJX1odAYb2Bg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798634986;
+	b=BYFhSxe57rL7Kg8Z089FGph5jPFqkfeszrJtp4mS+3yWhhJBv5QZeLqgkFU5E4Fz5nXA
+	 VTA0lLhYuESXTjGjWMz+Tqf/Y0nibblK6i151zAbXnsiS7jZsGribfsCJ92VHMWFigzUj
+	 tK2gSXLmh8HJWtSUJTuCQym8eTU8H3u0A6wc5e57wfy9Kp+26Ylv8K0FJMA//BoNYcrF3
+	 +JtvucAtapsHNINJb8IEWFxzkG054GgpWYIY1KooTL0mhGQMof2nfrZYIrvmMIAZYD2Tu
+	 mTSInho4ZlqDHEdSwBg11qXwfYwNwE/f978cgNLi+h7KvAn6NitT6IyAz1bhAQRUY6w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798634982;
+	c=relaxed/relaxed; t=1798634986;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,119 +33,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=W91ErPvQb6i0uA0GrzDYmq+ROH7su6fwubsnwKvGD0Y=;
-	b=dIfecOwZnP5g8b/rO1o1EOcQztb3erHwxSuKeNCDN5qN4oV1wqY8AnvsQnI3QFfaiZha
-	 /NMGEbS6R/jVo+DYKf0QWLZ6FdRpotnJ0q/IbKRgppub5fOhqei/1MNdJMbHPfTYzRPdU
-	 CtiYm4KoWVdJ3SLTrYuRwOxUp9qNu63nax44g3zDZ2gPmJcccCS7/wYVlG4S1oF1VoQHe
-	 /EDBhVCOAblulQ7i0H+7FPVFYRWuMjhGyeTo0g6oYLhJ3z97bYkRDnrIqCqZLtGMJ81cA
-	 174hKiTYi+akePClC+cyPcG84qy5K8j8e2Y5SWS36+WzxJX6suK4Z3AyKdWFuN8GQ7Q==
+	bh=MjAIOSg8o7rj1jfdGC6GFmoUrjwlihn/OlCOb9R0KvI=;
+	b=SOkrJWikK06zSEs41nlCPP/QdCJf0Tm61GuehQIu0aertfCnladXBibqktGCFofRZL95
+	 t8QFvHiHlbBlJBT24RX7oHSL6nB+BeLohxauW97t1zMRwiVyn7O6Cqdk0Os47rTQA3MF8
+	 YCBDVd+EScsRmWMKY7w0aZC0glIKMGYdctqPGdMMsJlt9W+R1Ti0KJtlcjnZS4wc//iC4
+	 5skFzKLI2zWNoli1lpInd3VoDBPT7tBu1ztnWgNCn5MUD2FMue+XSPUfR9o8SCch8lhqb
+	 YQLVotaa7JJwSfYIUI57MmCQM0DTIQOCmC269G4EcLaWvIlPoH6huCxQQId2RBlEImA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798634982;
-	bh=W91ErPvQb6i0uA0GrzDYmq+ROH7su6fwubsnwKvGD0Y=;
+	s=default; t=1798634986;
+	bh=MjAIOSg8o7rj1jfdGC6GFmoUrjwlihn/OlCOb9R0KvI=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Tma9/kVWf48rN4mk1oxLSlyh2k1+GHjNQ0+HlDxEJX1J0R20+WjUwW2lcDRoqCUBD
-	 5yn4fijUeq68PavuB8VtQKsBg/kGGOJsvTKgNKWvThbg7u+sTsTtkJ8mi9Xiku2IbF
-	 JyZCt6dwdprGV+InQXoBE2sjck6yKImA8QrIVKw+kdGkSGlhmZa6/hG6PT5B9E42MV
-	 T/X6wZXXamKV/KO+nJ+pDptD/cWd00gi79eOVCDN7wsavgcoYBUI0wc+DwighiCjP+
-	 IbKlUvVuAw9Dsa/G0KqWlaXmjl2V4nW0WOUOQg/y1xwJz8lBjhK3DkLSmjiEfL+tHF
-	 OuvjQtTcKOSRA==
+	b=ke9+JiqOX0SnR6SvdV34w2ZifgDApf+wzKW27ZJQMGqgp8bLHzf6Zm3d2kiLrRTWU
+	 PvHChdLmDjc96BSPgVxo9ZFZTIWi5lCmICXFKwdFJBYt+/xIoSFU0pCLZ+IvIJy6M/
+	 dOW5E6s3rNwECyMjSsGqWFhn1cX8xpG2vxS5Qq6KgFHbDQlcV1/7iG8wU1DEJs/Weh
+	 95yTJUXuOdxox/2srIIat/GVAVfeDMNYO4YQKjj7/WxS6bxynxKgjkKide9r4AJqKW
+	 O02+rVxzCf0qKdOp9+1srrIXRcJbAwD7nv8lNl/LQwre0ma1Gtz8ewpaK45vkjLZK7
+	 d439mPY7uPdYw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 03DF060707;
-	Wed, 30 Dec 2026 12:49:42 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 20ECD91C
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:38 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B67C7608AE;
+	Wed, 30 Dec 2026 12:49:46 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id F26221A6
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 072774015C
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:38 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id F0358809C1
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u3UY8d2_id2R for <buildroot@buildroot.org>;
- Wed, 30 Dec 2026 12:49:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org E0864400AF
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id mbgksTyRbhd9 for <buildroot@buildroot.org>;
+ Wed, 30 Dec 2026 12:49:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C275F80962
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
+ client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=DiIHgW9L
-Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
- [IPv6:2a00:1450:4864:20::42b])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E0864400AF
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:36 +0000 (UTC)
-Received: by mail-wr1-x42b.google.com with SMTP id
- ffacd0b85a97d-4f157907a7dso2498914f8f.2
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 04:49:36 -0800 (PST)
+ header.b=edbyMT9Z
+Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com
+ [IPv6:2a00:1450:4864:20::42a])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id C275F80962
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:40 +0000 (UTC)
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-4efa6ffc0efso4050473f8f.0
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 04:49:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798634974; x=1799239774;
+ d=amarulasolutions.com; s=google; t=1798634978; x=1799239778;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=DA/fN/QzsOEjkf0qMJ9rdNvDL1w5B22CIYijtzDJY00=;
- b=DiIHgW9LdpZHhBw5lRCjcFT1NP37Ezo2fggyDv6mz8dc4RVBZzYfZ3je7tfDydgjCr
- yPpX4OGHKP7HXjE2+WSr5ItNsi5pqvbiNRyiPQt3qJhSwW/6fiurEzyEnjf9rH4S3mid
- pvy12urLMHl+VTl3+F6XhA9imHJja0voJ0fHk=
+ bh=PDPELWdsJqQZ+fGP5dxPTAxmfrznPPJy9Ln1EdyWAvU=;
+ b=edbyMT9Z86jvnGBJRf+m9UM2aIofRgDfFoeOu8HsIu4L+5kTHrKoCaRNqQEtm/koal
+ n5Y0AcTA6rcaJkjWLPHjel2/t73hXbTOJi6lLlffu7zgMXh2Pch2Gvcd2S3cGpb1Kp3U
+ DJPo1lFhR1S/jSauSCKzV5dicdTQsU7BbpYck=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798634974; x=1799239774;
+ d=1e100.net; s=20260707; t=1798634978; x=1799239778;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=DA/fN/QzsOEjkf0qMJ9rdNvDL1w5B22CIYijtzDJY00=;
- b=wk/pAa3Vn1QKQoQzv6K3RJAkL8nC68bNUmAmblN258Zf+IMtv4MTN4qannCjP7SkuF
- eNZzUulqzuVOt6aSPWuXXBGZngbi2/6lmmVizwEybUV+l0+8ugq7CfL3M+X76aOi6LPv
- ZolPVnC2YKh+A25KADZl+9IU/yNTaTeaz+hR+MhWSWEtEbMZVzkwLebqfaAgzuAi+ziJ
- DkR0IwYvzQ5UlpR7u+vzpfB630OsC30UfSjv07WL/fw9/XBIaNi5dxY+EDHnpZySEIh3
- jMo/+fnt+86v2BPtfVicumRLvjc9D5AYVJ82GK4uH0Y25G2xPLd+kaL4Dvt9Qp8QXKio
- WWZg==
-X-Gm-Message-State: AB4q+uEuWe7OYim52S0DVDVmyAM1Q+U+WtCmQ9z3otF9aXM/zHRD2SA+
- SCHmkqESwJIEsjmN9lU8KTIRCpDIuY6dPcqpoAqtyBgQbBQ8t7oP9Hvw8gy5zv9s2A1gUdHlINX
- xhZd4A9A=
-X-Gm-Gg: AZFdTZdFMxLMG/u9C2gdMHpiBhbRFQh8LDxPztso1vJqXmsEAm1rgGELFHKZGyGROyx
- XObcYlEuMLdXILxd6nrsxnTDEXK3pv29UISMlrMJuAsfRM+IsZsRdOcBYfr/xOzrkP0muR8tOia
- w/+aDgR7s1b4hH/9QJF47GwHI5tbcb1SlPF5RmOLFzh0uBKnjhqthbAUAGoU+peskDGux5idT5R
- jR3ooge+qhF+FpjxxH7KbcDhJ0mew7F8aOvUHxOz8fwiP02byIKSzNUXL9kU3S++JBP+KtVryA4
- 5rReUizmP0M24ojcyHhUGc7CtT4X6zDnswzR1LK1ebnJaAFjeGuCfbEzNilVo8D2uI888zasPGf
- 1WV4XJTQcxgWqCZhqr0Q2Kwb0wbUrlZkhlcsvLxJ+78xIsCAm5ZZwf3ccxw6ULUMs0is0FS/dZF
- u2ICnch4Z6iSjh0bTeuEq4+rWvh/0GQUtF3wpVVjUU2kYyjE+BfZeIFPcJUQLJ1ecSYHY0nvifu
- 4rhlwZbKdawMg0AKz9Z5VnEmnBQ6vvKiv9plR6i6c1fsNv1YzadGAzZzLT0bzYyqKckL5HRWvq/
- YJIZfesE+JqhmMfHvgN4FYKS8Hr61kJ016lvwtl5Ikp7GYi8l68aJQPZSFmsaaHd964jntkWGdz
- CSSHL2P/3fKqst0Kb+aGi6lSYQq7cMaA5/2tmxsvAMdwTfTAvx8qewh2gRnVGrG+Fd7c6NXhs/c
- A=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id
- 5b1f17b1804b1-4bdcf8a0cddmr417407745e9.12.1798634974429; 
- Wed, 30 Dec 2026 04:49:34 -0800 (PST)
+ bh=PDPELWdsJqQZ+fGP5dxPTAxmfrznPPJy9Ln1EdyWAvU=;
+ b=uGhH5WO6IdIkCh1hDRfmMNs85vfSbyOMTB+miciBxbMEa/e7PWNJS8/eKXthN4peF5
+ d/h9VYYgBDbVGdJaBVUiEY/PtPgsL5QIicIzTWEUKgfG9TIphpdxrHZTilRoCzDjq/8D
+ Gi5isXb3spMWQXNIFcnG9Lz+Mey6w4F0IzDfPmuZ5ZaZGBPgjA+7dcq+ZASe1B9PNR8U
+ AMnupkV5RVwA5IKbnqPJamKRzsDA5MOpdH24RMtqjh2P4vd5SkcRlpnc20O1sz56stwl
+ xp29K0EQawZn/xoeaJIoLrA0OWhlCvWprI11xLqHD59CyZp1aM/s/qzMnLVzlAGC+ZJn
+ K/Rw==
+X-Gm-Message-State: AB4q+uE4gEuV7gUrtmG0NwtVCISHlc8R0Nckgwd0lS2l73khoxmrbBpD
+ a4FouxbAdgrdujd9knUwpQBWWLO5tKELZvKBzQCJ7dLZZ42WI26QTxT4sLXeqxgdWGR/AISxJHB
+ 5WJ5URBg=
+X-Gm-Gg: AZFdTZcNkssKAmiWiKRK6nTYhNhDeWEofBIl0/Or/JG3YFRAhUNDUMBAfOoue53MrpM
+ p8qAVY2YcJ7ZwqAiJ6xtJoEgB6MEmxhyGR86ZZdadawg/h0PNKF6CIh1YzeRA4ofyYnGcIJKx3U
+ pGtqLcEKp58CBwtsP6eG9HwEVGTgue8DMrJam9jW2GcllUSm5W20xOL+05D4NUo9gpuIA75wVO4
+ u6H7BCjAjTF98PRtUzvZ5lFQascjkputMEJJXegAQ3bJBiVSZYDfyx9jeH3eIyGZLIaGxBYbhqK
+ /ak08VO067u4ZPcQ/hrEPgeWFAh62TkOryApVt2Mo/FhXWrCtw8PEeS8ccHMwp+Zzkke7i6PlR5
+ 7j25ZTHRFqIg5ByWIgjvvoeYpCJOm8BD7We2T4OGbgeZiXfP2WMn29O3AG7gBS94p6/OgMa851b
+ LO8rzbC5jeEjvkgjNnnEBxRVATtZptjXG3KWXOrBVxlkrG1cKpXn3D6jv6ToZmvKN5iLzqwrWCq
+ z44p34ZbfbjThZw7TDJnMpTeZY5AHFYl84dWM0kq22nnYAtokja207a9HYRaRU0xcMgzUryioWZ
+ xi3MHrbKGrIt1p/EnDpupWYnpJ8F6GYPEOs7hPbpTPGc42+QllzBXmREBrqp32g2nzcM8R9v/Hd
+ WyyRwV3f32bQdJNpqbRex9SE9i63GOa51IM5szaipfwp3IGKwA+4nYfhFnhxeQjVjh2fbkpIq/7
+ PS6/MUpEYfC4YLECV/0TfJ
+X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id
+ 5b1f17b1804b1-4bdcf8abc58mr428353385e9.14.1798634978524; 
+ Wed, 30 Dec 2026 04:49:38 -0800 (PST)
 Received: from panicking.amarulasolutions.com
  (mob-31-26-90-208.net.vodafone.it. [31.26.90.208])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2a0125d5sm480272085e9.0.2026.12.30.04.49.32
+ 5b1f17b1804b1-4bf2a0125d5sm480272085e9.0.2026.12.30.04.49.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 04:49:33 -0800 (PST)
+ Wed, 30 Dec 2026 04:49:37 -0800 (PST)
 From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
  giulio.benetti@benettiengineering.com,
  Michael Trimarchi <michael@amarulasolutions.com>
-Date: Wed, 30 Dec 2026 13:48:24 +0100
-Message-ID: <20261230124832.885341-27-michael@amarulasolutions.com>
+Date: Wed, 30 Dec 2026 13:48:26 +0100
+Message-ID: <20261230124832.885341-29-michael@amarulasolutions.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230124832.885341-1-michael@amarulasolutions.com>
 References: <20261230124832.885341-1-michael@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v3 26/29] sstate-cache: hash applicable global
- patches per package
+Subject: [Buildroot] [PATCH v3 28/29] sstate-cache: drop VM caches before
+ benchmark phases
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -165,169 +165,236 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Do not hash the raw BR2_GLOBAL_PATCH_DIR value globally, since that
-invalidates every package when board-specific global patch directories
-differ, even if they contain no patches applicable to the package.
-Pass applicable global patches as per-package patch inputs instead,
-covering versioned directories and the special GCC and Linux header
-global patch locations.
+Add an opt-in --drop-caches option to sstate-bench.sh that syncs and
+drops Linux filesystem page/dentry/inode caches before every timed
+phase. This prevents cache warmth from earlier benchmark phases from
+biasing later phases. A --drop-caches-cmd option allows using a custom
+drop command when the benchmark is not run with root privileges.
 
-Bump the signature schema to sstate-hash-v8, document it and add a
-regression test.
+Forward both options through sstate-bench-suite.py, record the setting
+in benchmark metadata, document it and extend the dry-run tests.
 
-Assisted-By: LLM
+Suggested-By: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 ---
- docs/manual/sstate-cache-support.adoc |  7 +++++--
- package/pkg-generic.mk                | 26 +++++++++++++++++++++++---
- support/scripts/compute-hash.sh       |  9 ++++++---
- support/scripts/sstate-cache-test.sh  | 23 +++++++++++++++++++++++
- 4 files changed, 57 insertions(+), 8 deletions(-)
+ docs/manual/sstate-cache-support.adoc | 14 ++++++--
+ support/scripts/sstate-bench-suite.py | 11 ++++++
+ support/scripts/sstate-bench.sh       | 49 +++++++++++++++++++++++++++
+ support/scripts/sstate-cache-test.sh  |  6 ++++
+ 4 files changed, 78 insertions(+), 2 deletions(-)
 
 diff --git a/docs/manual/sstate-cache-support.adoc b/docs/manual/sstate-cache-support.adoc
-index 5c6fd1848f..5f7cb47b22 100644
+index 3e9592ab03..afafd10b53 100644
 --- a/docs/manual/sstate-cache-support.adoc
 +++ b/docs/manual/sstate-cache-support.adoc
-@@ -57,6 +57,9 @@ signature from the following inputs:
-   entries
- . All downloaded patches applied to the package, including patches from
-   +BR2_GLOBAL_PATCH_DIR+
-+  (only the patch files actually applicable to the package are hashed,
-+  so differing board-specific global patch directory paths do not
-+  invalidate unrelated packages)
- . Extra files referenced by the package configuration, such as kconfig
-   files and fragments, custom DTS files, the kernel custom logo, and
-   files declared through +<PKG>_EXTRA_SOURCES+ (or the legacy
-@@ -64,7 +67,7 @@ signature from the following inputs:
- . A targeted subset of Buildroot configuration variables that affect
-   binary build output (architecture, compiler and toolchain settings,
-   optimization and hardening options, debug/strip settings, init system,
--  global patch directory, etc.), plus non-path +BR2_EXTERNAL_*+ options.
-+  etc.), plus non-path +BR2_EXTERNAL_*+ options.
-   Package-specific configuration options are matched using the package
-   name, so adding or removing unrelated packages does not invalidate the
-   cache.
-@@ -315,7 +318,7 @@ from cache (cache hit), inspect the debug log file:
+@@ -496,6 +496,15 @@ statistics. By default they are removed to save disk space; logs, timing
+ and results remain.
+ +--baseline results.json+:: Include a comparison against a previous
+ benchmark result in the generated report.
+++--drop-caches+:: Sync and drop Linux filesystem caches before every timed
++phase by writing +3+ to +/proc/sys/vm/drop_caches+. This avoids page,
++dentry and inode cache warmth from one phase affecting later phases, so
++all configurations start on equal terms. It requires root or
++passwordless sudo; the benchmark fails rather than silently skipping the
++drop.
+++--drop-caches-cmd CMD+:: Use a custom command to drop filesystem caches
++instead of the default +/proc/sys/vm/drop_caches+ write. The command is
++run with +sh -c+ after +sync+. Implies +--drop-caches+.
+ +--dry-run+:: Validate arguments and print the planned phases without
+ creating the work directory or running any build.
  
- ----
- $ cat ~/.buildroot-sstate-cache/hashes/linux-<hash>.log
--schema sstate-hash-v7
-+schema sstate-hash-v8
- section package-dir
- file boot/linux/linux.mk 644 <sha256>
- ...
-diff --git a/package/pkg-generic.mk b/package/pkg-generic.mk
-index f075be2f2a..bd488f59ce 100644
---- a/package/pkg-generic.mk
-+++ b/package/pkg-generic.mk
-@@ -230,6 +230,28 @@ define sstate-expected-phases
- $(strip target staging host images)
- endef
+@@ -584,8 +593,9 @@ $ support/scripts/sstate-bench-suite.py \
  
-+# sstate-global-patches
-+# Emit --patch arguments for the global patches actually applied to the
-+# package. Normal packages use pkg-patches-dirs semantics (versioned
-+# subdirectory if present, otherwise the package directory). GCC and Linux
-+# headers have special global patch directory layouts.
-+define sstate-global-patches
-+	$(foreach d,$(call qstrip,$(BR2_GLOBAL_PATCH_DIR)), \
-+		$(foreach dir,$(if $($(PKG)_VERSION), \
-+			$(or $(wildcard $(d)/$($(PKG)_RAWNAME)/$($(PKG)_VERSION)), \
-+				$(wildcard $(d)/$($(PKG)_RAWNAME))), \
-+			$(wildcard $(d)/$($(PKG)_RAWNAME))), \
-+			$(foreach p,$(sort $(wildcard $(dir)/*.patch)),--patch '$(p)'))) \
-+	$(if $(filter gcc-final gcc-initial,$($(PKG)_RAWNAME)), \
-+		$(foreach d,$(call qstrip,$(BR2_GLOBAL_PATCH_DIR)), \
-+			$(foreach dir,$(wildcard $(d)/gcc/$(GCC_VERSION)) $(wildcard $(d)/gcc), \
-+				$(foreach p,$(sort $(wildcard $(dir)/*.patch)),--patch '$(p)')))) \
-+	$(if $(filter linux-headers,$($(PKG)_RAWNAME)), \
-+		$(if $(filter y,$(BR2_KERNEL_HEADERS_AS_KERNEL)), \
-+			$(foreach d,$(call qstrip,$(BR2_GLOBAL_PATCH_DIR)), \
-+				$(foreach p,$(sort $(wildcard $(d)/linux/*.patch)),--patch '$(p)'))))
-+endef
+ The suite forwards benchmark options to each group invocation:
+ +--scenarios+, +--jobs+, +--dl-dir+, +--make-arg+, +--repeat+,
+-+--keep-outputs+, +--no-prefetch+, +--min-free-gb+, +--allow-tmp+ and
+-+--baseline+. Use +--preflight-json FILE+ to reuse an earlier preflight
+++--keep-outputs+, +--no-prefetch+, +--min-free-gb+, +--allow-tmp+,
+++--drop-caches+, +--drop-caches-cmd+ and +--baseline+.
++Use +--preflight-json FILE+ to reuse an earlier preflight
+ analysis instead of regenerating configs. Completed groups have a
+ +results.json+ and are skipped on a later run; use +--force+ to clean and
+ rerun group outputs. +--dry-run+ performs preflight and selection, writes
+diff --git a/support/scripts/sstate-bench-suite.py b/support/scripts/sstate-bench-suite.py
+index 47736b45d0..1a1bda2e8e 100755
+--- a/support/scripts/sstate-bench-suite.py
++++ b/support/scripts/sstate-bench-suite.py
+@@ -332,6 +332,10 @@ def bench_command(group, variants, group_work, group_results, args):
+         cmd.extend(["--min-free-gb", str(args.min_free_gb)])
+     if args.allow_tmp:
+         cmd.append("--allow-tmp")
++    if args.drop_caches:
++        cmd.append("--drop-caches")
++    if args.drop_caches_cmd:
++        cmd.extend(["--drop-caches-cmd", args.drop_caches_cmd])
+     if args.baseline:
+         cmd.extend(["--baseline", args.baseline])
+     return cmd
+@@ -704,6 +708,10 @@ def main(argv):
+     parser.add_argument("--no-prefetch", action="store_true")
+     parser.add_argument("--min-free-gb", type=int, default=None)
+     parser.add_argument("--allow-tmp", action="store_true")
++    parser.add_argument("--drop-caches", action="store_true",
++                        help="Drop filesystem caches before every timed phase")
++    parser.add_argument("--drop-caches-cmd", default="",
++                        help="Custom cache-drop command (implies --drop-caches)")
+     parser.add_argument("--baseline", default="")
+     parser.add_argument("--force", action="store_true",
+                         help="Rerun/overwrite managed group directories")
+@@ -711,6 +719,8 @@ def main(argv):
+                         help="Run preflight/selection and print the plan")
+     args = parser.parse_args(argv)
+ 
++    if args.drop_caches_cmd:
++        args.drop_caches = True
+     if args.max_group_size < 2:
+         die("--max-group-size must be at least 2")
+     if args.selection is None:
+@@ -881,6 +891,7 @@ def main(argv):
+         "work_dir": work_dir,
+         "results_dir": results_dir,
+         "scenarios": args.scenarios,
++        "drop_caches": "yes" if args.drop_caches else "no",
+         "preflight_json": preflight_path,
+     }
+     suite = {
+diff --git a/support/scripts/sstate-bench.sh b/support/scripts/sstate-bench.sh
+index 4076fdb25b..bed31ba523 100755
+--- a/support/scripts/sstate-bench.sh
++++ b/support/scripts/sstate-bench.sh
+@@ -49,6 +49,11 @@ Options:
+                            before starting (default: 5; 0 disables).
+   --allow-tmp              Allow work/cache/results/dl paths under /tmp or
+                            /dev/shm. Refused by default to avoid tmpfs use.
++  --drop-caches            Sync and drop Linux filesystem caches before
++                           every timed phase using /proc/sys/vm/drop_caches.
++                           Requires root or passwordless sudo.
++  --drop-caches-cmd CMD    Custom command to drop caches when --drop-caches
++                           is enabled (run with sh -c after sync).
+   --baseline results.json  Compare against a previous results.json.
+   --dry-run                Validate inputs and print planned phases only.
+   -h, --help               Show this help.
+@@ -104,6 +109,8 @@ KEEP_OUTPUTS=0
+ NO_PREFETCH=0
+ MIN_FREE_GB=5
+ ALLOW_TMP=0
++DROP_CACHES=0
++DROP_CACHES_CMD=""
+ BASELINE=""
+ DRY_RUN=0
+ declare -a VARIANT_SPECS=()
+@@ -147,6 +154,12 @@ while [ $# -gt 0 ]; do
+             MIN_FREE_GB="$2"; shift 2 ;;
+         --allow-tmp)
+             ALLOW_TMP=1; shift ;;
++        --drop-caches)
++            DROP_CACHES=1; shift ;;
++        --drop-caches-cmd)
++            [ $# -ge 2 ] || die "--drop-caches-cmd requires an argument"
++            DROP_CACHES=1
++            DROP_CACHES_CMD="$2"; shift 2 ;;
+         --baseline)
+             [ $# -ge 2 ] || die "--baseline requires an argument"
+             BASELINE="$2"; shift 2 ;;
+@@ -338,6 +351,9 @@ print_dry_run_plan() {
+             done
+         fi
+     done
++    if [ "$DROP_CACHES" -eq 1 ]; then
++        echo "[dry-run] drop-caches: enabled before every timed phase (${DROP_CACHES_CMD:-default /proc/sys/vm/drop_caches})"
++    fi
+     echo "[dry-run] planned commands: make defconfig + merge BR2_SSTATE_CACHE fragment + olddefconfig; make -j$JOBS; sstate-stats --format json; sstate-bench-report.py"
+     if [ "$NO_PREFETCH" -eq 0 ]; then
+         echo "[dry-run] prefetch: make source for each variant into $DL_DIR (untimed)"
+@@ -407,6 +423,16 @@ meta_line "jobs" "$JOBS"
+ meta_line "scenarios" "$SCENARIO_LIST"
+ meta_line "variants" "$variant_meta"
+ meta_line "repeat" "$REPEAT"
++if [ "$DROP_CACHES" -eq 1 ]; then
++    meta_line "drop_caches" "yes"
++    if [ -n "$DROP_CACHES_CMD" ]; then
++        meta_line "drop_caches_cmd" "custom"
++    else
++        meta_line "drop_caches_cmd" "default"
++    fi
++else
++    meta_line "drop_caches" "no"
++fi
+ 
+ make_defconfig() {
+     local out="$1" defconfig="$2" logfile="$3"
+@@ -453,6 +479,28 @@ prepare_phase_output() {
+     fi
+ }
+ 
++drop_filesystem_caches() {
++    local phase="$1"
++    [ "$DROP_CACHES" -eq 1 ] || return 0
++    log "dropping filesystem caches before phase $phase"
++    sync
++    if [ -n "$DROP_CACHES_CMD" ]; then
++        if ! sh -c "$DROP_CACHES_CMD"; then
++            die "failed to drop filesystem caches using --drop-caches-cmd"
++        fi
++    elif [ -w /proc/sys/vm/drop_caches ]; then
++        if ! printf '3\n' > /proc/sys/vm/drop_caches; then
++            die "failed to write /proc/sys/vm/drop_caches"
++        fi
++    elif command -v sudo >/dev/null 2>&1; then
++        if ! sudo -n sh -c 'printf "3\n" > /proc/sys/vm/drop_caches'; then
++            die "cannot drop filesystem caches: passwordless sudo is unavailable; run as root or pass --drop-caches-cmd"
++        fi
++    else
++        die "cannot drop filesystem caches: /proc/sys/vm/drop_caches requires root; run as root or pass --drop-caches-cmd"
++    fi
++}
 +
- # sstate-compute-hash
- # Called from .stamp_sstate_checked to compute package state signature.
- define sstate-compute-hash
-@@ -249,9 +271,7 @@ define sstate-compute-hash
- 			$(if $($(PKG)_OVERRIDE_SRCDIR),--override-src "$(call qstrip,$($(PKG)_OVERRIDE_SRCDIR))",) \
- 			$(foreach p,$(sort $(wildcard $($(PKG)_PKGDIR)/*.patch)),--patch '$(p)') \
- 			$(foreach p,$(sort $(wildcard $($(PKG)_PKGDIR)/$($(PKG)_VERSION)/*.patch)),--patch '$(p)') \
--			$(foreach d,$(call qstrip,$(BR2_GLOBAL_PATCH_DIR)), \
--				$(foreach p,$(sort $(wildcard $(d)/$($(PKG)_RAWNAME)/*.patch)),--patch '$(p)') \
--				$(foreach p,$(sort $(wildcard $(d)/$($(PKG)_RAWNAME)/$($(PKG)_VERSION)/*.patch)),--patch '$(p)')) \
-+			$(call sstate-global-patches) \
- 			$(foreach e,$($(PKG)_EXTRA_DOWNLOADS),--extra-source "$($(PKG)_DL_DIR)/$(notdir $(e))")) \
- 		$(foreach f,$(call qstrip,$($(PKG)_KCONFIG_FILE)) $(call qstrip,$($(PKG)_KCONFIG_FRAGMENT_FILES)) $($(PKG)_SSTATE_EXTRA_FILES) $($(PKG)_EXTRA_SOURCES),--extra-file '$(f)') \
- 		$(if $(wildcard $(PACKAGE_OVERRIDE_FILE)),--extra-file '$(PACKAGE_OVERRIDE_FILE)') \
-diff --git a/support/scripts/compute-hash.sh b/support/scripts/compute-hash.sh
-index 2b1fd73b78..543f4b132b 100755
---- a/support/scripts/compute-hash.sh
-+++ b/support/scripts/compute-hash.sh
-@@ -36,7 +36,7 @@
+ run_timed_phase() {
+     local variant="$1" mode="$2" repeat="$3" defconfig="$4" out="$5" \
+         cache="$6" use_sstate="$7" phase="$8"
+@@ -472,6 +520,7 @@ run_timed_phase() {
+     fi
+     cmd+=(-j"$JOBS" SSTATE_TIMING=1 SSTATE_TIMING_LOG="$timing_tsv")
  
- set -euo pipefail
- 
--SSTATE_HASH_SCHEMA="sstate-hash-v7"
-+SSTATE_HASH_SCHEMA="sstate-hash-v8"
- 
- SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
- HOST_ENV=0
-@@ -74,7 +74,11 @@ DEPS=()
- #   Init system:    BR2_INIT_* (package install scripts are init-dependent)
- #   Build options:  BR2_REPRODUCIBLE, BR2_PER_PACKAGE_DIRECTORIES,
- #                   BR2_TARGET_OPTIMIZATION
--#   Global patches: BR2_GLOBAL_PATCH_DIR
-+#
-+# BR2_GLOBAL_PATCH_DIR is deliberately not hashed here: only its path value
-+# would be included, which over-invalidates every package for board-specific
-+# patch directories that contain no applicable patches. Global patch files are
-+# instead collected per package with --patch by sstate-global-patches.
- #
- # NOTE: the trailing '=' or prefix match ensures we match the resolved value
- # line (e.g. BR2_GCC_VERSION="15.3.0"), not the choice menu entry
-@@ -107,7 +111,6 @@ CONFIG_KEY_PREFIXES=(
-     "BR2_REPRODUCIBLE"
-     "BR2_PER_PACKAGE_DIRECTORIES"
-     "BR2_TARGET_OPTIMIZATION="
--    "BR2_GLOBAL_PATCH_DIR="
-     "BR2_EXTERNAL_"
- )
- 
++    drop_filesystem_caches "$phase"
+     log "phase $phase ($mode/$variant) start"
+     local start end duration rc
+     start=$(date +%s.%N)
 diff --git a/support/scripts/sstate-cache-test.sh b/support/scripts/sstate-cache-test.sh
-index cd34335927..35490638d3 100755
+index 5b0fe534fa..e5956f9f32 100755
 --- a/support/scripts/sstate-cache-test.sh
 +++ b/support/scripts/sstate-cache-test.sh
-@@ -164,6 +164,29 @@ EOF
-     fi
-     pass "hash input contains no absolute checkout paths"
+@@ -675,6 +675,7 @@ test_sstate_bench() {
+         --variant pro=sstate-cache-test_defconfig \
+         --work-dir "$work" \
+         --scenarios no-sstate,cold,shared,warm,warm-clean \
++        --drop-caches --drop-caches-cmd true \
+         --allow-tmp --dry-run)
+     if [ -e "$work" ]; then
+         fail "sstate-bench --dry-run created the work directory"
+@@ -689,6 +690,8 @@ test_sstate_bench() {
+         || fail "sstate-bench dry-run did not plan warm phase"
+     printf '%s\n' "$dry" | grep -q 'phase warm-clean-base:' \
+         || fail "sstate-bench dry-run did not plan warm-clean phase"
++    printf '%s\n' "$dry" | grep -q 'drop-caches: enabled before every timed phase' \
++        || fail "sstate-bench dry-run did not report cache-drop configuration"
+     pass "sstate-bench dry-run prints the complete scenario plan without touching disk"
  
-+    # The global patch directory path itself must not invalidate a package;
-+    # applicable global patch files are hashed as --patch inputs instead.
-+    printf 'BR2_GLOBAL_PATCH_DIR="/global-patch/a"\n' >> "$root_a/.config"
-+    local h_gp1 h_gp2
-+    h_gp1=$(run_hash "$root_a" demo "$state" out-gp1 \
-+        --source "$root_a/demo-1.0.tar.gz" \
-+        --patch "$root_a/extra/0001-demo.patch" \
-+        --extra-file "$root_a/extra/demo.config" \
-+        --dep depa --dep depb)
-+    assert_eq "$h_a" "$h_gp1" \
-+        "BR2_GLOBAL_PATCH_DIR path must not change package hash"
-+    sed -i 's#^BR2_GLOBAL_PATCH_DIR=.*#BR2_GLOBAL_PATCH_DIR="/global-patch/b"#' \
-+        "$root_a/.config"
-+    h_gp2=$(run_hash "$root_a" demo "$state" out-gp2 \
-+        --source "$root_a/demo-1.0.tar.gz" \
-+        --patch "$root_a/extra/0001-demo.patch" \
-+        --extra-file "$root_a/extra/demo.config" \
-+        --dep depa --dep depb)
-+    assert_eq "$h_gp1" "$h_gp2" \
-+        "different BR2_GLOBAL_PATCH_DIR paths must produce the same hash"
-+    sed -i '/^BR2_GLOBAL_PATCH_DIR=/d' "$root_a/.config"
-+    pass "global patch directory path does not invalidate package hashes"
-+
-     # Package-specific config must invalidate the hash
-     sed -i 's/BR2_PACKAGE_DEMO_ENABLE=y/BR2_PACKAGE_DEMO_ENABLE=n/' "$root_a/.config"
-     local h_cfg
+     if "$BENCH_SCRIPT" --variant base=sstate-cache-test_defconfig \
+@@ -833,10 +836,13 @@ test_sstate_bench_suite() {
+         --preflight-json "$tmp/dry/results/preflight.json" \
+         --group custom=a,b \
+         --work-dir "$tmp/custom" \
++        --drop-caches --drop-caches-cmd true \
+         --allow-tmp --dry-run > "$tmp/custom.log" 2>&1 \
+         || fail "sstate-bench-suite explicit-group dry-run failed"
+     grep -q 'custom: a -> b' "$tmp/custom.log" \
+         || fail "sstate-bench-suite did not honor explicit group"
++    grep -q -- '--drop-caches --drop-caches-cmd true' "$tmp/custom.log" \
++        || fail "sstate-bench-suite did not forward cache-drop options"
+     python3 - "$tmp/custom/results/selection.json" <<'PY'
+ import json
+ import sys
 -- 
 2.53.0
 
