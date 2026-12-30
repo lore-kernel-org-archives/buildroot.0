@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99519606A31F
-	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060E2606A31F
+	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=TtDj9byt
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Ndv1h31T
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 73C8680D48;
-	Wed, 30 Dec 2026 21:58:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D877C80C9C;
+	Wed, 30 Dec 2026 21:58:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rWpa4bQDQhoY; Wed, 30 Dec 2026 21:58:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2826F80CBF
+ id UnrGJ6g4F-mT; Wed, 30 Dec 2026 21:58:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 56E4980D09
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667930;
-	b=GIq1J21Hmhrae6xyVOtf/wb2eqxl5Xy3qrmDd9qSaREmrNZjwnKv4U4Z7c/k2etD3U9C
-	 V07A8D2LzLpWY9xIUtEt/aXLRlwDp/8rANq7RfCt7S6QVqrmqc2qhz4DczfE/fSNxiD6r
-	 W1QHaCX5XkhW1YVE53EZa+cmvqBTzfxCLfPIFFB97gx8WyxzMlqFp0Pwb0MwB8Jl0neto
-	 gPjS23V5MCFfRxxdmpbF8/A/MCXvL838yDljC8QJYjnTEqo72NGqcRpwm3qCxxaIKaws2
-	 0EHQYFt4s+v2e7P5TFs+LebKFUfz2KW6XdBwgkBjB3JGpM6UfmL9Nga9hwZxAt/r2zw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667933;
+	b=hKwKmKzrTXJI6ScKh5iZwyl9ciD5WyHo1VyN9eJi5s3x/dXIvfJuONyFGcW/SMLgSZs4
+	 AlOc06aqffPzwQDFdmCXe11VFtgaTotXCKSLRRF3zRRKbfM+3wj5rIj3yaNBDAlilmbur
+	 dnb75aDLzTMYjvq5q/tMt0j34/60Vff5JfZ+FrHCq4vF0LDBsUq2mFfiwUmbVoAXZYySa
+	 n2X2M/J/cOY2prh2sLnYC60tXsiUyVDxwxoNwrA+kl+/5zhTfOKQ5eAPFrz5egQKDdW+w
+	 D9b+EZVbm8AyMQA2VkJz+bzidHAObvb3+tUDN/xGvotC1KRwJH1D0abWtoujf1cIoqA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798667930;
+	c=relaxed/relaxed; t=1798667933;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=fmfPUvxKcyjZkMWeWIZrvMJZRcn+G/+r1RnqqB+CtSI=;
-	b=lCddBWeVNZzgT+K6FWS7PA2eCtQAhkFCgsa33P1ACfD02FG9ssLCAnOkq74htnoYUBc1
-	 oVruS1c2BFSby9SpEO7N7ZNsH4gcedI+zrbZ2KBgRLQIcmlTfz8Ej+AlpWbM587sQ+pVk
-	 rCRgwjRb9V13YxpjSMwtr8jHZOUXg3VYCLWwT4ghjp9bwPZFemhKET3TV9sYlq1sWOiA4
-	 WXvQeE7zheIYZ65r2WfROIAV/etaJUSNhh7lCputfOIRW4o1hlCrh/sFuxiphGB5r8g9N
-	 D0VxOCnrmHVe+pBtyeEpOIlkGoY4eOFyz1Ge6oDnr94qOQhsLcA2uoc3+a9g4CoLfUw==
+	bh=bzbJkqF8ojV+7kWod4oJ1azdonmxFQejZPmFrSuvIdI=;
+	b=qQ+dymDSa97dR+zheWKUyUw2GbtICukZqqjc3nbZ+yui2jZADRr/xogim74k9YO4kQxo
+	 rYJCFrAcfJ5Uwm4ya98V6gzc+qTQHdYdx3fqcyfgQR+GhR0MfHQ20YJvr9fd71Li2M3Wb
+	 AI1WD8JBqxnI6kA+ZXHt1XGKRy74x1ULX5JymQYURUIM7VyTDANhtB/kbWNW6X/CJgo/9
+	 nxXYmwpQ9XFv+a6qXnR0MS8OT1OHINGHm2tIfSh5Law86ShQ1bVLhMxPyULzo2wp5mXST
+	 LGu1ZHH5qqqnd2SakxbsLTFcguMqXN5f7GTq30M6aaGs64RpTmzUNJAws/jxtepZjEQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798667930;
-	bh=fmfPUvxKcyjZkMWeWIZrvMJZRcn+G/+r1RnqqB+CtSI=;
+	s=default; t=1798667933;
+	bh=bzbJkqF8ojV+7kWod4oJ1azdonmxFQejZPmFrSuvIdI=;
 	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
 	 From;
-	b=TtDj9bytcFf5VXzHAc4FcgWQSWjWdH75E9tj6+DPNYpbK7hjEyvoioFK776peIu4b
-	 KOCJcVxfnNyckkbHFfutM5UkbZGsd+/IpH5rnKIiMm54CnKre2Homfr7OIPkpnsRNB
-	 8GIc1G/Xf6T68L4KKHQhw0X0ou2SPfMjKxtOFR+wAwSW1XQHzc6ej+BGd46rPzhB56
-	 Qx5DfklQzbVEPwv9FfDmQYGy/2gu7bNdirGxIk2u2ZO68R11vqrXEkp67a/FQZe4jk
-	 Fp+gMjakopS+0op3UYZzSsAHPiPRBKxD/25qdy7Y/28uaDgtxEHtolR0gxo2LdDD8O
-	 0n3mN0d38uBeQ==
+	b=Ndv1h31TtL/QLOxjnZ7eZfeuWpN+UrSxf/omeOur84JyZHElzHh/aetxhHeb4FKQq
+	 Acb0UHmtahOP6O5u1BTv1zznYEDRNCNA2L/nibkY+1qFFP5G/BbbK79xsvhiXam4xd
+	 dC+Zd3Zed2VXwFWDAr40NXV0LRNtcsGtChuxZro/zxNW5sqb4j1K8DSZALzA65RRcu
+	 IY5m/L1QrUNA9xbat1DryWDMI2M2x4tXe8qDmR0mKXV+3NXp/ZxNbhdcRqqK3GUWco
+	 Ip9/5Ht351Yh35wcd/PzwgnCB9mkryccfScy5EEJbUGF7yTiVdk/lG3LRFsPCv3Hgu
+	 mMLuqiuchlByg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2826F80CBF;
-	Wed, 30 Dec 2026 21:58:50 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 0F1D83D9
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 56E4980D09;
+	Wed, 30 Dec 2026 21:58:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B03411A6
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E96B540592
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:46 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A1C1980C3F
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FFXkdxrsGcWF for <buildroot@buildroot.org>;
- Wed, 30 Dec 2026 21:58:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 03A874051A
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xywItPHPn6NK for <buildroot@buildroot.org>;
+ Wed, 30 Dec 2026 21:58:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 498E080BF5
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::564; helo=mail-pg1-x564.google.com;
+ client-ip=2607:f8b0:4864:20::464; helo=mail-pf1-x464.google.com;
  envelope-from=florian.fainelli@broadcom.com; receiver=<UNKNOWN> 
-Received: from mail-pg1-x564.google.com (mail-pg1-x564.google.com
- [IPv6:2607:f8b0:4864:20::564])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 03A874051A
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:45 +0000 (UTC)
-Received: by mail-pg1-x564.google.com with SMTP id
- 41be03b00d2f7-ce1bc747a59so6342660a12.3
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:45 -0800 (PST)
+Received: from mail-pf1-x464.google.com (mail-pf1-x464.google.com
+ [IPv6:2607:f8b0:4864:20::464])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 498E080BF5
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:48 +0000 (UTC)
+Received: by mail-pf1-x464.google.com with SMTP id
+ d2e1a72fcca58-8f2e8c8eadaso1104147b3a.1
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798667925; x=1799272725;
+ d=1e100.net; s=20260707; t=1798667928; x=1799272728;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=9J1shFybHTj4x2q7pf+29WFLRK708BSAmgiD/20F+uw=;
- b=CF6XBjqA41r04stH1llBEDGJwWe3SgQ1/ObJc7QR2tljguBjoMJDjaZiVXAp3cGoOr
- YahXJgHPSq/utzU1hhhfzd+euv6Nlnd3WG33vaBhKkfFQxlxbZ2Zw2bj/Q2+ahqCjCZD
- /mlcGPoA9S5dtU/xgLFdKVU+BZ+MTZE7x7OG2iHINmPrR90Sjplx+/VRMzsJk5Ub0EQt
- Ktza4w2f0j6N9vqQlwq/JqEtMaTJZ+91Sh0d8qtzb4zhEMrzU8b7X6HytZOPIBqMtmTg
- umVOysETN6zdhjj1WCP+7oe8+OK2YvFUWw6oSjmE1RnJJsQNvAa1QlGzbbNKWviBlyku
- dpCQ==
-X-Gm-Message-State: AB4q+uEDKaLlVZyWUiiRPl2TPID0WSGcd/yIzIAwUluzX1UPE1gzKjRq
- gEjCtw0BmsyyFb8JwtXYFKDy1f0VzBF5bygdjcFvzPHWFjQybzz0tRRfOsSwq++8g3FD2rJnk8Z
- 7oE+K6SH1rvlYcP/MvTP3dsWXNzYWi8NEH0e9EyX0d8/fmpfrk+Umq1ySphv4hWXhFNH1cWha3V
- Ohf6HxKT9GKKL6zWeZvzYDvsYrul/njF+IZ2dtEIvmiLci0KE/POt/1JT2wKC2tYnQ/JMdBGAOM
- ABGpiM5tkUqIbMARw==
-X-Gm-Gg: AZFdTZcS980zE0d2fDgKo2hzgyrxlfzHR68780c9VRPw6HWsO1/Zgk8gg6aoIrlp9M1
- vRzfazCgy+fnPEEXsvIH9FUYmjC3CzpG0W4AzZKWUcqqESOhdXx5XScSgABlX+o5/GaB2qRaoNH
- bZhB36Agp3DH4RiKpNPo9fqbWhH8l2E5a76nGhXp8WZhcb6ABsfVkMRT8kxI9DRn1YQvGbIO5D0
- Yg03pKEC+VWydW81Kp1jD9rhf6IsIMULeVZGVWgoxmhlqCR7sKacKfkazFevMcWnIcsSouNyMT0
- PaqHldnh4YGe4kbbfPiB9aJvIi/irV/58RPqeG7aKvYvv+if9IHWqZOxi+fRJKtkyJOKGmjDpz1
- AburXOkZjnLGddE2pZdLVG5+MPLkcbAT/VUy/977Ev8FKezQQgrd8d7TyKCCvTPBWq3tymf/+x4
- DGBZdDD+jmyfLEBpowkpDHOhqI74N3XMKcCr+/U/dRqPu3H1jXNPw=
-X-Received: by 2002:a17:90b:39cf:b0:3b9:b4a2:3cb4 with SMTP id
- 98e67ed59e1d1-3bbbb6b5678mr23373605a91.27.1798667924679; 
- Wed, 30 Dec 2026 13:58:44 -0800 (PST)
+ bh=kVryZjLLqIMcSzPO57hv/7GKn05n8F0Qcsid2wPHH/s=;
+ b=uquXcLH8daQflaLp4G0hD1xAd0CgmVEEKS1OCumW2uYYEG/fhpiKb4vFmByc/WtMIa
+ sUsc8AbI5eILmTFfIKtmJLafOjyZ4D5dQ/GEVvjpmODa1ql3f0Esvx4eCO5lMpZmjWWH
+ QIg4GTCXfbLzNqbmsJtypkIrnU9PSb5IKiuSssjp6eid+LIkA00etkQ0bK+FxV4v3T5h
+ rOqSXEzVn6m3oSJJ5Q7ia/s0yoT5yqt5M0Qv6QEx/NUeMnwte3xULGpe5/xAHrEq41R4
+ LmyJnlRiZJbHZznzHId3Vh9qJ69agh+EyJRVjD/gMf/bAFhsCmvWugE4X52ed4AJ2GKV
+ P9kg==
+X-Gm-Message-State: AB4q+uG2TKi6BEsh6xc4IY1xsjZvErSAQz3CWh6D7wLfNzLKI41ZauWs
+ RZ2xMGYX5bnap2H/GHi722OEfi9QsZ0jWGS1bfILqkqCHdgVat8nqr37/CEnq7aXe5EC2Bim4So
+ gTjbuPUJPbFCMUzDRxrmoQ3OkW44sa/juX3J1D3gFPDEaol5DgwH7xhzttESSrvLiq4Q0duEJoK
+ jq0IRDobl29qyoRBp+7GMPj9gEiHi9lDgVe4Ox7W3KtiVhs59REVmEltrcVIQWPBBYaxG8zEAXC
+ zuOHQD7IdXFop/RDA==
+X-Gm-Gg: AZFdTZfq3n0Id1xBG0SglugRHXyLrwX2PA5ta8DlWP1CBRFuz9QUihFENNw33kkv23K
+ OO+2dV0fE2Akqlo45RkNx7ePTrbemC8PhernCXykIhsBc7EQuE+q0lxzwx6y33yqmIs3sNlr0Vq
+ rKcW0DJ3HasmqV7AJ1qr7m6LNrZlvhJMItNyZ7X5vQtPaJ3Ng3e3b3LuB8K2SY/rJBOKw0qr9m/
+ uJETmqdVIcYp40W4AYJc5AKS5yZCFySDtr1MZ8wVs01oR3WuMVe4XYXgM49l/FdwtA7dEB39YJ9
+ 5Ln+H5XhMaBUh+DzufC6rEqExEtVTyNLbPLsHEW/A/q2Hvuz6Wv36SPQgoJrOLdeXgrPaSucYuK
+ pus4J3KWBsHU0hnVPUsR8WnR6Q0BqtguA5DXgNjoLEXKhQ3AKxZmG01QyWrmUhMKE/+OPy8Vjlc
+ HVoC1deUTcUJMF7OtKFMCKhTouHvqmxHHoxMChdBUvdq3z/WRC
+X-Received: by 2002:a17:90a:e70d:b0:3b9:4926:7df2 with SMTP id
+ 98e67ed59e1d1-3bbbb6b57ccmr25028388a91.31.1798667927572; 
+ Wed, 30 Dec 2026 13:58:47 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-90.dlp.protect.broadcom.com. [144.49.247.90])
+ (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
  by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3bbed7689f8sm16920004a91.2.2026.12.30.13.58.43
+ 98e67ed59e1d1-3bcad8ccf9bsm2582113a91.2.2026.12.30.13.58.47
  for <buildroot@buildroot.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 30 Dec 2026 13:58:44 -0800 (PST)
+ Wed, 30 Dec 2026 13:58:47 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dl1-f71.google.com with SMTP id
- a92af1059eb24-1d46385cbf3so11874377c88.1
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:43 -0800 (PST)
-X-Received: by 2002:a05:701a:6949:20b0:1b7:5dfe:be32 with SMTP id
- a92af1059eb24-1c9b76faceamr26391964c88.9.1798667922663; 
- Wed, 30 Dec 2026 13:58:42 -0800 (PST)
-X-Received: by 2002:a05:701a:6949:20b0:1b7:5dfe:be32 with SMTP id
- a92af1059eb24-1c9b76faceamr26391923c88.9.1798667921926; 
- Wed, 30 Dec 2026 13:58:41 -0800 (PST)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-38aad61c18cso25791279eec.0
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:46 -0800 (PST)
+X-Received: by 2002:a05:701a:814c:20b0:1c5:17fa:3e71 with SMTP id
+ a92af1059eb24-1c9b373467fmr25878039c88.1.1798667925281; 
+ Wed, 30 Dec 2026 13:58:45 -0800 (PST)
+X-Received: by 2002:a05:701a:814c:20b0:1c5:17fa:3e71 with SMTP id
+ a92af1059eb24-1c9b373467fmr25877996c88.1.1798667924475; 
+ Wed, 30 Dec 2026 13:58:44 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f6d75a8sm99575619c88.9.2026.12.30.13.58.40
+ a92af1059eb24-1c15f6d75a8sm99575619c88.9.2026.12.30.13.58.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 13:58:41 -0800 (PST)
+ Wed, 30 Dec 2026 13:58:43 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Wed, 30 Dec 2026 13:57:10 -0800
-Message-ID: <20261230215713.2274237-23-florian.fainelli@broadcom.com>
+Date: Wed, 30 Dec 2026 13:57:11 -0800
+Message-ID: <20261230215713.2274237-24-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 References: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Subject: [Buildroot] [PATCH v3 22/25] linux: support custom logo and
- devicetree files in out-of-tree builds
+Subject: [Buildroot] [PATCH v3 23/25] package/linux-tools: support an
+ out-of-tree kernel build
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -173,202 +173,494 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A custom logo and custom devicetree files are added to the kernel
-sources, which must not be done in a source directory we do not own.
+The kernel build directory no longer contains the kernel sources, so:
 
-When either is configured for an out-of-tree build, build from a shadow
-of the source directory instead: a tree of real directories containing
-symlinks to the files (support/scripts/symlink-tree), where files can
-be replaced or added without touching the original. Packages opt in by
-setting <pkg>_OUT_OF_TREE_SRCDIR.
+ - check which tools the kernel provides against $(LINUX_SRCDIR)/tools
+   rather than $(LINUX_DIR)/tools;
+ - build the tools, which build in-tree, in a shadow of the kernel
+   sources so that the original sources are not modified. When the kernel
+   is built in-tree, nothing changes.
 
-The helper only wipes a destination that is absent, empty, or marked as
-a shadow it created earlier, and refuses any other existing directory.
-
-Custom files are copied with --remove-destination so that a symlink is
-replaced rather than written through.
+Also: stop python from writing bytecode next to the real perf scripts,
+and make the selftests find the headers installed in the kernel build
+directory, which fixes a cold-build failure. The host-built net ynl
+selftests are excluded from the target architecture check.
 
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- linux/linux.mk               | 34 ++++++++++++++----
- package/pkg-generic.mk       |  5 ++-
- support/scripts/symlink-tree | 70 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 101 insertions(+), 8 deletions(-)
- create mode 100755 support/scripts/symlink-tree
+ package/linux-tools/linux-tool-cpupower.mk.in |  8 ++---
+ package/linux-tools/linux-tool-gpio.mk.in     |  6 ++--
+ package/linux-tools/linux-tool-hv.mk.in       |  6 ++--
+ package/linux-tools/linux-tool-iio.mk.in      |  6 ++--
+ package/linux-tools/linux-tool-mm.mk.in       | 10 +++----
+ package/linux-tools/linux-tool-pci.mk.in      | 12 ++++----
+ package/linux-tools/linux-tool-perf.mk.in     | 29 +++++++++++--------
+ package/linux-tools/linux-tool-rtla.mk.in     | 10 +++----
+ .../linux-tools/linux-tool-selftests.mk.in    | 15 ++++++----
+ package/linux-tools/linux-tool-tmon.mk.in     |  8 ++---
+ package/linux-tools/linux-tool-usbtools.mk.in |  6 ++--
+ package/linux-tools/linux-tools.mk            | 20 ++++++++++++-
+ 12 files changed, 82 insertions(+), 54 deletions(-)
 
-diff --git a/linux/linux.mk b/linux/linux.mk
-index 0342515c96b0..2c88fe7c599d 100644
---- a/linux/linux.mk
-+++ b/linux/linux.mk
-@@ -227,7 +227,7 @@ LINUX_DTSO_NAMES += $(basename $(LINUX_DTSO_LIST))
- define LINUX_COPY_CUSTOM_DTS_FILES
- 	$(foreach d, $(LINUX_KERNEL_CUSTOM_DTS_DIR), \
- 		@$(call MESSAGE,"Copying devicetree overlay $(d)")$(sep) \
--		$(Q)$(call SYSTEM_RSYNC,$(d),$(LINUX_ARCH_PATH)/boot/dts/)$(sep))
-+		$(Q)$(call SYSTEM_RSYNC,$(d),$(LINUX_SRC_ARCH_PATH)/boot/dts/)$(sep))
+diff --git a/package/linux-tools/linux-tool-cpupower.mk.in b/package/linux-tools/linux-tool-cpupower.mk.in
+index 2a2d3e01dd5a..aca57ff02bcb 100644
+--- a/package/linux-tools/linux-tool-cpupower.mk.in
++++ b/package/linux-tools/linux-tool-cpupower.mk.in
+@@ -15,26 +15,26 @@ CPUPOWER_MAKE_OPTS = CROSS=$(TARGET_CROSS) \
+ 	DEBUG=false
+ 
+ define CPUPOWER_BUILD_CMDS
+-	$(Q)if test ! -f $(LINUX_DIR)/tools/power/cpupower/Makefile ; then \
++	$(Q)if test ! -f $(LINUX_TOOLS_KSRC)/power/cpupower/Makefile ; then \
+ 		echo "Your kernel version is too old and does not have the cpupower tool." ; \
+ 		echo "At least kernel 3.4 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(CPUPOWER_MAKE_OPTS) \
+ 		cpupower
  endef
- endif
  
-@@ -291,14 +291,18 @@ endif
- # for bzImage, arch/i386 and arch/x86_64 do not exist when copying the
- # defconfig file.
- ifeq ($(KERNEL_ARCH),i386)
--LINUX_ARCH_PATH = $(LINUX_DIR)/arch/x86
-+LINUX_ARCH_SUBDIR = arch/x86
- else ifeq ($(KERNEL_ARCH),x86_64)
--LINUX_ARCH_PATH = $(LINUX_DIR)/arch/x86
-+LINUX_ARCH_SUBDIR = arch/x86
- else ifeq ($(KERNEL_ARCH),sparc64)
--LINUX_ARCH_PATH = $(LINUX_DIR)/arch/sparc
-+LINUX_ARCH_SUBDIR = arch/sparc
- else
--LINUX_ARCH_PATH = $(LINUX_DIR)/arch/$(KERNEL_ARCH)
-+LINUX_ARCH_SUBDIR = arch/$(KERNEL_ARCH)
- endif
-+# Build products (images, dtbs) are in the build directory, but the sources
-+# of the kernel, to which custom files are added, may be elsewhere.
-+LINUX_ARCH_PATH = $(LINUX_DIR)/$(LINUX_ARCH_SUBDIR)
-+LINUX_SRC_ARCH_PATH = $(LINUX_SRCDIR)/$(LINUX_ARCH_SUBDIR)
- 
- ifeq ($(BR2_LINUX_KERNEL_VMLINUX),y)
- LINUX_IMAGE_PATH = $(LINUX_DIR)/$(LINUX_IMAGE_NAME)
-@@ -356,13 +360,29 @@ LINUX_KERNEL_CUSTOM_LOGO_PATH = $(call qstrip,$(BR2_LINUX_KERNEL_CUSTOM_LOGO_PAT
- ifneq ($(LINUX_KERNEL_CUSTOM_LOGO_PATH),)
- LINUX_DEPENDENCIES += host-imagemagick
- define LINUX_KERNEL_CUSTOM_LOGO_CONVERT
-+	rm -f $(LINUX_SRCDIR)/drivers/video/logo/logo_linux_clut224.ppm
- 	$(HOST_DIR)/bin/convert $(LINUX_KERNEL_CUSTOM_LOGO_PATH) \
- 		-dither None -colors 224 -compress none \
--		$(LINUX_DIR)/drivers/video/logo/logo_linux_clut224.ppm
-+		$(LINUX_SRCDIR)/drivers/video/logo/logo_linux_clut224.ppm
+ define CPUPOWER_INSTALL_STAGING_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(CPUPOWER_MAKE_OPTS) \
+ 		DESTDIR=$(STAGING_DIR) \
+ 		cpupower_install
  endef
- LINUX_PRE_BUILD_HOOKS += LINUX_KERNEL_CUSTOM_LOGO_CONVERT
- endif
  
-+# A custom logo or custom devicetree files are added to the kernel sources,
-+# which we must not do in a source directory we do not own. In an out-of-tree
-+# build, use a shadow of that directory instead: a tree of real directories
-+# containing symlinks to the files, so that those can be replaced or added.
-+ifneq ($(LINUX_OVERRIDE_SRCDIR),)
-+ifneq ($(LINUX_KERNEL_CUSTOM_LOGO_PATH)$(LINUX_KERNEL_CUSTOM_DTS_DIR)$(LINUX_CUSTOM_DTS_PATH),)
-+LINUX_OUT_OF_TREE_SRCDIR = $(BUILD_DIR)/linux-custom-src
-+define LINUX_SHADOW_SRCDIR
-+	@$(call MESSAGE,"Shadowing $(LINUX_OVERRIDE_SRCDIR) for custom files")
-+	support/scripts/symlink-tree -F -l .git $(call qstrip,$(LINUX_OVERRIDE_SRCDIR)) $(LINUX_OUT_OF_TREE_SRCDIR)
-+endef
-+LINUX_PRE_RSYNC_HOOKS += LINUX_SHADOW_SRCDIR
-+endif
-+endif
-+
- ifeq ($(BR2_LINUX_KERNEL_USE_DEFCONFIG),y)
- LINUX_KCONFIG_DEFCONFIG = $(call qstrip,$(BR2_LINUX_KERNEL_DEFCONFIG))_defconfig
- else ifeq ($(BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG),y)
-@@ -561,7 +581,7 @@ endif
- define LINUX_BUILD_CMDS
- 	$(call KCONFIG_DISABLE_OPT,CONFIG_GCC_PLUGINS)
- 	$(foreach dts,$(call qstrip,$(BR2_LINUX_KERNEL_CUSTOM_DTS_PATH)), \
--		cp -f $(dts) $(LINUX_ARCH_PATH)/boot/dts/
-+		cp -f --remove-destination $(dts) $(LINUX_SRC_ARCH_PATH)/boot/dts/
+ define CPUPOWER_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(CPUPOWER_MAKE_OPTS) \
+ 		DESTDIR=$(TARGET_DIR) \
+ 		cpupower_install
+diff --git a/package/linux-tools/linux-tool-gpio.mk.in b/package/linux-tools/linux-tool-gpio.mk.in
+index e825db1b1127..32e3343fc1aa 100644
+--- a/package/linux-tools/linux-tool-gpio.mk.in
++++ b/package/linux-tools/linux-tool-gpio.mk.in
+@@ -9,19 +9,19 @@ LINUX_TOOLS += gpio
+ GPIO_MAKE_OPTS = $(LINUX_MAKE_FLAGS) LDFLAGS="$(TARGET_LDFLAGS)"
+ 
+ define GPIO_BUILD_CMDS
+-	$(Q)if ! grep install $(LINUX_DIR)/tools/gpio/Makefile >/dev/null 2>&1 ; then \
++	$(Q)if ! grep install $(LINUX_TOOLS_KSRC)/gpio/Makefile >/dev/null 2>&1 ; then \
+ 		echo "Your kernel version is too old and does not have the gpio tools." ; \
+ 		echo "At least kernel 4.8 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 
+-	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(GPIO_MAKE_OPTS) \
+ 		gpio
+ endef
+ 
+ define GPIO_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(GPIO_MAKE_OPTS) \
+ 		DESTDIR=$(TARGET_DIR) \
+ 		gpio_install
+diff --git a/package/linux-tools/linux-tool-hv.mk.in b/package/linux-tools/linux-tool-hv.mk.in
+index 3aead401785e..5dd88021ca8a 100644
+--- a/package/linux-tools/linux-tool-hv.mk.in
++++ b/package/linux-tools/linux-tool-hv.mk.in
+@@ -23,13 +23,13 @@ HV_MAKE_OPTS = \
+ 
+ define HV_BUILD_CMDS
+ 	$(Q)for prog in $(HV_PROGS_y); do \
+-		if test ! -f $(LINUX_DIR)/tools/hv/$${prog}.c ; then \
++		if test ! -f $(LINUX_TOOLS_KSRC)/hv/$${prog}.c ; then \
+ 			printf "Your kernel version is too old and does not have the HyperV %s tool." "$${prog}" ; \
+ 			exit 1 ; \
+ 		fi; \
+ 	done
+ 
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools/hv \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools/hv \
+ 		$(HV_MAKE_OPTS) \
+ 		$(HV_PROGS_y)
+ endef
+@@ -43,7 +43,7 @@ endif
+ 
+ define HV_INSTALL_TARGET_CMDS
+ 	$(foreach prog,$(HV_PROGS_y), \
+-		$(INSTALL) -m 0755 -D $(LINUX_DIR)/tools/hv/$(prog) \
++		$(INSTALL) -m 0755 -D $(LINUX_TOOLS_KDIR)/tools/hv/$(prog) \
+ 			$(TARGET_DIR)/usr/sbin/$(HV_$(prog))
  	)
- 	$(LINUX_COPY_CUSTOM_DTS_FILES)
- 	$(LINUX_MAKE_ENV) $(BR2_MAKE) $(LINUX_MAKE_FLAGS) -C $(@D) all
-diff --git a/package/pkg-generic.mk b/package/pkg-generic.mk
-index 7c1c7b90e77d..3aa6aebc399e 100644
---- a/package/pkg-generic.mk
-+++ b/package/pkg-generic.mk
-@@ -684,7 +684,10 @@ ifeq ($$($(3)_SUPPORTS_OUT_OF_TREE),YES)
- $(2)_OUT_OF_TREE = YES
- $(2)_SRCDIR = $$(SRC_DIR)/$$($(2)_BASENAME)
- ifneq ($$($(2)_OVERRIDE_SRCDIR),)
--$(2)_SRCDIR = $$(abspath $$(call qstrip,$$($(2)_OVERRIDE_SRCDIR)))
-+# A package may need to add files to its sources, which must not be done in
-+# the overridden directory: it can then set <pkg>_OUT_OF_TREE_SRCDIR to
-+# a shadow of the sources (see support/scripts/symlink-tree).
-+$(2)_SRCDIR = $$(or $$($(3)_OUT_OF_TREE_SRCDIR),$$(abspath $$(call qstrip,$$($(2)_OVERRIDE_SRCDIR))))
- $(2)_STAMP_SRCDIR = $$($(2)_DIR)
+ 	$(HV_KVP_HELPER)
+diff --git a/package/linux-tools/linux-tool-iio.mk.in b/package/linux-tools/linux-tool-iio.mk.in
+index 27ab0ed7ed63..b975a548e473 100644
+--- a/package/linux-tools/linux-tool-iio.mk.in
++++ b/package/linux-tools/linux-tool-iio.mk.in
+@@ -9,19 +9,19 @@ LINUX_TOOLS += iio
+ IIO_MAKE_OPTS = $(LINUX_MAKE_FLAGS) LDFLAGS="$(TARGET_LDFLAGS)"
+ 
+ define IIO_BUILD_CMDS
+-	$(Q)if ! grep install $(LINUX_DIR)/tools/iio/Makefile >/dev/null 2>&1 ; then \
++	$(Q)if ! grep install $(LINUX_TOOLS_KSRC)/iio/Makefile >/dev/null 2>&1 ; then \
+ 		echo "Your kernel version is too old and does not have install section in the iio tools." ; \
+ 		echo "At least kernel 4.7 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools/iio \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools/iio \
+ 		$(IIO_MAKE_OPTS)
+ endef
+ 
+ # DESTDIR used since kernel version 4.14
+ define IIO_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools/iio \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools/iio \
+ 		$(IIO_MAKE_OPTS) \
+ 		INSTALL_ROOT=$(TARGET_DIR) \
+ 		DESTDIR=$(TARGET_DIR) \
+diff --git a/package/linux-tools/linux-tool-mm.mk.in b/package/linux-tools/linux-tool-mm.mk.in
+index b2ec090fc086..703d3681ae43 100644
+--- a/package/linux-tools/linux-tool-mm.mk.in
++++ b/package/linux-tools/linux-tool-mm.mk.in
+@@ -7,16 +7,16 @@
+ LINUX_TOOLS += mm
+ 
+ define MM_BUILD_CMDS
+-	$(Q)if test -f $(LINUX_DIR)/tools/vm/Makefile ; then \
++	$(Q)if test -f $(LINUX_TOOLS_KSRC)/vm/Makefile ; then \
+ 		MM_SUBDIR=vm; \
+-	elif test -f $(LINUX_DIR)/tools/mm/Makefile ; then \
++	elif test -f $(LINUX_TOOLS_KSRC)/mm/Makefile ; then \
+ 		MM_SUBDIR=mm; \
+ 	else \
+ 		echo "Your kernel version is too old and does not have the mm tool." ; \
+ 		echo "At least kernel 3.4 must be used." ; \
+ 		exit 1 ; \
+ 	fi ; \
+-	$(TARGET_MAKE_ENV) $(MAKE) $(LINUX_MAKE_FLAGS) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) $(LINUX_MAKE_FLAGS) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(MM_MAKE_OPTS) $${MM_SUBDIR}
+ endef
+ 
+@@ -24,12 +24,12 @@ endef
+ # exists, because that was checked at build time already; we just
+ # need to find which of the two: if not one, then the other.
+ define MM_INSTALL_TARGET_CMDS
+-	$(Q)if test -f $(LINUX_DIR)/tools/vm/Makefile ; then \
++	$(Q)if test -f $(LINUX_TOOLS_KSRC)/vm/Makefile ; then \
+ 		MM_SUBDIR=vm; \
+ 	else \
+ 		MM_SUBDIR=mm; \
+ 	fi ; \
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(LINUX_MAKE_FLAGS) \
+ 		INSTALL_ROOT=$(TARGET_DIR) \
+ 		DESTDIR=$(TARGET_DIR) \
+diff --git a/package/linux-tools/linux-tool-pci.mk.in b/package/linux-tools/linux-tool-pci.mk.in
+index 52d7639bb102..a6f6ef265643 100644
+--- a/package/linux-tools/linux-tool-pci.mk.in
++++ b/package/linux-tools/linux-tool-pci.mk.in
+@@ -7,11 +7,13 @@
+ LINUX_TOOLS += pci
+ 
+ # Linux 6.14 moved the PCI endpoint tests into Kselftests.
+-PCI_SRCDIR = $(strip $(if $(wildcard $(LINUX_DIR)/tools/testing/selftests/pci_endpoint/Makefile),\
+-	$(LINUX_DIR)/tools/testing/selftests/pci_endpoint,$(LINUX_DIR)/tools/pci))
++PCI_SUBDIR = $(strip $(if $(wildcard $(LINUX_TOOLS_KSRC)/testing/selftests/pci_endpoint/Makefile),\
++	testing/selftests/pci_endpoint,pci))
++PCI_SRCDIR = $(LINUX_TOOLS_KSRC)/$(PCI_SUBDIR)
++PCI_BUILDDIR = $(LINUX_TOOLS_KDIR)/tools/$(PCI_SUBDIR)
+ 
+ PCI_MAKE_OPTS = $(LINUX_MAKE_FLAGS) \
+-	OUTPUT=$(PCI_SRCDIR)/ \
++	OUTPUT=$(PCI_BUILDDIR)/ \
+ 	LDFLAGS="$(TARGET_LDFLAGS)" \
+ 	LDLIBS="-lrt -lm"
+ 
+@@ -22,12 +24,12 @@ define PCI_BUILD_CMDS
+ 		exit 1 ; \
+ 	fi
+ 
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(PCI_SRCDIR) \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(PCI_BUILDDIR) \
+ 		$(PCI_MAKE_OPTS)
+ endef
+ 
+ define PCI_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(PCI_SRCDIR) \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(PCI_BUILDDIR) \
+ 		$(PCI_MAKE_OPTS) \
+ 		DESTDIR=$(TARGET_DIR) \
+ 		INSTALL_PATH=$(TARGET_DIR)/usr/lib/kselftests/pci_endpoint \
+diff --git a/package/linux-tools/linux-tool-perf.mk.in b/package/linux-tools/linux-tool-perf.mk.in
+index 1f76846b3edb..b0f80baa8907 100644
+--- a/package/linux-tools/linux-tool-perf.mk.in
++++ b/package/linux-tools/linux-tool-perf.mk.in
+@@ -18,6 +18,11 @@ else
+ PERF_ARCH=$(NORMALIZED_ARCH)
  endif
+ 
++# The python scripts run by the perf build are run through symlinks when
++# building out of tree: do not let python write its bytecode next to the
++# real script, in the kernel sources.
++PERF_MAKE_ENV = PYTHONDONTWRITEBYTECODE=1
++
+ PERF_MAKE_FLAGS = \
+ 	$(LINUX_MAKE_FLAGS) \
+ 	JOBS=$(PARALLEL_JOBS) \
+@@ -38,7 +43,7 @@ PERF_MAKE_FLAGS = \
+ # is defined, whatever its value, so it must be empty there.
+ PERF_MAKE_FLAGS += \
+ 	BUILD_BPF_SKEL=$$(grep -qs '^ifndef BUILD_BPF_SKEL' \
+-		$(LINUX_DIR)/tools/perf/Makefile.config && echo 0)
++		$(LINUX_TOOLS_KSRC)/perf/Makefile.config && echo 0)
+ 
+ # We need to pass an argument to ld for setting the emulation when
+ # building for MIPS architecture, otherwise the default one will always
+@@ -155,25 +160,25 @@ endif
+ # For a POST_PATCH hook, tools/perf/Documentation/Makefile is not
+ # guaranteed to exist yet.
+ define PERF_DISABLE_DOCUMENTATION
+-	if [ -f $(LINUX_DIR)/tools/perf/Documentation/Makefile ]; then \
+-		printf "%%:\n\t@:\n" >$(LINUX_DIR)/tools/perf/Documentation/GNUmakefile; \
++	if [ -f $(LINUX_TOOLS_KDIR)/tools/perf/Documentation/Makefile ]; then \
++		printf "%%:\n\t@:\n" >$(LINUX_TOOLS_KDIR)/tools/perf/Documentation/GNUmakefile; \
+ 	fi
+ endef
+ LINUX_TOOLS_PRE_CONFIGURE_HOOKS += PERF_DISABLE_DOCUMENTATION
+ 
+ # O must be redefined here to overwrite the one used by Buildroot for
+-# out of tree build. We build perf in $(LINUX_DIR)/tools/perf/ and not just
++# out of tree build. We build perf in $(LINUX_TOOLS_KDIR)/tools/perf/ and not just
+ # $(LINUX_DIR) so that it isn't built in the root directory of the kernel
+ # sources.
+ define PERF_BUILD_CMDS
+-	$(Q)if test ! -f $(LINUX_DIR)/tools/perf/Makefile ; then \
++	$(Q)if test ! -f $(LINUX_TOOLS_KSRC)/perf/Makefile ; then \
+ 		echo "Your kernel version is too old and does not have the perf tool." ; \
+ 		echo "At least kernel 2.6.31 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 	$(Q)if test "$(BR2_PACKAGE_ELFUTILS)" = "" ; then \
+-		if ! grep -q NO_LIBELF $(LINUX_DIR)/tools/perf/Makefile* ; then \
+-			if ! test -r $(LINUX_DIR)/tools/perf/config/Makefile ; then \
++		if ! grep -q NO_LIBELF $(LINUX_TOOLS_KSRC)/perf/Makefile* ; then \
++			if ! test -r $(LINUX_TOOLS_KSRC)/perf/config/Makefile ; then \
+ 				echo "The perf tool in your kernel cannot be built without libelf." ; \
+ 				echo "Either upgrade your kernel to >= 3.7, or enable the elfutils package." ; \
+ 				exit 1 ; \
+@@ -181,14 +186,14 @@ define PERF_BUILD_CMDS
+ 		fi \
+ 	fi
+ 	$(Q)if test "$(BR2_PACKAGE_LINUX_TOOLS_PERF_TUI)" = "y" ; then \
+-		if ! grep -q NO_SLANG $(LINUX_DIR)/tools/perf/Makefile* ; then \
++		if ! grep -q NO_SLANG $(LINUX_TOOLS_KSRC)/perf/Makefile* ; then \
+ 			echo "The perf tool in your kernel cannot be build with the TUI." ; \
+ 			echo "Either upgrade your kernel to >= 3.10, or disable the TUI." ; \
+ 			exit 1 ; \
+ 		fi \
+ 	fi
+-	$(TARGET_MAKE_ENV) $(MAKE1) $(PERF_MAKE_FLAGS) \
+-		-C $(LINUX_DIR)/tools/perf O=$(LINUX_DIR)/tools/perf/
++	$(TARGET_MAKE_ENV) $(PERF_MAKE_ENV) $(MAKE1) $(PERF_MAKE_FLAGS) \
++		-C $(LINUX_TOOLS_KDIR)/tools/perf O=$(LINUX_TOOLS_KDIR)/tools/perf/
+ endef
+ 
+ # After installation, we remove the Perl and Python scripts from the
+@@ -204,8 +209,8 @@ LINUX_TOOLS_BIN_ARCH_EXCLUDE += \
  endif
-diff --git a/support/scripts/symlink-tree b/support/scripts/symlink-tree
-new file mode 100755
-index 000000000000..c037f0fd23ee
---- /dev/null
-+++ b/support/scripts/symlink-tree
-@@ -0,0 +1,70 @@
-+#!/usr/bin/env bash
-+
-+# Create a "shadow" of a source tree: a tree of real directories whose
-+# files are symlinks to the files of the original tree. Files can then be
-+# added to, or replaced in, the shadow, and objects can be built inside it,
-+# without ever modifying the original tree.
+ 
+ define PERF_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE1) $(PERF_MAKE_FLAGS) \
+-		-C $(LINUX_DIR)/tools/perf O=$(LINUX_DIR)/tools/perf/ install
++	$(TARGET_MAKE_ENV) $(PERF_MAKE_ENV) $(MAKE1) $(PERF_MAKE_FLAGS) \
++		-C $(LINUX_TOOLS_KDIR)/tools/perf O=$(LINUX_TOOLS_KDIR)/tools/perf/ install
+ 	$(PERF_INSTALL_REMOVE_SCRIPTS)
+ endef
+ 
+diff --git a/package/linux-tools/linux-tool-rtla.mk.in b/package/linux-tools/linux-tool-rtla.mk.in
+index d9bdcc3016e7..aef4343010c8 100644
+--- a/package/linux-tools/linux-tool-rtla.mk.in
++++ b/package/linux-tools/linux-tool-rtla.mk.in
+@@ -16,7 +16,7 @@ RTLA_MAKE_OPTS = $(LINUX_MAKE_FLAGS) \
+ 
+ ifeq ($(BR2_TOOLCHAIN_HAS_SSP),)
+ define RTLA_DISABLE_STACK_PROTECTOR
+-	$(SED) 's/-fstack-protector.* //' $(LINUX_DIR)/tools/tracing/rtla/Makefile
++	$(SED) 's/-fstack-protector.* //' $(LINUX_TOOLS_KDIR)/tools/tracing/rtla/Makefile
+ endef
+ endif
+ 
+@@ -27,14 +27,14 @@ define RTLA_LINUX_CONFIG_FIXUPS
+ endef
+ 
+ define RTLA_BUILD_CMDS
+-	$(Q)if ! grep install $(LINUX_DIR)/tools/tracing/rtla/Makefile >/dev/null 2>&1 ; then \
++	$(Q)if ! grep install $(LINUX_TOOLS_KSRC)/tracing/rtla/Makefile >/dev/null 2>&1 ; then \
+ 		echo "Your kernel version is too old and does not implement the rtla tool." ; \
+ 		echo "At least kernel 5.19 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 	$(RTLA_DISABLE_STACK_PROTECTOR)
+ 	$(TARGET_MAKE_ENV) $(MAKE) $(RTLA_MAKE_OPTS) \
+-		-C $(LINUX_DIR)/tools/tracing rtla
++		-C $(LINUX_TOOLS_KDIR)/tools/tracing rtla
+ endef
+ 
+ # make rtla_install build and install by default documentation using rst2man
+@@ -42,12 +42,12 @@ endef
+ # folder so let's simply install the resulting rtla binary and create symlinks
+ # like Linux does in its tools/tracing/rtla/Makefile
+ define RTLA_INSTALL_TARGET_CMDS
+-	$(INSTALL) -m 0755 -D $(LINUX_DIR)/tools/tracing/rtla/rtla $(TARGET_DIR)/usr/bin
++	$(INSTALL) -m 0755 -D $(LINUX_TOOLS_KDIR)/tools/tracing/rtla/rtla $(TARGET_DIR)/usr/bin
+ 	ln -sf rtla $(TARGET_DIR)/usr/bin/osnoise
+ 	ln -sf rtla $(TARGET_DIR)/usr/bin/timerlat
+ 
+ 	# Check if hwnoise is provided or not
+-	if grep -q hwnoise $(LINUX_DIR)/tools/tracing/rtla/Makefile; then \
++	if grep -q hwnoise $(LINUX_TOOLS_KSRC)/tracing/rtla/Makefile; then \
+ 		ln -sf rtla $(TARGET_DIR)/usr/bin/hwnoise ; \
+ 	fi
+ endef
+diff --git a/package/linux-tools/linux-tool-selftests.mk.in b/package/linux-tools/linux-tool-selftests.mk.in
+index 032a71e32000..4f25c4a922c1 100644
+--- a/package/linux-tools/linux-tool-selftests.mk.in
++++ b/package/linux-tools/linux-tool-selftests.mk.in
+@@ -27,11 +27,14 @@ SELFTESTS_MAKE_FLAGS = \
+ 	KHDR_DIR=$(LINUX_DIR)/usr/include \
+ 	KHDR_INCLUDES="-isystem $(LINUX_DIR)/usr/include"
+ 
++# The ynl library of the net selftests is built with the host compiler
+ LINUX_TOOLS_BIN_ARCH_EXCLUDE += \
+-	/usr/lib/kselftests/tc-testing/
++	/usr/lib/kselftests/tc-testing/ \
++	/usr/lib/kselftests/net/lib/ynl/ \
++	/usr/lib/kselftests/drivers/net/
+ 
+ # O must be redefined here to overwrite the one used by Buildroot for
+-# out of tree build. We build the selftests in $(LINUX_DIR)/tools/selftests and
++# out of tree build. We build the selftests in $(LINUX_TOOLS_KDIR)/tools/selftests and
+ # not just $(LINUX_DIR) so that it isn't built in the root directory of the kernel
+ # sources.
+ #
+@@ -43,12 +46,12 @@ LINUX_TOOLS_BIN_ARCH_EXCLUDE += \
+ define SELFTESTS_BUILD_CMDS
+ 	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_DIR) $(SELFTESTS_MAKE_FLAGS) \
+ 		headers_install
+-	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_DIR)/tools/testing/selftests \
+-		$(SELFTESTS_MAKE_FLAGS) O=$(LINUX_DIR)/tools/testing/selftests
++	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_TOOLS_KDIR)/tools/testing/selftests \
++		$(SELFTESTS_MAKE_FLAGS) O=$(LINUX_TOOLS_KDIR)/tools/testing/selftests
+ endef
+ 
+ define SELFTESTS_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_DIR)/tools/testing/selftests \
+-		$(SELFTESTS_MAKE_FLAGS) O=$(LINUX_DIR)/tools/testing/selftests \
++	$(TARGET_MAKE_ENV) $(MAKE1) -C $(LINUX_TOOLS_KDIR)/tools/testing/selftests \
++		$(SELFTESTS_MAKE_FLAGS) O=$(LINUX_TOOLS_KDIR)/tools/testing/selftests \
+ 		INSTALL_PATH=$(TARGET_DIR)/usr/lib/kselftests install
+ endef
+diff --git a/package/linux-tools/linux-tool-tmon.mk.in b/package/linux-tools/linux-tool-tmon.mk.in
+index 56c328c51fd7..cb071f5fee12 100644
+--- a/package/linux-tools/linux-tool-tmon.mk.in
++++ b/package/linux-tools/linux-tool-tmon.mk.in
+@@ -14,24 +14,24 @@ TMON_MAKE_OPTS = $(LINUX_MAKE_FLAGS) \
+ 
+ ifeq ($(BR2_TOOLCHAIN_HAS_SSP),)
+ define TMON_DISABLE_STACK_PROTECTOR
+-	$(SED) 's%-fstack-protector%%' $(LINUX_DIR)/tools/thermal/tmon/Makefile
++	$(SED) 's%-fstack-protector%%' $(LINUX_TOOLS_KDIR)/tools/thermal/tmon/Makefile
+ endef
+ endif
+ 
+ define TMON_BUILD_CMDS
+-	$(Q)if ! grep install $(LINUX_DIR)/tools/thermal/tmon/Makefile >/dev/null 2>&1 ; then \
++	$(Q)if ! grep install $(LINUX_TOOLS_KSRC)/thermal/tmon/Makefile >/dev/null 2>&1 ; then \
+ 		echo "Your kernel version is too old and does not have the tmon tool." ; \
+ 		echo "At least kernel 3.13 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 	$(TMON_DISABLE_STACK_PROTECTOR)
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(TMON_MAKE_OPTS) \
+ 		tmon
+ endef
+ 
+ define TMON_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools \
+ 		$(TMON_MAKE_OPTS) \
+ 		INSTALL_ROOT=$(TARGET_DIR) \
+ 		tmon_install
+diff --git a/package/linux-tools/linux-tool-usbtools.mk.in b/package/linux-tools/linux-tool-usbtools.mk.in
+index 797758adce51..6e72fe6de79a 100644
+--- a/package/linux-tools/linux-tool-usbtools.mk.in
++++ b/package/linux-tools/linux-tool-usbtools.mk.in
+@@ -13,20 +13,20 @@ LINUX_TOOLS_USBTOOLS_LIST = \
+ 	$(if $(BR2_PACKAGE_LINUX_TOOLS_USBTOOLS_FFSTEST),ffs-test)
+ 
+ define USBTOOLS_BUILD_CMDS
+-	$(Q)if ! grep install $(LINUX_DIR)/tools/usb/Makefile >/dev/null 2>&1 ; then \
++	$(Q)if ! grep install $(LINUX_TOOLS_KSRC)/usb/Makefile >/dev/null 2>&1 ; then \
+ 		echo "Your kernel version is too old to build the USB tools." ; \
+ 		echo "At least kernel 5.9 must be used." ; \
+ 		exit 1 ; \
+ 	fi
+ 
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools/usb \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools/usb \
+ 		ALL_TARGETS="$(LINUX_TOOLS_USBTOOLS_LIST)" \
+ 		$(USBTOOLS_MAKE_OPTS) \
+ 		all
+ endef
+ 
+ define USBTOOLS_INSTALL_TARGET_CMDS
+-	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_DIR)/tools/usb \
++	$(TARGET_MAKE_ENV) $(MAKE) -C $(LINUX_TOOLS_KDIR)/tools/usb \
+ 		ALL_TARGETS="$(LINUX_TOOLS_USBTOOLS_LIST)" \
+ 		$(USBTOOLS_MAKE_OPTS) \
+ 		DESTDIR=$(TARGET_DIR) \
+diff --git a/package/linux-tools/linux-tools.mk b/package/linux-tools/linux-tools.mk
+index 49e73a9ca4ec..c1b13af0dd4c 100644
+--- a/package/linux-tools/linux-tools.mk
++++ b/package/linux-tools/linux-tools.mk
+@@ -8,7 +8,25 @@
+ # Instead, we directly build in the sources of the linux package. We can do
+ # that, because we're not building in the same location and the same files.
+ #
+-# So, all tools refer to $(LINUX_DIR) instead of $(@D).
++# So, all tools refer to $(LINUX_TOOLS_KDIR) to build, instead of $(@D).
 +#
-+# Usage: symlink-tree [-F] [-f NAME]... [-l NAME]... SRC DST
++# Which tools can be built, though, is checked against the kernel sources
++# in $(LINUX_SRCDIR), which is not $(LINUX_DIR), the kernel build directory,
++# when the kernel is built out of tree.
 +#
-+#   -F       shadow every top-level entry of SRC (default: a single symlink
-+#            for each top-level entry)
-+#   -f NAME  shadow the top-level directory NAME
-+#   -l NAME  only symlink the top-level entry NAME, even with -F
-+#
-+# DST must not exist, or be empty, or be a shadow previously created by this
-+# script (it is then wiped and re-created). Any other existing DST is refused,
-+# so that we never remove a directory we do not own.
++# The tools build in-tree, and we do not want to pollute the kernel sources
++# of an out-of-tree build. So in that case, we build in a shadow of the
++# kernel sources, which is a tree of real directories with symlinks to the
++# files.
++LINUX_TOOLS_KSRC = $(LINUX_SRCDIR)/tools
++LINUX_TOOLS_KDIR = $(if $(LINUX_OUT_OF_TREE),$(LINUX_TOOLS_BUILDDIR)/linux,$(LINUX_DIR))
 +
-+set -e
-+
-+all=false
-+farm=" "
-+link=" "
-+while getopts "Ff:l:" opt; do
-+    case "${opt}" in
-+    F) all=true ;;
-+    f) farm="${farm}${OPTARG} " ;;
-+    l) link="${link}${OPTARG} " ;;
-+    *) exit 1 ;;
-+    esac
-+done
-+shift $((OPTIND - 1))
-+[ $# -eq 2 ] || { echo "usage: ${0##*/} [-F] [-f NAME]... [-l NAME]... SRC DST" >&2; exit 1; }
-+
-+src="$(readlink -f "${1}")"
-+dst="${2}"
-+
-+# Refuse to wipe anything that does not look like a previous shadow, or
-+# that could be (part of) the source tree.
-+marker=".symlink-tree-shadow"
-+dst_abs="$(readlink -m "${dst}")"
-+case "${src}/" in
-+"${dst_abs}"/*) echo "${0##*/}: ${dst} contains the source tree" >&2; exit 1 ;;
-+esac
-+case "${dst_abs}/" in
-+"${src}"/*) echo "${0##*/}: ${dst} is inside the source tree" >&2; exit 1 ;;
-+esac
-+
-+if [ -e "${dst}" ] || [ -L "${dst}" ]; then
-+    if [ -d "${dst}" ] && [ ! -L "${dst}" ] &&
-+       { [ -f "${dst}/${marker}" ] || [ -z "$(ls -A "${dst}")" ]; }; then
-+        rm -rf "${dst}"
-+    else
-+        echo "${0##*/}: ${dst} exists and is not a previous shadow" >&2
-+        exit 1
-+    fi
-+fi
-+mkdir -p "${dst}"
-+touch "${dst}/${marker}"
-+
-+for path in "${src}"/* "${src}"/.[!.]* "${src}"/..?*; do
-+    [ -e "${path}" ] || [ -L "${path}" ] || continue
-+    name="${path##*/}"
-+    if [ -d "${path}" ] && [ ! -L "${path}" ] && [[ "${link}" != *" ${name} "* ]] &&
-+       { ${all} || [[ "${farm}" == *" ${name} "* ]]; }; then
-+        cp -rs "${path}" "${dst}/"
-+    else
-+        ln -s "${path}" "${dst}/${name}"
-+    fi
-+done
++define LINUX_TOOLS_SHADOW_SOURCES
++	$(if $(LINUX_OUT_OF_TREE),\
++		support/scripts/symlink-tree -f tools $(LINUX_SRCDIR) $(LINUX_TOOLS_KDIR))
++endef
++# Must come first, before the hooks that tweak the kernel sources
++LINUX_TOOLS_PRE_CONFIGURE_HOOKS += LINUX_TOOLS_SHADOW_SOURCES
+ 
+ # Note: we need individual tools makefiles to be included *before* we build
+ # the list of build and install hooks below to guarantee that each tool has
 -- 
 2.56.1
 
