@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446D0606A31F
-	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:58:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECF9606A31F
+	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=e1z1Q5pl
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=lVkve/aL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1C6F6807AD;
-	Wed, 30 Dec 2026 21:58:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7EDBD8085A;
+	Wed, 30 Dec 2026 21:58:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8rPCh6CYo-1B; Wed, 30 Dec 2026 21:58:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1B6AF80BB0
+ id iE2UKGDNdCCs; Wed, 30 Dec 2026 21:58:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 63FD480B79
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667894;
-	b=g0IEQa2918IG1DXTYCyFg7VMH1mwQTqWex/D51l5n3QEWerwwuCuBchvJKv2abqUTnik
-	 QR+c/i2FUwbq/UdR7czZPXLpnCGAcqtxx6TxuhTiNooEXjKYi+nfzmXMzEMAh36TebNsm
-	 IVAusdx454om9q6i3Gdnx9ziFIZNJu43tHCtqQ/IL8n+cgfAB1h0qV07ciVLMqhGDmHdr
-	 oc6ovs0CSCWN4cSmkazj8L+QM3qVQGqRj7W00mAzgq619w+JN3sk++OBINcFn/0/s6fPY
-	 1nX+/ei5EgWa1lrEhxECAIGBvGn2c8D6ME2safy6O7Tw2jQbsIOS2zmtWud4DoUxEiA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667903;
+	b=AGc+7WScDK4Q8Iti2Y9EhbBJAkkNBNyeIiymd1rlBZhgr/iIBie3/K3+Nij7Fu35TES4
+	 WnmoeCkGEvRIBqiXpM8AWOC+4eHYjZSUw3+zMvJRaIlUt3ye1CvKJJxJKQeukuEBR+vGJ
+	 npJjQwZM4UawgexcJINtVyx5A30U4q1bHDAw/BL26JT8T3pZ3PyWMSwkKv9F5Zam3Y4+s
+	 5deS0HJzgpaNfHZgfHV97jJw2tL3PdB4EFEuwRqZJEyhLgCkVEK1j75vkdowAHkOMEcFS
+	 2QoToINFNCR00LPTbl8hDZqfyMgBZI6n3eSWGLXskJ/yq66Kc7mUOqJmNBEi8iVfP7g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798667894;
+	c=relaxed/relaxed; t=1798667903;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=r3jkGTUbDW7YpZaI1yrVNXscWjuyhAPHH+J1REk+Tt4=;
-	b=ZsilcsAQlj5u1m9CXRmj/GSd7VAUTdmqpJ0oUBOqwZ60KoAqo0/HbmK3y4xgj9qbQBD5
-	 L+iQekfr4Z6VKGcAavzTsvDU/3csrSh2L9/BG1wxzOtjvgjFQRGEWwyMXZ8mwkQ5khkJm
-	 eEqrwN+XJQaTCY0TT54XJq0TnBdkEpxr7ZJ1+lCP2qhUsvKjmjnb6AoxRRb2az7hqZ0/F
-	 nDeqR57njt3Cx/7S8AiidomYv2WNuXvDq9Rm8/WgMDBT2Wgti2cpj7ytzPwTuBbeydIIn
-	 Pie2whTBgSYay/DvkyBCWgLVWqJ7NmSCy8+V9T1aVr1jE3kEdfQu0xrJ079zClrNc+Q==
+	bh=EPA9YCWKu5yf4Piz3cjjgR42SGx6CQobx6V89ysDjw8=;
+	b=UagaoLMYm00vUFLGN5MH1vDl0DvSrrPEMYfziS3WutAWg5Xwn79UZE9LQttsWI7a5yGA
+	 bdz0xPjDtYzDOxaudQnjuWZW6k8oy0D+lUwQYrlxwO5SBS6MteJ7MT86Y2IXE9wTWHEk1
+	 rWsLi6V0E0sSQZqtaBFbG1uSpQZbHXQcNeuQmHgzyKKfvJLZdXTCpNl7lgJj8ckVn/grE
+	 Iwdm7lZ8mvq9Oeq/4d11RF4OB/930fgmsrLMEkSiYqOgUJHa7rXvpNMumEKhyqii4VAY5
+	 0NyCqbABJqezIAWr76xfsX5jY/NeX+j/BiEMsSrWImYn5FLji5lIjQj3BbIiRkQszvA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798667894;
-	bh=r3jkGTUbDW7YpZaI1yrVNXscWjuyhAPHH+J1REk+Tt4=;
+	s=default; t=1798667903;
+	bh=EPA9YCWKu5yf4Piz3cjjgR42SGx6CQobx6V89ysDjw8=;
 	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
 	 From;
-	b=e1z1Q5pljsWMMjjpb8Jaz489Vr1jhuErpi55AHBL1hpBCacsHs/z93WYZ+Y0ZmIZ4
-	 n8UTMOIyDt4CIkKpj5aEas5Qq4KrLRuMD67/ORUKotAUz2YggHjrWcpcoCZq/OvL56
-	 cA2rOIkxEIMW0Ir1rTtGXollj1g+XvlwMDr/iDc6cpYhuCsE36eanbKg8uk0vKPL6e
-	 +6baI5YiX+Sz0PGLe/Y2obdcy29sV8Y5rKl82pNCQ/bvd1FEna52/v+vn0ANBVTJTC
-	 oni9fqf3UGaO5wwHFmcs1kMRE3x7LgnA+ZThD0znxm4nMb7pd9rKQiEirQE5GXfAP8
-	 Uevbv/kqt4/aQ==
+	b=lVkve/aLj6Icw3ctmM6E662yVnGU3sWpZZmPAnJoB6UMGnuakCVsLhaPdDqDAFTlM
+	 T1xCM7FOzWjpiIOvrsOFArKroDVX62CLMxTIDNrnUm/XN941xJlLceJNUoJpRZyaEQ
+	 uIm2BUFKCzalm2lmh9XS7CgeQWiMM58dC1LFAUlrxxHIx2QsbsxIHKprn2p9dU4c8J
+	 m/teoDEKfkpDzDtPEX1Grrm2W0Wr8HG6VuUHDLTSLuBfySkufl9x0qVSN7Td5ZKVzA
+	 8NSaRMBpRO00zPZel5RwvU4aYWLqoXJ1UVZIGlullQc9zvR4B1Oi2GcCpil7V0WkXk
+	 SlmVla0cMBqDQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1B6AF80BB0;
-	Wed, 30 Dec 2026 21:58:14 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 63FD480B79;
+	Wed, 30 Dec 2026 21:58:23 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C2F0B1A6
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:12 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id E8E0C3D9
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B52E640340
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:12 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id DAB36402F4
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zOZXyhWYu8Ma for <buildroot@buildroot.org>;
- Wed, 30 Dec 2026 21:58:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org A0F0E402F4
+ id uLa25k8cNnmf for <buildroot@buildroot.org>;
+ Wed, 30 Dec 2026 21:58:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org F2E7840340
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::561; helo=mail-pg1-x561.google.com;
+ client-ip=2607:f8b0:4864:20::1061; helo=mail-pj1-x1061.google.com;
  envelope-from=florian.fainelli@broadcom.com; receiver=<UNKNOWN> 
-Received: from mail-pg1-x561.google.com (mail-pg1-x561.google.com
- [IPv6:2607:f8b0:4864:20::561])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A0F0E402F4
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:10 +0000 (UTC)
-Received: by mail-pg1-x561.google.com with SMTP id
- 41be03b00d2f7-ce1a6b24b52so4028954a12.3
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:10 -0800 (PST)
+Received: from mail-pj1-x1061.google.com (mail-pj1-x1061.google.com
+ [IPv6:2607:f8b0:4864:20::1061])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id F2E7840340
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:21 +0000 (UTC)
+Received: by mail-pj1-x1061.google.com with SMTP id
+ 98e67ed59e1d1-3bb81a06d39so3581319a91.2
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:21 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798667890; x=1799272690;
+ d=1e100.net; s=20260707; t=1798667901; x=1799272701;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=/sGbAmA5CPJJ2aRe6n+XoLuiSB3nemH/f1AsMh8IrKs=;
- b=rwjcg4zwNdYwIaLW3VbTOJHE0YI9rDi6bwNuyfn53scf8MvjqmGiVhRdvUxFHotG7T
- jJYpSp/5bImybQZ1PJVcJjzeWscG0dqSOE3gjmAl5hWi/NoSp9hLu3u8Xo6fqE8B3NyY
- 3KskSK20mgb4I6rXF1Ae3kkI1WVIBFvf8GN4yWX8ol5KuprDDx4BJGv0MhBS4xD3ufGe
- ypXsNmrg36RgG3yOvNDXcCh5QvJbqZMdSZmb/Z3rV4k89vmT5xLYEZhH/jKsgZHUH+ez
- 6T9I8myjxSeyXZRmP0BZjOMR7awVeQLBKwFPAZR4ofu7sub/6hklsmFN4X9EmCpHIzLi
- ZhTA==
-X-Gm-Message-State: AB4q+uGxysYnZSppxmUMRAR9sbHy43c6E5zI1lQj0/rIG+dj6vD+LeAv
- SL2kDozW7G7XeMB8UJW8ZM1bG/m/Kw75bZQVIl5RZHckvxyzX7SxBiEcuZQ1RczkjFaRhixS74T
- WfxRDyHb0O0R3HhxDqlavJraS3ZttrfIaa0yv7WWPA6+LeFO5+whO1rEP3r5w69fInWpbd0TPJt
- CbcD4FFNfb0wfXpt1za6Lz1B+VO5M/i2L+vLp0mHsvZ6+BxRhIjWrZRyrGg7b+y7MrDxEpa6kyL
- owM+jl9bwTe0++FrQ==
-X-Gm-Gg: AZFdTZftUuEVA9JhKChlxwZQL4tboP9ce0DKlcBEy92ugkhhfJvJ/L9hqGuCSVYSgnc
- aIJg568bqpa+g78vBIhmTgMSaK+2Jq40/kBdFdLa/x38H7WtdTh2zfCfrCaq7XXZS11R6Cpc617
- NdcPbHWZAT9QA98rBEDD7etufVL73iJdVnAlb91DxTP1lvD3ECwRf2vGv0uUdi6fRWdDPndyA6P
- 5fU+QagUX5ZA4iY6zXkHgRaYnd4I4orVNYwnDJCxgo/7zuTUO/92r1iOJPfc5wRwB3ZBbplYsqD
- ny0ZkSr6s2fucN0wUlH5HrX/dtRaFrB3M0cyzWwXWIAEu5lDpYWZtBQHMfmM2gT+kckHOVHkGZt
- AujAoBpl4EcEC4WJVnFXb7By2DWkuDJyG0NOwGjjhLKUjPocWdQhgdnepTUXsbMs+F1vUH2lBJ/
- KJQvCJVmdgIHklPeZS9ykZyPC92nw0TDCdO6VFEsGHWUWyNV3NcQY=
-X-Received: by 2002:a17:90a:dfcb:b0:3bc:5623:db77 with SMTP id
- 98e67ed59e1d1-3bc5623dc84mr10550492a91.33.1798667889993; 
- Wed, 30 Dec 2026 13:58:09 -0800 (PST)
+ bh=pYd8VIX166fIA6uyrI7fF7IWPLj8DMkFw9bvrNgt5Ks=;
+ b=PJzhqMJ30Nt4oDOsD9k6wLeZEHkzgYY+SQQ2k0Mrey8gbOSv/3gB2cv++2eMLDZeFX
+ E8cztz6+1A/ykNpszlqxErLd8SKrrC2l4r6Xab5QmR9z2xL7me2ZxvCe5WhEBOCXmQz0
+ jXEC/hqUs0lUsJZRcGoEWhYd0fo+mq4Ky84FmVgbwBZOmZ7MfrKuGDXb2xIjdSO4btNP
+ bY2nEKtUimpCzFHrJXkRabuA55ewR7ZWOz8qlOIYqCxpq4EHEmkRgQoP7OW9oJQRpvYX
+ tWcXmF9yZBt1amzcxXpBvlI/oXIZqIZnteF1pu252NnInLcGNcGPNgIDHVDEk2lAjnZv
+ Z62Q==
+X-Gm-Message-State: AB4q+uFO2ZE6SRNW46V+x23z6Hp2BHSdX7XXsvKKK/ZvK5XRonlEOQ+N
+ 7rRVwd16H41ZBSEAJ4Ep68gAr/sZ55qNvLcVWGxjTGbSQk6awxBmCOKkL507srPlFokkHfpaG60
+ jhZZn72pQVWEQKPiSCYs4YtKO5uhPRe26+eCcQh4efrivwFqom5k/A7/xTHR7DQxZrWQc5rDfrd
+ xht1oG9+PyuX5BqhxQ+qEvnQnflMhsRXAk+IX6zZdyDWDDJOOsELy3qd4lQ+pdiXJgz1rBGmSLI
+ spkg8rObbS3anMSCw==
+X-Gm-Gg: AZFdTZdjaHyUSOmOOl/HkSlwV5nBGZ5kWB1/ILNdrsgSq7LBdCk/HEBK2I9lh9YEyWp
+ MLBR3fz1aWA81SvcIkRm8ysspO6yhixwe8Xkmuzq0XuNyU9jnk9XpqYYb+E5DesBFJfmv9Hx4T7
+ YONLHN25cVvqdc453NfGKOSipidG7BSIV+Kq4KVygGcMAyfgI8qSupBKxdW1ukQjz2ow6nJ8kP5
+ 7lQ7cEkdL/qu80R6Vu79RzUaav6L1WhxhibVqSfou2tIndtuA5A5+TmYAwjH2osNxidxFXymoSO
+ VkmotgTtF3b0Jwsq99Y8jMrj/8+9dCLqFcIcuYt1htu1KIztde6RrhwGxOnTGv8fdptpUa8k80f
+ /3ci7veYQ16pdf+UmnG1DpKyFdmiKYZudd36cHLfXae5su3x5zg2yJ2VebdnXphDbWsIMhN2o5m
+ O7spVY6idIfggg1pUU/xP4xpxlTm603mLhbsq2CRQtXCO/00oM
+X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id
+ 98e67ed59e1d1-3bbbbbd0e86mr22415779a91.67.1798667900729; 
+ Wed, 30 Dec 2026 13:58:20 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+ (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
  by smtp-relay.gmail.com with ESMTPS id
- 98e67ed59e1d1-3bbe7c506b3sm16569543a91.7.2026.12.30.13.58.08
+ 98e67ed59e1d1-3b9c9340f6bsm23767887a91.3.2026.12.30.13.58.20
  for <buildroot@buildroot.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 30 Dec 2026 13:58:09 -0800 (PST)
+ Wed, 30 Dec 2026 13:58:20 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-38abcd4209eso11750997eec.0
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:07 -0800 (PST)
-X-Received: by 2002:a05:693c:8942:20b0:38d:176f:7bae with SMTP id
- 5a478bee46e88-38d176f7bcemr22206528eec.7.1798667886779; 
- Wed, 30 Dec 2026 13:58:06 -0800 (PST)
-X-Received: by 2002:a05:693c:8942:20b0:38d:176f:7bae with SMTP id
- 5a478bee46e88-38d176f7bcemr22206470eec.7.1798667886035; 
- Wed, 30 Dec 2026 13:58:06 -0800 (PST)
+Received: by mail-dl1-f69.google.com with SMTP id
+ a92af1059eb24-1b5fdc87a66so12646633c88.1
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:19 -0800 (PST)
+X-Received: by 2002:a05:7022:b14a:10b0:1c2:a14d:7ebc with SMTP id
+ a92af1059eb24-1c9b893ff26mr25341626c88.21.1798667899090; 
+ Wed, 30 Dec 2026 13:58:19 -0800 (PST)
+X-Received: by 2002:a05:7022:b14a:10b0:1c2:a14d:7ebc with SMTP id
+ a92af1059eb24-1c9b893ff26mr25341585c88.21.1798667898262; 
+ Wed, 30 Dec 2026 13:58:18 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c1601896besm98864370c88.12.2026.12.30.13.58.04
+ a92af1059eb24-1c160189a4csm100239775c88.13.2026.12.30.13.58.16
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 13:58:04 -0800 (PST)
+ Wed, 30 Dec 2026 13:58:17 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Wed, 30 Dec 2026 13:57:02 -0800
-Message-ID: <20261230215713.2274237-15-florian.fainelli@broadcom.com>
+Date: Wed, 30 Dec 2026 13:57:03 -0800
+Message-ID: <20261230215713.2274237-16-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 References: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Subject: [Buildroot] [PATCH v3 14/25] lua: rework post-patch hook usage
+Subject: [Buildroot] [PATCH v3 15/25] infra: host packages inherit the
+ target extra downloads
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,26 +152,23 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
 From: Florian Fainelli via buildroot <buildroot@buildroot.org>
 Reply-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Gary Bisson <bisson.gary@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Petr Vorel <petr.vorel@gmail.com>,
- Spenser Gilliland <spenser@gillilanding.com>,
- Francois Perrad <fperrad@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Francois Perrad <francois.perrad.86@gmail.com>,
- Arnout Vandecappelle <arnout@rnout.be>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Perale <thomas.perale@mind.be>,
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
  Eric Le Bihan <eric.le.bihan.dev@free.fr>,
- Mahyar Koshkouei <mahyar.koshkouei@gmail.com>,
- "Yann E. MORIN" <yann.morin.1998@free.fr>,
- Romain Naour <romain.naour@gmail.com>,
- Pascal de Bruijn <p.debruijn@unilogic.nl>,
- Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
  =?UTF-8?q?J=C3=A9r=C3=B4me=20Pouiller?= <jezz@sysmic.org>,
- Bernd Kuhls <bernd@kuhls.net>, Refik Tuzakli <tuzakli.refik@gmail.com>,
- Giulio Benetti <giulio.benetti@benettiengineering.com>
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Gary Bisson <bisson.gary@gmail.com>, Romain Naour <romain.naour@gmail.com>,
+ Bernd Kuhls <bernd@kuhls.net>, Thomas Perale <thomas.perale@mind.be>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Refik Tuzakli <tuzakli.refik@gmail.com>,
+ Francois Perrad <francois.perrad.86@gmail.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Arnout Vandecappelle <arnout@rnout.be>, Petr Vorel <petr.vorel@gmail.com>,
+ Spenser Gilliland <spenser@gillilanding.com>,
+ Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ Pascal de Bruijn <p.debruijn@unilogic.nl>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ "Yann E. MORIN" <yann.morin.1998@free.fr>,
+ Mahyar Koshkouei <mahyar.koshkouei@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
@@ -181,186 +179,106 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+From: "Yann E. MORIN" <yann.morin.1998@free.fr>
 
-In preparation for the introduction of out-of-tree package build, it
-is important that we don't do different things in the patch hooks for
-the target and host variant of a given package, because the source
-tree will be shared between the target and host builds.
+Some packages need extra downloads, which are then extracted in their
+source trees. Up until now, this was only used by target packages.
 
-For lua, the post patch hook was modifying luaconf.h before the build
-to get a 32 bits Lua build. However, passing just -DLUA_32BITS like we
-do for other Lua compile time options is not sufficient since
-LUA_32BITS should also be defined in the installed luaconf.h so that
-other packages linking against lua get this defined as well. So, this
-patch changes the post-patch hook to passing -DLUA_32BITS in
-LUA_CFLAGS *and* changing the installed luaconf.h in a
-post-install-staging hook.
+For example, perl will need perl-cross.
 
-The host variant also modified luaconf.h, to set LUA_ROOT to the host
-directory. Since the host and target variants share the same sources,
-this can not be done in a hook for the host variant only. Instead, the
-Buildroot patch that sets LUA_ROOT now allows it to be overridden on the
-compiler command line, which the host variant does with its CFLAGS, and
-the installed host luaconf.h is adjusted in a post-install hook.
+But with the upcoming merge of the host and target soruce trees, we
+will also need those extra downloads for the host variants.
 
-Cc: Francois Perrad <fperrad@gmail.com>
-Signed-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+Update the three packages that already duplicated the host extra
+downloads from the target ones.
+
+There are three packages left that define host extra downloads, but
+those packages  do not have a target variant, so we can leave them
+as-is.
+
 Signed-off-by: "Yann E. MORIN" <yann.morin.1998@free.fr>
-(cherry picked from commit 827ed461ba2b00acfebcbd01e53d93a148594833)
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+(cherry picked from commit 01540f0ee0cf07f77ef0dbf99d3d74f95b17f121)
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- package/lua/5.1.5/0001-root-path.patch | 24 +++++++++---------------
- package/lua/5.4.9/0001-root-path.patch | 11 +++++++++--
- package/lua/5.5.1/0001-root-path.patch | 11 +++++++++--
- package/lua/lua.mk                     | 18 ++++++++++++++----
- 4 files changed, 41 insertions(+), 23 deletions(-)
+ docs/manual/adding-packages-generic.adoc | 4 ++++
+ package/android-tools/android-tools.mk   | 1 -
+ package/binutils/binutils.mk             | 1 -
+ package/gdb/gdb.mk                       | 1 -
+ package/pkg-generic.mk                   | 9 +++++++++
+ 5 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/package/lua/5.1.5/0001-root-path.patch b/package/lua/5.1.5/0001-root-path.patch
-index 41de4ba2b938..81c5eefa3d90 100644
---- a/package/lua/5.1.5/0001-root-path.patch
-+++ b/package/lua/5.1.5/0001-root-path.patch
-@@ -1,31 +1,25 @@
--Adjust installation location to /usr.
-+Adjust installation location to /usr, and allow LUA_ROOT to be overridden
-+from the compiler command line.
-+
-+The host variant needs a different LUA_ROOT than the target variant. As
-+both variants share the same sources, it can not be set by modifying
-+luaconf.h, so it is passed in the CFLAGS instead.
+diff --git a/docs/manual/adding-packages-generic.adoc b/docs/manual/adding-packages-generic.adoc
+index e7547460fd50..01c759796f76 100644
+--- a/docs/manual/adding-packages-generic.adoc
++++ b/docs/manual/adding-packages-generic.adoc
+@@ -281,6 +281,10 @@ not and can not work as people would expect it should:
+   to be downloaded is located at +LIBFOO_SITE+. Buildroot will not do
+   anything with those additional files, except download them: it will
+   be up to the package recipe to use them from +$(LIBFOO_DL_DIR)+.
++  When +HOST_LIBFOO_EXTRA_DOWNLOADS+ is not defined, it defaults to
++  the value of +LIBFOO_EXTRA_DOWNLOADS+. To prevent the host variant
++  from downloading those files, explicitly define
++  +HOST_LIBFOO_EXTRA_DOWNLOADS+ as empty.
  
- Upstream: N/A specific for Buildroot build
- Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
- 
--Index: b/etc/lua.pc
--===================================================================
----- a/etc/lua.pc
--+++ b/etc/lua.pc
--@@ -8,7 +8,7 @@
-- R= 5.1.5
-- 
-- # grep '^INSTALL_.*=' ../Makefile | sed 's/INSTALL_TOP/prefix/'
---prefix= /usr/local
--+prefix= /usr
-- INSTALL_BIN= ${prefix}/bin
-- INSTALL_INC= ${prefix}/include
-- INSTALL_LIB= ${prefix}/lib
- Index: b/src/luaconf.h
- ===================================================================
- --- a/src/luaconf.h
- +++ b/src/luaconf.h
--@@ -94,7 +94,7 @@
-+@@ -94,7 +94,9 @@
-  	".\\?.dll;"  LUA_CDIR"?.dll;" LUA_CDIR"loadall.dll"
-  
-  #else
- -#define LUA_ROOT	"/usr/local/"
-++#if !defined(LUA_ROOT)
- +#define LUA_ROOT	"/usr/"
-++#endif
-  #define LUA_LDIR	LUA_ROOT "share/lua/5.1/"
-  #define LUA_CDIR	LUA_ROOT "lib/lua/5.1/"
-  #define LUA_PATH_DEFAULT  \
-diff --git a/package/lua/5.4.9/0001-root-path.patch b/package/lua/5.4.9/0001-root-path.patch
-index cec9066eee98..69d142a8f242 100644
---- a/package/lua/5.4.9/0001-root-path.patch
-+++ b/package/lua/5.4.9/0001-root-path.patch
-@@ -1,4 +1,9 @@
--Adjust installation location to /usr.
-+Adjust installation location to /usr, and allow LUA_ROOT to be overridden
-+from the compiler command line.
-+
-+The host variant needs a different LUA_ROOT than the target variant. As
-+both variants share the same sources, it can not be set by modifying
-+luaconf.h, so it is passed in the CFLAGS instead.
- 
- Upstream: N/A specific for Buildroot build
- Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
-@@ -7,12 +12,14 @@ Index: b/src/luaconf.h
- ===================================================================
- --- a/src/luaconf.h
- +++ b/src/luaconf.h
--@@ -223,7 +223,7 @@
-+@@ -223,7 +223,9 @@
-  
-  #else			/* }{ */
-  
- -#define LUA_ROOT	"/usr/local/"
-++#if !defined(LUA_ROOT)
- +#define LUA_ROOT	"/usr/"
-++#endif
-  #define LUA_LDIR	LUA_ROOT "share/lua/" LUA_VDIR "/"
-  #define LUA_CDIR	LUA_ROOT "lib/lua/" LUA_VDIR "/"
-  
-diff --git a/package/lua/5.5.1/0001-root-path.patch b/package/lua/5.5.1/0001-root-path.patch
-index 1983ab08fa8f..fd577f662da4 100644
---- a/package/lua/5.5.1/0001-root-path.patch
-+++ b/package/lua/5.5.1/0001-root-path.patch
-@@ -1,4 +1,9 @@
--Adjust installation location to /usr.
-+Adjust installation location to /usr, and allow LUA_ROOT to be overridden
-+from the compiler command line.
-+
-+The host variant needs a different LUA_ROOT than the target variant. As
-+both variants share the same sources, it can not be set by modifying
-+luaconf.h, so it is passed in the CFLAGS instead.
- 
- Upstream: N/A specific for Buildroot build
- Signed-off-by: Francois Perrad <francois.perrad@gadz.org>
-@@ -7,12 +12,14 @@ Index: b/src/luaconf.h
- ===================================================================
- --- a/src/luaconf.h
- +++ b/src/luaconf.h
--@@ -241,7 +241,7 @@
-+@@ -241,7 +241,9 @@
-  
-  #else			/* }{ */
-  
- -#define LUA_ROOT	"/usr/local/"
-++#if !defined(LUA_ROOT)
- +#define LUA_ROOT	"/usr/"
-++#endif
-  #define LUA_LDIR	LUA_ROOT "share/lua/" LUA_VDIR "/"
-  #define LUA_CDIR	LUA_ROOT "lib/lua/" LUA_VDIR "/"
-  
-diff --git a/package/lua/lua.mk b/package/lua/lua.mk
-index 89d371ae7799..60c83075e436 100644
---- a/package/lua/lua.mk
-+++ b/package/lua/lua.mk
-@@ -66,19 +66,29 @@ endif
+ * +LIBFOO_SITE_METHOD+ determines the method used to fetch or copy the
+   package source code. In many cases, Buildroot guesses the method
+diff --git a/package/android-tools/android-tools.mk b/package/android-tools/android-tools.mk
+index 20e26839f977..e30fce8ab7e3 100644
+--- a/package/android-tools/android-tools.mk
++++ b/package/android-tools/android-tools.mk
+@@ -8,7 +8,6 @@ ANDROID_TOOLS_SITE = https://launchpad.net/ubuntu/+archive/primary/+files
+ ANDROID_TOOLS_VERSION = 4.2.2+git20130218
+ ANDROID_TOOLS_SOURCE = android-tools_$(ANDROID_TOOLS_VERSION).orig.tar.xz
+ ANDROID_TOOLS_EXTRA_DOWNLOADS = android-tools_$(ANDROID_TOOLS_VERSION)-3ubuntu41.debian.tar.gz
+-HOST_ANDROID_TOOLS_EXTRA_DOWNLOADS = $(ANDROID_TOOLS_EXTRA_DOWNLOADS)
+ ANDROID_TOOLS_LICENSE = Apache-2.0
+ ANDROID_TOOLS_LICENSE_FILES = debian/copyright
+ ANDROID_TOOLS_DEPENDENCIES = host-pkgconf
+diff --git a/package/binutils/binutils.mk b/package/binutils/binutils.mk
+index 41f81699ee0e..58d296d8e69f 100644
+--- a/package/binutils/binutils.mk
++++ b/package/binutils/binutils.mk
+@@ -139,7 +139,6 @@ endef
+ BINUTILS_POST_EXTRACT_HOOKS += BINUTILS_XTENSA_OVERLAY_EXTRACT
+ BINUTILS_EXTRA_DOWNLOADS += $(ARCH_XTENSA_OVERLAY_URL)
+ HOST_BINUTILS_POST_EXTRACT_HOOKS += BINUTILS_XTENSA_OVERLAY_EXTRACT
+-HOST_BINUTILS_EXTRA_DOWNLOADS += $(ARCH_XTENSA_OVERLAY_URL)
  endif
  
- ifeq ($(BR2_PACKAGE_LUA_32BITS),y)
-+# We adjust the CFLAGS for the build of Lua itself, and then the
-+# installed luaconf.h so that package using Lua also see LUA_32BITS
-+# defined.
-+LUA_CFLAGS += -DLUA_32BITS
- define LUA_32BITS_LUACONF
--	$(SED) 's/\/\* #define LUA_32BITS \*\//#define LUA_32BITS/' $(@D)/src/luaconf.h
-+	$(SED) 's/\/\* #define LUA_32BITS \*\//#define LUA_32BITS/' \
-+		$(STAGING_DIR)/usr/include/luaconf.h
- endef
- 
--LUA_POST_PATCH_HOOKS += LUA_32BITS_LUACONF
-+LUA_POST_INSTALL_STAGING_HOOKS += LUA_32BITS_LUACONF
+ # Hardlinks between binaries in different directories cause a problem
+diff --git a/package/gdb/gdb.mk b/package/gdb/gdb.mk
+index 3fad2e2ae38b..725bffe554d0 100644
+--- a/package/gdb/gdb.mk
++++ b/package/gdb/gdb.mk
+@@ -39,7 +39,6 @@ endef
+ GDB_POST_EXTRACT_HOOKS += GDB_XTENSA_OVERLAY_EXTRACT
+ GDB_EXTRA_DOWNLOADS += $(ARCH_XTENSA_OVERLAY_URL)
+ HOST_GDB_POST_EXTRACT_HOOKS += GDB_XTENSA_OVERLAY_EXTRACT
+-HOST_GDB_EXTRA_DOWNLOADS += $(ARCH_XTENSA_OVERLAY_URL)
  endif
  
-+# The host and target variants share the same sources, so the sources can
-+# not be modified for the host variant only. LUA_ROOT is overridden in the
-+# CFLAGS when building host-lua, and in the installed luaconf.h.
- define HOST_LUA_LUACONF
--	$(SED) 's|#define LUA_ROOT.*|#define LUA_ROOT "$(HOST_DIR)/"|' $(@D)/src/luaconf.h
-+	$(SED) 's|#define LUA_ROOT.*|#define LUA_ROOT "$(HOST_DIR)/"|' \
-+		$(HOST_DIR)/include/luaconf.h
- endef
--HOST_LUA_POST_PATCH_HOOKS += HOST_LUA_LUACONF
-+HOST_LUA_POST_INSTALL_HOOKS += HOST_LUA_LUACONF
+ ifeq ($(GDB_FROM_GIT),y)
+diff --git a/package/pkg-generic.mk b/package/pkg-generic.mk
+index c0c003410ab7..7c1c7b90e77d 100644
+--- a/package/pkg-generic.mk
++++ b/package/pkg-generic.mk
+@@ -595,6 +595,15 @@ ifndef $(2)_PATCH
+  endif
+ endif
  
- HOST_LUA_CFLAGS = -Wall -fPIC -DLUA_USE_DLOPEN -DLUA_USE_POSIX
-+HOST_LUA_CFLAGS += -DLUA_ROOT='\"$(HOST_DIR)/\"'
- HOST_LUA_MYLIBS = -ldl
++# The host variant inherits the extra downloads of the target variant, unless
++# it defines its own. Test the origin rather than using ifndef, so that a host
++# package can opt out by explicitly setting an empty HOST_FOO_EXTRA_DOWNLOADS.
++ifeq ($$(origin $(2)_EXTRA_DOWNLOADS),undefined)
++ ifneq ($$(origin $(3)_EXTRA_DOWNLOADS),undefined)
++  $(2)_EXTRA_DOWNLOADS = $$($(3)_EXTRA_DOWNLOADS)
++ endif
++endif
++
+ $(2)_MAIN_DOWNLOAD = \
+ 	$$(if $$($(2)_SOURCE),$$($(2)_SITE_METHOD)+$$($(2)_SITE)/$$($(2)_SOURCE))
  
- define LUA_BUILD_CMDS
 -- 
 2.56.1
 
