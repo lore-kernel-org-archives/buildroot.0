@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C078A606A31F
-	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921FD606A688
+	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HO58v1MM
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=AmvQqsHo
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9D82E80C6C;
-	Wed, 30 Dec 2026 21:59:03 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6E28980D50;
+	Wed, 30 Dec 2026 21:59:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lufoMpMOiBzJ; Wed, 30 Dec 2026 21:59:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BD77D80D6F
+ id ik2mDsbOYF_p; Wed, 30 Dec 2026 21:59:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 02BF080D73
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667935;
-	b=YmekT7OjvLWzipzrWy7daryIjBdrAizafKfMHUDwBcvU+GeGJx7hsIM2WrbMj7ALnISi
-	 IIWfK17pp3KcsNfWz7god2ND5w6Li7Mq9dZTJjtOCejkYziGBmOUgnSMrQsVFXhVSDRgD
-	 LjLFyFZYFhGj+i1SY5Dw0/7nDkcSbjrLu0cyEIZCGwZ/j4vXnt/8TJM6ME7d2dBWT8n6R
-	 v4YPMs8NsrbXn2InZI625/Eft5OTanlCSeIsn8JL21hyWYZra7a4+uTbcPDzMtC5I5oZa
-	 pVidhBwXHT6eZD26y0cRVZgmgy8zGBJVWDUgE3hUskZro/DP2pBwLj7HQTRJYJCBNNw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667945;
+	b=ijIzRQNKH63GC7JXLX53kT+vBL+6AIoLgbTN2p1oowGtducAcTtYDE+pde1yHHLgqJVp
+	 L0UcOXHXbCMIKeGyryLlafxR8s4Auiv0CoQ1HUFwbuX7GeXfJ02Zu55Sjbm1njQ9kj/WU
+	 GK58N3UACkRfH46l4udVesRsZ1SfcizYz6bn5U3ylWAoT0oZ0dwLS4N3DkfXXb1B5/fHL
+	 IBq+3B0w1qPG1BdzwOEuYFHnOaAF+z1uq6v7F22NLavs5e9grmNkNwxJInjx3GAWlhrfv
+	 YfCTYIV4L1piEME+vh8ioqwV4AClwdNqPvyBCNrprH7ZTXQNMMpQNaUoUbDoAaXko6A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798667935;
+	c=relaxed/relaxed; t=1798667945;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=cfBh1WiB1E/pVq9cqknAyRHj1iegCQAwk54Jp+zhrWI=;
-	b=nKPn8IE5qLQ8BolmC5JS6g9Oz7ZBrwvSkctMenlr4aDVytJR8lJgmUn0+tVRGEnCiXwF
-	 f0zb9U3d/0YrZ7ff4HZoH5+dfQoxpfbEPO6EyhQcH/DHoaFbO7uty1wW0WmNBEktl8mRL
-	 0JhjiJqmctEwRd3WQH577YcjOLYHhCl5rv52cRJ77xA/T7WVotszFrcLvf2HQYh5OO2qf
-	 3AIn4mjT7pGaZVAg0Vbqyld5QRwdeWICnamPI2ffJIFxsdS8Y042rRoxiatJ3luvZthhZ
-	 ol6Ju1jmpaQeYM3TYwVK06dlAaea1IQVmGlEM08PsCejRmT/hi1YA6aG5UQFsu4lT0w==
+	bh=tY278l6aPpWVxKG0Jf4tZrfrlMCwb/wTEFmNakbrDdk=;
+	b=pHp9MWj4ZNVbdYFNvalBHXAcdG/6lEU3V+H5Zmp3Jsy9WmHg8/qQJfP6InmeQPHq+qyL
+	 zUAV2a1OkwBG3pQRsCIDuK4czUxHbpxNgEk+7OQYqyo7VMhOhdIWOEFptvz200l5niV+4
+	 xEwlN8jWmpyWBtaJ3ZkdoBOAgZNHhXGeiWaxNHTjgNQIxLqoF1FkHH5bZxGnHgnq9hGxB
+	 7W1QLBgd5Nt41vog3fyPfC1rR0JixRbkWrRY+bX0hoRegna/31svrnegkmSxKV45Mi3mG
+	 wvX3y+lNavVh/Ock2UIpNTIHQUHb9ewaeXc5xH2xo6E/OeWgVVnARCrX+6Mh2XKSPxw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798667935;
-	bh=cfBh1WiB1E/pVq9cqknAyRHj1iegCQAwk54Jp+zhrWI=;
+	s=default; t=1798667945;
+	bh=tY278l6aPpWVxKG0Jf4tZrfrlMCwb/wTEFmNakbrDdk=;
 	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
 	 From;
-	b=HO58v1MMnuRwP5Wtf/RJDHtJeHhY5YoCH8YZ8LicrvU9X98iyw9jrq9j+qROZ5mGT
-	 o0RNQABrF5cIXzJGZP7bp/jvOYwpUUxIDGXA8VHdBJBUpXbrPlK44/kGsllPGc2DYd
-	 ABP84RP1MYFSDss+BJLt4G9nKf9N92w+WGsnmq2qd4gAJ7j6ciQ7h8RYY42nZfSn2X
-	 aunTssZ8e2Cl20qvSFWb3keN5n/hR9+hURrUQbS1aK6K3ubx2RPW/Yz1nASUDeh9mU
-	 8mqGQ5rYH37kj2FUOgX24P1+W9BvSGmbwdoC4FaT+NB8qs/ZuzwKEbq7nZuiU/tz5o
-	 HafBfRhRGJbFw==
+	b=AmvQqsHoS+2ukpuwTBPU/t256Ha4PxlcE37IoWvOPxDFur6ANfhBu3Uu6lTrcZQGz
+	 rW99bnGlzS5uUronyTgr1LgrBWBZT4MwS4/7Ph2Pr8djQH6PwLPlvAaew/6cyppXNm
+	 Ji7vrCbKtUxtz6PYEw5Bmo86/nF910Oiz9md8yOntOT35H3XjT876XPNfPl/Eem6Bd
+	 PlpjiH6O7qM7b6OnvE4S8+PKGBuojNARbYo0Z3wo7ACyCfY3hIDB1sks+sqhfZQ6nC
+	 b44LPGrgaslMDqs/RBvNiKRnpsIQI14LVkFOEpYqJXZD+HCHRyo0nI4v9yrkMuxjEx
+	 a2v/tUKgSxJOg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BD77D80D6F;
-	Wed, 30 Dec 2026 21:58:55 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id CE5DA3D9
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 02BF080D73;
+	Wed, 30 Dec 2026 21:59:05 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id C626B3D9
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:59:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id B282980D5E
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:52 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id AC2D640592
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:59:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Qk6cIXMUotxt for <buildroot@buildroot.org>;
- Wed, 30 Dec 2026 21:58:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3531080D48
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id M1b1BHImtwEo for <buildroot@buildroot.org>;
+ Wed, 30 Dec 2026 21:59:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C17EE4051A
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::663; helo=mail-pl1-x663.google.com;
+ client-ip=2607:f8b0:4864:20::f63; helo=mail-qv1-xf63.google.com;
  envelope-from=florian.fainelli@broadcom.com; receiver=<UNKNOWN> 
-Received: from mail-pl1-x663.google.com (mail-pl1-x663.google.com
- [IPv6:2607:f8b0:4864:20::663])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 3531080D48
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:58:50 +0000 (UTC)
-Received: by mail-pl1-x663.google.com with SMTP id
- d9443c01a7336-2f5a104417eso60129885ad.0
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:50 -0800 (PST)
+Received: from mail-qv1-xf63.google.com (mail-qv1-xf63.google.com
+ [IPv6:2607:f8b0:4864:20::f63])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C17EE4051A
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:59:02 +0000 (UTC)
+Received: by mail-qv1-xf63.google.com with SMTP id
+ 6a1803df08f44-926a5a609fbso5355056d6.1
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:59:02 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798667930; x=1799272730;
+ d=1e100.net; s=20260707; t=1798667941; x=1799272741;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=bjfTR2D5BOTbKY5mJNDgvOa+J/V7QamETvgdOcCnr60=;
- b=KzohaZ6A3kZJ+KochVHrzkRgvq8MDsBg/5hVNxnzkOBPdIN3gqb2MN06IWdBQLn2UN
- YEQbtQfupCWTtluBErTjNM6vO/fWtY5AVmPM//s+uoohhQ8/EUqjHiWT9E2gSK3Bvv+W
- B+YSLFb1H13dsEDjm8i9pLOQJ9TfS4tjLpQcZCgEU9EsdxqTE+EUXrzSl2BhevkSJJTs
- uLFEeXJumLvvjRJEjhHmizBWX/doTmDkDSMWBjFuAPH6gaxufC76a12SdWMHle8Yd2Ut
- OgrFVVI08JEqU3Te/SEZdNqDtCxt4Gsb2sffQHeZyu4YFsbZW5wsZHvMxym22Ya4kpCJ
- TXAQ==
-X-Gm-Message-State: AB4q+uGK/+a4FN5HJsTBitvfEv+cqPq7U6eLbjxHSwI+UJXex/GWrUAl
- Xmc2qOFX2IikLKKNsvExLW54JEbK09VsIyiFpbHAaiubXGaw4+29u1HfwaxN76odYLownijSo/W
- WR0t+o8cgJdfo9TbPGpBXrLHwCZ+nSW5tGa2e3x4oYIEXNhNBY5d3cqTA4b22SZs2aRBPi7Ghf0
- sY9EFQI04G3brhESjWuffsmhc+BnfKl5PTNadTxWTcAleQTYNfsh7Zc+iHGV/juKpyocHJVTOg3
- 6Rv7rArE/usX4YX1A==
-X-Gm-Gg: AZFdTZdWHL8p8Psvkka5Fs0hjeFtvh0zYwDr2Kt6Pseo2trBmXyRXcO6bCnOCiFzL87
- knUhkW/L8Kvd7titohNb1NUpKH7BP2ojynjSgNzMWTkeaiIqkOPCtGtT7KIxoaDIXNbnKsiCutf
- CQ9RQAUpgPkAqCiNj6VgXG9FinDbzUjWIDex8tjh/sISwvpVv122HEcrSyUeT2DBDel2AjGwHVG
- nrG9gedY+vGCZk+3clc8iBnbBQat/t9bXrfi5hKs4J9XNI8FqbP0xT5j2IwzgzCjAHryDVYQ8+S
- 5bwVMZ3KlHj8PYT4xMnyND6szj8yCl8fRSdtHQ/ob/+qC0GAn/0h6zf2HSK8SgT6xokrMS0JabF
- ZvTXY7bnohouqY8s4zadCPYd8trveg1zuGsZrVinwMggG7szQoDK+SxS7irJXn6mtGIGOcmjGTt
- z9QAK33nfcStog0PE4OLzwN+5Xd2yhJc9ZETEjksCR220DbuF+
-X-Received: by 2002:a17:903:230a:b0:2f8:4f48:b457 with SMTP id
- d9443c01a7336-2f84f48bc0emr38187555ad.42.1798667930099; 
- Wed, 30 Dec 2026 13:58:50 -0800 (PST)
+ bh=ImNcxJnqCzhA47rTv21gfXhoKUrdMs5en6cCKzGGxV8=;
+ b=k+sZAn0ccHVJl4gjNHIML07moSwjAf0GVAgwiJUnPwz+rFP8CUNfh8pITHavQyF12s
+ cwkhAAa+1f/io9i0sbf/VeGTt4RS2AAbDjLWfWIWj1JtUAne9arY0gjIS0xwK0PpXKVU
+ ZDgXoU0v9clMEpe3J5HAlpvBr7MzYTXIcAvAvVzzMZlcQoXqNKiZthbp8OlxdAw2s1Bd
+ mfIIx2YQfkBeMjbOEQ9BNvYgJANZ2Dr4sJ+c5IRlM3O+fsvFWwPvcCASu1sviIn/v1u+
+ 2rQfm4NtdgCqdoRXtcnTvOnMmdDQ5ybGJBNKFOownxPvY3bJnzcBm1EYdUmckMR9hwWI
+ X2gA==
+X-Gm-Message-State: AB4q+uEOy6mTY7ytfofC90jK2EuE/E2u2HHRnKLHnIWJXoKFZzA5kLo6
+ kNhNCQlEI0QXo4a8JcMY/FF4wON/pK+6zZxLzZ75vaIHbMKvN8E8pK+J4oNmAr/yH54ailEVfvH
+ 3amzNurO5iiJgtFZTPVPwn28NucfSul3GqqoAxlWSkiLGzeKacXXCHFuNyQGnjS3Lhg+qArVsyk
+ PHX8JGjG0WQH7WQeb62sVWiyNjURRo5l5pos+xLKYWd15MT7afYC7dqyIJEBtSkvXtiyUl07NLO
+ 6VwXyArdGjGtH61FQ==
+X-Gm-Gg: AZFdTZcbi1mGmyg/YQ9XV2jj5eSd5Ewmj9dghQWXFlxB25J1KlV/YaDwjoaP7owfCTo
+ MP3eLq7yXJbER0vuvQpUGd0KyefujlAiLD66QyOOk76wvBUibnGCH9ipIumfLu5s48Zqe9TavLI
+ EabVKhN20qdu2daCgtStLuKcmtsosHBzjMQJCYJPIKvR/T1CjDDIufdr62chfuVHVXzBEAvedxJ
+ CSW+en1AI4cq2274qvzfwW18PFPXRbgkGg2eOiNWfPDUZZLMSyxYu7G4IBAg16JLWvtEPLFDu5t
+ GAMXnTmIVwJg00Yvkiq767/aWoRqu3rv+xZ4DdILWvDiPsormtqVbcw0kDNts1exyLV4yhY9Ou/
+ 8UQLVRieVXNt2boB8oIG8aCxHXNZxQfe/yZX10KcrDfRo6v76KZ/gw+JL8X3Hm3X6immulAOYGc
+ BreReskew+eGTbwrwUTw7fyrj/Zf2y1GE5HoXdPNayJuWkxVPR
+X-Received: by 2002:a05:6214:cae:b0:921:21ee:1643 with SMTP id
+ 6a1803df08f44-9249fb1d5c8mr471019136d6.0.1798667941266; 
+ Wed, 30 Dec 2026 13:59:01 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
  (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
  by smtp-relay.gmail.com with ESMTPS id
- d9443c01a7336-2f7abebeb20sm5897705ad.44.2026.12.30.13.58.48
+ 6a1803df08f44-9249320875csm4517046d6.0.2026.12.30.13.59.00
  for <buildroot@buildroot.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 30 Dec 2026 13:58:50 -0800 (PST)
+ Wed, 30 Dec 2026 13:59:01 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id
- 5a478bee46e88-38a9cf1534eso7340967eec.1
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:58:48 -0800 (PST)
-X-Received: by 2002:a05:701b:450f:20b0:1b7:721e:ec17 with SMTP id
- a92af1059eb24-1c8b5f023c6mr29232652c88.7.1798667927298; 
- Wed, 30 Dec 2026 13:58:47 -0800 (PST)
-X-Received: by 2002:a05:701b:450f:20b0:1b7:721e:ec17 with SMTP id
- a92af1059eb24-1c8b5f023c6mr29232592c88.7.1798667926458; 
- Wed, 30 Dec 2026 13:58:46 -0800 (PST)
+Received: by mail-dy1-f199.google.com with SMTP id
+ 5a478bee46e88-38aa9241cf0so5329335eec.1
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:59:00 -0800 (PST)
+X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id
+ 5a478bee46e88-38b181e8bbbmr48654568eec.2.1798667939981; 
+ Wed, 30 Dec 2026 13:58:59 -0800 (PST)
+X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id
+ 5a478bee46e88-38b181e8bbbmr48654493eec.2.1798667938922; 
+ Wed, 30 Dec 2026 13:58:58 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c15f6d75a8sm99575619c88.9.2026.12.30.13.58.44
+ 5a478bee46e88-38d297552bdsm74005322eec.11.2026.12.30.13.58.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 13:58:45 -0800 (PST)
+ Wed, 30 Dec 2026 13:58:58 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Wed, 30 Dec 2026 13:57:12 -0800
-Message-ID: <20261230215713.2274237-25-florian.fainelli@broadcom.com>
+Date: Wed, 30 Dec 2026 13:57:13 -0800
+Message-ID: <20261230215713.2274237-26-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 References: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Subject: [Buildroot] [PATCH v3 24/25] package: read kernel headers from
- LINUX_SRCDIR
+Subject: [Buildroot] [PATCH v3 25/25] docs/manual: document out-of-tree
+ package builds and the new srcdir variables
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -173,86 +173,101 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the kernel is built out of tree, LINUX_DIR is the build directory and
-does not contain the source headers.
-
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- package/a10disp/a10disp.mk                                     | 2 +-
- package/freescale-imx/imx-alsa-plugins/imx-alsa-plugins.mk     | 2 +-
- package/freescale-imx/imx-lib/imx-lib.mk                       | 2 +-
- package/gstreamer1/gst1-imx/gst1-imx.mk                        | 2 +-
- package/x11r7/xdriver_xf86-video-imx/xdriver_xf86-video-imx.mk | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+ docs/manual/adding-packages-generic.adoc     | 12 +++++
+ docs/manual/using-buildroot-development.adoc | 46 ++++++++++++++++++++
+ 2 files changed, 58 insertions(+)
 
-diff --git a/package/a10disp/a10disp.mk b/package/a10disp/a10disp.mk
-index c919202329c4..a7ba85fb5a42 100644
---- a/package/a10disp/a10disp.mk
-+++ b/package/a10disp/a10disp.mk
-@@ -12,7 +12,7 @@ A10DISP_LICENSE_FILES = a10disp.c
- A10DISP_DEPENDENCIES = linux
+diff --git a/docs/manual/adding-packages-generic.adoc b/docs/manual/adding-packages-generic.adoc
+index 01c759796f76..299399e6f97b 100644
+--- a/docs/manual/adding-packages-generic.adoc
++++ b/docs/manual/adding-packages-generic.adoc
+@@ -670,6 +670,18 @@ In the action definitions, you can use the following variables:
+ * +$(@D)+, which contains the directory in which the package source
+   code has been uncompressed.
  
- define A10DISP_BUILD_CMDS
--	cp -f $(LINUX_DIR)/include/video/sunxi_disp_ioctl.h $(@D)/
-+	cp -f $(LINUX_SRCDIR)/include/video/sunxi_disp_ioctl.h $(@D)/
- 	$(TARGET_CC) $(TARGET_CFLAGS) $(@D)/a10disp.c -o $(@D)/a10disp
- endef
++* +$(LIBFOO_SRCDIR)+ is the directory containing the package sources,
++  +$(LIBFOO_SRCSUBDIR)+ is the same directory with +LIBFOO_SUBDIR+
++  appended, and +$(LIBFOO_BUILDDIR)+ is the directory in which the package
++  is built. By default, these all point to +$(@D)+, but they can differ:
++  build systems that build out of source set +$(LIBFOO_BUILDDIR)+ to a
++  sub-directory, and a package that supports being built out of tree has
++  its sources in +output/source/+, or in the directory given by
++  +LIBFOO_OVERRIDE_SRCDIR+ when it is set. A
++  recipe that only reads the package sources (for example to copy a header)
++  should use +$(LIBFOO_SRCDIR)+ rather than +$(@D)+, which is the build
++  directory. See xref:outoftree-build[] for more details.
++
+ * +$(LIBFOO_DL_DIR)+ contains the path to the directory where all the downloads
+   made by Buildroot for +libfoo+ are stored in.
  
-diff --git a/package/freescale-imx/imx-alsa-plugins/imx-alsa-plugins.mk b/package/freescale-imx/imx-alsa-plugins/imx-alsa-plugins.mk
-index 912cc7c68bcb..e153738a5ef4 100644
---- a/package/freescale-imx/imx-alsa-plugins/imx-alsa-plugins.mk
-+++ b/package/freescale-imx/imx-alsa-plugins/imx-alsa-plugins.mk
-@@ -15,6 +15,6 @@ IMX_ALSA_PLUGINS_AUTORECONF = YES
+diff --git a/docs/manual/using-buildroot-development.adoc b/docs/manual/using-buildroot-development.adoc
+index 72628e0a6f99..8109bdd89ba5 100644
+--- a/docs/manual/using-buildroot-development.adoc
++++ b/docs/manual/using-buildroot-development.adoc
+@@ -59,6 +59,12 @@ LINUX_OVERRIDE_SRCDIR = /home/bob/linux/
+ BUSYBOX_OVERRIDE_SRCDIR = /home/bob/busybox/
+ ----
  
- # needs access to imx-specific kernel headers
- IMX_ALSA_PLUGINS_DEPENDENCIES += linux
--IMX_ALSA_PLUGINS_CONF_ENV += CPPFLAGS="$(TARGET_CPPFLAGS) -idirafter $(LINUX_DIR)/include/uapi"
-+IMX_ALSA_PLUGINS_CONF_ENV += CPPFLAGS="$(TARGET_CPPFLAGS) -idirafter $(LINUX_SRCDIR)/include/uapi"
- 
- $(eval $(autotools-package))
-diff --git a/package/freescale-imx/imx-lib/imx-lib.mk b/package/freescale-imx/imx-lib/imx-lib.mk
-index f06453e8a6be..3048deb96053 100644
---- a/package/freescale-imx/imx-lib/imx-lib.mk
-+++ b/package/freescale-imx/imx-lib/imx-lib.mk
-@@ -15,7 +15,7 @@ IMX_LIB_INSTALL_STAGING = YES
- # imx-lib needs access to imx-specific kernel headers
- IMX_LIB_DEPENDENCIES += linux
- IMX_LIB_INCLUDE = \
--	-idirafter $(LINUX_DIR)/include/uapi
-+	-idirafter $(LINUX_SRCDIR)/include/uapi
- 
- IMX_LIB_MAKE_ENV = \
- 	$(TARGET_MAKE_ENV) \
-diff --git a/package/gstreamer1/gst1-imx/gst1-imx.mk b/package/gstreamer1/gst1-imx/gst1-imx.mk
-index f091b4f9832b..ebeccc3bd66f 100644
---- a/package/gstreamer1/gst1-imx/gst1-imx.mk
-+++ b/package/gstreamer1/gst1-imx/gst1-imx.mk
-@@ -23,7 +23,7 @@ GST1_IMX_CONF_OPTS = --prefix="/usr"
- ifeq ($(BR2_LINUX_KERNEL),y)
- # IPU and PXP need access to imx-specific kernel headers
- GST1_IMX_DEPENDENCIES += linux
--GST1_IMX_CONF_OPTS += --kernel-headers="$(LINUX_DIR)/include"
-+GST1_IMX_CONF_OPTS += --kernel-headers="$(LINUX_SRCDIR)/include"
- endif
- 
- ifeq ($(BR2_PACKAGE_IMX_CODEC),y)
-diff --git a/package/x11r7/xdriver_xf86-video-imx/xdriver_xf86-video-imx.mk b/package/x11r7/xdriver_xf86-video-imx/xdriver_xf86-video-imx.mk
-index b80c6b77335e..3f2602268d36 100644
---- a/package/x11r7/xdriver_xf86-video-imx/xdriver_xf86-video-imx.mk
-+++ b/package/x11r7/xdriver_xf86-video-imx/xdriver_xf86-video-imx.mk
-@@ -9,6 +9,6 @@ XDRIVER_XF86_VIDEO_IMX_SOURCE = xserver-xorg-video-imx-$(XDRIVER_XF86_VIDEO_IMX_
- XDRIVER_XF86_VIDEO_IMX_SITE = $(FREESCALE_IMX_SITE)
- XDRIVER_XF86_VIDEO_IMX_DEPENDENCIES = linux libz160 xserver_xorg-server \
- 	xorgproto
--XDRIVER_XF86_VIDEO_IMX_CONF_ENV += CFLAGS="$(TARGET_CFLAGS) -I$(LINUX_DIR)/include"
-+XDRIVER_XF86_VIDEO_IMX_CONF_ENV += CFLAGS="$(TARGET_CFLAGS) -I$(LINUX_SRCDIR)/include"
- 
- $(eval $(autotools-package))
++.Warning
++The overridden source directories must be outside of the Buildroot output
++directory. In particular, +make clean+ entirely removes +output/build/+
++and +output/source/+, including any overridden source directory that would
++be in there.
++
+ When Buildroot finds that for a given package, an
+ +<pkg>_OVERRIDE_SRCDIR+ has been defined, it will no longer attempt to
+ download, extract and patch the package. Instead, it will directly use
+@@ -119,3 +125,43 @@ cost of a slower speed, add these directories back:
+ ----
+ LINUX_OVERRIDE_SRCDIR_RSYNC_EXCLUSIONS = --include .git
+ ----
++
++[[outoftree-build]]
++===== Building out of tree
++
++A package can opt in to being built out of tree by setting
+++LIBFOO_SUPPORTS_OUT_OF_TREE = YES+. Such a package is always built out of
++tree: its sources are extracted and patched in
+++output/source/<package>-<version>+, and only the generated files, including
++the stamp files of the configure, build and install steps, are stored in
+++output/build/<package>-<version>+. Other packages are not affected: their
++sources and generated files are both in +output/build/<package>-<version>+.
++
++When +LIBFOO_OVERRIDE_SRCDIR+ is set for such a package, Buildroot does not
++_rsync_ the sources to +output/build/<package>-custom/+. Instead, the
++package is built from the overridden directory, with all the generated
++files, including the stamp files, stored in
+++output/build/<package>-custom/+. The overridden directory is therefore not
++modified by the build. The +<pkg>_PRE_RSYNC_HOOKS+ and
+++<pkg>_POST_RSYNC_HOOKS+ hooks are still run, but +$(@D)+ then does not
++contain the sources: hooks should use +$(LIBFOO_SRCDIR)+ to access them.
++
++Currently the +linux+ package supports this. When the sources are overridden,
++the kernel source tree must be clean (no +.config+, +include/config+ or
+++arch/*/include/generated+, as required by the kernel when using +O=+); run
+++make mrproper+ in it if needed. The kernel is configured and built with
+++O=+ pointing to +output/build/linux-<version>/+ (or
+++output/build/linux-custom/+ when the sources are overridden).
++
++When a custom logo (+BR2_LINUX_KERNEL_CUSTOM_LOGO_PATH+) or custom device
++tree files (+BR2_LINUX_KERNEL_CUSTOM_DTS_PATH+ or
+++BR2_LINUX_KERNEL_CUSTOM_DTS_DIR+) are used, or when
+++linux-tools+ are enabled, Buildroot has to add files to, or build inside,
++the kernel sources. To avoid modifying the overridden directory, it then
++builds from a _shadow_ copy: a tree of real directories containing
++symbolic links to the files of the original tree, created by
+++support/scripts/symlink-tree+ in +output/build/linux-custom-src/+, which
+++$(LINUX_SRCDIR)+ then points to.
++
++Packages that read files from the kernel sources, such as headers, must use
+++$(LINUX_SRCDIR)+ and not +$(LINUX_DIR)+.
 -- 
 2.56.1
 
