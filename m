@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AFA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E8C606A31F
 	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 12:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=R+czUz0M;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Fi3RXN3J
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HySHr9E4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Opmq8G3D
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 01785608A9;
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6571E608C2;
 	Wed, 30 Dec 2026 12:49:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zHCNFqSKkThW; Wed, 30 Dec 2026 12:49:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org B4FFC60833
+ id c4ftWgjP3Je2; Wed, 30 Dec 2026 12:49:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D3A546083B
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798634959;
-	b=SJO60zy4u6IlZ5h5muyzKTL4GERJCL5SCbBNKsTMCPac31bCDr6GQp2KbTKyWHFzGr0S
-	 deU2oidNtBKcMlGTz7QI0QTbc/tOpfctf8B1UV1hoU+fSkMulYQzW0xznBVOELhPvUFsE
-	 ubqFhF5057hvIEzymlJSvqjxvmFYbAiNbPk6nMQUsqvwCp9G6apHpphBwzFJXQ4sNkCws
-	 pbkwe5ok6qkznEsLWzoSl0EbTVXqp3kGifSd4uDG0c+72ogibhhzrpSbEOW7hZ8dieVJD
-	 y4ny0DpRVTeVeDQJAT47pJiWbIhFmpkrcm2fnSU0pThMkjK1CapNT7kEOA9bBv08L+w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798634961;
+	b=CYrX3pFMWRtnnKxxR2NJKOWsnylXVSKwIBr3n64S6Wp7I6rDaGybYc4BMFnbmB2Hr9Bj
+	 s7d9UQwj9f0crtnsOHOZU3Svauc0UPcWoxqrcr47XZL7wZ9BdoF1ngmsPZv2mnVZ9OBdw
+	 HN0zLXUhFNt572VKwtvN6aK+Tj+v2uvJgfHA680FTF9Uzu+NzzqWjnonp6JUT9+pkEw5u
+	 TCht213p66JLRAuWoHdr0SkK4O7OpGzYn7F6/2FespeMILeqk1ldMxay0t8IIUYAE0xcy
+	 7yHIwjBNrz7JBq3bUtdANk7kMpYxC0vaSOra/TVG5Iam48BZdpxRWLWs01JslvtXOkw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798634959;
+	c=relaxed/relaxed; t=1798634961;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,120 +33,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=6kWgVZ9Sr+npoLcSYgsj+BIp/BykwuW+ohlaYBYr8cw=;
-	b=jOtQhEXvOmdFX8+d/bAtHcsOpPElawDAHffdii9R7ex4pAQkXHFnrEp0yhU8BPPPHRb8
-	 qkjAT73m+E5vF1uQ6RKq3ilSqO2pP4alRUYWIGtuD0Wm65S370yDO3ruCJgoccxCDNKtb
-	 SHrNlbIcCQlIJEQGNpbhP6Gpos/T0fnU6jyY4FEMn47GN8zNoKcdXVQNsKU9y0cu+lqzW
-	 u5riFZbSkfcZJh4n6vjAJxmmxGWryq32PoaJXaAxhzDVOkuasgQi4HbUaAqDHX2gMo+YG
-	 2XZZ7B45asS0MqcwPZGfy76AJy+neQVee21U8ODRsowJJONuzwhrAXnFrE4c6Jq4HDQ==
+	bh=pCoCKS/EO47A9WzgS8VewieJC5YkU8P2KLJ5PRfzr58=;
+	b=BjjMCLvol3vu/MrGTphQiTc+w7a1Y7HC700VAhuJrLxLEz1grBayniiNAGy3Ed25oip3
+	 spO66hCeW0PunMHD07VuX0zNluCT2Ck5BGGhLTjkD2ixWeZ0VqyW5TXDBK8DuSBE1EMJT
+	 yf/WlFZ4lrkN669Ta4lbNhgKvPRH/QCqS2ZAQ5pkzCckegTZeiTmc1hdkmDK4susB0qEp
+	 5Gvq1sCCnGbIrMzigpjtUUSRpR77PE8dDmKVnDwlykLMLMm10o5tfmmaB1GaseWLzRpRx
+	 tUpzken4ABFS3DXBhMr757ppkzAQh2nCPfjoXqSLGii331+rKTSwwYAm7RNXt6Vsb6g==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798634959;
-	bh=6kWgVZ9Sr+npoLcSYgsj+BIp/BykwuW+ohlaYBYr8cw=;
+	s=default; t=1798634961;
+	bh=pCoCKS/EO47A9WzgS8VewieJC5YkU8P2KLJ5PRfzr58=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=R+czUz0MwLTAhRFDTZ+yxNWInkEgcvJWVd4wNEXzeD+7go4dGARXE6KF1WxtwWsvL
-	 Fasdb2J2BW8A2/alzRRXdykBtrRDpAHNVePxVapvqwdpmzIz9qIXAcUZvh7w55fjE0
-	 D0nK7lpWKhppSfmG/gbIwZAXF5C1nw2a9UNg49ej98mCLMP40Rqz5RX+rXMhbT5Uyx
-	 lMK/yMSkK8brBFYtUOR1qKW1Jce3IRvtcFZJvLVjwzIqrHoeZ7QVA2NQaeZg06HiJK
-	 LD1ruDUFiyPWFne6SyRJo//0GtIu6ZWt6iz3E2AsNOp2g1SO1F9PiaIQsgrFTwKx+x
-	 LkkZ+PGIw+FEw==
+	b=HySHr9E4Wv8sGPL4I8I02JkJi9O6x5G7InAZOPom0bUHWf9Zkzkj+riy0gnSml4Lu
+	 FPuiL+NJxPEqKH4j/fwe5hAQlsKH1Oerm6Re9gt8Y2H/ZiOyk1u0hl1NIjkP7HWw3q
+	 GhlX6PnwP1w7/Y1CFwig7V7tqmtlmf4YLtChMqgLaGX1eeo9Gut6ikO12MM70ZDGXc
+	 Iw3t9O6xfj6d7ghTCwOZ9B7ncwNatcJThyaiIiPzFduHL2vpak8ID9pdYLHX5OjvJO
+	 2UZ4IZVRLQeVMFS3kVI5RkLrHiL0YV6eEqEYRooqFMmlRksAV6IQ1ANYvkFPnzZxAH
+	 kkdmuGgYJhVHQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B4FFC60833;
-	Wed, 30 Dec 2026 12:49:19 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 18B5291C
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D3A546083B;
+	Wed, 30 Dec 2026 12:49:21 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 623461A6
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id F268440536
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:15 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 5362A4015C
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PyZ5uHIHOTeG for <buildroot@buildroot.org>;
- Wed, 30 Dec 2026 12:49:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 87BDF4052F
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::432"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3Y-Yecwq9yer for <buildroot@buildroot.org>;
+ Wed, 30 Dec 2026 12:49:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 40A99400AF
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
+ client-ip=2a00:1450:4864:20::32d; helo=mail-wm1-x32d.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=Fi3RXN3J
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 87BDF4052F
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:13 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4efce28383aso4333026f8f.1
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 04:49:13 -0800 (PST)
+ header.b=Opmq8G3D
+Received: from mail-wm1-x32d.google.com (mail-wm1-x32d.google.com
+ [IPv6:2a00:1450:4864:20::32d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 40A99400AF
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 12:49:15 +0000 (UTC)
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bce42696e3so65011305e9.0
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 04:49:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798634952; x=1799239752;
+ d=amarulasolutions.com; s=google; t=1798634954; x=1799239754;
  darn=buildroot.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=IfsmN2ypdp7oJ5f9n1LhQM/1cWj+DiJAeNE4X09kj/w=;
- b=Fi3RXN3JxFmyk4YJQeFoHdnNcRpSMvQ6I+8MpkiNs23pAWULfaAYKY1cQ5UzB3QLOg
- JdYC5H+78LlVNFflVqS/jGZslb2RGoqA0aOqLHG0Q9kTPYgGpGFKPxXp0vnjSloxh5Do
- ++HdmE2eUpk/j6mzj+WBayaSdNRDN3bmFgop0=
+ bh=YqKZSYYmjPsTJ8xFfJuURrTwtYcUtFwvm1WMuCkkqGs=;
+ b=Opmq8G3DWzpRcLwVwoTYquH8xwE0HX5yhIFub3oLg5rn4rHGkXJrQJS5IIIJON3TPr
+ DcnRWBqNzmwKPnbaAYs0lB04L24uazPiJaonoIElmIzbmxLDw3KpagA+jZrmDD7WOTxC
+ 4SU5UeqBIsJnjzL/TmuhNFzc6YNHTH2Qi5Fu4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798634952; x=1799239752;
+ d=1e100.net; s=20260707; t=1798634954; x=1799239754;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=IfsmN2ypdp7oJ5f9n1LhQM/1cWj+DiJAeNE4X09kj/w=;
- b=j01FemLlNIheY7CbtiNZ/E8UsdOpTORDPAPhGj3s0EXy7p0WbDuq4G7FrYmDnsvjA+
- QPtza0fNVu/9quNBgVv2uvgVh/ILHRhAYF+fI5XyL0iYSpz/TbGlbex+fToJ8Op1KrJe
- +UP5s7Qlotfof1cUiHa4nO8Haji0BC/UQBmxcQ4lHg2/5mwSELCSbq8dtpHETLdbylF/
- jX5VgZXC+sU+n7EbWGSQo29tgBI2fe1Xo9nIz08KNU+xcJ74tkSGNoSneUz6wulDt53X
- G1LvCBWX6kJnGUX9s9m0pr0cZGvSrs00q3prkPI6SsjIaGUXXQvjWbCzHGi8frfQtzbz
- m3bg==
-X-Gm-Message-State: AB4q+uErOcsoWgM39Z07MnZB1yHIijobgqvYVHTa3G2qJg9Wtq7TEagf
- absF8qskYU3iU9j/JFHiACrKnBKCcNkHvugzZbY6h3YtHlbkvMGI3uyIDhVqNg2AlMybMTDsg6f
- N2m27e+k=
-X-Gm-Gg: AZFdTZfdIYCp6Od7TEugN2Z1PxmbD/H0UnUZt9HgxnFfpzPZ/kAdJPFLTG6ljNIw8Ay
- 62cta1Hcc7MmNOgrol1OMKBxSAn87yDxMGmzYKv+qfHNuUshvA9FAk2vvxyCHAOUT8m/NRx7Z9p
- +8BB/yS7uO8166WoxoykSU+583wCWXvP/YyOLx31n7gbHn9wLAgJ6uEVnjmhppvX7i+X7A+ARCT
- uGvh4v206AYE+eT7QZRzhe3C8VigyQ6YneL6LjjwuIUv3ViahZszMPq+3k0V6M+Qk3TdTsCyFtw
- mMQLmqtdj30OkKtZOXrLtTQ9oywa6Is4XAjkd43zCUYrldwwVo+QiJ3Og1GFr0LD5ncloLqx3m4
- 4acZeMI/chuQWktPbl1CFT10d+167a53h579rLTkyMKgbM9ADZktBL24shzYBt/N1lyZYOraVW9
- wdhqntlkDJSgIKb9LAG1X6LDAvG7VTSKPbxgNvjLnEgOukexLXU7go/K0LI8R4pMu9Kozh2i9aj
- yVSacPJi84mpd/tpGWMYka34F7oiW+yj5bUMIOcj4/Rvju2eg9Ey9vyCdCkmUGDYUEohKAiNxVG
- WsB17faTmgLklcuhvX82uL7sNGo42JdCIuIv01KBpupJwLRafafxavCKa1d0kA/e/BIMPU4kfE+
- V0CDp2JwO+51sVZnxyQtBYYnNELh13e8XHXztNpOeHOxdvIZZ8rKUX+Hnel7XJ/LYWZI7NyvXNy
- c=
-X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id
- 5b1f17b1804b1-4bdd328864fmr367260125e9.9.1798634952157; 
- Wed, 30 Dec 2026 04:49:12 -0800 (PST)
+ bh=YqKZSYYmjPsTJ8xFfJuURrTwtYcUtFwvm1WMuCkkqGs=;
+ b=E2bZjlJIIFU666Lb1lR0K9nZdf9nXnmmKN6I07PQTEAnrlk45kAOXi/S07UXuvkUoe
+ vqMRKADU5uDqGZULI6XDKmA/pzyMnBStSshw/QHXaqlZTF2RMe9z/oKNp1JNimzL7q0M
+ uppZNk9xzZjXD5eiBf7BKfAChsXBBa3ksIYb2iJ7205Zy9JLc62m4gJoBX2lNO2espX9
+ NJFhS9Cn30Sa3/EJ0SwKkxKOJvU72MlhdWSLvQLuIO4tvl2uw0ZbXHqBvG5KwKLmst1n
+ lw30hup1jOYBKBOdiDGhvrliyQBLpRVLxumMdsEy2vK70eI6Ln+Ce2SFVx/nRAm7v9/u
+ 3hMg==
+X-Gm-Message-State: AB4q+uGX7PUXVlPFgcf9aeYIopbufDP8qw470zZnKqivi/WKsuv7rEkM
+ tnuOrjgTXNCXzdUYtELAWSObUyZA7PSQzf6vpP3DI34q6YLHSs4IQ6XduRQ3m1Um8i9LbeB3xRK
+ +s0H/fhU=
+X-Gm-Gg: AZFdTZdLvXewi1UUaGUFcXXzJGW82tOVcnx4l7DO3L0ejOyM3tLPgRg+sXdalOUfByE
+ G1KmCGu9vD+gnY80opYs8pc8Qgjjp7hKDfDDZeRaEJrmkK3kHRBKn4d5TvjOKpfyH1HWR5CI1q9
+ UI3VJdR1xFuxnLisCzH2DeCEYA2GMULvRGjPuUVZKzrKf2CKE0l2zw2PNgRaTFFzGKX4dan4Cko
+ CKXPuh0rOLsfBRkLa/SoOtQtfkxs1EKHFgWxpgj8fUPfcoi6+2XH/enO/WJsBK9colKtSsXvzsw
+ iPK7y/fWr1/stsatGyeDu9QbqhhWKmWXZOvrsddOQ4sIZDW+9W409jihe7ZVI/vL2ZpoGlpYW/0
+ hiTbo+nbvqckUXQ2XvcjHtMM5AHFSItSieIdZ64fTxzhy1DmGHSz5ZzPpT9e7160mr8nAowU7fk
+ l+qm1fF+RC57lwLjS3Hyv+DtgAxhO/RQfxkKulO47/k4W+Ne4ZLNYxCZaqWBSTxNib18OCPbanF
+ Zlz7GYhTpgsYxEFCDD3nbDkEdpSCpZDCQ7/qJkL9ku7/tFC4s3WolF7v3JKSLqQ8XgmubETM8ks
+ 7LzkP0nC3dMtqDYq2+1B2Pk8puyjBm+4flAHM73Leipg//6UoeaGiTFrvymMkRLfyBs/gbazj2V
+ 4JcDLaFjdu9tSmcNEPL9VFve5PvknE8oLKOnfyuTdCMSlSKqtPypn36RTUZQWM+mFH/VYOA42tT
+ k=
+X-Received: by 2002:a05:600c:8715:b0:4bd:84ee:f6c7 with SMTP id
+ 5b1f17b1804b1-4bdcf8be67fmr395839225e9.29.1798634953719; 
+ Wed, 30 Dec 2026 04:49:13 -0800 (PST)
 Received: from panicking.amarulasolutions.com
  (mob-31-26-90-208.net.vodafone.it. [31.26.90.208])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2a0125d5sm480272085e9.0.2026.12.30.04.49.10
+ 5b1f17b1804b1-4bf2a0125d5sm480272085e9.0.2026.12.30.04.49.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 04:49:11 -0800 (PST)
+ Wed, 30 Dec 2026 04:49:13 -0800 (PST)
 From: Michael Trimarchi <michael@amarulasolutions.com>
 To: buildroot@buildroot.org
 Cc: linux-amarula@amarulasolutions.com, thomas.petazzoni@bootlin.com,
  giulio.benetti@benettiengineering.com,
- Michael Trimarchi <michael@amarulasolutions.com>,
- "Yann E. Morin" <yann.morin.1998@free.fr>
-Date: Wed, 30 Dec 2026 13:48:14 +0100
-Message-ID: <20261230124832.885341-17-michael@amarulasolutions.com>
+ Michael Trimarchi <michael@amarulasolutions.com>
+Date: Wed, 30 Dec 2026 13:48:15 +0100
+Message-ID: <20261230124832.885341-18-michael@amarulasolutions.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230124832.885341-1-michael@amarulasolutions.com>
 References: <20261230124832.885341-1-michael@amarulasolutions.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v3 16/29] support/scripts: add external tree and
- override smoke tests
+Subject: [Buildroot] [PATCH v3 17/29] sstate-cache: normalize package file
+ modes in signatures
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -166,325 +165,144 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an external test mode (also run as part of all) using a generated
-external tree with local-site packages:
+Hashing raw permission bits makes signatures depend on the checkout
+umask (for example 644 vs 664 for non-executable files), breaking cache
+sharing between build machines using the same source tree. Normalize
+regular-file modes to their executable bit (644 or 755), use 755 for
+directories and omit symlink modes from the hash.
 
-- verify external packages build, cache and restore with path-independent
-  signatures and no absolute external-tree paths in hash logs
-- move the external tree and build in a second output directory, checking
-  cache hits, relocation and identical signatures
-- change an _EXTRA_SOURCES file outside the package directory and verify
-  that the package and its dependent rebuild while unrelated packages hit
-- enable OVERRIDE_SRCDIR through local.mk and verify that the overridden
-  package and its recursive dependent bypass the cache on cold and warm
-  builds while unrelated packages still hit
-
-The override exclusion behavior follows the conservative design from
-Yann E. Morin's yem/br-cache branch.
+Sort tree entries by path rather than by raw mode so normalization cannot
+affect ordering either. Bump the hash schema to sstate-hash-v6 and cover
+the non-executable permission normalization in the unit tests.
 
 Assisted-By: LLM
-Suggested-by: Yann E. Morin <yann.morin.1998@free.fr>
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 ---
- support/scripts/sstate-cache-test.sh | 240 +++++++++++++++++++++++++--
- 1 file changed, 226 insertions(+), 14 deletions(-)
+ docs/manual/sstate-cache-support.adoc |  5 +++--
+ support/scripts/compute-hash.sh       | 30 ++++++++++++++++++---------
+ support/scripts/sstate-cache-test.sh  | 12 +++++++++++
+ 3 files changed, 35 insertions(+), 12 deletions(-)
 
-diff --git a/support/scripts/sstate-cache-test.sh b/support/scripts/sstate-cache-test.sh
-index 4086d40f6f..87f5d044f4 100755
---- a/support/scripts/sstate-cache-test.sh
-+++ b/support/scripts/sstate-cache-test.sh
-@@ -2,17 +2,18 @@
- # Test harness for the sstate-cache implementation.
- #
- # Usage:
--#   sstate-cache-test.sh unit    Run fast unit tests (hash + manifest + capture)
--#   sstate-cache-test.sh smoke   Build the minimal test config cold/warm/cross-O
--#   sstate-cache-test.sh all     Run unit tests and smoke tests
-+#   sstate-cache-test.sh unit      Run fast unit tests (hash + manifest + capture)
-+#   sstate-cache-test.sh smoke     Build the minimal test config cold/warm/cross-O
-+#   sstate-cache-test.sh external  Test external trees, local site and overrides
-+#   sstate-cache-test.sh all       Run unit, smoke and external tests
- #
- # Environment:
- #   JOBS                 parallelism for build tests (default: 8)
- #   SSTATE_TEST_KEEP=1   keep temporary directories and print their path
- #
--# The smoke test uses configs/sstate-cache-test_defconfig, which relies on a
--# pre-installed ARM GNU aarch64 external toolchain. It builds in temporary
--# output directories and uses a temporary cache, so it never touches the
-+# The build tests use configs/sstate-cache-test_defconfig, which relies on a
-+# pre-installed ARM GNU aarch64 external toolchain. They build in temporary
-+# output directories and use temporary caches, so they never touch the
- # normal output directory or user cache.
+diff --git a/docs/manual/sstate-cache-support.adoc b/docs/manual/sstate-cache-support.adoc
+index 00e94d25a8..dea68a6c37 100644
+--- a/docs/manual/sstate-cache-support.adoc
++++ b/docs/manual/sstate-cache-support.adoc
+@@ -49,7 +49,8 @@ signature from the following inputs:
+ 
+ . The entire package directory tree, recursively: +.mk+ and +.hash+
+   recipes, patches, configuration files and package-local assets,
+-  including file modes, symbolic links and directory entries
++  including the owner-executable bit, symbolic links and directory
++  entries
+ . All downloaded patches applied to the package, including patches from
+   +BR2_GLOBAL_PATCH_DIR+
+ . Extra files referenced by the package configuration, such as kconfig
+@@ -229,7 +230,7 @@ from cache (cache hit), inspect the debug log file:
+ 
+ ----
+ $ cat ~/.buildroot-sstate-cache/hashes/linux-<hash>.log
+-schema sstate-hash-v5
++schema sstate-hash-v6
+ section package-dir
+ file boot/linux/linux.mk 644 <sha256>
+ ...
+diff --git a/support/scripts/compute-hash.sh b/support/scripts/compute-hash.sh
+index 41431ed3ab..7cf0d19514 100755
+--- a/support/scripts/compute-hash.sh
++++ b/support/scripts/compute-hash.sh
+@@ -34,7 +34,7 @@
  
  set -euo pipefail
-@@ -638,20 +639,25 @@ verify_cache_manifests() {
  
- build_config() {
-     local out="$1" log="$2" cache="${3:-$CACHE}" defconfig="${4:-$DEFCONFIG}"
--    make -s -C "$TOPDIR" O="$out" BR2_DEFCONFIG="$defconfig" defconfig \
--        > "$out.defconfig.log" 2>&1
-+    local external="${5:-}"
-+    local -a ext_args=()
-+    [ -z "$external" ] || ext_args+=("BR2_EXTERNAL=$external")
-+    make -s -C "$TOPDIR" O="$out" BR2_DEFCONFIG="$defconfig" \
-+        "${ext_args[@]}" defconfig > "$out.defconfig.log" 2>&1
-     if ! BR2_SSTATE_CACHE_DIR="$cache" make -C "$TOPDIR" O="$out" -j"$JOBS" \
--        > "$log" 2>&1; then
-+        "${ext_args[@]}" > "$log" 2>&1; then
-         tail -60 "$log" >&2
-         fail "build failed for $out"
-     fi
+-SSTATE_HASH_SCHEMA="sstate-hash-v5"
++SSTATE_HASH_SCHEMA="sstate-hash-v6"
+ 
+ PKG_NAME=""
+ PKG_DIR=""
+@@ -153,6 +153,14 @@ sha256_file() {
+     sha256sum -- "$1" | awk '{print $1}'
  }
  
- clean_and_build() {
--    local out="$1" log="$2" cache="${3:-$CACHE}"
--    make -s -C "$TOPDIR" O="$out" clean > "$log.clean" 2>&1
-+    local out="$1" log="$2" cache="${3:-$CACHE}" external="${4:-}"
-+    local -a ext_args=()
-+    [ -z "$external" ] || ext_args+=("BR2_EXTERNAL=$external")
-+    make -s -C "$TOPDIR" O="$out" "${ext_args[@]}" clean > "$log.clean" 2>&1
-     if ! BR2_SSTATE_CACHE_DIR="$cache" make -C "$TOPDIR" O="$out" -j"$JOBS" \
--        > "$log" 2>&1; then
-+        "${ext_args[@]}" > "$log" 2>&1; then
-         tail -60 "$log" >&2
-         fail "clean_and_build failed for $out"
-     fi
-@@ -991,6 +997,208 @@ test_smoke() {
-     fi
- }
- 
-+# ---------------------------------------------------------------------------
-+# External tree / local-site / override smoke tests
-+# ---------------------------------------------------------------------------
-+
-+test_external() {
-+    echo "== external tree, local-site and override tests"
-+    if [ ! -x /opt/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc ]; then
-+        echo "SKIP: preinstalled ARM GNU aarch64 toolchain not available"
-+        return 0
-+    fi
-+
-+    local tmp="$WORK/external"
-+    local tree="$tmp/tree"
-+    local moved="$tmp/tree-moved"
-+    local def="$tmp/defconfig-ext"
-+    mkdir -p "$tmp" "$tree/package/ext-local/src/sub" \
-+        "$tree/package/ext-app/src" "$tree/board"
-+
-+    cat > "$tree/external.desc" <<'EOF'
-+name: SSTATE_TEST
-+desc: sstate-cache external tree test
-+EOF
-+    cat > "$tree/Config.in" <<'EOF'
-+menu "SSTATE test packages"
-+source "$BR2_EXTERNAL_SSTATE_TEST_PATH/package/ext-local/Config.in"
-+source "$BR2_EXTERNAL_SSTATE_TEST_PATH/package/ext-app/Config.in"
-+endmenu
-+EOF
-+    cat > "$tree/external.mk" <<'EOF'
-+include $(sort $(wildcard $(BR2_EXTERNAL_SSTATE_TEST_PATH)/package/*/*.mk))
-+EOF
-+    cat > "$tree/package/ext-local/Config.in" <<'EOF'
-+config BR2_PACKAGE_EXT_LOCAL
-+	bool "ext-local"
-+	help
-+	  External local-site package for sstate-cache testing.
-+
-+config BR2_PACKAGE_EXT_LOCAL_OPTION
-+	bool "ext-local option"
-+	default y
-+	help
-+	  Package-specific external configuration option.
-+EOF
-+    cat > "$tree/package/ext-local/ext-local.mk" <<'EOF'
-+EXT_LOCAL_VERSION = 1.0
-+EXT_LOCAL_SITE = $(BR2_EXTERNAL_SSTATE_TEST_PATH)/package/ext-local/src
-+EXT_LOCAL_SITE_METHOD = local
-+EXT_LOCAL_LICENSE = MIT
-+EXT_LOCAL_INSTALL_TARGET = YES
-+EXT_LOCAL_EXTRA_SOURCES = $(BR2_EXTERNAL_SSTATE_TEST_PATH)/board/extra.txt
-+
-+define EXT_LOCAL_CONFIGURE_CMDS
-+	:
-+endef
-+
-+define EXT_LOCAL_BUILD_CMDS
-+	cat $(@D)/payload.txt $(@D)/sub/data.txt > $(@D)/built.txt
-+endef
-+
-+define EXT_LOCAL_INSTALL_TARGET_CMDS
-+	$(INSTALL) -D -m 0644 $(@D)/built.txt $(TARGET_DIR)/usr/share/ext-local/built.txt
-+	$(INSTALL) -D -m 0644 $(EXT_LOCAL_PKGDIR)/aux.txt $(TARGET_DIR)/usr/share/ext-local/aux.txt
-+	$(INSTALL) -D -m 0644 $(BR2_EXTERNAL_SSTATE_TEST_PATH)/board/extra.txt $(TARGET_DIR)/usr/share/ext-local/extra.txt
-+endef
-+
-+$(eval $(generic-package))
-+EOF
-+    cat > "$tree/package/ext-app/Config.in" <<'EOF'
-+config BR2_PACKAGE_EXT_APP
-+	bool "ext-app"
-+	depends on BR2_PACKAGE_EXT_LOCAL
-+	help
-+	  External package depending on ext-local.
-+EOF
-+    cat > "$tree/package/ext-app/ext-app.mk" <<'EOF'
-+EXT_APP_VERSION = 1.0
-+EXT_APP_SITE = $(BR2_EXTERNAL_SSTATE_TEST_PATH)/package/ext-app/src
-+EXT_APP_SITE_METHOD = local
-+EXT_APP_DEPENDENCIES = ext-local
-+EXT_APP_INSTALL_TARGET = YES
-+
-+define EXT_APP_CONFIGURE_CMDS
-+	:
-+endef
-+
-+define EXT_APP_BUILD_CMDS
-+	cp $(@D)/app.txt $(@D)/app-built.txt
-+endef
-+
-+define EXT_APP_INSTALL_TARGET_CMDS
-+	$(INSTALL) -D -m 0644 $(@D)/app-built.txt $(TARGET_DIR)/usr/share/ext-app/app.txt
-+endef
-+
-+$(eval $(generic-package))
-+EOF
-+    printf 'payload v1\n' > "$tree/package/ext-local/src/payload.txt"
-+    printf 'sub data v1\n' > "$tree/package/ext-local/src/sub/data.txt"
-+    printf 'aux file\n' > "$tree/package/ext-local/aux.txt"
-+    printf 'board extra v1\n' > "$tree/board/extra.txt"
-+    printf 'app v1\n' > "$tree/package/ext-app/src/app.txt"
-+    {
-+        cat "$DEFCONFIG"
-+        printf '\nBR2_PACKAGE_EXT_LOCAL=y\nBR2_PACKAGE_EXT_APP=y\n'
-+    } > "$def"
-+
-+    echo "-- external tree cold build"
-+    local extout="$tmp/out-ext-a"
-+    local extout2="$tmp/out-ext-b"
-+    local extcache="$tmp/cache-ext"
-+    build_config "$extout" "$tmp/ext-cold.log" "$extcache" "$def" "$tree"
-+    if grep -RFq "$tmp" "$extcache/hashes"/*.log; then
-+        fail "absolute external tree path leaked into hash logs"
-+    fi
-+    verify_cache_manifests "$extcache" >/dev/null
-+    assert_eq "$(cat "$extout/target/usr/share/ext-local/built.txt")" \
-+        "$(printf 'payload v1\nsub data v1')" \
-+        "external local-site package build output is wrong"
-+    assert_eq "$(cat "$extout/target/usr/share/ext-app/app.txt")" "app v1" \
-+        "external dependent package build output is wrong"
-+    pass "external tree packages built and cached with path-independent signatures"
-+
-+    echo "-- external tree moved to a second output directory"
-+    snapshot_hashes "$extout" "$tmp/ext-hashes-before.txt"
-+    mv "$extout" "$extout-retired"
-+    mv "$tree" "$moved"
-+    build_config "$extout2" "$tmp/ext-cross.log" "$extcache" "$def" "$moved"
-+    snapshot_hashes "$extout2" "$tmp/ext-hashes-after.txt"
-+    diff -u "$tmp/ext-hashes-before.txt" "$tmp/ext-hashes-after.txt" \
-+        || fail "external tree hashes changed after moving tree/output"
-+    assert_hits_were_restore_only "$tmp/ext-cross.log"
-+    if grep -aq "WARNING: sstate relocation failed" "$tmp/ext-cross.log"; then
-+        fail "external cross-output build reported a relocation failure"
-+    fi
-+    assert_relocated "$extout" "$extout2"
-+    pass "moved external tree and cross-output build restored from cache"
-+
-+    echo "-- external extra source change cascades to dependents"
-+    printf 'board extra v2\n' > "$moved/board/extra.txt"
-+    clean_and_build "$extout2" "$tmp/ext-extra.log" "$extcache" "$moved"
-+    snapshot_hashes "$extout2" "$tmp/ext-hashes-extra.txt"
-+    local changed
-+    changed=$(join "$tmp/ext-hashes-after.txt" "$tmp/ext-hashes-extra.txt" | \
-+        awk '$2 != $3 { print $1 }' | LC_ALL=C sort | tr '\n' ' ' | \
-+        sed 's/ $//')
-+    assert_eq "$changed" "ext-app ext-local" \
-+        "external extra-source change invalidated the wrong package set"
-+    grep -aq ">>> ext-local .* Building" "$tmp/ext-extra.log" \
-+        || fail "ext-local was not rebuilt after extra-source change"
-+    grep -aq ">>> busybox .* sstate cache hit" "$tmp/ext-extra.log" \
-+        || fail "unrelated busybox did not hit cache after external change"
-+    assert_eq "$(cat "$extout2/target/usr/share/ext-local/extra.txt")" \
-+        "board extra v2" "external extra source was not rebuilt"
-+    verify_cache_manifests "$extcache" >/dev/null
-+    pass "external extra-source change invalidated package and dependent only"
-+
-+    echo "-- OVERRIDE_SRCDIR package and dependents bypass cache"
-+    local ovout="$tmp/out-ov"
-+    local ovcache="$tmp/cache-ov"
-+    local ovsrc="$tmp/override-src"
-+    mkdir -p "$ovout" "$ovsrc/sub"
-+    printf 'override payload\n' > "$ovsrc/payload.txt"
-+    printf 'override sub\n' > "$ovsrc/sub/data.txt"
-+    make -s -C "$TOPDIR" O="$ovout" BR2_DEFCONFIG="$def" \
-+        BR2_EXTERNAL="$moved" defconfig > "$tmp/ov-def.log" 2>&1
-+    printf 'EXT_LOCAL_OVERRIDE_SRCDIR = %s\n' "$ovsrc" > "$ovout/local.mk"
-+    if ! BR2_SSTATE_CACHE_DIR="$ovcache" make -C "$TOPDIR" O="$ovout" \
-+        BR2_EXTERNAL="$moved" -j"$JOBS" > "$tmp/ov-cold.log" 2>&1; then
-+        tail -60 "$tmp/ov-cold.log" >&2
-+        fail "override cold build failed"
-+    fi
-+    if compgen -G "$ovcache/ext-local-*.manifest" >/dev/null || \
-+       compgen -G "$ovcache/ext-app-*.manifest" >/dev/null; then
-+        fail "overridden package or dependent published a cache manifest"
-+    fi
-+    compgen -G "$ovout/build/ext-local*/.sstate-excluded" >/dev/null \
-+        || fail "overridden package lacks exclusion marker"
-+    compgen -G "$ovout/build/ext-app*/.sstate-excluded" >/dev/null \
-+        || fail "dependent of overridden package lacks exclusion marker"
-+    assert_eq "$(cat "$ovout/target/usr/share/ext-local/built.txt")" \
-+        "$(printf 'override payload\noverride sub')" \
-+        "overridden package did not use override source"
-+    verify_cache_manifests "$ovcache" >/dev/null
-+
-+    clean_and_build "$ovout" "$tmp/ov-warm.log" "$ovcache" "$moved"
-+    grep -aq ">>> busybox .* sstate cache hit" "$tmp/ov-warm.log" \
-+        || fail "unrelated package did not hit cache with override active"
-+    grep -aq ">>> ext-local .* Building" "$tmp/ov-warm.log" \
-+        || fail "overridden package was not rebuilt"
-+    grep -aq ">>> ext-app .* Building" "$tmp/ov-warm.log" \
-+        || fail "dependent of overridden package was not rebuilt"
-+    if grep -aq ">>> ext-local .* sstate cache hit" "$tmp/ov-warm.log" || \
-+       grep -aq ">>> ext-app .* sstate cache hit" "$tmp/ov-warm.log"; then
-+        fail "overridden package or dependent unexpectedly hit cache"
-+    fi
-+    if compgen -G "$ovcache/ext-local-*.manifest" >/dev/null || \
-+       compgen -G "$ovcache/ext-app-*.manifest" >/dev/null; then
-+        fail "overridden package or dependent published a cache manifest"
-+    fi
-+    verify_cache_manifests "$ovcache" >/dev/null
-+    pass "override package and recursive dependents bypass cache; unrelated packages hit"
++normalized_mode() {
++    # Follow Git's owner-execute convention for regular files.
++    case "$(( (8#$1 >> 6) & 1 ))" in
++        1) printf '755\n' ;;
++        *) printf '644\n' ;;
++    esac
 +}
 +
- # ---------------------------------------------------------------------------
+ escape_ere() {
+     printf '%s' "$1" | sed 's/[][\.^$*+?(){}|]/\\&/g'
+ }
+@@ -163,26 +171,27 @@ hash_tree() {
+         printf 'missing-dir %s\n' "$prefix" >> "$INPUT_FILE"
+         return
+     fi
+-    local type mode rel path
+-    while IFS=$'\t' read -r type mode rel; do
++    local rel type mode path
++    while IFS=$'\t' read -r rel type mode; do
+         [ -n "$rel" ] || continue
+         path="$root/$rel"
+         case "$type" in
+             f)
+-                printf 'file %s/%s %s %s\n' "$prefix" "$rel" "$mode" \
+-                    "$(sha256_file "$path")" >> "$INPUT_FILE" ;;
++                printf 'file %s/%s %s %s\n' "$prefix" "$rel" \
++                    "$(normalized_mode "$mode")" "$(sha256_file "$path")" \
++                    >> "$INPUT_FILE" ;;
+             l)
+-                printf 'link %s/%s %s -> %s\n' "$prefix" "$rel" "$mode" \
++                printf 'link %s/%s -> %s\n' "$prefix" "$rel" \
+                     "$(readlink "$path")" >> "$INPUT_FILE" ;;
+             d)
+-                printf 'dir %s/%s %s\n' "$prefix" "$rel" "$mode" >> "$INPUT_FILE" ;;
++                printf 'dir %s/%s 755\n' "$prefix" "$rel" >> "$INPUT_FILE" ;;
+             *)
+-                printf 'node %s/%s %s %s\n' "$prefix" "$rel" "$mode" "$type" \
++                printf 'node %s/%s %s\n' "$prefix" "$rel" "$type" \
+                     >> "$INPUT_FILE" ;;
+         esac
+     done < <(cd "$root" && find . -mindepth 1 \
+         \( -name .git -o -name .svn -o -name .hg -o -name .bzr -o -name CVS \) -prune -o \
+-        -printf '%y\t%m\t%p\n' | sed 's#^\([^\t]*\t[^\t]*\t\)\./#\1#' | LC_ALL=C sort)
++        -printf '%p\t%y\t%m\n' | sed 's#^\./##' | LC_ALL=C sort)
+ }
  
- main() {
-@@ -1007,6 +1215,9 @@ main() {
-         smoke)
-             test_smoke
-             ;;
-+        external)
-+            test_external
-+            ;;
-         all)
-             test_compute_hash_real
-             test_external_and_local_hash
-@@ -1014,12 +1225,13 @@ main() {
-             test_relocate
-             test_capture
-             test_smoke
-+            test_external
-             ;;
-         -h|--help)
--            sed -n '2,20p' "$0"
-+            sed -n '2,22p' "$0"
-             ;;
-         *)
--            echo "Usage: $0 {unit|smoke|all}" >&2
-+            echo "Usage: $0 {unit|smoke|external|all}" >&2
-             exit 1
-             ;;
-     esac
+ # Parse arguments
+@@ -295,7 +304,8 @@ if [ ${#EXTRA_FILES[@]} -gt 0 ]; then
+         elif [ -L "$extra" ]; then
+             printf 'link %s -> %s\n' "$logical" "$(readlink "$extra")" >> "$INPUT_FILE"
+         elif [ -f "$extra" ]; then
+-            printf 'file %s %s %s\n' "$logical" "$(stat -c %a -- "$extra")" \
++            printf 'file %s %s %s\n' "$logical" \
++                "$(normalized_mode "$(stat -c %a -- "$extra")")" \
+                 "$(sha256_file "$extra")" >> "$INPUT_FILE"
+         else
+             printf 'missing %s\n' "$logical" >> "$INPUT_FILE"
+diff --git a/support/scripts/sstate-cache-test.sh b/support/scripts/sstate-cache-test.sh
+index 87f5d044f4..a902ef52f4 100755
+--- a/support/scripts/sstate-cache-test.sh
++++ b/support/scripts/sstate-cache-test.sh
+@@ -371,6 +371,18 @@ EOF
+     chmod 644 "$tree_a/package/demo/aux.sh"
+     h_new=$(run_ext_hash "$tree_a" "$tmp/out-mode")
+     assert_ne "$h_a" "$h_new" "package-directory mode change must invalidate hash"
++    local h_mode1
++    h_mode1="$h_new"
++    chmod 664 "$tree_a/package/demo/aux.sh"
++    h_new=$(run_ext_hash "$tree_a" "$tmp/out-mode2")
++    assert_eq "$h_mode1" "$h_new" \
++        "non-executable permission spread must not affect hash"
++    chmod 750 "$tree_a/package/demo/aux.sh"
++    h_new=$(run_ext_hash "$tree_a" "$tmp/out-mode3")
++    assert_eq "$h_a" "$h_new" "owner-executable mode must match 755"
++    chmod 700 "$tree_a/package/demo/aux.sh"
++    h_new=$(run_ext_hash "$tree_a" "$tmp/out-mode4")
++    assert_eq "$h_a" "$h_new" "private executable must match 755"
+     chmod 755 "$tree_a/package/demo/aux.sh"
+ 
+     mkdir "$tree_a/package/demo/new-empty-dir"
 -- 
 2.53.0
 
