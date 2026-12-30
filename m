@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE8A606A683
-	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD894606A31F
+	for <buildroot@archiver.kernel.org>; Wed, 30 Dec 2026 21:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=QIG7V86U
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=EugFJpyL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5D0F680BEC;
-	Wed, 30 Dec 2026 21:57:51 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 92C0980AC2;
+	Wed, 30 Dec 2026 21:57:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tl6f0tnXoQT1; Wed, 30 Dec 2026 21:57:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org E3D5D80B91
+ id q_AiWqDXD6kW; Wed, 30 Dec 2026 21:57:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1441880BBC
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667865;
-	b=oZOLLJnfic2d8NJLmp/ZmxbII1xHfUwegah6LQ5ZQKDhIDhM07Dziiw6fIOHyQN5WNtL
-	 ZBva30JVsftquyhjF+5LbyhDQm9o+xZrGM8A0BBnxulL2RJ4dlpRwLq3qV28qdpJc5pAL
-	 1e6JCCYgVqAl91DntGxaYR/Q1mxsrhWSBAR/VcktLI3nKaCtGMHIDC7GkmDoJTFkRwVOq
-	 WDjoT7YLWWxM2Uj3w+pOPwqpocjsLvGXA/wL/doOEObmTwDjslAipcOq2d2vNgQFBmPn5
-	 0aGcboepTMMk3Z2NEx2pKGKBcIMt3qrNW/RudKOa/7HvYUvBglzEHge+2lJBiwPJiGg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798667869;
+	b=A3c1qu04VtLQYPOoQEGmTzPetP2ueCD3KJe2v49PHhAyHzlTmHDzYQownW9B/Fp1pwUG
+	 +mno1TJhpFzTtoK60SyJIE+achWL9/WQOBxOBCYfg3hY4RK62aVLRL7sW8LKfX9/oo8p0
+	 KxaLEeS2SGwsj9BQ60JKG2hkNaiTYlj4GjVWqmRbp2I08f43rL1PJdULWoMOWdu9Lnm0w
+	 q3Uny/K7gJcXXqFPGIPhXaGT0Bj8XOyPocyfZNTUHNgjEA10vPnQTPqa9C9BDu6reU08P
+	 yHGj3UKVk2927Wug8k/RNSuu+KMReUjDps7OVhZZqmyyAv991i/i4Nyc907vvr5N/+g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798667865;
+	c=relaxed/relaxed; t=1798667869;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=85sYKiUPBvlZW7TaVQmQhFd8f8SfPUCIGcI0xeKliUU=;
-	b=Ms+4JuZaoIuV6o8jJo5R3QBpCRUiyM0khWPX1XCdRnxP8yu/8Nq5gq9Fih+j4ydZ07Hc
-	 a6tqclxvF427m//3xxgEIdWhQKaWXWAfdIobvfsysN+ABkFfImoXU2YdYq+4aN5VxMj8x
-	 lCXYSnPgsEFunCXpiR4GtfvkA2DHx52ODJRSdzM8LVQTRRg/X5evcs+Ads7uts9qOoaU7
-	 Sh+BsRyTCn/yC2ihbqLDTWuFf14hiOj34+Ez9GfFCOIUsxA1+Cb5XQNJxIbLcTDDjTfiM
-	 yDVKKSIhoX5/nDxG/CjvH2sNFLUSEdL1zFkn1KgIfEHO8Ikph7x0P1V1iOm+RPMEg7g==
+	bh=koC48GwAcxqNexum7SfG/FEx9Ehua6txd8EzHTFZyKI=;
+	b=NFJZ9/O4b8r98kRAUDQii50o+any7Rv70GqvHfHK9KOsK26OPfxP3u3Zgm4Vy5LlMuMG
+	 A54okGAAS7714oRUX0jCjyNbUhkUSQc+8LBl/W0INOZHwq+lXwSb2udfyF8ra45UHNVye
+	 r1MpdW4Sl1yLZmv3dnwCb8fN6f+6fqtfJRngzX8G6Xn+VaIBbSuIC8t8SVoHAsek7VphC
+	 ajOcNCpr2WCrBBAZmQ4X+CZY5sNN1yssRgNOUR5dNhjti60CA8Cb0oSVuz2FJue+RB6/I
+	 qQzG0RmfhHxAoQPOv3G5BOA1w3U2zybk/Z8IO8b2UMF4rKa/uA5FRsgtiN5c68uxjEQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798667865;
-	bh=85sYKiUPBvlZW7TaVQmQhFd8f8SfPUCIGcI0xeKliUU=;
+	s=default; t=1798667869;
+	bh=koC48GwAcxqNexum7SfG/FEx9Ehua6txd8EzHTFZyKI=;
 	h=To:Date:In-Reply-To:References:Subject:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:Cc:
 	 From;
-	b=QIG7V86USi1xwdKoDcUOJUNLnQZa3agKUACIOXYbWeGbCM6UAjJpGkdl4bk/nZXPS
-	 FkpFQNudSaeDpcVu5fP7EZPn/nMjCgNLFuQAK6Hnah1U4dJwcRPUUoCRfoszx+T54J
-	 0qxdTyzztDElAO7Us+gFaniExG2RMB6827pFhMFwXnUCD9eKKgPZxv1kQG7GbOGMyQ
-	 fc5Sy3WIiTL8GDxCd9G3aVPMzCHG1dl1aYduBGhYRgFYNDJmUF35+9I+cUCEUDSNoQ
-	 DUs0GP6ZWkak9qyQq/JMuSk70WxMipGlwkuTUMU6Qr5SzdrNre//RRhhBQr7RGlmO6
-	 zltakTyKmCoyA==
+	b=EugFJpyLF0QxBbmd6jo750EBNszvNbR+LHE1RnzTaB3nsopdbZapKkP15GBtpqSNd
+	 mLn/D/7xw6pyzcL3XPnA1i7I03ATiM+z0t0volV8MAWbyS733JEHDRn3TnmrVbice8
+	 gn5WYULJOpXeJn25TAvKj7J9QNsqEPc6BuPlhUZ3mP7z1d6L9a8lDF+d48RaXouYLY
+	 Ybb7hXOS1gwI2lwO/MLhOlHcz62939Yp+uc8mZbsJtiYppKjF8N/NdeWmuIXWMTVBe
+	 ouh6za1VZRDC2Yd3LQZ/O70VsJFmKm2/dgyyHd17YUr0AeAVOe/ALP/rYMRO5Nt9ju
+	 RlV9UNcnkyEWA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E3D5D80B91;
-	Wed, 30 Dec 2026 21:57:44 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id BEE6E1A6
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:57:43 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1441880BBC;
+	Wed, 30 Dec 2026 21:57:49 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9F2A11A6
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:57:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id B0D4F60702
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:57:43 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8D87A80BAA
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:57:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id m7ttEJqqBErJ for <buildroot@buildroot.org>;
- Wed, 30 Dec 2026 21:57:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0D663606BD
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id W2UKhNgJGDX5 for <buildroot@buildroot.org>;
+ Wed, 30 Dec 2026 21:57:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2513380B84
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::661; helo=mail-pl1-x661.google.com;
+ client-ip=2607:f8b0:4864:20::e64; helo=mail-vs1-xe64.google.com;
  envelope-from=florian.fainelli@broadcom.com; receiver=<UNKNOWN> 
-Received: from mail-pl1-x661.google.com (mail-pl1-x661.google.com
- [IPv6:2607:f8b0:4864:20::661])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 0D663606BD
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:57:42 +0000 (UTC)
-Received: by mail-pl1-x661.google.com with SMTP id
- d9443c01a7336-2f717c964faso61016435ad.2
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:57:42 -0800 (PST)
+Received: from mail-vs1-xe64.google.com (mail-vs1-xe64.google.com
+ [IPv6:2607:f8b0:4864:20::e64])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 2513380B84
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 21:57:40 +0000 (UTC)
+Received: by mail-vs1-xe64.google.com with SMTP id
+ ada2fe7eead31-7db17787a16so2062086137.3
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:57:40 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798667862; x=1799272662;
+ d=1e100.net; s=20260707; t=1798667859; x=1799272659;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ZqmdIHfqXroLqofxD+dnYDdjpRpMHBqE8ZpLcfBeVQQ=;
- b=HbsGHX3hGUraPil35YvAq9/EgJlk2hsBo+9putf0Z8yOIJMGYhEcdfKr1Y+DCnTSip
- sBLpC79XxzU3JuiFcNXema178bbTuDJXeZEtHX7djhWWSF/PxTiit/1lvGF9u9MR6Y5f
- VnU9sY0w1gaQFgFQmdu+8w6PJJq/2atkLVotQ90B7rYwDvcbep2nQPCR8D9g/TMNgco0
- lSKhnChSUI1TOlI5/ot75K2HaSSa+5gRWj7rK4RJY7xE0vUfoP931qXOMoMsb19TF1cA
- 0nNw2mgqz2vcn9JJxirl71FUv/zygKDnxO1nqV+IZjGNHA6Jp/feF+NijtJrS5nps208
- 9iOA==
-X-Gm-Message-State: AB4q+uG8ZiNquhW88ldoeDaeV7ZeJVehQAzK5nKzvxznUfcnPeU2aVi3
- VfXVSvDZgLRrqkqSKnNkJDpJhSZ1hh9IEEDRl3kLPb8Kbj50Ng8lYrccn7FMXrRv97+Ofx6NQFs
- WwBvYqk5thY2lKggksFeTKK09rHGKHy63VkD+QWi5bBhcmmCLyr86rYwFQWaDD1m3DN4uz2PCPV
- x1MnuiKDHHctM8i3yy0WMv/URdSqecxe4i32OKoyi/mAI7TkTRj0cP+B0xkhSJ1/DfQd2brYTcZ
- qkYlnnJJmzHKxgGCQ==
-X-Gm-Gg: AZFdTZfGteCZsMF6o9LSprvlJeoDxPoiYSi/WiSPQSkPtCv3bjEVE8QcFdxuZSk+/s5
- zF5AviMrySs+LJ0TyX+hGX5gxDCgmvEAoWyY2oP/Gy10u+RzXO5DGIzWDSPgwMK9iHyOGuFB5op
- CVuIBL8xUD/gddgUepucJefC99wpQbQJn78lKoAmG4JDxBZgv7I8r0kHyxpSRMCPd3cx4hOlPFY
- wjLTwkF7MU5iF0FlwD/tr5IKOt2NubhvKurk69Xc31GtA1BQTq4j7T3qk8IdmTigzVZzSqs1G44
- Gt2k35EIF/aZpEKH7BxN3PeubF4nuKz4h9n9aYI5HdMoFoEB5xrYq5pPTIe4NpFEOYLHb8iZwU4
- FwC+Ei4EWsIEIc0/DYQwH/gKkNQNzAy00EidGDHTlszeEhZqsegPzrAgHd2mvKdQx86Vc6W5BDm
- dQNwukAf376/e0GncNP3DwDcH9DDodKnXB2bRn/AQMjEG2yPrq
-X-Received: by 2002:a17:903:3708:b0:2e4:b112:14d with SMTP id
- d9443c01a7336-2f772383b46mr231370635ad.54.1798667862028; 
- Wed, 30 Dec 2026 13:57:42 -0800 (PST)
+ bh=PXgDuYgJjErZg6n7ePms4nI+yVnv+l2hblk9zsFmLV0=;
+ b=d8iNjF8W7wsJOqDAVzAKgFbiWL7YRuI8yLLzRdh8LqLkIzHs/dAkTiXhfxhBrnf9CS
+ g33rvvRh40vrRepORzG6qDWB/2Xz2WGDNHSZuB5Dzm0VD0LQbw1yW1fNgvPrrpiUMXJN
+ eOJHeVwPszPZwApS1oAiRVBn0eqL6bSG4OwV5ha+nLOmoM8CA2t+yPrZc9dvIfw5KP3b
+ ihp9Cot0Y5VYy0wLwYHtzSvLO8ljijJmUesMk/wkB3bM5BmSxiiDxzBBldA8HiMOOaIl
+ cqrUPA79wSwivaFkfGWd1OaLDGwkksuHVxxdD760EQ4Je5+RbB2naqEgyxuUyW6bQ+Y4
+ x22w==
+X-Gm-Message-State: AB4q+uGNZ3YuduDkO6ePBJ5zuC1LDyR31V9BcQQp0rdUbi6BH9AUXI08
+ ewwoK2civVnQo81CK/dn+XHQCyDYiLk1rPt/0j+fN72X7eY1ADMg1WQpgG92qhJvkXCkhjt/cfe
+ oKmAr9RO3FYFAKzIm6TTy1ffSevwRduV9/qd0q8df5maJq1RBBMZctMcTftExXBw6pgdN5ftM1p
+ OdSLmTVERGbUvpfxgwmwXY1ZBoMMJ4ymevpf7PDegA1Hqy4UkPgYBCp0eerokmKOApDzwWmuJdW
+ iYl7IUdoWNTuk1AGw==
+X-Gm-Gg: AZFdTZdXLdU97uqvtxk3fIZTikpLyvHmn+enKz45rNI0rU/FW9feqeffv74WOuCtJof
+ rn1JEwN3wj2hf3cZWqxJFbSCtz8YtekNUrGq8MGG+bXPLoeuhiB4W4NKLeF2jnSQwVxuJh+CBSi
+ KOik/kqVHXAMepkkYKzrxFoaT9J4b0KDiUNt2Lyyyf5X5u+NXi/rFc/6RiL8plsF30b/6ridHe6
+ E9d63/Qev5m25O7AdTzZZ2vRDuVTIfd2UoEvD/WOGd+b57J9DBEO+eWKArykibQUyW/f/7r36N4
+ X7BAsEd/T/xatjpg/OHNmorzw618F1hclZM9NGfGCKWwnvpQodKLfozcBVQqGhMRdKiMhIKLAc1
+ tAZHGdzUK8h01IQldNuW+YIWjvOMoaJimEYjJbmwxv4gXsCRgU6sYQY7XLz7DRYoiCTegbhhT+N
+ EcSiIv0roW36gcxVF7H9qQ9cUnZaL0l0U3iNIcxXZ+Qf9enPjU
+X-Received: by 2002:a05:6102:3f41:b0:7c3:8150:83e7 with SMTP id
+ ada2fe7eead31-7ddc00495f2mr6803259137.9.1798667859387; 
+ Wed, 30 Dec 2026 13:57:39 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
  (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
  by smtp-relay.gmail.com with ESMTPS id
- d9443c01a7336-2f71f794165sm10572585ad.12.2026.12.30.13.57.41
+ a1e0cc1a2514c-9a35925bd4fsm1711013241.10.2026.12.30.13.57.39
  for <buildroot@buildroot.org>
  (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 30 Dec 2026 13:57:42 -0800 (PST)
+ Wed, 30 Dec 2026 13:57:39 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-33c35f5ca6cso10581425eec.1
- for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:57:40 -0800 (PST)
-X-Received: by 2002:a05:7300:6902:b0:38a:4b1b:1b3 with SMTP id
- 5a478bee46e88-38b278334a5mr41426712eec.20.1798667860011; 
- Wed, 30 Dec 2026 13:57:40 -0800 (PST)
-X-Received: by 2002:a05:7300:6902:b0:38a:4b1b:1b3 with SMTP id
- 5a478bee46e88-38b278334a5mr41426660eec.20.1798667859137; 
- Wed, 30 Dec 2026 13:57:39 -0800 (PST)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-38aad61c18cso25788858eec.0
+ for <buildroot@buildroot.org>; Wed, 30 Dec 2026 13:57:39 -0800 (PST)
+X-Received: by 2002:a05:693c:88c2:20b0:38d:539e:c21b with SMTP id
+ 5a478bee46e88-38d539eca03mr12834823eec.7.1798667858188; 
+ Wed, 30 Dec 2026 13:57:38 -0800 (PST)
+X-Received: by 2002:a05:693c:88c2:20b0:38d:539e:c21b with SMTP id
+ 5a478bee46e88-38d539eca03mr12834766eec.7.1798667857508; 
+ Wed, 30 Dec 2026 13:57:37 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38d243a58afsm64404676eec.27.2026.12.30.13.57.37
+ 5a478bee46e88-38d243a58afsm64404676eec.27.2026.12.30.13.57.36
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 13:57:38 -0800 (PST)
+ Wed, 30 Dec 2026 13:57:36 -0800 (PST)
 To: buildroot@buildroot.org
-Date: Wed, 30 Dec 2026 13:56:54 -0800
-Message-ID: <20261230215713.2274237-7-florian.fainelli@broadcom.com>
+Date: Wed, 30 Dec 2026 13:56:53 -0800
+Message-ID: <20261230215713.2274237-6-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 References: <20261230215713.2274237-1-florian.fainelli@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Subject: [Buildroot] [PATCH v3 06/25] boot/boot-wrapper-aarch64: drop unused
- configure cache variables
+Subject: [Buildroot] [PATCH v3 05/25] package: use <pkg>_SRCDIR for the
+ source-related stamp files
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -152,10 +152,11 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
 From: Florian Fainelli via buildroot <buildroot@buildroot.org>
 Reply-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Eric Le Bihan <eric.le.bihan.dev@free.fr>,
- Gary Bisson <bisson.gary@gmail.com>,
+Cc: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+ Eric Le Bihan <eric.le.bihan.dev@free.fr>,
  =?UTF-8?q?J=C3=A9r=C3=B4me=20Pouiller?= <jezz@sysmic.org>,
  Florian Fainelli <florian.fainelli@broadcom.com>,
+ Gary Bisson <bisson.gary@gmail.com>, Romain Naour <romain.naour@gmail.com>,
  Bernd Kuhls <bernd@kuhls.net>, Thomas Perale <thomas.perale@mind.be>,
  Maxime Chevallier <maxime.chevallier@bootlin.com>,
  Refik Tuzakli <tuzakli.refik@gmail.com>,
@@ -166,7 +167,7 @@ Cc: Eric Le Bihan <eric.le.bihan.dev@free.fr>,
  Giulio Benetti <giulio.benetti@benettiengineering.com>,
  Pascal de Bruijn <p.debruijn@unilogic.nl>,
  Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Romain Naour <romain.naour@gmail.com>,
+ "Yann E. MORIN" <yann.morin.1998@free.fr>,
  Mahyar Koshkouei <mahyar.koshkouei@gmail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
@@ -178,51 +179,126 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-BOOT_WRAPPER_AARCH64_CONF_ENV presets the result of the AC_CHECK_FILE
-tests for the kernel directory, the DTB and the kernel Image, because
-these tests always fail when cross-compiling.
+From: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
 
-However, the boot-wrapper no longer uses AC_CHECK_FILE since its commit
-1396ef76ee6e ("configure: fix file detection when cross-compiling"),
-which replaced it with plain 'test -f' checks. We have been using a
-version that has this commit since d3c7dd69e56c
-("boot/boot-wrapper-aarch64: bump version"), so these variables have had
-no effect since then.
+As part of the out-of-tree mechanism introduction, <pkg>_DIR isn't
+clear, because it doesn't tell whether it refers to the source or build
+directory.
 
-This is also why nobody noticed that the variable for the DTB is wrong
-since a294a343a20e ("boot/boot-wrapper-aarch64: improve dtb handling"):
-BOOT_WRAPPER_AARCH64_DTB is now an absolute path, so the path to the
-kernel directory is there twice.
+Therefore, we modify the package infrastructure to use <pkg>_SRCDIR for
+everything that relates to the package sources: the download, extract,
+rsync and patch stamp files, and the list of applied patches. We also
+adjust the corresponding make rules.
 
-Drop them.
+The other stamp files (configure, build, install) remain in <pkg>_DIR,
+the top directory of the package in $(BUILD_DIR). They can not be moved
+to <pkg>_BUILDDIR, because this may be a sub-directory of the package
+directory, e.g. for the cmake packages that are not built in their
+source directory, or that have a <pkg>_SUBDIR. This would change the
+value of $(@D) in the build and install commands and hooks of those
+packages.
 
-Reported-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+This is also true for the dirclean stamp. This stamp file is never
+created; it only serves to have a correct $(@D) to be able to remove
+the package directory, so it has to be at the top of it.
+
+Note that at this point, $(BUILD_DIR) and $(SRC_DIR) still point to the
+same directory, and <pkg>_SRCDIR and <pkg>_DIR are identical, so this
+commit is really a no-op.
+
+Signed-off-by: Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+[yann.morin.1998@free.fr:
+  - rebase on master
+  - change the location of the dirclean stamp
+  - expand commit log accordingly
+]
+Signed-off-by: "Yann E. MORIN" <yann.morin.1998@free.fr>
+(cherry picked from commit a1048c500d134df5ba3d92be463e190ce7768274)
+[Florian:
+  - move after the introduction of SRC_DIR and <pkg>_SRCSUBDIR
+  - keep the dirclean and build-related stamps in <pkg>_DIR
+  - reword the commit log accordingly
+]
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- boot/boot-wrapper-aarch64/boot-wrapper-aarch64.mk | 10 ----------
- 1 file changed, 10 deletions(-)
+ package/pkg-generic.mk | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/boot/boot-wrapper-aarch64/boot-wrapper-aarch64.mk b/boot/boot-wrapper-aarch64/boot-wrapper-aarch64.mk
-index 75be23f24333..1f43540626c8 100644
---- a/boot/boot-wrapper-aarch64/boot-wrapper-aarch64.mk
-+++ b/boot/boot-wrapper-aarch64/boot-wrapper-aarch64.mk
-@@ -33,16 +33,6 @@ ifeq ($(BR2_TARGET_BOOT_WRAPPER_AARCH64_GICV3),y)
- BOOT_WRAPPER_AARCH64_CONF_OPTS += --enable-gicv3
- endif
+diff --git a/package/pkg-generic.mk b/package/pkg-generic.mk
+index 64450204c7ca..5e864e23d28a 100644
+--- a/package/pkg-generic.mk
++++ b/package/pkg-generic.mk
+@@ -171,7 +171,7 @@ endef
+ ################################################################################
  
--# We need to convince the configure script that the Linux kernel tree
--# exists, as well as the DTB and the kernel Image. Even though those
--# are available on the build machine, the configure script uses
--# AC_CHECK_FILE tests, which are always disabled in cross-compilation
--# situations.
--BOOT_WRAPPER_AARCH64_CONF_ENV = \
--	$(call AUTOCONF_AC_CHECK_FILE_VAL,$(LINUX_DIR))=yes \
--	$(call AUTOCONF_AC_CHECK_FILE_VAL,$(LINUX_DIR)$(BOOT_WRAPPER_AARCH64_DTB))=yes \
--	$(call AUTOCONF_AC_CHECK_FILE_VAL,$(LINUX_DIR)/arch/arm64/boot/Image)=yes
--
- define BOOT_WRAPPER_AARCH64_INSTALL_IMAGES_CMDS
- 	cp $(@D)/linux-system.axf $(BINARIES_DIR)
- endef
+ # Retrieve the archive
+-$(BUILD_DIR)/%/.stamp_downloaded:
++$(SRC_DIR)/%/.stamp_downloaded:
+ 	@$(call step_start,download)
+ 	$(call prepare-per-package-directory,$($(PKG)_FINAL_DOWNLOAD_DEPENDENCIES))
+ 	$(foreach hook,$($(PKG)_PRE_DOWNLOAD_HOOKS),$(call $(hook))$(sep))
+@@ -196,7 +196,7 @@ $(BUILD_DIR)/%/.stamp_downloaded:
+ 	$(Q)touch $@
+ 
+ # Retrieve actual source archive, e.g. for prebuilt external toolchains
+-$(BUILD_DIR)/%/.stamp_actual_downloaded:
++$(SRC_DIR)/%/.stamp_actual_downloaded:
+ 	@$(call step_start,actual-download)
+ 	$(call DOWNLOAD,$($(PKG)_ACTUAL_SOURCE_SITE)/$($(PKG)_ACTUAL_SOURCE_TARBALL))
+ 	$(Q)mkdir -p $(@D)
+@@ -204,7 +204,7 @@ $(BUILD_DIR)/%/.stamp_actual_downloaded:
+ 	$(Q)touch $@
+ 
+ # Unpack the archive
+-$(BUILD_DIR)/%/.stamp_extracted:
++$(SRC_DIR)/%/.stamp_extracted:
+ 	@$(call step_start,extract)
+ 	@$(call MESSAGE,"Extracting")
+ 	$(call prepare-per-package-directory,$($(PKG)_FINAL_EXTRACT_DEPENDENCIES))
+@@ -219,7 +219,7 @@ $(BUILD_DIR)/%/.stamp_extracted:
+ 
+ # Rsync the source directory if the <pkg>_OVERRIDE_SRCDIR feature is
+ # used.
+-$(BUILD_DIR)/%/.stamp_rsynced:
++$(SRC_DIR)/%/.stamp_rsynced:
+ 	@$(call step_start,rsync)
+ 	@$(call MESSAGE,"Syncing from source dir $(SRCDIR)")
+ 	@mkdir -p $(@D)
+@@ -231,7 +231,7 @@ $(BUILD_DIR)/%/.stamp_rsynced:
+ 	$(Q)touch $@
+ 
+ # Patch
+-$(BUILD_DIR)/%/.stamp_patched:
++$(SRC_DIR)/%/.stamp_patched:
+ 	@$(call step_start,patch)
+ 	@$(call MESSAGE,"Patching")
+ 	$(foreach hook,$($(PKG)_PRE_PATCH_HOOKS),$(call $(hook))$(sep))
+@@ -847,11 +847,11 @@ $(2)_TARGET_INSTALL_IMAGES =	$$($(2)_DIR)/.stamp_images_installed
+ $(2)_TARGET_INSTALL_HOST =	$$($(2)_DIR)/.stamp_host_installed
+ $(2)_TARGET_BUILD =		$$($(2)_DIR)/.stamp_built
+ $(2)_TARGET_CONFIGURE =		$$($(2)_DIR)/.stamp_configured
+-$(2)_TARGET_RSYNC =		$$($(2)_DIR)/.stamp_rsynced
+-$(2)_TARGET_PATCH =		$$($(2)_DIR)/.stamp_patched
+-$(2)_TARGET_EXTRACT =		$$($(2)_DIR)/.stamp_extracted
+-$(2)_TARGET_SOURCE =		$$($(2)_DIR)/.stamp_downloaded
+-$(2)_TARGET_ACTUAL_SOURCE =	$$($(2)_DIR)/.stamp_actual_downloaded
++$(2)_TARGET_RSYNC =		$$($(2)_SRCDIR)/.stamp_rsynced
++$(2)_TARGET_PATCH =		$$($(2)_SRCDIR)/.stamp_patched
++$(2)_TARGET_EXTRACT =		$$($(2)_SRCDIR)/.stamp_extracted
++$(2)_TARGET_SOURCE =		$$($(2)_SRCDIR)/.stamp_downloaded
++$(2)_TARGET_ACTUAL_SOURCE =	$$($(2)_SRCDIR)/.stamp_actual_downloaded
+ $(2)_TARGET_DIRCLEAN =		$$($(2)_DIR)/.stamp_dircleaned
+ 
+ # default extract command
+@@ -1180,7 +1180,7 @@ else
+ 			$$$${f} \
+ 			$$($(2)_REDIST_SOURCES_DIR) || exit 1; \
+ 		printf "%s\n" "$$$${f##*/}" >>$$($(2)_REDIST_SOURCES_DIR)/series || exit 1; \
+-	done <$$($(2)_DIR)/.applied_patches_list
++	done <$$($(2)_SRCDIR)/.applied_patches_list
+ endif # other packages
+ 
+ endif # redistribute
 -- 
 2.56.1
 
