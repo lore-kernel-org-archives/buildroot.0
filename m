@@ -2,107 +2,96 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7CF606A68A
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 16:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE17606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 16:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZOJsQLvl;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=FjDWoyC/
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mnrVtLc3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 736A760726;
-	Thu, 31 Dec 2026 16:12:44 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 45EA660743;
+	Thu, 31 Dec 2026 16:22:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5d7uTg8T7t2S; Thu, 31 Dec 2026 16:12:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 902B960707
+ id rE-zlFa8Z9Eb; Thu, 31 Dec 2026 16:22:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 49E60606EC
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798733563;
-	b=mCKeDi/spXcTz5bRDdTB2BovqIR95WD3HIi5eZzAIqHOJZEglda9ldPCvyvs5Pe0igEi
-	 Nilq9M7YGOAEsoOWFFBF2EvMutKFPjoWvNojOMIBUWkaqtwCQUIsS6D7CG/heyxugwOoN
-	 fT60TV1VtQK8BHO/ZPkSt3K8OEr003RczqAqI4x00TOCp6See4/EPWZay2gmJlc95IODR
-	 5AQ6ZCC2OOatyaJb/+ZQ6ecPwx8S+cb52Uidau/Rp8umIDdbpXMhJ8xYwco+Qy8N/1wQ4
-	 b6iy0QepK0doIrBh6LW84IYi4q1xli81NKtbSp5uDVBvThzhiIu/oNjGayG5WSQNnAA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798734146;
+	b=o3vHYemV0UQyn/ep8prGaI3Jzr6EgY3afWrSDVcX3BkcRDOYkFnAOlK4zI3VAswGXlu7
+	 NXl7eaIHsrAH1Wo7FBrhIiSzbpXyOAtWGoShvX2BW4gx68SEzozDjZkkqbq95VOirtJGH
+	 dgslxnm21XdX5oq0gH291ePD6+C370y0d9LUIEl6PUfeXZ/j3o6X2CUqeO2SqhgYLn1yB
+	 cyvWjS68fNHZlSRS9B20cK/Jryw4Io2yFyVSCsrfeyRm3fH5X5HudLSSs3SXzvex06/Fi
+	 a5HCkM1vdZi2X403zpsgxQZ4Naa8GH0bCHdaWlUUITjup+FFQSxC0rOmMJbiTBTn3cg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798733563;
+	c=relaxed/relaxed; t=1798734146;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Date:Message-ID:MIME-Version:
-	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
-	 Sender;
-	bh=m/UG3EZbQ69HBXwuRMIxiXpVwggQOK65aBjKeM++sVQ=;
-	b=kWv6WpD3bUOtU53Mcf1UeV1dUiQMim1rlM6un4f0ibNBGh+aCxDsloNtvAI51lXqZC2g
-	 EpF/stYs8xHtWCk2oQ7ghpJOybN80BAfbEMUy8pcEAEhY8RkAws5+qyTn5r7oNxJNxxRH
-	 bf1Jzu/1RlBnFdNW0NTFjvm99Dkb/piU84M4toIFp7nZ+7BzKmTv8MYgtANrv5vsUlYJT
-	 a2ZvaTNNZRM6YUcXeICfPCPKnk78YlT4p2jQ5jPu1gWhzbc3I+g9g2vBFuXlZwWEuAOYl
-	 FZbHbE53128sPPY0Z++m+8zy54sfdi7Y2iZI8h8SM9GISCLtShrtq1I0h3RxmaadwYA==
+	 Received:Received:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
+	 Errors-To:Sender;
+	bh=HG/cpp+l2Ap6QWsXhk49nVtfVdQ93hBI2EWXJO3dwx8=;
+	b=hwWztlFC46Oe2hy4+Lykm+k1LJKKw9d3DibGPTrYaDNaW+327RRR0tLbk7CoQjUefYJz
+	 +aih1IKMQIwN5NOY7TV1Yxq6GabU9/iAwNiFwxouY3IweuqtZgizfJTbVpglZT287WUYE
+	 yUEe8614E3g3E0PpzCWooi6nnzHJcaYo/0ilmWUDKemREpHI9ThTccMlY0/Ie3zUy2gR8
+	 WmiIcoGdWhEEaC5tBk3x5/SXTd0apUNALjFZHo8ZK0Lnk48hlue8Tdt1Iwp/0Pbr+2ANS
+	 oTSCnvXENXELezuLNvxjEw6xbhLD09J2TnfEOIFPg6s/YkdlN/8bOA/+1EHWhdIO9zQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798733563;
-	bh=m/UG3EZbQ69HBXwuRMIxiXpVwggQOK65aBjKeM++sVQ=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=ZOJsQLvl2ruE1u9FcYXyfRX4Xyd9JJuR7Kb1MmjaAa+8ebvDoqhyGybkXjOMx07kv
-	 zT20sqP5EJuxJqHzKUy8/5tZMf+XjK/W76B+LzTwGbp4lTKvFbHxw0c/4XmqFbbYnb
-	 jADW61hRkI1X6e9UR1/r3Enyr7GCUhy1n4XDZkRGFfXDRnAaQtA/ai21SonFgkG5cs
-	 HSDlFbKqO3iawShRmnILTm+2CYzENCxYJ9StM6gaudFqgpPzK2NVnWJ9swehGmY/k8
-	 lOwW34py2HT3cT7aoUgUGOw+xExCR5UnSJ2FmGUH6baqC6qUz6rkdW4ac19Elny2Xg
-	 vdIwOHpyKnQww==
+	s=default; t=1798734146;
+	bh=HG/cpp+l2Ap6QWsXhk49nVtfVdQ93hBI2EWXJO3dwx8=;
+	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
+	b=mnrVtLc3gzXhxEZVCAbNEYI8k4gNVTqo5MdhUkqXWp7a7dlrWuZqZQH6JhNq9qcC4
+	 d7RC7yzs+XfEK2VN2WkAiBeQz/U8Y7WcoCGAVp9+yrUg2oPraT0SVL7IJAgz26l57D
+	 M41QoVpaeQN96XdaOjmMhXGitcyiVt7l6PLQZ+nnyQP68pJH9f16gUDChcWaoMf4oA
+	 iRlirrko/uUa9g3LWcZe61PV8MJ/VkObm0q6A8wn1Fgjz/p7iSS+RrgGMPzQ/wpvJJ
+	 KHvBlF1lPA81b5ucjIZ6PodDFXZBWCT6Vmm63TTi49LcUl51PfzWUwGMv5ENUB06XE
+	 cRnKpey3EIUQQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 902B960707;
-	Thu, 31 Dec 2026 16:12:43 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id E1C09106
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:12:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 49E60606EC;
+	Thu, 31 Dec 2026 16:22:26 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D1071E2E
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:22:24 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id D357D4019B
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:12:39 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id B6FE240626
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:22:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UnA_98P9X7s4 for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 16:12:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 21CB44018B
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=62.149.156.176
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.176;
- helo=smtpcmd15176.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=benettiengineering.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=FjDWoyC/
-Received: from smtpcmd15176.aruba.it (smtpcmd15176.aruba.it [62.149.156.176])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 21CB44018B
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:12:37 +0000 (UTC)
-Received: from beng-casa.benettiengineering.com ([87.2.175.133])
- by Aruba SMTP with ESMTPSA
- id jIlXx8hAP75O9jIlXxbxjg; Thu, 31 Dec 2026 17:12:35 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798733555; bh=reBIT3QVKZqKR+bfRo7YNe8KEOVLfPn9rjVeYA4uMok=;
- h=From:To:Subject:Date:MIME-Version:Content-Type;
- b=FjDWoyC/tfCUrvQx05SLno1W8KaUngI/WCkvrKPA5rfRQFJUXgZr85CVGsHi9PnOU
- 0xHE5dFKMT7yrUtVR3OTbVzrpkj6WbsXiSVJLyKccIdVX3S9Bktg8IPXPw/4zjTyoN
- Ib1qpVGwqPvaZT/tMixYuk+ORfqgSTfRPvefjFaLyVXZ+dxM7ucbZ4pm4fbT/jQzpR
- 21Cukr0NF9NiIMF6X1Umk6rMouIrUQ/oKgnprhahGlW/h0fnPpX7erpGiaCcn+szkX
- MSV6nKlapjOP3Zl/TYuYbgAk0cNOUfkqOTN9sKudZrPW9oFERlk8qH+UBxNpPK7E28
- UurbngP9g/TAQ==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id IwXyLu2p6VXz for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 16:22:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D4A5240623
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
+ helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+ receiver=<UNKNOWN> 
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D4A5240623
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:22:21 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 8EFB41A021F;
+ Thu, 31 Dec 2026 16:22:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 5294D608A6;
+ Thu, 31 Dec 2026 16:22:19 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 7BAC811550051; Thu, 31 Dec 2026 17:22:13 +0100 (CET)
 To: buildroot@buildroot.org
-Cc: Francois Perrad <francois.perrad.86@gmail.com>
-Date: Thu, 31 Dec 2026 17:12:34 +0100
-Message-ID: <179873355467.890454.701684148976006080@benettiengineering.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Thomas Devoogdt <thomas@devoogdt.com>,
+ Fabrice Fontaine <fontaine.fabrice@gmail.com>
+Date: Thu, 31 Dec 2026 17:22:09 +0100
+Message-ID: <20261231162210.838497-1-thomas.petazzoni@bootlin.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfA3MkNjOxLTfcz3SuVBhpml43zRNF/SukwSF2Oc/MtYq19eW4L3LaJpEDt9W8LCT3TDxRb8mq+EMjWi5T/Xnne86OvUDjKmr2SRkwXXYpcD7r9MTRAtG
- ui158gjr7xTcT4kXxZbbhAH0/67EwOHbiRx+tGySzu70WPzWeuHl0zbSo1s1LlQqPshpF+oYMjzAPXOgwTLMeIxv7ultNdDkcXUcfl6bR7PSea+f2uczLTDJ
- lp8kYiGWymSMAa5fypKWoJU8LE667dw3A153VGgKkrrIfkNEk0t8DlFkSXh/66qj
-Subject: [Buildroot] [PATCH v2] package/lua-iconv: bump to version 7.1.1
+X-Last-TLS-Session-Version: TLSv1.3
+Subject: [Buildroot] [PATCH] package/libglib2: fix cross-compilation with
+ introspection
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -112,60 +101,110 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
+Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This release stores the conversion descriptors as iconv_t instead of
-void pointers. This fixes the build with GCC 14 and older uClibc-ng
-versions, which define iconv_t as long.
+Since GLib 2.90.1, girepository/introspection/meson.build prepends the
+build directories of libglib, libgobject, libgmodule and libgio to
+LD_LIBRARY_PATH when running g-ir-scanner. When cross-compiling, those
+libraries are target libraries, but g-ir-scanner runs on the host, so
+its Python process may load them instead of the host libraries, since
+they share the same soname. This causes build failures such as:
 
-https://github.com/lunarmodules/lua-iconv/blob/v7.1.1/CHANGELOG.md
+  ImportError: libselinux.so.1: cannot open shared object file: No such
+  file or directory
+  ImportError: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.43'
+  not found (required by .../libglib-2.0.so.0)
+  ImportError: .../libglib-2.0.so.0: ELF file data encoding not
+  little-endian
 
-Fixes: 07f92eeb108d ("lua-iconv: new package")
-Fixes: https://autobuild.buildroot.org/results/5fc58503f5d00420149e53d933e20d273d2316fc/
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Apply the patch submitted upstream that only prepends the build library
+paths for native builds.
+
+OpenEmbedded is already carrying the same patch, added when updating
+GLib to 2.90.1:
+https://git.openembedded.org/openembedded-core/commit/?id=d3d0a82224afad263897b851a63d7caf3a369d51
+
+Fixes: https://autobuild.buildroot.org/results/f94ba7938b2ed177234a1bb7f50b0aefb70cfc25/
+Fixes: fabeb8ac213ddbeb182644c8f4324d75b35ddf9a ("package/libglib2: bump to version 2.90.1")
+Cc: Thomas Devoogdt <thomas@devoogdt.com>
+Assisted-by: DeepSeek Flash Latest
+Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 ---
-Changes v1 -> v2:
-- bump to 7.1.1, which includes the patch, instead of adding it
+ ...ry-path-for-g-ir-scanner-when-native.patch | 53 +++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch
 
-v1: https://patchwork.buildroot.org/patch/5174/
-
- package/lua-iconv/lua-iconv.hash | 2 +-
- package/lua-iconv/lua-iconv.mk   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/package/lua-iconv/lua-iconv.hash b/package/lua-iconv/lua-iconv.hash
-index d534295258..890d80f82f 100644
---- a/package/lua-iconv/lua-iconv.hash
-+++ b/package/lua-iconv/lua-iconv.hash
-@@ -1,3 +1,3 @@
- # computed by luarocks/buildroot
--sha256  fdcb6b3fdae53967451054a87b1c977d87aeaa88f2d9518c0e316efb777d65f4  lua-iconv-7.1.0-1.src.rock
-+sha256  28a3bf67efdb6efea69234ff540f3f3b56f459ca2a95b0c7a380e2a4842ae971  lua-iconv-7.1.1-1.src.rock
- sha256  30227b9571827f3dfcdeb3830594fc415459d64ad7271e9954178d3ef58a9bd4  lua-iconv/COPYING
-diff --git a/package/lua-iconv/lua-iconv.mk b/package/lua-iconv/lua-iconv.mk
-index 23f4b31b4c..7ab90d46b6 100644
---- a/package/lua-iconv/lua-iconv.mk
-+++ b/package/lua-iconv/lua-iconv.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--LUA_ICONV_VERSION = 7.1.0-1
-+LUA_ICONV_VERSION = 7.1.1-1
- LUA_ICONV_SUBDIR = lua-iconv
- LUA_ICONV_LICENSE = MIT
- LUA_ICONV_LICENSE_FILES = $(LUA_ICONV_SUBDIR)/COPYING
+diff --git a/package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch b/package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch
+new file mode 100644
+index 0000000000..b4bcba8631
+--- /dev/null
++++ b/package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch
+@@ -0,0 +1,53 @@
++From dfed9685123057188acba0cf45d213b5e3616683 Mon Sep 17 00:00:00 2001
++From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
++Date: Thu, 26 Nov 2026 10:06:40 +0000
++Subject: [PATCH] girepository: Only prepend library path for g-ir-scanner when
++ native
++
++g-ir-scanner runs on the build machine. When cross compiling, the
++libraries we just built are for the host machine, but share a soname
++with the build machine's, so the scanner's Python loads them instead
++and fails, for example:
++
++  ImportError: /lib/x86_64-linux-gnu/libmount.so.1: version `MOUNT_2_40'
++  not found (required by .../build/gio/libgio-2.0.so.0)
++
++Only set the library path for native builds.
++
++The native failure reported in the same issue is a Meson bug
++(mesonbuild/meson#16382) and is fixed there.
++
++Closes #4068
++
++Upstream: https://gitlab.gnome.org/GNOME/glib/-/merge_requests/5553
++Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++---
++ girepository/introspection/meson.build | 12 +++++++++---
++ 1 file changed, 9 insertions(+), 3 deletions(-)
++
++diff --git a/girepository/introspection/meson.build b/girepository/introspection/meson.build
++index 4dc44aefa9..3c1ab055ac 100644
++--- a/girepository/introspection/meson.build
+++++ b/girepository/introspection/meson.build
++@@ -22,9 +22,15 @@ gi_gen_env_variables = environment()
++ # Use currently built libraries to run g-ir-scanner and the various tools
++ # this may not happen if we don't set the library paths.
++ # FIXME: https://github.com/mesonbuild/meson/issues/16127
++-gi_gen_env_variables.prepend(glib_exec_var_library_path,
++-  fs.parent(libglib.full_path()), fs.parent(libgobject.full_path()),
++-  fs.parent(libgmodule.full_path()), fs.parent(libgio.full_path()))
+++#
+++# g-ir-scanner runs on the build machine, so when cross compiling the built
+++# libraries are for the wrong machine and must not be loaded by it.
+++# See https://gitlab.gnome.org/GNOME/glib/-/issues/4068
+++if not meson.is_cross_build()
+++  gi_gen_env_variables.prepend(glib_exec_var_library_path,
+++    fs.parent(libglib.full_path()), fs.parent(libgobject.full_path()),
+++    fs.parent(libgmodule.full_path()), fs.parent(libgio.full_path()))
+++endif
++ 
++ if 'address' in glib_sanitizers
++   gi_gen_env_variables.append('ASAN_OPTIONS',
++-- 
++GitLab
++
 -- 
-2.47.3
+2.98.0
 
 _______________________________________________
 buildroot mailing list
