@@ -1,144 +1,126 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788F2606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 10:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2406C606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 11:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PHAjfSlj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DETxAIRw
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=SuTtSh4I;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=eEx+tiCN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4F312606EC;
-	Thu, 31 Dec 2026 10:48:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1615A40636;
+	Thu, 31 Dec 2026 11:07:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Y2j4leSu3oJK; Thu, 31 Dec 2026 10:48:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 542F160639
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798714101;
-	b=FLhAgUiZwODccJOhcsAroyxje8j8I1veZOHCw981pfL9sv7xhNlGkE6w7vSw1z6V6s+5
-	 HEbISSQSCZf72/FE8sbvr2akAvQdCTeme/NCnyQLdMa0hINWm4vAZPIRR+DH9GjlV4MxJ
-	 M8epOlYTiI8wd4x2ftZY3m11AF7kXF+oavxLFVKRkXMPGN3fNJji9hFjiD2wY5nHhYz4G
-	 EwOhygGyeQbOk4BzL+MHTbAjhh96aJd6DkoR79kUaMw+Y16DDPc1nud0AQIbj3rFodA5V
-	 uSMnsd/O6d5zplml7woA6byQ1KEGi+vXXZXJCfYv6vC9L7n+zNypoyRmQQN3tLkVmcw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id OcGLZhjRmrDt; Thu, 31 Dec 2026 11:07:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1DC4240626
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798715256;
+	b=QdXDtI64WkYnq/soYB1fHxToFmleifUc9QHzbwaPe5eq238bm33iTbZehVwYyPVJec9e
+	 xcxX49XNQxRZGhN68Nm5xTW7uIYsM2/8CeqKCVQWOn6Z5WzO4FQuHpVPUJFQiczC/KxV9
+	 ixYilm+5OIV5f7PmVySPMZAG+d/O5gmVMuCoZazkxlgG1QGkHbhAAUGeIX7TzFcUzrhNP
+	 8r3rTtxHzRFzk+dICL9X8Gu6N1eAtzIVbOJa2lzYxcxxy5aiRterdhel/VzrrnsRNDXiv
+	 CSrUrrYVV/k4BQdkvvPZEWSXjo9iyF6qOBY5EEJC2Eu4WgJEzoaalWs8f09pjod+LMw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798714101;
+	c=relaxed/relaxed; t=1798715256;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=vooo74dmYA+ki3aoJeyT6LO05Hff1zImE6LdaqoL9A0=;
-	b=QsFv+8gIxB1XA/xjkfU4NN9y56zH+5IYVi+fe30k0d7OrACICEp+5TynwToTgO/hWz5J
-	 qzRSdV9VUxtlWNwG8hTSVdsV2jrblQJngfLUklGfSkqQTIBVx4W41UXghxJOgrl9blaGZ
-	 6DHJiivbajLGiYSol6/SYZrltelzFMK0Fz5Cmmgc+lba9hE1aV7+Se8Dg5xgdrRb2/VyS
-	 B8SjfTW3UJBQkFwwbhDWOSP4JmFlpPHR0gulF77qBRyjDN0e4j2kvwAmSotFGtlNgs3b7
-	 T9n7Bks65dn32BMGnYAWactV0SOV3TVekXMsYgcNKGXCDc+kFlNSekMSM/Z+fqAkjHA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DETxAIRw;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
+	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=7akQPH7eERmViKr4QPSy5/BxLN1bffS4pTLngMCYkAA=;
+	b=UpdAj4+ZOfwCiQRstE8LR03+SUP7uIMFqtsV/nMotj6Cj7kWJ1zdNF4A12wgCeDTBXTA
+	 0Iqc2LrouL8iPX8S0j05OlkDUAiP3MXfdcZ7gs/kZ+6aNPdQ5FqfFhzQic50RoDe7Jd2v
+	 p66NWMDpTh5V9pPLhUR1qtxp5S9b3/sO6ht0brLPziqJb5tMYFxiR+t1YUsc84rV/+Vb8
+	 96luAbOIXOSrEgySUrPUvZRsVVfm38dUlHmzlSDQInqNYuybMjVci/u/cQc2xjztfk+jc
+	 V3l3WGdhs0PGm6np1rcTOZhzx2M50KrAWsSLV+7PKdCqR5aiIGhxsEUp1Ov3FZHYntQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kuhls.net;
+	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=eEx+tiCN;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798714101;
-	bh=vooo74dmYA+ki3aoJeyT6LO05Hff1zImE6LdaqoL9A0=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1798715256;
+	bh=7akQPH7eERmViKr4QPSy5/BxLN1bffS4pTLngMCYkAA=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=PHAjfSljzhWuAUKNkIlyiq3aLzf/qVnNQhi+4AZzDtKpfJ8R2VwjB1WIdbK21JuH/
-	 zm3i/78zUExjW7hvfk7UeDuktlC4mI4i9QfB/sSyhiRUdO/efg5jggjFBPB3av+x7m
-	 OIRqnlcT6X5DEylBI/DcumuwFRgNkGQ/F7FrgkiqMIR6gM4UhuY85/RVBFlsX5TZiY
-	 hrehC80zBG579SQkBolgIhZcW9fLBe9EOfO8jHTfoonE356umfR1XI6zsmcm5MRtSN
-	 H7QqV/tBFvmgu90oajpMJb/RYGv7kN3OyjXvMTHZ2z3oA+l6nL91/Faiq20QTffKMJ
-	 G16T9GgUHfPUw==
+	b=SuTtSh4IqN9sPZ1+DasL2BCa1qGRw0xD5TLMAKsro4rrh5W6/+pfsy6hc7zYLOG6s
+	 H2WVclPlcRbBykuy/Od3TYVRoU02tAKuDfW2sRi7VdshAhW/mvnJUj9PrIw4LUyhCI
+	 tMDQ7wB4e3Cf3w/5eBc353iwIyd3XACsvxjE83UOkLsqULQIxH+om/S5wrALx68IRK
+	 EeIR//3PrwjLlzkzjvC8HKjZMIDixFHuxewXSiV4z/eyMtvHm2BZM4PZS0JIQEgK7l
+	 bnYqC03RbtdTERMs2m7OXvojVQjVsF9meNQxeMIes7F6BRwFKuDonx+Yb4RA+aK9rE
+	 iHIpLq+BTVEHg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 542F160639;
-	Thu, 31 Dec 2026 10:48:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id F31D7D7
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 10:48:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1DC4240626;
+	Thu, 31 Dec 2026 11:07:36 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4C4C63F3
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:07:35 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D96DA60639
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 10:48:19 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 3D9A040626
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:07:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BwWSz_c61n3B for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 10:48:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org DD879606EC
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::333"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
- envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=DETxAIRw
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
- [IPv6:2a00:1450:4864:20::333])
- by smtp3.osuosl.org (Postfix) with ESMTPS id DD879606EC
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 10:48:18 +0000 (UTC)
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bd8d604435so71221455e9.3
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 02:48:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798714097; x=1799318897; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=8Ze74LjbdFo/x1nKlTp/v/vELrvIHgwN36XYXVHRxss=;
- b=DETxAIRwLM3eYnxmdYEqnXzeNYN+jFwMSG0nH9cwv40Mfg6OUFviZkBjJyBuTJpgFl
- niJc7vxyqsaGxEnynLiZIBya7qB9OT3V6BIxRIKkd/B+dWvMI9HC01LCIdCGPx/uSWzS
- HofzPAIZMaV/RD+9cJpyxwlBTSQ/U399EbRLGwiFIDLHRYjMr9hVYykOPduj/aOV1F7p
- qH9MiPeK1muHtAtpPDzgMXAFhHDU6xSlQUJ6qAySD49jvN1mdfYcPKB23uGhjQrnLnby
- DC9Y0P+yjRktnhUAjfQFwQu5Q1D0E0ixQhr6cyvcFzqNMFiVGNEqbP2Zj4o+4RHgPRok
- 9QvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798714097; x=1799318897;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=8Ze74LjbdFo/x1nKlTp/v/vELrvIHgwN36XYXVHRxss=;
- b=XQb8aFGALs/MJx4W/YbgRVoe9NAvsP7wyJ5QSuOnYPyEnSn8sCukQkHpS+HWMbnZXK
- Kp9Nt6fR5nGSHPl5Akiz0/Plee+q27TPtAB5Wea51b3QKignyTSMJxecrTR1iNKCJltR
- +1obtyRs2icEnuWX8JJeLvjSuWu+zdXKmhwGVSifiDaA2taJpurTzouIyMY74jGeESKa
- QJQxyw8FCOJPVPeVG+JF9Z0N18pD3LWLbvHOx7HDlLWP0FsCmqwlOIkwREvz3QXiKvVG
- GJjdQHLvZ/hXHCxFqPX9GevAOaXCw8ECjVRBaURc7yJyPJu3hpvpnT0YgQ357d0Co0bm
- TF7Q==
-X-Gm-Message-State: AB4q+uFgKuYpEXFMBR4ZNLH5Zk/3TbTzKCyHf7ktGvltXYpF+XurbOdF
- L8y7vA0DsqMg/lhloeH5H5TJPIcg1ytz3nywsDFLTEyLlXMprdqf9zGL6gTwtQ==
-X-Gm-Gg: AZFdTZeJg8VGlQHcKJylLroMvamLoh9kDqaIqh1pjRokmeqKkl6EbyuEzNcJ3XW74dP
- OhYg/1CtYr/6p+c7NSH1BA5obYQ49IDE1tFV0Gipic1hCkIkyrhAIlBYHOCZ5ujUSktY0/y1ror
- 4jd6CqmZWx7TJbYLPmLuQvfpg+D5DlfnPjZVQrIQ5tUkVamfK0mC297S2hG5k0dG8e1ukGu5WeI
- Z/ri95L/LyMuapfFrEg9wJofkey/QAHsDtRbVlpeUDkk38s7W2w11vswnqtvqiFeQ7V72LlDZJF
- 3eTh3tQy5hmQaEXzt76sjnmwkjnSTH+s494WEHzaaqusHr7zosK3G/0xzMUVY+tY+Pq7FlARYqw
- //6jRx5yWtLOoynLpp+RcgYajUy31/VKTX35r8ox0HwU+1aBvuFBptSx3qj+BSTScxarwlFixhY
- C1dgtvX901Sq5HetnsZ1XM/7c5m7Di53aQE7gOtSAMpablBJ7gkz9q5doVqMXlR5omesRSlBJUO
- dR3jrusnarS/+rAqaKBRjE3PgnsFNSyuAsbevWCrmQZFaJeQWEk/2d1RNzqqCVE/5wt6wuB++rW
- 8oIAtxg+MSoKobXlN557Ccmx3M7q2o2VB7JlGD5if68NjvJM2/GkvO1o7HskgLCaRteQ+OEL
-X-Received: by 2002:a05:600c:c114:b0:4bd:cec4:1357 with SMTP id
- 5b1f17b1804b1-4bdcf8dab20mr339495925e9.26.1798714096485; 
- Thu, 31 Dec 2026 02:48:16 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f71f3sm932725065e9.12.2026.12.31.02.48.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 02:48:16 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id b9hlyHgruk0l for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 11:07:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 166D040587
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
+ helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=kuhls.net
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
+ header.s=kas202611250045 header.b=eEx+tiCN
+Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 166D040587
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:07:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
+ s=kas202611250045; t=1798715249;
+ bh=CPf14KDdYFsZW5QlBms25kEVvloRguffqsxtyhW5uqw=;
+ h=From:To:Subject:Date:From;
+ b=eEx+tiCNmw1oz/rmZkoHM2jk9Rs2GxUbCEI90CaiBYzvLUCiC37adco4s7OZst19K
+ pgHeNavRmpSehgqck8zsiaGtB8mTdM0Ea4IMK6fiasX8unsIyWQP10UYJqvwbaFAI1
+ evj+J9JOpVwjhwAOOCPZzediswEyECcsiu3mScHqArak+oZTV1BQElQKXtjTE05i01
+ AEYWLKWbG7hi4JK4tmqcWFi/5N9Av8BEKWutwtKIHNndJDuwvkSty9YCpLsISLdLuH
+ Bhlc5mTUjgKXRpUT1th9xXwn6hAw1oCxLRA5DLIRCHDF9lKCW8SD2MsmmaOICHDkqh
+ BLTEiuqo75BuQ==
+X-KAS-Sym: v3:f51bdf72230551df:km5m+fVBbatA6QBb9bdjT+dRD2FJ5OLuKEMmw2ECKOnEn
+ bzOW/vpFAZxEeICVhW5Hwv9rd4yB+1CtREjno3HBEm1WU7vhm5xc+LvqR8R+18U3uaeL4PcI9oA
+ dyDiXer83FiF7nEyb/Jlkj/sAxinYvKkOVoBWB/hivrMHhHIBN2Tkdl0Q+10LmFngkXQBIHnkS/
+ 39jkhoZNx2/+B6TCxDWfpV+/S8hy+Xp8kyj/9xdPgCGdb1QmlIRZqW1f5iqOzHs6rYQMq3i+bEm
+ m9VpQtIYem7LVi7iEyBItyAvIbci5ZHePXPW7WRmnMHypNKUEiA7bBkiRg7XwYZDfp/Hyd6g==:
+ AxufDiwe4VhYvwI0bPiD/QLPuc1jiUMG2nIW1fdSBvGB6zxocQCl40O8PIA4eiCsM5DG2oXAR0x
+ z3juWCyroSSbyY/dv9t/7LFDH1jiCifUHXNTm/vIRbgVYK1llHRBUU4jUbfoRG215K/tADOdu5u
+ 92EMdbMpRpCw9Xyqzxw+1rG+lWsSTgVOlTBWWYrKUBj9ydUnkfjUdMTCkkF/lI7S7JpOO7UC7rX
+ nfK/ISHnPEvFXb1cs/8dkzojLgi9vlvTRgsXgfEj4anah/I7clIuEeQ3oNVNFjasEiU80Wyx0uR
+ Az3L3qamU9xMNU9SmWOymw6zOrWug7VT60DzjVOUXx7vIuSb+2JnYfNyocRjPIice0dBazkPdt7
+ EKvmLbwNABVbffIgxuX13EZit3jpu5kfyjI/dfLVzW1JxbA4x0cBqd3f7SxqKoBerv55Km8Y1hZ
+ BYI0vehi4gkJiSfkSybYwH3CjOT7G1toP2lgUG4kD3QHgHeW5RPM43PknNmyeLVS9rvwmYynaP7
+ Hk6/2xQmZHUpKqx/Viuga7NK2g1KWJSec320pyPulZoSbH0/EsItPJXM2QxFd11vcuGUoiHgDoR
+ sYpNOli7BVtr6IXZIh0RP/OPEC/U5hBCerk6YJI86sg+wg8=
+Received: from fli4l.lan.fli4l (p5b3a0e37.dip0.t-ipconnect.de [91.58.14.55])
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id 310C0A4C2FC5
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 12:07:29 +0100 (CET)
+Received: from bruckner.lan.fli4l ([192.168.1.1]:57692)
+ by fli4l.lan.fli4l with esmtp (Exim 4.100.4)
+ (envelope-from <bernd@kuhls.net>) id 1xjE0G-000000003ZH-2IwG
+ for buildroot@buildroot.org; Thu, 31 Dec 2026 12:07:28 +0100
+From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Cc: Arnout Vandecappelle <arnout@rnout.be>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Date: Thu, 31 Dec 2026 11:48:14 +0100
-Message-ID: <20261231104814.2749024-1-angelo.compagnucci@gmail.com>
+Date: Thu, 31 Dec 2026 12:07:28 +0100
+Message-ID: <20261231110728.3741057-1-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] docs/website/news.html: fix the new LTS entries
+X-Spamd-Bar: -
+Subject: [Buildroot] [PATCH 1/1] package/rsync: security bump to version
+ 3.5.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,75 +133,117 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The entries added by these two commits have the wrong markup:
+https://download.samba.org/pub/rsync/NEWS#3.5.3
 
-  591ef2f096 ("Update news.html and download.html for 2026.08.3")
-  23867c4113 ("Update news.html and download.html for 2025.02.21")
+Fixes CVE-2026-155834 & CVE-2026-155835.
 
-They use the markup of the old website: glyphicon icons, which no
-longer exist, and a panel without the card classes. On the page
-they show with no box and an empty badge.
+Removed patch which is included in this release:
+https://github.com/RsyncProject/rsync/commit/fe924da54a25303700accd55fefa5b4278cc97eb
 
-One of them also has the "timeline" class, which is the class of the
-list and not of its items.
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
-The same markup came back after the previous fix, f65a01ec80
-("docs/website/news.html: fix the markup of the LTS entries").
-Arnout, do you use a script or a template for these entries?
-If so, could you update it?
+Gitlab pipelines passed:
+https://gitlab.com/bkuhls/buildroot/-/commit/f339f632034bc9ec9a773b6e6682dc0cf1ba98c7
 
-The live website also needs to be regenerated: it does not have
-the previous fix yet.
+ ...-pkg-config-to-retrieve-openssl-depe.patch | 48 -------------------
+ package/rsync/rsync.hash                      |  4 +-
+ package/rsync/rsync.mk                        |  4 +-
+ 3 files changed, 3 insertions(+), 53 deletions(-)
+ delete mode 100644 package/rsync/0001-configure.ac-use-pkg-config-to-retrieve-openssl-depe.patch
 
- docs/website/news.html | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/docs/website/news.html b/docs/website/news.html
-index afce154d4f..5b02822efb 100644
---- a/docs/website/news.html
-+++ b/docs/website/news.html
-@@ -10,11 +10,11 @@
- <ul class="timeline">
+diff --git a/package/rsync/0001-configure.ac-use-pkg-config-to-retrieve-openssl-depe.patch b/package/rsync/0001-configure.ac-use-pkg-config-to-retrieve-openssl-depe.patch
+deleted file mode 100644
+index 61fe4b0269..0000000000
+--- a/package/rsync/0001-configure.ac-use-pkg-config-to-retrieve-openssl-depe.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-From 93865bad4c00e7d3c867965663fdb9a1a0448db8 Mon Sep 17 00:00:00 2001
+-From: Fabrice Fontaine <fontaine.fabrice@gmail.com>
+-Date: Sun, 1 Jan 2023 16:53:23 +0100
+-Subject: [PATCH] configure.ac: use pkg-config to retrieve openssl dependencies
+-
+-Use pkg-config to retrieve openssl dependencies such as -latomic and
+-avoids the following build failure when building statically on
+-architectures such as sparc:
+-
+-/home/autobuild/autobuild/instance-1/output-1/host/lib/gcc/sparc-buildroot-linux-uclibc/10.4.0/../../../../sparc-buildroot-linux-uclibc/bin/ld: /home/autobuild/autobuild/instance-1/output-1/host/sparc-buildroot-linux-uclibc/sysroot/usr/lib/libcrypto.a(threads_pthread.o): in function `CRYPTO_atomic_add':
+-threads_pthread.c:(.text+0x208): undefined reference to `__atomic_is_lock_free'
+-
+-Fixes:
+- - http://autobuild.buildroot.org/results/49abbaa1eab94b248bff434b40728065d687e278
+-
+-Signed-off-by: Fabrice Fontaine <fontaine.fabrice@gmail.com>
+-Upstream: https://github.com/WayneD/rsync/pull/426
+----
+- configure.ac | 12 ++++++++----
+- 1 file changed, 8 insertions(+), 4 deletions(-)
+-
+-diff --git a/configure.ac b/configure.ac
+-index ccad7f13..b9591866 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -432,11 +432,15 @@ AH_TEMPLATE([USE_OPENSSL],
+- if test x"$enable_openssl" != x"no"; then
+-     if test x"$ac_cv_header_openssl_md4_h" = x"yes" && test x"$ac_cv_header_openssl_md5_h" = x"yes"; then
+-       AC_MSG_RESULT(yes)
+--      AC_SEARCH_LIBS(EVP_MD_CTX_copy, crypto,
+-+      PKG_CHECK_MODULES(LIBCRYPTO, libcrypto,
+-           [AC_DEFINE(USE_OPENSSL)
+--	   enable_openssl=yes],
+--          [err_msg="$err_msg$nl- Failed to find EVP_MD_CTX_copy function in openssl crypto lib.";
+--	   no_lib="$no_lib openssl"])
+-+           enable_openssl=yes
+-+           LIBS="$LIBS $LIBCRYPTO_LIBS"],
+-+          [AC_SEARCH_LIBS(EVP_MD_CTX_copy, crypto,
+-+              [AC_DEFINE(USE_OPENSSL)
+-+	       enable_openssl=yes],
+-+              [err_msg="$err_msg$nl- Failed to find EVP_MD_CTX_copy function in openssl crypto lib.";
+-+	       no_lib="$no_lib openssl"])])
+-     else
+-         AC_MSG_RESULT(no)
+- 	err_msg="$err_msg$nl- Failed to find openssl/md4.h and openssl/md5.h for openssl crypto lib support."
+--- 
+-2.35.1
+-
+diff --git a/package/rsync/rsync.hash b/package/rsync/rsync.hash
+index 183ffe1af4..61ce20ef5a 100644
+--- a/package/rsync/rsync.hash
++++ b/package/rsync/rsync.hash
+@@ -1,4 +1,4 @@
+-# From https://github.com/RsyncProject/rsync/releases/tag/v3.5.2
+-sha256  a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8  rsync-3.5.2.tar.gz
++# From https://github.com/RsyncProject/rsync/releases/tag/v3.5.3
++sha256  5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446  rsync-3.5.3.tar.gz
+ # Locally calculated
+ sha256  85c19ea50a224c2d0067a69c083584e5717b40b76610ec1218f91385775067dd  COPYING
+diff --git a/package/rsync/rsync.mk b/package/rsync/rsync.mk
+index b0932f3d6c..86a67a4203 100644
+--- a/package/rsync/rsync.mk
++++ b/package/rsync/rsync.mk
+@@ -4,14 +4,12 @@
+ #
+ ################################################################################
  
-   <li class="timeline-inverted">
--    <div class="timeline-badge"><i class="glyphicon glyphicon-thumbs-up"></i></div>
--    <div class="timeline-panel">
-+    <div class="timeline-badge"><i class="bi bi-hand-thumbs-up-fill text-primary"></i></div>
-+    <div class="timeline-panel card card-body">
-       <div class="timeline-heading">
- 	<h4 class="timeline-title">2026.08.3 released</h4>
--	<p><small class="text-muted"><i class="glyphicon glyphicon-time"></i>17 December 2026</small></p>
-+	<p><small class="text-muted"><i class="bi bi-clock text-primary me-1"></i>17 December 2026</small></p>
-       </div>
-       <div class="timeline-body">
- 	<p>The 2026.08.3 bugfix release is out, fixing a number of important /
-@@ -28,12 +28,12 @@
-     </div>
-   </li>
- 
--  <li class="timeline">
--    <div class="timeline-badge"><i class="glyphicon glyphicon-thumbs-up"></i></div>
--    <div class="timeline-panel">
-+  <li>
-+    <div class="timeline-badge"><i class="bi bi-hand-thumbs-up-fill text-primary"></i></div>
-+    <div class="timeline-panel card card-body">
-       <div class="timeline-heading">
- 	<h4 class="timeline-title">2025.02.21 released</h4>
--	<p><small class="text-muted"><i class="glyphicon glyphicon-time"></i>17 December 2026</small></p>
-+	<p><small class="text-muted"><i class="bi bi-clock text-primary me-1"></i>17 December 2026</small></p>
-       </div>
-       <div class="timeline-body">
- 	<p>The 2025.02.21 bugfix release is out, fixing a number of important /
+-RSYNC_VERSION = 3.5.2
++RSYNC_VERSION = 3.5.3
+ RSYNC_SITE = https://rsync.samba.org/ftp/rsync/src
+ RSYNC_LICENSE = GPL-3.0+ with exceptions
+ RSYNC_LICENSE_FILES = COPYING
+ RSYNC_CPE_ID_VENDOR = samba
+ RSYNC_SELINUX_MODULES = rsync
+-# We're patching configure.ac
+-RSYNC_AUTORECONF = YES
+ RSYNC_DEPENDENCIES = host-pkgconf zlib popt
+ # We know that our C library is modern enough for C99 vsnprintf(). Since
+ # configure can't detect this, we tell configure that vsnprintf() is safe.
 -- 
 2.53.0
 
