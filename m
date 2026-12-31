@@ -1,125 +1,95 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6888606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 11:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 017E0606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 11:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=g6WmUNKI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=KKWtXV+1
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=f1x/h4I6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 80425605E4;
-	Thu, 31 Dec 2026 11:36:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CB9E080B83;
+	Thu, 31 Dec 2026 11:38:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id I2f271axTLUk; Thu, 31 Dec 2026 11:36:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 25889606EC
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798716980;
-	b=TnnMYz9KiEc9kkxUgIjKtLBXRkqXyE0Piv9nt++yQRJogftyJcLlI0+mMbxwnafbyefz
-	 J8FAcG8erezByX4jIKjGSnEoPBlhAmKur9MJMp7IwutXQzUbf0/yiSEQTY37aXSXxtt9x
-	 miUwafsTMT+y9hmdQY7XM2l1VFNcPzOhFZnvxytAFdEnQrMWKVwebNhItm1qIXCyGt4mv
-	 CWnYQWSXbcA/6ZruETusDukEnqVET/h/mze+pZnaIR9r6PAe/NGJUf0mJp0kCBCZ0toCF
-	 Byxq217bI1zZoHmACjTNdPoDJLsSGFytJ3mM292KD3hFdhS+Yhq0G5nPflO9Lu+dFJw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Gnmu5iiqwrDo; Thu, 31 Dec 2026 11:38:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org B5C0880B3D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798717084;
+	b=rUp1+/8qfk1BrG2sxfJigsEGEfTVGRU4kS4IICABEnsn1u56jRQKzMsF6Kw0HkQV98nQ
+	 vJ+CFKuHKfmnHHNACXsPZiRmx3D+MW7BqhPzgshxfVXXQ0wAg561ui96IKUE4hwjcLiSR
+	 0jtbb2JEXjYXHj2h6lwoaXS3yg8237zCow00cJYBMgpwMJtID4HxJDJS3TjHgMR9Xxzgg
+	 PSjk8pd9QMxUMqnYqLdVKN+njUHixpEOD6kReTpPAd9OZLnWhytk5d56FYF1vOc1F0sEd
+	 V4AOGvPqzmwWhsqX889fK75rmDfuh3tv6q03tD3k9BV7Gq5As7FT1KGMdk+MbjKx9/g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798716980;
+	c=relaxed/relaxed; t=1798717084;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=W/Mw1i5GskMuMAYprF+47F+jYpvfjINCeITmTZs5Kqo=;
-	b=kjJ3hDns0HwTOGqYKiNy9UaY7QdgoJWD7ktg4iayUhOy59swG3g+CPD6t1CmeIh+pnX5
-	 7COPxM4LZxOh4F7EKCn11hyoX5MwQIoPJMbrg/KmFQL2fDN8tEdMN/ny1AgHPpsseVESX
-	 nKMHaUrP6kjxPPU++Mh4Kw52ABcG//S3/K2hSC9WUQvl5dqEFyvMYh4oWm4NXpCOHUjdv
-	 kmeV0uzjzohZ76pry9c2qox97l/JDo4FjCDJtvzuP6GiPkcXLbeU8OMs+Pb5g/1tFLjm4
-	 eKdPcm0xSvoE7+QVfMU112DI4nZdPmzpCx3pdnDkcLHz4jWggZr7F5S7AlxRn5KUh1Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kuhls.net;
-	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=KKWtXV+1;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:MIME-Version:Date:To:Cc:In-Reply-To:References:User-Agent:
+	 Message-ID:X-Sender:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
+	 Errors-To:Sender;
+	bh=kdwG3DoBY2bstSXmt3jtsnSi+PWmJSDG0k3SFwNvW7g=;
+	b=N8XBmaq4kTLhCk/U0HQh505F1ZoTDenG5TxRnrsATlGB/+YncLggYZupXicKXT5dQtBL
+	 WISQgwjr4WSZSVEjuF1oFlfqBw2IEEkVNYUe8Ka0sUxF3zgiS80fi0HRqwUdoyNE518WN
+	 Sf9MS90eCCUKr3/wYGZhTCYcBMOZjFia72eowmEsFOfPhk9p70UMRxLyp5cIUwZoL8Nxu
+	 mQmlWIKnCBU5kPXKbySRtoP0owVTXMnXzzxeKDIFmKnRc9eAw7d5NO64rVctuhf9w/LDg
+	 pqboyYvwoJSj4KFFWeJu4EF49Jh8YAHyn+7PPg+OfSG9qFf0EHWMSDl9lAMeBSZnldQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798716980;
-	bh=W/Mw1i5GskMuMAYprF+47F+jYpvfjINCeITmTZs5Kqo=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=g6WmUNKIb4g9gTkihEwjfdown7Wq+LNrY4cR/ZiVZRH5DhNEouLfEeUtay9PJcKr0
-	 EPkR9PktuFqhI70DEzpFIt2LF6LuwyrMI0YkMV+c7Ip24JYRoByHIRULyzsrjp8kuJ
-	 nuAe86Oz0QPuRvwtlLTh53GbN5ji4ADKPHdRFfydJNq610PnimbPvZLmTQt79dY92T
-	 Hzh5bHvjKgnwTnEQwVg7Rb/p2IUPG0Q68oUpjO9PICb6pS4o/4wqpOMCosmDZsh/MB
-	 6wg6oVbcCZmfi+SAkpfb5ixChIoLZ2h5fcOhHk+AKhmvoHLgxK60VvbsgB74K+4ulo
-	 1EhIGVmheu0HA==
+	s=default; t=1798717084;
+	bh=kdwG3DoBY2bstSXmt3jtsnSi+PWmJSDG0k3SFwNvW7g=;
+	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From:Reply-To:From;
+	b=f1x/h4I67IGwP/fY6I3KP3q7cUNNXuo8ksV2FLSSIbe0z0rcX1uhOw/IMNdqmmBq7
+	 eDxtklxdV9hh0ok6E8DtjRDMvHj1p0OsRl643iELw8kP3CPUA7hR/GaOrddqspOWnu
+	 JNA4UlgCSzOj3bEQonR49PUpuZUCXsfJp+xx7CHvWjNcCOQset8d0IIgfKPOKI7pA1
+	 L+8c3qOAJ7GVJLWMxugF54GEGbq97ujpIyjEc3UeNh9rQ5piHhqBh9cD9NQxVVIrW0
+	 iciDE87Qb0mXn+JEN7PeP9/Yfie/wPFdLLctFbycAK0Huh2sKoBGcfJagdt/fXgEp+
+	 LIgevV6K5xACQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 25889606EC;
-	Thu, 31 Dec 2026 11:36:20 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 6267B43
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:36:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B5C0880B3D;
+	Thu, 31 Dec 2026 11:38:04 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8B8D9E2E
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:38:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 523F5605E4
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:36:18 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 70518400DC
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:38:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Vx13YsiUs5O2 for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 11:36:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 133716071B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
- helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
- header.s=kas202611250045 header.b=KKWtXV+1
-Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 133716071B
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
- s=kas202611250045; t=1798716974;
- bh=yOR3w1S84Rp/M1IJYhyWuQVgnGTCxkfJrTHKDzBblOw=;
- h=From:To:Subject:Date:From;
- b=KKWtXV+13+QDtqWF6AXao41nkNTyInVsAodIrULCoHYQgjvDQQV9wlJiAffxbVOnE
- SJ2OXn6Q7K/eZ1t11hGFKy5vqDZoU3LxrywSxFzxuxf7x+UNeY+ar/plc3kSmJJVnP
- yp28KPgohNsWFmqtQaOxJ3eMhNyoS6x7ENhjwoVzR21N6PlRM9ClKZO4uy6hov0qJd
- E3agNKdp9V1Xee14zAx4Fa5QDL8FR3YXAgvHb/R7V9Jh5WuUpMe3++NAXE3bY34Y+j
- 0ct32/PQBEWgtAEPhMrFkL5F2aWQVjMCLIKfaNnfe5mLUj9MigApVXcKFDP4f5G9pf
- C+KJfHs4RG2KA==
-X-KAS-Sym: v3:f51bdf72230551df:km5m+fVBbatA6QBb9bdjT+dRD2FJ5OLuKEMmw2ECKOnEn
- bzOW/vpFAZxEeICVhW5Hwv9rd4yB+1CtREjno3HBEm1WU7vhm5xc+LvqR8R+18U3uaeL4PcI9oA
- dyDiXer83FiF7nEyb/Jlkj/sAxinYvKkOVoBWB/hivrMHhHIBN2Tkdl0Q+10LmFngkXQBIHnkS/
- 39jkhoZNx2/+B6TCxDWfpV+/S8hy+Xp8kyj/9xdPgCGdb1QmlIRZqW1f5iqOzHs6rYQMq3i+bEm
- m9VpQtIYem7LVi7iEyBItyAvIbci5ZHePXPW7WRmnMHypNKUEiA7bBkiRg7XwYZDfp/Hyd6g==:
- zEv3c9KUruP80pF2dm7JDJxWgi7K15xsujTYaD8+Od3WvPPoM61WBBf2iHBI8HRDdJCOtFUbbzx
- FV1qdgvmY/ld2hVIswMMWxZbkeNz4D2pQkUnsKUTop4uoPRfnR6bEJMJyfyNcHRzWWX2gcLXdEl
- dhsjyn6zAojHFso4c295VIMe+1Q+KcHOOseOUgy6JtchKzN5xKdrgog8qo0+0XNNbdK/wHz4PuN
- 90VYLjpcZtkeXXuK/tRtlk0AU+q3q6oKwJpM7YTc8BF/fXr5t1nx+V2K0o5JoeUFEHpRgZJlkQR
- d/7awdXUy1yRlWd0E1JWvAs+IVG9R4jY34Lw4WDZrfEp5gMfyWNgVcUk4L243rxBbnduDYPaxwX
- SQtpPVZAh70VBZ/XyZ0Yarc/agfBnk6RX2ksEtuZXxQn8UM4qweY1R9f9w+9rkatJ+FmnenHLD7
- nyS2ce9A29wrGAvV9OIAALrEHtzeDaICpOgv7mIEPgHRrN3iVf5ZEZHiIdiHYBpUvak7XQWrvV6
- y/EkDi1xd/qRIEzRx/d1nS5pspIooBHn8u3nHpTon/o5wZDHs0tQHXnOaHa10QU64wF57Y=
-Received: from fli4l.lan.fli4l (p5b3a0e37.dip0.t-ipconnect.de [91.58.14.55])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id 979FCA4C1756
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 12:36:14 +0100 (CET)
-Received: from bruckner.lan.fli4l ([192.168.1.1]:41752)
- by fli4l.lan.fli4l with esmtp (Exim 4.100.4)
- (envelope-from <bernd@kuhls.net>) id 1xjES6-000000001Fe-0AY6
- for buildroot@buildroot.org; Thu, 31 Dec 2026 12:36:14 +0100
-From: Bernd Kuhls <bernd@kuhls.net>
-To: buildroot@buildroot.org
-Date: Thu, 31 Dec 2026 12:36:14 +0100
-Message-ID: <20261231113614.386794-1-bernd@kuhls.net>
-X-Mailer: git-send-email 2.53.0
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1XpVG4AWBUSd for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 11:38:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 5AE9E40074
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::10;
+ helo=smtp1-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
+Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [IPv6:2a01:e0c:1:1599::10])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 5AE9E40074
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 11:37:58 +0000 (UTC)
+Received: from webmail.free.fr (unknown [172.20.246.3])
+ (Authenticated sender: ju.o@free.fr)
+ by smtp1-g21.free.fr (Postfix) with ESMTPA id D3DA1B00565;
+ Thu, 31 Dec 2026 12:37:55 +0100 (CET)
+Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
+ (HTTP/1.0 POST); Thu, 31 Dec 2026 12:37:55 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: +
-Subject: [Buildroot] [PATCH 1/1] package/kodi: wayland support needs
- wayland-protocols
+Date: Thu, 31 Dec 2026 12:37:55 +0100
+To: Bernd Kuhls <bernd@kuhls.net>
+Cc: buildroot@buildroot.org
+In-Reply-To: <20261231110728.3741057-1-bernd@kuhls.net>
+References: <20261231110728.3741057-1-bernd@kuhls.net>
+User-Agent: Webmail Free/1.6.22
+Message-ID: <790bd4644c3837dabdcc8810912269a2@free.fr>
+X-Sender: ju.o@free.fr
+Subject: Re: [Buildroot] [PATCH 1/1] package/rsync: security bump to version
+ 3.5.3
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -129,70 +99,29 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
+From: Julien Olivain via buildroot <buildroot@buildroot.org>
+Reply-To: Julien Olivain <ju.o@free.fr>
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
--- Checking for module 'wayland-protocols'
---   Package 'wayland-protocols' not found
-CMake Error at /home/thomas/autobuild/instance-0/output-1/host/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
-  Could NOT find WaylandProtocols: (Required is at least version "1.7")
+On 31/12/2026 12:07, Bernd Kuhls wrote:
+> https://download.samba.org/pub/rsync/NEWS#3.5.3
+> 
+> Fixes CVE-2026-155834 & CVE-2026-155835.
+> 
+> Removed patch which is included in this release:
+> https://github.com/RsyncProject/rsync/commit/fe924da54a25303700accd55fefa5b4278cc97eb
+> 
+> Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 
-The bug occurs when mesa3d, which selects wayland-protocols, is not the
-libgles provider:
-
-$ grep PROVIDES_LIBGL .config
-BR2_PACKAGE_PROVIDES_LIBGLES="rockchip-mali"
-
-wayland-protocols is needed since 2018:
-https://github.com/xbmc/xbmc/commit/839b55092bd9dd955db9e3bbd3e647b3452f5dd8
-
-so a backport to LTS branches should be considered.
-
-Fixes:
-https://autobuild.buildroot.net/results/88e/88e6a554837fc54623ca1eec531c518233d6b233/
-
-Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
----
- package/kodi/Config.in | 1 +
- package/kodi/kodi.mk   | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/package/kodi/Config.in b/package/kodi/Config.in
-index 3676b4a0d0..57aa36fa32 100644
---- a/package/kodi/Config.in
-+++ b/package/kodi/Config.in
-@@ -112,6 +112,7 @@ menuconfig BR2_PACKAGE_KODI
- 	select BR2_PACKAGE_LIBINPUT if BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_GBM
- 	select BR2_PACKAGE_LIBXKBCOMMON if BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_GBM
- 	select BR2_PACKAGE_LIBXKBCOMMON if BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_WAYLAND
-+	select BR2_PACKAGE_WAYLAND_PROTOCOLS if BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_WAYLAND
- 	select BR2_PACKAGE_WAYLANDPP if BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_WAYLAND
- 	select BR2_PACKAGE_XLIB_LIBXRANDR if BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_X11
- 	help
-diff --git a/package/kodi/kodi.mk b/package/kodi/kodi.mk
-index a0175c942a..af7ee10b6b 100644
---- a/package/kodi/kodi.mk
-+++ b/package/kodi/kodi.mk
-@@ -110,7 +110,7 @@ ifeq ($(BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_WAYLAND),y)
- KODI_CONF_OPTS += \
- 	-DWAYLANDPP_PROTOCOLS_DIR=$(STAGING_DIR)/usr/share/waylandpp/protocols
- KODI_CORE_PLATFORM_NAME += wayland
--KODI_DEPENDENCIES += libxkbcommon waylandpp
-+KODI_DEPENDENCIES += libxkbcommon wayland-protocols waylandpp
- endif
- 
- ifeq ($(BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_X11),y)
--- 
-2.53.0
-
+Applied to master, thanks.
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
