@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E786606A684
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 13:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0484A606A686
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 13:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=HnUbvabJ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cglR9jde
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 367B860765;
-	Thu, 31 Dec 2026 13:01:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CE15D60726;
+	Thu, 31 Dec 2026 13:03:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BbiJd2-xBRlS; Thu, 31 Dec 2026 13:01:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 51C9960802
+ id sboCyfWFlC09; Thu, 31 Dec 2026 13:03:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E4C9E60744
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798722096;
-	b=WAGT9E0aIhau2Xr0yE3E9xE4/tipU6Ua0pdGrO2TeDgiRR+jvBWeENU22n28e+C2JS/T
-	 juIsgUt9tODnICkBw5nDEVrKUf25ZbYRYizD+HnyHGwU/f0QVjaEFnP+54QVlZyuodVg4
-	 kYCaZLjl36ASz7/oJRWpsXqE2airZo0wnd/cHEp7T2v6sxEaYDMRcUKIRu7RdW+6jRbsQ
-	 11MpKjxEB9FZgVl5ZGO9vYt93NDLxSjisE96Nfik35gy2y/EjjLgDf1In/s0wmZi0wq/N
-	 lNvvDgllXzSpJMT5Vdeatbcj9XZVC2sSpgyGSTafrcDukKqLCI722McDYX80Q53L2Dg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798722239;
+	b=f38NeM9MQgBhRB71q3kyrJfVqRxHk5bpoL+8JTgC3Mzkf9lHi/8oimNEG3tr8xfbH2lZ
+	 NDDa4l4IF/ivtRx5go5CK+VOhsr2aD2tH0dZVKpNsCMy4+FHlcyjE3uztM2b8idiP8V6Y
+	 /aULP5Hdwp3yHXVmO/EBOoHslUt/AKeFX0x3rSdkR4yYwwBbX5tVej6yh/Gw2wkgSpmV7
+	 vncD6v/FkJreybAXdzBvD+HsrY8xmDG3YFJHiuz/ZfcqrbPi61iKgB5+8LVzZOticuOEP
+	 gaQgeq8BFCALcUajSYd6qNhvUB5kAOCi0naJlnzugIVhpHHRvPELRaq7PenpBnBurdA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798722096;
+	c=relaxed/relaxed; t=1798722239;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,65 +31,64 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
 	 Errors-To:Sender;
-	bh=F/xY2aRIxeB+CIgHlbQwOdlNLy9qLJMwxRwahTktnbc=;
-	b=lkC0GEAGetz6Vk76qBwmX4fqTCP5/evqbXsSeMMPDoCBS0EUdqOD0XyYpB9OFiATT/Ef
-	 t5M47DQ8RCKjUY47IN7d07fed1RQ1DFf+aWekAazXeXGVYIADZIFcCkkMPv8Trzzw/oAu
-	 Br7A5+XDgEbKWBh2p4HbvETZNjd+mbZKxMuL75s4YAF8lbVB3ZowsM0Vn797m4I2cOo4n
-	 ySlCaYw8H5e/0t/XIZAgf4IONZd0w0Ouul6rmpYU04uPB+LcEFLKk4+smMkzhXfarO+pQ
-	 4tOU33bWG8xMrewEhYvJasfnr+XGVW1nqzxgwVXgrV/k0nt70s5+I+Q94JtqpO83egw==
+	bh=zTNJh1NuaLpAFUYW5091kdH1EEXsght0JRQaC/1zpmE=;
+	b=QKGFprcIK3n1DC0ZcdugYB6KOjfanitMNqdJ4miob3/mCyHzPh9aFPGK+sYXRk5BTDJc
+	 9rwhyw+vairhQN+xdpqpbVXDKnor3UyNByKzGPQ6lobS2BOnbp5m4Xn5pCQrI1wwLL4WU
+	 QphyLHSxN3zGRVtwEXfuAkK5X0tGjpR+NfXy9ANpW3Mp9kYQk1akGFejzZvmm1fyjV+co
+	 CJCuyk+nP7WnOPBH+ukamGzV+7o3ZKkE2/9oLM89idkuycfHDVPHT2uGujAjRQqx/ex+R
+	 48uSV8SLGYsLyDjKNzmfmZ5IH5uGI+STh6ywoYDGrhAlzNlrfnEU4mI+y0Te6yWkHkA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798722096;
-	bh=F/xY2aRIxeB+CIgHlbQwOdlNLy9qLJMwxRwahTktnbc=;
+	s=default; t=1798722239;
+	bh=zTNJh1NuaLpAFUYW5091kdH1EEXsght0JRQaC/1zpmE=;
 	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=HnUbvabJpw8ZmHs5tlvh9yFYiH4rUXo9f1XQKIeQDtNxyz3puRISH0gnPqLbDW1lc
-	 eVWV1JV0VPPuJ7GgT/gnO4o6zX9uOLLJevlfPS1725XQorDojRVvoDWw1zNzYGbxah
-	 qoyWc0tkuPDrgoBHn7SD24+H6+zyALa1GAS0o3//ZaEuzlmk/butTsTXolxT6aSXgO
-	 GOZW4rmRmt56TqifzCcNa1CbpYekgf4CT3qDa3v5Cz3BupnfiShDKx02G9yF4MsJJm
-	 s7XCmm7H8ZLvQ36kyOHNn9zEOGK0b1TWyNQ818r1nVSfcQcntSu8u/uzFiciTaxQAJ
-	 vXhRWEJ94V9eQ==
+	b=cglR9jdegmVRLEFqnbAPITiBpO0gneomYmUJsHzLz7PoshZqQBW8Bwd1IZwcQot04
+	 1qM7Lj8YPf/IkyFDyo3PmUptirWMZ0SdW8RdOoGIuMcxLcQ58CfweLSnxxZJsWJ5gf
+	 y5+QFXJMJBDhCPwL4Un7JOxCGXzarUZE6iiU4hU09qDt6T3a6dKZReQTbxX2ab+eBK
+	 gTLnOGZLdEMahKUVjnvyMGXaGaLNCAa1r519ZldSY5JrPcPSge7aGkdTg8vvHYKakX
+	 yUOmDHIWG6ZYn6FRNDw2j5yfaRXzr/HrojgMPJBV76j5f5cBflprCa3Jz0zOzyOcvi
+	 4fBd7IUw6ifQA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 51C9960802;
-	Thu, 31 Dec 2026 13:01:36 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 45C9B43
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:01:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E4C9E60744;
+	Thu, 31 Dec 2026 13:03:58 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 84E7643
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:03:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 3767E4005E
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:01:34 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 7733E405DF
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:03:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ECL7D8tOYdkj for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 13:01:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 9ADCD40048
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hwXGFLjyb79V for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 13:03:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 82816405D9
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 9ADCD40048
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:01:28 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 82816405D9
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:03:55 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id BA86A1A0206
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:01:26 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 3F9A0C653E5
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:03:53 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 8893360343
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:01:26 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 1019560343
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:03:54 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 4621011550051; Thu, 31 Dec 2026 14:01:24 +0100 (CET)
+ with ESMTPSA id 2E74111550051; Thu, 31 Dec 2026 14:03:52 +0100 (CET)
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Thu, 31 Dec 2026 14:01:18 +0100
-Message-ID: <20261231130121.49176-1-thomas.petazzoni@bootlin.com>
+Date: Thu, 31 Dec 2026 14:03:47 +0100
+Message-ID: <20261231130348.50881-1-thomas.petazzoni@bootlin.com>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH 1/2] package/mender-connect: propagate
- dependencies of mender
+Subject: [Buildroot] [PATCH] package/libmad: fix build without C++ toolchain
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -104,74 +103,78 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When mender was updated to version 5.2.0, which is now written in C++
-instead of Go, the new dependencies of package/mender were not
-propagated to package/mender-connect, even though mender-connect
-selects mender.
+libmad 0.16.5 builds with CMake, and its CMakeLists.txt calls project()
+without specifying the languages to enable. CMake therefore enables
+both C and C++, which fails when no C++ toolchain is available and
+Buildroot sets CXX=/bin/false:
 
-This commit properly propagates those dependencies, which also to fix
-the following autobuilder failure:
+  The C++ compiler "/bin/false" is not able to compile a simple test
+  program.
 
-Makefile:588: *** boost is in the dependency chain of mender that has added it to its _DEPENDENCIES variable without selecting it or depending on it from Config.in.  Stop.
+libmad is a C-only library, so add a patch that restricts the CMake
+project to the C language.
 
-Fixes: https://autobuild.buildroot.org/results/11ec9d85bb2458328367b836bd9e20e464ab3543/
-Fixes: 34c6f77f89aee44e4e324646c3700c79442e2f8c ("package/mender: bump to version 5.2.0")
+Fixes: https://autobuild.buildroot.org/results/b37b0791d175a334c714fc4544f3fc97ad3f1788/
+Fixes: 3654c06975b5 ("package/libmad: bump to version 0.16.5")
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 ---
- package/mender-connect/Config.in | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+Note: the upstream status is pending because I registered on
+Codeberg... but I'm still waiting on receiving the verification
+e-mail. Maybe someone who has a Codeberg account already active can
+open the PR for me?
 
-diff --git a/package/mender-connect/Config.in b/package/mender-connect/Config.in
-index d478e468c2..fd3735f24c 100644
---- a/package/mender-connect/Config.in
-+++ b/package/mender-connect/Config.in
-@@ -2,9 +2,14 @@ config BR2_PACKAGE_MENDER_CONNECT
- 	bool "mender-connect"
- 	depends on BR2_PACKAGE_HOST_GO_TARGET_ARCH_SUPPORTS
- 	depends on BR2_PACKAGE_HOST_GO_TARGET_CGO_LINKING_SUPPORTS
--	depends on BR2_TOOLCHAIN_HAS_THREADS # libglib2, mender
--	depends on BR2_USE_WCHAR # libglib2 -> gettext
--	depends on BR2_USE_MMU # dbus -> fork()
-+	depends on BR2_USE_WCHAR # libglib2, mender
-+	depends on BR2_USE_MMU # libglib2, dbus, mender
-+	depends on BR2_INSTALL_LIBSTDCPP # mender
-+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_7 # mender
-+	depends on BR2_TOOLCHAIN_HAS_THREADS_NPTL # mender
-+	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS # mender
-+	depends on !BR2_TOOLCHAIN_HAS_GCC_BUG_64735 # mender
-+	depends on BR2_PACKAGE_SYSTEMD # mender
- 	select BR2_PACKAGE_DBUS # runtime
- 	select BR2_PACKAGE_HOST_GO
- 	select BR2_PACKAGE_LIBGLIB2
-@@ -27,8 +32,19 @@ config BR2_PACKAGE_MENDER_CONNECT
- 
- 	  https://github.com/mendersoftware/mender-connect
- 
--comment "mender-connect needs a toolchain w/ threads, wchar"
-+comment "mender-connect needs systemd"
- 	depends on BR2_PACKAGE_HOST_GO_TARGET_ARCH_SUPPORTS
- 	depends on BR2_PACKAGE_HOST_GO_TARGET_CGO_LINKING_SUPPORTS
- 	depends on BR2_USE_MMU
--	depends on !BR2_TOOLCHAIN_HAS_THREADS || !BR2_USE_WCHAR
-+	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS
-+	depends on !BR2_PACKAGE_SYSTEMD
+ ...003-CMake-only-enable-the-C-language.patch | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 package/libmad/0003-CMake-only-enable-the-C-language.patch
+
+diff --git a/package/libmad/0003-CMake-only-enable-the-C-language.patch b/package/libmad/0003-CMake-only-enable-the-C-language.patch
+new file mode 100644
+index 0000000000..731d580fc4
+--- /dev/null
++++ b/package/libmad/0003-CMake-only-enable-the-C-language.patch
+@@ -0,0 +1,35 @@
++From f49be14801834f65ebe06c43a02c419c7439592c Mon Sep 17 00:00:00 2001
++From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++Date: Thu, 31 Dec 2026 13:29:25 +0100
++Subject: [PATCH] CMake: only enable the C language
 +
-+comment "mender-connect needs a toolchain w/ NPTL, wchar, C++, gcc >= 4.7, not affected by gcc bug 64735"
-+	depends on BR2_PACKAGE_HOST_GO_TARGET_ARCH_SUPPORTS
-+	depends on BR2_PACKAGE_HOST_GO_TARGET_CGO_LINKING_SUPPORTS
-+	depends on BR2_USE_MMU
-+	depends on BR2_TOOLCHAIN_SUPPORTS_ALWAYS_LOCKFREE_ATOMIC_INTS
-+	depends on !BR2_TOOLCHAIN_HAS_THREADS_NPTL || !BR2_USE_WCHAR || \
-+		!BR2_INSTALL_LIBSTDCPP || \
-+		!BR2_TOOLCHAIN_GCC_AT_LEAST_4_7 || \
-+		BR2_TOOLCHAIN_HAS_GCC_BUG_64735
++libmad is a C-only library, but project() enables both C and CXX when
++no LANGUAGES argument is given. This causes CMake configuration to fail
++in environments where no C++ compiler is available (for example when
++CXX is set to /bin/false):
++
++  The C++ compiler "/bin/false" is not able to compile a simple test
++  program.
++
++Explicitly restrict the project to the C language.
++
++Upstream: Pending
++Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++---
++ CMakeLists.txt | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 02df386..920faa0 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -1,5 +1,5 @@
++ cmake_minimum_required(VERSION 3.10)
++-project(mad VERSION 0.16.5)
+++project(mad VERSION 0.16.5 LANGUAGES C)
++ 
++ # The library SOVERSION. This is set to 0 for backward compatibility.
++ # The general policy is that minor versions of the library (e.g., 0.16.1,
++-- 
++2.98.0
++
 -- 
 2.98.0
 
