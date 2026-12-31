@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7E0606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 15:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837DE606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 15:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K6F7q4OX;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jIGqsto9
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=MRiMjJLL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=kvhD0Dxw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 090DE40643;
-	Thu, 31 Dec 2026 15:16:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 10ADF405AB;
+	Thu, 31 Dec 2026 15:16:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cJx1kOpRPHFC; Thu, 31 Dec 2026 15:16:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5E495405A4
+ id jnTvTpuCh7i5; Thu, 31 Dec 2026 15:16:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1AEF240612
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798730194;
-	b=fvHEFqBE0rmqGePGSXs2EvpnZRcLgSqeazq3fgtFweaMkSr2jOyEdZdxGNA9LATP9R2s
-	 t174Nc8Kcbv+wBHX+fJKwcf/er5FUIBFO9jB158RV47HzGncteWoSzZtCnvnN0NQJ08pm
-	 CjBBC9Bok7JchJyMKWTYCVJqvYK12xCsUzT4J+I56ukfJoyXA5foTKfHA/I3d4eYM7Adu
-	 2lWTmA0kzg6zK42kO+L7O2Vgan9W58dF7ONYyI+l+7ki/WKJ9XJgWRUxLIgvp8UFTaRdg
-	 JAGV2AoA0ffs235HMP4C3w0WABGHq3XvB0hbbtk8dnuH63Svkc81+BQ/6djPfHwMq9w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798730198;
+	b=SVByoaCpObMXUUXIfSmbRq7fbTXncWzR5uYUM8lQgcDhQ/M6inEskR3POiTMQKMoAXlr
+	 qaUQJt0YztkfTtMz7GxA7lxutIkqeebzldv3MoYqtBxKTOlh8AdtPHuz3FUJvLC2Yx1+f
+	 1GXxxHu74WGzSyZBJd8jgNIxx9DmcxI2FSP7YN51M5r65vLEu/9+3bWfavmvb7RWehcZL
+	 7lqB/nD96a04TX+kcmP76+YA3q9t9UNhFT6sRJn6WkeOzA4ZbBtCLQZJTRZkw2Z0BGK1F
+	 jOhU4+dLFN/3zqe5/mI0Oeje00jLOr6DPzUtkFLdbMaw8UBCTFWkCJoLLsoica3uzXQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798730194;
+	c=relaxed/relaxed; t=1798730198;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=Mb4qPzES+5/I6cTqeEp6kJOVxvRh10r0butpHlgyhKk=;
-	b=gJrTmPGO7FokSmif2o0gkazEHovtZh4y4yOnoWz0+ertR8z1jNSHz2UcHYyRMdJxuW8u
-	 Iuk7I5eMTUeMGgw+JhsN3ih6LkU+87S+c1X5zwQNNU8oo0KvE0w4qqbE+Oa2Sc7ij8XmD
-	 A28B6bziN+9YImTBzK2lWGVzLBpwF8Ui+ajSB3NSQ7NQ/Omre2JGcydxiO6vlV8RSKF43
-	 m8bAf+Ib5xZDhLzEOFWen+GoXJkVXRrYxCezpudvki9H4IMEjbhTvY/oyNvywKvBSZiFz
-	 0brWiqiS/g9fdJf7r8hakBDILjQjHbRas0tlvj7h8q7bJ8Ni0r9KraekuZVAFXZ8y8Q==
+	bh=9/mr8QWTFYJ8Q2zVH7Jl6PEIO5pwAMaWinNPVqZLOwA=;
+	b=gcpgrCz21P+Qpwwdqq0fh5NG1fCkc7iBXwuGNY3QaPvHEGYrvz4rX2b+1+om0A9xaldv
+	 9CMmuioh4+rc4lkU59uxPQUlHt2GSkBRmx9mnyFlkXTpRM5NHiZCiuyiah2kqrKLVGvI1
+	 tG3nPuOA9o7HHp9kA4j9l2BTZTqAUJVBp1fzG53nqH3KYmXYUPXuZQYyNQEwJinYGJTwC
+	 MpLRMlTI91Fi28Bm544B8D20RYWG/ip8DJRjkHFNrUsSCtXzObilymukcfwiQ4T0ZNmd0
+	 UCeltpxnue44pse3aq4l9TqEcl6xKr5iOMk6UXhNXDrplzo6WwD0J4eeDD8RewhITRA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798730194;
-	bh=Mb4qPzES+5/I6cTqeEp6kJOVxvRh10r0butpHlgyhKk=;
+	s=default; t=1798730198;
+	bh=9/mr8QWTFYJ8Q2zVH7Jl6PEIO5pwAMaWinNPVqZLOwA=;
 	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=K6F7q4OXVxxvKRdLCTq0XtnEKzgTbIk2l4xWV8+zRPxdS4lpbKPU8xyuuyWRCdSM4
-	 3vnrSH8yPhyDhemhX5EWJMHtiaDAr6TRcsZp7NWqIDLdexKYzuDZLZddk5lqTcAxpc
-	 JD43PLMSWgE4uAe60ne79uk7gPF2c/i3y3kI+fQVRZKvR2MaX2XwzG8udgLKDyxTwW
-	 mVmhB47FgV+mDA7nndRszCKfMoYE3WH3uKX+QxD99F8OPP92MBq0dWoi88PbJDb0OA
-	 r6FRBJtlwQV2RnsQ8imHNo6HeIC+X0lbYuDaUDvUoWeo/JyaFakSDFeldQtTBAvh1j
-	 4wxkMfkvZfAsQ==
+	b=MRiMjJLL1D/uxFB+BiDpnX656DQWUxvrYc4tiytnwOPK7iZDiOEgOVHdA8Tu0wCjz
+	 KvoNnRrG9oxvzYBiFpYQQ5aHDSFjZk3+WyHP42ka09J1fUBHrluuUppDYI1VnYHEfx
+	 jBgrjdcFV1Z9SNBd1XafidVD3+jkzSCCxlWlxhxJvpep7AUQcXL1E00cl0tsU9pMEy
+	 6EQbJy7b0BSMPcq1ce47MHrj8gOMb7bmjA8lchMaj5RFNVC8IedT6najN5jhq7Jhc1
+	 BlJ1b8AUpiCGe/daVSTyN6Wt8goeB4w08iSzFVhgzVu3K7wdy5JUtFZ/ebbqo7LGQR
+	 NCkNvRxjZcUyQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5E495405A4;
-	Thu, 31 Dec 2026 15:16:34 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 8933E2F5
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1AEF240612;
+	Thu, 31 Dec 2026 15:16:38 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A00BC2F5
  for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 77B9180BAD
+ by smtp1.osuosl.org (Postfix) with ESMTP id 91E4880BA6
  for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y1uH-a3Uc0-p for <buildroot@buildroot.org>;
+ id o4dEdU8yAns8 for <buildroot@buildroot.org>;
  Thu, 31 Dec 2026 15:16:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3F56F80BA9
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 4540780B9C
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=62.149.156.176
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.176;
- helo=smtpcmd15176.aruba.it;
- envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+ arc=none smtp.remote-ip=62.149.158.217
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.217;
+ helo=smtpcmd01-g.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
- header.a=rsa-sha256 header.s=a1 header.b=jIGqsto9
-Received: from smtpcmd15176.aruba.it (smtpcmd15176.aruba.it [62.149.156.176])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 3F56F80BA9
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:30 +0000 (UTC)
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=kvhD0Dxw
+Received: from smtpcmd01-g.aruba.it (smtpcmd01-g.aruba.it [62.149.158.217])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 4540780B9C
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:28 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id jHtEx8EjR75O9jHtExbnD9; Thu, 31 Dec 2026 16:16:28 +0100
+ id jHtCxzhw8LOpzjHtDxPa8K; Thu, 31 Dec 2026 16:16:27 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798730188; bh=QrLdRvi4aIeKyKybcfnXk7Oigva88BXgS4Vv2X+DbJ8=;
+ t=1798730187; bh=PaH++jqdja5+bxzJlQH4aKlvjjI8W5zSvjLCl0B89p4=;
  h=From:To:Subject:Date:MIME-Version;
- b=jIGqsto9eDsfTTs6tn9kB94yU9xa3/ISsmpRpkITWegg9N4z1WQ5ppm8GQPTiAdi9
- m531CM08DEIr1V/uKJNjwmKQnyR1JZO6dImWtr6b4MYWOewuuH4p5MQnHTr3pGYipT
- W/svuRFc6DGoFZUm57QvMiKhEgsYlvT5lgP3AwCRDIbTbjMeqHDZgnVPzAMi5R2XXb
- LosqSEAYVHPbDAELGUXkfnpehFA2oC/5u99ET2EYA5Nbigkw+E0ae2qqXXa0/Xqcr6
- VSGv2r2SUM076Q7zlbqVPLmnzL0QFwpVkBt1qwP2/Dsj6r/a29GFkV5C2AzUzzBBkx
- D+h/TFrJUipbw==
+ b=kvhD0DxwVpz+JJQouZO2/+spfP+ldtUbFCqqRbGZTwNwcfeMUvH4WwRigu8bwv6yc
+ ZPJvlQN1ql4DJdrJ6BYkJJmVO5cySSGBR7rDmXc3bpjG0+idY7q6hb+CibtBQ4LtGG
+ LCzOP/YjPVJiGfmV4AX4yRVCedaE7BLofn+MrzOh9KiyxDPilNWBZtGKqzdCkRmeN1
+ dCKxWVGFb8Bgb1779301AGY20jfeTT5bEz9ZDrgx5MadwzAbwlMEmTEwZXaqz1K9W9
+ rWBwuEORsOqJSC0RMHIrPW1cdogSlRdkEPaMEd6OThZY7j51eA3/ZQE3awxZrcxsEx
+ jTeF+ZKmlmGLQ==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Alex Michel <alex.michel@wiedemann-group.com>
-Date: Thu, 31 Dec 2026 16:16:26 +0100
-Message-ID: <20261231151626.2497602-5-giulio.benetti@benettiengineering.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Thu, 31 Dec 2026 16:16:23 +0100
+Message-ID: <20261231151626.2497602-2-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261222083950.198742-15-giulio.benetti@benettiengineering.com>
-References: <20261222083950.198742-15-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261222083950.198742-10-giulio.benetti@benettiengineering.com>
+References: <20261222083950.198742-10-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfOi7ZtB0ATtuXo/FS3+sU7jzhHrvoxaWKHD6wVPD9LQEIMxmJiMPe8DQEZaBkvl4DjgfaVZKwtTVculCbFcVKLgKHIOAy7txqvizG2VB0PPwqu+2qO3Y
- 7TfuiDYI46BlabkCAD/vgN8mCBLCwQIIJ8/57/tvhjPm7XaBOMHI/CZgDBgoVqR5Ka9O5wd6aU6vGOw8lJPEvGg4T+YR+lhG+GfFc907XyFwDcj5d1K8nHcy
- 0KQEBIZgDZkhphfJZNwVmPtPh/RxDdIQXrAazmR4KAJaeJxt/j6hczf24dM8ISzzca4zvrCtczVsmGVIMngdvQ==
-Subject: [Buildroot] [PATCH v2] package/libzenoh-pico: fix debug build
+X-CMAE-Envelope: MS4xfD704xjObVv7CUvhABJRHaHrFyGfVbQwvYsSoyD6d9By7Wm35GfN0+wQ73QZAGKVgv0mmNHXpbNa6AMpI627bcaJGABWk1gcoTu9oG1pQO/s2DsAHVyt
+ WNEWACGbPJtGKxzh1D/UcXLlqrojuplEgqkWR90wBGZIqaBHsrttRLK/MZR+PTpwu2Evi3pYmJnG6oNUMh9Y9jC1zPOlOJOlNs3m7pWHTGHSsHUXRvMdc4n1
+ dLV+moj13vOIkG48jJ3S37jYTLkDVed2fOkxZT6c6rk=
+Subject: [Buildroot] [PATCH v2] package/pkcs11-helper: fix build with
+ LibreSSL
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,67 +120,95 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With BR2_ENABLE_RUNTIME_DEBUG, zenoh-pico is built as a CMake Debug
-build, which uses -Werror. With -Ofast, or with -O2 and -O3 without
--fPIC, GCC inlines more functions and gives new warnings:
+With LibreSSL, pkcs11-helper uses the OpenSSL >= 1.1 prototype for its
+ex_data duplication callback, but LibreSSL still declares CRYPTO_EX_dup
+like OpenSSL < 1.1 did, with a non-const 'from'. GCC >= 14 rejects this:
 
-  src/collections/string.c:208:5: error: 'strncpy' output truncated before terminating nul copying as many bytes from a string as its length [-Werror=stringop-truncation]
-  src/protocol/codec.c:33:9: error: 'tmp' may be used uninitialized [-Werror=maybe-uninitialized]
+  pkcs11h-openssl.c:1112:17: error: passing argument 4 of 'RSA_get_ex_new_index' from incompatible pointer type [-Wincompatible-pointer-types]
 
-The first one is a false positive, because the next line adds the
-terminating nul:
+Backport the upstream commit that uses the old prototype for LibreSSL.
 
-  strncpy(dst, src, size - 1);
-  dst[size - 1] = '\0';
-
-In the second one, tmp is not set only when decoding fails, and then
-the function returns an error.
-
-Which warnings GCC gives depends on its version and on the
-optimization level, so remove -Werror. Adding -Wno-error to
-CMAKE_C_FLAGS does not work, because zenoh-pico adds its -Werror after
-it.
-
-Upstream uses -O0 for debug builds, where GCC does not give these
-warnings. We see them since we dropped -O0, which is in 2025.02.x too.
+The wrong prototype is there since the package was added, but it was
+only a warning before GCC 14. 2025.02.x supports GCC 14, so it is
+affected as well.
 
 Fixes:
-https://autobuild.buildroot.org/results/8aa8ed3ffc547ced61f662709c4bdf2c14a6b0e7
+https://autobuild.buildroot.org/results/4927901ba61cf219fb0004ee3e4735ba15d0dbaf
 
-Fixes: 0b785f5b0636 ("package/libzenoh-pico: fix debug+fortify glibc builds")
+Fixes: dee4fbdf5a77 ("package/pkcs11-helper: new package")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
 Changes v1 -> v2:
-  - remove -Werror from libzenoh-pico.mk instead of adding a patch.
-    -Wno-error in CMAKE_C_FLAGS does not work (Thomas)
-  - explain the warnings and since when they happen (Thomas)
+  - add the Fixes tag and explain since when it fails, 2025.02.x is
+    affected (Thomas)
 
- package/libzenoh-pico/libzenoh-pico.mk | 7 +++++++
- 1 file changed, 7 insertions(+)
+ ...fix-build-with-LibreSSL-and-clang-16.patch | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 package/pkcs11-helper/0002-openssl-fix-build-with-LibreSSL-and-clang-16.patch
 
-diff --git a/package/libzenoh-pico/libzenoh-pico.mk b/package/libzenoh-pico/libzenoh-pico.mk
-index 6e05ae340c..924a3fd482 100644
---- a/package/libzenoh-pico/libzenoh-pico.mk
-+++ b/package/libzenoh-pico/libzenoh-pico.mk
-@@ -11,4 +11,11 @@ LIBZENOH_PICO_LICENSE_FILES = LICENSE
- LIBZENOH_PICO_SUPPORTS_IN_SOURCE_BUILD = NO
- LIBZENOH_PICO_INSTALL_STAGING = YES
- 
-+# Debug builds use -Werror, which fails on warnings that depend on the
-+# compiler version and on the optimization level
-+define LIBZENOH_PICO_NO_WERROR
-+	$(SED) 's/ -Werror / /' $(@D)/CMakeLists.txt
-+endef
-+LIBZENOH_PICO_POST_PATCH_HOOKS += LIBZENOH_PICO_NO_WERROR
+diff --git a/package/pkcs11-helper/0002-openssl-fix-build-with-LibreSSL-and-clang-16.patch b/package/pkcs11-helper/0002-openssl-fix-build-with-LibreSSL-and-clang-16.patch
+new file mode 100644
+index 0000000000..1b9ec64f2b
+--- /dev/null
++++ b/package/pkcs11-helper/0002-openssl-fix-build-with-LibreSSL-and-clang-16.patch
+@@ -0,0 +1,49 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Steffan Karger <steffan@karger.me>
++Date: Tue, 10 Nov 2026 12:40:16 +0000
++Subject: [PATCH] openssl: fix build with LibreSSL and clang >= 16
 +
- $(eval $(cmake-package))
++LibreSSL reports OPENSSL_VERSION_NUMBER 0x20000000L, so we use the
++OpenSSL 1.1+ prototype for __pkcs11h_openssl_ex_data_dup(). LibreSSL
++however still declares CRYPTO_EX_dup like OpenSSL < 1.1 did, with a
++non-const 'from' and 'void *from_d'. Since clang 16 treats incompatible
++function pointer types as an error, the build fails.
++
++Use the old prototype for LibreSSL too. While at it, change from_d in
++that prototype back to 'void *', which is what both OpenSSL < 1.1 and
++LibreSSL declare. Commit 6b7674a changed it to 'void **' for both
++variants, but only OpenSSL 1.1+ uses that.
++
++Upstream: https://github.com/OpenSC/pkcs11-helper/commit/360ab252eedc06b915038e105b067acaba74bd04
++Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
++---
++ lib/pkcs11h-openssl.c | 8 ++++++--
++ 1 file changed, 6 insertions(+), 2 deletions(-)
++
++diff --git a/lib/pkcs11h-openssl.c b/lib/pkcs11h-openssl.c
++index 611740f..8614911 100644
++--- a/lib/pkcs11h-openssl.c
+++++ b/lib/pkcs11h-openssl.c
++@@ -334,13 +334,17 @@ static struct {
++ #endif
++ } __openssl_methods;
++ 
++-#if OPENSSL_VERSION_NUMBER < 0x10100001L
+++/*
+++ * OpenSSL < 1.1 and LibreSSL (which reports 0x20000000L) declare from_d as
+++ * void *, although it actually points to the ex_data pointer.
+++ */
+++#if OPENSSL_VERSION_NUMBER < 0x10100001L || defined(LIBRESSL_VERSION_NUMBER)
++ static
++ int
++ __pkcs11h_openssl_ex_data_dup (
++ 	CRYPTO_EX_DATA *to,
++ 	CRYPTO_EX_DATA *from,
++-	void **from_d,
+++	void *from_d,
++ 	int idx,
++ 	long argl,
++ 	void *argp
++-- 
++2.47.3
++
 -- 
 2.47.3
 
