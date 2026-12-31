@@ -1,97 +1,110 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE17606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 16:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EC0606A683
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 16:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mnrVtLc3
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=FgKQCtgX;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=dAmc6X2U
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 45EA660743;
-	Thu, 31 Dec 2026 16:22:28 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rE-zlFa8Z9Eb; Thu, 31 Dec 2026 16:22:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 49E60606EC
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798734146;
-	b=o3vHYemV0UQyn/ep8prGaI3Jzr6EgY3afWrSDVcX3BkcRDOYkFnAOlK4zI3VAswGXlu7
-	 NXl7eaIHsrAH1Wo7FBrhIiSzbpXyOAtWGoShvX2BW4gx68SEzozDjZkkqbq95VOirtJGH
-	 dgslxnm21XdX5oq0gH291ePD6+C370y0d9LUIEl6PUfeXZ/j3o6X2CUqeO2SqhgYLn1yB
-	 cyvWjS68fNHZlSRS9B20cK/Jryw4Io2yFyVSCsrfeyRm3fH5X5HudLSSs3SXzvex06/Fi
-	 a5HCkM1vdZi2X403zpsgxQZ4Naa8GH0bCHdaWlUUITjup+FFQSxC0rOmMJbiTBTn3cg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798734146;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
-	 Errors-To:Sender;
-	bh=HG/cpp+l2Ap6QWsXhk49nVtfVdQ93hBI2EWXJO3dwx8=;
-	b=hwWztlFC46Oe2hy4+Lykm+k1LJKKw9d3DibGPTrYaDNaW+327RRR0tLbk7CoQjUefYJz
-	 +aih1IKMQIwN5NOY7TV1Yxq6GabU9/iAwNiFwxouY3IweuqtZgizfJTbVpglZT287WUYE
-	 yUEe8614E3g3E0PpzCWooi6nnzHJcaYo/0ilmWUDKemREpHI9ThTccMlY0/Ie3zUy2gR8
-	 WmiIcoGdWhEEaC5tBk3x5/SXTd0apUNALjFZHo8ZK0Lnk48hlue8Tdt1Iwp/0Pbr+2ANS
-	 oTSCnvXENXELezuLNvxjEw6xbhLD09J2TnfEOIFPg6s/YkdlN/8bOA/+1EHWhdIO9zQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798734146;
-	bh=HG/cpp+l2Ap6QWsXhk49nVtfVdQ93hBI2EWXJO3dwx8=;
-	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=mnrVtLc3gzXhxEZVCAbNEYI8k4gNVTqo5MdhUkqXWp7a7dlrWuZqZQH6JhNq9qcC4
-	 d7RC7yzs+XfEK2VN2WkAiBeQz/U8Y7WcoCGAVp9+yrUg2oPraT0SVL7IJAgz26l57D
-	 M41QoVpaeQN96XdaOjmMhXGitcyiVt7l6PLQZ+nnyQP68pJH9f16gUDChcWaoMf4oA
-	 iRlirrko/uUa9g3LWcZe61PV8MJ/VkObm0q6A8wn1Fgjz/p7iSS+RrgGMPzQ/wpvJJ
-	 KHvBlF1lPA81b5ucjIZ6PodDFXZBWCT6Vmm63TTi49LcUl51PfzWUwGMv5ENUB06XE
-	 cRnKpey3EIUQQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 49E60606EC;
-	Thu, 31 Dec 2026 16:22:26 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id D1071E2E
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:22:24 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B6FE240626
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:22:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 61FBE4062D;
+	Thu, 31 Dec 2026 16:25:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id IwXyLu2p6VXz for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 16:22:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D4A5240623
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
- receiver=<UNKNOWN> 
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D4A5240623
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:22:21 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 8EFB41A021F;
- Thu, 31 Dec 2026 16:22:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 5294D608A6;
- Thu, 31 Dec 2026 16:22:19 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 7BAC811550051; Thu, 31 Dec 2026 17:22:13 +0100 (CET)
+ id 3RuLgSUyvn7o; Thu, 31 Dec 2026 16:25:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org E75C140623
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798734354;
+	b=qIwHs2YVHDCI1kRfDYVL3CMroqM6858YbqtwGfWjaC4JgZiNAUr8/jRQqvFrq0JRJazY
+	 k3Fqgb+wSECLhTQ/7PB8l2jRyw6h1V6Clhp7c9v3Ejib2H0d5+AhHdn4h3fxp/p6IwPhF
+	 E2PMIE3gGEiAE+DeFL5vZJd2CkkE6JhyYivwhG02mhWz/K1rh6dQ0wROn53Oa1TAlPDuU
+	 IgA4FfbLJad0iB9B8oDFh/jTJ9Q/xYaoeK7j+BjzNw7KDmxFufXGR/yqqAAsHcYvkootL
+	 2AymfaTDQs5r1UA9xb437o/9tMQfWM10DU94GY/7YB2In/EovI2Eu8MH+8wxv1X8Z0Q==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798734354;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-CMAE-Envelope:Subject:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Content-Type:Content-Transfer-Encoding:Errors-To:
+	 Sender;
+	bh=bjjHiezop2j+jYyQN/aCDlYi3yeZqc3e/q0ZjEusevQ=;
+	b=e9RhuqX74Kx/ZElI59Y06Js1ISOFvRitRDmZz7uF5up/LfvxIp816VVPUZ7/Kuk6caTo
+	 VaqxcFay1PcEMXpG5j/wgfTSWipAQIEggyo7OpwUr9e1SJoTLVtz7givpkOkIDMfz4SA/
+	 AHua+XpXnu+T/qc6X6gOFdp/NvAn3PklIFb6jkqEv+supBcLV+l7fbzInlUftOYeLyKLk
+	 TK3pRTZZt9t7b/zZmupgqBa/X7IMjTJ9879tddAFCsxsBHh+2JUwfFcOo8W/FFzXI++6i
+	 57P7Q71sK2lMJW7UywCTlZCvC6izg1OVQwy0/vrKmzD/IHvlOIRZh4NIvZXb9m5GGxw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
+	s=default; t=1798734354;
+	bh=bjjHiezop2j+jYyQN/aCDlYi3yeZqc3e/q0ZjEusevQ=;
+	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=FgKQCtgXyAdidTWtGyyhc62EtWFyx0+gOpO+L+k6oBdeKjc1IEWYoJ2ztEQ2ovhPA
+	 XnykJ+3n7EO+r3SkO7cn/IwfUOP75ltiIW6ZTkznWqDNEwofg9PHplvIvxvp9Undzo
+	 iOoHX+GGqs0S9vfub2H2hY66DN11LwNH/xNwld1q3C0ZrIU5Do01kqbwfGmYglc9Pc
+	 fpytTmvG8wpd56Hzknfl5jncXiJwjotEzHVXmugCWiGMLehRDGm0v6Ooe7g5CoV/HZ
+	 KM5WaRGbqigKXv75vHgUF1NdMcTqjxV8knL7mdaEA7ipD/YeIbGfXzDDtEbHLwNDP5
+	 cqbw/R0kfvaIQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id E75C140623;
+	Thu, 31 Dec 2026 16:25:53 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id E52012F5
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:25:51 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id D75B74019B
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:25:51 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lZ4JEpqBcZDG for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 16:25:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 12EC740074
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=62.149.156.177
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.177;
+ helo=smtpcmd15177.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=dAmc6X2U
+Received: from smtpcmd15177.aruba.it (smtpcmd15177.aruba.it [62.149.156.177])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 12EC740074
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 16:25:48 +0000 (UTC)
+Received: from localhost.localdomain ([87.2.175.133])
+ by Aruba SMTP with ESMTPSA
+ id jIyIx8o9B75O9jIyIxbzzW; Thu, 31 Dec 2026 17:25:46 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1798734346; bh=SIcZGwaMHA93nuRkblgyCwWiSSH5+DVx42X8g2ctsbo=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=dAmc6X2UZTD+Rmby3fsuocvFluftiYKHx6IL+r5o3O1Vip47vwVvIpiDT3ZH+PVuL
+ JtxR/UyrnNKhdCmR6ioxoOFhZr8jqULFccmIoOHt5tXWU+ONB5SFTS78S8yPFJiUww
+ l220u/jogTpW+xViIqWD4bF01IM2ezFoocELwZUZyNoFoSD6TFwFeNM3E0soXhoeK2
+ NOONPflN0/gO+NT8/HNHLZRoobVFoU57L2kR6qzzT9X3CFC9/xCKRK7KyghzuEkMIS
+ n8+JsbTLNrcHNrJK0qW33adR57xKSWqxHCYRdMUpPwFAA/XOcNO4SIQDZXTp7+RuWj
+ 7UpNI8So8aQKQ==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Thomas Devoogdt <thomas@devoogdt.com>,
- Fabrice Fontaine <fontaine.fabrice@gmail.com>
-Date: Thu, 31 Dec 2026 17:22:09 +0100
-Message-ID: <20261231162210.838497-1-thomas.petazzoni@bootlin.com>
-X-Mailer: git-send-email 2.98.0
+Cc: Fiona Klute <fiona.klute@gmx.de>
+Date: Thu, 31 Dec 2026 17:25:46 +0100
+Message-ID: <20261231162546.1086786-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH] package/libglib2: fix cross-compilation with
- introspection
+X-CMAE-Envelope: MS4xfAb8rw98S2+aRP1BzLrfcOWrqzRQkAECdH1iki6ef3ETqkKDZq5YbT2gJrbjXdcaDPJF825IYjn5/wCFg0cRWeGq9rEccfIgpWmGJyDXFVKbOS3R5DAC
+ YAgLQFELofPruZcHlbTVl/G92AqZqrAmRG15RyG57NaTqmbSBQ+IOfzRBjVA5u0b6LRjDWfBdHJ4t3xBH4Pclgn0hveSAR28WKUoHaiL5wpYLQ7iSAfkvzGz
+ BMKL0hDvaZM3mi26zB9HXw==
+Subject: [Buildroot] [PATCH] package/busybox: fix module loading when a
+ device disappears
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -101,110 +114,56 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
-Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since GLib 2.90.1, girepository/introspection/meson.build prepends the
-build directories of libglib, libgobject, libgmodule and libgio to
-LD_LIBRARY_PATH when running g-ir-scanner. When cross-compiling, those
-libraries are target libraries, but g-ir-scanner runs on the host, so
-its Python process may load them instead of the host libraries, since
-they share the same soname. This causes build failures such as:
+At boot S10mdev passes all the modalias files found in /sys to sort. If
+a device goes away between find and sort, sort can't open its file and
+exits without any output. modprobe then gets no alias and no module is
+loaded, so for example the network doesn't come up:
 
-  ImportError: libselinux.so.1: cannot open shared object file: No such
-  file or directory
-  ImportError: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.43'
-  not found (required by .../libglib-2.0.so.0)
-  ImportError: .../libglib-2.0.so.0: ELF file data encoding not
-  little-endian
+  sort: /sys/devices/platform/soc/[...]/input/input0/modalias: No such file or directory
 
-Apply the patch submitted upstream that only prepends the build library
-paths for native builds.
+This was seen with a USB touchscreen: its input device is registered by
+hid-generic and then replaced by the one of hid-multitouch.
 
-OpenEmbedded is already carrying the same patch, added when updating
-GLib to 2.90.1:
-https://git.openembedded.org/openembedded-core/commit/?id=d3d0a82224afad263897b851a63d7caf3a369d51
+Read the files with cat, which skips a missing file and goes on with
+the others, and sort its output.
 
-Fixes: https://autobuild.buildroot.org/results/f94ba7938b2ed177234a1bb7f50b0aefb70cfc25/
-Fixes: fabeb8ac213ddbeb182644c8f4324d75b35ddf9a ("package/libglib2: bump to version 2.90.1")
-Cc: Thomas Devoogdt <thomas@devoogdt.com>
-Assisted-by: DeepSeek Flash Latest
-Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Fixes: 07f46c2b6dae ("package/busybox: support automatic module loading with mdev")
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- ...ry-path-for-g-ir-scanner-when-native.patch | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch
+ package/busybox/S10mdev | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch b/package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch
-new file mode 100644
-index 0000000000..b4bcba8631
---- /dev/null
-+++ b/package/libglib2/0001-girepository-Only-prepend-library-path-for-g-ir-scanner-when-native.patch
-@@ -0,0 +1,53 @@
-+From dfed9685123057188acba0cf45d213b5e3616683 Mon Sep 17 00:00:00 2001
-+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-+Date: Thu, 26 Nov 2026 10:06:40 +0000
-+Subject: [PATCH] girepository: Only prepend library path for g-ir-scanner when
-+ native
-+
-+g-ir-scanner runs on the build machine. When cross compiling, the
-+libraries we just built are for the host machine, but share a soname
-+with the build machine's, so the scanner's Python loads them instead
-+and fails, for example:
-+
-+  ImportError: /lib/x86_64-linux-gnu/libmount.so.1: version `MOUNT_2_40'
-+  not found (required by .../build/gio/libgio-2.0.so.0)
-+
-+Only set the library path for native builds.
-+
-+The native failure reported in the same issue is a Meson bug
-+(mesonbuild/meson#16382) and is fixed there.
-+
-+Closes #4068
-+
-+Upstream: https://gitlab.gnome.org/GNOME/glib/-/merge_requests/5553
-+Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-+---
-+ girepository/introspection/meson.build | 12 +++++++++---
-+ 1 file changed, 9 insertions(+), 3 deletions(-)
-+
-+diff --git a/girepository/introspection/meson.build b/girepository/introspection/meson.build
-+index 4dc44aefa9..3c1ab055ac 100644
-+--- a/girepository/introspection/meson.build
-++++ b/girepository/introspection/meson.build
-+@@ -22,9 +22,15 @@ gi_gen_env_variables = environment()
-+ # Use currently built libraries to run g-ir-scanner and the various tools
-+ # this may not happen if we don't set the library paths.
-+ # FIXME: https://github.com/mesonbuild/meson/issues/16127
-+-gi_gen_env_variables.prepend(glib_exec_var_library_path,
-+-  fs.parent(libglib.full_path()), fs.parent(libgobject.full_path()),
-+-  fs.parent(libgmodule.full_path()), fs.parent(libgio.full_path()))
-++#
-++# g-ir-scanner runs on the build machine, so when cross compiling the built
-++# libraries are for the wrong machine and must not be loaded by it.
-++# See https://gitlab.gnome.org/GNOME/glib/-/issues/4068
-++if not meson.is_cross_build()
-++  gi_gen_env_variables.prepend(glib_exec_var_library_path,
-++    fs.parent(libglib.full_path()), fs.parent(libgobject.full_path()),
-++    fs.parent(libgmodule.full_path()), fs.parent(libgio.full_path()))
-++endif
-+ 
-+ if 'address' in glib_sanitizers
-+   gi_gen_env_variables.append('ASAN_OPTIONS',
-+-- 
-+GitLab
-+
+diff --git a/package/busybox/S10mdev b/package/busybox/S10mdev
+index 3c6f47c18c..5cfb1e2c69 100644
+--- a/package/busybox/S10mdev
++++ b/package/busybox/S10mdev
+@@ -12,9 +12,10 @@ start() {
+ 	start-stop-daemon -S -b -m -p $PIDFILE -x /sbin/mdev -- -df
+ 	[ $? -eq 0 ] && echo "OK" || echo "ERROR"
+ 
+-	# coldplug modules
++	# coldplug modules, devices can disappear while they are listed
+ 	find /sys/ -name modalias -print0 | \
+-		xargs -0 sort -u | \
++		xargs -0 cat 2>/dev/null | \
++		sort -u | \
+ 		tr '\n' '\0' | \
+ 		xargs -0 modprobe -abq
+ }
+
+base-commit: f1e8320ebea6722e3353d545b50c8122996bfdb7
 -- 
-2.98.0
+2.47.3
 
 _______________________________________________
 buildroot mailing list
