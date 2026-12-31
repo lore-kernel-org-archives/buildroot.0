@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D91C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3FB606A683
 	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 21:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Lt2DFcN/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihTbV9Oq
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=pw1KuQJ1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vELwW5W7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6A71A405F4;
-	Thu, 31 Dec 2026 21:33:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 11EE5606C8;
+	Thu, 31 Dec 2026 21:33:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id t8Hdf80ZTQVz; Thu, 31 Dec 2026 21:33:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4719B40486
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798752801;
-	b=Cgjm7nZSdBevjmMDToeFeOKzW88Q1gyceKYvErhAj2js5FBStI0IGuQSRMy/99vlUIIR
-	 uIPVDYYMC2DvCjX0dJiCXrdYldyTNRjx38uzEbCUsjWNk5cvQV3nuyT2g5CINGg4qFe1Y
-	 RHVrC07Dgd9Ubv4RHSZTkQq9ug7Pyti5y4FfSGtinxG++4MwBIkKVwJ6aI/pnekUDEwZg
-	 NG6FbgqRUa0RudVIKxA0tSF0vTBPIgT/n7D+bmHwXSnjQtO2GaNPmWqFSkhNDcL9UK9mO
-	 6lmJ1JiSeqNEsZl9XNAlYkRf75Jp2DIY1z8spZ5ZOaEUqD0vILNBOy7GVRZRLglTibA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gAQIK15ldfFV; Thu, 31 Dec 2026 21:33:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 32EC960634
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798752803;
+	b=jne+Yz5XS6c5LYEuHoYnLbiDt8ls5rORzNk1bbXTEaBy/eAr8zBrZGcCdlcKau/FW4xz
+	 kodzu05xTTMTTZ3LhLt7U/k/mOxIIDxWAAvfwcr15BuKY5PCosTFmrJarRBob49SghHGE
+	 oxre2/PHebyTwRCKANTgN21RYCM2W3Iklc0j/KqLXKkrFHqOcHk5Qk/aBAm3dXahGWOkr
+	 zYB2rz7l8i339H/HxAJf/u2jJt31IQOiC1+TS8dIO/aV2MnIiat48ewMKkoezAFDiuzAZ
+	 60ICkprTnKI+jm2wsJWRBhjnL18w8fABs4e6r5+2Nq8eshZmeuhprVIlz/P0agM3uQw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798752801;
+	c=relaxed/relaxed; t=1798752803;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,122 +33,121 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=m+yaQAIxJdEwkw18cL9sBGwGluAA4BYEFv6sZLOhBPo=;
-	b=e6JCDyCKE0T2l+0JBIuFp5c1MzPlOUxJyFKams1e66WRc3VfuXsqVhLNcJCkZC4kkWF+
-	 uvH6wCeSD00Z1oFzIUTq1lamRe9ITyV9CxW8cj/jh7nVwsT8VOBq/kEea/rKBQZEyRHN2
-	 Oro21kCEaYgamWkdFL1JL6PIeRg1U38xWcs0ftiK1AkVLheEaUyM7m4BRGkeqmo5pRENg
-	 P/nzVXHVpA33WxDWXQRvOqBbFMO1v6+4FwWoEiBgFEuv8vYSNT1ielUFK4qTVsCppVyO0
-	 v61xVfFYHGka0oXjKl45M49rDTArEmeiFrjjPpZdr3x5e6cbIbKnNTdn4GxkEI9NpOA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=Vq8HCGOhxza9juK1A5zSK0t32H23vTkZd17Cx0lu3Bg=;
+	b=bHeKg0asKTKEuHl+/RkqRuEGzn8x8Hy1v/noUOzFbmTcWHugYtPrJ5aU6ygwGudi55Q/
+	 /IA2wYoExMR4QmQacb5M9kGRx1A6F4ANOHaGZnoOEiEtLA1bOqgsaxgo/AcJGj9Cuwt6l
+	 dGopcTiUiSytYGwiEo05gY9PEuj6CBDL5GpE3qCgt6TYz3tBWZRMz1EKx44nQ4aPie+64
+	 7naEK6YXuxDIInlb+9hGV6uHfApOMdBljSHmopAg+lBtJ7UTWM1iF9t4zjAluskgAGxVD
+	 /YrM1lfIeV9f6ewIjJw6Lzv70vE9PtTjWc8XHszARlevWAZlE7+xIeiOkETT1V0ZIjw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798752801;
-	bh=m+yaQAIxJdEwkw18cL9sBGwGluAA4BYEFv6sZLOhBPo=;
+	s=default; t=1798752803;
+	bh=Vq8HCGOhxza9juK1A5zSK0t32H23vTkZd17Cx0lu3Bg=;
 	h=From:Date:References:In-Reply-To:To:Cc:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Lt2DFcN/Zgzv04dH5Rrr9x3K/8+2WeiczxdF9udpIsfFRmjjL7kT9TB9fKiIi8Zg4
-	 r88P+58KAUu0mLcmfdBRdIZPLkmQmgdRgAqz1rg/kZ7dDobR7EOrUFaQpSdCcXe+m0
-	 5dgGnmFJTele0rzs3W50Y3tkUD0orSbIJaReCHSb50iRElN5elhWSUbGfmkHe61OpR
-	 ogwnVqA/Nnn6Hg4wTx7Z1nRxefXbTJlxfz2zDTUmKLKWsypNvciLwr53BFtPiuk7hH
-	 Sn43Ld+4D53Pmm8f4XEGirt6UbvyKLIa0Z3qGLDnXih70B3QOawS7GD6qZlDLtN8v4
-	 yMT/CDAl6WgXQ==
+	b=pw1KuQJ1LpFVYgeJvAMRPS0iVBxRWhcWL6hxwPA9WnniKK19LPCSsLCsKuTN15p0q
+	 Ynu5IPq9W7g05Ur9yJGPbcLIFG3VSAzgVHRoyetlkSb5XoKsVcXBQZCZl/0tVyIku5
+	 gDpiFpVRafNQ/w9maa9leuzoSHoWz+nFCpYpV7v/Ju/yfrtwdsZOGUzJF+fC0h92D5
+	 A00i3078XnFGG7/chyk48utWLCiTx0YwhXo1Khi7oopOUHbhqQkHBRmgKJ5jIhBg0M
+	 +vp62GTSspmZYYIMTQnVdbuWDkNLaaxkJsQoxv32PhnI9lnzmi27xFtef1RVTzhDCf
+	 xVDfkP3xSwSrw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4719B40486;
-	Thu, 31 Dec 2026 21:33:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 20D672F5
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 21:33:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 32EC960634;
+	Thu, 31 Dec 2026 21:33:23 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0979B33E
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 21:33:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 12AAD60634
+ by smtp1.osuosl.org (Postfix) with ESMTP id E37218073B
  for <buildroot@buildroot.org>; Thu, 31 Dec 2026 21:33:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id p1Wn-LFFmbFS for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 21:33:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 6785E6061F
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hAxjCrONYhrQ for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 21:33:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 418A28071B
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::62c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com;
+ client-ip=2607:f8b0:4864:20::62c; helo=mail-pl1-x62c.google.com;
  envelope-from=joseph.kogut@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=ihTbV9Oq
-Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com
- [IPv6:2607:f8b0:4864:20::630])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 6785E6061F
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 21:33:17 +0000 (UTC)
-Received: by mail-pl1-x630.google.com with SMTP id
- d9443c01a7336-2f738ca2c22so49555095ad.2
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:33:17 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=vELwW5W7
+Received: from mail-pl1-x62c.google.com (mail-pl1-x62c.google.com
+ [IPv6:2607:f8b0:4864:20::62c])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 418A28071B
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 21:33:18 +0000 (UTC)
+Received: by mail-pl1-x62c.google.com with SMTP id
+ d9443c01a7336-2f7607efdb3so73889545ad.3
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 13:33:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798752797; x=1799357597; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798752798; x=1799357598; darn=buildroot.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oJqxicwcewqyW1hlN2CbCJYxa5fp3DyH7CiDAuTpKso=;
- b=ihTbV9OqrYrhnE69ZlqmUP7K1kAw3m++9Ji31CHzu03CJtIdTKVXJe6G1NZlkL+i0a
- VnDqvLn2K0cYX7BjKAiAg3ANa4JXm4c8WZHGC3eUn+lAaNSkwy2xTB7tlZ4C30xSoofJ
- 6rU1xKZVgru0haltQRoJnWTljWjFQ4Hesu37g7oArTL2+4I9O+tjsbWDD2rDdsbLwDNj
- 2JzPQJVJjfJ6fHfHC0aGpk6cGFbNrzA0V0ZASbpINShWEEaGzuRWg+h7BUMxkSR6DJgO
- uCpo5Wru4462z5nfxPBkiMGZ+X5pzDcaorKlzCd5hpLuYId49DE4Zt/byBKnz831lV45
- t+ow==
+ bh=Fbm5AmOhSUq/oiFcyJqJ0Xk4kz6xI+PKSZQw9jQWOxY=;
+ b=vELwW5W7kNXezny8XBi/C7M/N38Cs314g/ztJepaKX+1S2okj8TCWqq+th+kNR79l4
+ bbDPaPGwZkjKpyktc1FCZfSV807sbN4oH6mD38yZKb1Sd/1Wmfuq7xbCtyJc1ZXBx/tX
+ NP1YHfnC2wXSHwCdIkKFBHNkxqkZMvRJzlMY82p3vDsiBJ9HRV60o6ddFjpCQEPpxYtL
+ BBeIWXArUn+l+HIZ+c6Nt13x3XSnY6MIXQDcj0L0Fz2BjK0vAfPohBa0Kv+0Q0bzzVvP
+ QtqzYkQrwulLsSDDjPENctzS9AlF+OPSdlu3e7Kn79T6jJb1NFPrYpouEDBKj0d6/NCH
+ d1zQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798752797; x=1799357597;
+ d=1e100.net; s=20260707; t=1798752798; x=1799357598;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=oJqxicwcewqyW1hlN2CbCJYxa5fp3DyH7CiDAuTpKso=;
- b=2Wu4TR65O9NJ1pIYxCUCq7V9fV4mEYSx2XM4VhjGDwUjkMWGNGZlJltmQgFaEYvPtO
- S78xIFSMmeHyVB2FnQ8AZQlGT9T0ZsDBdrYHI/jOh2bHpS+YtWXNEIHlQVrsBhGV67qp
- oTD4wTV5E0NygC8GUUi3cnI5ibi8yD8WuvWofuu+EXtudLJPIykMKqCDQ1466ZWZpxoQ
- TP37n+jDwbtkTQ+VOHC+16k7WjE6EZeLSDCGqC6ZiTQ3L7RNXwzInzM3ykJ7LeWzxvK3
- 2MZ7ZWHF0BK+/y04oZLL0XD5LavJtNGMWDqBIJnQI5AD5735AlHsibeL7TA6AYRRrI6W
- yl4Q==
-X-Gm-Message-State: AB4q+uHQWL4UY8e99P/6x7civitFk2Yo3y90GKYhvYMyvXsob/lyHk5S
- tLw2fgqng9kGPljoGrIlstgqr0lf9TVdEyis9ejpzRWbts60FL0F2m1hTGO31Hh8
-X-Gm-Gg: AZFdTZddY25JmnQeDWc5x64YF+0vPOE5cnfVk3aShzkH3kV3xBECjl29aul/5fmM/3Z
- XJHD5tIMCZZcdy2p45QqIZ0jqJSnBgDT9MlPv6H9DZKLUpszipPQmxYryI8JNU0QBfEYdJF98+e
- pEfvvNxnGeakwooG2Nfsz88z4JExFGBAxfn6gpFHUHkA3tRlIsrAZKef3Neqw0zJwEmlDe7TE9m
- zQBvb1l0SUjP6kvYAhf6qEAfMKVL4x54V5vJwVAwNTUlo8w/XXt5Zq/a6Cfq0ZKv1VixlXNsBDH
- jU8Hf+ynCf8v5OF07gkC73yA+rKKrSY9pL+sthVJlNfH7EjpYUTT8+WqdjIW3FxxS15+M/mCWPB
- YeHENS70HEeNAswwymS5BA/kfBzPMKFRf9I5kD0a5BIB4+MN5PgFbdM3TKEQ8RrfxwLIVE8eG2c
- +dImATCu3Id54Sbpcf/B/4B9Rr4VIaEdVxi9Yiss2yCs44xBP/WrACTA7vHhw4WsHKuTsxCcIFk
- Gq3DXfPKZvIJUNvtuEc0H8pWJ5NXqvNjVzSpXP4NZL7PsnXD4ob184H+TY8m2uGTeEHo4r8SY+O
- 2HLNNaN/K1aQSIi1bo23B3KLmRuYh5CqDHebVBQrN3tT2Sv7AFBWlJeB
-X-Received: by 2002:a17:902:cec1:b0:2f7:15f9:39ea with SMTP id
- d9443c01a7336-2f7722fcd6emr267012505ad.24.1798752797068; 
- Thu, 31 Dec 2026 13:33:17 -0800 (PST)
+ bh=Fbm5AmOhSUq/oiFcyJqJ0Xk4kz6xI+PKSZQw9jQWOxY=;
+ b=MiK42WgzYdPD6MrAvWFdUXOs47uVeFOeJSpHrZd9U326+djzMk9CKdW2rvLb3TZDY+
+ DuxRvAh9evEfQBdS4bzbEUL70yavp/fdFGfS4hWQ2xcZGPncmOVykHoCnotuKZtDMM3D
+ Y24QzK10+wFAr0i4d266jHMwLe0w63BRODUTNah5OUwSMgaF53vQAX2FSLv19aQC18HT
+ fshV9CSB36KlXH79G48WSA1Giaf1vbvbqgBbIfLxQNkKPGkXH6gzL2KRSNACyn5ix/9n
+ +HG5tC6HoPXbwLTKAqAjTLGkn61rZvgBasSgt/yUVeNwDc77zZvq5Zpgy2SV8sSwARcz
+ mANA==
+X-Gm-Message-State: AB4q+uHXC1gMpfGOj338aC/EdESHyqlkfR8/9Chb9DLV7o252mxOvs1V
+ XmMR4hnykM7eXxznfuGgPrN2V4nQXY5Ze/ZEDsylMoO6kAJPBzAPQtzSiTr9LXaz
+X-Gm-Gg: AZFdTZficAarYBdagJA53GDWLDfGg6skPFGEDRvwNheya59VIjauRCx4MNnubDbAxzQ
+ wvIrkXYs+sj8slsJnreVORZnyHykzyZaRtuAwBZ5VD210KLGea+P5c6dwWJ79Sptplh6C0VTQIs
+ ymv7dvMevCtcp+DAJN8yK3/TXw4Bg9RypqyxVtlIrkbhpxroFAjqbYu0cN1Bvm85unm0AyazY9x
+ MNPhi7oUHBPykAA9oJUxxEIMlxVLiDYn9g+k1cNk1arSPhpeNpYUJQ+IfgwyLmM1dUouY/86aSr
+ EMsV2njda6bXa/1Uz5HfzF08VY/PvPu1HwXgtkJ4yscoIDIrPgvwjcpy7Isar1M4HT/klIjTWBb
+ 1xXCd7v6GRsqrcrog1/uJN2s4ARa1h4snblaM9D+u/xHAXzXEC3fx5EVs1tabF8xxsyyNP2kRod
+ CambcXy+48sMOC01fqexei20vjkHTUx7dZHLkRZIP2uXRcYJnaSKHSfQ02/lcjy7BnixsOLvr+f
+ SchOZADN0P/LOpkS6VXGhqh42K2dRZ35lG9PMlybJ01AFRnG2h4fQUJ0trtbbbIy12bKO9sMUWK
+ gNkyEFCtS+v4i0+/UfuO9rT1VEcYxFBQVYDbKfqWAgGU8379p4tCvVn0
+X-Received: by 2002:a17:902:e804:b0:2f7:1b60:cc16 with SMTP id
+ d9443c01a7336-2f77210a838mr242181355ad.6.1798752798095; 
+ Thu, 31 Dec 2026 13:33:18 -0800 (PST)
 Received: from [10.0.122.127] ([50.47.124.161])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f7fcc0bb6esm119288175ad.4.2026.12.31.13.33.16
+ d9443c01a7336-2f7fcc0bb6esm119288175ad.4.2026.12.31.13.33.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 13:33:16 -0800 (PST)
+ Thu, 31 Dec 2026 13:33:17 -0800 (PST)
 From: Joseph Kogut <joseph.kogut@gmail.com>
-Date: Thu, 31 Dec 2026 13:33:05 -0800
+Date: Thu, 31 Dec 2026 13:33:06 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261231-llama-fixes-b10702-v1-1-067c247f92f7@gmail.com>
+Message-Id: <20261231-llama-fixes-b10702-v1-2-067c247f92f7@gmail.com>
 References: <20261231-llama-fixes-b10702-v1-0-067c247f92f7@gmail.com>
 In-Reply-To: <20261231-llama-fixes-b10702-v1-0-067c247f92f7@gmail.com>
 To: buildroot@buildroot.org
 Cc: Joseph Kogut <joseph.kogut@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798752795; l=1567;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798752795; l=2998;
  i=joseph.kogut@gmail.com; s=20251022; h=from:subject:message-id;
- bh=HS6KnM7OdbSkmUynhanMOZM0G2BCGBmQQD6v8qn9VcA=;
- b=BsFRSYPC47y+yXMJZt97iW1yYp0oj1r2rFE8HcKigoB6Uj+jTj2SYW+pvSXk6uuNT80hORc/p
- mt+qxz73dhsBwn6zIpq5PggW8aOV2F/NbmdNgxGptyqQvfTVg6Ii/qP
+ bh=7oXF0Q3615HW3DrhBgcYJgQl6Km8d7v/at/OE7yahy4=;
+ b=sY3AvgcCAluqJPHBn1p/2MUFyBsQvcRfWmu+FNgGe5yHvpY7I+EeiEzUFb1CsF+NhYFISZRBP
+ g9adr2fOTDNBC0LwfK08AsKo7gGLf+nZ6XPl1l9XCehrnsDKWu6GkVa
 X-Developer-Key: i=joseph.kogut@gmail.com; a=ed25519;
  pk=pkWqHIjgowoQ51cQZTl6aTwJnXIFThap40f4w8cEsxw=
-Subject: [Buildroot] [PATCH 1/4] package/llama-cpp: needs spirv-headers for
- Vulkan
+Subject: [Buildroot] [PATCH 2/4] package/shaderc: new host package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -169,48 +168,85 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Upstream commit 1f30ac0ceac0 (b8793) introduced the dependency on
-<spirv/unified1/spirv.hpp> to set the FP16 rounding mode in Vulkan
-shaders.
+Shaderc expects glslang and SPIRV-Tools in its source tree unless
+their CMake targets already exist. Import the installed glslang
+package, which also loads SPIRV-Tools, and alias the glslang targets
+to the names Shaderc expects.
 
-Commit a6d6183dbc5e (b9198) added the CMake check for
-SPIRV-Headers.
-
-The bump to b10702 included both changes. Select spirv-headers to
-provide the header and CMake package in the target sysroot.
-
-Fixes: 98258e3064 ("package/llama-cpp: bump version to b10702")
 Signed-off-by: Joseph Kogut <joseph.kogut@gmail.com>
 ---
- package/llama-cpp/Config.in    | 1 +
- package/llama-cpp/llama-cpp.mk | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ DEVELOPERS                         |  1 +
+ package/shaderc/dependencies.cmake |  4 ++++
+ package/shaderc/shaderc.hash       |  3 +++
+ package/shaderc/shaderc.mk         | 29 +++++++++++++++++++++++++++++
+ 4 files changed, 37 insertions(+)
 
-diff --git a/package/llama-cpp/Config.in b/package/llama-cpp/Config.in
-index 373095f462..dfcf44dcad 100644
---- a/package/llama-cpp/Config.in
-+++ b/package/llama-cpp/Config.in
-@@ -32,6 +32,7 @@ config BR2_PACKAGE_LLAMA_CPP_VULKAN
- 	bool "Vulkan support"
- 	depends on !BR2_ARM_CPU_ARMV5
- 	depends on !BR2_STATIC_LIBS # vulkan-loader
-+	select BR2_PACKAGE_SPIRV_HEADERS
- 	select BR2_PACKAGE_VULKAN_LOADER
- 	help
- 	  Enable Vulkan backend for GPU acceleration.
-diff --git a/package/llama-cpp/llama-cpp.mk b/package/llama-cpp/llama-cpp.mk
-index e8f86304b2..2560cf2253 100644
---- a/package/llama-cpp/llama-cpp.mk
-+++ b/package/llama-cpp/llama-cpp.mk
-@@ -55,7 +55,7 @@ LLAMA_CPP_CONF_OPTS += \
- endif
- 
- ifeq ($(BR2_PACKAGE_LLAMA_CPP_VULKAN),y)
--LLAMA_CPP_DEPENDENCIES += vulkan-loader
-+LLAMA_CPP_DEPENDENCIES += spirv-headers vulkan-loader
- LLAMA_CPP_CONF_OPTS += -DGGML_VULKAN=ON
- else
- LLAMA_CPP_CONF_OPTS += -DGGML_VULKAN=OFF
+diff --git a/DEVELOPERS b/DEVELOPERS
+index 04e48a73b7..98ae052eff 100644
+--- a/DEVELOPERS
++++ b/DEVELOPERS
+@@ -1853,6 +1853,7 @@ F:	package/python-websockets/
+ F:	package/python-xlib/
+ F:	package/sentry-cli/
+ F:	package/sentry-native/
++F:	package/shaderc/
+ F:	package/unclutter-xfixes/
+ F:	package/virglrenderer/
+ F:	support/testing/tests/package/test_virglrenderer.py
+diff --git a/package/shaderc/dependencies.cmake b/package/shaderc/dependencies.cmake
+new file mode 100644
+index 0000000000..502220d30c
+--- /dev/null
++++ b/package/shaderc/dependencies.cmake
+@@ -0,0 +1,4 @@
++# Shaderc skips its bundled dependencies when these targets already exist.
++find_package(glslang CONFIG REQUIRED)
++add_library(glslang ALIAS glslang::glslang)
++add_library(SPIRV ALIAS glslang::SPIRV)
+diff --git a/package/shaderc/shaderc.hash b/package/shaderc/shaderc.hash
+new file mode 100644
+index 0000000000..a130195d63
+--- /dev/null
++++ b/package/shaderc/shaderc.hash
+@@ -0,0 +1,3 @@
++# Locally calculated
++sha256  3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b  shaderc-2026.5.tar.gz
++sha256  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE
+diff --git a/package/shaderc/shaderc.mk b/package/shaderc/shaderc.mk
+new file mode 100644
+index 0000000000..b72ad96f39
+--- /dev/null
++++ b/package/shaderc/shaderc.mk
+@@ -0,0 +1,29 @@
++################################################################################
++#
++# shaderc
++#
++################################################################################
++
++SHADERC_VERSION = 2026.5
++SHADERC_SITE = $(call github,google,shaderc,v$(SHADERC_VERSION))
++SHADERC_LICENSE = Apache-2.0
++SHADERC_LICENSE_FILES = LICENSE
++HOST_SHADERC_DEPENDENCIES = \
++	host-python3 host-python-glslang host-spirv-headers host-spirv-tools
++
++# Shaderc reads the SPIRV-Tools CHANGES file to generate glslc --version.
++HOST_SHADERC_CONF_OPTS = \
++	-DCMAKE_PROJECT_shaderc_INCLUDE=$(TOPDIR)/$(HOST_SHADERC_PKGDIR)/dependencies.cmake \
++	-Dglslang_SOURCE_DIR=$(HOST_DIR)/include/glslang \
++	-Dspirv-tools_SOURCE_DIR=$(HOST_SPIRV_TOOLS_DIR) \
++	-DSPIRV-Headers_SOURCE_DIR=$(HOST_DIR) \
++	-DSHADERC_SKIP_EXAMPLES=ON \
++	-DSHADERC_SKIP_TESTS=ON
++
++HOST_SHADERC_BUILD_OPTS = --target glslc_exe
++
++define HOST_SHADERC_INSTALL_CMDS
++	$(INSTALL) -D -m 0755 $(@D)/glslc/glslc $(HOST_DIR)/bin/glslc
++endef
++
++$(eval $(host-cmake-package))
 
 -- 
 2.98.0
