@@ -2,123 +2,126 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20322606A68D
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 08:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D707606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 08:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=QQg3Knkz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=RO9jukLE
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LTcUTg/t;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=VkQUMl+g
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E57EF60651;
-	Thu, 31 Dec 2026 08:23:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2B90A60663;
+	Thu, 31 Dec 2026 08:24:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Q5WsHCvOO5KR; Thu, 31 Dec 2026 08:23:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1039A60663
+ id pSIDjn751qxK; Thu, 31 Dec 2026 08:24:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 52EFA60666
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798705439;
-	b=JVj7IlYuOtrSCPv96T0QdxK+filQzpIiySjjjxFF4v/SlysUIZBYFOD074YrzA+1Il2+
-	 nZu/uGR+w788vkv2P2uXzkfdBoYOo8v9S6qTTHIKI6gJIz31dhHlFDOhJas5fMLu4YADR
-	 lkUqAMJmf/8atl0ga8hAJ/2dfIVzOxGtMwKF9jZ98P4Ir9YIiIHsefveLByUxzI2Pquvx
-	 uW+28jdp7AR7d5SsQ3JFtVZPur2J+uthV469b01wYySG2m7bK91VBR4CRElgqWqQlD+rx
-	 yf6tWev6fh4s84XfYz5S7/6PbKv1sbQSJg7oycCVYY86aHjt4ZoK8OJH46TEP2Bx4OQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798705451;
+	b=NBLM4vHYUFnTjQeMCohp5mxqVLfYnWoyQmQr6uzJxRgbZcefzSbFAZ7KDw07IT3sMR7i
+	 gehoO81/5FC2Urf66vN5bbX5HPNdStQ1SadbMvWcyXM0x2OHE2mZLERJXTVn9LnSQLuKd
+	 2dnKG/BRN01eA3sxajN+y3XdBT2I7ZNBdVhAVyNvUNsXL+K/K4CVqunp09X5oJai3hh32
+	 CCK8a7hs6B+Zcnc1S+dV9vETR0x9ONJulVx4tSJ5ssbOau9Y5SjrE56aC1oGiQp/vIE+r
+	 /uD7eJTad/Ht142Aa+ktLp6N+KX1LLQGUfQoubsn0A1lBH//cNcgNY4T9GD1npIAXbA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705439;
+	c=relaxed/relaxed; t=1798705451;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 X-Mailer:In-Reply-To:References:MIME-Version:X-Spamd-Bar:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=wKjU7JgnAB5FmFFg9rrnfF8K2jA9MZmx/bZjFNWm1hI=;
-	b=eBXBokRaVoNfNlbvuCAIxymOvSC6DWCnVdKeCrPAx1CnJZ4yiYhPTFX44C5ehd736O1Q
-	 v+/YuNbnbXW1mRIzdrtU2DezLpT9Pr+8PshL97PilSdIIdZkzV+h9G0rDy4D64uGL3Wox
-	 ZLWiWX0P1F3fodO3otBKy1HEfOHuLRy36bwOxFKmzrSFFUR6vuGXd4FIcAW1g0ngP3/0A
-	 Bn1Vvu1ixT0zp7EkKXNHXdeNAeO5IM1soG8aU14W5lgkNla/iovrmvSDrTRPUt8zfscMQ
-	 xG3TOpS3AKoAsL8T6Fs+d+wJPaNFnsU3KfQvt/XYAfb7N+7vvnYfYyf3F33KFcRjDfQ==
+	bh=4hyFQ7ZXEeEFoBLHsShVAiaxvoG8/eAQh+1+8/mBiq8=;
+	b=Bdo03tFdyIgHP4wAeOV6Mi/5r8AgROIocW0+dbYIX/UpMOQ/DTElAv5QuS7b1hpvoese
+	 hQHiuyqN1r2kOT1sDUHxYGJicwo8ML4v8xVqL6Iq4gZVpWvmX6jb+8SMPS/C344ZyUhsk
+	 yz3Obqq1QNWZbcdf1CZxdwKjlyyBbf0eWxpKAbY0L4VKI5LAg1UAL0IqdcU4xWtRk97gZ
+	 EkG1WqhTLLHu6DkuVIAVjplSc7ooDYKGs80EUcXrkIPvQubl7hwCWsYQ0q8n6/UOhcnvl
+	 5rPxQ1jmcSIzZzWAxlzIjMai26esr0FfObdPn64Czddpu9jKWaZwEIbXQ8hx/jCZ/MQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798705439;
-	bh=wKjU7JgnAB5FmFFg9rrnfF8K2jA9MZmx/bZjFNWm1hI=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=QQg3Knkz1/VSHCmcG+XRWDESyUEw3Srvoj4JIL1jVDyU0eRKKJKFCI0jq6MDxZ+++
-	 QFeEECO0xnY8ntKznwZRpsgNSo9/+ERnhjFJOOEVBwgFr/z5JoPGskqFzP6HbyIfTm
-	 8js+SLuU5oIe5x3WZ3HD3q3OAhaL+oPUhEw0Yu28zOgsoR2rWkGvhHfF38/lPG40jR
-	 Ktksm+jw1jZXljn734doSI/5AKs0deX/1HEfN++FQoOjaza3w7al2pGVjfFiiIcjdb
-	 9yQfxvGiwNb3JcwuAXvwMPRN1hgWUqQV2YV94vNoRDVLI4bW+2jExr5mS7Khi5KMHP
-	 ejK214mYgWC2Q==
+	s=default; t=1798705451;
+	bh=4hyFQ7ZXEeEFoBLHsShVAiaxvoG8/eAQh+1+8/mBiq8=;
+	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=LTcUTg/tx+Sv5ADv75/EDlVTDHT7xJk/XQOM8h9XPVciYYnLcb3w9tGtWThO9Sxd5
+	 ayVjKik3YvSYFlfpeOI22Qh+HrvO/CW/Ro/VAgaU2MB3hjVh1PsGqN47T+eqSKGmqF
+	 XeSNZUGgVZpBnXYzkLLUpS6/n17FlpWT4MFC6BEeXI2ES+1JLB+AcaR2x/m7Q4o8sE
+	 +4PVLxkcSSOsQ2Tx4aj/+xKNcvzYAlB0mwCfh9ea9IJpVJEfO/hA1OmJnGAlCUEEy6
+	 mnft6110NwklA03o1x6RJsDPQFFahCquLpzd16/Bs+ojrSdtcj6yi2T/Jz8ZCJjgUn
+	 o7KyfCnHwKKNg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1039A60663;
-	Thu, 31 Dec 2026 08:23:59 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8B79B2DC
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 08:23:57 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 52EFA60666;
+	Thu, 31 Dec 2026 08:24:11 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9046F2DC
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 08:24:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 7D23940359
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 08:23:57 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8100740042
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 08:24:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fY_aeeYo47Dj for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 08:23:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1227640346
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id unkuC7s7VU88 for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 08:24:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 26518400A7
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
  helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
- header.s=kas202611250045 header.b=RO9jukLE
+ header.s=kas202611250045 header.b=VkQUMl+g
 Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1227640346
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 08:23:54 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 26518400A7
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 08:24:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
  s=kas202611250045; t=1798705432;
- bh=L8iZad0ZZPB+a2t9ekAHNp6Gc/SjtkPxOYJJBgards0=;
- h=From:To:Subject:Date:From;
- b=RO9jukLEVhOiQP9iBqUrysfTmFGFLRG+2kGIwX2BuNkNuI0UDHB50adDtsZHwINKf
- v+8Y8fv6Ww6oCMhphpVpWbw7r6gDPmQVQG+aO7+UD6X0k0kgmxiG09/oNn8Jw/Uoc6
- RmPvzpzKIC4FDutxdgpjBk+LgmHe/XAlOHl04uvAmNfzlnvpdZrEK7L0Xeyh+puGL0
- ed/bK5CBc+Ii0+JvlNKWjXNdFV5lfss5jz+Wp+lO5aoIZQ379Q2cnmjMkww7XZZ4Yl
- yXTv9IQxTwA9Ye/z2PBZ4rN265Z1ti5Yb5Ukhi99/y/8/72kZdy12I29n0vJzg70Xn
- QMRcc/1a4TLyw==
+ bh=HlhIKjSOYMPVrMAldqCae8RHhjr8k1Ub8fc+KWTFdVM=;
+ h=From:To:Subject:Date:In-Reply-To:From;
+ b=VkQUMl+gGUq33k5XFEd3BUla+xu7NFEkwo/zIOHxJPP+1FPKM77QOXP7jhV8zATl/
+ TIJ0JvOomdpEokSKGCrRo1AYMSbOXqQYnB0IO1GIjo6vNWvO1uRjFSS7OdRHSczvKD
+ ecTMg2RXLQ/UmBs1V+sqzqX32y3FWiFuu19OtBgvBbslZ49S0W6gmX/u0Cf13ioaoW
+ IeTde6KKJt/+goyUXh7vbAyLdYPaUO+d1C0DwrX4mVWg7cPSDKPSgYNX7MYvFO/rzu
+ Y0aFHPSp0hXjd70sRX2qyHvahH0smQ4a+qdorU95E8T8tc+rkRb/TmnuWxqjdQNUgm
+ yyFKbcl1yVHvw==
 X-KAS-Sym: v3:f51bdf72230551df:p0M2urwCzrjz26a047iYzcpSxqYcgvwPo3nNSCwafarlx
  EII8/lnsMclOUkW+2K11F22Z0XPwn8K2B2VRYyd+DxiYSr9VzhKN5UmVlAPk5RtIg6GcerymIRP
  iuSMB+/Rcbh9T0nlZ6KGwLClM4oXmnGiS0BTFtY7RdHcSC0tfe+mrS3KWZCcKBFEgYZZVrp5kGp
  VXIZct9seAI89CpbVBfrzB4GiKc1hdYBHXp5dV++lAC8PStrQfj37jpJIpRZ4EecAY0Aylb6Mom
  2/PtCZWrYehnXhcnl+0dJ2bAM88BlUpMGhIp/kketI9TVbaS165IpxUbC2ktu5muXcyk863w==:
- +V8Ag70TM7VfjWtP+pY7IkXogr7IdO1CMSuZGr7qt+42l3xpLd+/SV+NP5eDT+ox4TQp5CeMaxH
- 1SXSN0GRuOcGWDE4naHUu/BM04H6VngB6UbJJKT0YlYt5vI9COBj7sirBHcNbK5AKbWBGguPQoy
- sGLjjV0hpQA54fgWMVS+DHD6Itkg8oBsYiZ5vQu0gEIDkwl9PWqIt/g145hahJ2KqM3t/iaoxfK
- DImaORRwCgcGfGB0J20R1sCnMn4rTLp85QxLDg9L8KV1pP3G6+crxCmEFdK6bAMZIPt3AfGUX4v
- ODFjNxVmk4Uxwtlv4H2q8wCtJzy+mq0rOxyP+4UKKoeqzD6fLe0Nc2B3eQtCc33nBR2tsXxv8Ej
- lLqSJWmjU+yX5kxayMrr3WfCW3EMEZGbNgqpTOUiliQtL80MTdvHtdznQLEhL+hiV9f2xsxob48
- CgfXa8/MmAx1i6XpW7auD8liPJGjmm/94O6IYoxGZXa7B0zR14NuIOc7QAfRmri5WN97cdaOdMm
- arLo9ydDr+Q6mw/6dpAxgbzYEmMhYnrXmYXfxYG/M1UPnY4m+v/h2hFOd+s+4EQpb9zheMkXoqb
- lAQHjQ==
+ MyFqrwYx/2D56X52ZmHJAfA87OpwL39o6ya7CSrWUJznC/Md0rjfMLqCglMxP9plM2P79mAMUPe
+ dnt5ly9mkUl/ypjbpeoMTg4VZWPrjDo+hFwpBxsEfA2mMYgh2nx5KzAo3g1DldeMKIXhrkZJ9Jl
+ 88CessrFAsnwZbLq1vq+CkS3urohMh+Mc67bHhHmzoVUMaFo0Io7/WIIRy79U6JqubPJnOwfcdi
+ kKuUvP9oPewpZQE3M/QF6OWpAGJ9b9reGRxUcNeZkjK/XDJrLIDyYGqnuEz0hesz94PTCa3+Ztp
+ mFwVq67MxHlkgOId18N8mCpRnE8iItON9DSEaiErJhAOLJZXtNLwv7H8sH2PUQ35Z2H0qx/DRxD
+ ozym7QRXIKcQMnoIjvAqLqQW+Vwf1t1EM4cNqW2o1oARzsjAfqONO6KMiMQkbCqHJGLNIxqvEKl
+ E4vyjm+mI36F5inM7z9AQtdswALKoDc+nEndV8fXOqJ4Mm2x0wHJAIpnv/mLpBxQOM7f2ZpcZ5X
+ 5xBBTgAyc4Kc2fkFA8ibDxBn8nnsy68NCvp1wDSGjNRFwhoO2qQj07La4xNRVmmCPeFTGo/CgxM
+ zUVlcw==
 Received: from fli4l.lan.fli4l (p5b3a0e37.dip0.t-ipconnect.de [91.58.14.55])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id AF872A4C017F
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id C15DCA4C0199
  for <buildroot@buildroot.org>; Thu, 31 Dec 2026 09:23:52 +0100 (CET)
 Received: from bruckner.lan.fli4l ([192.168.1.1]:52348)
  by fli4l.lan.fli4l with esmtp (Exim 4.100.4)
- (envelope-from <bernd@kuhls.net>) id 1xjBRw-000000002OS-0dku
+ (envelope-from <bernd@kuhls.net>) id 1xjBRw-000000002OS-0yTu
  for buildroot@buildroot.org; Thu, 31 Dec 2026 09:23:52 +0100
 From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Date: Thu, 31 Dec 2026 09:23:48 +0100
-Message-ID: <20261231082352.1181326-1-bernd@kuhls.net>
+Date: Thu, 31 Dec 2026 09:23:49 +0100
+Message-ID: <20261231082352.1181326-2-bernd@kuhls.net>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231082352.1181326-1-bernd@kuhls.net>
+References: <20261231082352.1181326-1-bernd@kuhls.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: --
-Subject: [Buildroot] [PATCH 1/5] package/kodi-inputstream-adaptive: bump
- version to 22.3.25-Piers
+X-Spamd-Bar: -
+Subject: [Buildroot] [PATCH 2/5] package/kodi-pvr-dvbviewer: bump version to
+ 22.4.0-Piers
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -134,43 +137,41 @@ Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,TVD_SPACE_RATIO,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,TVD_SPACE_RATIO,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://github.com/xbmc/inputstream.adaptive/releases/tag/22.3.25-Piers
+https://github.com/kodi-pvr/pvr.dvbviewer/blob/22.4.0-Piers/pvr.dvbviewer/changelog.txt
 
 Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- .../kodi-inputstream-adaptive/kodi-inputstream-adaptive.hash    | 2 +-
- package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.mk  | 2 +-
+ package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.hash | 2 +-
+ package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.mk   | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.hash b/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.hash
-index 26352262e0..3b2f225530 100644
---- a/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.hash
-+++ b/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.hash
-@@ -1,5 +1,5 @@
+diff --git a/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.hash b/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.hash
+index 73bd0e1c49..935acf7feb 100644
+--- a/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.hash
++++ b/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.hash
+@@ -1,3 +1,3 @@
  # Locally computed
--sha256  374403df391a6a6053667653dc9e032622da4ccdebc908c8ec1a3853b51e17c1  kodi-inputstream-adaptive-22.3.24-Piers.tar.gz
-+sha256  cec6f7ca08dcad79e6b9676b0960b80c71d757fedab268b7aa2d0705bb16089a  kodi-inputstream-adaptive-22.3.25-Piers.tar.gz
- sha256  48632d57fbb6ab8f50cbf4deced5c91e733fa7ff292687c4816b77f28e483df9  LICENSE.md
- sha256  02f864f3e07456785625968022ce811c5640301bfd2ae70963efea89d306790a  LICENSES/README.md
- sha256  0b7f5dcb3d2c28ff78d999786028930e762df0baa2f52955782e378ec5b636a8  LICENSES/BSD-2-Clause-Views
-diff --git a/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.mk b/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.mk
-index 59fc228e4b..d8492e38b1 100644
---- a/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.mk
-+++ b/package/kodi-inputstream-adaptive/kodi-inputstream-adaptive.mk
+-sha256  962c47a949377bf22f45b8af4c271fef409971ff06e24db1bfc379ada84cf7b2  kodi-pvr-dvbviewer-22.3.2-Piers.tar.gz
++sha256  850dd750052ca46088840bde21eb6fba83a41ac403b2191bb1e5fd8d3c6ceed2  kodi-pvr-dvbviewer-22.4.0-Piers.tar.gz
+ sha256  310782e1abd43c4de6217c513e328bddf999d39302d67c6e05b10a59959827af  LICENSE.md
+diff --git a/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.mk b/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.mk
+index 03fbac7f31..5a15a8bfd5 100644
+--- a/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.mk
++++ b/package/kodi-pvr-dvbviewer/kodi-pvr-dvbviewer.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--KODI_INPUTSTREAM_ADAPTIVE_VERSION = 22.3.24-Piers
-+KODI_INPUTSTREAM_ADAPTIVE_VERSION = 22.3.25-Piers
- KODI_INPUTSTREAM_ADAPTIVE_SITE = $(call github,xbmc,inputstream.adaptive,$(KODI_INPUTSTREAM_ADAPTIVE_VERSION))
- KODI_INPUTSTREAM_ADAPTIVE_LICENSE = \
- 	BSD-2-Clause-Views \
+-KODI_PVR_DVBVIEWER_VERSION = 22.3.2-Piers
++KODI_PVR_DVBVIEWER_VERSION = 22.4.0-Piers
+ KODI_PVR_DVBVIEWER_SITE = $(call github,kodi-pvr,pvr.dvbviewer,$(KODI_PVR_DVBVIEWER_VERSION))
+ KODI_PVR_DVBVIEWER_LICENSE = GPL-2.0+
+ KODI_PVR_DVBVIEWER_LICENSE_FILES = LICENSE.md
 -- 
 2.53.0
 
