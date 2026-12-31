@@ -1,112 +1,113 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A524606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7E0606A31F
 	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 15:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=RL/JVthV;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=I6H0ZF6i
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=K6F7q4OX;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=jIGqsto9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E8B6B6071B;
+	by smtp4.osuosl.org (Postfix) with ESMTP id 090DE40643;
 	Thu, 31 Dec 2026 15:16:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f6RnCk5lw_ky; Thu, 31 Dec 2026 15:16:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org DF532606FF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798730197;
-	b=SY44pX6RUNkwVhn1SoGGFELf/1ybaKacFuqcHdgWbsNzT4FUIpXbTDZT8crQ1bmvBk4D
-	 jMEgYQ35b6npqDdPcPttT4qR7W0igC2geVtUMUQ+oRLUIPm0/dPeCzPFBdJGKvjF1CVno
-	 1KmeXJPLdcACusNYH1fUqPRdTTvRf/KpnXrs6g4Z1aHxf9XA7CwhCJ09/D1WuFG6okHWG
-	 TWtn48i8CgeZstCfCRHhx24miOmTw4xRqu4I9i6KOUW7hHMcx/mn0JvmUDEcViNNBjP01
-	 ECz/rzxnThh2ZvqYalfCYLsToE8vCiDGV0fA9FP4Jm8WyBnavdIeO9be9HkNcLcT8PQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cJx1kOpRPHFC; Thu, 31 Dec 2026 15:16:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5E495405A4
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798730194;
+	b=fvHEFqBE0rmqGePGSXs2EvpnZRcLgSqeazq3fgtFweaMkSr2jOyEdZdxGNA9LATP9R2s
+	 t174Nc8Kcbv+wBHX+fJKwcf/er5FUIBFO9jB158RV47HzGncteWoSzZtCnvnN0NQJ08pm
+	 CjBBC9Bok7JchJyMKWTYCVJqvYK12xCsUzT4J+I56ukfJoyXA5foTKfHA/I3d4eYM7Adu
+	 2lWTmA0kzg6zK42kO+L7O2Vgan9W58dF7ONYyI+l+7ki/WKJ9XJgWRUxLIgvp8UFTaRdg
+	 JAGV2AoA0ffs235HMP4C3w0WABGHq3XvB0hbbtk8dnuH63Svkc81+BQ/6djPfHwMq9w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798730197;
+	c=relaxed/relaxed; t=1798730194;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Date:Message-ID:X-Mailer:In-Reply-To:
+	 DKIM-Signature:From:To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:X-CMAE-Envelope:Subject:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Cc:Content-Type:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
 	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=/knZLOtSBXFejZrXDGS+fkCAnaowEyWiHXGSi/y5tLI=;
-	b=LlcVJV7gaq5Gwog+XLh7vW2hS8FdEB9jvV6DOmygbl+5jGB6aBpevFBlUyccgfVy3i+v
-	 SbGC26UuT/Xle470vPiNQmgtiaHN17pzdBO0utb7n/VrIyZzAGDeSdrAKxo07WwzV7CaG
-	 ghGpcG3R43PgpPXMytnMlK0g55TDMIDFO4SNcnrS9RpuglBPdbIThkJ4MsTeayp0yW0NR
-	 eI2ppgTnRAS1qAp5JctLiKLUSS9TacquLaw5mFKwl1i/Sb/DZd6R71wfhvhbeajwzbzcp
-	 hTRjhLsl78JDTzfmgobVB/P6mbConaH5cjLGy7wlp344iCm5IZW9lDN/tgzwPVpWP+g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=Mb4qPzES+5/I6cTqeEp6kJOVxvRh10r0butpHlgyhKk=;
+	b=gJrTmPGO7FokSmif2o0gkazEHovtZh4y4yOnoWz0+ertR8z1jNSHz2UcHYyRMdJxuW8u
+	 Iuk7I5eMTUeMGgw+JhsN3ih6LkU+87S+c1X5zwQNNU8oo0KvE0w4qqbE+Oa2Sc7ij8XmD
+	 A28B6bziN+9YImTBzK2lWGVzLBpwF8Ui+ajSB3NSQ7NQ/Omre2JGcydxiO6vlV8RSKF43
+	 m8bAf+Ib5xZDhLzEOFWen+GoXJkVXRrYxCezpudvki9H4IMEjbhTvY/oyNvywKvBSZiFz
+	 0brWiqiS/g9fdJf7r8hakBDILjQjHbRas0tlvj7h8q7bJ8Ni0r9KraekuZVAFXZ8y8Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798730197;
-	bh=/knZLOtSBXFejZrXDGS+fkCAnaowEyWiHXGSi/y5tLI=;
-	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
+	s=default; t=1798730194;
+	bh=Mb4qPzES+5/I6cTqeEp6kJOVxvRh10r0butpHlgyhKk=;
+	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Cc:From;
-	b=RL/JVthV0UoAUlGWZfzRzhVhEcG2rfzFnyTDBJOfXrsIqTjKEKbxB3W2Bqpmag2nl
-	 cG5oF/GMsugo4PIJa3DlvJIdqOaUgjTJ0w6fMc9xv20Le8+dlkPQhs+MtsP5cC4jZy
-	 02YZ3bmLJdMQmhLWKJvBKreMQD+9wJqNJUFnAhWuYzWpUsuPGo9LjbTVZ5LKLCWOEF
-	 eCGT86qqtlVBKk8bVM1jJru/3a6AczDHw3cj/Cai2yIAIexejCRpuV0HCX4lwAYZgt
-	 hKNJR1bagD3sKVkYknSkYfq1DlJk6p90Lpc672NKbhCFOObxBaxoBgszHoDsxDzj6d
-	 4EKaWFUNhH6VQ==
+	 From;
+	b=K6F7q4OXVxxvKRdLCTq0XtnEKzgTbIk2l4xWV8+zRPxdS4lpbKPU8xyuuyWRCdSM4
+	 3vnrSH8yPhyDhemhX5EWJMHtiaDAr6TRcsZp7NWqIDLdexKYzuDZLZddk5lqTcAxpc
+	 JD43PLMSWgE4uAe60ne79uk7gPF2c/i3y3kI+fQVRZKvR2MaX2XwzG8udgLKDyxTwW
+	 mVmhB47FgV+mDA7nndRszCKfMoYE3WH3uKX+QxD99F8OPP92MBq0dWoi88PbJDb0OA
+	 r6FRBJtlwQV2RnsQ8imHNo6HeIC+X0lbYuDaUDvUoWeo/JyaFakSDFeldQtTBAvh1j
+	 4wxkMfkvZfAsQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DF532606FF;
-	Thu, 31 Dec 2026 15:16:36 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 9D987F21
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5E495405A4;
+	Thu, 31 Dec 2026 15:16:34 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8933E2F5
  for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 8E14880BA4
+ by smtp1.osuosl.org (Postfix) with ESMTP id 77B9180BAD
  for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gbyRtqyBIV8u for <buildroot@buildroot.org>;
+ id y1uH-a3Uc0-p for <buildroot@buildroot.org>;
  Thu, 31 Dec 2026 15:16:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 4794A80BA6
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3F56F80BA9
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=62.149.158.217
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.158.217;
- helo=smtpcmd01-g.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
- receiver=<UNKNOWN> 
+ arc=none smtp.remote-ip=62.149.156.176
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.156.176;
+ helo=smtpcmd15176.aruba.it;
+ envelope-from=giulio.benetti@benettiengineering.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=benettiengineering.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
- header.s=a1 header.b=I6H0ZF6i
-Received: from smtpcmd01-g.aruba.it (smtpcmd01-g.aruba.it [62.149.158.217])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 4794A80BA6
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:29 +0000 (UTC)
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it
+ header.a=rsa-sha256 header.s=a1 header.b=jIGqsto9
+Received: from smtpcmd15176.aruba.it (smtpcmd15176.aruba.it [62.149.156.176])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3F56F80BA9
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:16:30 +0000 (UTC)
 Received: from localhost.localdomain ([87.2.175.133])
  by Aruba SMTP with ESMTPSA
- id jHtDxzhwQLOpzjHtDxPa8V; Thu, 31 Dec 2026 16:16:27 +0100
+ id jHtEx8EjR75O9jHtExbnD9; Thu, 31 Dec 2026 16:16:28 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
- t=1798730187; bh=IvAVlb9IryS7V32bCyaoLk5ayNIlraEdQFKyGh+ABIM=;
+ t=1798730188; bh=QrLdRvi4aIeKyKybcfnXk7Oigva88BXgS4Vv2X+DbJ8=;
  h=From:To:Subject:Date:MIME-Version;
- b=I6H0ZF6i+eOsyAFP8zTGC3VBbWau1gOQ1tIELOIS8r9YqwtEniOEc38NTwWHnmBRo
- 4SFXZMAp47HtGzgLJw1TCspX7HfN0kCfCL1ouNlSOEASff3na6y/sfS/v95acTZedU
- Fd0dbyk3+LyRwTtML16AjWpMz4a1hG4PMeK/zV+6qsVuZ49JuecBsEW9m5driSNFoi
- A+BEBwnWG8zDuAUJ/r9YAJj8M+0aYq0y0pe6h2z31hubcPsb9UQBiRcOu/AfIEUU3u
- 59Vr9b0uSW8XskCXBzbB1ayD/JZNj8xnh7qYnGMQxSJHxxmoV+nVEdWXEjqY7SmLXp
- H4AI824TY9rLA==
+ b=jIGqsto9eDsfTTs6tn9kB94yU9xa3/ISsmpRpkITWegg9N4z1WQ5ppm8GQPTiAdi9
+ m531CM08DEIr1V/uKJNjwmKQnyR1JZO6dImWtr6b4MYWOewuuH4p5MQnHTr3pGYipT
+ W/svuRFc6DGoFZUm57QvMiKhEgsYlvT5lgP3AwCRDIbTbjMeqHDZgnVPzAMi5R2XXb
+ LosqSEAYVHPbDAELGUXkfnpehFA2oC/5u99ET2EYA5Nbigkw+E0ae2qqXXa0/Xqcr6
+ VSGv2r2SUM076Q7zlbqVPLmnzL0QFwpVkBt1qwP2/Dsj6r/a29GFkV5C2AzUzzBBkx
+ D+h/TFrJUipbw==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: buildroot@buildroot.org
-Date: Thu, 31 Dec 2026 16:16:24 +0100
-Message-ID: <20261231151626.2497602-3-giulio.benetti@benettiengineering.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Alex Michel <alex.michel@wiedemann-group.com>
+Date: Thu, 31 Dec 2026 16:16:26 +0100
+Message-ID: <20261231151626.2497602-5-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261222083950.198742-11-giulio.benetti@benettiengineering.com>
-References: <20261222083950.198742-11-giulio.benetti@benettiengineering.com>
+In-Reply-To: <20261222083950.198742-15-giulio.benetti@benettiengineering.com>
+References: <20261222083950.198742-15-giulio.benetti@benettiengineering.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CMAE-Envelope: MS4xfD704xjObVv7CUvhABJRHaHrFyGfVbQwvYsSoyD6d9By7Wm35GfN0+wQ73QZAGKVgv0mmNHXpbNa6AMpI627bcaJGABWk1gcoTu9oG1pQO/s2DsAHVyt
- WNEWACGbPJtGKxzh1D/UcXLlqrojuplEgqmlxGM5yG67VuVs99jNOJYY5+h5g8asxRL+GLQJ3xR8qSdOiCLoW/6baV21I6qAf4B9HjhG9LJCNUnk8Ei1gB4y
- kwlkqzPEoSepeipBQ/rDwaYjHLtXThk/6F1JA0wREnbMaXol26g/UfKGCZgdLbvt+xFJ0L3dpxY77hw+n3umzkY+JjdPlKrRc7DkK2IlBd0=
-Subject: [Buildroot] [PATCH v2] package/httping: fix uClibc build with
- gettext
+X-CMAE-Envelope: MS4xfOi7ZtB0ATtuXo/FS3+sU7jzhHrvoxaWKHD6wVPD9LQEIMxmJiMPe8DQEZaBkvl4DjgfaVZKwtTVculCbFcVKLgKHIOAy7txqvizG2VB0PPwqu+2qO3Y
+ 7TfuiDYI46BlabkCAD/vgN8mCBLCwQIIJ8/57/tvhjPm7XaBOMHI/CZgDBgoVqR5Ka9O5wd6aU6vGOw8lJPEvGg4T+YR+lhG+GfFc907XyFwDcj5d1K8nHcy
+ 0KQEBIZgDZkhphfJZNwVmPtPh/RxDdIQXrAazmR4KAJaeJxt/j6hczf24dM8ISzzca4zvrCtczVsmGVIMngdvQ==
+Subject: [Buildroot] [PATCH v2] package/libzenoh-pico: fix debug build
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -116,158 +117,70 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Cc: Gilles Talis <gilles.talis@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-main.c defines _GNU_SOURCE only after including libintl.h, which pulls
-in <features.h>, so the define has no effect. uClibc declares
-strcasestr() only with _GNU_SOURCE, so with gettext enabled the build
-fails:
+With BR2_ENABLE_RUNTIME_DEBUG, zenoh-pico is built as a CMake Debug
+build, which uses -Werror. With -Ofast, or with -O2 and -O3 without
+-fPIC, GCC inlines more functions and gives new warnings:
 
-  main.c:2061:42: error: implicit declaration of function 'strcasestr'; did you mean 'strcasecmp'? [-Wimplicit-function-declaration]
+  src/collections/string.c:208:5: error: 'strncpy' output truncated before terminating nul copying as many bytes from a string as its length [-Werror=stringop-truncation]
+  src/protocol/codec.c:33:9: error: 'tmp' may be used uninitialized [-Werror=maybe-uninitialized]
 
-glibc declares strcasestr() by default, so it is not affected.
+The first one is a false positive, because the next line adds the
+terminating nul:
 
-Backport the upstream commit that defines _GNU_SOURCE first.
+  strncpy(dst, src, size - 1);
+  dst[size - 1] = '\0';
 
-The wrong order came with the bump to ffb9201, which is in 2025.02.x.
-Before GCC 14 it was only a warning.
+In the second one, tmp is not set only when decoding fails, and then
+the function returns an error.
+
+Which warnings GCC gives depends on its version and on the
+optimization level, so remove -Werror. Adding -Wno-error to
+CMAKE_C_FLAGS does not work, because zenoh-pico adds its -Werror after
+it.
+
+Upstream uses -O0 for debug builds, where GCC does not give these
+warnings. We see them since we dropped -O0, which is in 2025.02.x too.
 
 Fixes:
-https://autobuild.buildroot.org/results/1e4ddfbfc24e9e19aa89e698b7d344666569d3a2
+https://autobuild.buildroot.org/results/8aa8ed3ffc547ced61f662709c4bdf2c14a6b0e7
 
-Fixes: 605d17e56fe7 ("package/httping: bump to version ffb9201042813c58d020df41697f6445df96f438")
+Fixes: 0b785f5b0636 ("package/libzenoh-pico: fix debug+fortify glibc builds")
 Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Reviewed-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
 Changes v1 -> v2:
-  - add the Fixes tag: the problem is there since the bump to ffb9201,
-    2025.02.x is affected (Thomas)
-  - mention that only uClibc is affected
-  - add Yegor's Reviewed-by, the patch itself is unchanged
+  - remove -Werror from libzenoh-pico.mk instead of adding a patch.
+    -Wno-error in CMAKE_C_FLAGS does not work (Thomas)
+  - explain the warnings and since when they happen (Thomas)
 
-2025.02.x has version ffb9201, where the main.c hunk of the backport
-does not apply. I have an adapted patch for that branch.
+ package/libzenoh-pico/libzenoh-pico.mk | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
- ...ngs-with-_FORTIFY_SOURCE-and-gettext.patch | 99 +++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 package/httping/0001-Fix-build-warnings-with-_FORTIFY_SOURCE-and-gettext.patch
-
-diff --git a/package/httping/0001-Fix-build-warnings-with-_FORTIFY_SOURCE-and-gettext.patch b/package/httping/0001-Fix-build-warnings-with-_FORTIFY_SOURCE-and-gettext.patch
-new file mode 100644
-index 0000000000..ab8b71bd63
---- /dev/null
-+++ b/package/httping/0001-Fix-build-warnings-with-_FORTIFY_SOURCE-and-gettext.patch
-@@ -0,0 +1,99 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Yegor Yefremov <yegorslists@googlemail.com>
-+Date: Sat, 24 Oct 2026 20:20:51 +0200
-+Subject: [PATCH] Fix build warnings with _FORTIFY_SOURCE and gettext
+diff --git a/package/libzenoh-pico/libzenoh-pico.mk b/package/libzenoh-pico/libzenoh-pico.mk
+index 6e05ae340c..924a3fd482 100644
+--- a/package/libzenoh-pico/libzenoh-pico.mk
++++ b/package/libzenoh-pico/libzenoh-pico.mk
+@@ -11,4 +11,11 @@ LIBZENOH_PICO_LICENSE_FILES = LICENSE
+ LIBZENOH_PICO_SUPPORTS_IN_SOURCE_BUILD = NO
+ LIBZENOH_PICO_INSTALL_STAGING = YES
+ 
++# Debug builds use -Werror, which fails on warnings that depend on the
++# compiler version and on the optimization level
++define LIBZENOH_PICO_NO_WERROR
++	$(SED) 's/ -Werror / /' $(@D)/CMakeLists.txt
++endef
++LIBZENOH_PICO_POST_PATCH_HOOKS += LIBZENOH_PICO_NO_WERROR
 +
-+With -O2 -D_FORTIFY_SOURCE=2, glibc marks fgets(), asprintf() and
-+vasprintf() as warn_unused_result, and a (void) cast does not silence
-+it. Check the return values instead:
-+
-+- new_version_alert(): treat a failed fgets() as an empty version so
-+  the alert is shown
-+- status_line(): only print the line if vasprintf() succeeded
-+- format_value(): exit on asprintf() failure, its callers can't handle
-+  NULL
-+
-+Also define _GNU_SOURCE in main.c before including config.h and
-+libintl.h. libintl.h pulls in <features.h>, so with USE_GETTEXT=ON the
-+later _GNU_SOURCE had no effect, strcasestr() was implicitly declared
-+as returning int and its 64-bit pointer result got truncated.
-+
-+Fixes: https://github.com/folkertvanheusden/HTTPing/issues/74
-+
-+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-+
-+Upstream: https://github.com/folkertvanheusden/HTTPing/commit/6f8873f512d703d258acd9268ccd8432168c600d
-+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
-+---
-+ help.c  | 3 ++-
-+ main.c  | 2 +-
-+ nc.c    | 8 +++++---
-+ utils.c | 3 ++-
-+ 4 files changed, 10 insertions(+), 6 deletions(-)
-+
-+diff --git a/help.c b/help.c
-+index 42b5237..ebfa902 100644
-+--- a/help.c
-++++ b/help.c
-+@@ -20,7 +20,8 @@ void new_version_alert(void)
-+ 	{
-+ 		char buffer[4096], *dummy = 0x00;
-+ 
-+-		fgets(buffer, sizeof buffer, fh);
-++		if (!fgets(buffer, sizeof buffer, fh))
-++			buffer[0] = 0x00;
-+ 
-+ 		fclose(fh);
-+ 
-+diff --git a/main.c b/main.c
-+index 8b0d079..c37f913 100644
-+--- a/main.c
-++++ b/main.c
-+@@ -1,10 +1,10 @@
-+ /* Released under AGPL v3 with exception for the OpenSSL library. See license.txt */
-+ 
-++#define _GNU_SOURCE
-+ #include "config.h"
-+ #if INTL_FOUND
-+ #include <libintl.h>
-+ #endif
-+-#define _GNU_SOURCE
-+ #ifndef __USE_XOPEN
-+ #define __USE_XOPEN
-+ #endif
-+diff --git a/nc.c b/nc.c
-+index 80f8812..be1e5a0 100644
-+--- a/nc.c
-++++ b/nc.c
-+@@ -404,9 +404,11 @@ void status_line(char *fmt, ...)
-+ 
-+         va_start(ap, fmt);
-+ 
-+-	vasprintf(&line, fmt, ap);
-+-        myprint(w_line2, line);
-+-	free(line);
-++	if (vasprintf(&line, fmt, ap) != -1)
-++	{
-++		myprint(w_line2, line);
-++		free(line);
-++	}
-+ 
-+         va_end(ap);
-+ 
-+diff --git a/utils.c b/utils.c
-+index 01c23f8..3e56379 100644
-+--- a/utils.c
-++++ b/utils.c
-+@@ -111,7 +111,8 @@ char * format_value(double value, int digits_sig, int digits_nsig, char abbrevia
-+ 	if (mul[0])
-+ 		digits_sig--;
-+ 
-+-	(void)asprintf(&out, "%*.*f%s", digits_sig, digits_nsig, value / div, mul);
-++	if (asprintf(&out, "%*.*f%s", digits_sig, digits_nsig, value / div, mul) == -1)
-++		error_exit(gettext("asprintf failed"));
-+ 
-+ 	return out;
-+ }
-+-- 
-+2.47.3
-+
+ $(eval $(cmake-package))
 -- 
 2.47.3
 
