@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA1A606A31F
-	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 15:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FFC606A31F
+	for <buildroot@archiver.kernel.org>; Thu, 31 Dec 2026 15:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=gaAi/qt6
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YXRuC6Ft
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EB4C060726;
-	Thu, 31 Dec 2026 15:00:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 00FB340651;
+	Thu, 31 Dec 2026 15:00:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id oeLRAuqmd3-K; Thu, 31 Dec 2026 15:00:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 377C160707
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798729236;
-	b=m7VKaeE6QBjKKEoXKZ8NRNxPYH8uuguDBF9gf/jRF5YoSBCjuQIaOdQwcMFv9nagY3aF
-	 2EKbzyxKHIuVsGQjJDXwQ6Q8OESC3FiWA7x4lhLAQqLmHRG6ToHavUd0SyuUvn5SYV2TH
-	 QDIgwm1TVtbGdtMpRX+ouZaPaGFzS0fs6CzR1QJTakmmFlWXgKZy4BdOcZ+yWdCot0EYG
-	 llh+6c0O2W6yCGQvymcTyW62hI1YOLDA+3Qv/+mRJykwCfqV/163esLu6lLaadz0mnOKC
-	 Y/HbZKhB5UTaNASJZUXUWAbKERJTrBgC+zHnvbS2eQyjQ7PwLdH75sbzDNS1Z0mEaqQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eCn5mOhRqF9c; Thu, 31 Dec 2026 15:00:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org A558D4062C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798729239;
+	b=nQkzW87LuXEone3AjhwMq2K4Pj9fyB4CiXPE6AMwByMIaW7P9ylEOPjvxYK/2IcFhP2f
+	 /cA0Q+wriJ6iClMwy/lrPpYO71Tgk0Mn6nnabPKfJtEgi4vp1FAyTX8ILn+KpyYsKgufi
+	 NqpqeeViDRd1+P9FTuBdKpl5x4aJ9nWTQ9i1HLz9Jp1+NKFC6awVsIA1rxqOidGWnbnaX
+	 dhIRvbb0NvT6hng972sQfKAdW47GiC4+kxwBBCIW9QD5f3K0M6K3K6QVj9YG4YHgKuBP+
+	 Q7sALkOqzSmnZQHE/avIn+9S2wbKHxMWZgk50nRW3AayQ4LE7QBWuhisSw0jQVAJkxA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798729236;
+	c=relaxed/relaxed; t=1798729239;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,67 +31,67 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=BbPjPm0A4FFM14YL36UM1D/WKgp7jlZvhVu2J4LL0F4=;
-	b=YVZ4f+eZfFa7f1cS6UI/RqwD/Q35EczKWpaENbOL6vjXrn2E8cHaPH9Fv3qDibT2ZoPC
-	 cpAB6n0Td2EzJUx5p3yXe0Yk3lIT7E/P5uqwoJF0QZKCAv+ZsW7B0u8+v7dH9pAdNi9jJ
-	 hlPQSSgf1o2o9deIsFABdBQx1vSLCZSMwU2ilfwHjVSlJqJoheeeoxpRrIaQv4bonvP/o
-	 llApAvvYXlPUKAkOVXR1KSeSJriGdRCvC+dUY+7EDpx8kdR6bKQxNIn4eFMBj9ws6AkWP
-	 ei2PgDR6KVEQCCCFvSZprHVcFMGCXyj0WUnr3CeE3g7xBKZk1TryA+RXbeytOuGmWtg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=66IgI4iryud/3pnVmVe7jzKCqIrEbAKT1PoUx4MVspQ=;
+	b=a1uQ2lQPtQiCBNoWbENPS356BfL/ZIFnyBaopMJk+8D7RqxPQsvwk6gI+OO+FwNfsFUv
+	 FzbGjuaB4r2Now+6tRpOmjq0evDgsQtQlbTpF/mvpGDr11KGADnMUUt4iJxCt3PU5n9X8
+	 k3fGwlehNa4oQV15jSkfYUF+qQbm1kGLQwzoC9PyAkzA/SIRpOe1EytpxsYjuetQfRR7l
+	 9r3Uv+hhr4NwzPN3VhJSGIrDQ8dJb9DSrBJcvoB89gADhhSDIgrf7OXEl65iY4ZmLBA5u
+	 eycKqfAwHmoRdy3aob1JQre9VgxCU2WykzuIirc+eek78SwrzAIvV3zshLfsuPBiuZQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798729236;
-	bh=BbPjPm0A4FFM14YL36UM1D/WKgp7jlZvhVu2J4LL0F4=;
+	s=default; t=1798729239;
+	bh=66IgI4iryud/3pnVmVe7jzKCqIrEbAKT1PoUx4MVspQ=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=gaAi/qt6b/52Uuei7dOvNjrSHziA5rKaJ5tceeXCfVz0iwqzzl8KAJyRDcqJswn32
-	 in75yQqjZBUwYjXumIlM1ozlJPDMQFdJgQYqUbKy4zcHvZyevIkmmTI5Cqagh8YDWG
-	 ZwmxAYbeIfsmVvLSYu6Rn7b8ano6ievJvohMLYyU6nb7nu/Sx5DVSmqDSK1g/ttjLw
-	 MS/vnTogi9LWqq/TMp+efBOqHoToHR3lAOS8EhmlUUmQsCtIV0n8z0T8377nwhdT9e
-	 jiMmLU3H4qhTRLn6qK1rXQOKEjfj8/UinqyIWjiY+Vo+J+rynAj67bD2Ae89xVpkec
-	 EPaGlztsVF10Q==
+	b=YXRuC6FtRCEmukyf1g4CNyyB3HWX0AIrEp57SUgH+5rSzOqQ1NG1lmVIrDrrFrvMr
+	 HTFcgfRupXoiO7lJNEvRFRq5eAf3uKScI87Z4J5gfx1+AE/Po5fp9DvbTOcvoxWer+
+	 7Dt3dkCd4eywh0CX9ugm324lNv589U64wMmnLU0nfl2UOkZ98et1To6Vw54lx9UjPM
+	 hgKn28/WNrQFjCcQSrW/6mZTSvOn/gEqjhrntQ2JECD3FVpepQF2oKTnASjYr2xKfS
+	 FQt/qNNELvowz7uwvqzuoxikqzxBuzvrGE+kgP4btq+pU58G1ApmHmjdyh69Z54dne
+	 1FEcLYW5tdV4w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 377C160707;
-	Thu, 31 Dec 2026 15:00:36 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 9B14D2F5
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A558D4062C;
+	Thu, 31 Dec 2026 15:00:39 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id BB81F448
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 8CD1C80B9C
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:33 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id B92FC4062C
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SgsO6iloihsn for <buildroot@buildroot.org>;
- Thu, 31 Dec 2026 15:00:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org ABD8D80863
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id J8njlCKAJtES for <buildroot@buildroot.org>;
+ Thu, 31 Dec 2026 15:00:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 7372840552
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
  helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ABD8D80863
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7372840552
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:32 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id 3D6C94E40388
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:29 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 701B94E4038A
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 0C3A860343
- for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:29 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 2A45C60343
+ for <buildroot@buildroot.org>; Thu, 31 Dec 2026 15:00:30 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 8184A1155006C; Thu, 31 Dec 2026 16:00:28 +0100 (CET)
+ with ESMTPSA id 83DDF1155006D; Thu, 31 Dec 2026 16:00:29 +0100 (CET)
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Date: Thu, 31 Dec 2026 16:00:22 +0100
-Message-ID: <20261231150025.383082-2-thomas.petazzoni@bootlin.com>
+Date: Thu, 31 Dec 2026 16:00:23 +0100
+Message-ID: <20261231150025.383082-3-thomas.petazzoni@bootlin.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231150025.383082-1-thomas.petazzoni@bootlin.com>
 References: <20261231150025.383082-1-thomas.petazzoni@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH 2/3] package/odb: fix build with host GCC 15
+Subject: [Buildroot] [PATCH 3/3] package/odb: fix build with host GCC 16
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -108,199 +108,175 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-host-odb 2.4.0 fails to build with GCC 15:
+host-odb 2.4.0 still fails to build with GCC 16 after the GCC 15 fix:
 
-- The plugin API changed: source_location and location_t must now come
-  from <line-map.h>, and the lookup_template_class() signature changed.
-  Backport upstream commit 41c8ccaf ("Preliminary adjustments for GCC 15
-  plugin API changes").
+- GCC 16 plugin headers use C++14 features (auto return type without
+  trailing return type), so build host-odb with -std=c++14 when the
+  host GCC is 16 or newer, keeping -std=c++11 for older GCC versions.
 
-- The diagnostic_context::printer member used in validator.cxx is gone.
-  Backport upstream commit 430d1036 ("Reimplement has_lt_operator check
-  without full instantiation"), which disables this code path and
-  reimplements the check using SFINAE.
+- Backport the upstream adjustments for the GCC 16 plugin API changes
+  (commit 9a82046a).
 
+- GCC 16 diagnostics/context.h declares a global xml namespace, which
+  conflicts with cutl::xml used by ODB 2.4.0 through "using namespace
+  cutl". Add a namespace alias in semantics::relational and qualify the
+  xml:: uses in generator.cxx. Upstream replaced cutl::xml with
+  libstudxml in 2.5.0, so this workaround is specific to 2.4.0.
+
+Fixes: https://autobuild.buildroot.org/results/a0b120eec1d704b66a3f8aa2c02e819bbad92989/
 Assisted-by: DeepSeek Flash Latest
-Fixes: https://autobuild.buildroot.net/results/317b6a3e3090f951322e32f288f5c3162df57d04/
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 ---
- ...stments-for-GCC-15-plugin-API-change.patch | 68 +++++++++++++++
- ...lt_operator-check-without-full-insta.patch | 86 +++++++++++++++++++
- 2 files changed, 154 insertions(+)
- create mode 100644 package/odb/0015-Preliminary-adjustments-for-GCC-15-plugin-API-change.patch
- create mode 100644 package/odb/0016-Reimplement-has_lt_operator-check-without-full-insta.patch
+ ...stments-for-GCC-16-plugin-API-change.patch | 34 +++++++++
+ ...-ambiguity-with-GCC-16-xml-namespace.patch | 74 +++++++++++++++++++
+ package/odb/odb.mk                            |  6 ++
+ 3 files changed, 114 insertions(+)
+ create mode 100644 package/odb/0017-Preliminary-adjustments-for-GCC-16-plugin-API-change.patch
+ create mode 100644 package/odb/0018-Avoid-ambiguity-with-GCC-16-xml-namespace.patch
 
-diff --git a/package/odb/0015-Preliminary-adjustments-for-GCC-15-plugin-API-change.patch b/package/odb/0015-Preliminary-adjustments-for-GCC-15-plugin-API-change.patch
+diff --git a/package/odb/0017-Preliminary-adjustments-for-GCC-16-plugin-API-change.patch b/package/odb/0017-Preliminary-adjustments-for-GCC-16-plugin-API-change.patch
 new file mode 100644
-index 0000000000..7e325bde7b
+index 0000000000..080c66cb2a
 --- /dev/null
-+++ b/package/odb/0015-Preliminary-adjustments-for-GCC-15-plugin-API-change.patch
-@@ -0,0 +1,68 @@
-+From e10c6555884b1df85ace36380803aee46d87aa02 Mon Sep 17 00:00:00 2001
++++ b/package/odb/0017-Preliminary-adjustments-for-GCC-16-plugin-API-change.patch
+@@ -0,0 +1,34 @@
++From e0e0f973d0cdd985557a30db8d36ae973d7a8805 Mon Sep 17 00:00:00 2001
 +From: Boris Kolpackov <boris@codesynthesis.com>
-+Date: Mon, 6 Jan 2025 14:44:56 +0200
-+Subject: [PATCH] Preliminary adjustments for GCC 15 plugin API changes
++Date: Tue, 10 Feb 2026 09:25:03 +0200
++Subject: [PATCH] Preliminary adjustments for GCC 16 plugin API changes
 +
-+Based on the GCC 2024-12-31 snapshot as packaged by Debian.
++Based on the GCC 2026-02-03 snapshot as packaged by Debian.
 +
-+Upstream: https://git.codesynthesis.com/cgit/odb/odb/commit/?id=41c8ccaffd14f4a17f5dcb0f1f5b136d2fd76b65
++Upstream: https://git.codesynthesis.com/cgit/odb/odb/commit/?id=9a82046aeef6b9b4deee08ee7b7ee5214b9556de
 +Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 +---
-+ odb/gcc-fwd.hxx   | 4 ++++
-+ odb/gcc.hxx       | 2 +-
-+ odb/processor.cxx | 9 ++++++++-
-+ 3 files changed, 13 insertions(+), 2 deletions(-)
++ odb/plugin.cxx | 5 +++++
++ 1 file changed, 5 insertions(+)
 +
-+diff --git a/odb/gcc-fwd.hxx b/odb/gcc-fwd.hxx
-+index 618b106b..39c7e111 100644
-+--- a/odb/gcc-fwd.hxx
-++++ b/odb/gcc-fwd.hxx
-+@@ -20,8 +20,12 @@
-+ #  undef SAFE_CTYPE_H
-+ #  include <coretypes.h>
-+ 
-++#if BUILDING_GCC_MAJOR >= 15
-++#  include <line-map.h> // location_t (included anyway by above headers)
++diff --git a/odb/plugin.cxx b/odb/plugin.cxx
++index 892f27cb..378d15e7 100644
++--- a/odb/plugin.cxx
+++++ b/odb/plugin.cxx
++@@ -149,8 +149,13 @@ start_unit_callback (void*, void*)
++   //
++   cpp_buffer* b (cpp_get_buffer (parse_in));
++   _cpp_file* f (cpp_get_file (b));
+++#if BUILDING_GCC_MAJOR >= 16
+++  cpp_dir* d (_cpp_get_file_dir (f));
+++  char const* p (_cpp_get_file_path (f));
 ++#else
-+ typedef unsigned int source_location; // <line-map.h>
-+ typedef source_location location_t;   // <input.h>
++   cpp_dir* d (cpp_get_dir (f));
++   char const* p (cpp_get_path (f));
 ++#endif
 + 
-+ #else // GCC < 6
++   cpp_file_prefix* fp (reinterpret_cast<cpp_file_prefix*> (f));
 + 
-+diff --git a/odb/gcc.hxx b/odb/gcc.hxx
-+index d8ad590f..40b9ec8d 100644
-+--- a/odb/gcc.hxx
-++++ b/odb/gcc.hxx
-+@@ -177,7 +177,7 @@ INCLUDED_FROM (line_maps* set, const line_map_ordinary* map)
-+   return linemap_included_from_linemap (set, map);
-+ }
-+ 
-+-inline source_location
-++inline location_t
-+ LAST_SOURCE_LINE_LOCATION (const line_map_ordinary* map)
-+ {
-+   return (((map[1].start_location - 1
-+diff --git a/odb/processor.cxx b/odb/processor.cxx
-+index 8f273545..1edc8545 100644
-+--- a/odb/processor.cxx
-++++ b/odb/processor.cxx
-+@@ -1935,7 +1935,14 @@ namespace
-+       // specialization for this type.
-+       //
-+       tree inst (
-+-        lookup_template_class (t, args, 0, 0, 0, tf_warning_or_error));
-++        lookup_template_class (t,
-++                               args,
-++                               0,
-++                               0,
-++#if BUILDING_GCC_MAJOR < 15
-++                               0 /* entering_scope */,
-++#endif
-++                               tf_warning_or_error));
-+ 
-+       if (inst == error_mark_node)
-+       {
 +-- 
 +2.98.0
 +
-diff --git a/package/odb/0016-Reimplement-has_lt_operator-check-without-full-insta.patch b/package/odb/0016-Reimplement-has_lt_operator-check-without-full-insta.patch
+diff --git a/package/odb/0018-Avoid-ambiguity-with-GCC-16-xml-namespace.patch b/package/odb/0018-Avoid-ambiguity-with-GCC-16-xml-namespace.patch
 new file mode 100644
-index 0000000000..0b54df4302
+index 0000000000..b64178c3f0
 --- /dev/null
-+++ b/package/odb/0016-Reimplement-has_lt_operator-check-without-full-insta.patch
-@@ -0,0 +1,86 @@
-+From 672b576e6fd0aee6188e2f3abf92a85b117bcbb7 Mon Sep 17 00:00:00 2001
-+From: Boris Kolpackov <boris@codesynthesis.com>
-+Date: Wed, 24 Apr 2024 07:30:51 +0200
-+Subject: [PATCH] Reimplement has_lt_operator check without full instantiation
++++ b/package/odb/0018-Avoid-ambiguity-with-GCC-16-xml-namespace.patch
+@@ -0,0 +1,74 @@
++From 2a3e9cac963892212cbb88c5291834f286f693f3 Mon Sep 17 00:00:00 2001
++From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++Date: Thu, 31 Dec 2026 15:16:16 +0100
++Subject: [PATCH] Avoid ambiguity with GCC 16 xml namespace
 +
-+The full instantiation caused a segfault in certain cases with GCC 11.4.0
-+from Ubuntu 22.04 (but not from Debian).
++GCC 16 diagnostics/context.h declares a global xml namespace, which
++conflicts with cutl::xml imported via "using namespace cutl" when
++xml:: is used unqualified.
 +
-+Upstream: https://git.codesynthesis.com/cgit/odb/odb/commit/?id=430d1036e57ac7ce502079e245a01e3969c9e300
++Add a namespace alias in semantics::relational and fully qualify the
++uses in generator.cxx.
++
++Upstream: N/A (upstream 2.5.0 and later switched to libstudxml)
 +Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 +---
-+ odb/odb.cxx       | 33 +++++++++++++++++++++++++++------
-+ odb/validator.cxx |  5 +++++
-+ 2 files changed, 32 insertions(+), 6 deletions(-)
++ odb/generator.cxx                     | 8 ++++----
++ odb/semantics/relational/elements.hxx | 1 +
++ 2 files changed, 5 insertions(+), 4 deletions(-)
 +
-+diff --git a/odb/odb.cxx b/odb/odb.cxx
-+index af602996..c5d96865 100644
-+--- a/odb/odb.cxx
-++++ b/odb/odb.cxx
-+@@ -880,13 +880,34 @@ main (int argc, char* argv[])
++diff --git a/odb/generator.cxx b/odb/generator.cxx
++index 266b75fa..2d101059 100644
++--- a/odb/generator.cxx
+++++ b/odb/generator.cxx
++@@ -251,7 +251,7 @@ generate (options const& ops,
++           istringstream is (old_changelog_xml);
++           is.exceptions (ios_base::badbit | ios_base::failbit);
 + 
-+             // operator< test, used in validator.
-+             //
-++            // Note that typeof() cannot be used in the function signature
-++            // directly so we have to go though lt_operator_type. This means
-++            // we get diagnostics from the compiler (followed by ours) but
-++            // it's doesn't look bad plus C++98 support is on its way out.
-++            //
-+             os << "template <typename T>" << endl
-+-               << "bool" << endl
-+-               << "has_lt_operator (const T& x, const T& y)" << endl
-+-               << "{"  << endl
-+-               << "bool r (x < y);"  << endl
-+-               << "return r;"  << endl
-+-               << "}" << endl;
-++               << "const T&" << endl
-++               << "instance ();" << endl
-++               << endl;
-++
-++            if (ops.std () == cxx_version::cxx98)
-++            {
-++              os << "template <typename T>" << endl
-++                 << "struct lt_operator_type" << endl
-++                 << "{" << endl
-++                 << "typedef __typeof__ (instance<T> () < instance<T> ()) R;" << endl
-++                 << "};" << endl
-++                 << endl
-++                 << "template <typename T>" << endl
-++                 << "typename lt_operator_type<T>::R" << endl
-++                 << "has_lt_operator ();" << endl;
-++            }
-++            else
-++            {
-++              os << "template <typename T>" << endl
-++                 << "decltype (instance<T> () < instance<T> ())" << endl
-++                 << "has_lt_operator ();" << endl;
-++            }
++-          xml::parser p (is, in_log_path.string ());
+++          cutl::xml::parser p (is, in_log_path.string ());
++           old_changelog.reset (new (shared) sema_rel::changelog (p));
 + 
-+             os << "}" << endl
-+                << "}" << endl;
-+diff --git a/odb/validator.cxx b/odb/validator.cxx
-+index f0edaaf2..a0ed9827 100644
-+--- a/odb/validator.cxx
-++++ b/odb/validator.cxx
-+@@ -1364,6 +1364,10 @@ namespace
++           if (old_changelog->database () != db.string ())
++@@ -276,7 +276,7 @@ generate (options const& ops,
++           cerr << in_log_path << ": read failure" << endl;
++           throw generator_failed ();
++         }
++-        catch (const xml::parsing& e)
+++        catch (const cutl::xml::parsing& e)
++         {
++           cerr << e.what () << endl;
++           throw generator_failed ();
++@@ -957,7 +957,7 @@ generate (options const& ops,
++       {
++         ostringstream os;
++         os.exceptions (ifstream::badbit | ifstream::failbit);
++-        xml::serializer s (os, out_log_path.string ());
+++        cutl::xml::serializer s (os, out_log_path.string ());
++         changelog->serialize (s);
++         string const& changelog_xml (os.str ());
 + 
-+           bool v (inst != error_mark_node);
++@@ -978,7 +978,7 @@ generate (options const& ops,
++         cerr << out_log_path << ": write failure" << endl;
++         throw generator_failed ();
++       }
++-      catch (const xml::serialization& e)
+++      catch (const cutl::xml::serialization& e)
++       {
++         cerr << e.what () << endl;
++         throw generator_failed ();
++diff --git a/odb/semantics/relational/elements.hxx b/odb/semantics/relational/elements.hxx
++index b13b3720..8e99a9e2 100644
++--- a/odb/semantics/relational/elements.hxx
+++++ b/odb/semantics/relational/elements.hxx
++@@ -25,6 +25,7 @@ namespace semantics
++   namespace relational
++   {
++     using namespace cutl;
+++    namespace xml = cutl::xml;
 + 
-++          // Old version of has_lt_operator() relied on full instantiation
-++          // while the new one is based on SFINAE.
-++          //
-++#if 0
-+           if (v &&
-+               DECL_TEMPLATE_INSTANTIATION (inst) &&
-+               !DECL_TEMPLATE_INSTANTIATED (inst))
-+@@ -1384,6 +1388,7 @@ namespace
-+             global_dc->printer->buffer->stream = s;
-+             v = (ec == errorcount);
-+           }
-++#endif
++     using std::string;
 + 
-+           if (!v)
-+           {
 +-- 
 +2.98.0
 +
+diff --git a/package/odb/odb.mk b/package/odb/odb.mk
+index a234069952..08718bf497 100644
+--- a/package/odb/odb.mk
++++ b/package/odb/odb.mk
+@@ -17,7 +17,13 @@ HOST_ODB_DEPENDENCIES = host-libcutl host-libodb
+ ifeq ($(BR2_PACKAGE_LIBODB_BOOST),y)
+ HOST_ODB_DEPENDENCIES += host-libodb-boost
+ endif
++# GCC 16 plugin headers require C++14, while older GCC versions are
++# fine with C++11.
++ifeq ($(BR2_HOST_GCC_AT_LEAST_16),y)
++HOST_ODB_CONF_ENV = CXXFLAGS="$(HOST_CXXFLAGS) -std=c++14"
++else
+ HOST_ODB_CONF_ENV = CXXFLAGS="$(HOST_CXXFLAGS) -std=c++11"
++endif
+ 
+ # Prevent odb from trying to install the gcc plugin into the hosts
+ # gcc plugin directory. Instead, this will install the gcc plugin
 -- 
 2.98.0
 
