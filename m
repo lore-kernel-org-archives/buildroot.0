@@ -2,94 +2,94 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7388606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 11:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BCF606A68E
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 11:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=l2fJh1Iy
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=i/dCi/wC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 18B5840A22;
-	Fri,  1 Jan 2027 11:35:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 213CA4033D;
+	Fri,  1 Jan 2027 11:43:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DWMBU5updnVS; Fri,  1 Jan 2027 11:35:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9CF07407B3
+ id cyPNPes3WZPv; Fri,  1 Jan 2027 11:43:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 262294034C
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798803339;
-	b=MlztKgG2DLzYI3w8mkSLFJiNC969SSXMVBkw4pBSjVY0XGlD9QyiBQZdCsxoy73nw0A0
-	 UPhrqsfxl+Fkaf5KM6jYDRnOq8QMXdyzGNaHqJarCtgxskLCuzzqPmgPLPDyvrcEUin3C
-	 TExADCtubLsq1d1HuKNA7Gw2uuRnaYRavzBeK+pL7gUJbjoeu1cocAapjbjbWJrM1iTnK
-	 hnlncg2XlH/AvalkK8tj2JfDQQrnQIDh79HlUkhewqMokHRkJVmsUrDKnAPOpphNvLm+9
-	 T5bFPZ2J9sqMGXvTaXSI+nwvVG+GG9C2fTfhQt04dRwZBoFKo5jd5ithubmYk5guH6g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798803795;
+	b=NNbL4yQMpwKAwG7x9UzC9Cb9UlwVzdzmQns+DZHRqIJs4hGENGzsYQ7+x+s8oWdemN+z
+	 NI1ia5TwFUpeoWhlp55Hprgf7tOBAOt5swk9GbW89rgRcstNk1k5BTwi94YzFziNp/Fp+
+	 GV3Ee2h7sS17cLcSH6gMIDl3DLU7RHy1ze8w3P3t/PMG+B6FuT3jZCroEtepWgbpQV0z9
+	 BVqfPn61MY643SnyRhFmz/ocJs2AoLFACKnzOl3gogea9XWpgy7AzNROyDg9ZawY7kNyq
+	 z46OPw4nAQMapeCOpaGVQTePIUyX0DBKy4JWbj5hfAfB/J5A+518TblrMWqIj6qwgyg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798803339;
+	c=relaxed/relaxed; t=1798803795;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:MIME-Version:Date:To:Cc:In-Reply-To:References:User-Agent:
-	 Message-ID:X-Sender:Subject:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
+	 Received:Received:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Last-TLS-Session-Version:Subject:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
 	 Errors-To:Sender;
-	bh=WhIjiX5JcvECxdoeQOLaGFOvg8zW0gYLz85IYrieypE=;
-	b=CsdQhXfxinadjH2/fEu3Hga+O2jwB1eNMX8DysN7DyYxtvQhXSZuc1Afo1y23JG+LpiW
-	 /LBrWY6lUGa+ubsiKr7zrCBZWz25Q/kt8DNwms+Xc8L2iyj65JZIAuBfoBsAwGoAQltSQ
-	 /Tc/ZYla1enyBj24aQBPs8lcFpPCUTDaO1DuG7AuCfKHJT+Noifq4SuAqT1EUulPyocXl
-	 aTOEsMyTSn26a7xd46AdXZMB8a2/6d3gF81oAq2+28bWJkhO0e8b9QfVevQjnuhZrwLnw
-	 o2cfw0HZ/h8UDCIk8a5mlXSZU37DsH1JxPvgmtUlAO4XOYvtsq5QWoJ5fiTJiK9+7vQ==
+	bh=xrMRQcF+xk9q8xffE4SSe7yYmu1rt1tAclnJgFRsO1E=;
+	b=e+u1CtHvDMF83tFXWhCvHeyu/g++hOz3jIDBlusufhMROu/WZJWxJ4BKs4NRaXWk+PaW
+	 e06c3UnpLXOGPZXfcz9hyD+p8LQoMcLl3TwHRAc5gxJ7+sweFkvS4gG3l0I/djZccPGNQ
+	 NT9i5POfbYhvenc1HUFZK9/cfPXOiEtuFRgf2wgfPJImBhk8e5vXqwyNtwAtr7ZNLPOwO
+	 EIWzdlbeSwrIyMthzPdfEL8IQCHaZuw8lGjR1hG+m1d5SjxjwrOvJu1Az/gFYRhjxztsF
+	 cTTHkBWdMgztHhdKzFCB/pFCYpvOW2X0IKfQrT2J3HsF/kJg2HjqOTJNmRSW3Bo2nBw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798803339;
-	bh=WhIjiX5JcvECxdoeQOLaGFOvg8zW0gYLz85IYrieypE=;
-	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From:Reply-To:From;
-	b=l2fJh1Iyhpw59z3d2xC3PMvulqIYAP4au6tVwsM0gass30lrU5O4tYHT7b9va4XCN
-	 D+HDctmhbyDfRc3fx2ldvp1OnS4g3376X1UQ95M3Ko1Mui3dJNEgOeYPfl3TnGYlu/
-	 qbQ5JRhm1L+/nSjF1fisvpNuBS2vOLbz7qbKuWn24XXp7wcjSGZ1wERnvwXuzDIiW8
-	 pfA5n55s++8IY7hSCCBHx6eeFq2tWh3oqqeAR4FDV/hrgTRJUpBOY9LfJt9yrCMB+2
-	 d4N2ulD2ZYsB0sSx3dy9NkuElPdFj4VAOpDyRwhSlnSc2eUfeZumIomt9vZIDYXnme
-	 Dy3H+RhA/jQPw==
+	s=default; t=1798803795;
+	bh=xrMRQcF+xk9q8xffE4SSe7yYmu1rt1tAclnJgFRsO1E=;
+	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
+	b=i/dCi/wC/HqiKVMKYvDjhwcwzx2/JAEtVWZV+noNHIiBvfnnL7oWXN8RFas8JpFlq
+	 mPyqrwEUkTAyB+Yb7qWYBWqn9VDDSKOymlajvaNBMSRCq0U0vRH0J9Eww5JwrkBpGz
+	 A6RLUK7ANqZfFJ+PUBnir8hrw0UtHd1r2S4M5rfYIY1oDiavU8zcg//UvdTZ9xOlis
+	 s8HdHGouQzKDc4ESh0ElWhXagwJPUSToF86T9d35CDzImvyGBwEw5RNp+mB4jXKNOZ
+	 H5qes8QAqUm3zglv3YqLWaC43ljz8g5e7mpW3aIiBw/dz+GN0B3JD+eL1kgn514TXO
+	 V7YV0MhBEFATQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9CF07407B3;
-	Fri,  1 Jan 2027 11:35:39 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 12684D2
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:35:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 262294034C;
+	Fri,  1 Jan 2027 11:43:15 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 558E0DC7
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:43:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 03E9980BB8
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:35:38 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 455FF80B42
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:43:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rmAcf4oLjbkA for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 11:35:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org B8A0F80A7A
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.27.42.3;
- helo=smtp3-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
-Received: from smtp3-g21.free.fr (smtp3-g21.free.fr [212.27.42.3])
- by smtp1.osuosl.org (Postfix) with ESMTPS id B8A0F80A7A
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:35:36 +0000 (UTC)
-Received: from webmail.free.fr (unknown [172.20.246.1])
- (Authenticated sender: ju.o@free.fr)
- by smtp3-g21.free.fr (Postfix) with ESMTPA id 6C58213F879;
- Fri,  1 Jan 2027 12:35:32 +0100 (CET)
-Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
- (HTTP/1.0 POST); Fri, 01 Jan 2027 12:35:32 +0100
+ id CinOpsaJZ8wV for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 11:43:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org A3C2E80AD1
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+ receiver=<UNKNOWN> 
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id A3C2E80AD1
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:43:11 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 3BA6E4E40511
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:43:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id E6D6F608D0
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:43:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 11A8311550051; Fri, 01 Jan 2027 12:43:07 +0100 (CET)
+To: buildroot@buildroot.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Fri,  1 Jan 2027 12:43:02 +0100
+Message-ID: <20270101114303.1060393-1-thomas.petazzoni@bootlin.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 12:35:32 +0100
-To: Bernd Kuhls <bernd@kuhls.net>
-Cc: buildroot@buildroot.org, Eric Le Bihan <eric.le.bihan.dev@free.fr>
-In-Reply-To: <20270101102856.3083123-1-bernd@kuhls.net>
-References: <20270101102856.3083123-1-bernd@kuhls.net>
-User-Agent: Webmail Free/1.6.22
-Message-ID: <508976244be3d6e2b8645f1b9f1c2ecf@free.fr>
-X-Sender: ju.o@free.fr
-Subject: Re: [Buildroot] [PATCH 1/1] package/{rust,
- rust-bin}: bump version to 1.101.0
+X-Last-TLS-Session-Version: TLSv1.3
+Subject: [Buildroot] [PATCH] package/uboot-tools: force -O1 when
+ BR2_OPTIMIZE_0 is enabled
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -99,26 +99,85 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-From: Julien Olivain via buildroot <buildroot@buildroot.org>
-Reply-To: Julien Olivain <ju.o@free.fr>
+From: Thomas Petazzoni via buildroot <buildroot@buildroot.org>
+Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01/01/2027 11:28, Bernd Kuhls wrote:
-> https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/
-> 
-> Removed patch which is included in this release.
-> 
-> Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+When BR2_OPTIMIZE_0 is enabled, the target uboot-tools package fails
+at link time with errors such as:
 
-Applied to master, thanks.
+  image-host.c:(.text+0x80e): undefined reference to `image_get_checksum_algo'
+  image-host.c:(.text+0x102d): undefined reference to `image_get_cipher_algo'
+  image-fit.c:(.text+0x1c72): undefined reference to `fit_image_decrypt_data'
+  hash.c:(.text+0x379): undefined reference to `sm3_init'
+
+The problem is that under certain configurations (like
+CONFIG_FIT_CIPHER/CONFIG_TOOLS_LIBCRYPTO disabled), some static U-Boot
+functions, like fit_image_setup_cipher() are compiled in, even though
+they call functions like image_get_cipher_algo() that are not compiled
+in, hence the undefined reference issue.
+
+But fit_image_setup_cipher() is called in a code path that cannot be
+reached if CONFIG_FIT_CIPHER/CONFIG_TOOLS_LIBCRYPTO is
+disabled. U-Boot relies on the compiler removing unused static
+functions at -O1+ to drop them; at -O0 GCC keeps them, so their
+references to unlinked symbols remain and the link fails.
+
+We've tried fixing this in U-Boot directly, and requires some fairly
+invasive changes, and we are quite convinced that they would be
+rejected by U-Boot upstream, with the argument that we shouldn't be
+overriding the default optimization level used by U-Boot build system.
+
+Therefore, we force -O1 for uboot-tools when BR2_OPTIMIZE_0 is
+selected, so that GCC eliminates these unused static functions.
+
+Fixes: https://autobuild.buildroot.org/results/1c49987aa795e11e4039f55c9366befc277da313/
+Fixes: https://autobuild.buildroot.org/results/fa2545c1f15fcb401c067061e0a6d43cb0d3448d/
+Fixes: https://autobuild.buildroot.org/results/c3e4cb442c4ecca672953a406034f8f00696a098/
+Fixes: https://autobuild.buildroot.org/results/de1c8f850eb904e02918affdfe2a0db511955966/
+Fixes: https://autobuild.buildroot.org/results/88955b6b679059e5930ae3782f639048898fb70a/
+Fixes: https://autobuild.buildroot.org/results/29bd5fbb83a4a2b2857fba9297a4809193b4b349/
+Fixes: 14a0169714cd5c35be40faadc066412f144bc1a6 ("package/uboot-tools: Bump to version 2025.10")
+Assisted-by: DeepSeek Flash Latest
+Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+---
+ package/uboot-tools/uboot-tools.mk | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/package/uboot-tools/uboot-tools.mk b/package/uboot-tools/uboot-tools.mk
+index 367cb35ed9..254b020046 100644
+--- a/package/uboot-tools/uboot-tools.mk
++++ b/package/uboot-tools/uboot-tools.mk
+@@ -42,8 +42,17 @@ define UBOOT_TOOLS_CONFIGURE_CMDS
+ 	touch $(@D)/include/asm/linkage.h
+ endef
+ 
++UBOOT_TOOLS_CFLAGS = $(TARGET_CFLAGS)
++
++# At -O0, GCC emits unused static functions referencing symbols only
++# linked when FIT/crypto/SM3 support is enabled. Force -O1 so they are
++# eliminated.
++ifeq ($(BR2_OPTIMIZE_0),y)
++UBOOT_TOOLS_CFLAGS += -O1
++endif
++
+ UBOOT_TOOLS_MAKE_OPTS = CROSS_COMPILE="$(TARGET_CROSS)" \
+-	CFLAGS="$(TARGET_CFLAGS)" \
++	CFLAGS="$(UBOOT_TOOLS_CFLAGS)" \
+ 	LDFLAGS="$(TARGET_LDFLAGS)" \
+ 	HOSTCFLAGS="$(HOST_CFLAGS)" \
+ 	STRIP=$(TARGET_STRIP)
+-- 
+2.98.0
+
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
