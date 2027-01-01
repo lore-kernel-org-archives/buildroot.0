@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553F9606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 17:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6E0606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 17:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LiFz8S94
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cmLGt8CZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2B50B60727;
-	Fri,  1 Jan 2027 17:01:23 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 18E8480807;
+	Fri,  1 Jan 2027 17:51:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gfcZX1lDY9iz; Fri,  1 Jan 2027 17:01:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D88136074F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798822882;
-	b=GKCF135XLz6MFSba+3xnbGx9VZ8zta1xTX0yEh4ffiph7DCiWkcaGapH3LC2ZoXQDfN5
-	 v2R0ZEQtXVh6Fwh9D11TzcIhQ+qalBgfBXH50qNGtYQ7/AoXHfpL7EVvHuUykxc1IimfN
-	 dFdZU/6eDUZl2rlFQYnhApAVGtLeyKQIQvbc63q2HcLWHZf1xEEQuJty8zkyQUahzI4TC
-	 5YLgVkZis6+zs25Ql4go322RFtLddZ5+8Cd2/Wznb021znhJ32akQtw7Xv2d4O+CWPd22
-	 w8MXumFSDvdKmNSa7+CXzXy+FdRSsaNvj7VaoafAl30VnavBnWBArMZdgIhZVb70D0A==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uybk4HNMxwXx; Fri,  1 Jan 2027 17:51:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 0A6C180C0B
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798825860;
+	b=AO6m10Pcvv4r8Grn2JDdTs5PrvNQc6Qtm9DoU/nWSNRvLJ6y5uw1eqS6PT1wXtMLuQTA
+	 jjf06gIVWF/fpQLFpEgC5ArJVrLE0HzeWc0Fw2Csv60XraaQleaSXY4nakFIbXMbGxTO0
+	 nnGSUYG1ywjaYy77Tzj6jUJnP3CrEGBl5iKdoKjiBpTIrmvsoY6vsBiyv4Xhfg/FPZCVS
+	 h8JjncL+UpCj1nuf36BxBnCF5O6+P72bEe9LYz5nfccyMKYutoaNCzqc7oJ7wW/lF1aK5
+	 p9FB3CPoGvUWqGTCpKSCIL3dpIaeRmHqywdVhOQRH5/YMFqhMSciMoyDyBE3Y2vdFow==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798822882;
+	c=relaxed/relaxed; t=1798825860;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,65 +31,66 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
 	 Errors-To:Sender;
-	bh=xdTtElfQp3HBfqshdiwrTlocnmfyYpgDWe4JLLFcwkk=;
-	b=N5ovN/6nqFeBuwvCh+QwS2ovfwO2n1w+YiWcuNVTSQMalvQ533/UZeDYfxx9UCesAMOi
-	 S2UOn1nsnTXGHWcD9m5Ol8KYE3W29qI1wVfshC7ch35wDlwFiJ00A2X/1E8E5ftGdIahq
-	 yrUl3fJruuORA+h+YN7jvDsGMVv+fkVuWkC6kbgRcWtciAdNxRJ+HPN/lWwLParCZhAhO
-	 oYUkJVVNYMA50XpQstaFn0jknhpoKHW7/h+tQOUw8WMvanJkmoI0WcbHaAyefBt0XwE0z
-	 owKaH1to5w2metJuYi/wEATMphKglWdI4tdn7rLQvMAWhQvuTKpGgymkD/VcWWWeF9w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=7K795hU3QL+8/l8C9EkxzgTdK3kmf1S6/Q9E0sqtVfs=;
+	b=EUn4qisGFm0j+5SSUAgfMaqQWdCbIdKuwyMrFg+Wmv/LlNbz2Vsaec6MAruK3fjmyXbD
+	 yNZV+kmf9Zrnpf5lcZyO5ydj3D9iP4kqViOMF6FWnELSIWFq2qMRNBTF4Zmsm+0JFRLa8
+	 BNug/DeMxxiCBaNnplSpwSokqp8yB4qaOiqI53bpnrlWitFtLYy7OGx08DN/nGzEbVXpp
+	 VLI12TMCSFDnBozZlq4o+WJq/zj25qz5+0Vns+AvC0tqFVqh8cDX3NxMVhMD3btJ72pG9
+	 F+imoJyOyheIsBWFcmmrgS98RTnO7OczqZqYDCXFgZSgbHbj33IsMVsjg5omsc8xYhA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798822881;
-	bh=xdTtElfQp3HBfqshdiwrTlocnmfyYpgDWe4JLLFcwkk=;
+	s=default; t=1798825860;
+	bh=7K795hU3QL+8/l8C9EkxzgTdK3kmf1S6/Q9E0sqtVfs=;
 	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=LiFz8S94UBLsx2JETqIs1uoGRNI6gGFtqkp6OnkoV/BZYwNtOsLbXiD26qaLAb/UC
-	 qVQ7DekWTq2hom5D0kgtoRqFMhBQEoNbLY4PQwkfqePlDHrb8B91TOywcJ9YHJacBO
-	 1Amx0Z5UR5h9WEGhYZrr3xIr/Gr3q1cNRWQJZCgFADYQAl8vA5hs1j7r7D8niynjL4
-	 8pfmXMkQlyAXyxt365HdfE62YqhK1QRhG9gTwzZdWqom/OjjSi1eVpTlCJj9uxoH+7
-	 sgV9il8wzCBZkBCfx1FbzZcmrFaEwzIs096n40070T/jkZM0rBKM1B7FPTFYdSq9zL
-	 Y3T6ufSOP05dA==
+	b=cmLGt8CZDKXEU+vfzN7BihNg3K+5aTrI4RBRTDUgEO8JJRwF02pYuou/8kl+EOIPP
+	 5rD5OLrGsKgl/NJso564yqtf0TykK9qQmlybpY6kqBu246B+C102eNbW/S0TDGDadK
+	 wPGsReiwUqF9Gml9hW7AyU8EWtacR5+3oDNx6g/UD00ZCSAMIbvAzie96AC/J3Bxdd
+	 JMxGlr+sFt49xAv1hxTgcsUeM8llP2trsi4LBpzPh28qnafFvt1iIbfoDp+Dj+091X
+	 gaQ/dOCNirCNPYIGJo2/WCNK0ELgRRGPt618R1BPFx6gi2HUZE/txwSrCuYWQGPEpa
+	 u3sCKaIujBdqg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D88136074F;
-	Fri,  1 Jan 2027 17:01:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 75413D5D
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:01:20 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0A6C180C0B;
+	Fri,  1 Jan 2027 17:51:00 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id DD830106
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:50:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 66D716074F
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:01:20 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id CE9CB80C0B
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:50:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XD6N_DWKbDmB for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 17:01:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 06D0660727
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rEMzNNjRTvSI for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 17:50:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1753C80807
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 06D0660727
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:01:18 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 1753C80807
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:50:56 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 39225C63443
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:01:15 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id F2B954E4051C;
+ Fri,  1 Jan 2027 17:50:53 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 1E16F608D0;
- Fri,  1 Jan 2027 17:01:16 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id B570F608D0;
+ Fri,  1 Jan 2027 17:50:53 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 68ED411550051; Fri, 01 Jan 2027 18:01:13 +0100 (CET)
+ with ESMTPSA id 6E76711550051; Fri, 01 Jan 2027 18:50:50 +0100 (CET)
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Doug Kehn <rdkehn@gmail.com>
-Date: Fri,  1 Jan 2027 18:01:02 +0100
-Message-ID: <20270101170102.1310080-1-thomas.petazzoni@bootlin.com>
+ Pascal Huerst <pascal.huerst@gmail.com>
+Date: Fri,  1 Jan 2027 18:50:45 +0100
+Message-ID: <20270101175046.1362865-1-thomas.petazzoni@bootlin.com>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH] package/sp-oops-extract: remove package
+Subject: [Buildroot] [PATCH] package/google-breakpad: fix build with host
+ gcc 16
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -104,210 +105,140 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sp-oops-extract can no longer be downloaded: its upstream Maemo
-repository is unreachable (connection refused), and there is no
-alternative upstream location.
+google-breakpad fails to build with host gcc 16.x when linking
+microdump_stackwalk and minidump_stackwalk:
 
-Rather than keeping a dead package, remove it.
+  source_line_resolver_base.cc:(.text+0x3798): undefined reference to
+  `vtable for google_breakpad::FastSourceLineResolver::Module'
 
-Fixes: https://autobuild.buildroot.org/results/94ec0850c36eb8d88be5d4a46c11ae7f43b331cf/
-Cc: Doug Kehn <rdkehn@gmail.com>
+module_factory.h defines FastModuleFactory inline, which constructs a
+FastSourceLineResolver::Module. With gcc 16 at -O2, speculative
+devirtualization of module_factory_->CreateModule() in
+source_line_resolver_base.cc emits FastModuleFactory::CreateModule() in
+source_line_resolver_base.o, which references the
+FastSourceLineResolver::Module vtable only emitted in
+fast_source_line_resolver.cc. The stackwalk tools link
+source_line_resolver_base.o but not fast_source_line_resolver.o.
+
+Add the upstream fix, which moves FastModuleFactory to
+fast_source_line_resolver.cc where the vtable is defined. The patch has
+been submitted upstream:
+
+  https://chromium-review.googlesource.com/c/breakpad/breakpad/+/9062787
+
+Fixes: https://autobuild.buildroot.org/results/c4b67511e753ae75f7bf1615d850dfaf8da44704/
+Assisted-by: DeepSeek Flash Latest
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 ---
- .checkpackageignore                           |  2 --
- Config.in.legacy                              |  7 ++++
- DEVELOPERS                                    |  1 -
- package/Config.in                             |  1 -
- ...akefile-more-cross-compiler-friendly.patch | 22 -------------
- .../sp-oops-extract/0002-stdint-cleanup.patch | 33 -------------------
- package/sp-oops-extract/Config.in             |  6 ----
- package/sp-oops-extract/sp-oops-extract.hash  |  3 --
- package/sp-oops-extract/sp-oops-extract.mk    | 22 -------------
- 9 files changed, 7 insertions(+), 90 deletions(-)
- delete mode 100644 package/sp-oops-extract/0001-Make-the-Makefile-more-cross-compiler-friendly.patch
- delete mode 100644 package/sp-oops-extract/0002-stdint-cleanup.patch
- delete mode 100644 package/sp-oops-extract/Config.in
- delete mode 100644 package/sp-oops-extract/sp-oops-extract.hash
- delete mode 100644 package/sp-oops-extract/sp-oops-extract.mk
+ ...essor-Fix-stackwalk-link-with-GCC-16.patch | 92 +++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch
 
-diff --git a/.checkpackageignore b/.checkpackageignore
-index a3db16690f..cf39fd3ab9 100644
---- a/.checkpackageignore
-+++ b/.checkpackageignore
-@@ -782,8 +782,6 @@ package/sox/0002-configure.ac-put-back-disable-stack-protector.patch lib_patch.U
- package/sox/0003-configure.ac-fix-static-linking-with-id3tag.patch lib_patch.Upstream
- package/sox/0004-configure.ac-fix-static-linking-with-magic.patch lib_patch.Upstream
- package/sox/0005-configure.ac-fix-static-linking-with-sndfile.patch lib_patch.Upstream
--package/sp-oops-extract/0001-Make-the-Makefile-more-cross-compiler-friendly.patch lib_patch.Upstream
--package/sp-oops-extract/0002-stdint-cleanup.patch lib_patch.Upstream
- package/spandsp/0001-configure.ac-fix-AVX-SSE-and-MMX-options.patch lib_patch.Upstream
- package/speex/0001-thumb2-support.patch lib_patch.Upstream
- package/squid/S97squid Shellcheck lib_sysv.Indent lib_sysv.Variables
-diff --git a/Config.in.legacy b/Config.in.legacy
-index cafc751bfd..04cd69fb68 100644
---- a/Config.in.legacy
-+++ b/Config.in.legacy
-@@ -146,6 +146,13 @@ endif
- 
- comment "Legacy options removed in 2027.02"
- 
-+config BR2_PACKAGE_SP_OOPS_EXTRACT
-+	bool "sp-oops-extract has been removed"
-+	select BR2_LEGACY
-+	help
-+	  sp-oops-extract has been removed, as its upstream repository
-+	  is no longer available and the package cannot be downloaded.
+diff --git a/package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch b/package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch
+new file mode 100644
+index 0000000000..776e6cdcd3
+--- /dev/null
++++ b/package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch
+@@ -0,0 +1,92 @@
++From 1f5bb0062cee466009965b71c6d88fed5444d0ae Mon Sep 17 00:00:00 2001
++From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++Date: Fri, 01 Jan 2027 18:26:53 +0100
++Subject: [PATCH] processor: Fix stackwalk link with GCC 16
 +
- config BR2_PACKAGE_FLUTTER_ADAPTIVE_SCAFFOLD_EXAMPLE
- 	bool "flutter adaptive scaffold example has been removed"
- 	select BR2_LEGACY
-diff --git a/DEVELOPERS b/DEVELOPERS
-index 04e48a73b7..df8a145597 100644
---- a/DEVELOPERS
-+++ b/DEVELOPERS
-@@ -942,7 +942,6 @@ F:	configs/friendlyarm_nanopi_neo_defconfig
- 
- N:	Doug Kehn <rdkehn@gmail.com>
- F:	package/nss-pam-ldapd/
--F:	package/sp-oops-extract/
- F:	package/unscd/
- 
- N:	Dushara Jayasinghe <nidujay@gmail.com>
-diff --git a/package/Config.in b/package/Config.in
-index ba80002708..d5992de2a5 100644
---- a/package/Config.in
-+++ b/package/Config.in
-@@ -243,7 +243,6 @@ menu "Filesystem and flash utilities"
- 	source "package/nfs-utils/Config.in"
- 	source "package/nilfs-utils/Config.in"
- 	source "package/ntfs-3g/Config.in"
--	source "package/sp-oops-extract/Config.in"
- 	source "package/squashfs/Config.in"
- 	source "package/sshfs/Config.in"
- 	source "package/sunxi-tools/Config.in"
-diff --git a/package/sp-oops-extract/0001-Make-the-Makefile-more-cross-compiler-friendly.patch b/package/sp-oops-extract/0001-Make-the-Makefile-more-cross-compiler-friendly.patch
-deleted file mode 100644
-index 67153c27bc..0000000000
---- a/package/sp-oops-extract/0001-Make-the-Makefile-more-cross-compiler-friendly.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--Fetch from: https://github.com/Schischu/ptxdist_sh/tree/master/patches/sp-oops-extract-0.0.7
--
--From: Bernhard Walle <walle@corscience.de>
--Date: Wed, 21 Mar 2012 15:55:06 +0100
--Subject: [PATCH] Make the Makefile more cross-compiler friendly
--
--Signed-off-by: Bernhard Walle <walle@corscience.de>
-----
-- src/Makefile |    2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/Makefile b/src/Makefile
--index cf5b550..e05eb1f 100644
----- a/src/Makefile
--+++ b/src/Makefile
--@@ -9,4 +9,4 @@ distclean: clean
-- 	$(RM) $(TARGETS)
-- 		
-- sp-oops-extract: oopslog.c
---	gcc -Wall -s -o $@ $^
--+	$(CC) $(LDFLAGS) $(CPPFLAGS) $(CFLAGS) -Wall -o $@ $^
--
-diff --git a/package/sp-oops-extract/0002-stdint-cleanup.patch b/package/sp-oops-extract/0002-stdint-cleanup.patch
-deleted file mode 100644
-index 255fe8a8ce..0000000000
---- a/package/sp-oops-extract/0002-stdint-cleanup.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--consolidate use of stdint types
--
--Change u_int*_t to uint*_t for compatibility with a larger number of C
--libraries.
--
--Signed-off-by: Doug Kehn <rdkehn@yahoo.com>
--
--Index: sp-oops-extract-0.0.7-1/src/oopslog.c
--===================================================================
----- sp-oops-extract-0.0.7-1.orig/src/oopslog.c
--+++ sp-oops-extract-0.0.7-1/src/oopslog.c
--@@ -64,8 +64,8 @@ static int try_to_check_for_bad_blocks(v
-- 
-- int main(const int argc, const char *argv[])
-- {
---	u_int32_t *count, maxcount = 0xffffffff;
---	u_int32_t *magic_ptr, magic_value = 0x5d005d00;
--+	uint32_t *count, maxcount = 0xffffffff;
--+	uint32_t *magic_ptr, magic_value = 0x5d005d00;
-- 	
-- 	unsigned char *charbuf;
-- 	unsigned long size;
--@@ -137,8 +137,8 @@ int main(const int argc, const char *arg
-- 		errx(-1, "%s is something weird", device);
-- 
-- 	charbuf = buf;	
---	count = (u_int32_t *) buf;
---	magic_ptr = (u_int32_t *) (buf + sizeof(u_int32_t));
--+	count = (uint32_t *) buf;
--+	magic_ptr = (uint32_t *) (buf + sizeof(uint32_t));
-- 
-- 	for (i = 0; i < (size / OOPS_PAGE_SIZE); i++) {
-- 		pread(fd, buf, OOPS_PAGE_SIZE, i * OOPS_PAGE_SIZE);
-diff --git a/package/sp-oops-extract/Config.in b/package/sp-oops-extract/Config.in
-deleted file mode 100644
-index d4e0252c89..0000000000
---- a/package/sp-oops-extract/Config.in
-+++ /dev/null
-@@ -1,6 +0,0 @@
--config BR2_PACKAGE_SP_OOPS_EXTRACT
--	bool "sp-oops-extract"
--	help
--	  A tool for extracting OOPS/panic logs from MTD.
--
--	  http://maemo.org/packages/view/sp-oops-extract/
-diff --git a/package/sp-oops-extract/sp-oops-extract.hash b/package/sp-oops-extract/sp-oops-extract.hash
-deleted file mode 100644
-index 666cce784e..0000000000
---- a/package/sp-oops-extract/sp-oops-extract.hash
-+++ /dev/null
-@@ -1,3 +0,0 @@
--# Locally computed:
--sha256  85601a569af1f4584db75fad21d3a70e377ce12d1bccad7dbe1112abd3b43d93  sp-oops-extract_0.0.7-1.tar.gz
--sha256  c38aee9e3c8c4d5d594ff548a1be05453023016d6286931f6512db215ec1fd42  COPYING
-diff --git a/package/sp-oops-extract/sp-oops-extract.mk b/package/sp-oops-extract/sp-oops-extract.mk
-deleted file mode 100644
-index a3ff46c5bb..0000000000
---- a/package/sp-oops-extract/sp-oops-extract.mk
-+++ /dev/null
-@@ -1,22 +0,0 @@
--################################################################################
--#
--# sp-oops-extract
--#
--################################################################################
--
--SP_OOPS_EXTRACT_VERSION = 0.0.7-1
--SP_OOPS_EXTRACT_SITE = http://repository.maemo.org/pool/maemo5.0/free/s/sp-oops-extract
--SP_OOPS_EXTRACT_SOURCE = sp-oops-extract_$(SP_OOPS_EXTRACT_VERSION).tar.gz
--SP_OOPS_EXTRACT_LICENSE = GPL-2.0
--SP_OOPS_EXTRACT_LICENSE_FILES = COPYING
--
--define SP_OOPS_EXTRACT_BUILD_CMDS
--	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) $(TARGET_CONFIGURE_OPTS)
--endef
--
--define SP_OOPS_EXTRACT_INSTALL_TARGET_CMDS
--	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) install \
--		DESTDIR=$(TARGET_DIR)
--endef
--
--$(eval $(generic-package))
++module_factory.h defines FastModuleFactory inline, which constructs a
++FastSourceLineResolver::Module. source_line_resolver_base.cc includes
++module_factory.h for ModuleFactory and, with GCC 16 at -O2, speculative
++devirtualization of module_factory_->CreateModule() emits both
++BasicModuleFactory::CreateModule() and FastModuleFactory::CreateModule()
++in source_line_resolver_base.o. The latter references the
++FastSourceLineResolver::Module vtable, which is only emitted by
++fast_source_line_resolver.cc. Tools such as microdump_stackwalk and
++minidump_stackwalk link source_line_resolver_base.o but not
++fast_source_line_resolver.o, so they fail to link:
++
++  undefined reference to `vtable for
++  google_breakpad::FastSourceLineResolver::Module'
++
++Move FastModuleFactory to fast_source_line_resolver.cc, where the
++vtable is defined. source_line_resolver_base.cc now only sees
++ModuleFactory and BasicModuleFactory, so basic resolver users no longer
++pull in the fast resolver implementation.
++
++Test: With GCC 16.2.1, ./configure --disable-zstd && make
++  src/processor/microdump_stackwalk src/processor/minidump_stackwalk
++  succeeds; it failed before this change with the undefined vtable
++  reference.
++Bug: 602175315
++Change-Id: Iad56ab9cac19e0b6bb8318ebfa9bd89c297dac10
++Upstream: https://chromium-review.googlesource.com/c/breakpad/breakpad/+/9062787
++Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
++---
++
++diff --git a/src/processor/fast_source_line_resolver.cc b/src/processor/fast_source_line_resolver.cc
++index 4506cd7..fcfcd44 100644
++--- a/src/processor/fast_source_line_resolver.cc
+++++ b/src/processor/fast_source_line_resolver.cc
++@@ -60,6 +60,15 @@
++ 
++ namespace google_breakpad {
++ 
+++class FastModuleFactory : public ModuleFactory {
+++ public:
+++  virtual ~FastModuleFactory() { }
+++  virtual FastSourceLineResolver::Module* CreateModule(
+++      const std::string& name) const {
+++    return new FastSourceLineResolver::Module(name);
+++  }
+++};
+++
++ FastSourceLineResolver::FastSourceLineResolver()
++   : SourceLineResolverBase(new FastModuleFactory) { }
++ 
++diff --git a/src/processor/module_factory.h b/src/processor/module_factory.h
++index 215b8d4..1dd8f93 100644
++--- a/src/processor/module_factory.h
+++++ b/src/processor/module_factory.h
++@@ -27,8 +27,7 @@
++ // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ //
++ // module_factory.h: ModuleFactory a factory that provides
++-// an interface for creating a Module and deferring instantiation to subclasses
++-// BasicModuleFactory and FastModuleFactory.
+++// an interface for creating a Module and deferring instantiation to subclasses.
++ 
++ // Author: Siyang Xie (lambxsy@google.com)
++ 
++@@ -36,7 +35,6 @@
++ #define PROCESSOR_MODULE_FACTORY_H__
++ 
++ #include "processor/basic_source_line_resolver_types.h"
++-#include "processor/fast_source_line_resolver_types.h"
++ #include "processor/source_line_resolver_base_types.h"
++ 
++ namespace google_breakpad {
++@@ -57,15 +55,6 @@ class BasicModuleFactory : public ModuleFactory {
++   }
++ };
++ 
++-class FastModuleFactory : public ModuleFactory {
++- public:
++-  virtual ~FastModuleFactory() { }
++-  virtual FastSourceLineResolver::Module* CreateModule(
++-      const string& name) const {
++-    return new FastSourceLineResolver::Module(name);
++-  }
++-};
++-
++ }  // namespace google_breakpad
++ 
++ #endif  // PROCESSOR_MODULE_FACTORY_H__
 -- 
 2.98.0
 
