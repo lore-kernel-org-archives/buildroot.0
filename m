@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6E0606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 17:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92B5606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 17:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=cmLGt8CZ
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=owqItEnS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 18E8480807;
-	Fri,  1 Jan 2027 17:51:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 91CAD40782;
+	Fri,  1 Jan 2027 17:51:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uybk4HNMxwXx; Fri,  1 Jan 2027 17:51:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 0A6C180C0B
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798825860;
-	b=AO6m10Pcvv4r8Grn2JDdTs5PrvNQc6Qtm9DoU/nWSNRvLJ6y5uw1eqS6PT1wXtMLuQTA
-	 jjf06gIVWF/fpQLFpEgC5ArJVrLE0HzeWc0Fw2Csv60XraaQleaSXY4nakFIbXMbGxTO0
-	 nnGSUYG1ywjaYy77Tzj6jUJnP3CrEGBl5iKdoKjiBpTIrmvsoY6vsBiyv4Xhfg/FPZCVS
-	 h8JjncL+UpCj1nuf36BxBnCF5O6+P72bEe9LYz5nfccyMKYutoaNCzqc7oJ7wW/lF1aK5
-	 p9FB3CPoGvUWqGTCpKSCIL3dpIaeRmHqywdVhOQRH5/YMFqhMSciMoyDyBE3Y2vdFow==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id u7ipOMaAwkdy; Fri,  1 Jan 2027 17:51:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 34DB64074A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798825868;
+	b=WiUbAruk6mUg/s7zOYNn0ZnOakS2S40YNgwQlvgpzUXKdyIs07SXS1cHSGjnN0EVYyr6
+	 /twoeDB96SC8tNCr8485IgAdIR6aJLrKIGWEiKBSH7Ck1dc72XPkiDlhmvn0c3DlvKnO2
+	 Zm5gdGBHsLKVAioe36FdwRXhX5aQnOTnNniuWb2pT6+94aMZedkEpG/MlY77mfYoeU6xa
+	 Kl/12mphtiao9FyGun9ctumHj8J0nfxsDK42zWQABO/Fw5b68QEPP54zaGIqIm5sobNrk
+	 rC4kPEMQZJgp6tvj6YM2NnLPLrSl2qJPJzfPvK0i/9I9H4KHDBinzmAnp4ZjO2CqZcw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798825860;
+	c=relaxed/relaxed; t=1798825868;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,66 +31,65 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Type:Content-Transfer-Encoding:
 	 Errors-To:Sender;
-	bh=7K795hU3QL+8/l8C9EkxzgTdK3kmf1S6/Q9E0sqtVfs=;
-	b=EUn4qisGFm0j+5SSUAgfMaqQWdCbIdKuwyMrFg+Wmv/LlNbz2Vsaec6MAruK3fjmyXbD
-	 yNZV+kmf9Zrnpf5lcZyO5ydj3D9iP4kqViOMF6FWnELSIWFq2qMRNBTF4Zmsm+0JFRLa8
-	 BNug/DeMxxiCBaNnplSpwSokqp8yB4qaOiqI53bpnrlWitFtLYy7OGx08DN/nGzEbVXpp
-	 VLI12TMCSFDnBozZlq4o+WJq/zj25qz5+0Vns+AvC0tqFVqh8cDX3NxMVhMD3btJ72pG9
-	 F+imoJyOyheIsBWFcmmrgS98RTnO7OczqZqYDCXFgZSgbHbj33IsMVsjg5omsc8xYhA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=mWBBtB66vqYHqRocIrJRtAM2rC+daJKoP8tzf+DLPwI=;
+	b=Cyr5ttmZo1RyRr+xpzPYTDgEog3Rj8ADmaBnXbkhx4rTNgh2/Rg3esJUGY6dd/vLhS0C
+	 J+i7KGCBWpH3N3UCV6dwfPeiL1J1lDgQLORKu5fCZKS/OWTUAf+tW93z6bk7//tt0FbZv
+	 i5J9UFQ09Vl+AEJexJF3p/tiqaaKYwQ5aYbR0vkrdJ6/AbTU2iaonBoMVzBKJIsPWwxJ0
+	 MGV6A4LuDNznuWx6iVJC+HwW3NKZiPNQhs5QZDywE0uYflcJVvMLRjLR/fmQ2neQJBz9m
+	 WZyQ/XvY/k9m9GSU4loP1L8hgK6twyF30kWl1qouUicse/wsPcc0skdLY0nVFfsi0AA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798825860;
-	bh=7K795hU3QL+8/l8C9EkxzgTdK3kmf1S6/Q9E0sqtVfs=;
+	s=default; t=1798825868;
+	bh=mWBBtB66vqYHqRocIrJRtAM2rC+daJKoP8tzf+DLPwI=;
 	h=To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From:Reply-To:From;
-	b=cmLGt8CZDKXEU+vfzN7BihNg3K+5aTrI4RBRTDUgEO8JJRwF02pYuou/8kl+EOIPP
-	 5rD5OLrGsKgl/NJso564yqtf0TykK9qQmlybpY6kqBu246B+C102eNbW/S0TDGDadK
-	 wPGsReiwUqF9Gml9hW7AyU8EWtacR5+3oDNx6g/UD00ZCSAMIbvAzie96AC/J3Bxdd
-	 JMxGlr+sFt49xAv1hxTgcsUeM8llP2trsi4LBpzPh28qnafFvt1iIbfoDp+Dj+091X
-	 gaQ/dOCNirCNPYIGJo2/WCNK0ELgRRGPt618R1BPFx6gi2HUZE/txwSrCuYWQGPEpa
-	 u3sCKaIujBdqg==
+	b=owqItEnS5T9gffCLoFPbnsqpQhr82z0zMN2l6eGxJBK59eA+ykOuTPwZ7e5GGTgz1
+	 sn3ugmeHtHk7unmydLdJzulYFAHi6iAXDaSptsUtOTa2sxqqbKvhRJ7p5E/D3ATWpb
+	 3k3x3MrK0Z0BBm8j8S7o/3BZntNiMC8bzMxdipOXEB8Cw5MERlyG77jM2COQtfd7DI
+	 Gp1t6ebisJ7se/dAZLcVYJ/fF2BVjmRkeBhurg1/x8uEe1AeaXwavBV/nE3IAmxapW
+	 mukKCdRHTItoHoP8mgOQttmxmwv0K3Co98/pGrNKxa5s8DAum6Pdqk8tsGVnmMlgl0
+	 1Obnn74AxMDpQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0A6C180C0B;
-	Fri,  1 Jan 2027 17:51:00 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id DD830106
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:50:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 34DB64074A;
+	Fri,  1 Jan 2027 17:51:08 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 16423106
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:51:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CE9CB80C0B
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:50:58 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 1408B606A7
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:51:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rEMzNNjRTvSI for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 17:50:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1753C80807
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
- helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nBSazme8WtsH for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 17:51:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0F14460668
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 1753C80807
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:50:56 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 0F14460668
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:51:04 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id F2B954E4051C;
- Fri,  1 Jan 2027 17:50:53 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id CB4BEC63445
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:51:00 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id B570F608D0;
- Fri,  1 Jan 2027 17:50:53 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id A7A25608D0;
+ Fri,  1 Jan 2027 17:51:01 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 6E76711550051; Fri, 01 Jan 2027 18:50:50 +0100 (CET)
+ with ESMTPSA id 0238211550051; Fri, 01 Jan 2027 18:50:59 +0100 (CET)
 To: buildroot@buildroot.org
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Pascal Huerst <pascal.huerst@gmail.com>
-Date: Fri,  1 Jan 2027 18:50:45 +0100
-Message-ID: <20270101175046.1362865-1-thomas.petazzoni@bootlin.com>
+ Christian Stewart <christian@aperture.us>
+Date: Fri,  1 Jan 2027 18:50:57 +0100
+Message-ID: <20270101175058.1362906-1-thomas.petazzoni@bootlin.com>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH] package/google-breakpad: fix build with host
- gcc 16
+Subject: [Buildroot] [PATCH] package/crun: fix build with uClibc-ng 1.0.61
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -105,140 +104,189 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-google-breakpad fails to build with host gcc 16.x when linking
-microdump_stackwalk and minidump_stackwalk:
+uClibc-ng 1.0.61 added str2sig(), as specified by POSIX Issue 8
+(IEEE Std 1003.1-2024), with the standard signature:
 
-  source_line_resolver_base.cc:(.text+0x3798): undefined reference to
-  `vtable for google_breakpad::FastSourceLineResolver::Module'
+  int str2sig(const char *restrict str, int *restrict pnum);
 
-module_factory.h defines FastModuleFactory inline, which constructs a
-FastSourceLineResolver::Module. With gcc 16 at -O2, speculative
-devirtualization of module_factory_->CreateModule() in
-source_line_resolver_base.cc emits FastModuleFactory::CreateModule() in
-source_line_resolver_base.o, which references the
-FastSourceLineResolver::Module vtable only emitted in
-fast_source_line_resolver.cc. The stackwalk tools link
-source_line_resolver_base.o but not fast_source_line_resolver.o.
+crun has an internal helper named str2sig() with a different signature:
 
-Add the upstream fix, which moves FastModuleFactory to
-fast_source_line_resolver.cc where the vtable is defined. The patch has
-been submitted upstream:
+  int str2sig(const char *name);
 
-  https://chromium-review.googlesource.com/c/breakpad/breakpad/+/9062787
+Since uClibc-ng's <signal.h> now declares the standard str2sig(), building
+crun fails due to the conflicting declaration:
 
-Fixes: https://autobuild.buildroot.org/results/c4b67511e753ae75f7bf1615d850dfaf8da44704/
+  src/libcrun/utils.h:391:5: error: conflicting types for 'str2sig'; have 'int(const char *)'
+  .../signal.h:379:12: note: previous declaration of 'str2sig' with type 'int(const char *, int *)'
+
+Backport the upstream fix that renames crun's internal helper to
+libcrun_str2sig, restoring the name it used historically before it became
+private to libcrun. The patch has been submitted upstream:
+
+  https://github.com/containers/crun/pull/2555
+
+Fixes: https://autobuild.buildroot.org/results/3debd0beff8df4a8473729954b3a1b3852a33b94/
+Fixes: fcca37b6c6cda9282f760acfeb2690d161994d1f ("package/uclibc: security bump to 1.0.61")
+
 Assisted-by: DeepSeek Flash Latest
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 ---
- ...essor-Fix-stackwalk-link-with-GCC-16.patch | 92 +++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch
+ ...un-rename-str2sig-to-libcrun_str2sig.patch | 139 ++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+ create mode 100644 package/crun/0001-libcrun-rename-str2sig-to-libcrun_str2sig.patch
 
-diff --git a/package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch b/package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch
+diff --git a/package/crun/0001-libcrun-rename-str2sig-to-libcrun_str2sig.patch b/package/crun/0001-libcrun-rename-str2sig-to-libcrun_str2sig.patch
 new file mode 100644
-index 0000000000..776e6cdcd3
+index 0000000000..5f626e82e0
 --- /dev/null
-+++ b/package/google-breakpad/0002-processor-Fix-stackwalk-link-with-GCC-16.patch
-@@ -0,0 +1,92 @@
-+From 1f5bb0062cee466009965b71c6d88fed5444d0ae Mon Sep 17 00:00:00 2001
++++ b/package/crun/0001-libcrun-rename-str2sig-to-libcrun_str2sig.patch
+@@ -0,0 +1,139 @@
++From cbcea222d9b565037f4af5654cc33774b3a1273c Mon Sep 17 00:00:00 2001
 +From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-+Date: Fri, 01 Jan 2027 18:26:53 +0100
-+Subject: [PATCH] processor: Fix stackwalk link with GCC 16
++Date: Fri, 1 Jan 2027 18:30:37 +0100
++Subject: [PATCH] libcrun: rename str2sig to libcrun_str2sig
 +
-+module_factory.h defines FastModuleFactory inline, which constructs a
-+FastSourceLineResolver::Module. source_line_resolver_base.cc includes
-+module_factory.h for ModuleFactory and, with GCC 16 at -O2, speculative
-+devirtualization of module_factory_->CreateModule() emits both
-+BasicModuleFactory::CreateModule() and FastModuleFactory::CreateModule()
-+in source_line_resolver_base.o. The latter references the
-+FastSourceLineResolver::Module vtable, which is only emitted by
-+fast_source_line_resolver.cc. Tools such as microdump_stackwalk and
-+minidump_stackwalk link source_line_resolver_base.o but not
-+fast_source_line_resolver.o, so they fail to link:
++str2sig() is now specified by POSIX Issue 8 (IEEE Std 1003.1-2024):
 +
-+  undefined reference to `vtable for
-+  google_breakpad::FastSourceLineResolver::Module'
++  https://pubs.opengroup.org/onlinepubs/9799919799/functions/str2sig.html
 +
-+Move FastModuleFactory to fast_source_line_resolver.cc, where the
-+vtable is defined. source_line_resolver_base.cc now only sees
-+ModuleFactory and BasicModuleFactory, so basic resolver users no longer
-+pull in the fast resolver implementation.
++Recent uClibc-ng versions implement it with the standard signature:
 +
-+Test: With GCC 16.2.1, ./configure --disable-zstd && make
-+  src/processor/microdump_stackwalk src/processor/minidump_stackwalk
-+  succeeds; it failed before this change with the undefined vtable
-+  reference.
-+Bug: 602175315
-+Change-Id: Iad56ab9cac19e0b6bb8318ebfa9bd89c297dac10
-+Upstream: https://chromium-review.googlesource.com/c/breakpad/breakpad/+/9062787
++  int str2sig(const char *restrict str, int *restrict pnum);
++
++crun's internal str2sig() helper has a different signature:
++
++  int str2sig(const char *name);
++
++Including <signal.h> together with src/libcrun/utils.h therefore causes a
++build failure with uClibc-ng:
++
++  src/libcrun/utils.h:391:5: error: conflicting types for 'str2sig'; have 'int(const char *)'
++  .../signal.h:379:12: note: previous declaration of 'str2sig' with type 'int(const char *, int *)'
++
++Since str2sig() is now part of POSIX, other C libraries are likely to add
++it in the future as well, so this conflict is not specific to uClibc-ng.
++
++Rename the internal helper to libcrun_str2sig. This is the name it used
++from 0d49ac64 ("libcrun: do not export all symbols") until dfd5dae7
++("libcrun: unexport str2sig"), when it was renamed back to str2sig only
++because 21a8dafa ("libcrun: let libcrun_container_kill* accept a string")
++had moved its last external caller from the crun binary inside libcrun,
++making it private. Restoring the libcrun_ prefix keeps it private while
++avoiding the conflict with the standard function.
++
++Upstream: https://github.com/containers/crun/pull/2555
 +Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 +---
++ src/libcrun/container.c      | 4 ++--
++ src/libcrun/signals.c        | 2 +-
++ src/libcrun/signals.perf     | 2 +-
++ src/libcrun/utils.h          | 2 +-
++ tests/tests_libcrun_fuzzer.c | 6 +++---
++ 5 files changed, 8 insertions(+), 8 deletions(-)
 +
-+diff --git a/src/processor/fast_source_line_resolver.cc b/src/processor/fast_source_line_resolver.cc
-+index 4506cd7..fcfcd44 100644
-+--- a/src/processor/fast_source_line_resolver.cc
-++++ b/src/processor/fast_source_line_resolver.cc
-+@@ -60,6 +60,15 @@
++diff --git a/src/libcrun/container.c b/src/libcrun/container.c
++index 103f0c06..8e6d1a01 100644
++--- a/src/libcrun/container.c
+++++ b/src/libcrun/container.c
++@@ -1905,7 +1905,7 @@ libcrun_container_kill (libcrun_context_t *context, const char *id, const char *
++   const char *state_root = context->state_root;
++   cleanup_container_status libcrun_container_status_t status = {};
 + 
-+ namespace google_breakpad {
++-  sig = str2sig (signal);
+++  sig = libcrun_str2sig (signal);
++   if (UNLIKELY (sig < 0))
++     return crun_make_error (err, 0, "unknown signal `%s`", signal);
 + 
-++class FastModuleFactory : public ModuleFactory {
-++ public:
-++  virtual ~FastModuleFactory() { }
-++  virtual FastSourceLineResolver::Module* CreateModule(
-++      const std::string& name) const {
-++    return new FastSourceLineResolver::Module(name);
-++  }
-++};
-++
-+ FastSourceLineResolver::FastSourceLineResolver()
-+   : SourceLineResolverBase(new FastModuleFactory) { }
++@@ -1924,7 +1924,7 @@ libcrun_container_killall (libcrun_context_t *context, const char *id, const cha
++   cleanup_container_status libcrun_container_status_t status = {};
++   cleanup_cgroup_status struct libcrun_cgroup_status *cgroup_status = NULL;
 + 
-+diff --git a/src/processor/module_factory.h b/src/processor/module_factory.h
-+index 215b8d4..1dd8f93 100644
-+--- a/src/processor/module_factory.h
-++++ b/src/processor/module_factory.h
-+@@ -27,8 +27,7 @@
-+ // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+ //
-+ // module_factory.h: ModuleFactory a factory that provides
-+-// an interface for creating a Module and deferring instantiation to subclasses
-+-// BasicModuleFactory and FastModuleFactory.
-++// an interface for creating a Module and deferring instantiation to subclasses.
++-  sig = str2sig (signal);
+++  sig = libcrun_str2sig (signal);
++   if (UNLIKELY (sig < 0))
++     return crun_make_error (err, 0, "unknown signal `%s`", signal);
 + 
-+ // Author: Siyang Xie (lambxsy@google.com)
++diff --git a/src/libcrun/signals.c b/src/libcrun/signals.c
++index 75c42de8..7cc29149 100644
++--- a/src/libcrun/signals.c
+++++ b/src/libcrun/signals.c
++@@ -583,7 +583,7 @@ libcrun_signal_in_word_set (register const char *str, register size_t len)
++ #line 95 "src/libcrun/signals.perf"
 + 
-+@@ -36,7 +35,6 @@
-+ #define PROCESSOR_MODULE_FACTORY_H__
++ int
++-str2sig (const char *name)
+++libcrun_str2sig (const char *name)
++ {
++   const struct signal_s *s;
 + 
-+ #include "processor/basic_source_line_resolver_types.h"
-+-#include "processor/fast_source_line_resolver_types.h"
-+ #include "processor/source_line_resolver_base_types.h"
++diff --git a/src/libcrun/signals.perf b/src/libcrun/signals.perf
++index a54d1a0a..bad9eb2c 100644
++--- a/src/libcrun/signals.perf
+++++ b/src/libcrun/signals.perf
++@@ -94,7 +94,7 @@ RTMAX-1, 63
++ RTMAX, 64
++ %%
++ int
++-str2sig (const char *name)
+++libcrun_str2sig (const char *name)
++ {
++   const struct signal_s *s;
 + 
-+ namespace google_breakpad {
-+@@ -57,15 +55,6 @@ class BasicModuleFactory : public ModuleFactory {
-+   }
-+ };
++diff --git a/src/libcrun/utils.h b/src/libcrun/utils.h
++index d9b44030..a3b67d93 100644
++--- a/src/libcrun/utils.h
+++++ b/src/libcrun/utils.h
++@@ -388,7 +388,7 @@ int safe_write (int fd, const char *fname, const void *buf, size_t count, libcru
 + 
-+-class FastModuleFactory : public ModuleFactory {
-+- public:
-+-  virtual ~FastModuleFactory() { }
-+-  virtual FastSourceLineResolver::Module* CreateModule(
-+-      const string& name) const {
-+-    return new FastSourceLineResolver::Module(name);
-+-  }
-+-};
-+-
-+ }  // namespace google_breakpad
++ int append_paths (char **out, libcrun_error_t *err, ...) __attribute__ ((sentinel));
 + 
-+ #endif  // PROCESSOR_MODULE_FACTORY_H__
++-int str2sig (const char *name);
+++int libcrun_str2sig (const char *name);
++ 
++ int base64_decode (const char *iptr, size_t isize, char *optr, size_t osize, size_t *nbytes);
++ int has_suffix (const char *source, const char *suffix);
++diff --git a/tests/tests_libcrun_fuzzer.c b/tests/tests_libcrun_fuzzer.c
++index 313c25c7..1e559052 100644
++--- a/tests/tests_libcrun_fuzzer.c
+++++ b/tests/tests_libcrun_fuzzer.c
++@@ -129,7 +129,7 @@ test_chroot_realpath (uint8_t *buf, size_t len)
++ }
++ 
++ static int
++-test_str2sig (uint8_t *buf, size_t len)
+++test_libcrun_str2sig (uint8_t *buf, size_t len)
++ {
++   cleanup_free char *name = NULL;
++ 
++@@ -137,7 +137,7 @@ test_str2sig (uint8_t *buf, size_t len)
++   if (name == NULL)
++     return 0;
++ 
++-  str2sig (name);
+++  libcrun_str2sig (name);
++   return 0;
++ }
++ 
++@@ -386,7 +386,7 @@ run_one_test (int mode, uint8_t *buf, size_t len)
++ 
++     case 3:
++       /* expects signals.  */
++-      test_str2sig (buf, len);
+++      test_libcrun_str2sig (buf, len);
++       break;
++ 
++     case 4:
++-- 
++2.98.0
++
 -- 
 2.98.0
 
