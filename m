@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC52606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 18:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C558606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 18:06:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=b40a0F9g;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hEMdAIH8
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=ZsLe/hAw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ci7aSIaA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 635BF80C17;
-	Fri,  1 Jan 2027 18:06:23 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 56933405D7;
+	Fri,  1 Jan 2027 18:06:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eztzQP7XM000; Fri,  1 Jan 2027 18:06:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 7453180C2D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798826781;
-	b=CFJeuHJEeqz7h83d1IgOjctfkO0Os+jP95DuIkaOQDDavgPlANsznH8QZBkqiAnb71PF
-	 qLGbJtLSpY62DKGLbEkuaM5A9GJ6TDEx1jSzyw98eUWKSSC8CZ1K5ydj6uW4AubnPCQRs
-	 dT3UxEx0HQSLsB+7CigEa4g4kFXcAf3kxt3wWiTtxUi76hUDeauRXmz8FvAKWFCkGnY1Y
-	 CQV2mkKoPwKBWoKyLL5/BKYPOXt49Lvi4P9Q0HcWeTLoPS7KiEljnZCTt4YswiUaEzlkd
-	 CrjNBSRYqKo3M8cwSipLKJQhW70N5bPY9M3++VTu8Gn+0nsh6dpcNRb595/cTSaPHIg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hZMlrd8hnHks; Fri,  1 Jan 2027 18:06:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5AE714074A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798826784;
+	b=nv9QLFEALtqKOmZnCJRPFi5WydoJIKerDNyuWSjOJ2N0Sbj/BVbhifs8iHgQBjJCp60U
+	 Dsb60flDy/njfuzZgvLZdmkyPJj18BjvvmJ/euf4EHTfe2ZJc1hXQ4tXDvM2KzhqQEMvn
+	 fz61Ycq9COTbTmEKhlWHEKQfoVfCqYOjNgqOt8GPakh7IAxobDTTUEeq0xyD4g8r81NQy
+	 he2ExsDNwZM1B1O6AUMnynQ3jncngbJs1cU4jw2fc9lUi3wUGuKEAumDMH5nHxn7hBPeS
+	 lLK8/N3g04elVvOZ0cIFsS+rI2rwrg+5hHV1XeuaYr6kVyNHMbNWPPaddaaH1XBSv4w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798826781;
+	c=relaxed/relaxed; t=1798826784;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,112 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Cc:Content-Type:Content-Transfer-Encoding:Errors-To:
 	 Sender;
-	bh=r9ZfiOZ+wQJeK1J0Ukspn0DjAOmkKioofr/eRL0o9Fg=;
-	b=ZFzLVIZVdWtWZ6U5XjPMrBeMKUzOoqwg0/aSZuKzN9pi4uZAtedifBrdesnvqwiD24Na
-	 NpPTBnZeCXfIE6ZCkUHS4aQ80IhLFMIGBk/0d4K2pzLg0g1vhEQZDfBdjLwsvusIwyr2r
-	 6Nz5ivd65qKdWQxXTM0Z7QSOyovu4fmgfH+dljx/q3S1r0jQrhoXtdgUd/ACt9XaoHuo9
-	 Z8TI2z8SyRvYVgRERQxhR1/yvNvKdbvhLIkarxMDosIpgagQ3dWAKWY00XHigfWHHAQZf
-	 7SWvPbVBgFZxdcItLBSePjyjujskO9fVcKqQXzGfzSQl4kRBQlwB+WQlXwTuFCcDYwQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=O0R1TM5O28i0HiWaUDsWMw/ZA7e/7h/ZanWztnCSUVE=;
+	b=czFTtUX6GZaXHg3OO5UgVXBODZxoZADOtI5Fb0b+uCf5W1ISo+0outraqI9HPntTygz5
+	 1g1KVLuLVQqOumFdw4S374520eZghrsA1IqFgzSVPGksFuE7SGff44/xE9aFMpsSLM7U/
+	 zHXC5wqJTzX2RA/7ZQo9xIGDzM/mgVYgRZrY3mnz4v0UMFs0YRjMGtJiiKhV+46WkiA2A
+	 DJZo+cKrkmSywOMaGEf6DdSeOAdZZEbC8xdNTWJfU0EBTNZQX9CtnVhtHnFMlUbpnHN/j
+	 AMX+VCj+LjwLAKwmReL3lJ392emQxzB5J/wLynaIuUjmsZj0HJxIPCy+GFBqfWerQOQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798826781;
-	bh=r9ZfiOZ+wQJeK1J0Ukspn0DjAOmkKioofr/eRL0o9Fg=;
+	s=default; t=1798826784;
+	bh=O0R1TM5O28i0HiWaUDsWMw/ZA7e/7h/ZanWztnCSUVE=;
 	h=From:To:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Cc:From;
-	b=b40a0F9gdwgUKt94gDt6BfnxSV9kf6CcSYjcWYqP2yuMGWAE5cgcR2OSrurb6YeW1
-	 YbxWi642JcG8IizCGTvkefFPJSGNcEbCZg67cILtiIb/fo/Ms5r7Dyh6Bj+stgEIgK
-	 4Q0zaCfqGsIAikzqb50w0r8zX/Y7RxM+BH/ZtAQto5osuWjAET8R9cJq3aEbcv+0D5
-	 eOlQR0WmwEPzf/MRqSueOPZmJwM+LXKaxKfMvpSiwBflOLC0ine0nyHZ0ZqDX6gFhS
-	 17vrc/Q9iDEldUS7RH4c3+FE82krayRs0uoY3cLQDhm/R+PHlPY/ReDQXK6g7gsdz2
-	 1YbelqMpI+obw==
+	b=ZsLe/hAwaMdYMZZnytDYvKFYBzRRluvgDFdAlrgB+gk0QUMksmjc53ytx+g7uU5i8
+	 St8z7qMdIs0CbG8rVd2g1WcTpV7XBtWh9Vg6s/ut9RHjOLw9wvC5kdrrhYkzVkqgAX
+	 ezrnl3Df2bG/lrThvHrlBB/dmSt1rVBwUqjOpkRm6Sa9KQIHO38GZfn6fU+x+zb2HL
+	 Ylid9dEa5xV7orVkgct3oPm5+ggOp9zXpNNPjb4A8yuJL6lanbE4auFFdkxjmmVKrG
+	 DK394E966Ocxv+uTmfZxO/Y3zArrrt50pLyxje2roO/5iFKJJBTkXze1wN9ja8R+pH
+	 Fu0RjHUBNqj3w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7453180C2D;
-	Fri,  1 Jan 2027 18:06:21 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B3F7C106
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 18:06:15 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5AE714074A;
+	Fri,  1 Jan 2027 18:06:24 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 14CB2D7
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 18:06:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9A25D402D0
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 18:06:15 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id EED7E80C5D
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 18:06:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yDNiT9skE7It for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 18:06:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 62D5E402B5
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::329"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id D1VQjRmWYFsh for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 18:06:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org B23C180C0B
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com;
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=hEMdAIH8
-Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
- [IPv6:2a00:1450:4864:20::329])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 62D5E402B5
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 18:06:14 +0000 (UTC)
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bdc09f8e68so76047335e9.1
- for <buildroot@buildroot.org>; Fri, 01 Jan 2027 10:06:14 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=Ci7aSIaA
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id B23C180C0B
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 18:06:15 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4ef78b685b8so7071043f8f.3
+ for <buildroot@buildroot.org>; Fri, 01 Jan 2027 10:06:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798826772; x=1799431572; darn=buildroot.org;
+ d=gmail.com; s=20260707; t=1798826773; x=1799431573; darn=buildroot.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jecUzPvV3JGgeL8+mZCSDfle8GZeD8TdPJRzSyzLnd0=;
- b=hEMdAIH8K4MBGpZt5K5zVFZDy8vk46u9SJebGNr5NaROqMS4NRQD09yuvESvyguy3i
- /rqh9lvedcSWxiS/lmVOzeSyyNu6AIuE1wSTAOn+94xPk6QOaCwpLB5FjHY8YFMoraIU
- VtIolAoAGhTnIS/8k8sSHN7qSriB38VKecNXSJzq6ppYLK9wfJazPideY0YUFgVpwVBf
- ixq98pV7kdvZLnFNx/aMXqicwnDMqaFvzfbe24vJr3znz3Gr5OhsvH3b8oz1NE51g/eg
- VZLvzwiy79DKfPo3mIFikLwfBZz0B5QrTcQlPoq3rW6heTEEtqNohoYRBplo2mBULkGa
- IcvA==
+ bh=DTItbhTPk9flFFBPq9eB7IDW3sv7BauYQaNHBUx2siI=;
+ b=Ci7aSIaApHmvZouUEKyV5YkBoOmy9czmMiiPRFKD8jqy7CIkWYlufs/nEMXpmYmkZa
+ 1L7KhUjYusmwpkR23lUNqM+ka5viWhX3aYHP+U2HzsXojUl+K3OAWb9bomw1QU24wYNy
+ qfOuG+nKVQ3HYrKBgWgU1mHso2Q+WALAvQ80YWSWgeHAezVYh4aWQLJuwESPC1J/pXpa
+ IwBjZi4hY5Pqm391RKA9gz2bI0S1tC1sPs5MIMX7D74/gs2e/OCKycdKrfrv5Cf1c+Kl
+ H32/ANCO6U2VwL9uvAAfd/gslpV/BJB8czigqdITVBjLXvmigGhhFgGbbW3jXzBtAEr1
+ MIvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798826772; x=1799431572;
+ d=1e100.net; s=20260707; t=1798826773; x=1799431573;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jecUzPvV3JGgeL8+mZCSDfle8GZeD8TdPJRzSyzLnd0=;
- b=TH6/Yw1oXZ+YoAf3E+lCShn/c+blo4V/aO4QRKdROeYKIGgyca0cCuoXDKJ9uXhmAm
- LUJPo9Yc7a+z3OyXj0omnBkBfN6PgQYGiRiNOhXkT5NW4j9tUcVRUUPhg1zEgxakqgF4
- /cI6wWcMzPWgqQMen5yy7leNtMtBSUoR9HbUHiHHODpUf+tFY1wBWM/Hha8AjyK84JN/
- Oh8MqHIchUP7PvC95iN9iWJaH9qxlgYs1mzfmuabAwtD9676zKXiCVVM7ayZAjb8jV1N
- murZt68wzblZ+J0Ia7ZspHLVG5bKv9mg2HD5xoWNVZOLcM3PZS6uEMtacwgeps+DvZ1C
- Wxvg==
-X-Gm-Message-State: AB4q+uHVY9CMN+82NLqPR1tJWPnV+3Cj0d+bhyrMP2QDfFMCRxc/jmIG
- LYmA4BGU9PcY+/QORmcYCkrKbGjHYd/5USZb5qSM0JKpYFuhY4Qd8xcLH53YrQ==
-X-Gm-Gg: AZFdTZeoo614J2wER0lf6sx91h8iVTJpyPWUPSkzsyuqG5pigDs8zpwqbagkwPrD+5Y
- aIA3q/T72mjrRhCPWBJ4kd/CnbI67TBEM2tRz2vf0Qz6+8isDOEjsQLWjiwR6lwiYht8qxs8Bbh
- pKU1IfL5U8pabV04ee+C0Bt5OaJZeTlFXg78jv9v7jbfkO6cPYt1UyDBmXOwCH+F6c/cO4JDmQs
- JRhtRlhagJAtDTOFmMZxmXCNAz1EgnC4awWEd7+YdqZ/GB3YZGWY0wybjz2CkFFYLrVbheuKWaY
- sTCww0oopVKLfkmXOUNfG8pWEPqccHIfS2fLD1P5Vt/ZxHW8FR0YANaIUdPUDFnMXLe9ihGcAVt
- WiFIFAf48h55QduN/dK28MH7qiA313umYg0oTvxmPAg0adcnslR8hJG1mK/qCOUw83Td+k+HiY5
- Vtr+zOFvpELu4vTNgRRJK9SW2c8DSYNstSwFEALeX6QyuCohVszhxiLXtWPugJ831941D6/J6hx
- l0jC0e0GtRAEqWVC1cuWVc/I75jHQTIzWBMZrjWTIhU1wDiQIu65rpIZ2AC+8UOeBG+Zwg8nVqr
- 5LwY46WJsykJ3e3u7v9zb1Vpqr09Xs/Rx/6JK4XlGuBW+70/4ZlqVnLkCP9Z5vWqNeN0+FmH
-X-Received: by 2002:a05:600c:4e55:b0:4bf:47ed:6fd2 with SMTP id
- 5b1f17b1804b1-4bf47ed7361mr84188115e9.14.1798826772194; 
- Fri, 01 Jan 2027 10:06:12 -0800 (PST)
+ bh=DTItbhTPk9flFFBPq9eB7IDW3sv7BauYQaNHBUx2siI=;
+ b=eudNO6nloPytjygeyydYuei81mA9kOQL7PkpBZFZQv82+pPSE5961DdH2fNBG386YD
+ i0e2fJkoNUA23MaNzSKPNG8XaYQBkCswkzmPBTJkma0wD4KDNZC6xKQ8jz9ryM4lAftG
+ 6E7qfW3pZB3sF9iVR1aUm7MhzC0BZYMjdG5I1AeO77IYZaDKqptNNZcMoajViwARj7tO
+ lGPVUEldMIKW6iM2t6tzDjrO6FAsp4bPJ4VdcokjCHWLY0vUCOIqIOHafAKyCs2Vy4ct
+ Krxtm1U6LIhS7p70y6KxDQAvgX13hRkEy7151ZZXTX4eYJd0hcHQic+dVdC7oU5DJO5b
+ 8p3Q==
+X-Gm-Message-State: AB4q+uFg9mlGjkYl0ctSObkkv8uJs2+sF5/TV3BXnqguyiCUZzWVnXmE
+ JWhwWe3Y8qTk9re9pficENGs4omzrah80zoFadHUUc6lPuwh+MRWk1YoY1An9g==
+X-Gm-Gg: AZFdTZclweHh7FslEsuzi6Ix16mFxX3l50s6hL8nWzNQLw569UbJ/IexTSaSq9YV5WZ
+ AMRYTQKqx9kBRqmFIW1447Ex3o2PK3RpuUh0d5UMeZP0ovQD2cKntTmtG/54dDmbRz2gfx77yEv
+ 22NYIPS2nQ0IQPDZZHDufpLnzIJ+nmyJAAXtegZgC6KDVZRfrTe9NV4NwnJQtgePo1Bufdo9zjy
+ dzxV2wmCSjuV8Ayjq6gjuZ1L+qH3GZwTr3wzR0CopxiK9kxeEFKKvpbaQwtfKYHBrGjldL2+Ezz
+ lDxd8yw1zhrQPiy2kkDenYKRW47MxKsXPSJpa79GJyuuGE8LIPzqOeOtX7ZLMnyWt6DXPfRtCiD
+ 5iRaJL2SluzdKcTL2tKxnmX+UESautaU5ToUM5RBifqbpHFiklfjz6CWv45yQcUDHchCczacVpN
+ KIEDSvZ9PRTt/EAaaaYmn94aLOL0t88mhy6YA3z12JyvrzQ8UKa4nsXk9SA4dTsERc4+wVxCqos
+ lCk1Grk7JN/s0h4s1M4GAw1E0Qp/CEyFqzsxzNMQnwTNlvyKGZ1Cno2ceibI1h+k8VRSuYu6+SV
+ /y3P81R+JR/IvjOno9MOGYEt4VzzTS8/GUZHWo5JCsPawW2uQ6xugu9YZuNu9DkYyjvWQBdj
+X-Received: by 2002:adf:e014:0:20b0:4f1:70a6:59d9 with SMTP id
+ ffacd0b85a97d-4f170a65b8cmr14565250f8f.16.1798826773328; 
+ Fri, 01 Jan 2027 10:06:13 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f227c175f1sm815962f8f.7.2027.01.01.10.06.11
+ ffacd0b85a97d-4f227c175f1sm815962f8f.7.2027.01.01.10.06.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 10:06:11 -0800 (PST)
+ Fri, 01 Jan 2027 10:06:13 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: buildroot@buildroot.org
-Date: Fri,  1 Jan 2027 19:06:00 +0100
-Message-ID: <20270101180604.3981957-5-angelo.compagnucci@gmail.com>
+Date: Fri,  1 Jan 2027 19:06:01 +0100
+Message-ID: <20270101180604.3981957-6-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270101180604.3981957-1-angelo.compagnucci@gmail.com>
 References: <20270101180604.3981957-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH 4/8] package/python-threadsafevariable: new
- package
+Subject: [Buildroot] [PATCH 5/8] package/python-pluralize: new package
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -157,18 +156,17 @@ Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,
 	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ThreadSafeVariable gives a value to a variable that is local to each
-thread, so that the variable is safe to use in a multi-threaded web
-application.
+Pluralize is an i18n and pluralization library, with support for
+several plural forms. It is thread safe, for web applications.
 
 The sdist and the git repository have no license file. The PyPI
 classifier only says BSD, so the license is BSD with no license file.
@@ -182,82 +180,82 @@ Depends on:
     DEVELOPERS
     https://patchwork.buildroot.org/project/buildroot/patch/20270101175848.3860286-2-angelo.compagnucci@gmail.com/
 
- DEVELOPERS                                        |  1 +
- package/Config.in                                 |  1 +
- package/python-threadsafevariable/Config.in       |  8 ++++++++
- .../python-threadsafevariable.hash                |  3 +++
- .../python-threadsafevariable.mk                  | 15 +++++++++++++++
+ DEVELOPERS                                     |  1 +
+ package/Config.in                              |  1 +
+ package/python-pluralize/Config.in             |  8 ++++++++
+ package/python-pluralize/python-pluralize.hash |  3 +++
+ package/python-pluralize/python-pluralize.mk   | 15 +++++++++++++++
  5 files changed, 28 insertions(+)
- create mode 100644 package/python-threadsafevariable/Config.in
- create mode 100644 package/python-threadsafevariable/python-threadsafevariable.hash
- create mode 100644 package/python-threadsafevariable/python-threadsafevariable.mk
+ create mode 100644 package/python-pluralize/Config.in
+ create mode 100644 package/python-pluralize/python-pluralize.hash
+ create mode 100644 package/python-pluralize/python-pluralize.mk
 
 diff --git a/DEVELOPERS b/DEVELOPERS
-index 2c8da3de55..18280ed2cc 100644
+index 18280ed2cc..cc592932ff 100644
 --- a/DEVELOPERS
 +++ b/DEVELOPERS
-@@ -266,6 +266,7 @@ F:	package/python-pydal/
+@@ -262,6 +262,7 @@ F:	package/python-matplotlib/
+ F:	package/python-minimalmodbus/
+ F:	package/python-ombott/
+ F:	package/python-pillow/
++F:	package/python-pluralize/
+ F:	package/python-pydal/
  F:	package/python-renoir/
  F:	package/python-rocket3/
- F:	package/python-spidev/
-+F:	package/python-threadsafevariable/
- F:	package/python-web2py/
- F:	package/qpdf/
- F:	package/qt5/qt5coap/
 diff --git a/package/Config.in b/package/Config.in
-index c6dcb4ec26..cd33bd5b6a 100644
+index cd33bd5b6a..698e14e513 100644
 --- a/package/Config.in
 +++ b/package/Config.in
-@@ -1486,6 +1486,7 @@ menu "External python modules"
- 	source "package/python-texttable/Config.in"
- 	source "package/python-textual/Config.in"
- 	source "package/python-tftpy/Config.in"
-+	source "package/python-threadsafevariable/Config.in"
- 	source "package/python-thrift/Config.in"
- 	source "package/python-tinycss2/Config.in"
- 	source "package/python-tinyhtml5/Config.in"
-diff --git a/package/python-threadsafevariable/Config.in b/package/python-threadsafevariable/Config.in
+@@ -1309,6 +1309,7 @@ menu "External python modules"
+ 	source "package/python-pip/Config.in"
+ 	source "package/python-platformdirs/Config.in"
+ 	source "package/python-pluggy/Config.in"
++	source "package/python-pluralize/Config.in"
+ 	source "package/python-ply/Config.in"
+ 	source "package/python-portalocker/Config.in"
+ 	source "package/python-portend/Config.in"
+diff --git a/package/python-pluralize/Config.in b/package/python-pluralize/Config.in
 new file mode 100644
-index 0000000000..d6e31ca113
+index 0000000000..f3ad03eaf8
 --- /dev/null
-+++ b/package/python-threadsafevariable/Config.in
++++ b/package/python-pluralize/Config.in
 @@ -0,0 +1,8 @@
-+config BR2_PACKAGE_PYTHON_THREADSAFEVARIABLE
-+	bool "python-threadsafevariable"
++config BR2_PACKAGE_PYTHON_PLURALIZE
++	bool "python-pluralize"
 +	help
-+	  ThreadSafeVariable gives a value to a variable that is local
-+	  to each thread, so that the variable is safe to use in a
-+	  multi-threaded web application.
++	  Pluralize is an i18n and pluralization library, with
++	  support for several plural forms. It is thread safe, for web
++	  applications.
 +
-+	  https://github.com/web2py/threadsafevariable
-diff --git a/package/python-threadsafevariable/python-threadsafevariable.hash b/package/python-threadsafevariable/python-threadsafevariable.hash
++	  https://github.com/web2py/pluralize
+diff --git a/package/python-pluralize/python-pluralize.hash b/package/python-pluralize/python-pluralize.hash
 new file mode 100644
-index 0000000000..4fc4ac4c91
+index 0000000000..56dd3a0806
 --- /dev/null
-+++ b/package/python-threadsafevariable/python-threadsafevariable.hash
++++ b/package/python-pluralize/python-pluralize.hash
 @@ -0,0 +1,3 @@
-+# md5, sha256 from https://pypi.org/pypi/threadsafevariable/json
-+md5  9bdb017702314ddd24bcb648994a2f7e  threadsafevariable-20250716.1.tar.gz
-+sha256  b7d6915a72f52dc1881385d61ffa5978bfda55c2711648c95d267255c8963f21  threadsafevariable-20250716.1.tar.gz
-diff --git a/package/python-threadsafevariable/python-threadsafevariable.mk b/package/python-threadsafevariable/python-threadsafevariable.mk
++# md5, sha256 from https://pypi.org/pypi/pluralize/json
++md5  8d8a0a704d4fd593f135c74718b613a3  pluralize-20260519.2.tar.gz
++sha256  4dc83fa6a8b3f2e279499ba2aace43c98231e828d38f4a03fb221349e0708182  pluralize-20260519.2.tar.gz
+diff --git a/package/python-pluralize/python-pluralize.mk b/package/python-pluralize/python-pluralize.mk
 new file mode 100644
-index 0000000000..da352c03c9
+index 0000000000..3b63eb7d00
 --- /dev/null
-+++ b/package/python-threadsafevariable/python-threadsafevariable.mk
++++ b/package/python-pluralize/python-pluralize.mk
 @@ -0,0 +1,15 @@
 +################################################################################
 +#
-+# python-threadsafevariable
++# python-pluralize
 +#
 +################################################################################
 +
-+PYTHON_THREADSAFEVARIABLE_VERSION = 20250716.1
-+PYTHON_THREADSAFEVARIABLE_SOURCE = threadsafevariable-$(PYTHON_THREADSAFEVARIABLE_VERSION).tar.gz
-+PYTHON_THREADSAFEVARIABLE_SITE = https://files.pythonhosted.org/packages/b1/02/ecd9c2b0da62a4f4de74b24e7de996f5aa06eeeaaa55587b7b40f3ecb9a5
-+PYTHON_THREADSAFEVARIABLE_SETUP_TYPE = setuptools
++PYTHON_PLURALIZE_VERSION = 20260519.2
++PYTHON_PLURALIZE_SOURCE = pluralize-$(PYTHON_PLURALIZE_VERSION).tar.gz
++PYTHON_PLURALIZE_SITE = https://files.pythonhosted.org/packages/67/1a/00444cc68f6ed512f16ca51841d80c3c8b7fcc19b1ac3f43363eaf981c46
++PYTHON_PLURALIZE_SETUP_TYPE = setuptools
 +# No license file in the sdist nor in the git repository: the
 +# PyPI classifier only says BSD.
-+PYTHON_THREADSAFEVARIABLE_LICENSE = BSD
++PYTHON_PLURALIZE_LICENSE = BSD
 +
 +$(eval $(python-package))
 -- 
