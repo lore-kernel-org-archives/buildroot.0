@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BD1606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 21:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F38606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 21:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mrlBtis6
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BIgfwXkT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 02FAF608CD;
-	Fri,  1 Jan 2027 21:15:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4010C80C0F;
+	Fri,  1 Jan 2027 21:21:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RYMF-35aq_Kx; Fri,  1 Jan 2027 21:15:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7E3206061F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798838133;
-	b=hA5id1xbDh2/5m1S7SGcQeNL/T7M4A4EgDLlQIMrZnml5kB2hJ+FZPsqEmJEwqNBapUl
-	 T2srWJG2fSl+x0lFUPlMXERlGeg41/xOenFLdtzsm0V2SfXIB0kEgzaVRvTZI+ol9Ytw9
-	 Y7Lc6uQYtkyxjdNf7U2+R/xN68DQp9JxJFwFJrXZ+VfNWAeeT2ihLggz09v20fkt4gXqK
-	 JDx5QDEdAOb1zg3VC59fVOLHAp1gEOZUXBMG/y1LROe01ykg8ix2FJwj9ZvefVzncxuk3
-	 xhkWNRWBUO7l+y6SorNJemDqx7Y/p1YNxEyKuy5YMyqhRrbi2L0qxPevE1OM0U1J1+g==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BO_zNJXbZc1G; Fri,  1 Jan 2027 21:20:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org AD9F580BCC
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798838458;
+	b=mjVahwGSz7k0KNAWKXzpsx4TsyqwNLnRjS4rCNqqknFu0PbmFk1xkgt06vbqemrRL7eB
+	 C8TGk+uT5yus4uWgJoA7Jmun1QhxP81FwxRnHQvcYitoS9rz8S0Eqfu3rZGc3lZJ3jtYw
+	 L/X+VUOEofMFM975ZeE7AY5CT9f0D8Li8+x2n4fK7mgf/kqMJS1XUI0UX20UZrplBilIU
+	 cQ+Nv4LQ0/jFqi4AYOQpHWE6bic/lWHCwpNw+vOmEszRZw+jGyhD69wjGl7PSvH1L5/l0
+	 jHC+l55VLGVPbYzO61bIzd1ucipON2/r5UikPQ+T55P11uhWgtE3zBEUqirZQxVkb+A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798838133;
+	c=relaxed/relaxed; t=1798838458;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,69 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=jcS/jIhZMHxWq3Q6WetqDzdkDjGMPY/Hu5e7HgCgIWs=;
-	b=oCNBKCF+Qe3jeYZmCkTlPy2Nfva3ya5Hkq/g7n0HzMWWryvaC9tBDeybkWINBL1GMjHD
-	 jUk0XHfOKdhgsEkSeW837Ddd3hO/joYcpccJUz+gQlnQo3yw8dTS9d7MxnSDyOC4+nuh/
-	 +BrdAMd6mrLgug6Jd+6HQeqpkgZbRmqoSX33J/sAv3xUSbzHbC0t+Cor3Gmayh/LLG3RS
-	 +BMwqOXTDEVoIXXHgFVzCKrdh7WvCvf8vXh/p0FECutg+RC2j1PM7MebnYFM1XCKjUXd8
-	 oBX8TEjI32Gb5ViUC/9eFJlrnY/yVLrezHZrNntj/NscGPQaBVff+S7wtkThPYlV20g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=0G2SYE4gZ7aGSOHVPrFwpcADCfVpLwc5FGza2Wp9Wck=;
+	b=ISOi4VQfor878PQ+UOeUVGpNsAAjxmp2lHM3YIuncal2EXVtIJAiPPubxXRASiYZq2ow
+	 aSHHPkasXv6zmbViEAFA2Qhvpeph0S68dfnk6GLRNPgIKbCXNIYNIERWfYVJqql5ZWO4H
+	 yA+mFPcS7JI5wSWaTLCIUviGyWZwled3+RD1Xy7HOC8tvuDlo62aNW4vqtdwB2AbN9rCi
+	 Jgm2Z/sOsz2umuzx4dvRylTMN/hrUwUZEFS/aXEFrdToYx2mhF72FSvSWCkAi/7FZNp6S
+	 dwbdG7vaR6fVeU/ccQ2evzXGDpIa45/1kEvDkMIZnyocvvQC8MIDC6pVxd2IfMCbdog==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798838133;
-	bh=jcS/jIhZMHxWq3Q6WetqDzdkDjGMPY/Hu5e7HgCgIWs=;
+	s=default; t=1798838458;
+	bh=0G2SYE4gZ7aGSOHVPrFwpcADCfVpLwc5FGza2Wp9Wck=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=mrlBtis6PlAGV+G1hlT6L315eMQ3nyfjhSyTaP7C9QNKbpOGY59C50IkUSUsfCEr2
-	 ebSz5kZAaQVY4YOeDVmDfyWzbrv3S8xprFxt3gJPJ4LxwS9fV/vfhrooXAYMr2szr2
-	 CqYqDGNEyWUwSRKKiRpMk9DGKphzkJdETU138ZF8puFGSttO34k4ccKfSsL86P7zvc
-	 sym7zC5X2Avs7VRisISBvniwWIaNkHRSiTk1CIfDopaJS40IAcd6zMCuTPX1RGW+xz
-	 HTS+hQHTLlLTRoBWy93Ika0+wnQWv0ys95jGEUSGjoZtUxLBPmgqHqGSYOXnxHJYSB
-	 CJzqfPDQ0vKsA==
+	b=BIgfwXkTIE1zNkiGpZAJr5rQICQb72gARHYDjGCkcf16q9TDBks2EV4Zuk/GxbujQ
+	 lUpIKpt608y9JqEApb9JjdX7/zIwq9eFdRdcmdZTvf/nN6dFeyJlfi3RuemkF+toWW
+	 NHednqaPuu9J2obAOA26MfvEH5q4sMi/dzN7JfNQ1TfTbxjajmQvdf6Ce3fW9EElyQ
+	 3yat9tmDXRJdLecBoMtEnVMzIBDLLT6yJWhRqL5piJr/y6x7WfhmWN/i7Wl13ejy99
+	 N/ZEC5i1KOV/MHmHIxLijrMjw7uVMd+SKST7CTUhwcdwo057+3BADdsvRK4i/mj2W3
+	 1xxaunN0MWPOw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7E3206061F;
-	Fri,  1 Jan 2027 21:15:33 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id D4965D5D
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:15:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id AD9F580BCC;
+	Fri,  1 Jan 2027 21:20:58 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4C609960
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:20:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id BA721400E9
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:15:32 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 3E91E400E9
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:20:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Sdv9Mi3N_VVm for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 21:15:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org CA1F540076
+ id gKSbLmaHhIMD for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 21:20:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 5AC0240076
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
  helo=smtpout-02.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp2.osuosl.org (Postfix) with ESMTPS id CA1F540076
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:15:31 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 5AC0240076
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:20:56 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id E460E1A03D4
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:15:29 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 6ED551A03D5
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 21:20:54 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id A4F91608D0;
- Fri,  1 Jan 2027 21:15:29 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3D147608D0;
+ Fri,  1 Jan 2027 21:20:54 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 9457B11550051; Fri, 01 Jan 2027 22:15:28 +0100 (CET)
-Date: Fri, 1 Jan 2027 22:15:27 +0100
-To: Bernd Kuhls <bernd@kuhls.net>
-Cc: buildroot@buildroot.org
-Message-ID: <azgXDYV3ya3USdQv@windsurf>
-References: <20261115110255.230943-1-bernd@kuhls.net>
+ with ESMTPSA id 53D0811550051; Fri, 01 Jan 2027 22:20:52 +0100 (CET)
+Date: Fri, 1 Jan 2027 22:20:51 +0100
+To: Baruch Siach <baruch@tkos.co.il>
+Cc: Bernd Kuhls <bernd@kuhls.net>, buildroot@buildroot.org
+Message-ID: <azgYEC1wasmSAXk2@windsurf>
+References: <20261115174621.3986836-1-bernd@kuhls.net>
+ <877biedj40.fsf@tarshish>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261115110255.230943-1-bernd@kuhls.net>
+In-Reply-To: <877biedj40.fsf@tarshish>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH 1/1] package/openconnect: fix dependency
- order gnutls vs. openssl
+Subject: Re: [Buildroot] [PATCH 1/1] package/strace: add optional dependency
+ to ncurses
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -109,45 +110,34 @@ Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
 X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 12:02:55PM +0100, Bernd Kuhls wrote:
-> Buildroot commit c70e0c08c7ad516b4fd20bf92dc1435ecbea94b4 added the
-> package and correctly forced libopenssl when gnutls is not used.
-> This does of course not happen in following case:
-> 
->     gnutls enabled
->     openssl enabled
->     libressl used as openssl variant
-> 
-> where gnutls can be used by this package.
-> 
-> The order of dependencies in openconnect.mk was created wrongly because
-> in this case openssl (= libressl) was given preference causing an error
-> during configure:
-> 
-> checking for known-broken versions of OpenSSL... yes
-> configure: error: LibreSSL does not support Cisco DTLS.
-> Build with OpenSSL or GnuTLS instead.
-> 
-> To fix the problem gnutls needs to be checked before openssl.
-> 
-> The problem exists since the package was added to buildroot in 2024 so a
-> backport to LTS branches should be considered.
+On Sun, Nov 15, 2026 at 08:50:39PM +0200, Baruch Siach via buildroot wrote:
 
-I've applied, but after reworking quite a bit the patch. The problem
-is not really a dependency order, and your patch was changing the
-priority to use GnuTLS over OpenSSL, which was the opposite before. So
-instead I've changed the patch so that the .mk file matches what the
-Config.in file does: use BR2_PACKAGE_LIBOPENSSL if available (instead
-of BR2_PACKAGE_OPENSSL), otherwise use BR2_PACKAGE_GNUTLS.
+> > Configure during runtime test finds ncurses:
+> > checking for termcap.h... yes
+> > checking for library containing tgetnum... -lncurses
+> 
+> Do you have an idea how this symbol test found ncurses in CI test?
 
-Applied with this change. Thanks!
+It's because the CI test uses a Bootlin toolchain, and the latest
+Bootlin toolchain (version 2026.08) have an issue: they have ncurses
+in the sysroot, which is very bad. This is due to
+d98e15a3639d9758ab3223f0a6de3a94d506e6fa which incorrectly pulled
+readline as a dependency even when only gdbserver was compiled for the
+target. This was recently fixed in
+1049e53b574df80448f9d16ccb404f592c28fbd6, and I'm currently rebuilding
+all Bootlin toolchains with this update (and other updates).
 
-Also, in future commits, please add a Fixes: tag pointing to the
-commit that introduced the issue.
+Due to this problem, ncurses was in the sysroot, but not in the target
+(because it wasn't built by Buildroot, it happened to be part of the
+sysroot), which caused the CI failure.
+
+Regardless, Bernd's patch makes sense, as we always try to build
+optional dependencies before the package that makes use of them. I'll
+rework the commit log accordingly.
 
 Thomas
 -- 
