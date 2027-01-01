@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D85D606A68B
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 22:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F29606A697
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 22:32:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=FXJxDJwA
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=SGx1mLFN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4862660639;
-	Fri,  1 Jan 2027 22:19:25 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2BA7D60639;
+	Fri,  1 Jan 2027 22:32:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Y2S3P5l6tY6k; Fri,  1 Jan 2027 22:19:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5B99E6061C
+ id wbfq6zprsK3V; Fri,  1 Jan 2027 22:32:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 52ED260622
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798841964;
-	b=jsgpJ5YHBsPP5pfYX+zI8WBsMnyH2CO8O2poyIIqRwfBcukISBU5LBEMAlFXI84ycgqr
-	 anF7Ue2fhn4wMbL5Lz3v0yxhg4G6Aun0cRc6Wd+QiPFYNp6s6RUvmrTAr9rUw3hPhOjuq
-	 GV7xq+HDwLq2LL3ZbV+n64jcU9Z95YiomEtBYrDqN+mzluvcCujKJzhX8vyqMm61CPGfq
-	 NxE1jRzhYkvhae/ejxSour+sWiew49cTbhNfQ9N/AG9CRxQNxLKfciiRlIHoMsnOo+RUY
-	 HVMlBb5W+A5Y2mmNOW9OXSEtAKfmMI+e86+aD14016ZTHCZYWFu0U5xBy8lP0ZbxG4g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798842756;
+	b=i8fEwaPhNnca9DZIwcAMLFQJ16Y/2GTUQ4SE2RvN+trXaLEQhuG594atHIwMYi0bxVWj
+	 3bS70N37zOLdsPXGn+cjjtUG9lijkaouEflymIkqO+Es9wAo/eg1GuBrd01cyL8T5xG6q
+	 OYrEWkA2mBwdBp7s0oIkEFYV0n3Wr3L2KxFwIbM7jlqyz+JSvZLk5Mieajv7/sSOkpSVJ
+	 kU9SN2CD2HjwW0JvmyJf9k9qi6p3xWc9Kbq7IA4WNqzEoCDwC9FDvgcDPB+XwFo/rUdBi
+	 CPX7aimy282ee7412eV7SE7TXH1Reo7g0Aabv6+7oDETtWekkq+1XeMIf7cdeCCizpg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798841964;
+	c=relaxed/relaxed; t=1798842756;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,67 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=um6pndPk3bfW4azX3q52IZHjFZogu+lt4z+eJGyIwMc=;
-	b=SdCVE8yq7Bz2oq04r9FDH4Il0Bo5Qfy67tOrk3FeGiU9hf5n/1qO4Rg9Ql7MS3y3k2aW
-	 N6dMnVcvP24b4m5H17QeEak1ym1LPrs4CZVgZ4DaFZlDp9X2lJlqE9JT/CP5QxuOWAiEh
-	 TiGoG6/xWbygs0fqs5BpAzkcsp2sSUEG6BuEh9fW1nqSKS9Sx3ZKozQa9c7xBS9jpMzqB
-	 gOteCKQ8t3x0CYY2FAee0DHeoa/HcUMad0b9NvhIYdSrKnODkFFwcv2fO47GX4rj8usMC
-	 TTw1QVlM1QuPA6IomTTkakq9BcOLZFjXt+IuN3peSYhwXULNHE2ryq5iYmtezH8VggQ==
+	bh=R0QxSXFf5FtJxlEzj5erQxAdM6js17iqsq/7BTk8f+E=;
+	b=GghqHnbdN5odzc+mTHnhJUHOfjtmATYsnbqPpF1j8oOHRlJFo7NFrzkv8xpjIeo0ZzHa
+	 6p5YvuB7p7BOn/PQVcih0Z8ZHuxta37lQznpReQAmkQv23WewCqOOlYbmoeDYnQMkLyK1
+	 MEFnlK0UiGfitqoLzVF0/RFkKK0GtwkcCylWd3HuAycLWZbJCuXZLWYREkzfK86LQLlck
+	 ZKXlcKly3xHy2qBRsiDViRAuOq0pmTeVoc2sDKgllHsg8l1+NA1Xiisx/2j7uKhbN/14V
+	 UW5DL7RxM+zlDG+fR+sN/gU/ud5hXtahnx64+suPhMUijz4WOtxD/FOLxluchO6Obfw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798841964;
-	bh=um6pndPk3bfW4azX3q52IZHjFZogu+lt4z+eJGyIwMc=;
+	s=default; t=1798842756;
+	bh=R0QxSXFf5FtJxlEzj5erQxAdM6js17iqsq/7BTk8f+E=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=FXJxDJwAn1SSGVwnDzvZTeGZdJq3Yh2VPfb9stvjdvktU9VcsKIGxIXwIB296U6zR
-	 lOMrvej11+fStYvuMx0YO72641E5POBfXI9ceYbBBfk0KIYlqMEuqCb06M0j/gd2BX
-	 9gXztv90nolIiEFoVhwsooiEXtp43wGZcnzQ/0AXJgV/LA/29pUmUfo0hEoUO34i4G
-	 nof82KXnokbs546/HEG3ocwI0ZYOgzh7p//9bAY+PTYpvV+lIj3Boh3uL/QTXeXfI/
-	 EcOCkqZI3FYeDXhDcKNJv0Rw2ZtIIQlcBb0J8hANKTlEle94vq9f2hE/gdDNVSmzV2
-	 89UxuireV74EQ==
+	b=SGx1mLFN248zT373ybF6rRI81h1BJ7WoIZcHt/p2B5boLdWI8MVIJT0xAJY/LUhar
+	 zvt/QUXRRtHUXFhkIpshHYJWEUAsKDibpHPOwxCvkMuVJ3PRci90ao3qVUsHdWJfAa
+	 7oNdhSJ35iAbqhuB4QIWcb2oWAZh/5f/sxQ4zE5gVsr3YNico5uWEMH/jYZD1eltAr
+	 SCJlMMvg45O/9vHuIdgSo3G+Z1pGshCk2dC1si38VvoUjKO0b73x9YA0lOuHX/yACx
+	 dRjcfc6dXXdhnmUc7L15k0zYcEByZC4Hl71voafDCgImE1OIG/OwH9Pl4N0Q9SuCL1
+	 /bx8mTQRJkklA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5B99E6061C;
-	Fri,  1 Jan 2027 22:19:24 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id C934AD7
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 22:19:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 52ED260622;
+	Fri,  1 Jan 2027 22:32:36 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A805B3C4
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 22:32:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id AF7716061C
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 22:19:23 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8DEA780AD1
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 22:32:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UrSeGQ1IXrbe for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 22:19:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E669A605B5
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
- helo=smtpout-03.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MeXheezjF40p for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 22:32:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 074F8807D7
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by smtp3.osuosl.org (Postfix) with ESMTPS id E669A605B5
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 22:19:21 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 074F8807D7
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 22:32:32 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-03.galae.net (Postfix) with ESMTPS id DF30C4E4054B;
- Fri,  1 Jan 2027 22:19:18 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 2E1B8C63449;
+ Fri,  1 Jan 2027 22:32:29 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 9E9C5608D0;
- Fri,  1 Jan 2027 22:19:18 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 263B5608D0;
+ Fri,  1 Jan 2027 22:32:30 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 811DB11550051; Fri, 01 Jan 2027 23:19:17 +0100 (CET)
-Date: Fri, 1 Jan 2027 23:19:14 +0100
-To: Bernd Kuhls <bernd@kuhls.net>
-Cc: buildroot@buildroot.org
-Message-ID: <azgmSHIaDlnnEjcx@windsurf>
-References: <20261115174621.3986836-1-bernd@kuhls.net>
+ with ESMTPSA id 144C211550051; Fri, 01 Jan 2027 23:32:28 +0100 (CET)
+Date: Fri, 1 Jan 2027 23:32:27 +0100
+To: Yegor Yefremov <yegorslists@googlemail.com>
+Cc: buildroot@buildroot.org, Christian Stewart <christian@aperture.us>
+Message-ID: <azgpJgkdQKQwlh14@windsurf>
+References: <20261113114731.394941-1-yegorslists@googlemail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261115174621.3986836-1-bernd@kuhls.net>
+In-Reply-To: <20261113114731.394941-1-yegorslists@googlemail.com>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH 1/1] package/strace: add optional dependency
- to ncurses
+Subject: Re: [Buildroot] [PATCH] package/go: cgo linking needs NPTL
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -107,43 +106,52 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 06:46:21PM +0100, Bernd Kuhls wrote:
-> Buildroot commit aa5e3eec6384cb73d902a4de3fffc279683ea5a5 bumped the
-> package to 7.0 which includes upstream commit
-> https://github.com/strace/strace/commit/19642150d613312dc4bed27695a83320dcd5133e
-> that adds optional support for ncurses.
+On Fri, Nov 13, 2026 at 12:47:31PM +0100, Yegor Yefremov via buildroot wrote:
+> Since Go 1.21, runtime/cgo implements x_cgo_getstackbound() by calling
+> pthread_getattr_np() whenever __GLIBC__ is defined. uClibc-ng defines
+> __GLIBC__ for compatibility, but its linuxthreads implementation does
+> not provide pthread_getattr_np() (its prototype is under #if 0 in
+> pthread.h), so building any package with cgo enabled fails:
 > 
-> There is no configure option to disable ncurses support so we need to
-> use ac_cv_search_tgetnum=no.
+>   # runtime/cgo
+>   pthread_unix.c: In function 'x_cgo_getstackbound':
+>   pthread_unix.c:96:9: error: implicit declaration of function 'pthread_getattr_np'; did you mean 'pthread_attr_init'? [-Werror=implicit-function-declaration]
 > 
-> Configure during runtime test finds ncurses:
-> checking for termcap.h... yes
-> checking for library containing tgetnum... -lncurses
+> Make BR2_PACKAGE_HOST_GO_TARGET_CGO_LINKING_SUPPORTS depend on
+> BR2_TOOLCHAIN_HAS_THREADS_NPTL instead of BR2_TOOLCHAIN_HAS_THREADS,
+> so that packages requiring cgo are not available with linuxthreads,
+> and the other Go packages are built with CGO_ENABLED=0.
 > 
-> Configure log with this patch:
-> checking for termcap.h... yes
-> checking for library containing tgetnum... (cached) no
+> This issue has been present since commit 06b2e496a0c4 ("package/go:
+> bump to version 1.21.0"), as Go 1.21 introduced the call to
+> pthread_getattr_np() in runtime/cgo/gcc_stack_unix.c (now
+> pthread_unix.c). It therefore affects 2023.11 and later, including all
+> currently maintained branches.
 > 
 > Fixes:
-> https://gitlab.com/buildroot.org/buildroot/-/jobs/18033158691
+> https://autobuild.buildroot.org/results/e3a343ecfe4e2bed68f9de73b37e38f4087e8620
 > 
-> [BRTEST# strace --version
-> strace: error while loading shared libraries: libncurses.so.6: cannot
->  open shared object file: No such file or directory
-> 
-> Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
+> Fixes: 06b2e496a0c47b1fef55b0daccac1e62b41d7aac ("package/go: bump to version 1.21.0")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 
-Applied to master after rewriting the commit message to have a more
-detailed explanation of the issue with the Bootlin toolchains.
+Applied to master, thanks! I've also applied a follow-up commit that
+drops now-redundant NPTL dependencies from a bunch of Go packages.
 
-Thanks!
+However, it should be noted that amazon-ecr-credential-helper,
+crucible, docker-credential-acr-env and docker-credential-gcr also
+NPTL dependencies, but they don't have a
+BR2_PACKAGE_HOST_GO_TARGET_CGO_LINKING_SUPPORTS dependency. Is this an
+oversight? Or is their NPTL dependency independent from CGO linking?
+
+Best regards,
 
 Thomas Petazzoni
 -- 
