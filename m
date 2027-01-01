@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC49F606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 16:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD8D606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 16:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=Ws0mueOu
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=GF6920YT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B0548406C9;
-	Fri,  1 Jan 2027 16:42:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0FF06608D2;
+	Fri,  1 Jan 2027 16:42:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Wmba8VxJZ8ga; Fri,  1 Jan 2027 16:42:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9E0AE406D6
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798821758;
-	b=Mr3E+22z8nIeour6sxg+AY4uURgpxIHs2M+N2UZrU8xudXutDZkH09PMo7bbmHAGwYXC
-	 MsDQ2FP1WU4jwZzaMF5D9tZNhsVmDRqqoPQDOpsjVZ4pkpvn0wkjPitkjsMTFLaupT25q
-	 zsi6dB+gyhSd6PpbpfNTBp3vEK94xy5lBRRVmDNmf8VfzLYbzgv5pMo3GW5yjRrWKeYY/
-	 HMFVV+OoyPUKU1kCyvW6cCyHrETdj/Q7I8a+4y9xVGQPdMDSS9GJxVLeIEZJ6iGyE2YRM
-	 YYElP+n2GB+0MMzTCAQYN7beyzQBlnvyGr2DtIHrmdeol4Qh0ZVzUkT19K/7G+JO90w==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id my4ZcPGxpPhs; Fri,  1 Jan 2027 16:42:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0214B608BB
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798821761;
+	b=SjKTHDAaxyZGZcRO45s9XBbVdU9eEKoNWoA5SudoD0NqiX91DKBTtZxBIDjOWbBSkUJs
+	 JXXJ450qxxf9kON0PlYuslSMMbMad7336o/xZOBFpdxd1fDzHbeK+MBgXyBL8SIlEMiZw
+	 Z9E8ZVx+Xn/MbjO+2jBcVrFFIzekL4bkVPq6lKEnbxIfuf8/k5+XVFHXzbpiOO8NYyTh8
+	 axKO/umDO6JfoqNQhHspIflWSfXyEUG6jc95qqF52gm5nz5d7OXjMih5aMvaWCHaQY5At
+	 +twQbQw1plR3OdHHTMfoXcQXfae14L9ngMYTlnhDy7L2gjC8ckEr7zf6lCuyK3SRJmQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798821758;
+	c=relaxed/relaxed; t=1798821761;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,69 +31,68 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=VU5PRx79FQVsG59Pe7f+t7THdex8EAaSXvmYukB8w1Q=;
-	b=W9fMomn2JHsSXR/k7Fu3lY/ok6Papq7kxp2ooQ6IInKuSWK0L0evK4M7EjRSCtQk9jMx
-	 agVl3AWHd3U/uJ0bMn8XnDhoKsx2bRvvQPlCWF3V0QKY2cwyPTH+/YKfNxuurwlOeNjAB
-	 0eT/Bm0ozbmlFpsQmNdpqN8sxJiVXnHPtHfuSlJZKwa9bS5glCnQQMpx1+HWsuHBlAhY7
-	 yvv5wHURz/cRU9OTExBzm5g5EJVB2E66C/ZcFriq20DMeC9yCiAfs5fBfPOvEkhJKvKB9
-	 LVA4cKSSAyj1ftHQX+a+S45GrXWNm9+/iBHvplr6MfbG69IKiccHNxG6mbsrHZti5Bw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=j3pw5fpZOZzZ7EVkh4eTitIvEtHkklYit7Iag3ZyaMk=;
+	b=Gs84DxOFanHmo1VOpY05oQS/xYf0EIekKmxxWPbI+0q73sI/JcmLIfV7ZqhnYgriWfXG
+	 hNYM/J/vAvjrcOiVU6KGAT1X3k++GMHdhaAyRGfrsjTkN1wEIwYaUjw/Yb9rEBIZSVeOW
+	 KOhHfmqJo49Z1sPjtXm5JPdkD7sMadPzMXXpblaFirHfjrxdJXIw3S8kGxIse0cXw4jJ4
+	 Kflf4tP8IOiS1I6HCWKChcYxBvVtEeLyR1h0D3CicIgDxMC//iiFt19thd/TA5KoOtqa5
+	 Yj+CkJJvYiprckquJAkDIz8AkYBmpMBnQX/QyUzVXvteJ4HUCbyx95LlNE5OAArj1gg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798821758;
-	bh=VU5PRx79FQVsG59Pe7f+t7THdex8EAaSXvmYukB8w1Q=;
+	s=default; t=1798821761;
+	bh=j3pw5fpZOZzZ7EVkh4eTitIvEtHkklYit7Iag3ZyaMk=;
 	h=To:Cc:Date:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=Ws0mueOu3eY2pKTMeaGqSlyGsJEN8Ofk5zKt4MlG3tGyedDfBMUFbgFlAfe0JmKt2
-	 W/XzLXssKkpSjwWGSCXtnfkhs1qn3ck63fOHWLVzdXgK77P4pg2SRqIPxjTj01n9fM
-	 j37/P3iIf3gYM8nXml0pbZYzrBVPLxvSYvxIoDIwt9SApl83FuFwXQSWxsaV3CX5g3
-	 KoWPasTlbgOYkR0+JNv1kML7uGx6OX7IQ72n+b6Q3kmd3nokZ3rgnJFqOh70dazR5x
-	 GEl22iClagnr2iaZhMZVVfoNydxDHwUpvC0wdtL6lwnIXQlyW6IpW4l9KN5ZQ0IUr1
-	 E52CzncHEoI5g==
+	b=GF6920YT6EryLXYeoORwTxcag1YfypWTWHz+3wDZm3zEnxM4k9bg+ULZX7/td46ep
+	 i8G9Jqfbpe1q5rmP5FM4PU+keL1PHc3K5fpIkgCwY60BDnQ3nydNTm48XFWjVDC+/0
+	 ILc4WvKYKFcy0RCYm5ANAiEgUEeG57H5RwBHPawvDzyqlqKVwEQgReIymNg4rlOosX
+	 HBVLDIxAGU3GbmALQpDw3whFQeNlb+JdBUhqAS9c4Jqr2yomnO2dMSb4iLpHVzxP/h
+	 JzC7QCyVcRo+diN10mIQFLrBXHILpN/BBPU0Va8OYTovt/qk4uRzXE6yzmv8EpFc/x
+	 olUrGqbYu/EJQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9E0AE406D6;
-	Fri,  1 Jan 2027 16:42:38 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 9A8E2106
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0214B608BB;
+	Fri,  1 Jan 2027 16:42:41 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 42451106
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8091C402A9
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:37 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 33CB7406C9
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WRqFp5IYQkp3 for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 16:42:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 018FD40076
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id I8VlIKI8TY2R for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 16:42:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D3F1F406D6
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
  helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 018FD40076
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D3F1F406D6
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:36 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 667F9C63443
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:32 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 5EEBFC63444
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 544A3608D0;
- Fri,  1 Jan 2027 16:42:33 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 5B2C2608D0
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 16:42:34 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 82C091155006C; Fri, 01 Jan 2027 17:42:32 +0100 (CET)
+ with ESMTPSA id AC75D1155006D; Fri, 01 Jan 2027 17:42:33 +0100 (CET)
 To: buildroot@buildroot.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Bernd Kuhls <bernd@kuhls.net>
-Date: Fri,  1 Jan 2027 17:42:26 +0100
-Message-ID: <20270101164229.1297905-2-thomas.petazzoni@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Date: Fri,  1 Jan 2027 17:42:27 +0100
+Message-ID: <20270101164229.1297905-3-thomas.petazzoni@bootlin.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270101164229.1297905-1-thomas.petazzoni@bootlin.com>
 References: <20270101164229.1297905-1-thomas.petazzoni@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: [Buildroot] [PATCH v2 1/2] package/libcap: detect when -latomic is
- needed
+Subject: [Buildroot] [PATCH v2 2/2] package/cdrkit: use pkg-config to detect
+ libcap
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -108,138 +107,115 @@ Reply-To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-libcap uses the __atomic builtins for its locking primitives. On some
-architectures, such as ARC750D without atomic extensions, GCC emits
-calls to __atomic_test_and_set() and __atomic_clear() that must be
-resolved by libatomic.
+When building cdrkit in a static configuration on ARC750D (which has no
+atomic extensions), linking wodim fails because libcap.a uses
+__atomic_test_and_set() and __atomic_clear(), which require libatomic:
 
-However, libcap does not declare that dependency: its libcap.pc has an
-empty Libs.private, and when libcap is built as a static library, users
-linking against libcap.a fail with undefined references to
-__atomic_test_and_set. For example, building cdrkit in a static
-configuration on ARC750D fails when linking wodim.
+  libcap.a(cap_alloc.o): in function `cap_iab_dup':
+  cap_alloc.c:(.text+0x188): undefined reference to `__atomic_test_and_set'
 
-Add a patch, submitted upstream, that detects at build time whether
--latomic is needed, adds it to Libs.private in libcap.pc and libpsx.pc,
-and links the shared libraries, test programs and static library
-consumers against libatomic.
+With the libcap fix, libcap.pc now advertises -latomic in Libs.private,
+so consumers using pkg-config with static flags can get the correct
+link flags. However, cdrkit currently only checks for sys/capability.h
+and links directly against libcap, so it does not pick up the private
+pkg-config dependencies.
 
-The patch has been submitted upstream:
+Add a patch to wodim's CMakeLists.txt to detect libcap through
+pkg-config, using the appropriate static link flags for static builds,
+and fall back to the original sys/capability.h check when pkg-config or
+the libcap pkg-config module is not available.
 
-  https://github.com/AndrewGMorgan/libcap_mirror/pull/44
+This issue was introduced by Buildroot commit 5260f3189b6479dac1aa07af41f55056352a3c40
+("package/libcap: bump version to 2.62"), which was the first Buildroot
+version to include upstream commit aca0764 ("Make cap_t operations
+thread safe.") that made libcap use the __atomic builtins.
+
+Fixes: https://autobuild.buildroot.org/results/9ed1172c4380544b081a7d601224fb46d875ddc4/
+Fixes: 5260f3189b6479dac1aa07af41f55056352a3c40 ("package/libcap: bump version to 2.62")
 
 Assisted-by: DeepSeek Flash Latest
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 ---
- ....Rules-detect-when-latomic-is-needed.patch | 92 +++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 package/libcap/0001-Make.Rules-detect-when-latomic-is-needed.patch
+ ...odim-use-pkg-config-to-detect-libcap.patch | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 package/cdrkit/0006-wodim-use-pkg-config-to-detect-libcap.patch
 
-diff --git a/package/libcap/0001-Make.Rules-detect-when-latomic-is-needed.patch b/package/libcap/0001-Make.Rules-detect-when-latomic-is-needed.patch
+diff --git a/package/cdrkit/0006-wodim-use-pkg-config-to-detect-libcap.patch b/package/cdrkit/0006-wodim-use-pkg-config-to-detect-libcap.patch
 new file mode 100644
-index 0000000000..5046b8011e
+index 0000000000..ad3772f926
 --- /dev/null
-+++ b/package/libcap/0001-Make.Rules-detect-when-latomic-is-needed.patch
-@@ -0,0 +1,92 @@
++++ b/package/cdrkit/0006-wodim-use-pkg-config-to-detect-libcap.patch
+@@ -0,0 +1,63 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-+Date: Fri, 1 Jan 2027 12:30:00 +0100
-+Subject: [PATCH] Make.Rules: detect when -latomic is needed
++Date: Fri, 1 Jan 2027 12:00:00 +0100
++Subject: [PATCH] wodim: use pkg-config to detect libcap
 +
-+libcap uses the __atomic builtins, which on some architectures are not
-+available as compiler builtins and require linking against libatomic.
++This ensures that the private dependencies of libcap, such as -latomic
++on architectures where atomic operations are not available as builtins,
++are taken into account when linking statically.
 +
-+Detect this at build time by test-linking a small program using
-+__atomic_test_and_set(). When -latomic is needed:
++Fall back to checking for sys/capability.h when pkg-config is not
++available or does not provide the libcap module.
 +
-+- add it to the Libs.private field of libcap.pc and libpsx.pc, so that
-+  static users get it through pkg-config;
-+- link the shared libraries, test programs and static library consumers
-+  against libatomic.
-+
-+Upstream: https://github.com/AndrewGMorgan/libcap_mirror/pull/44
++Upstream: N/A, no clear upstream
 +Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 +---
-+ Make.Rules      | 13 +++++++++++--
-+ libcap/Makefile |  7 ++++---
-+ 2 files changed, 15 insertions(+), 5 deletions(-)
++ wodim/CMakeLists.txt | 32 ++++++++++++++++++++++++++-------
++ 1 file changed, 22 insertions(+), 10 deletions(-)
 +
-+diff --git a/Make.Rules b/Make.Rules
-+--- a/Make.Rules
-++++ b/Make.Rules
-+@@ -85,6 +85,15 @@
-+ CPPFLAGS += -Dlinux $(DEFINES) $(LIBCAP_INCLUDES)
-+ LDFLAGS ?= # -g
++diff --git a/wodim/CMakeLists.txt b/wodim/CMakeLists.txt
++--- a/wodim/CMakeLists.txt
+++++ b/wodim/CMakeLists.txt
++@@ -7,17 +7,29 @@
++ SET(CDRECORD_SRCS wodim.c audiosize.c auinfo.c  cdr_drv.c cdtext.c clone.c crc16.c cue.c  diskid.c drv_7501.c drv_jvc.c drv_mmc.c drv_philips.c drv_simul.c drv_sony.c fifo.c  isosize.c scsi_cdr_mmc4.c scsi_mmc4.c sector.c subchan.c wm_packet.c wm_session.c wm_track.c xio.c)
++ SET(CDRECORD_COMMON_SRCS cd_misc.c defaults.c getnum.c misc.c modes.c movesect.c scsi_cdr.c scsi_mmc.c scsi_scan.c)
 + 
-++# Some architectures require -latomic for the __atomic builtins.
-++ifeq ($(origin ATOMIC_LIBS),undefined)
-++ATOMIC_LIBS := $(shell \
-++	printf '%s\n' 'int main(void) { char x; return __atomic_test_and_set(&x, __ATOMIC_SEQ_CST); }' | \
-++	$(CC) $(CFLAGS) $(CPPFLAGS) -x c - -o /dev/null 2>/dev/null || \
-++	echo -latomic)
-++endif
-++export ATOMIC_LIBS
-++
-+ BUILD_CC ?= $(CC)
-+ BUILD_LD ?= $(BUILD_CC) -Wl,-x -shared
-+ BUILD_COPTS ?= $(COPTS)
-+@@ -105,9 +114,9 @@
++-INCLUDE(CheckIncludeFiles)
++-
++ #force libcap usage on Linux
++-CHECK_INCLUDE_FILES("sys/capability.h" HAVE_SYS_CAPABILITY_H)
++-IF(HAVE_SYS_CAPABILITY_H)
++-	LIST(APPEND EXTRA_LIBS cap)
++-ELSE(HAVE_SYS_CAPABILITY_H)
++-   IF(CMAKE_SYSTEM_NAME MATCHES "Linux")
++-      MESSAGE(FATAL_ERROR "Error: found a Linux system but no libcap header. Install libcap-dev.")
++-   ENDIF(CMAKE_SYSTEM_NAME MATCHES "Linux")
++-ENDIF(HAVE_SYS_CAPABILITY_H)
+++IF(CMAKE_SYSTEM_NAME MATCHES "Linux")
+++    FIND_PACKAGE(PkgConfig QUIET)
+++    IF(PkgConfig_FOUND)
+++        PKG_CHECK_MODULES(LIBCAP QUIET libcap)
+++    ENDIF()
+++    IF(LIBCAP_FOUND)
+++        INCLUDE_DIRECTORIES(${LIBCAP_INCLUDE_DIRS})
+++        IF(BUILD_SHARED_LIBS)
+++            LIST(APPEND EXTRA_LIBS ${LIBCAP_LDFLAGS})
+++        ELSE()
+++            LIST(APPEND EXTRA_LIBS ${LIBCAP_STATIC_LDFLAGS})
+++        ENDIF()
+++    ELSE()
+++        INCLUDE(CheckIncludeFiles)
+++        CHECK_INCLUDE_FILES("sys/capability.h" HAVE_SYS_CAPABILITY_H)
+++        IF(HAVE_SYS_CAPABILITY_H)
+++            LIST(APPEND EXTRA_LIBS cap)
+++        ELSE()
+++            MESSAGE(FATAL_ERROR "Error: found a Linux system but no libcap header. Install libcap-dev.")
+++        ENDIF()
+++    ENDIF()
+++ENDIF(CMAKE_SYSTEM_NAME MATCHES "Linux")
 + 
-+ USE_GPERF ?= $(shell which gperf >/dev/null 2>/dev/null && echo yes)
++ LINK_DIRECTORIES(../librols ../libusal  ../libedc)
 + 
-+-LIBCAPLIB := -L$(topdir)/libcap -lcap
-++LIBCAPLIB := -L$(topdir)/libcap -lcap $(ATOMIC_LIBS)
-+ PSXLINKFLAGS := -lpthread
-+-LIBPSXLIB := -L$(topdir)/libcap -Wl,--no-as-needed -Wl,--whole-archive -lpsx -Wl,--no-whole-archive -Wl,--as-needed $(PSXLINKFLAGS)
-++LIBPSXLIB := -L$(topdir)/libcap -Wl,--no-as-needed -Wl,--whole-archive -lpsx -Wl,--no-whole-archive -Wl,--as-needed $(PSXLINKFLAGS) $(ATOMIC_LIBS)
-+ 
-+ INCS=$(topdir)/libcap/include/sys/capability.h
-+ INDENT := $(shell if [ -n "$$(which indent 2>/dev/null)" ]; then echo "| indent -kr" ; fi)
-+diff --git a/libcap/Makefile b/libcap/Makefile
-+--- a/libcap/Makefile
-++++ b/libcap/Makefile
-+@@ -14,6 +14,7 @@
-+ STAPSXLIBNAME=$(PSXTITLE).a
-+ 
-+ CAPFILES=cap_alloc cap_proc cap_extint cap_flag cap_text cap_file cap_syscalls
-++DEPS := $(ATOMIC_LIBS)
-+ CAPMAGICOBJ=cap_magic.o
-+ PSXFILES=../psx/psx ../psx/psx_calls ../psx/wrap/psx_wrap
-+ PSXMAGICOBJ=psx_magic.o
-+@@ -122,7 +123,7 @@
-+ 	$(CC) $(CFLAGS) $(CPPFLAGS) -DLIBRARY_VERSION=\"$(LIBTITLE)-$(VERSION).$(MINOR)\" -DSHARED_LOADER=\"$(shell cat loader.txt)\" -include ./libcap.h -c execable.c -o $@
-+ 
-+ $(CAPLIBNAME) $(MAJCAPLIBNAME) $(MINCAPLIBNAME): $(CAPOBJS) $(CAPMAGICOBJ)
-+-	$(LD) $(CFLAGS) $(LDFLAGS) -Wl,-soname,$(MAJCAPLIBNAME) -o $(MINCAPLIBNAME) $^ $(MAGIC)
-++	$(LD) $(CFLAGS) $(LDFLAGS) -Wl,-soname,$(MAJCAPLIBNAME) -o $(MINCAPLIBNAME) $^ $(ATOMIC_LIBS) $(MAGIC)
-+ 	ln -sf $(MINCAPLIBNAME) $(MAJCAPLIBNAME)
-+ 	ln -sf $(MAJCAPLIBNAME) $(CAPLIBNAME)
-+ 
-+@@ -130,7 +131,7 @@
-+ 	$(CC) $(CFLAGS) $(CPPFLAGS) -DLIBRARY_VERSION=\"$(PSXTITLE)-$(VERSION).$(MINOR)\" -DSHARED_LOADER=\"$(shell cat loader.txt)\" -c psx_exec.c -o $@
-+ 
-+ $(PSXLIBNAME) $(MAJPSXLIBNAME) $(MINPSXLIBNAME): $(PSXOBJS) include/sys/psx_syscall.h $(PSXMAGICOBJ)
-+-	$(LD) $(CFLAGS) $(LDFLAGS) -Wl,-soname,$(MAJPSXLIBNAME) -o $(MINPSXLIBNAME) $(PSXOBJS) $(PSXMAGICOBJ) $(MAGIC) $(PSXLINKFLAGS)
-++	$(LD) $(CFLAGS) $(LDFLAGS) -Wl,-soname,$(MAJPSXLIBNAME) -o $(MINPSXLIBNAME) $(PSXOBJS) $(PSXMAGICOBJ) $(MAGIC) $(PSXLINKFLAGS) $(ATOMIC_LIBS)
-+ 	ln -sf $(MINPSXLIBNAME) $(MAJPSXLIBNAME)
-+ 	ln -sf $(MAJPSXLIBNAME) $(PSXLIBNAME)
-+ endif
-+@@ -142,7 +143,7 @@
-+ 	$(CC) $(CFLAGS) $(CPPFLAGS) $(INCLUDE_GPERF_OUTPUT) -c $< -o $@
-+ 
-+ cap_test: cap_test.c $(INCLS) $(CAPOBJS)
-+-	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $< $(CAPOBJS) -o $@
-++	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $< $(CAPOBJS) $(ATOMIC_LIBS) -o $@
-+ 
-+ libcapsotest: $(CAPLIBNAME)
-+ 	./$(CAPLIBNAME)
++-- 
++2.45.2
 -- 
 2.98.0
 
