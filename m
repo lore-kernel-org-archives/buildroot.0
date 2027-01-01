@@ -2,121 +2,120 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124C8606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 13:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27E8606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 13:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=BwcO88ek;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=GpoF++sB
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=UBAR8wXc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3F27540A61;
-	Fri,  1 Jan 2027 13:25:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 74176402BB;
+	Fri,  1 Jan 2027 13:53:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BWDj49fqOFFK; Fri,  1 Jan 2027 13:25:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BC873407B3
+ id YFSu1qzqf0TX; Fri,  1 Jan 2027 13:53:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 58610402BE
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798809910;
-	b=qrjyO0oKtuos6ci6qTdAAPrYuCp/SMolMzBwRqYLZengoWsdawcjK+HHO5FL4o97E/w+
-	 nOmirNywd5gy3PM+SCYZNo5HZJzUruYX5m4uNRjNlZnstsLPKtVOXmskFtDnVyUJfZoLC
-	 65lomP428DYXfgXjmcaa7JGElEdSTd+c17gy4sC/r9qZyc3rFzYqqRXsNLGjwaBPqQnVf
-	 Ydvx2EGrWsSSvOhph6lZk5nCisAPpD/28er4Lo/kJc99VIKiwnzFRxjSVKV2s0ePH/F2l
-	 LniaLNhJFGsw1PonMNPV4NFVYZN1iXwzyBliGAKq1YXMLs9RZ47DqKwNwjfggZI6tSg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798811589;
+	b=dQEgMs19dne/rkZJberQ6Oo9mkKl92/F7nG9svcUI2cnAxR/VKlAwz+A+0Jsxwxf1tpe
+	 CQG1J4vvUIsj8pWc2EXf/Md5PvP7rsUzWmY7a5g5cngM+MdZcROho6fUZWz5X/smoQq3R
+	 wiFmJB8CRbPcgIagUONjnWe/usNErtMT+TXbLmyAOyjxxHOjCsACBXpS4XHYQEWHwJ6jS
+	 nHSkwET8pMb1ysngkXGLlKkssPbiX2yQhIYR0Jg7EkqiGNRA/1loM9NyvKrUzZc+r2P95
+	 wbtXz/MvIvWuE6EiTBmWKjlwyVrdITcUgRW8AkLvVqnM/Z1BYPwQGQtjbISfhNbDqqA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798809910;
+	c=relaxed/relaxed; t=1798811589;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 X-Originating-IP:Received:DKIM-Signature:X-Session-ID:
-	 X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:Received:From:
-	 To:Cc:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=+Sv0Qf1mJ2Cnw1HHdZTrqlVJ4/da9E5KYHAWWgbJ5Dg=;
-	b=nwd616iGc+NuOxJnsVoh+kVWieXa1m6Btriv12Xukbzm7e2gSuB2y774WOgNe9KPqaKE
-	 brXJVOXJZYid9g0UPGW3eMvFTcYky+VKGGbqqo+gHNQJ0mDLmKexEXe+HtEu8WKHnn0qQ
-	 mzToCtcqHpEVCZJuDVHfmaX0HfwMa1WnqPsXZf4hJCT7r73rb8zEem2hNYHGqQWxWJQlI
-	 EbJbRhoAaL9aw1FAu5kEk/l+9EN98Qffcz1TQvLF1ZvPdAFITThHQvXsIIms5gxNV+pkP
-	 nGpUIKW1//Nyu7/wqr1wp0ee1Y+UVkNsFHj2hNmIfAT64iUtxn33og8Y6cpuLwl0RAg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:To:Date:Message-Id:X-Mailer:MIME-Version:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From:Reply-To:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=pSWJplWceJIB37sD0i6sD8Ff1dNxkZT/wSyWIuzFwmA=;
+	b=GXSmGC6jdXueQpWXo8QGyseFxn8swT3PS2YC3I9aFFEx56UwmjG+4tgMYIIbgTHa3AVN
+	 N3IUjbLsJFoc/8t6hNL2HnTmau5eBrR8jubHLYy8kZ41TsX3QFmj82xYA5DqHhRAbjuq2
+	 eNzOy1cGsTnfGWJst5R0B/jgOhBBVXV97ioNWvxFWdNpcv7hfXKOpClZQrEshlO1dCrK4
+	 LdlzLhTHsYQCXZFjWEomF1voyEocWM5dTYaOOIoY3Jhmq4x4Mg87NruI3PCTl3Mj3A/xF
+	 ikIvLNHFp6z7rewgN8WDu8t78iEwp1ALu5RVjS8/Ywj08+tSgt+tojycOPv1YhV+rRg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=naver.com;
-	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=GpoF++sB;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798809910;
-	bh=+Sv0Qf1mJ2Cnw1HHdZTrqlVJ4/da9E5KYHAWWgbJ5Dg=;
-	h=From:To:Cc:Date:In-Reply-To:References:Subject:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=BwcO88ekXnZfk7xtiMaL17wfLryCNN5aV92ysVvIVfH62FSh+ihLOjWJrPV31MU3J
-	 J8428XNb9MZjVy8N8jT2jD9ccjKFFR+43ourBeitX4OklbwGAtQjtwOOgQmjW5V8bV
-	 K1P4f9lKsPxaPp49HyzkOy4pkIun7/PArUPGhIZIJCKnOJx6FVsgH+YIJZRQdsifKK
-	 RzvFswuutNRofKNHr55vvLv2jOMwPoEO3s+ZKWE1l0733BM0iBL4+DWFm1q53L7bcL
-	 E9MX+Sh6Eup90p7p5X/iIHVT3SJhGmIQ8Y+zmw1joAXzY0MUBA6lFrcisHEE64FwrO
-	 i9HUeAA+x9UmA==
+	s=default; t=1798811589;
+	bh=pSWJplWceJIB37sD0i6sD8Ff1dNxkZT/wSyWIuzFwmA=;
+	h=To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:List-Post:
+	 List-Help:List-Subscribe:From:Reply-To:From;
+	b=UBAR8wXc+NnPaxU1SMrC2YhpNSdlVrveSyXaeODTZj+s4Ip3Y1/IyQIhxnLPiEyiE
+	 r0Bq7ddAS/6K54nIr1bjCqiawh270EZBrz69jcsZuVKcTSdWN8bGUTOrMmfNYTef0P
+	 0vXrwzBG+WDa1qrGE4uNSQD6cxcVJO8vOEu06xMDr9sL4xo+Azn5P+yVUxSG6AoJ+Z
+	 ZoBHj3N1i1g6ZwxLWcirDBF9khjRxOWWjhqhCmhFIHgdvN6u2KQ3F8PAXWpSPMdiuW
+	 BeFs2axlQZ67sxi7WZxSU1vSwGud/Qhwg8jkwCYse8AZlVcXTL6FVI6+ukc0o1Uigm
+	 DMK88Lp6YS3hA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BC873407B3;
-	Fri,  1 Jan 2027 13:25:10 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id CA93ED2
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 13:25:08 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 58610402BE;
+	Fri,  1 Jan 2027 13:53:09 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C2F293D9
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 13:53:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id AFBDB4063E
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 13:25:08 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id A7FB1402A9
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 13:53:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id B8Mz6nhUM0kw for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 13:25:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 617BE40682
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=114.111.35.28
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=114.111.35.28;
- helo=cvsmtppost09.nm.naver.com; envelope-from=dungeonlords789@naver.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=naver.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256
- header.s=s20171208 header.b=GpoF++sB
-Received: from cvsmtppost09.nm.naver.com (cvsmtppost09.nm.naver.com
- [114.111.35.28])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 617BE40682
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 13:25:06 +0000 (UTC)
-Received: from nv1m-hmac-real-32 ([10.174.201.121])
- by cvsmtppost09.nm.naver.com with ESMTP id Spy08ULhS36nSY9v2Dojfg
- for <buildroot@buildroot.org>; Fri, 01 Jan 2027 13:25:05 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208; 
- t=1798809905; bh=y7XzGAJNku/iwTgrA8YNQnVSFd1J39rJ/axMsb07rbU=; 
- h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
- X-Works-Security;
- b=GpoF++sBulL9m+xzphO+fKX0hgD7AwrE1iw9BSnqVmrwMlCMr+RE7IW2/QGLHCvC6
- xEYEWE84c1cWO4K3O0yFLTRtbx+8tEsSLj7xpdISPHiER2rS1PDM+NPKDfIyP0qthR
- SR2xHcOPn+xwbkkLCTcqQz+tMh7cLDztBpZc4bzXsj+v3uX7jqsOuP0bRTCQZ6NLSl
- lasSuLGrSUk9hUKNKxHF62eUQbboQrfM2ig6k+H0Of7CXDw7uyZFjsAJz9LXqWiRFP
- USzip9gzwCgbbSUd7N3SAJnbHUX+ySWkmoYtFJ3F4bCFJsSh3mQ/X/kAf60GsZaGY/
- 4lYe2c+l54BtQ==
-X-Session-ID: YBSJnKAWRUadSRpfGVNo0g
-X-Works-Send-Opt: 4qFNWNkvjHwvb4enW4e0bqb/aBmmjAFYKxM/KxulKxgXKBwkx0eFjAJYKg==
-X-Works-Smtp-Source: IdYmaA2lFqJZ+Hm9KAvl+6E=
-Received: from Linux ([125.132.232.68])
- by cvnsmtp002.nm.naver.com with ESMTP id YBSJnKAWRUadSRpfGVNo0g
- for <multiple recipients>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 01 Jan 2027 13:25:05 -0000
-From: Cherniaev Andrei <dungeonlords789@naver.com>
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YmiljijvoZ9B for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 13:53:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 7C932400C7
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::635; helo=mail-ej1-x635.google.com;
+ envelope-from=yegorslists@googlemail.com; receiver=<UNKNOWN> 
+Received: from mail-ej1-x635.google.com (mail-ej1-x635.google.com
+ [IPv6:2a00:1450:4864:20::635])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7C932400C7
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 13:53:05 +0000 (UTC)
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c56c8410f28so1642166866b.0
+ for <buildroot@buildroot.org>; Fri, 01 Jan 2027 05:53:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798811584; x=1799416384;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=uZRPlLTeqqgVNXlF2hN7NxowLYcW7BqqE5Baba86viI=;
+ b=xBA+UmH/wYfyrLNMYukhw53BPq6f1Qac7PjHmUlSTYkNqhvSLvJQ2oDqvbLF9B07AZ
+ Tx1RwHYlzrVn5j4i/J/ZUub64ftIcyw6RamblZlRMmjo9yvPl24Kcuv9xWAuU3C1BzaO
+ Yocfy8X45mdYUlebiGK57CVP2fsK6zIhQiQn0uAiQ4BfIpSexXX326kAZOJSP8SRcNYV
+ GeaWrchvIrjCeyttESFhlskKojZfyfxQ0fHs89+fsnzR4/92vMOhyQeDQu7HH2pAampj
+ IP9+bgTlQ0Rhg7EX34Jwi+fNJ4wsu1zJm+YnttSDUirFYCgS+gZNQf3IuIsfDDXq9NGA
+ IETg==
+X-Gm-Message-State: AB4q+uF0zsww2V51QUoZXU+PvqbG+0ipo5CScSoOYpI4X9UaXnStSSjm
+ 5srqYsejCbceiGg+XSaXF83B9nmLa5fSESbPjRlZNmlSn//RVmFJkaTW60/mQw==
+X-Gm-Gg: AZFdTZdOUEL67EfhXcicUFRO+d0YTd83Fgch/yIJ5YjdJY8Yi0ZuwX9mIEAXl+77R4i
+ RybRgnXP1gRjRZS0G2oACJF+Rm/BuW4SiMSduYe4SBnp/0+DZ3s2+n2X+KWw9RsoTv5bo5N2mYr
+ TCm0+u/hZGjVJqPDBGhybD6iphf//QhJ6OAoye3m4FkXfYe3yNRBTtVZG1uqcCpor3iSdgBxlQP
+ j2C8RV837kosfJ+Jv7Z1GFqln1u6XCbIUXO8A7bXWcXSjgEcuRGEeDERPB16YHCZYhmt5IUO/eV
+ WOD9tEngOk1tsYKPAm4aMCC6WL/z0U5oMIKLD83ILZIKlnmdcueQyBbm2NNGBgw4ZIb+8WliHFq
+ I+MIDfMfmM2USUy3VY8YyjOuC/pQlV4rJQY/wgyGxkEaLtw5TJ6uvOPN0+2GHu3PRRJ5081wfyx
+ XezB9O+YbQ/q6zGBdI8m+armFXiE7umxNY9ztWU1V/iDES2EVOJ6GY/jnkE7Z6sYC9U7ObZdC9j
+ dDEGMe/R3CADy47u2N2FBcrdAnvDIE1zIUajxBGXS0RiqE+DTLxwi9yQJ8sVTd1r3Q9dhcjHGEx
+ iKJEIMB0QqQWGoWvHWlioHTAFQ1Q6fys7A+9GlRJjvWh/KNuxcRxn3yeMuzTR+0XX7eC1Wcn6Xx
+ 9PdHhJEqk/qWuSxd+bkSEooM8YxDwrg==
+X-Received: by 2002:a17:907:2d22:b0:c59:d735:95a6 with SMTP id
+ a640c23a62f3a-c59ea7f8421mr2049511666b.10.1798811583790; 
+ Fri, 01 Jan 2027 05:53:03 -0800 (PST)
+Received: from development2.visionsystems.local (mail.visionsystems.de.
+ [213.209.99.202]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c59db6310e9sm1022721066b.70.2027.01.01.05.53.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 01 Jan 2027 05:53:03 -0800 (PST)
 To: buildroot@buildroot.org
-Cc: adam.duskett@amarulasolutions.com,
-	angelo.compagnucci@gmail.com
-Date: Fri,  1 Jan 2027 22:25:04 +0900
-Message-ID: <20270101132504.1529335-1-dungeonlords789@naver.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215022635.3586265-1-dungeonlords789@naver.com>
-References: <20261215022635.3586265-1-dungeonlords789@naver.com>
+Date: Fri,  1 Jan 2027 14:53:02 +0100
+Message-Id: <20270101135302.2342263-1-yegorslists@googlemail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH v2] board/mender: switch to edk2 from buildroot
+Subject: [Buildroot] [PATCH v2] package/file: replace seccomp patches with
+ the upstream commit
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,146 +125,186 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
+From: Yegor Yefremov via buildroot <buildroot@buildroot.org>
+Reply-To: Yegor Yefremov <yegorslists@googlemail.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The readme.txt asks the user to find an OVMF firmware to run the image in  QEMU. Build it with Buildroot instead, as qemu_x86_64_efi_defconfig  does.
+Upstream merged both seccomp build fixes as a single commit, so replace
+patches 0002 and 0003 with a backport of it.
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
-Tested on the host machine
-```
-a@Linux:~/buildroot/output/images$ lsb_release -ds
-Ubuntu 26.04.1 LTS
-a@Linux:~/buildroot/output/images$ qemu-system-x86_64 --version
-QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
-Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
-```
-Prepare for the test. Install the virtual environment package (if not already present)
-```
-sudo apt update && sudo apt install -y python3-venv python3-pip
-```
-Create and activate a virtual environment
-```
-python3 -m venv myenv
-source myenv/bin/activate
-```
-Install pexpect via pip
-```
-pip install pexpect
-```
-To test the script was created
-```
-(myenv) a@Linux:~/buildroot$ cat << 'EOF' > test_qemu.py
-import pexpect
-import sys
+Changes v1 -> v2:
+- upstream merged the fixes (f5e28671), so replace the patches with
+  the upstream commit instead of only updating their Upstream: tags
+  (v1: "package/file: update Upstream: tags of the seccomp patches")
 
-qemu_args = [
-    "-M", "pc",
-    "-bios", "output/images/OVMF.fd",
-    "-drive", "file=output/images/disk.img,if=virtio,format=raw",
-    "-net", "nic,model=virtio",
-    "-net", "user",
-    "-serial", "stdio",
-    "-display", "none"
-]
+ ...ortability-fixes-from-Yegor-Yefremov.patch | 45 +++++++++++++++++++
+ ...f-pread64-to-fix-the-build-with-musl.patch | 40 -----------------
+ ...build-with-kernel-headers-older-than.patch | 44 ------------------
+ 3 files changed, 45 insertions(+), 84 deletions(-)
+ create mode 100644 package/file/0002-Portability-fixes-from-Yegor-Yefremov.patch
+ delete mode 100644 package/file/0002-seccomp-undef-pread64-to-fix-the-build-with-musl.patch
+ delete mode 100644 package/file/0003-seccomp-fix-the-build-with-kernel-headers-older-than.patch
 
-child = pexpect.spawn("qemu-system-x86_64", args=qemu_args, timeout=60, encoding="utf-8")
-
-# Uncomment the line below to watch the UEFI & kernel boot logs live:
-# child.logfile = sys.stdout
-
-try:
-    # Wait for Buildroot login prompt
-    child.expect("buildroot login:")
-    child.sendline("root")
-
-    # Wait for root shell prompt (Buildroot default root has no password)
-    child.expect(r"# ")
-
-    # Run uname -a
-    child.sendline("uname -a")
-    child.expect(r"# ")
-
-    # Extract and print the output
-    output_lines = child.before.strip().splitlines()
-    uname_result = output_lines[-1] if output_lines else ""
-    print(f"\nCaptured output:\n{uname_result}\n")
-
-    # Cleanly shut down the guest
-    child.sendline("poweroff")
-    child.expect(pexpect.EOF)
-
-except pexpect.EOF:
-    print("\n--- QEMU exited unexpectedly! Output before exit: ---")
-    print(child.before)
-except pexpect.TIMEOUT:
-    print("\n--- Timed out waiting for prompt! Last output seen: ---")
-    print(child.before)
-EOF
-```
-Run the script while your virtual environment is still active
-```
-python test_qemu.py
-```
-The result of the test
-```
-(myenv) a@Linux:~/mystorage/buildroot_qemu/buildroot$ python3 test_qemu.py
-
-Captured output:
-Linux buildroot 6.18.59 #1 SMP PREEMPT_DYNAMIC Tue Dec 15 02:13:25 KST 2026 x86_64 GNU/Linux
-```
-It means the qemu can boot the image.
-
-Signed-off-by: Cherniaev Andrei <dungeonlords789@naver.com>
----
- board/mender/x86_64/readme.txt      | 8 +++-----
- configs/mender_x86_64_efi_defconfig | 1 +
- 2 files changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/board/mender/x86_64/readme.txt b/board/mender/x86_64/readme.txt
-index 01cf4077b7..eb6a288c2d 100644
---- a/board/mender/x86_64/readme.txt
-+++ b/board/mender/x86_64/readme.txt
-@@ -36,15 +36,13 @@ Run the emulation with:
- 
- qemu-system-x86_64 \
-     -M pc \
-+    -bios output/images/OVMF.fd \
-     -drive file=output/images/disk.img,if=virtio,format=raw \
-     -net nic,model=virtio \
-     -net user \
--    -serial stdio \
--    -bios </path/to/OVMF_CODE.fd>
-+    -serial stdio
- 
--Note that </path/to/OVMF.fd> needs to point to a valid x86_64 UEFI
--firmware image for qemu. It may be provided by your distribution as an
--edk2 or OVMF package, in a path such as /usr/share/edk2/ovmf/OVMF_CODE.fd.
-+Where OVMF.fd is the UEFI firmware for QEMU, built by Buildroot.
- 
- Optional arguments:
-  - -enable-kvm to speed up qemu. This requires a loaded kvm module on the host
-diff --git a/configs/mender_x86_64_efi_defconfig b/configs/mender_x86_64_efi_defconfig
-index 9cd68e5f62..7a3796768c 100644
---- a/configs/mender_x86_64_efi_defconfig
-+++ b/configs/mender_x86_64_efi_defconfig
-@@ -43,6 +43,7 @@ BR2_TARGET_ROOTFS_EXT2=y
- BR2_TARGET_ROOTFS_EXT2_4=y
- BR2_TARGET_ROOTFS_EXT2_SIZE="256M"
- # BR2_TARGET_ROOTFS_TAR is not set
-+BR2_TARGET_EDK2=y
- BR2_TARGET_GRUB2=y
- BR2_TARGET_GRUB2_X86_64_EFI=y
- BR2_TARGET_GRUB2_BUILTIN_MODULES_EFI="boot linux ext2 fat squash4 part_msdos part_gpt normal efi_gop loadenv hashsum echo halt gcry_sha256 test regexp sleep"
+diff --git a/package/file/0002-Portability-fixes-from-Yegor-Yefremov.patch b/package/file/0002-Portability-fixes-from-Yegor-Yefremov.patch
+new file mode 100644
+index 0000000000..4191565259
+--- /dev/null
++++ b/package/file/0002-Portability-fixes-from-Yegor-Yefremov.patch
+@@ -0,0 +1,45 @@
++From e4fb5517aa34074b0f106cf2cc3673043a9e49b0 Mon Sep 17 00:00:00 2001
++From: Christos Zoulas <christos@zoulas.com>
++Date: Tue, 3 Nov 2026 12:55:04 +0000
++Subject: [PATCH] Portability fixes from Yegor Yefremov
++
++Upstream: https://github.com/file/file/commit/f5e28671ed1419067306673f0502c62e97d5c2a1
++[Yegor: drop the FILE_RCSID change to apply to 5.48]
++Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
++---
++ src/seccomp.c | 9 +++++++++
++ 1 file changed, 9 insertions(+)
++
++diff --git a/src/seccomp.c b/src/seccomp.c
++index f867abcf..ab702240 100644
++--- a/src/seccomp.c
+++++ b/src/seccomp.c
++@@ -43,6 +43,9 @@ FILE_RCSID("@(#)$File: seccomp.c,v 1.37 2026/05/11 16:06:03 christos Exp $")
++ #include <errno.h>
++ #include <unistd.h>
++ 
+++/* with _LARGEFILE64_SOURCE musl's unistd.h does #define pread64 pread so: */
+++#undef pread64
+++
++ #define DENY_RULE(call) \
++     do \
++ 	if (seccomp_rule_add (ctx, SCMP_ACT_KILL, SCMP_SYS(call), 0) == -1) \
++@@ -213,9 +216,15 @@ enable_sandbox(int flags, int action)
++ 	ALLOW_RULE(writev);
++ 
++ 	/* Newer variants we don't use. ENOSYS lets glibc fall back. */
+++#ifdef __NR_openat2
++ 	ERRNO_RULE(openat2);
+++#endif
+++#ifdef __NR_faccessat2
++ 	ERRNO_RULE(faccessat2);
+++#endif
+++#ifdef __NR_close_range
++ 	ERRNO_RULE(close_range);
+++#endif
++ 
++ 
++ #if 0
++-- 
++2.34.1
++
+diff --git a/package/file/0002-seccomp-undef-pread64-to-fix-the-build-with-musl.patch b/package/file/0002-seccomp-undef-pread64-to-fix-the-build-with-musl.patch
+deleted file mode 100644
+index ebb4637c54..0000000000
+--- a/package/file/0002-seccomp-undef-pread64-to-fix-the-build-with-musl.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-From dd8fc9dd375d7db78d09ea8b669e576eb617d472 Mon Sep 17 00:00:00 2001
+-From: Yegor Yefremov <yegorslists@googlemail.com>
+-Date: Mon, 2 Nov 2026 22:42:54 +0100
+-Subject: [PATCH] seccomp: undef pread64 to fix the build with musl
+-
+-Since 5.48, seccomp.c includes <unistd.h>. With _LARGEFILE64_SOURCE,
+-musl's unistd.h does
+-
+-  #define pread64 pread
+-
+-which turns ALLOW_RULE(pread64) into SCMP_SYS(pread), which does not
+-exist:
+-
+-  seccomp.c:53:52: error: '__SNR_pread' undeclared (first use in this function)
+-
+-Undefine the macro before using it. The same musl issue affects
+-fstatat64 (bug 473).
+-
+-Assisted-by: Claude:claude-opus-5-5
+-Upstream: sent to file@astron.com on 2026-11-03, Message-Id <20261103050039.3844049-1-yegorslists@googlemail.com>
+-Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+----
+- src/seccomp.c | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/src/seccomp.c b/src/seccomp.c
+-index f867abcf..ea27a3a8 100644
+---- a/src/seccomp.c
+-+++ b/src/seccomp.c
+-@@ -178,6 +178,7 @@ enable_sandbox(int flags, int action)
+- 		    SCMP_CMP(2, SCMP_CMP_MASKED_EQ, O_RDWR, O_RDWR)) == -1)
+- 			goto out;
+- 	}
+-+#undef pread64
+- 	ALLOW_RULE(pread64);
+- 	ALLOW_RULE(read);
+- 	ALLOW_RULE(readlink);
+--- 
+-2.34.1
+-
+diff --git a/package/file/0003-seccomp-fix-the-build-with-kernel-headers-older-than.patch b/package/file/0003-seccomp-fix-the-build-with-kernel-headers-older-than.patch
+deleted file mode 100644
+index e302c8d844..0000000000
+--- a/package/file/0003-seccomp-fix-the-build-with-kernel-headers-older-than.patch
++++ /dev/null
+@@ -1,44 +0,0 @@
+-From 5962ca083112c45eb3d903a21fc9fcf2e42fead4 Mon Sep 17 00:00:00 2001
+-From: Yegor Yefremov <yegorslists@googlemail.com>
+-Date: Mon, 2 Nov 2026 22:42:54 +0100
+-Subject: [PATCH] seccomp: fix the build with kernel headers older than 5.9
+-
+-openat2, faccessat2 and close_range were added in Linux 5.6, 5.8 and
+-5.9. With older kernel headers, libseccomp maps them to undefined
+-__NR_* macros:
+-
+-  seccomp.c:59:52: error: '__NR_openat2' undeclared (first use in this function)
+-
+-Only add the ENOSYS rules when the syscall numbers are defined, like
+-it is already done for other syscalls.
+-
+-Assisted-by: Claude:claude-opus-5-5
+-Upstream: sent to file@astron.com on 2026-11-03, Message-Id <20261103050039.3844049-2-yegorslists@googlemail.com>
+-Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+----
+- src/seccomp.c | 6 ++++++
+- 1 file changed, 6 insertions(+)
+-
+-diff --git a/src/seccomp.c b/src/seccomp.c
+-index ea27a3a8..376e09b0 100644
+---- a/src/seccomp.c
+-+++ b/src/seccomp.c
+-@@ -214,9 +214,15 @@ enable_sandbox(int flags, int action)
+- 	ALLOW_RULE(writev);
+- 
+- 	/* Newer variants we don't use. ENOSYS lets glibc fall back. */
+-+#ifdef __NR_openat2
+- 	ERRNO_RULE(openat2);
+-+#endif
+-+#ifdef __NR_faccessat2
+- 	ERRNO_RULE(faccessat2);
+-+#endif
+-+#ifdef __NR_close_range
+- 	ERRNO_RULE(close_range);
+-+#endif
+- 
+- 
+- #if 0
+--- 
+-2.34.1
+-
 -- 
-2.53.0
+2.34.1
 
 _______________________________________________
 buildroot mailing list
