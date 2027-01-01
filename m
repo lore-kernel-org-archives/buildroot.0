@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E56D606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 17:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D91606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 17:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=PxRB+Fmv
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=OB29p0cd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7CD6E80845;
-	Fri,  1 Jan 2027 17:53:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 00A0880C27;
+	Fri,  1 Jan 2027 17:55:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qjTgX1b6RxAM; Fri,  1 Jan 2027 17:53:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 911C680C0B
+ id R4GTh1KuB9e9; Fri,  1 Jan 2027 17:55:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 18F3880C0B
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798826028;
-	b=FE+dXeYw6vMzVB2ZM1QphOpJTZvJnX4YL5AXKaCiw+VIvAFUaneJ1OVduDIfyx0z/MS3
-	 hiIjoKpHwbslkvJtkfDYq4K+Nev5cA6oECgRkO3F6NMnbvMK3ML7eWMpYZG+L0yMmGEKa
-	 nMTP7ulF6LNAeOFxwkmwaWlCSZ+JJYLkZlbO1430wneL7EU+64T3SMm7ZOqo3BiQicZjs
-	 7ghi8kMeHIrtkew3hkFQenVxGQ/+Efq6OPzJ8R+EC1HjezL89e07PCIKtsAG445W96CVD
-	 R0zp+wtrvG/uNY3ofh8kXLUU9Xf4sVe1zhjfjH3TsibWjkrDoeDwswOGjppqSTXeHHg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798826115;
+	b=IeK6f5fSaY/baDY/YVk5a3WiRvy1KVPMhEfxq/SbXc0BzanxXD6j7fXBSGC2ULfWCzbm
+	 80O15xhIpYXYkHlYXmwSDs247DerM3ZJ+BrprlvyhqCzXA5MeyJ7XbC9cJnKbKk0b7D33
+	 32rf1AWviyoetaWhCFHYfEw5haxGEn+qjMIiNpLzoegI75iua+6pI5gf6lbDCA6fXRcd0
+	 5fkwxC+wiv40ULl1ikeJx2GJ8jihoJD6Elws3mWHYAOonRiMd7Y17/srtoUlVrDPk3A/m
+	 Ktpl7LE2W5Jy324WJj21uYIQejdR+z01Kct4aFnDiZNhDwMgBs1z7wxSLyXXcLZPiXg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798826028;
+	c=relaxed/relaxed; t=1798826115;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,68 +31,68 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:From:Reply-To:
 	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=x1mgUlWi+LS2CEb4/EM/zjtd9FQQa3/2UnZtPqSyaBk=;
-	b=Qp+V3rCSOM2EbWtQiolWfvTP0wAWZzONUuzodlErGj7CgaWUlAVj39yFUzMqpXlOr3WS
-	 a3NCg9ndsXyFiVdFxi8hlL7vL2jjt6dXNmrEiRodKMqnziY/3cNdFWrQpNhI5LjFOLBQC
-	 ABSvJmA6Ylg6jio8P+eDLKxPbe4q8WYnk6MjP+4aykXJ9RB3uJeigwg3XIfhEOKOsAkNo
-	 0Lzuj9s+wlc2ptYyc/n5DNfk4fIvtbtyr5gYjamvHhrmLqhFJsjhsBYUyrkBcCYg462fn
-	 ZXan5mudj9+uJn5GxwTY8K1tb2et4/VgBA3CKPZVMKCdjHQVfvmG8JKZ2DXtrLKAlXg==
+	bh=2N/hXWjCfIUcG4hp9J5ALzIF7RXo9EgPG+HIlQnnN3I=;
+	b=c/eG3ZLZm5aDRFeNWCuNQxoP/xELPcmRe0vYFZatow0sZ/P99Ta2lMhBPugsyXqipnpD
+	 rrK5nZmhjeKVGRd41ot5HsNZCQARYYTXwAgf1d+cXt7u2HoJPxGANYd9HnOPwkOxxOMQM
+	 ssDwSj6Yzj6A58lQ5Tbuy9eoz8aS8hJzLiTU21n7EbXbI6QSuQPB2W3vVQPvy2GFm/MUi
+	 0ZaVzY35PmMyDSnfmPxpt0Y8xGJmAk5ldCcMnuexeMIRs3FnfKXvvYPoxKiWOHsP8DGCO
+	 WXz/np/U7gtxTeRLe9KGyg79dkahkFJBB2Y5ojB60XARrnPV2dwiwx1W9jTAfEytZwA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798826028;
-	bh=x1mgUlWi+LS2CEb4/EM/zjtd9FQQa3/2UnZtPqSyaBk=;
+	s=default; t=1798826115;
+	bh=2N/hXWjCfIUcG4hp9J5ALzIF7RXo9EgPG+HIlQnnN3I=;
 	h=Date:To:Cc:References:In-Reply-To:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=PxRB+FmvJHEbgX9YDCK7U2ibbT0GUyO80vxg3iTdtHyJsUYhznBn7Ic5OQRfEAJ/d
-	 8yfAW3WPEkKt9LNdJFtekDnuHRvg72/Sc7mQGeO07AIDRT3pDDNabXgBnlTn32szhz
-	 YMTbrzhMQ3ZqFHksCcRCtUSSlKLVKDnr5Kw3ZaYZHKuDWQe1Pz0mO8+GRbmcrWnjVK
-	 uhE9y6YuajF42WT4p2qzG7ZRE2MYK23MJWag6x6jb0XHx7lRe2bvlrM0zJTK/+eao5
-	 nH4amTX+hCzwB7cWHfK0NBd5knV+7JNrdQkeAdrxnyIt93QxIgL2yh3gBH/wZUVrOu
-	 PWLGb8nQ6u9wQ==
+	b=OB29p0cdknms4NuWvCtyEvenQbn2er6/2eVpfcsb8xrKZ2Z5uK1LYkQvT3Soi8FzJ
+	 m908mlj9GOCT5PfM0HYaPIaORS1rGk7dxlja9qmHFv5bZMLp1GPBc1CJca5vnfpeMc
+	 e0fe8Fh4dBEiykHMZ/H1z0/w5wONlH1Ez+1QiSZ2PNQI65WKHnR2/1J28T1hKMe1k/
+	 dhnolY9YGtPPqwkPeXyA1e3iRgQ+queIQWcvFDiJXsN9fW7gIGyRP70X0nKDh4QWPF
+	 7KOgAmWlrUSKL3YWqizw++asWcAEgMpJolOjTBxr1C0rrBc87tq6rdMQ5KU087DOPs
+	 KUBDi5/mI6FgQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 911C680C0B;
-	Fri,  1 Jan 2027 17:53:48 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id CF5D03C4
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:53:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 18F3880C0B;
+	Fri,  1 Jan 2027 17:55:15 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id C32C83C4
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:55:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C034480C0B
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:53:46 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id A90C840756
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:55:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cOg1BP9weWCr for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 17:53:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BECFB80845
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id yK1ct4Hcasqw for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 17:55:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BF8114074A
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
  helo=smtpout-04.galae.net; envelope-from=thomas.petazzoni@bootlin.com;
  receiver=<UNKNOWN> 
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp1.osuosl.org (Postfix) with ESMTPS id BECFB80845
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:53:43 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id BF8114074A
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:55:12 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 1F69CC63445;
- Fri,  1 Jan 2027 17:53:41 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 7A5F8C63445
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 17:55:09 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 0F6AE608D0;
- Fri,  1 Jan 2027 17:53:42 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 6BD64608D0;
+ Fri,  1 Jan 2027 17:55:10 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id E10861155006C; Fri, 01 Jan 2027 18:53:40 +0100 (CET)
-Date: Fri, 1 Jan 2027 18:53:40 +0100
-To: Yegor Yefremov <yegorslists@googlemail.com>
-Cc: buildroot@buildroot.org, Marcin Niestroj <m.niestroj@grinn-global.com>
-Message-ID: <azfoIG4loRT6Zfn3@windsurf>
-References: <20261108213654.3157113-1-yegorslists@googlemail.com>
+ with ESMTPSA id B4C8E11550051; Fri, 01 Jan 2027 18:55:08 +0100 (CET)
+Date: Fri, 1 Jan 2027 18:55:08 +0100
+To: Florian Larysch <fl@n621.de>
+Cc: buildroot@buildroot.org, James Hilliard <james.hilliard1@gmail.com>
+Message-ID: <azfoeBVjRdcR8GiC@windsurf>
+References: <20270101160818.13052-1-fl@n621.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261108213654.3157113-1-yegorslists@googlemail.com>
+In-Reply-To: <20270101160818.13052-1-fl@n621.de>
 X-Last-TLS-Session-Version: TLSv1.3
-Subject: Re: [Buildroot] [PATCH] package/dt-utils: use the official release
- tarball
+Subject: Re: [Buildroot] [PATCH 1/1] Config.in: weaken BR2_GOPROXY
+ dependency to fix host builds
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -114,33 +114,24 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 08, 2026 at 10:36:54PM +0100, Yegor Yefremov via buildroot wrote:
-> git.pengutronix.de now rejects cgit snapshot downloads made with wget
-> (it answers curl), so dt-utils can no longer be downloaded:
+On Fri, Jan 01, 2027 at 05:07:46PM +0100, Florian Larysch wrote:
+> Commit f14e138f6f ("package/pkg-golang.mk: make GOPROXY configurable")
+> introduced BR2_GOPROXY to make the Go module proxy used in the package
+> download step configurable.
 > 
->   --2026-11-07 22:06:09--  https://git.pengutronix.de/cgit/tools/dt-utils/snapshot/dt-utils-2023.11.0.tar.xz
->   HTTP request sent, awaiting response... 403 Forbidden
->   2026-11-07 22:06:10 ERROR 403: Forbidden.
+> However, when building a host package on a host architecture supported
+> by Go (i.e. BR2_PACKAGE_HOST_GO_HOST_ARCH_SUPPORTS=y) as part of a build
+> for a target that isn't (like microblazeel), the dependency on
+> BR2_PACKAGE_HOST_GO_TARGET_ARCH_SUPPORTS means that BR2_GOPROXY is unset
+> (and thus GOPROXY becomes ""), which results in the "go mod vendor" step
+> failing with "GOPROXY list is not the empty string, but contains no
+> entries".
 > 
-> Pengutronix publishes official release tarballs, along with their
-> sha256, on public.pengutronix.de, using the same version naming as
-> the snapshots, so release-monitoring.org still matches. Switch to
-> them and use the upstream hash. The sources are identical to the
-> snapshot; the release tarball additionally ships the generated
-> autotools files.
+> Fix this by weakening the dependency to HOST_ARCH_SUPPORTS (which is
+> implied by TARGET_ARCH_SUPPORTS).
 > 
-> This issue has been present since commit e33cd57b2515
-> ("package/dt-utils: use snapshot tarball"), which switched to cgit
-> snapshots, although it only started failing when the server began
-> rejecting them. It therefore affects 2022.02 and later, including all
-> maintained branches.
-> 
-> Fixes:
-> https://autobuild.buildroot.org/results/a80df61bc6da78c0ef368d64da2f9d471118a8af
-> 
-> Fixes: e33cd57b2515675d9aa1a9abdfdf8b21025705ea ("package/dt-utils: use snapshot tarball")
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
+> Fixes: https://autobuild.buildroot.org/results/d3fa70e61d7d5ffa16e415a0b37aa547472481f2
+> Signed-off-by: Florian Larysch <fl@n621.de>
 
 Applied to master, thanks!
 
