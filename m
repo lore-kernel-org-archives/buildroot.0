@@ -2,27 +2,27 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CF6606A31F
-	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 11:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FD1606A31F
+	for <buildroot@archiver.kernel.org>; Fri,  1 Jan 2027 12:08:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=KXM1Up7V
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=LpVNLjJJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3207E407B3;
-	Fri,  1 Jan 2027 11:57:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D677040536;
+	Fri,  1 Jan 2027 12:08:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id sMlMMEKAz7Ll; Fri,  1 Jan 2027 11:57:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 480F4408E3
+ id 0AaCH3mVROQT; Fri,  1 Jan 2027 12:08:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D567C405D7
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798804628;
-	b=AK+SxU8BflGE6iUF8cdphhFn7IEkDVxeDOIwIDUszR4Gm/KKhfJu6igTB1YuvKwTLK/U
-	 zVYjLaB1rMS3GS8myjgyd5saDoDDJ9yP2Ug2WDpaXUgTyCkmZ45yvDXw5PuQ2Yb0WWFVo
-	 jt1dmpUb2XTcSogIPPmH8pJhGDt39vSUCPv6p7zvVY/AGAP83vzQ6bvn9M53DPNkpiL+W
-	 7gG/bKwHHqdiMXkJkePams1tUU80SgkImpypoZt54SvZK2SGZFPoGnWldyJU2A3YIsmHd
-	 UX21teIsIR0N25JT/hyScbBg90qY81xanDfwcMH9eKs689qwoDn2AVVUNfd7L2kfTIQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798805313;
+	b=PlVzJu62K21fXsZxdUCP8ksroukJS+2kBFKJYCjwOZeanQOvXYU7ExNVwqHurX1FpXiq
+	 bKjyDlWDMnNVyOGMRGv69gMAebfqb8/C0urJ29SYT2iOAL3ONkbrpDnVcmjKkwIxvPGCl
+	 9jomAAfsjVSQ1RuTphFrrhYezsNateeliOMX9TXbiUpu4OLv5OH2HkEc9Umogp5mLi3e4
+	 C9gAtDG9xugkMwSYm93p0jMHfSTYwJ6sIHEhvEkAWg8d2LG3xvncyiPzy1tatLsmK7EkP
+	 JHlZhWMwSIsfiVRAvnKoVR8ngCyS3ovgHLKbhVrxLCGsYEH4Oc0kRCLaNehdAangQXA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798804628;
+	c=relaxed/relaxed; t=1798805313;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,65 +31,65 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:From:Reply-To:Content-Transfer-Encoding:Content-Type:
 	 Errors-To:Sender;
-	bh=uX913GPVzzkAJR32f0/t+M70yWKu9g/kKCkOVwCzHNw=;
-	b=tCsDYGx+wxE2Hnp598MF4ZyoeCi4ZQaIBAkZCg7kEmHpNiXE0JhqD7+TIQuOOOoMelqP
-	 z9mPz+MVL4g0LkyFSp6wrHV49L8cnW3jX2sRzZu/BzJg5cTg8+ZmUU/u9lVBQKXI5Zrb0
-	 jCWI1bdiLm4r7N4bHkoroLl5nb9QGxaob1NVGsM/oHytOFtegnRle/XPguhE1jzTvEH8X
-	 qwB3jwDrjx/x7uhMhnrWVLPeL4QaZ0rQk+ip2NhY1o4xAlugNzr/AkrbrYpz/C9FssdIr
-	 Xhp/xnGFl98j6v2grdLs3zHGKgXwa7sOzVy3CiEwo3oJGBs6INcz3JAn29zS/ASjhPw==
+	bh=kxSlxWlrw8TNq/y9xmbCFL12D0l0+ulZTU0p2pGOdf4=;
+	b=FnbB+sKOsJYFRbEu/DdygvnEzH5Z1VQ6q6pBToTfJ/OYCSzsixqdR5XLhHHSpNg3AYV6
+	 PPK4HwyQyg/GKqzpvrZz4XWBTP7o7q2nkRsUk/vlqT6cX717DNT21rftYq+k2AtMvt4RF
+	 8jCZVtgiKMVqLXVmc8z53EVqVqlyfm2P6UsriFSyX1pEa6EQtwdFgTx3ZeaKP1rmw9mXg
+	 7Igl4Oa/FCQPatOdTQ5vBPouYLhs3XmtfJScBJHxTSn0w5VKGMiapEYgK31lhW2vXc0+z
+	 skDrb4aqk+NZIPBzwdEC8GtIz39wDgJyx/9R95HL6OIWOC9BfAuFN+k509PDKHh6v5Q==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798804628;
-	bh=uX913GPVzzkAJR32f0/t+M70yWKu9g/kKCkOVwCzHNw=;
+	s=default; t=1798805312;
+	bh=kxSlxWlrw8TNq/y9xmbCFL12D0l0+ulZTU0p2pGOdf4=;
 	h=Date:To:Cc:In-Reply-To:References:Subject:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From:Reply-To:From;
-	b=KXM1Up7Vrdw3EZf1oeAoyGJDXliG53AWzSqRaLOz4cxjh1Ery3OB5+qUNycrDY6Aa
-	 +a+jp2fqd5k3K4KiHReGRb++4zcsGk3lbqKo9BvW5L1BcHHCTTZr8kbd+OpiQF65vz
-	 iCgIDqaABwAhGZLEch/ezUSHpaspeBARoJ2xbpE6w4xXqEgFSGkwYHth8sbdXksCh9
-	 M6Ap2DI/sN/SVy8dXXd5gSl1uBFtEDNQdHCacQE2WDarfbMo8206wPf9/anpRAcypC
-	 wYsvGsHIWG7Ly28b69k/T8MUjhL6qju9ijWlVzL2p0SLBnKWxsqaF4WLU+YrW6pSeq
-	 CU2JabraUqQGA==
+	b=LpVNLjJJu5mhRnsXIlNJZuo4etiMFa9zdFIZfZ+y5bvSqVuFVJAd3hrYZfwQ8FBR4
+	 +4MCGKj2MiPHhABVrkYE1CAfMshKhiN/jXHD1YgqhBL3V08ok67NgQOg0LcxiZkmHU
+	 FXiuKZT7qyyWucj2c0IReLFiACJEMlRj71hcZ1gjE+eBwKbSNpa+D8W/AGPXLMIWwf
+	 AqVEilHHCk85vzacPqJOP4Ojhuuk/psvhPA3n/8pFkkDoRshgYsiK+75xElPoq6ymP
+	 hp33HMIA8fGQUz0SuRKR9LkBSLquRokmKgkiGAT0DoYFbh3rjihYGyy2h1qliLMZSC
+	 1GfelfF1KNHWg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 480F4408E3;
-	Fri,  1 Jan 2027 11:57:08 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 419A012E6
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:57:06 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D567C405D7;
+	Fri,  1 Jan 2027 12:08:32 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7D52E3C4
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 12:08:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 3306A408E3
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:57:06 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6F09B60877
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 12:08:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id x8pGN1LWIWXg for <buildroot@buildroot.org>;
- Fri,  1 Jan 2027 11:57:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org EED35407B3
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.27.42.2;
- helo=smtp2-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
-Received: from smtp2-g21.free.fr (smtp2-g21.free.fr [212.27.42.2])
- by smtp4.osuosl.org (Postfix) with ESMTPS id EED35407B3
- for <buildroot@buildroot.org>; Fri,  1 Jan 2027 11:57:04 +0000 (UTC)
-Received: from webmail.free.fr (unknown [172.20.246.2])
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id miq9dLGMOVwY for <buildroot@buildroot.org>;
+ Fri,  1 Jan 2027 12:08:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 2DD2A606A7
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::14;
+ helo=smtp5-g21.free.fr; envelope-from=ju.o@free.fr; receiver=<UNKNOWN> 
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [IPv6:2a01:e0c:1:1599::14])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2DD2A606A7
+ for <buildroot@buildroot.org>; Fri,  1 Jan 2027 12:08:29 +0000 (UTC)
+Received: from webmail.free.fr (unknown [172.20.246.3])
  (Authenticated sender: ju.o@free.fr)
- by smtp2-g21.free.fr (Postfix) with ESMTPA id DD13C2003C8;
- Fri,  1 Jan 2027 12:57:01 +0100 (CET)
+ by smtp5-g21.free.fr (Postfix) with ESMTPA id 3F2F060129;
+ Fri,  1 Jan 2027 13:08:26 +0100 (CET)
 Received: from 2a01:e0a:1065:2100:52d9:65fe:2df3:c492 by localhost with HTTP
- (HTTP/1.0 POST); Fri, 01 Jan 2027 12:57:01 +0100
+ (HTTP/1.0 POST); Fri, 01 Jan 2027 13:08:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 12:57:01 +0100
+Date: Fri, 01 Jan 2027 13:08:26 +0100
 To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Cc: buildroot@buildroot.org
-In-Reply-To: <20261231131018.53655-1-thomas.petazzoni@bootlin.com>
-References: <20261231131018.53655-1-thomas.petazzoni@bootlin.com>
+In-Reply-To: <20261231130348.50881-1-thomas.petazzoni@bootlin.com>
+References: <20261231130348.50881-1-thomas.petazzoni@bootlin.com>
 User-Agent: Webmail Free/1.6.22
-Message-ID: <23d1b6aa13047aa4d763ec3fa7cd74fc@free.fr>
+Message-ID: <bd8e69081869f841c69b0a2b74fef84f@free.fr>
 X-Sender: ju.o@free.fr
-Subject: Re: [Buildroot] [PATCH] package/boost: properly propagate openmpi
- dependencies
+Subject: Re: [Buildroot] [PATCH] package/libmad: fix build without C++
+ toolchain
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -104,32 +104,46 @@ Reply-To: Julien Olivain <ju.o@free.fr>
 Content-Transfer-Encoding: 7bit
 Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 31/12/2026 14:10, Thomas Petazzoni via buildroot wrote:
-> In commit dd93329d1d9b906185f1e00c15e22c18cda66e6e ("package/openmpi:
-> only enable on 64-bit architectures"), the openmpi dependencies were
-> changed, propagated to BR2_PACKAGE_BOOST_MPI, but those were in turn
-> not propagated to BR2_PACKAGE_BOOST_GRAPH_PARALLEL, which selects
-> BR2_PACKAGE_BOOST_MPI. This causes this kind of build failure:
+On 31/12/2026 14:03, Thomas Petazzoni via buildroot wrote:
+> libmad 0.16.5 builds with CMake, and its CMakeLists.txt calls project()
+> without specifying the languages to enable. CMake therefore enables
+> both C and C++, which fails when no C++ toolchain is available and
+> Buildroot sets CXX=/bin/false:
 > 
-> Makefile:588: *** openmpi is in the dependency chain of boost that has 
-> added it to its _DEPENDENCIES variable without selecting it or 
-> depending on it from Config.in.  Stop.
+>   The C++ compiler "/bin/false" is not able to compile a simple test
+>   program.
 > 
-> Fixes: dd93329d1d9b906185f1e00c15e22c18cda66e6e ("package/openmpi: only 
-> enable on 64-bit architectures")
+> libmad is a C-only library, so add a patch that restricts the CMake
+> project to the C language.
+> 
 > Fixes: 
-> https://autobuild.buildroot.org/results/bdd27c7b40e92f7875ed579286d3e305c8323f20/
-> Cc: Yegor Yefremov <yegorslists@googlemail.com>
+> https://autobuild.buildroot.org/results/b37b0791d175a334c714fc4544f3fc97ad3f1788/
+> Fixes: 3654c06975b5 ("package/libmad: bump to version 0.16.5")
 > Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 
 Applied to master, thanks.
+
+> ---
+> Note: the upstream status is pending because I registered on
+> Codeberg... but I'm still waiting on receiving the verification
+> e-mail. Maybe someone who has a Codeberg account already active can
+> open the PR for me?
+
+Since your patch was merged upstream in
+https://codeberg.org/tenacityteam/libmad/commit/29e51a7094133ad1afddb52f0ac36e9f30f3d36a
+I updated the patch "Upstream:" tag. See:
+https://gitlab.com/buildroot.org/buildroot/-/commit/742c2418bf69e890e458287c11b5ec727967f926
+
+Best regards,
+
+Julien.
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
