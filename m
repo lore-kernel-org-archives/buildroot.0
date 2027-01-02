@@ -2,142 +2,124 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72625606A31F
-	for <buildroot@archiver.kernel.org>; Sat,  2 Jan 2027 04:35:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A21E606A31F
+	for <buildroot@archiver.kernel.org>; Sat,  2 Jan 2027 09:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=deQtBxew;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJ9+QYic
+	dkim=pass (2048-bit key, unprotected) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=YJM4saMu;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Ol5k4wtp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4496760600;
-	Sat,  2 Jan 2027 04:35:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 62DB86065C;
+	Sat,  2 Jan 2027 09:18:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2SDNpNPo0ZWU; Sat,  2 Jan 2027 04:35:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 3E4346064F
+ id EAz5JUtwtDlE; Sat,  2 Jan 2027 09:18:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 856A760613
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798864518;
-	b=jKkewzCx6jeZji2C9auryoGoPWhV39nS16BLK4rBkws262atHE8RL3I4YFotuvYyCKvR
-	 rQzwkdEw+ohqMzw3Dr3Xt+RvrJRULzQQMzARL4rMt7hFGqShGt997LaSv3JYK3qwLuYYy
-	 mAzQBd2SB1JxizZMRHNAjr20O9j5de5q94A7h1l9OkKLyO9D/bK6aMqla26L0PLkjV+Yy
-	 HhX9yyRgc0ukduE/nuGhbrPsGEc1SshMENn445pmWHnuSL6HjJFsxUqNw+6voN7yW6HZ0
-	 5ZFKcwLBEFQeLqAr9x4MRXLPm7MWC9PFeBxqla/OPDjIlctEVZ6Za8/rMEzoccALUIQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798881490;
+	b=dXuOqoL11pECuw5K2GydmqY9EHRzmeHlJpm0WpM4NXwiE3nCThA6nF8R9qgAAfVizAnG
+	 3ugs2rXdxlEXeDVvyJuFkwiOOMgQsxPYiytzO8+TKrFZNlv61+1LcnnPjmfFRhE1b/XSf
+	 AdpTGLCFeBU2DYwc3CscRxgeyYsd6yABGNDSKM6dO7tHz4leWt1+am2Uyuufrop+TDqpR
+	 kqa5/RkbkRewOn0O6XuIM+0fgBK9HCwKBjiGCZweUfWSQQIElSY3EeCmHbQNHBsIbmdxi
+	 xaZLkcxkzEcjEMsXapFwd4Rvi1+mPWsxNf2UGJp2/Zwjp7LGOXqvTFwS2wWTlIWmAbQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798864518;
+	c=relaxed/relaxed; t=1798881490;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Date:Message-ID:X-Mailer:MIME-Version:
-	 Subject:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Content-Type:Content-Transfer-Encoding:Errors-To:Sender;
-	bh=+hgfzJ5/PT1hD365XMoMhp4ssCMqrG2LgLQ1niqMSFw=;
-	b=Ygz9Kz0oavKSwj6kNhX78hm48OoEad9EvtwLYLcO+TNDDU2pLfSofNJ13tCyXjA4mrzx
-	 f0kqTtU8tvD2gUC6tjKYB+jZ3TV4cvSXdfMWAe73CkSMlMNWKhAAZ2dWgGraBtLbgap54
-	 nIlChpmLLvuT2pEpldPoUqOcYho0Tdbl8167DUmuMOYGCvFwIaae6ZzHLpfaubHuNCP5h
-	 UG4IbMNlyAIngQn8Ob4JIj4zAhB5ccWXsTylVZ91q1LFFN/RRqVCG7D+YRUVGBoLDLVxo
-	 FqYaojZuN7qcpcI5I/T0Waq9u6Z+FRGyg3An3p0MeFCy/lIiad6Rcyd09Z33A5XwX1A==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
+	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Content-Type:
+	 Content-Transfer-Encoding:Errors-To:Sender;
+	bh=UvqFBXfpopxIMhJCRLwPRQUtc2E9jav3BSNjNDGiNIw=;
+	b=BZK43T4fP2FEdPpxTGI6WvTaW58P6kF/xMKw8pbPXjQaBPSLK/LTmjaGNGQDh9vbOWVL
+	 Bi+7gfSCe8H2yngMRE8TbUElZjGyJUSkPmKTjWfmv5KnErkGSw77B06Z1gKWYhRmARYWp
+	 /kU8AsHGiSav83XLda9RlJ2AKvA2uldYdgm2eEH1xiiBDpTE8aF7vct3oWtAK0SI+PElQ
+	 ABpbD6xoLsNS+HRVazafEhjubt6NcBIFUK+iqiOd8CpNy1pk6G17YwOxDs+YZ+vgJx4bc
+	 oheL1qmOwKTO0PG/eDHI8fH4O1kkx6zBHJgenP50HTKj4NVgd8cjgWRL8xUTRYmBctw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kuhls.net;
+	dkim=pass header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=Ol5k4wtp;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798864518;
-	bh=+hgfzJ5/PT1hD365XMoMhp4ssCMqrG2LgLQ1niqMSFw=;
-	h=From:To:Cc:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
+	s=default; t=1798881490;
+	bh=UvqFBXfpopxIMhJCRLwPRQUtc2E9jav3BSNjNDGiNIw=;
+	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=deQtBxewgTRj9z7/RMkJqzZx6Xg6WKrwtCHUMWO3Gu2z4ao9zWQI2gik5EO0kjpr7
-	 W6LCu9FxvFJHRCAU0gdx9zADcZeqwzfcvXDZk6seG+emy51nkW7plqArPXMab8DTDo
-	 G7wlTsuOQXVoqBWmPVVsVoNiuluRaNKlyxQVuZYBqbt0Hx8lt4ExybySPLd04NtfTV
-	 Pfi+bG1/aV+YN7CS8ml26Z+3Frwgxa/JHOd/hcEAv6SSBrANGTV6qyXl1Tw55NXvp2
-	 emlYpJqyBixNoHsAeneUYh53NfpY5XbULBx2Ld55BQnI0aTqlpK/CMrA5MEpThXyW4
-	 PuT9dsFFDXgfw==
+	b=YJM4saMu0JPz5KtT4boppUZ+OrvE6fYb6dhohJfvOU4folNqS/Rty9hlcaHoFvk9S
+	 0ZF7Q532bxJslQDg5nySd/9Qb3GWmv88RfmB6FYKKOe6WjbWyy61gOHQrCE9FhaHGB
+	 YGhSl97feitOX0fB/27lWmTX75xfq8tHA9XglsnZth3Fjby5kgXNyrpFLeQ/wzP9v0
+	 GtBPeQkn+oYpkHyv8Kf3EDSHjGQbANbI2XRzdzQ+uTYouzfpw6nTVUNBMvtnfUzrD7
+	 LE630xl3yyMypAIIiFH8PllbihyUxgpZ9lEnhrN22Dy4GPrb1yC1JmoDvcf93z6ZQg
+	 z/wPe/KCVhafA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3E4346064F;
-	Sat,  2 Jan 2027 04:35:18 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 5A2E5960
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 04:35:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 856A760613;
+	Sat,  2 Jan 2027 09:18:10 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id D82D5D7
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:18:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4BF3F400B7
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 04:35:16 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id BDE7360613
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:18:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dNBT-hh73ZFg for <buildroot@buildroot.org>;
- Sat,  2 Jan 2027 04:35:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 568FD40071
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1033"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1033; helo=mail-pj1-x1033.google.com;
- envelope-from=jerrysteve1101@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=SJ9+QYic
-Received: from mail-pj1-x1033.google.com (mail-pj1-x1033.google.com
- [IPv6:2607:f8b0:4864:20::1033])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 568FD40071
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 04:35:14 +0000 (UTC)
-Received: by mail-pj1-x1033.google.com with SMTP id
- 98e67ed59e1d1-3bc45398fbdso3877713a91.3
- for <buildroot@buildroot.org>; Fri, 01 Jan 2027 20:35:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798864514; x=1799469314; darn=buildroot.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=E9XbPpW+EeTCimeGE8iQxNFH71HrmLg/wD2Ork8TVsw=;
- b=SJ9+QYicR14Cz9jjHKT1IG+6Mt3YpSj1z1AVPi4FitkzZlYTVCxUQlHLe35y4YYoIl
- yWGLZnPNALgAJH4PWf9m1IrfY4lQDzNh9ualBzBS5FI2ZGMhRTYGquuDKbWv2yKbafzR
- STMnljqtEg3Wpl1yAeoZktZnUD2IoX7JU9DTZiDzFaRUH2vz82iLTs08c3LrkotYKPq9
- riH3CytjywYPioxRqHuHGLCT65Y3SqW/TvHvp3NG0frB4G7CRQqSyYBtQvOqSjeD3GPJ
- lRhlxgXXtcKudl9E4zbE+LNn8tQD4/RYHgrKYY5cDEPeg6ooB4wZ0tzBWG9YW8ib2d8q
- mm/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798864514; x=1799469314;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=E9XbPpW+EeTCimeGE8iQxNFH71HrmLg/wD2Ork8TVsw=;
- b=PPe8mdIJvZERdiil7chv/9dw8h/+ASJFhU9MWek+VYlcXhoYiTgag6+U3h6mTk8o00
- AHNLWVNMkzxcR6JFPQ5L2X7Whmp1omzTyeInSFbVEKxqDIIVVAUPpymj4+KyHCtXYFJY
- eYu5C/o3H5PNPdCC08wRSC4tpQzPr+j+W+3XfDZ+l4IAUI35SP0F5iqAO4Lplw5RQdDw
- tt8f//uuGDFl94ThSFT7tW6ZATsWRsuxmlDAr18MA6B6midgbKFj0WNt85gL31hGSaKX
- h3R6SAkg+NV4KKWIu1goe/nY6UerzyOlZ1Tv1UzNbZ3MZQrH7DzTaXGu3PLNhk2hjwF9
- 2o0w==
-X-Gm-Message-State: AB4q+uEO0VBgmeDtRNSS5HVegx4CZKQKPF5cvTDjzSOpwC1gJPzepaY0
- WvJ4wa2mUOPv71aeLYQv/Fkb4o1vqDkq1HMbHlA1seUwYs/X9IV9OZSjm9uNjaR3rdgsag==
-X-Gm-Gg: AZFdTZdJ5YlvOGjyThASX0uyZg766jOzEPiEpsg/VRD/zFNDh1UpN7+IWOHDOs5hZ2n
- F19NDrdgmlsIaoS3lIrvmi3mkBS73ZkfcZ0jXDvbGu26XkUH4YLj462a2Z+kEbWiiNm5x03k1ir
- J//rVTKyFoSLQEmPBvbH2mF33CyynBN+VbTwdwJVgZ8okxDguWr5OXvLWv1fxbsbNAmYmhjd5z5
- jbQSBGyrcoBkn8Z+5Nn+9YuKOB1LRX0ukYixgrVNvgqZSBkYuZg2aLyQQ6FWWbolWtaC2KtnKtL
- ctdMJVU45R/oh/5GmuWYmBkENHcOE6hAzgd/0hpyJ1Ezvur+xM/JC0Q2NfM5aodxlUyxF9m5U9s
- zvyyB+EIq19KC/Yod911nhm0WxLMDBA2hSeXMbLPIr9BCz0nNjDj8mV+sLhwcULeb0EYIOh+R7x
- lUZMcbu8EyGu7AtrWyzWzPy+rf3pcqOTrw7yU+fvJt0V5KQVOnDCpaC+CMFyJAUXImW7+GbOerH
- DNGr/wLE+KGlRxGE6X86X3Y5ngbWjkceIGmCXtwtmAAO46SZk/C1d9orqukCsiF0ZjcnInUKhla
- VswnG2OqCTEiO3eg7RfNpIGsdExth53ijS51BQxTnSjTKKtqN8hei2LBNtU79VGQnc8dFjAUURl
- hUs1Owb3obAN2AUk+bu4EAL+PE90G/ReVU2446uCcnwHUe9M+dRyh4tMaORF5TNFb2ujU6gzouw
- Sn0OigWtJ49dPRh0jT4hlpsw==
-X-Received: by 2002:a17:90b:54ce:b0:3bc:4b52:1dc with SMTP id
- 98e67ed59e1d1-3bc4b5202d5mr16315723a91.61.1798864514158; 
- Fri, 01 Jan 2027 20:35:14 -0800 (PST)
-Received: from arch.localdomain
- (ec2-43-198-91-223.ap-east-1.compute.amazonaws.com. [43.198.91.223])
- by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce4a0a102a8sm8496490a12.9.2027.01.01.20.35.12
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 20:35:13 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uQOI4VSYmY7m for <buildroot@buildroot.org>;
+ Sat,  2 Jan 2027 09:18:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org EA104605E0
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
+ helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=kuhls.net
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256
+ header.s=kas202611250045 header.b=Ol5k4wtp
+Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id EA104605E0
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:18:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
+ s=kas202611250045; t=1798881481;
+ bh=PO1hl7LcM8l1KLLpVP9R1CODQPA5xNcKwklL2WDG+50=;
+ h=From:To:Subject:Date:From;
+ b=Ol5k4wtp0jlwL7SQYLCPsGQbkIirLreRlYfZGfSfwPW+k4o1aSyBOU7H/nYv7Lg8r
+ fPOkuPlisuoul2ddZL/i3XJTFfPnbiE7R97pKyEEfplTbF/TOzYHEyWCEcwbefn2eE
+ UIA/mcbn3ooUhj0EmoTpLCKeHDM1PPS7ALEpLxbTNkN2oDKiUtAU7iaJDOz/8+tyxO
+ yga9mUbHuheKn32AhhcPbnwnzN7BWtvmkWMaCe+odCEdxecMor+KbTEd5/d5JVxYvA
+ Np7B8Xmm7svDs6DZOX1aZLViSAQL0CFu8vO6fI2pRSLaFa3TXxDh5v4Sm85vyeaqia
+ HJX6gU/S8DiRg==
+X-KAS-Sym: v3:f51bdf72230551df:Y4BkunrBmAquWqwfFF4XNXeYNtOGgqbw2Uks3w3FDuxNo
+ zvw25XidsPlBG+0edv+o+HcOQsnED94CxC9ShHc0nPpgLUtvCo+SIgoIZ69O8D/n/z5brKMg7kN
+ bOV0SXxYiMKRXzg1vzhUuW5DZA8QLgZO5txWyzdSwnIGd91NBXgouExioD9W6Pn5+DlDQi8twfp
+ D7t2K62Q43GPPpp+lKmf35VZOVvcuOTAdt1nyqeNNnazaC4C+FkZOd3Ga8tmLputcybuSQEoCNg
+ jUAMOnMF4cWJJT66ECRvTZ0glAHzVoNqFAhKqhuJi5fYeUbypq31UzTI2OI2xxJltxjZoe6g==:
+ s4ZAZi6IK6jzVGU/mkPrrbDGn5BNKh4g5/2IuZfLCBl/6zjB99JPnQuFjKi0rcLuxuLyoguohnH
+ 9u7Jc2w3FcqTw7Mlp4cuCs31PJGF6QJ0Dt8G92I6ZjY1MfK2q3XKLj1l0xF1E78JbKZ12GQQBVw
+ ezJkEBpq2QYBecLAsmHGw9p7s4EwwaAFsrQjHy+uNDnIR29jDwoqT8mY1DRUWVn0R2M5/CErp54
+ 4jGDgCjm2paeMRJG+vJ5G1WxL+HrCTzRLH8LI4gLO52Cga/sfXWhC/PiPYrxO/B4utlm6Y2DWYY
+ Rz3H+Ulv7YcmU1kdz0jkD+iwhT09/CLekXlzjcRZI8lk4BJIWM5W7aygF9X3XNpwTqS7maf3LYh
+ o+eCuxzfE8yy9bri7UO8KZGljuhwbreTnyZllNFNfWu2cwahPESCkZZYazQZg/oGWGbqUXCwTAw
+ tOOcSITvRiae8TkVPhCYcznvfJBCFnX074dgDLPAcy1Ux7mdkEy9Oz3qqVEUe5tzyFy1/mJOKCd
+ WZszrkw7FroKeQ6uWORR25nWY4j5PPQrDGrzlzBKFNwTAogYwcbwb/vK/tbVmsqw1VccjHayRzm
+ jWlcsiN/rgB7L5P9A0QN4pt6YkZLKcLRvLrmNV/9YHE=
+Received: from fli4l.lan.fli4l (p5b3a0afa.dip0.t-ipconnect.de [91.58.10.250])
+ by dd20012.kasserver.com (Postfix) with ESMTPSA id 484C5A4C1019
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 10:18:01 +0100 (CET)
+Received: from bruckner.lan.fli4l ([192.168.1.1]:41188)
+ by fli4l.lan.fli4l with esmtp (Exim 4.100.4)
+ (envelope-from <bernd@kuhls.net>) id 1xjvFQ-0000000076y-1wFX
+ for buildroot@buildroot.org; Sat, 02 Jan 2027 10:18:00 +0100
+From: Bernd Kuhls <bernd@kuhls.net>
 To: buildroot@buildroot.org
-Cc: Jun Yan <jerrysteve1101@gmail.com>
-Date: Sat,  2 Jan 2027 12:35:00 +0800
-Message-ID: <20270102043501.253326-1-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.98.0
+Date: Sat,  2 Jan 2027 10:18:00 +0100
+Message-ID: <20270102091800.24649-1-bernd@kuhls.net>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [Buildroot] [PATCH] package/fastfetch: bump to version 2.74.0
+X-Spamd-Bar: +
+Subject: [Buildroot] [PATCH 1/1] package/dav1d: bump version to 1.6.0
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,128 +132,51 @@ List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove the patch fixing the build with kernel headers older than
-6.3, which is included in this release.
+https://code.videolan.org/videolan/dav1d/-/blob/1.6.0/NEWS
 
-Release notes:
-https://github.com/fastfetch-cli/fastfetch/releases/tag/2.74.0
-
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
 ---
- ...g-with-kernel-headers-older-than-6.3.patch | 69 -------------------
- package/fastfetch/fastfetch.hash              |  2 +-
- package/fastfetch/fastfetch.mk                |  2 +-
- 3 files changed, 2 insertions(+), 71 deletions(-)
- delete mode 100644 package/fastfetch/0002-GPU-Linux-fixes-building-with-kernel-headers-older-than-6.3.patch
+Gitlab pipelines passed:
+https://gitlab.com/bkuhls/buildroot/-/commits/8bd08cc125fd47136ca31a081384a573e269a05a
 
-diff --git a/package/fastfetch/0002-GPU-Linux-fixes-building-with-kernel-headers-older-than-6.3.patch b/package/fastfetch/0002-GPU-Linux-fixes-building-with-kernel-headers-older-than-6.3.patch
-deleted file mode 100644
-index f45fcb8277..0000000000
---- a/package/fastfetch/0002-GPU-Linux-fixes-building-with-kernel-headers-older-than-6.3.patch
-+++ /dev/null
-@@ -1,69 +0,0 @@
--From 74b38baf3728f5fe00456095506fa1688f497749 Mon Sep 17 00:00:00 2001
--From: Jun Yan <jerrysteve1101@gmail.com>
--Date: Wed, 30 Dec 2026 14:36:38 +0800
--Subject: [PATCH] GPU (Linux): fixes building with kernel headers older than
-- 6.3
--
--The #ifdef AMDGPU_FAMILY_GC_11_0_0 guard assumes that devInfo.pcie_gen
--and devInfo.pcie_num_lanes are available whenever
--AMDGPU_FAMILY_GC_11_0_0 is defined. AMDGPU_FAMILY_GC_11_0_0 was added
--in Linux 5.19 (5eca8379c73d), while pcie_gen and pcie_num_lanes were
--only added in Linux 6.3 (e3e84b0a03a3); in between they were named
--_pad and _pad1.
--
--Building against kernel headers older than 6.3 therefore fails with:
--
--  error: 'struct drm_amdgpu_info_device' has no member named 'pcie_gen'
--  error: 'struct drm_amdgpu_info_device' has no member named 'pcie_num_lanes'
--
--Detect the pcie_gen member at configure time with
--CHECK_STRUCT_HAS_MEMBER() and use FF_HAVE_DRM_AMDGPU_PCIE_GEN to select
--the right fields.
--
--Upstream: https://github.com/fastfetch-cli/fastfetch/commit/00510185cd7e938b38bf6a0bbf4337fbfe7ec0c5
--Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-----
-- CMakeLists.txt              | 13 +++++++++++++
-- src/detection/gpu/gpu_drm.c |  2 +-
-- 2 files changed, 14 insertions(+), 1 deletion(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index f91b77660..8eafda91c 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -2052,6 +2052,19 @@ ff_lib_enable(DRM
--     "libdrm"
--     "Libdrm"
-- )
--+
--+include(CheckStructHasMember)
--+if(DRM_FOUND)
--+    set(CMAKE_REQUIRED_INCLUDES ${DRM_INCLUDE_DIRS})
--+    CHECK_STRUCT_HAS_MEMBER("struct drm_amdgpu_info_device" pcie_gen "amdgpu_drm.h" HAVE_DRM_AMDGPU_PCIE_GEN LANGUAGE C)
--+else()
--+    CHECK_STRUCT_HAS_MEMBER("struct drm_amdgpu_info_device" pcie_gen "drm/amdgpu_drm.h" HAVE_DRM_AMDGPU_PCIE_GEN LANGUAGE C)
--+endif()
--+unset(CMAKE_REQUIRED_INCLUDES)
--+if(HAVE_DRM_AMDGPU_PCIE_GEN)
--+    target_compile_definitions(libfastfetch PUBLIC FF_HAVE_DRM_AMDGPU_PCIE_GEN=1)
--+endif()
--+
-- ff_lib_enable(VADRM
--     "libva-drm"
--     "Libva-drm"
--diff --git a/src/detection/gpu/gpu_drm.c b/src/detection/gpu/gpu_drm.c
--index cb55b1188..f74862005 100644
----- a/src/detection/gpu/gpu_drm.c
--+++ b/src/detection/gpu/gpu_drm.c
--@@ -115,7 +115,7 @@ const char* ffDrmDetectAmdgpu(const FFGPUOptions* options, FFGPUResult* gpu, con
--         gpu->index = FF_GPU_INDEX_UNSET;
--         gpu->type = devInfo.ids_flags & AMDGPU_IDS_FLAGS_FUSION ? FF_GPU_TYPE_INTEGRATED : FF_GPU_TYPE_DISCRETE;
--         // Was `_pad`. Introduced in commit https://github.com/sailfishos-mirror/drm/commit/22b698a5990292bce0eeb2782754d1eba3fe7a2e
---        #ifdef AMDGPU_FAMILY_GC_11_0_0
--+        #ifdef FF_HAVE_DRM_AMDGPU_PCIE_GEN
--         gpu->psMax.gen = (uint16_t) devInfo.pcie_gen;
--         gpu->psMax.lanes = (uint16_t) devInfo.pcie_num_lanes;
--         #else
---- 
--2.34.1
--
-diff --git a/package/fastfetch/fastfetch.hash b/package/fastfetch/fastfetch.hash
-index 76e2d79910..6a6c8cf361 100644
---- a/package/fastfetch/fastfetch.hash
-+++ b/package/fastfetch/fastfetch.hash
-@@ -1,3 +1,3 @@
- # Locally calculated
--sha256  56c00419319b5d5ea33c927da7977c08fcbf52e4a330d83cbd146d653482d71e  fastfetch-2.73.1.tar.gz
-+sha256  a76d0c15d394115c313d00bc42a3ff4bb30dd3a8752230e348fd8b276c4263a0  fastfetch-2.74.0.tar.gz
- sha256  f30fab2451411172d78522346e91eae63ef1ea11c3487bc9acd0a68acd8c9571  LICENSE
-diff --git a/package/fastfetch/fastfetch.mk b/package/fastfetch/fastfetch.mk
-index 754a01ca1d..9c4875ca40 100644
---- a/package/fastfetch/fastfetch.mk
-+++ b/package/fastfetch/fastfetch.mk
+ package/dav1d/dav1d.hash | 4 ++--
+ package/dav1d/dav1d.mk   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/package/dav1d/dav1d.hash b/package/dav1d/dav1d.hash
+index 789294d8e4..8c9d419273 100644
+--- a/package/dav1d/dav1d.hash
++++ b/package/dav1d/dav1d.hash
+@@ -1,4 +1,4 @@
+-# From https://download.videolan.org/pub/videolan/dav1d/1.5.5/dav1d-1.5.5.tar.xz.sha256
+-sha256  ca96b1d0ba3f01f55de7231d775892b64994ba061aaeeaaa4f662a390b3abf9e  dav1d-1.5.5.tar.xz
++# From https://download.videolan.org/pub/videolan/dav1d/1.6.0/dav1d-1.6.0.tar.xz.sha256
++sha256  bf6e056c1260cd0de03bacc41a49c738809750c7c3544ec2629070dc512562b7  dav1d-1.6.0.tar.xz
+ # Locally computed
+ sha256  dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5  COPYING
+diff --git a/package/dav1d/dav1d.mk b/package/dav1d/dav1d.mk
+index c70e50055a..e125e18e0a 100644
+--- a/package/dav1d/dav1d.mk
++++ b/package/dav1d/dav1d.mk
 @@ -4,7 +4,7 @@
  #
  ################################################################################
  
--FASTFETCH_VERSION = 2.73.1
-+FASTFETCH_VERSION = 2.74.0
- FASTFETCH_SITE = $(call github,fastfetch-cli,fastfetch,$(FASTFETCH_VERSION))
- FASTFETCH_LICENSE = MIT
- FASTFETCH_LICENSE_FILES = LICENSE
+-DAV1D_VERSION = 1.5.5
++DAV1D_VERSION = 1.6.0
+ DAV1D_SOURCE = dav1d-$(DAV1D_VERSION).tar.xz
+ DAV1D_SITE = https://download.videolan.org/pub/videolan/dav1d/$(DAV1D_VERSION)
+ DAV1D_LICENSE = BSD-2-Clause
 -- 
-2.98.0
+2.53.0
 
 _______________________________________________
 buildroot mailing list
