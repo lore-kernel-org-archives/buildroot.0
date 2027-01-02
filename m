@@ -1,124 +1,108 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CF2606A683
-	for <buildroot@archiver.kernel.org>; Sat,  2 Jan 2027 09:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B210606A31F
+	for <buildroot@archiver.kernel.org>; Sat,  2 Jan 2027 09:40:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=sj7J7Jh7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kuhls.net header.i=@kuhls.net header.a=rsa-sha256 header.s=kas202611250045 header.b=E0PUbRIM
+	dkim=pass (2048-bit key) header.d=buildroot.org header.i=@buildroot.org header.a=rsa-sha256 header.s=default header.b=mG+NB4zB;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=umbiko.net header.i=@umbiko.net header.a=rsa-sha256 header.s=mail header.b=giBXktus
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1045D80AA0;
-	Sat,  2 Jan 2027 09:37:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E0A776061F;
+	Sat,  2 Jan 2027 09:40:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YF_bqc9204jr; Sat,  2 Jan 2027 09:37:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3720880A91
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798882673;
-	b=S2Bk3BIETATuJN+k0ldA9dVT/lKnVMRrcdPtKcCnDlfsOrj2PhCUXeOa3OaxwjsDWgN2
-	 ovTK5/NW0oz0ytOLqEXxtYhi2X3ybvdyAT9nLhUZFGvRzzAd4CfmOMLyGLmMFzw4Iv2oz
-	 d+r61GLxrKg0cEXJ82pb83uOm/KNIZ05phfaquHBnJ+SnyIWtm104V54ib/S7kQhpCF5P
-	 0xBlrQdfNSy0OJxo8lq3TPkKs8wQaeS0XXzPkFAz4xhXngLmWQwVdt4FLOR7Cf8l/uPgc
-	 0Ofw90kN959v1T4j9S3fuPJktecnwyyTeKm2RmwNY+oPCkuygOq++59xrAj+1s2NJoA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tNg-S76sgzfI; Sat,  2 Jan 2027 09:40:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 957E160621
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798882845;
+	b=eVuJOsN9DcWaMLZOSdg1GWYwMvXsZTCqk5vcJtrrj80qFXyfjUKnJulTxVI9+sd9HQYF
+	 5KJV79cTdqlOpo395htwN9s8yrUcG1ub+3KkicgI82mYnN4608mR9LV9/8fN/qQH1FHjX
+	 jyteZb80zfD8FS7u7S3jijvn6EsBaU5+54F/LmSarYnP9epGn08NzKXmJyVx1mYm1OfVE
+	 sE7plzc/yUl9FtYPyWJs8UIQJnq5hHN108s+SWaKbbK+PFFTvxLApeKfc1+1tY4F1erR0
+	 fvYYIaWQTSRYc3jxDoAe/tiWwnO8AVYv4zRkX4pNToxPIAnumZddgC/GJSjSVC/hYsw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798882673;
+	c=relaxed/relaxed; t=1798882845;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-KAS-Sym:Received:Received:From:To:Date:Message-ID:
-	 X-Mailer:MIME-Version:X-Spamd-Bar:Subject:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Content-Type:
-	 Content-Transfer-Encoding:Errors-To:Sender;
-	bh=yfYcF/4fJ9wyQ+ms5NiyaXuZwDUtoyIMKT7xKQzzeVU=;
-	b=SsQ+NGKDxSB8M9YEnHuzBXwW55g8zt0AscIGpHFpipMifrTpH+Xm2rLvmUFkKdqWs8M+
-	 Pl/mPvE7tv9gxPGrY3NzPcfsgG0WCVZglYF9efG9gwtfQPRBucVmfUq0f4F62p+3Ou/1V
-	 8YPXzkkLw05ps2pTJJfk0rMLsGCPyGgzh+r7f2PxK5/2pGn/XmX3wRmUIkReF6hCZ0biF
-	 yXsOfSm2DjSYbsroVV6Gpvi+voAPB5T5dXpE/sclI1touGNkphJDYFjoseixQ7K+Ba4hY
-	 W6YZdlNhg+Ivse/qhkizu9taxaRyFyDb3JzKBwwRvRfDb9Xl4PubvUhJ9yZnSLrqblw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:In-Reply-To:
+	 References:Message-ID:X-Sender:X-Virus-Scanned:X-Virus-Status:Subject:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:
+	 Content-Transfer-Encoding:Content-Type:Errors-To:Sender;
+	bh=17cJVeTrMwSR4an1gLWd4fkM1woEVeqZN8E976MCK4Q=;
+	b=YMsmRCd/SkSJzkbDp7F+ra7vVS455IAlSw9yneyXpS8meltBfW+3tV66HwDQ7jeC4lmH
+	 7Z4+DBOPJ4LRW7CI407qh2ti/fj7Tw0mwU2Dh4LnGaNxQ9SKbWZM1BAYCJNsAP3x5fgWa
+	 Ny3CyqCLxEe88csbju+K9ZC7Wo7mvSvDaNXTqbqBURKv+bm0rJkWNrhhXaSjjm4Sh7No8
+	 o+jRUKdhSWNuI0cb7GtyyQC/2ITV1TRnUtcbIMcps1txB4cCEx+KhlXUZEv6siJ6CASxU
+	 wVBajES7BViMhPSdZ94VzNRymQAymAcUpAxAi4UiepGen/wznohO+xpfmuUYBywK3vQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=none header.from=umbiko.net;
+	dkim=pass header.d=umbiko.net header.i=@umbiko.net header.a=rsa-sha256 header.s=mail header.b=giBXktus;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=buildroot-bounces@buildroot.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=buildroot.org;
-	s=default; t=1798882673;
-	bh=yfYcF/4fJ9wyQ+ms5NiyaXuZwDUtoyIMKT7xKQzzeVU=;
-	h=From:To:Date:Subject:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=sj7J7Jh7x2OROugKwx+dRTPopRWEDIFozv+cZQ1X3oEe9Laf1RltZYsNGCFDPl6TY
-	 40BtFOPwVKDbKKkp2odFqr8xCWngOluvkqENsOXzab5X2HosbnPAX1z655Ees0WWPJ
-	 zp0fiTH4p2VKAqLEhF0Fz9gfRElyhQnFZO4jtiDaVAfDKXF5x+Iap8qIVrp59W1LJF
-	 37xa5CagyKIz85aHc2NU7mM4Vzf37AJGCb/eOe9aYfYD2NaK2+ATt/XQhbb4PV1qwd
-	 YUYTpCRuRfTxvwNf/Pynp1tSRlz8kjLXFZumtVlBtK8sOaFgXvOn3Y3XwNIJZrwen2
-	 Rpl9J6FNyU/oQ==
+	s=default; t=1798882845;
+	bh=17cJVeTrMwSR4an1gLWd4fkM1woEVeqZN8E976MCK4Q=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=mG+NB4zBsa8e1xk7D1NBFwO43TppLMx9du63+O75+2vOBhfP6w+wdtUTo4HlFEGe0
+	 TETmWoQX5sSdAHy0hZN/6I8ekadrR1avZ5VV53kGQuMkwhhCxt0YRlDhc7jqXcaHMg
+	 Xa2A0NsZjymS3mgAQqSw/4NnC0g7H8kT4DB+wPbT/X+62m90YpyXS7NTgWUX7N1NyQ
+	 FS3Kq9bcazRlf6jaS3kV5fJUdG2O9Jg7/ys6ETRiRee5xVzO/kj3EVbBL1oG5ZT7DL
+	 j7qvTZIwXM9u3n/7iYBCJ4d7edI9kvp50NR31lt0iyrw2838IB2wV0M3o0BOn20NXu
+	 p/JOstgeVxNBQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3720880A91;
-	Sat,  2 Jan 2027 09:37:53 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C76C8D7
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:37:51 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 957E160621;
+	Sat,  2 Jan 2027 09:40:45 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id AEB8AD7
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:40:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id ACEC940684
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:37:51 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id A04D260626
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:40:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mxHK0NI00KF6 for <buildroot@buildroot.org>;
- Sat,  2 Jan 2027 09:37:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org BCB20405D7
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.13.140.57
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.13.140.57;
- helo=dd20012.kasserver.com; envelope-from=bernd@kuhls.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=kuhls.net
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kuhls.net header.i=@kuhls.net
- header.a=rsa-sha256 header.s=kas202611250045 header.b=E0PUbRIM
-Received: from dd20012.kasserver.com (dd20012.kasserver.com [85.13.140.57])
- by smtp4.osuosl.org (Postfix) with ESMTPS id BCB20405D7
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:37:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kuhls.net;
- s=kas202611250045; t=1798882667;
- bh=/52By022KVS+iZ/GEm+Q60BaQaNrv/aAea77XcP2Qrc=;
- h=From:To:Subject:Date:From;
- b=E0PUbRIMaqEWm461a1FSRndfQJOqX9LdCLuNz9oz+Pn5rYFiACJlfz0EEqBlwwTB9
- AwFx26MDbnkRm3ijyjk7Zk+RDUfkEzvB6n5KyFyO279H63kD9LM0wyeEcz3CfTWjkp
- m6NQApQ/iNrALucDs7fNI1hgLkzNrFtVMK3ep/s/R5pS+28rS5+CfZTOBKRF0K6IDN
- 7OjyRlwgkI7hsErrmDEBf4+bb69RJHQcH9tAN/tGxbAGvSeuRrzMzE4EIwhvcGhLbP
- wAmaOiuG4620UM7T5NE84I9aR2tzgwnd3h7mnyOANyo8zTE1T4r249Y9JOIbpeQQn0
- akFChkGaqFurw==
-X-KAS-Sym: v3:f51bdf72230551df:aQtbLMutGkoL1aqo/IkHfZQ/Xo0Ds/5vtZIMSAKAMb7JJ
- 5u975I9/ycXYuq8Jix+I4/AFN5qE0H5Tem7k4RFdjNhy0jJtMBbdxEWzfuY32bfv10uf9f5xlOk
- hzPKtPYbzkLJJ/TdBfXKIV1yM6Lf3XHNIMorE1ZBbcHViOpMOIYjTAuIzSs9ubRrdub0ceMF5E3
- wVk6crlENrwlfCyYZV2A+gilSVd8iP+HoXKd8v/VIXZnxj5KQsSy+qceUww77N3A5t5N2RMfd/l
- dfdaFlDH229ZBskizFFuEb/1nMoURTMHOVMY1rr+vf03XLWCRNNb1xX7Vui2UVkqWqaKdgkw==:
- cfwJSnxHvrw7f/aufYRS5ItYYTuMDAewfr038OMUcezIJVRiNfdPGeD44ZAcjeu5ZTqmr2E6iYD
- JbLIFzQ5bz/YU4XWvh5iovT8eHIRt4YZZIBaMBf4mVjOOTXK+beklZrAsE5wri802BtjGRtmwrx
- xlK+KP9W9nWbWAFJuYBuJIwUJ4/B5NssAhb3tp2o/YnHA/t6FZVMRadStr6TcgM07DAv5Y/obMB
- Yc1C5ykK06USyu9uQv/UpiKD9HyI46eZg009AymaSm4jVd9imZH/smYdjVaI32GlK/3Zaqxsm9s
- eXbeh7eiPVy09DkzJYU5S95qoCEGhkcJxXkcshX31kODL/QaM7gVA8DiTpj5JXtAFSAM82ATkzU
- nE8uEhVdggKfU0uIrrgOEQZtaZjKKNT8+zWUsqualRTTMHQwaLHFF+uRAnVusyrTprYpA10nmu9
- ulg4Fc37R6ihtLiVKBlKL7PZJ+WM4+g1liGZdmJwgDuQAml+L+1YvL6eiXS7ynR4tpddNpPXJA4
- S05S+lwWOh7ajLDWX4Do0udN+3e90lkc8xsVxVo3srul1jmHgS7BZ0L3ADjLwPlNSLKUhNLX+Re
- MLoAM/G7hr1mwElwm0Cs3fDoJCDKxchwlgaPT6x55JE=
-Received: from fli4l.lan.fli4l (p5b3a0afa.dip0.t-ipconnect.de [91.58.10.250])
- by dd20012.kasserver.com (Postfix) with ESMTPSA id BBC62A4C1A00
- for <buildroot@buildroot.org>; Sat,  2 Jan 2027 10:37:47 +0100 (CET)
-Received: from bruckner.lan.fli4l ([192.168.1.1]:52074)
- by fli4l.lan.fli4l with esmtp (Exim 4.100.4)
- (envelope-from <bernd@kuhls.net>) id 1xjvYZ-000000002tN-22Mt
- for buildroot@buildroot.org; Sat, 02 Jan 2027 10:37:47 +0100
-From: Bernd Kuhls <bernd@kuhls.net>
-To: buildroot@buildroot.org
-Date: Sat,  2 Jan 2027 10:37:47 +0100
-Message-ID: <20270102093747.40322-1-bernd@kuhls.net>
-X-Mailer: git-send-email 2.53.0
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QFxamn-iCaCl for <buildroot@buildroot.org>;
+ Sat,  2 Jan 2027 09:40:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 23CA86061F
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=176.9.89.163
+Received-SPF: None (mailfrom) identity=mailfrom; client-ip=176.9.89.163;
+ helo=serv15.avernis.de; envelope-from=br025@umbiko.net; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=umbiko.net
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=umbiko.net header.i=@umbiko.net header.a=rsa-sha256
+ header.s=mail header.b=giBXktus
+Received: from serv15.avernis.de (serv15.avernis.de [176.9.89.163])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 23CA86061F
+ for <buildroot@buildroot.org>; Sat,  2 Jan 2027 09:40:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=umbiko.net; s=mail;
+ t=1798882836; bh=0Wz26UR23gC2RYe3l/cq/UWjI6hrJBYzrWXsPq1PJUw=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References;
+ b=giBXktusojIEAuM/Wt8g2mqrXWiXtJ2tkuYbPlWQH0iNm7pwjekIBQ+ZmAIIwxTvk
+ IyIOgGagkzcajHdSJmW8+jWASw6oZzZvTnqSfKWARlBSlU6feFMCvjenSKZN0imlI8
+ Ux256PDab6yPCd1RDGQ93ZUc5bYUp86Dbs4KVhBU=
+Received: by serv15.avernis.de (Postfix) with ESMTPSA id A2522BDE0A1B;
+ Sat, 02 Jan 2027 10:40:36 +0100 (CET)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spamd-Bar: /
-Subject: [Buildroot] [PATCH 1/1] package/ghostscript: security bump to
- version 10.08.1
+Date: Sat, 02 Jan 2027 09:40:36 +0000
+From: Andreas Ziegler <br025@umbiko.net>
+To: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Alexander Sverdlin <alexander.sverdlin@gmail.com>, buildroot@buildroot.org
+In-Reply-To: <azgxtBNAbpCm7izK@windsurf>
+References: <20261125090424.4176559-1-alexander.sverdlin@gmail.com>
+ <azgxtBNAbpCm7izK@windsurf>
+Message-ID: <110fcef44f0cf4d26164160f0658e81b@umbiko.net>
+X-Sender: br025@umbiko.net
+X-Virus-Scanned: clamav-milter 1.4.6 at serv15.avernis.de
+X-Virus-Status: Clean
+Subject: Re: [Buildroot] [PATCH v4 1/2] boot/syslinux: Bump to 6.04-pre2
 X-BeenThere: buildroot@buildroot.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,60 +112,104 @@ List-Post: <mailto:buildroot@buildroot.org>
 List-Help: <mailto:buildroot-request@buildroot.org?subject=help>
 List-Subscribe: <https://lists.buildroot.org/mailman/listinfo/buildroot>,
  <mailto:buildroot-request@buildroot.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "buildroot" <buildroot-bounces@buildroot.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-https://ghostscript.readthedocs.io/en/gs10.08.1/News.html
-"This release addresses a number of potential security issues in the
- 10.08.0 release"
+Hi Thomas, Alexander, Everyone,
 
-Signed-off-by: Bernd Kuhls <bernd@kuhls.net>
----
-Gitlab pipelines passed:
-https://gitlab.com/bkuhls/buildroot/-/commits/734f41e76ed3b8fc75eb46768d48c38a361b3d31
-with the exception of an unrelated build error with the
-bootlin-arcle-hs38-uclibc toolchain.
+Happy new year to everyone, and allow me to provide some information.
 
- package/ghostscript/ghostscript.hash | 4 ++--
- package/ghostscript/ghostscript.mk   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+On 2027-01-01 23:10, Thomas Petazzoni wrote:
+> On Wed, Nov 25, 2026 at 10:04:09AM +0100, Alexander Sverdlin wrote:
+>> The revision to build comes from Archlinux syslinux package, the 
+>> archive
+>> from debian (to save time for git clone).
+> 
+> Which git repo? In general we prefer building from upstream. Is
+> Archlinux using the code at https://repo.or.cz/syslinux.git?
+> 
+> If so, why using syslinux-6.04-pre2 and not syslinux-6.04-pre3?
 
-diff --git a/package/ghostscript/ghostscript.hash b/package/ghostscript/ghostscript.hash
-index 00cb1378d5..a98f56114e 100644
---- a/package/ghostscript/ghostscript.hash
-+++ b/package/ghostscript/ghostscript.hash
-@@ -1,5 +1,5 @@
--# From https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/SHA512SUMS
--sha512  8006e2a32d03759a905b9548bdd83d4563173041006750e17e428b9eea24ad519aa4452ceecd7c073d3c420a68bf1b07ccc9e0533b1a05935f6b39ea8d9ce875  ghostscript-10.08.0.tar.xz
-+# From https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/SHA512SUMS
-+sha512  e299d97805904fbc89931ec267302022fb3369635898810965af0530d055d55137726665d57b6179216aa206618c50c2075dd2d3d64955baf3883e914a8c8afa  ghostscript-10.08.1.tar.xz
- 
- # Hash for license file:
- sha256  8ce064f423b7c24a011b6ebf9431b8bf9861a5255e47c84bfb23fc526d030a8b  LICENSE
-diff --git a/package/ghostscript/ghostscript.mk b/package/ghostscript/ghostscript.mk
-index 288efe2674..fc06a136ae 100644
---- a/package/ghostscript/ghostscript.mk
-+++ b/package/ghostscript/ghostscript.mk
-@@ -4,7 +4,7 @@
- #
- ################################################################################
- 
--GHOSTSCRIPT_VERSION = 10.08.0
-+GHOSTSCRIPT_VERSION = 10.08.1
- GHOSTSCRIPT_SOURCE = ghostscript-$(GHOSTSCRIPT_VERSION).tar.xz
- GHOSTSCRIPT_SITE = https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs$(subst .,,$(GHOSTSCRIPT_VERSION))
- GHOSTSCRIPT_LICENSE = AGPL-3.0
--- 
-2.53.0
+It seems that Debian [1] still uses bf6db5b48ec ("install: don't install 
+obsolete file com32.ld
+"), but Arch [2] uses master since a few months: 05ac953c23 ("dmi: check 
+both the AC and ID flags at the same time").
 
+<cut>
+
+>> -SYSLINUX_VERSION = 6.03
+>> -SYSLINUX_SOURCE = syslinux-$(SYSLINUX_VERSION).tar.xz
+>> -SYSLINUX_SITE = $(BR2_KERNEL_MIRROR)/linux/utils/boot/syslinux
+>> +SYSLINUX_VERSION = bf6db5b4
+>> +SYSLINUX_SOURCE = 
+>> syslinux_6.04~git20190206.$(SYSLINUX_VERSION)%2Bdfsg1.orig.tar.xz
+>> +SYSLINUX_SITE = 
+>> https://snapshot.debian.org/archive/debian/20260905T023709Z/pool/main/s/syslinux
+> 
+> What does this Debian tarball contain exactly? It is just the upstream
+> Git repo at
+> https://repo.or.cz/syslinux.git/commit/bf6db5b48ec25f83939f1fdebb59028bc3c40b00 
+> ?
+
+I checked before, and did again: The Debian tarball is identical to the 
+syslinux repo tarball minus several .gitignore files minus test source 
+files. Two files supplied by syslinux and related to Debian packaging 
+have been modified.
+
+> Did you check the different patches that Debian has on top (see
+> https://sources.debian.org/patches/syslinux/3:6.04~git20190206.bf6db5b4+dfsg1-3.2/) 
+> ?
+
+Arch	Debian	Buildroot
+----	0001	----	unreleased-changelog
+0002	0002	----	gfxboot-menu-label
+0004	0004	----	gnu-efi-from-debian
+0005	----	----	0005-gnu-efi-version-compatibility.patch
+----	0005	----	0005-gnu-efi-version-compatibility.patch
+----	0005	0016	Workaround-multiple-definition-of-symbol-errors
+----	0006	0017	Replace-builtin-strlen-that-appears-to-get-optimized
+0016	0016	0014	strip-gnu-property
+0017	0017	0018	single-load-segment
+0018	0018	----	prevent-pow-optimization
+----	0019	----	gcc-10-compatibility
+----	0020	----	gcc-14-compatibility
+----	0021	0019	add-wchar_t-type-definition
+0025	----	----	reproducible-build
+0026	----	0020	add-missing-include
+0027	----	0023	use-correct-type-for-size
+
+It seems that Arch, Debian and Buildroot have some patches in common, 
+some things like GCC and EFI version compatibility seem to gave been 
+solved differently. Numbering in Buildroot is different from Arch/Debian 
+-- we should probably align.
+
+Some problems (0002 gfxboot, 0018 pow) that were fixed in Arch/Debian 
+seem never to have manifested in Buildroot.
+
+The host-toolchain patches (0005 lzo, 0011 extlinux, plus the new one 
+for syslinux) are Buildroot specific. They should probably get their own 
+number range.
+
+> Thanks!
+> 
+> Thomas
+> --
+> Thomas Petazzoni, co-owner and CEO, Bootlin
+> Embedded Linux and Kernel engineering and training
+> https://bootlin.com
+
+Kind regards,
+Andreas
+
+[1] https://packages.debian.org/forky/syslinux
+[2] https://archlinux.org/packages/core/x86_64/syslinux/
 _______________________________________________
 buildroot mailing list
 buildroot@buildroot.org
